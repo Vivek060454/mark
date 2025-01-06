@@ -1,0 +1,233 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:get/get.dart';
+import 'package:mark_app/helper/internet_helper_realtime_controller.dart';
+import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/model/outlet_model.dart';
+import 'package:mark_app/utils/app_colors.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:path/path.dart';
+import 'package:http/http.dart' as http;
+
+class DatabaseHelper {
+  static final DatabaseHelper instance = DatabaseHelper._init();
+  static Database? _database;
+
+  DatabaseHelper._init();
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDB('konverge_app.db');
+    return _database!;
+  }
+
+  Future<Database> _initDB(String fileName) async {
+    try {
+      final dbPath = await getDatabasesPath();
+      final path = join(dbPath, fileName);
+
+      return await openDatabase(path, version: 2, onCreate: _createDB);
+    } catch (e, st) {
+      log('Error initializing database: $e $st');
+      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      throw Exception('Error initializing database: $e');
+    }
+  }
+
+  Future _createDB(Database db, int version) async {
+    try {
+      const idType = 'INTEGER PRIMARY KEY AUTOINCREMENT';
+      const textType = 'TEXT NOT NULL';
+      const boolType = 'INTEGER NOT NULL';
+
+      await db.execute('''
+        CREATE TABLE json_data (
+          id $idType,
+          data $textType
+        )
+      ''');
+      await db.execute('''
+        CREATE TABLE outlets (
+          id $idType,
+          outletName $textType,
+          channelName $textType,
+          channelId $textType,
+          ml1Que $textType,
+          ml1Ans $textType,
+          ml1Img $textType,
+          ml2Que $textType,
+          ml2Ans $textType,
+          ml2Img $textType,
+          ml3Que $textType,
+          ml3Ans $textType,
+          ml3Img $textType,
+          isApproved1 $textType,
+          isApproved2 $textType,
+          isApproved3 $textType,
+          userId $textType,
+          createdAt $textType,
+          isSynced $boolType
+        )
+      ''');
+    } catch (e, st) {
+      log('Error creating database table:$e $st');
+      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      throw Exception('Error creating database table: $e');
+    }
+  }
+
+  Future<int> insertOutlet(Outlet outlet) async {
+    try {
+      final NetworkController networkController = Get.find();
+
+      final db = await instance.database;
+      int data = await db.insert('outlets', outlet.toMap());
+      if (networkController.isConnected.value == false) {
+        AppSnackBar.showSnackBar(
+          title: 'Success',
+          message: 'Form submitted successfully',
+          backgroundColor: AppColors.green,
+        );
+      }
+      return data;
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'Error inserting outlet: $e',
+      );
+      log('Error inserting outlet: $e $st');
+      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      throw Exception('Error inserting outlet: $e');
+    }
+  }
+
+  Future<List<Outlet>> fetchOutlets() async {
+    try {
+      final db = await instance.database;
+      final maps = await db.query('outlets', orderBy: 'createdAt ASC');
+      return maps.map((map) => Outlet.fromMap(map)).toList();
+    } catch (e, st) {
+      log('Error fetching outlets: $e $st');
+      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      throw Exception('Error fetching outlets: $e');
+    }
+  }
+
+  Future<int> updateOutlet(int id, int isSynced) async {
+    try {
+      final db = await instance.database;
+      return await db.update(
+        'outlets',
+        {'isSynced': isSynced},
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+    } catch (e, st) {
+      log('Error updating outlet: $e $st');
+      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      throw Exception('Error updating outlet: $e');
+    }
+  }
+
+  Future<int> deleteOutlet(int id) async {
+    try {
+      final db = await instance.database;
+      return await db.delete(
+        'outlets',
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+    } catch (e, st) {
+      log('Error deleting outlet: $e $st');
+      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      throw Exception('Error deleting outlet: $e');
+    }
+  }
+
+  /// ---------------------------------------------------------
+  /// Function to store channel data and replace image URLs with local paths
+  Future<void> insertJsonData(Map<String, dynamic> jsonData) async {
+    try {
+      // Loop through all channels and their milestones to download images
+      for (var channel in jsonData['data']) {
+        // Download images in the channel if they exist
+        if (channel['milestones'] != null && channel['milestones'] != []) {
+          for (var milestone in channel['milestones']) {
+            if (milestone['image'] != null) {
+              String imageUrl = milestone['image'];
+              String localImagePath = await _saveImageLocally(imageUrl);
+              milestone['image'] = localImagePath; // replace with local file path
+            }
+          }
+        }
+      }
+
+      // Store the updated JSON in the database
+      final db = await instance.database;
+      String updatedJson = jsonEncode(jsonData);
+      await db.delete('json_data');
+      await db.insert(
+        'json_data',
+        {'data': updatedJson},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      // AppSnackBar.showSnackBar(
+      //   title: 'Success',
+      //   message: 'JSON data inserted successfully',
+      //   backgroundColor: AppColors.green,
+      // );
+    } catch (e, st) {
+      log('Error inserting JSON data: $e $st');
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'Error inserting JSON data: $e',
+      );
+      throw Exception('Error inserting JSON data: $e');
+    }
+  }
+
+  Future<Map<String, dynamic>?> fetchJsonData() async {
+    try {
+      final db = await instance.database;
+      final result = await db.query('json_data', limit: 1);
+
+      if (result.isNotEmpty) {
+        String jsonString = result.first['data'] as String;
+
+        return jsonDecode(jsonString);
+      } else {
+        return null;
+      }
+    } catch (e, st) {
+      log('Error fetching JSON data: $e $st');
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: 'Error',
+      );
+      throw Exception('Error fetching JSON data: $e');
+    }
+  }
+
+  Future<String> _saveImageLocally(String imageUrl) async {
+    try {
+      final response = await http.get(Uri.parse(imageUrl));
+      if (response.statusCode == 200) {
+        final bytes = response.bodyBytes;
+        final dir = await getApplicationDocumentsDirectory();
+        final fileName = basename(imageUrl);
+        final file = File('${dir.path}/$fileName');
+        await file.writeAsBytes(bytes);
+        return file.path; // return local file path
+      } else {
+        return '';
+        throw Exception('Failed to download image');
+      }
+    } catch (e, st) {
+      log('Error _saveImageLocally : $e $st');
+      throw Exception('Error downloading image: $e');
+    }
+  }
+}

@@ -1,0 +1,30 @@
+class IconsAsset {
+  static const String icons = 'assets/icons';
+
+  static const String logo = '$icons/logo.png';
+
+  /// login
+  static const String landScapeGSPG = '$icons/landscapegspg.png';
+  static const String eye = '$icons/eye.png';
+  static const String eyeOff = '$icons/eyeOff.png';
+  static const String user = '$icons/user.png';
+  static const String lock = '$icons/lock.png';
+
+  /// home screen
+  static const String upi = '$icons/upi.png';
+  static const String bill = '$icons/bill.png';
+  static const String debitCard = '$icons/debitcard.png';
+  static const String more = '$icons/more.png';
+  static const String trash = '$icons/trash.png';
+
+  /// payment screen
+  static const String insertCard = '$icons/insertcard.jpg';
+  static const String check = '$icons/check.png';
+  static const String initial = '$icons/initial.png';
+  static const String mediumWhite = '$icons/medium_white.png';
+  static const String mediumPurple = '$icons/medium_purple.png';
+  static const String lastWhite = '$icons/last_white.png';
+  static const String lastPurple = '$icons/last_purple.png';
+  static const String upiScanImg = '$icons/upiScanImg.png';
+}
+

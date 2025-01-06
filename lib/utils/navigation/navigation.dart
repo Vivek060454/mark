@@ -1,0 +1,58 @@
+import 'package:get/get.dart';
+import 'package:mark_app/module/authentication/screen/login_screen.dart';
+import 'package:mark_app/module/authentication/screen/verify_otp_screen.dart';
+import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
+import 'package:mark_app/module/camera_module/screen/open_camera_screen.dart';
+import 'package:mark_app/module/home/home_screen.dart';
+import 'package:mark_app/module/profile/screen/profile_screen.dart';
+import 'package:mark_app/module/splash/screen/splash_screen.dart';
+
+mixin Routes {
+  static const defaultTransition = Transition.rightToLeft;
+
+  static const String splash = '/splash';
+  static const String login = '/login';
+  static const String verifyOtpScreen = '/verifyOtpScreen';
+  static const String bottomNavigationScreen = '/bottomNavigationScreen';
+  static const String home = '/home';
+  static const String profile = '/profile';
+  static const String swipeRightCameraScreen = '/swipeRightCameraScreen';
+
+  static List<GetPage<dynamic>> pages = [
+    GetPage<dynamic>(
+      name: splash,
+      page: () => const SplashScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: login,
+      page: () => const LoginScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: verifyOtpScreen,
+      page: () => const VerifyOtpScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: bottomNavigationScreen,
+      page: () => const BottomNavigationScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: home,
+      page: () => const HomeScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: profile,
+      page: () => const ProfileScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: swipeRightCameraScreen,
+      page: () => OpenCameraScreen(),
+      transition: defaultTransition,
+    ),
+  ];
+}

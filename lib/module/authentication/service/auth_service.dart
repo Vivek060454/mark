@@ -1,0 +1,61 @@
+import 'dart:developer';
+import 'package:http/http.dart' as http;
+import 'package:mark_app/helper/network_helper.dart';
+import 'package:mark_app/utils/app_config.dart';
+
+class AuthenticationService {
+  static final NetworkAPICall _networkAPICall = NetworkAPICall();
+
+  AuthenticationService();
+
+  /// get otp
+  static Future<http.Response> getOtpService({
+    required String loginId,
+    required bool emailOrNot,
+  }) async {
+    try {
+      var body;
+      if (emailOrNot) {
+        body = {
+          "email": loginId,
+        };
+      } else {
+        body = {
+          "mobile_no": loginId,
+        };
+      }
+      final response = await _networkAPICall.post(AppConfig.getOtpUrl, body: body);
+      return response;
+    } catch (e, st) {
+      log("getOtpService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  /// verify otp
+  static Future<http.Response> verifyOtpService({
+    required String loginId,
+    required String otp,
+    required bool emailOrNot,
+  }) async {
+    try {
+      var body;
+      if (emailOrNot) {
+        body = {
+          "email": loginId,
+          "otp": otp,
+        };
+      } else {
+        body = {
+          "mobile_no": loginId,
+          "otp": otp,
+        };
+      }
+      final response = await _networkAPICall.post(AppConfig.verifyOtpUrl, body: body);
+      return response;
+    } catch (e, st) {
+      log("verifyOtpService error :- $e $st");
+      rethrow;
+    }
+  }
+}

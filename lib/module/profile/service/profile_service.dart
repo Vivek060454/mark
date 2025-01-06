@@ -1,0 +1,24 @@
+import 'dart:developer';
+import 'package:http/http.dart' as http;
+import 'package:mark_app/helper/network_helper.dart';
+import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/utils/app_config.dart';
+
+class ProfileService {
+  static final NetworkAPICall _networkAPICall = NetworkAPICall();
+
+  ProfileService();
+
+  /// get user profile
+  static Future<http.Response> getUserProfileService() async {
+    try {
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.get(AppConfig.userProfileUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getUserProfileService error :- $e $st");
+      rethrow;
+    }
+  }
+}

@@ -1,0 +1,103 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:mark_app/helper/network_helper.dart';
+import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/utils/app_config.dart';
+
+class MitService {
+  static final NetworkAPICall _networkAPICall = NetworkAPICall();
+
+  MitService();
+
+  /// get channel data
+  static Future<http.Response> getChannelDataService() async {
+    try {
+      String countryId = AppSharedPreference.getCountryId ?? '';
+
+      if (kDebugMode) {
+        print('countryId -- $countryId');
+      }
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response =
+          await _networkAPICall.get('${AppConfig.getChannelsDataUrl}?country_id=$countryId', header: headers);
+      return response;
+    } catch (e, st) {
+      log("getChannelDataService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  /// submit mit form
+  static Future<http.Response> submitFormService({
+    String? outletName,
+    String? channelId,
+    String? userId,
+    String? createdAt,
+    String? milestoneId1,
+    String? milestoneId2,
+    String? milestoneId3,
+    String? milestoneAnswer1,
+    String? milestoneAnswer2,
+    String? milestoneAnswer3,
+    String? isApproved1,
+    String? isApproved2,
+    String? isApproved3,
+    File? milestoneImage1,
+    File? milestoneImage2,
+    File? milestoneImage3,
+  }) async {
+    try {
+      final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final request = http.MultipartRequest(
+        'POST',
+        Uri.parse('${AppConfig.BASE_URL}${AppConfig.addOrderDataUrl}'),
+      );
+
+      request.headers.addAll(headers);
+      if (milestoneImage1 != null) {
+        request.files.add(await http.MultipartFile.fromPath("milestone_image1", milestoneImage1.path,
+            filename: milestoneImage1.path.split('/').last));
+      }
+      if (milestoneImage2 != null) {
+        request.files.add(await http.MultipartFile.fromPath("milestone_image2", milestoneImage2.path,
+            filename: milestoneImage2.path.split('/').last));
+      }
+      if (milestoneImage3 != null) {
+        request.files.add(await http.MultipartFile.fromPath("milestone_image3", milestoneImage3.path,
+            filename: milestoneImage3.path.split('/').last));
+      }
+
+      request.fields.addAll({
+        'outlet_name': outletName ?? '',
+        'channel_id': channelId ?? '',
+        'user_id': userId ?? '',
+        'milestone_id1': milestoneId1 ?? '',
+        'milestone_answer1': milestoneAnswer1 ?? '',
+        'is_approved1': isApproved1 ?? '',
+        'milestone_id2': milestoneId2 ?? '',
+        'milestone_answer2': milestoneAnswer2 ?? '',
+        'is_approved2': isApproved2 ?? '',
+        'milestone_id3': milestoneId3 ?? '',
+        'milestone_answer3': milestoneAnswer3 ?? '',
+        'is_approved3': isApproved3 ?? '',
+        'offline_time': createdAt ?? '',
+      });
+
+      const timeoutDuration = Duration(seconds: 40);
+
+      final response = await _networkAPICall.sendMultipartRequestWithTimeout(request, timeoutDuration);
+
+      log("submitFormService type: ${response.runtimeType}");
+      log("submitFormService status code: ${response.statusCode}");
+      log("submitFormService body as string: ${utf8.decode(response.bodyBytes)}");
+      return response;
+    } catch (e, st) {
+      log("submitFormService error :- $e $st");
+      rethrow;
+    }
+  }
+}

@@ -1,0 +1,115 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:flutter/foundation.dart';
+
+import 'package:http/http.dart' as http;
+import 'package:mark_app/utils/app_config.dart';
+
+class NetworkAPICall {
+  static final NetworkAPICall _networkAPICall = NetworkAPICall._internal();
+
+  factory NetworkAPICall() {
+    return _networkAPICall;
+  }
+
+  final http.Client httpClient = http.Client();
+
+  NetworkAPICall._internal();
+
+  static String BASE_URL = AppConfig.BASE_URL;
+
+  var staticResponse =
+      jsonEncode({"status": 'error', "message": "Request time out!! Please try again with better connection"});
+  var unauthorised = jsonEncode({"status": 'error', "message": "Unauthorised...Login session expired"});
+
+  Future<http.Response> post(String url, {dynamic body, Map<String, String>? header}) async {
+    try {
+      final String fullURL = BASE_URL + url;
+
+      if (kDebugMode) {
+        log('API Url: $fullURL', level: 1);
+        log('body: $body', level: 1);
+      }
+
+      final response = await httpClient.post(Uri.parse(fullURL), body: body, headers: header).timeout(
+        const Duration(seconds: 30),
+        onTimeout: () {
+          // Time has run out, do what you wanted to do.
+          return http.Response(staticResponse, 408); // Request Timeout response// e status code
+        },
+      );
+      if (response.statusCode == 401) {
+        return http.Response(unauthorised, 401);
+      }
+      if (kDebugMode) {
+        log("response body--->${response.body}");
+        log("response code--->${response.statusCode}");
+      }
+
+      return response;
+      // return checkResponse(response);
+    } catch (e, st) {
+      print("post error--->$e --- $st");
+      httpClient.close();
+      rethrow;
+    }
+  }
+
+  Future<http.Response> get(String url, {Map<String, String>? header, bool isToken = true}) async {
+    try {
+      final String fullURL = BASE_URL + url;
+      if (kDebugMode) {
+        log('API Url: $fullURL');
+        log('API header: $header');
+      }
+      final response = await httpClient
+          .get(
+        Uri.parse(fullURL),
+        headers: header,
+      )
+          .timeout(
+        const Duration(seconds: 30),
+        onTimeout: () {
+          // Time has run out, do what you wanted to do.
+          return http.Response(staticResponse, 408); // Request Timeout response status code
+        },
+      );
+      if (response.statusCode == 401) {
+        return http.Response(unauthorised, 401);
+      }
+      if (kDebugMode) {
+        log('Response status: ${response.statusCode}');
+        log('Response body: ${response.body}');
+      }
+      return response;
+      // return checkResponse(response);
+    } catch (e) {
+      httpClient.close();
+      rethrow;
+    }
+  }
+
+  /// ------------ MULTIPART REQUEST HANDLER -------------
+  Future<http.Response> sendMultipartRequestWithTimeout(http.MultipartRequest request, Duration timeout) async {
+    final client = http.Client();
+
+    try {
+      final response = await client.send(request).timeout(timeout);
+
+      // Transform the streamed response into a response\
+      log("statusCode:---statusCode--------> ${response.statusCode}");
+      final transformedResponse = await http.Response.fromStream(response);
+      if (transformedResponse.statusCode == 401) {
+        return http.Response(unauthorised, 401);
+      }
+      // Handle the response
+      return transformedResponse;
+    } on TimeoutException {
+      return http.Response(staticResponse, 408);
+    } finally {
+      client.close();
+    }
+  }
+}
