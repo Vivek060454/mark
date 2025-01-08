@@ -147,6 +147,17 @@ class DatabaseHelper {
     }
   }
 
+  Future<int> deleteOutletDatabase() async {
+    try {
+      final db = await instance.database;
+      return await db.delete('outlets');
+    } catch (e, st) {
+      log('Error deleteOutletDatabase outlet: $e $st');
+      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      throw Exception('Error deleting outlet: $e');
+    }
+  }
+
   /// ---------------------------------------------------------
   /// Function to store channel data and replace image URLs with local paths
   Future<void> insertJsonData(Map<String, dynamic> jsonData) async {

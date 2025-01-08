@@ -4,11 +4,13 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 
 class SplashController extends GetxController {
   void openScreen() async {
-    // AppSharedPreference.setIsOneTimeLoaded('No');
-
     await Future.delayed(
       const Duration(seconds: 2),
     );
-    AppSharedPreference.jwtToken != null ? Get.offAllNamed(Routes.bottomNavigationScreen) : Get.offAndToNamed(Routes.login);
+    AppSharedPreference.jwtToken != null && AppSharedPreference.getAllTabPassed == true
+        ? Get.offAllNamed(Routes.bottomNavigationScreen)
+        : AppSharedPreference.jwtToken != null && AppSharedPreference.getAllTabPassed != true
+            ? Get.offAndToNamed(Routes.selectAvatarScreen)
+            : Get.offAndToNamed(Routes.login);
   }
 }

@@ -22,7 +22,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
   final BottomNavController bottomNavController = Get.find();
 
   late FaceCameraController controller;
-  FaceDetectorMode faceDetectorMode = FaceDetectorMode.accurate;
+  FaceDetectorMode faceDetectorMode = FaceDetectorMode.fast;
   String tiltMessage = '';
   StreamSubscription? accelerometerSubscription;
 

@@ -12,7 +12,6 @@ import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_cont
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/utils/app_colors.dart';
-import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
 import 'package:mark_app/widgets/custom_button.dart';

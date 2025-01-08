@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
+import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
@@ -94,13 +95,17 @@ class MitController extends GetxController {
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           errorInApiCall.value = true;
-          fetchLocalChannelData();
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             backgroundColor: AppColors.red,
             message: json["message"],
           );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {
+            fetchLocalChannelData();
+          }
         } else {
           errorInApiCall.value = true;
           fetchLocalChannelData();
@@ -322,6 +327,9 @@ class MitController extends GetxController {
             backgroundColor: AppColors.red,
             message: json["message"],
           );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',

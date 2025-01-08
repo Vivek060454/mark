@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
-import 'package:mark_app/helper/snackbar_helper.dart';
-import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
-import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
 import 'package:mark_app/widgets/custom_button.dart';
@@ -23,7 +20,6 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
-  final BottomNavController _bottomNavController = Get.find();
 
   @override
   void initState() {
@@ -33,7 +29,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   apiCall() async {
-    await profileController.getUserProfileApi(loading: profileController.isProfileApiCalled.value == 0);
+    await profileController.getUserProfileApi();
   }
 
   @override
@@ -111,19 +107,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                       const Spacer(),
-                      CustomButton(
-                        onTap: () async {
-                          AppSnackBar.showSnackBar(
-                            title: 'Success',
-                            message: 'Logged you out successfully',
-                            backgroundColor: AppColors.green,
-                          );
-                          AppSharedPreference.clear();
-                          Get.offAllNamed(Routes.login);
-                          _bottomNavController.selectedTab.value = 0;
-                        },
-                        text: 'Log Out',
-                        color: AppColors.primaryColor,
+                      Obx(
+                        () => CustomButton(
+                          onTap: profileController.isLogOutLoading.value
+                              ? () {}
+                              : () async {
+                                  await profileController.logOutApi();
+                                },
+                          text: profileController.isLogOutLoading.value ? 'Logging you out' : 'Log Out',
+                          color: AppColors.primaryColor,
+                        ),
                       ),
                       SizedBox(height: 30.dp),
                     ],

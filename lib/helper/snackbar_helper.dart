@@ -3,13 +3,14 @@ import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
 
 class AppSnackBar {
-  static void showSnackBar({
+  static Future<void> showSnackBar({
     required String message,
     required String title,
     Color? backgroundColor,
     Color? textColor,
-  }) {
+  }) async {
     Get.closeAllSnackbars();
+    await Future.delayed(const Duration(milliseconds: 100));
     Get.snackbar(
       title,
       message,
@@ -32,8 +33,9 @@ class AppSnackBar {
     );
   }
 
-  static void noInterNetSnackBar() {
+  static Future<void> noInterNetSnackBar() async {
     Get.closeAllSnackbars();
+    await Future.delayed(const Duration(milliseconds: 100));
     Get.snackbar(
       'Internet',
       'Check Your Internet Connection',
@@ -48,8 +50,9 @@ class AppSnackBar {
     );
   }
 
-  static void serverErrorSnackBar() {
+  static Future<void> serverErrorSnackBar() async {
     Get.closeAllSnackbars();
+    await Future.delayed(const Duration(milliseconds: 100));
     Get.snackbar(
       'Error',
       'Server Error',

@@ -8,11 +8,17 @@ class AppSharedPreference {
   static const String _userName = 'user_name';
   static const String _countryId = 'country_id';
   static const String _roleId = 'role_id';
+  static const String _allTabPassed = 'all_tab_passed';
 
   /// JWT
   static Future<void> setJwtToken(String jwtToken) async => await _getStorage.write(_jwtToken, jwtToken);
 
   static String? get jwtToken => _getStorage.read(_jwtToken);
+
+  /// User All Tab Passed
+  static Future<void> setAllTabPassed(bool allTabPassed) async => await _getStorage.write(_allTabPassed, allTabPassed);
+
+  static bool? get getAllTabPassed => _getStorage.read(_allTabPassed);
 
   /// User ID
   static Future<void> setUserId(int userId) async => await _getStorage.write(_userId, userId);

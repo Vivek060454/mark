@@ -9,7 +9,6 @@ import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
-import 'package:mark_app/widgets/custom_textfield.dart';
 
 class VerifyOtpScreen extends StatefulWidget {
   const VerifyOtpScreen({super.key});

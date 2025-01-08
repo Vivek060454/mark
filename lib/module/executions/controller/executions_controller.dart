@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
+import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/gallery_model.dart';
 import 'package:mark_app/module/executions/service/executions_service.dart';
@@ -12,7 +13,6 @@ class ExecutionsController extends GetxController {
   /// get gallery
   RxBool isGalleryLoading = false.obs;
   RxInt isGalleryApiCalled = 0.obs;
-
   Rx<GalleryModel> galleryModel = GalleryModel().obs;
 
   Future<void> getGalleryApi({bool? loading}) async {
@@ -51,6 +51,9 @@ class ExecutionsController extends GetxController {
             backgroundColor: AppColors.red,
             message: json["message"],
           );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',

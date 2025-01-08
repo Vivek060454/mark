@@ -8,6 +8,9 @@ class AppConfig {
   static const String getChannelsDataUrl = "api/channels";
   static const String getGalleryDataUrl = "api/get_gallary";
   static const String addOrderDataUrl = "api/add_order";
+  static const String logoutUrl = "api/logout";
+  static const String getAvatarsUrl = "api/avatars";
+  static const String setUserAvatarsUrl = "api/update_user_avatar";
 }
 
 /// role information

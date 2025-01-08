@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 class BottomNavController extends GetxController {
   RxBool isKeyboardOpen = false.obs;
   RxBool isCameraScreenOpen = false.obs;
-  RxInt selectedTab = 0.obs;
   late PageController pageController;
 
   RxList<IconData> bottomImage = <IconData>[

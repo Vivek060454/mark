@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/argument_helper_model.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
+import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/login_model.dart';
@@ -115,7 +116,7 @@ class AuthController extends GetxController {
             AppSharedPreference.setRoleId(loginModel.value.user?.roleId ?? 0);
             AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
             AppSharedPreference.setUserName(loginModel.value.user?.name ?? '');
-            Get.offAllNamed(Routes.bottomNavigationScreen);
+            Get.offAllNamed(Routes.selectAvatarScreen);
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -132,6 +133,9 @@ class AuthController extends GetxController {
             backgroundColor: AppColors.red,
             message: json["message"],
           );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',

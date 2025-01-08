@@ -5,6 +5,7 @@ import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.d
 import 'package:mark_app/module/camera_module/screen/open_camera_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/select_avatar_screen.dart';
 import 'package:mark_app/module/splash/screen/splash_screen.dart';
 
 mixin Routes {
@@ -17,6 +18,7 @@ mixin Routes {
   static const String home = '/home';
   static const String profile = '/profile';
   static const String swipeRightCameraScreen = '/swipeRightCameraScreen';
+  static const String selectAvatarScreen = '/selectAvatarScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -52,6 +54,11 @@ mixin Routes {
     GetPage<dynamic>(
       name: swipeRightCameraScreen,
       page: () => OpenCameraScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: selectAvatarScreen,
+      page: () => const SelectAvatarScreen(),
       transition: defaultTransition,
     ),
   ];

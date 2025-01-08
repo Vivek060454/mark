@@ -21,4 +21,16 @@ class ProfileService {
       rethrow;
     }
   }
+  /// log out
+  static Future<http.Response> logOutService() async {
+    try {
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.get(AppConfig.logoutUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("logOutService error :- $e $st");
+      rethrow;
+    }
+  }
 }
