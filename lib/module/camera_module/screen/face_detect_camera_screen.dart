@@ -1,0 +1,252 @@
+import 'dart:async';
+
+import 'package:camera/camera.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
+import 'package:mark_app/module/camera_module/screen/open_camera_image_screen.dart';
+import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/widgets/loading_widget.dart';
+import 'package:sensors_plus/sensors_plus.dart';
+
+class FaceDetectCameraScreen extends StatefulWidget {
+  final int? index;
+
+  const FaceDetectCameraScreen({super.key, this.index});
+
+  @override
+  State<FaceDetectCameraScreen> createState() => _FaceDetectCameraScreenState();
+}
+
+class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
+  final CameraControllerX controller = Get.find();
+  StreamSubscription? accelerometerSubscription;
+  String message = '';
+
+  @override
+  void initState() {
+    controller.isActive.value = true;
+    controller.personDetect.value = false;
+    controller.initializeBackCamera();
+    controller.detectedObjects?.clear();
+    controller.loadModel();
+    accelerometerSubscription = SensorsPlatform.instance.accelerometerEventStream().listen((event) {
+      if ((controller.detectedObjects ?? []).isNotEmpty) {
+        controller.detectedObjects?.forEach(
+          (element) {
+            if (element.classIndex == 0) {
+              controller.personDetect.value = true;
+            } else {
+              controller.personDetect.value = false;
+            }
+          },
+        );
+      } else {
+        controller.personDetect.value = false;
+      }
+      detectTilt(
+        x: event.x,
+        personDetect: controller.personDetect.value,
+      );
+    });
+    // TODO: implement initState
+    super.initState();
+  }
+
+  void detectTilt({required double x, required bool personDetect}) {
+    const tiltThreshold = 1.5;
+    if (x > tiltThreshold) {
+      if (personDetect) {
+        setState(() => message = 'Human is in frame and Camera is tilted to the left!');
+      } else {
+        setState(() => message = 'Camera is tilted to the left!');
+      }
+    } else if (x < -tiltThreshold) {
+      if (personDetect) {
+        setState(() => message = 'Human is in frame and Camera is tilted to the right!');
+      } else {
+        setState(() => message = 'Camera is tilted to the right!');
+      }
+    } else {
+      if (personDetect) {
+        setState(() => message = 'Human is in frame');
+      } else {
+        setState(() => message = '');
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    print('dispose ----- ');
+    accelerometerSubscription?.cancel();
+    controller.cameraController.dispose();
+    controller.isActive.value = false;
+    controller.isFlashOn.value = false;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.black,
+      body: Obx(
+        () => SafeArea(
+          child: Stack(
+            children: [
+              /// camera view and bottom buttons
+              Column(
+                children: [
+                  !controller.cameraController.value.isInitialized
+                      ? Expanded(
+                          child: loadingWidget(),
+                        )
+                      : CameraPreview(controller.cameraController),
+                ],
+              ),
+              if (controller.cameraController.value.isInitialized)
+                Positioned(
+                  right: 5,
+                  top: MediaQuery.of(context).size.height / 3.7,
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: SizedBox(
+                      height: 250,
+                      child: RotatedBox(
+                        quarterTurns: 3,
+                        child: Slider(
+                          value: controller.isZooming.value,
+                          min: 1.0,
+                          max: 8.0,
+                          onChanged: (value) => controller.zoom(value),
+                          activeColor: AppColors.primaryColor,
+                          inactiveColor: AppColors.white,
+                          thumbColor: AppColors.primaryColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              if (controller.cameraController.value.isInitialized)
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: 20,
+                    right: widget.index != null
+                        ? MediaQuery.of(context).size.width / 5.5
+                        : MediaQuery.of(context).size.width / 50,
+                  ),
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: AppColors.primaryColor,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(3.0),
+                            child: IconButton(
+                              icon: Icon(
+                                controller.isFlashOn.value ? Icons.flash_on : Icons.flash_off,
+                                color: Colors.white,
+                              ),
+                              onPressed: controller.toggleFlash,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 20),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: AppColors.primaryColor,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(10.0),
+                            child: IconButton(
+                              icon: const Icon(
+                                Icons.camera,
+                                color: Colors.white,
+                                size: 30,
+                              ),
+                              onPressed: () async {
+                                final image = await controller.cameraController.takePicture();
+                                await Get.to(
+                                  () => OpenCameraImageScreen(
+                                    imagePath: image.path,
+                                    index: widget.index,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                        if (widget.index == null) const SizedBox(width: 20),
+                        if (widget.index == null)
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              color: AppColors.primaryColor,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(3.0),
+                              child: IconButton(
+                                icon: const Icon(
+                                  Icons.switch_camera,
+                                  color: Colors.white,
+                                ),
+                                onPressed: controller.switchCamera,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+
+              /// model loading text
+              if (controller.detectedObject.value == 'Detecting...')
+                Center(
+                  child: loadingWidget(),
+                ),
+              if (controller.detectedObject.value == 'Model loaded successfully!' && controller.showHint.value)
+                Center(
+                  child: Container(
+                    color: Colors.black54,
+                    padding: const EdgeInsets.all(8.0),
+                    child: const Text(
+                      'Please keep the camera steady, we are analyzing for any human detection.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+
+              if (controller.detectedObject.value == 'Model loaded successfully!' &&
+                  !controller.showHint.value &&
+                  message.isNotEmpty)
+                Center(
+                  child: Container(
+                    color: Colors.black54,
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      message,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

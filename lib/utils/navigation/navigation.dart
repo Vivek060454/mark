@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
 import 'package:mark_app/module/authentication/screen/verify_otp_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
-import 'package:mark_app/module/camera_module/screen/open_camera_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/select_avatar_screen.dart';
@@ -51,11 +50,7 @@ mixin Routes {
       page: () => const ProfileScreen(),
       transition: defaultTransition,
     ),
-    GetPage<dynamic>(
-      name: swipeRightCameraScreen,
-      page: () => OpenCameraScreen(),
-      transition: defaultTransition,
-    ),
+
     GetPage<dynamic>(
       name: selectAvatarScreen,
       page: () => const SelectAvatarScreen(),

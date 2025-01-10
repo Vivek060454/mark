@@ -10,7 +10,7 @@ import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/outlet_model.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
-import 'package:mark_app/module/mit/screen/face_detect_camera_screen.dart';
+import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
@@ -240,11 +240,16 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                               takeAPhotoRow(
                                                 takeAPhotoOnTap: () async {
                                                   mitController.argDataList[index].clear();
-                                                  mitController.argDataList[index].value = await Get.to(
-                                                    () => const FaceDetectCameraScreen(
-                                                      fromMitForm: true,
-                                                    ),
-                                                  );
+
+                                                  Get.to(() => FaceDetectCameraScreen(
+                                                    index: index,
+                                                  ));
+
+                                                  // mitController.argDataList[index].value = await Get.to(
+                                                  //   () => const FaceDetectCameraScreen(
+                                                  //     fromMitForm: true,
+                                                  //   ),
+                                                  // );
                                                 },
                                                 argData: mitController.argDataList[index],
                                                 noFileChosenOnTap: () {

@@ -1,4 +1,3 @@
-import 'package:face_camera/face_camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -12,7 +11,6 @@ import 'package:mark_app/utils/strings_utils.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
-  await FaceCamera.initialize();
   runApp(const MarkApp());
 }
 

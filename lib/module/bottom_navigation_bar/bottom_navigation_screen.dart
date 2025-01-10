@@ -7,7 +7,7 @@ import 'package:mark_app/module/connect_hub/connect_hub_screen.dart';
 import 'package:mark_app/module/executions/controller/executions_controller.dart';
 import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
-import 'package:mark_app/module/mit/screen/face_detect_camera_screen.dart';
+import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_form_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
@@ -55,9 +55,10 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                 );
               }
             },
-            child: const FaceDetectCameraScreen(
-              fromMitForm: false,
-            ),
+            child: const FaceDetectCameraScreen(),
+            // child: const FaceDetectCameraScreen(
+            //   fromMitForm: false,
+            // ),
           ),
           PopScope(
             canPop: false,
