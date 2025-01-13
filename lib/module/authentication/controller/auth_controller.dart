@@ -104,7 +104,7 @@ class AuthController extends GetxController {
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("verifyOtpController json:--> $json");
-          if (json['message'] == "Successfully logged in") {
+          if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
               title: 'Success',
               message: json["message"],
