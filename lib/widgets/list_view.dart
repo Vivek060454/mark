@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+
+/// A generic, reusable `StatelessWidget` that creates a list view for any type of data.
+class CustomListView<T> extends StatelessWidget {
+  /// A list of data items of type `T` that will be displayed in the list view.
+  final List<T> listOfData;
+
+  /// Padding around the list view.
+  final EdgeInsetsGeometry? padding;
+
+  /// A function that builds the widget for each item in the list.
+  /// It takes the `BuildContext`, an item of type `T`, and the index as parameters.
+  final Widget Function(BuildContext, T, int index) itemBuilder;
+
+  /// The scroll direction of the list (vertical or horizontal).
+  final Axis scrollDirection;
+
+  /// A controller for the scroll view.
+  final ScrollController? controller;
+
+  /// Whether the list is reversed.
+  final bool reverse;
+
+  /// Whether to show a loading indicator when fetching more data.
+  final bool fetchMore;
+
+  /// Total item count, including data and optional loader.
+  final int? itemCount;
+
+  /// Loader widget displayed when `fetchMore` is true.
+  final Widget? loader;
+
+  const CustomListView({
+    super.key,
+    required this.listOfData,
+    required this.itemBuilder,
+    this.scrollDirection = Axis.vertical,
+    this.controller,
+    this.reverse = false,
+    this.padding,
+    this.fetchMore = false,
+    this.itemCount,
+    this.loader,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final totalItemCount = itemCount ?? listOfData.length + (fetchMore ? 1 : 0);
+
+    return ListView.builder(
+      controller: controller,
+      scrollDirection: scrollDirection,
+      reverse: reverse,
+      shrinkWrap: true,
+      physics: const ScrollPhysics(),
+      itemCount: totalItemCount,
+      itemBuilder: (context, index) {
+        if (fetchMore && index == listOfData.length) {
+          // Display the loader if it's the last item and `fetchMore` is true
+          return loader ?? const Center(child: CircularProgressIndicator());
+        }
+        if (index < listOfData.length) {
+          return itemBuilder(context, listOfData[index], index);
+        }
+        return const SizedBox.shrink();
+      },
+      padding: padding ?? const EdgeInsets.all(10.0),
+    );
+  }
+}

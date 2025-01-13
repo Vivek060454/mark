@@ -26,5 +26,16 @@ class IconsAsset {
   static const String lastWhite = '$icons/last_white.png';
   static const String lastPurple = '$icons/last_purple.png';
   static const String upiScanImg = '$icons/upiScanImg.png';
+
+
+  /// homeScreen
+  static const String moreHorizontal = '$icons/more_horiz.svg';
+  static const String favorite = '$icons/favorite1.svg';
+  static const String comments = '$icons/comments.svg';
+  static const String share = '$icons/share.svg';
+  static const String favoriteIcon = '$icons/favorite_icon.svg';
+
+
+///
 }
 
