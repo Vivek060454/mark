@@ -157,7 +157,7 @@ class CameraControllerX extends GetxController {
       final previewSize = cameraController.value.previewSize;
       objectModel = await PytorchLite.loadObjectDetectionModel(
         pathObjectDetectionModel,
-        80, // length of assets/labels.txt
+        12, // length of assets/labels.txt
         previewSize?.width.toInt() ?? 640,
         previewSize?.height.toInt() ?? 640,
         labelPath: pathObjectDetectionTxt,
