@@ -1,7 +1,7 @@
 class IconsAsset {
   static const String icons = 'assets/icons';
 
-  static const String logo = '$icons/logo.png';
+  static const String mark = '$icons/mark.png';
 
   /// login
   static const String landScapeGSPG = '$icons/landscapegspg.png';

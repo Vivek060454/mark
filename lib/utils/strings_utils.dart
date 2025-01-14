@@ -9,6 +9,12 @@ class AppString {
   static const pleaseWait = 'Please wait...';
   static const continueText = 'Continue';
 
+  /// splash screen
+  static const oneNetwork = 'ONE NETWORK, ONE WEEK,';
+  static const trueText = 'TRUE ';
+  static const global = 'GLOBAL';
+  static const impact = ' IMPACT.';
+
   /// authentication
   static const loginID = 'Login ID';
   static const password = 'Password';
