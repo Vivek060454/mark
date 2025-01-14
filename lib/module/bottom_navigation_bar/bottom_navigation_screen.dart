@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
+import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
 import 'package:mark_app/module/connect_hub/connect_hub_screen.dart';
 import 'package:mark_app/module/executions/controller/executions_controller.dart';
 import 'package:mark_app/module/executions/screen/executions_screen.dart';
@@ -28,6 +29,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
   final ExecutionsController _executionsController = Get.put(ExecutionsController());
+  final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
 
   @override
   void initState() {

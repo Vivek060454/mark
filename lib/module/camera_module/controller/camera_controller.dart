@@ -1,20 +1,26 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/module/camera_module/widgets/box_widget.dart';
+import 'package:mark_app/module/camera_module/widgets/camera_view_singleton.dart';
 import 'package:pytorch_lite/pytorch_lite.dart';
 
 class CameraControllerX extends GetxController {
   RxBool showHint = false.obs;
-
   late CameraController cameraController;
   var isFlashOn = false.obs;
   var isZooming = 1.0.obs;
   late List<CameraDescription> cameras;
   var isActive = true.obs;
+  var isLowLight = false.obs;
+  var isFrontCamera = false.obs;
+  Offset? focusPosition;
+  RxBool showFocusIndicator = false.obs;
 
   @override
   void onInit() async {
@@ -32,7 +38,9 @@ class CameraControllerX extends GetxController {
     } else {
       cameraController = CameraController(
         backCamera,
-        ResolutionPreset.high,
+        ResolutionPreset.veryHigh,
+        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888,
+        enableAudio: false,
       );
       await cameraController.initialize().then((_) {
         update();
@@ -40,17 +48,25 @@ class CameraControllerX extends GetxController {
     }
   }
 
-  var isFrontCamera = false.obs;
-
   void switchCamera() async {
-    isFrontCamera.value = !isFrontCamera.value;
-    int cameraIndex = isFrontCamera.value ? 1 : 0;
-
-    cameraController = CameraController(
-      cameras[cameraIndex],
-      ResolutionPreset.high,
-    );
-    await cameraController.initialize();
+    try {
+      isFrontCamera.value = !isFrontCamera.value;
+      int cameraIndex = isFrontCamera.value ? 1 : 0;
+      detectedObjects?.clear();
+      cameraController = CameraController(
+        cameras[cameraIndex],
+        ResolutionPreset.veryHigh,
+        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888,
+        enableAudio: false,
+      );
+      await cameraController.initialize();
+      cameraController.startImageStream(onLatestImageAvailable);
+    } catch (e) {
+      showHint.value = false;
+      personDetect.value = false;
+      isLowLight.value = false;
+      boundingBoxes2([]);
+    }
     // isInitialized.value = true;
   }
 
@@ -67,6 +83,56 @@ class CameraControllerX extends GetxController {
   void zoom(double scale) {
     isZooming.value = scale;
     cameraController.setZoomLevel(scale);
+  }
+
+  void onTapFocus(TapUpDetails details) async {
+    try {
+      final offset = details.localPosition;
+
+      final cameraSize = cameraController.value.previewSize;
+      if (cameraSize != null) {
+        final normalizedX = offset.dx / cameraSize.width;
+        final normalizedY = offset.dy / cameraSize.height;
+
+        cameraController.setFocusPoint(
+          Offset(normalizedX, normalizedY),
+        );
+      }
+    } catch (e) {
+      throw Exception("Failed to change onTapFocus: $e");
+    }
+  }
+
+  void showFocus(Offset position) {
+    focusPosition = position;
+    showFocusIndicator.value = true;
+
+    Future.delayed(const Duration(milliseconds: 500), () {
+      showFocusIndicator.value = false;
+    });
+  }
+
+  double calculateBrightness(CameraImage image) {
+    try {
+      final plane = image.planes[0];
+      final pixels = plane.bytes;
+      int totalLuminance = 0;
+
+      for (int i = 0; i < pixels.length; i += 4) {
+        final r = pixels[i];
+        final g = pixels[i + 1];
+        final b = pixels[i + 2];
+
+        final luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b).toInt();
+        totalLuminance += luminance;
+      }
+
+      final avgLuminance = totalLuminance / (image.width * image.height);
+      return avgLuminance / 255; // Normalize brightness to 0-1
+    } catch (e) {
+      isLowLight.value = false;
+      throw Exception("Failed to calculate brightness: $e");
+    }
   }
 
   Future<void> capturePhoto() async {
@@ -88,12 +154,12 @@ class CameraControllerX extends GetxController {
       detectedObject.value = "Detecting...";
       String pathObjectDetectionModel = "assets/ml_model/yolo11n.torchscript";
       String pathObjectDetectionTxt = "assets/ml_model/labels.txt";
-
+      final previewSize = cameraController.value.previewSize;
       objectModel = await PytorchLite.loadObjectDetectionModel(
         pathObjectDetectionModel,
-        80,
-        640,
-        640,
+        80, // length of assets/labels.txt
+        previewSize?.width.toInt() ?? 640,
+        previewSize?.height.toInt() ?? 640,
         labelPath: pathObjectDetectionTxt,
         modelLocation: ModelLocation.asset,
         objectDetectionModelType: ObjectDetectionModelType.yolov8,
@@ -101,6 +167,7 @@ class CameraControllerX extends GetxController {
 
       detectedObject.value = "Model loaded successfully!";
       cameraController.startImageStream(onLatestImageAvailable);
+
       showHint.value = true;
       Timer(const Duration(seconds: 5), () {
         showHint.value = false;
@@ -108,17 +175,12 @@ class CameraControllerX extends GetxController {
       });
     } catch (e, st) {
       showHint.value = false;
+      isLowLight.value = false;
+      personDetect.value = false;
+      boundingBoxes2([]);
       log('Error loading model: $e\n$st');
-
       detectedObject.value = "Failed to load model: $e";
     }
-  }
-
-  /// Start the camera image stream
-  void startImageStream() {
-    cameraController.startImageStream((CameraImage cameraImage) {
-      onLatestImageAvailable(cameraImage);
-    });
   }
 
   /// Stop the camera image stream
@@ -128,11 +190,24 @@ class CameraControllerX extends GetxController {
 
   /// Called whenever a new frame is available from the camera
   void onLatestImageAvailable(CameraImage cameraImage) async {
-    if (!isActive.value) {
-      return;
-    }
+    try {
+      final brightness = calculateBrightness(cameraImage);
+      if (!showHint.value) {
+        // await Future.delayed(Duration(milliseconds: 200));
+        isLowLight.value = brightness < 0.05;
+      }
+      if (!isActive.value) {
+        return;
+      }
 
-    await runObjectDetection(cameraImage);
+      await runObjectDetection(cameraImage);
+    } catch (e, st) {
+      showHint.value = false;
+      personDetect.value = false;
+      isLowLight.value = false;
+      boundingBoxes2([]);
+      log('Error onLatestImageAvailable model: $e\n$st');
+    }
   }
 
   Future<void> runObjectDetection(CameraImage cameraImage) async {
@@ -145,7 +220,7 @@ class CameraControllerX extends GetxController {
       update();
       if (objectModel != null) {
         // Start the stopwatch
-        Stopwatch stopwatch = Stopwatch()..start();
+        // Stopwatch stopwatch = Stopwatch()..start();
 
         List<ResultObjectDetection> data = await objectModel!.getCameraImagePrediction(
           cameraImage,
@@ -155,19 +230,43 @@ class CameraControllerX extends GetxController {
         );
 
         // Stop the stopwatch
-        stopwatch.stop();
+        // stopwatch.stop();
         detectedObjects?.value = data;
         update(detectedObjects);
+        boundingBoxes2(detectedObjects ?? []);
       }
 
       predictingObjectDetection.value = false;
     } catch (e, st) {
+      boundingBoxes2([]);
+
       log('Error run Object Detection : $e\n$st');
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: 'Failed to detect object: $e',
         backgroundColor: Colors.green.withOpacity(0.7),
       );
+    }
+  }
+
+  Widget boundingBoxes2(List<ResultObjectDetection>? results) {
+    try {
+      Size? previewSize = cameraController.value.previewSize;
+
+      CameraViewSingleton.inputImageSize = previewSize ?? const Size(0, 0);
+
+      Size screenSize = MediaQuery.of(Get.context!).size;
+      CameraViewSingleton.screenSize = screenSize;
+      CameraViewSingleton.ratio = cameraController.value.aspectRatio;
+      if (results == null || results.isEmpty) {
+        return const SizedBox();
+      }
+      return Stack(
+        children: results.map((e) => BoxWidget(result: e)).toList(),
+      );
+    } catch (e, st) {
+      print('boundingBoxes2 -- $e $st');
+      return const SizedBox();
     }
   }
 

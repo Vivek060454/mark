@@ -16,7 +16,6 @@ class AppBidding extends Bindings {
     Get.put<NetworkController>(NetworkController());
     Get.put<AuthController>(AuthController());
     Get.put<BottomNavController>(BottomNavController());
-    Get.put<CameraControllerX>(CameraControllerX());
     Get.put<SelectLanguageAndAvatarController>(SelectLanguageAndAvatarController());
   }
 }
