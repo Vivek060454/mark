@@ -1,11 +1,9 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:http/http.dart' as http;
 import 'package:mark_app/helper/network_helper.dart';
 import 'package:mark_app/utils/app_config.dart';
-import 'package:http_parser/http_parser.dart';
 
 import '../../../helper/shared_preference.dart';
 
@@ -58,6 +56,7 @@ class HomeService {
 
   static Future<http.Response> getCommentList({
     required int postId,
+    int page=1
   }) async {
     try {
       var body = {
@@ -68,7 +67,7 @@ class HomeService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall.post(AppConfig.getCommentUrl,
+      final response = await _networkAPICall.post('${AppConfig.getCommentUrl}?page=$page',
           body: body, header: headers);
       return response;
     } catch (e, st) {

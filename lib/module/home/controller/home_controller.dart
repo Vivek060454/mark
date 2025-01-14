@@ -11,11 +11,13 @@ import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/comment_list_model.dart' as data;
 import 'package:mark_app/model/post_like_list_model.dart';
-import 'package:mark_app/model/post_list_model.dart' ;
+import 'package:mark_app/model/post_list_model.dart' as postData ;
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../model/common_model.dart';
+import '../../../model/post_list_model.dart';
+import '../../../model/post_list_model.dart';
 import '../service/home_service.dart';
 enum MediaSource { Image, Video }
 class HomeController extends GetxController {
@@ -30,11 +32,11 @@ class HomeController extends GetxController {
   RxString translatedText = ''.obs;
   var loadingFiles = <bool>[];
 
-  HomeService homeService = HomeService(); // Create an instance of HomeService
+  HomeService homeService = HomeService();
 
   RxBool postHasMoreData = true.obs;
   RxInt postCurrentPage = 1.obs;
-  Rx<PostModel> postModel = PostModel().obs;
+  Rx<postData.PostModel> postModel = postData.PostModel().obs;
   Rx<CommonModel> createPostCommonModel = CommonModel().obs;
 
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
@@ -48,51 +50,87 @@ class HomeController extends GetxController {
 
   final ImagePicker _picker = ImagePicker();
 
-  Future<void> getPostController({int page = 1}) async {
+  Future<void> getPostController({ required int page}) async {
     try {
       isPostLoading.value = true;
-
+      if (page == 1) {
+        postModel.value = postData.PostModel(
+            postData: postData.PostData(data: <postData.PostListData>[]));
+        postHasMoreData.value = true;
+      }
 
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isPostLoading.value = false;
-      } else {
-        final response = await HomeService.getPostService(
-          page: page,
+        return;
+      }
+
+      if (!postHasMoreData.value) {
+        AppSnackBar.showSnackBar(
+          title: 'No more comments available',
+          backgroundColor: AppColors.red,
+          message: 'You have reached the last page.',
         );
-        if (response.statusCode == 200) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("getPostController json:--> $json");
-          if (json['status'] == 'success') {
-            postModel.value = PostModel.fromJson(json);
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
+        isPostLoading.value = false;
+        return;
+      }
+
+      final response = await HomeService.getPostService(page: page);
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        log("getCommentController json:--> $json");
+
+        if (json['status'] == 'success') {
+          var newComments = postData.PostModel.fromJson(json).postData;
+
+          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+            postModel.update((model) {
+
+              model?.postData?.data?.addAll(newComments.data!);
+            });
+
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
+              postHasMoreData.value = false;
+              AppSnackBar.showSnackBar(
+                title: 'No more comments available',
+                backgroundColor: AppColors.red,
+                message: 'You have reached the last page.',
+              );
+            } else {
+              postCurrentPage.value = newComments.currentPage! + 1;
+            }
           } else {
+            postHasMoreData.value = false;
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: 'No comments found',
               backgroundColor: AppColors.red,
-              message: json["message"],
+              message: 'There are no comments for this post.',
             );
           }
-        } else if (response.statusCode == 500) {
-          AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
             backgroundColor: AppColors.red,
             message: json["message"],
           );
-        } else {
-          AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
-            message: response.body,
-          );
         }
+      } else if (response.statusCode == 500) {
+        AppSnackBar.serverErrorSnackBar();
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          backgroundColor: AppColors.red,
+          message: json["message"],
+        );
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
@@ -108,8 +146,8 @@ class HomeController extends GetxController {
   }
 
   Future<void> getCommentController({
-    int page = 1,
     required int postId,
+     required int page,
   }) async {
     try {
       isCommentLoading.value = true;
@@ -122,46 +160,74 @@ class HomeController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isCommentLoading.value = false;
-      } else {
-        final response = await HomeService.getCommentList(postId: postId);
-        if (response.statusCode == 200) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("getCommentController json:--> $json");
-          if (json['status'] == 'success') {
-            var newComments = data.CommentListModel.fromJson(json).data;
+        return;
+      }
 
-            if (newComments?.data != null && newComments!.data!.isNotEmpty) {
-              commentListModel.update((model) {
-                model?.data?.data?.addAll(newComments.data!);
-              });
+      if (!commentHasMoreData.value) {
+        AppSnackBar.showSnackBar(
+          title: 'No more comments available',
+          backgroundColor: AppColors.red,
+          message: 'You have reached the last page.',
+        );
+        isCommentLoading.value = false;
+        return;
+      }
 
-              commentHasMoreData.value = newComments.nextPageUrl != null;
+      final response = await HomeService.getCommentList(postId: postId,page: page);
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        log("getCommentController json:--> $json");
+
+        if (json['status'] == 'success') {
+          var newComments = data.CommentListModel.fromJson(json).data;
+
+          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+            commentListModel.update((model) {
+              model?.data?.data?.addAll(newComments.data!);
+            });
+
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
+              commentHasMoreData.value = false;  // Stop further pagination
+              AppSnackBar.showSnackBar(
+                title: 'No more comments available',
+                backgroundColor: AppColors.red,
+                message: 'You have reached the last page.',
+              );
             } else {
-              commentHasMoreData.value = false;
+              commentCurrentPage.value = newComments.currentPage! + 1;
             }
           } else {
+            commentHasMoreData.value = false;
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: 'No comments found',
               backgroundColor: AppColors.red,
-              message: json["message"],
+              message: 'There are no comments for this post.',
             );
           }
-        } else if (response.statusCode == 500) {
-          AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
             backgroundColor: AppColors.red,
             message: json["message"],
           );
-        } else {
-          AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
-            message: response.body,
-          );
         }
+      } else if (response.statusCode == 500) {
+        AppSnackBar.serverErrorSnackBar();
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          backgroundColor: AppColors.red,
+          message: json["message"],
+        );
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
@@ -176,6 +242,8 @@ class HomeController extends GetxController {
       isCommentLoading.value = false;
     }
   }
+
+
 
   Future<void> getPostLikeListController({
     required int postId,
@@ -257,7 +325,7 @@ class HomeController extends GetxController {
               backgroundColor: AppColors.green,
             );
             isWriteCommentLoading.value= false;
-            getCommentController(postId: postId);
+            getCommentController(postId: postId, page: 1);
             commentText.clear();
           } else {
             AppSnackBar.showSnackBar(

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -32,22 +34,24 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final HomeController homeController = Get.put(HomeController());
   ScrollController _scrollController = ScrollController();
-
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(() {
       if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
-        if (homeController.commentHasMoreData.value && !homeController.isPostLoading.value) {
-          homeController.getPostController(page: ++homeController.postCurrentPage.value);
+        if (homeController.postHasMoreData.value && !homeController.isPostLoading.value) {
+          homeController.getPostController(page: homeController.commentCurrentPage.value,);
         }
       }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+
   }
 
+
+
   apiCall() async {
-    await homeController.getPostController();
+    await homeController.getPostController(page: 1);
   }
   void _showCreatePostBottomSheet(BuildContext context) {
     showModalBottomSheet(
@@ -78,9 +82,11 @@ class _HomeScreenState extends State<HomeScreen> {
       //   title: "Home Screen",
       //
       // ),
-      body: Obx(() => homeController.isPostLoading.value
-          ? loadingWidget()
-          : (homeController.postModel.value.data?.data ?? []).isEmpty
+      body: Obx(() =>
+      // homeController.isPostLoading.value
+      //     ? loadingWidget()
+      //     :
+      (homeController.postModel.value.postData?.data ?? []).isEmpty
               ? Center(
                   child: AppText(
                     text: 'No Data Found...',
@@ -97,8 +103,14 @@ class _HomeScreenState extends State<HomeScreen> {
               : Padding(
                   padding: const EdgeInsets.only(bottom: 55),
                   child: CustomListView<PostListData>(
+                      fetchMore: homeController.postHasMoreData.value,
+                      controller: _scrollController,
+                      loader: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+
                       listOfData:
-                          homeController.postModel.value.data?.data ?? [],
+                          homeController.postModel.value.postData?.data ?? [],
                       itemBuilder: (context, post, index) {
                         RxBool isLiked = (post.isLikesByAuthUser == 1).obs;
                         RxInt likesCount = (post.likes ?? 0).obs;
@@ -264,17 +276,14 @@ class _CommentWidgetState extends State<CommentWidget> {
     super.initState();
     _scrollController.addListener(() {
       if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
-        if (homeController.commentHasMoreData.value && !homeController.isPostLoading.value) {
-          homeController.getCommentController(page: ++homeController.postCurrentPage.value, postId: widget.postId);
+        if (homeController.commentHasMoreData.value && !homeController.isCommentLoading.value) {
+          homeController.getCommentController(page: homeController.commentCurrentPage.value, postId: widget.postId);
         }
       }
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
   }
 
-  apiCall() async {
-    await homeController.getPostController();
-  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -303,9 +312,11 @@ class _CommentWidgetState extends State<CommentWidget> {
               fontWeight: FontWeight.w700,
             )),
             Obx(
-              () => homeController.isCommentLoading.value
-                  ? loadingWidget()
-                  : (homeController.commentListModel.value.data?.data ?? [])
+              () =>
+              // homeController.isCommentLoading.value
+              //     ? loadingWidget()
+              //     :
+              (homeController.commentListModel.value.data?.data ?? [])
                           .isEmpty
                       ? Center(
                           child: AppText(

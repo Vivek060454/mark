@@ -11,39 +11,39 @@ String postModelToJson(PostModel data) => json.encode(data.toJson());
 class PostModel {
   String? status;
   String? message;
-  Data? data;
+  PostData? postData;
 
   PostModel({
     this.status,
     this.message,
-    this.data,
+    this.postData,
   });
 
   PostModel copyWith({
     String? status,
     String? message,
-    Data? data,
+    PostData? data,
   }) =>
       PostModel(
         status: status ?? this.status,
         message: message ?? this.message,
-        data: data ?? this.data,
+        postData: data ?? this.postData,
       );
 
   factory PostModel.fromJson(Map<String, dynamic> json) => PostModel(
     status: json["status"],
     message: json["message"],
-    data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    postData: json["data"] == null ? null : PostData.fromJson(json["data"]),
   );
 
   Map<String, dynamic> toJson() => {
     "status": status,
     "message": message,
-    "data": data?.toJson(),
+    "data": postData?.toJson(),
   };
 }
 
-class Data {
+class PostData {
   int? currentPage;
   List<PostListData>? data;
   String? firstPageUrl;
@@ -58,7 +58,7 @@ class Data {
   int? to;
   int? total;
 
-  Data({
+  PostData({
     this.currentPage,
     this.data,
     this.firstPageUrl,
@@ -74,7 +74,7 @@ class Data {
     this.total,
   });
 
-  Data copyWith({
+  PostData copyWith({
     int? currentPage,
     List<PostListData>? data,
     String? firstPageUrl,
@@ -89,7 +89,7 @@ class Data {
     int? to,
     int? total,
   }) =>
-      Data(
+      PostData(
         currentPage: currentPage ?? this.currentPage,
         data: data ?? this.data,
         firstPageUrl: firstPageUrl ?? this.firstPageUrl,
@@ -105,7 +105,7 @@ class Data {
         total: total ?? this.total,
       );
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
+  factory PostData.fromJson(Map<String, dynamic> json) => PostData(
     currentPage: json["current_page"],
     data: json["data"] == null ? [] : List<PostListData>.from(json["data"]!.map((x) => PostListData.fromJson(x))),
     firstPageUrl: json["first_page_url"],
