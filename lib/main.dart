@@ -34,7 +34,6 @@ class MarkApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         initialBinding: AppBidding(),
         theme: ThemeData(
-          // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: false,
           fontFamily: AppString.fontFamilyName,
         ),
