@@ -144,7 +144,7 @@ class PostListData {
   int? id;
   int? userId;
   String? caption;
-  String? media;
+  List<String>? media;
   dynamic linkPreview;
   int? mediaType;
   int? likes;
@@ -155,6 +155,7 @@ class PostListData {
   dynamic deletedAt;
   DateTime? createdAt;
   DateTime? updatedAt;
+  String? mediaDecoded;
   int? isLikesByAuthUser;
   int? isCommentByAuthUser;
   List<Comment>? comment;
@@ -177,6 +178,7 @@ class PostListData {
     this.deletedAt,
     this.createdAt,
     this.updatedAt,
+    this.mediaDecoded,
     this.isLikesByAuthUser,
     this.isCommentByAuthUser,
     this.comment,
@@ -189,7 +191,7 @@ class PostListData {
     int? id,
     int? userId,
     String? caption,
-    String? media,
+    List<String>? media,
     dynamic linkPreview,
     int? mediaType,
     int? likes,
@@ -200,6 +202,7 @@ class PostListData {
     dynamic deletedAt,
     DateTime? createdAt,
     DateTime? updatedAt,
+    String? mediaDecoded,
     int? isLikesByAuthUser,
     int? isCommentByAuthUser,
     List<Comment>? comment,
@@ -222,6 +225,7 @@ class PostListData {
         deletedAt: deletedAt ?? this.deletedAt,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
+        mediaDecoded: mediaDecoded ?? this.mediaDecoded,
         isLikesByAuthUser: isLikesByAuthUser ?? this.isLikesByAuthUser,
         isCommentByAuthUser: isCommentByAuthUser ?? this.isCommentByAuthUser,
         comment: comment ?? this.comment,
@@ -234,7 +238,7 @@ class PostListData {
     id: json["id"],
     userId: json["user_id"],
     caption: json["caption"],
-    media: json["media"],
+    media: json["media"] == null ? [] : List<String>.from(json["media"]!.map((x) => x)),
     linkPreview: json["link_preview"],
     mediaType: json["media_type"],
     likes: json["likes"],
@@ -245,6 +249,7 @@ class PostListData {
     deletedAt: json["deleted_at"],
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    mediaDecoded: json["media_decoded"],
     isLikesByAuthUser: json["is_likes_by_auth_user"],
     isCommentByAuthUser: json["is_comment_by_auth_user"],
     comment: json["comment"] == null ? [] : List<Comment>.from(json["comment"]!.map((x) => Comment.fromJson(x))),
@@ -257,7 +262,7 @@ class PostListData {
     "id": id,
     "user_id": userId,
     "caption": caption,
-    "media": media,
+    "media": media == null ? [] : List<dynamic>.from(media!.map((x) => x)),
     "link_preview": linkPreview,
     "media_type": mediaType,
     "likes": likes,
@@ -268,6 +273,7 @@ class PostListData {
     "deleted_at": deletedAt,
     "created_at": createdAt?.toIso8601String(),
     "updated_at": updatedAt?.toIso8601String(),
+    "media_decoded": mediaDecoded,
     "is_likes_by_auth_user": isLikesByAuthUser,
     "is_comment_by_auth_user": isCommentByAuthUser,
     "comment": comment == null ? [] : List<dynamic>.from(comment!.map((x) => x.toJson())),

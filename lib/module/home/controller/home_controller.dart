@@ -1,42 +1,65 @@
 import 'dart:convert';
 import 'dart:developer';
-
-import 'package:flutter/cupertino.dart';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
-import 'package:mark_app/helper/argument_helper_model.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
-import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/comment_list_model.dart' as data;
-import 'package:mark_app/model/login_model.dart';
 import 'package:mark_app/model/post_like_list_model.dart';
-import 'package:mark_app/model/post_list_model.dart';
+import 'package:mark_app/model/post_list_model.dart' ;
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:video_player/video_player.dart';
 
+import '../../../model/common_model.dart';
 import '../service/home_service.dart';
-
+enum MediaSource { Image, Video }
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
   RxBool isCommentLoading = false.obs;
-  RxBool isPostLikeLoading = false.obs;
+  RxBool isWriteCommentLoading = false.obs;
 
+  RxBool isPostLikeLoading = false.obs;
   RxInt commentCurrentPage = 1.obs;
   RxBool commentHasMoreData = true.obs;
+  RxBool isTranslated = false.obs;
+  RxString translatedText = ''.obs;
+  var loadingFiles = <bool>[];
+
+  HomeService homeService = HomeService(); // Create an instance of HomeService
+
+  RxBool postHasMoreData = true.obs;
+  RxInt postCurrentPage = 1.obs;
   Rx<PostModel> postModel = PostModel().obs;
+  Rx<CommonModel> createPostCommonModel = CommonModel().obs;
+
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
   Rx<PostLikeListModel> postLikeListModel = PostLikeListModel().obs;
 
   TextEditingController commentText = TextEditingController();
+  TextEditingController caption = TextEditingController();
+
+  var isLoadingPost = false.obs;
+  var mediaFiles = <XFile>[];
+
+  final ImagePicker _picker = ImagePicker();
 
   Future<void> getPostController({int page = 1}) async {
     try {
       isPostLoading.value = true;
+
+
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isPostLoading.value = false;
       } else {
-        final response = await HomeService.getPostService(page: page,);
+        final response = await HomeService.getPostService(
+          page: page,
+        );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getPostController json:--> $json");
@@ -91,7 +114,8 @@ class HomeController extends GetxController {
     try {
       isCommentLoading.value = true;
       if (page == 1) {
-        commentListModel.value = data.CommentListModel(data: data.Data(data:<data.CommentListData> []  ));
+        commentListModel.value = data.CommentListModel(
+            data: data.Data(data: <data.CommentListData>[]));
         commentHasMoreData.value = true;
       }
 
@@ -121,7 +145,6 @@ class HomeController extends GetxController {
               backgroundColor: AppColors.red,
               message: json["message"],
             );
-
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
@@ -215,8 +238,12 @@ class HomeController extends GetxController {
     required int postId,
   }) async {
     try {
+
+      isWriteCommentLoading.value= true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
+        isWriteCommentLoading.value= false;
+
       } else {
         final response = await HomeService.writeComment(
             text: commentText.value.text, postId: postId);
@@ -229,6 +256,8 @@ class HomeController extends GetxController {
               message: json["message"],
               backgroundColor: AppColors.green,
             );
+            isWriteCommentLoading.value= false;
+            getCommentController(postId: postId);
             commentText.clear();
           } else {
             AppSnackBar.showSnackBar(
@@ -236,6 +265,8 @@ class HomeController extends GetxController {
               backgroundColor: AppColors.red,
               message: json["message"],
             );
+            isWriteCommentLoading.value= false;
+
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
@@ -262,11 +293,17 @@ class HomeController extends GetxController {
         title: 'Error',
         message: e.toString(),
         backgroundColor: AppColors.red,
-      );
-      log("writeCommentController e:- $e st:- $st");
-    } finally {}
-  }
 
+      );
+      isWriteCommentLoading.value= false;
+
+      log("writeCommentController e:- $e st:- $st");
+    } finally {
+      isWriteCommentLoading.value= false;
+
+
+    }
+  }
 
   Future<void> likePostController({
     required int postId,
@@ -317,8 +354,7 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.red,
       );
       log("getPostListController e:- $e st:- $st");
-    } finally {
-    }
+    } finally {}
   }
 
   Future<void> disLikePostController({
@@ -370,8 +406,7 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.red,
       );
       log("disLikePostController e:- $e st:- $st");
-    } finally {
-    }
+    } finally {}
   }
 
   Future<void> likeCommentController({
@@ -381,7 +416,8 @@ class HomeController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response = await HomeService.commentLikePost(commentId: commentId);
+        final response =
+            await HomeService.commentLikePost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("likeCommentController json:--> $json");
@@ -423,8 +459,7 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.red,
       );
       log("likeCommentController e:- $e st:- $st");
-    } finally {
-    }
+    } finally {}
   }
 
   Future<void> disLikeCommentController({
@@ -434,7 +469,8 @@ class HomeController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response = await HomeService.commentDisLikePost(commentId: commentId);
+        final response =
+            await HomeService.commentDisLikePost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("disLikeCommentController json:--> $json");
@@ -452,16 +488,19 @@ class HomeController extends GetxController {
               message: json["message"],
             );
           }
-        } else if (response.statusCode == 500) {
+        }
+        else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             backgroundColor: AppColors.red,
             message: json["message"],
           );
-        } else {
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             backgroundColor: AppColors.red,
@@ -476,9 +515,191 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.red,
       );
       log("disLikeCommentController e:- $e st:- $st");
-    } finally {
+    } finally {}
+  }
+
+  Future<void> pickMedia() async {
+    try {
+      final PermissionStatus storagePermission =
+      await Permission.storage.status;
+      final PermissionStatus cameraPermission = await Permission.camera.status;
+
+      // Check if permissions are granted
+      if (storagePermission.isDenied || cameraPermission.isDenied) {
+        final Map<Permission, PermissionStatus> statuses = await [
+          Permission.storage,
+          Permission.camera,
+        ].request();
+
+        if (statuses[Permission.storage] != PermissionStatus.granted ||
+            statuses[Permission.camera] != PermissionStatus.granted) {
+          Get.snackbar(
+            'Permission Denied',
+            'Storage and Camera permissions are required to pick media.',
+          );
+          return;
+        }
+      }
+
+      final MediaSource? selectedSource = await _showMediaSourceDialog();
+
+      if (selectedSource == null) return;
+
+      XFile? pickedFile;
+      if (selectedSource == MediaSource.Image) {
+        pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+      } else if (selectedSource == MediaSource.Video) {
+        pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
+      }
+
+      if (pickedFile != null) {
+        final file = File(pickedFile.path);
+        final fileSize = await file.length();
+
+        // For video files, check the size
+        if (pickedFile.path.endsWith('.mp4') ||
+            pickedFile.path.endsWith('.mkv') ||
+            pickedFile.path.endsWith('.webm')) {
+          if (fileSize > 20 * 1024 * 1024) {
+            Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
+            return;
+          }
+        }
+
+        loadingFiles.add(true);
+        mediaFiles.add(pickedFile);
+
+        await Future.delayed(Duration(seconds: 2));
+
+        loadingFiles[mediaFiles.length - 1] = false;
+        update();
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to pick media. Please try again.');
     }
   }
 
 
+  Future<MediaSource?> _showMediaSourceDialog() async {
+    return await showDialog<MediaSource>(
+      context: Get.context!,
+      builder: (context) => AlertDialog(
+        title: Text('Select Media Type'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: Text('Image'),
+              onTap: () => Navigator.of(context).pop(MediaSource.Image),
+            ),
+            ListTile(
+              title: Text('Video'),
+              onTap: () => Navigator.of(context).pop(MediaSource.Video),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+
+
+  Future<void> postContentController() async {
+    if (caption.text.isEmpty && mediaFiles.isEmpty) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'Please add a caption or media to post.',
+        backgroundColor: AppColors.red,
+      );
+      return;
+    }
+
+    try {
+      isLoadingPost.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isLoadingPost.value = false;
+        return;
+      }
+
+      final response = await HomeService.createPost(
+        caption: caption.text,
+        mediaFiles: mediaFiles,
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        log("postContentController json:--> $json");
+
+        if (json['status'] == 'success') {
+          AppSnackBar.showSnackBar(
+            title: 'Success',
+            message: json["message"],
+            backgroundColor: AppColors.green,
+          );
+          clearFields();
+          Get.back();
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+            backgroundColor: AppColors.red,
+          );
+        }
+      }  else if (response.statusCode == 500) {
+        AppSnackBar.serverErrorSnackBar();
+      }
+      else if (response.statusCode == 401 || response.statusCode == 408) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          backgroundColor: AppColors.red,
+          message: json["message"],
+        );
+      }
+      else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'Something went wrong. Please try again.',
+        backgroundColor: AppColors.red,
+      );
+      log("postContentController error: $e $st");
+    } finally {
+      isLoadingPost.value = false;
+    }
+  }
+
+
+  Future<void> translateComment(String comment) async {
+
+    try {
+      translatedText.value = await homeService.translateText(comment, 'en');
+      isTranslated.value = true;
+    } catch (e) {
+      translatedText.value = 'Translation failed';
+      isTranslated.value = false;
+    }
+  }
+  void toggleTranslation() {
+    isTranslated.value = !isTranslated.value;
+  }
+
+  void clearFields() {
+    caption.clear();
+    mediaFiles.clear();
+  }
+
+  void removeMedia(int index) {
+    mediaFiles.removeAt(index);
+    update();
+  }
 }

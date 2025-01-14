@@ -22,6 +22,7 @@ class AppConfig {
   static const String disLikePostUrl = "api/dislikepost";
   static const String commentLikeUrl = "api/likeComment";
   static const String commentDisLikeUrl = "api/dislikeComment";
+  static const String createPostUrl = "api/createPost";
 
 
 

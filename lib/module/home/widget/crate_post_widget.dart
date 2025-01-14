@@ -1,0 +1,143 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+import '../../../widgets/custom_textfield.dart';
+import '../controller/home_controller.dart';
+
+class CreatePostBottomSheet extends StatelessWidget {
+  final HomeController homeController = Get.put(HomeController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(
+        left: 16,
+        right: 16,
+        top: 16,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+      ),
+      child: Obx(
+            () => SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Create Post',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              CustomTextField(
+                maxLine: 3,
+                contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                hintText: 'Caption',
+                controller: homeController.caption,
+              ),
+
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: homeController.pickMedia,
+                    icon: const Icon(Icons.image),
+                    label: const Text('Add Media'),
+                  ),
+                  const SizedBox(width: 16),
+                  if (homeController.isLoadingPost.value)
+                    const CircularProgressIndicator(),
+                ],
+              ),
+              const SizedBox(height: 16),
+              if (homeController.mediaFiles.isNotEmpty)
+                SizedBox(
+                  height: 100,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: homeController.mediaFiles.length,
+                    itemBuilder: (context, index) {
+                      final mediaFile = homeController.mediaFiles[index];
+                      final filePath = mediaFile.path;
+                      final fileExtension = filePath.split('.').last.toLowerCase();
+
+                      // Check if the media is still loading
+                      bool isLoading = homeController.loadingFiles[index];
+
+                      return Stack(
+                        children: [
+                          if (isLoading)
+                            Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          if (!isLoading)
+                          // Check if the file is an image
+                            if (fileExtension == 'png' ||
+                                fileExtension == 'jpg' ||
+                                fileExtension == 'jpeg' ||
+                                fileExtension == 'svg')
+                              Image.file(
+                                File(filePath),
+                                fit: BoxFit.cover,
+                                width: 100,
+                                height: 100,
+                              )
+                            // Check if the file is a video
+                            else if (fileExtension == 'mp4' ||
+                                fileExtension == 'mkv' ||
+                                fileExtension == 'webm')
+                              Container(
+                                width: 100,
+                                height: 100,
+                                color: Colors.grey,
+                                child: const Center(
+                                  child: Icon(Icons.video_library, color: Colors.white),
+                                ),
+                              )
+                            // Check if the file is an audio file
+                            else if (fileExtension == 'mp3' ||
+                                  fileExtension == 'wav' ||
+                                  fileExtension == 'aac')
+                                Container(
+                                  width: 100,
+                                  height: 100,
+                                  color: Colors.grey,
+                                  child: const Center(
+                                    child: Icon(Icons.headset, color: Colors.white),
+                                  ),
+                                )
+                              else
+                                Container(), // For other unknown file types
+                          Positioned(
+                            top: 4,
+                            right: 4,
+                            child: InkWell(
+                              onTap: () => homeController.removeMedia(index),
+                              child: const Icon(
+                                Icons.close,
+                                color: Colors.red,
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: homeController.isLoadingPost.value
+                    ? null
+                    : homeController.postContentController,
+                child: const Text('Post'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

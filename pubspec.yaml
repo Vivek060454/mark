@@ -54,6 +54,13 @@ dependencies:
   pytorch_lite: ^4.3.2
   flutter_image_compress: ^2.4.0
   flutter_svg: ^2.0.17
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  http_parser: ^4.0.2
+  carousel_slider: ^5.0.0
+  video_player: ^2.9.2
+  readmore: ^3.0.0
+  file_picker: ^8.1.7
 
 dev_dependencies:
   flutter_test:
