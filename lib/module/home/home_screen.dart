@@ -70,7 +70,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final double _maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
-
       appBar: AppBar(
         title: const Text('Home Screen'),
         actions: [
@@ -91,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-               AppColors.primaryColor,
+                  AppColors.primaryColor,
                   AppColors.lightOrangeColor,
                   AppColors.darkOrangeColor,
                   AppColors.dashboardColor
@@ -99,34 +98,32 @@ class _HomeScreenState extends State<HomeScreen> {
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
               ),
+            ),
           ),
-          ),
-
           Positioned(
-
               top: 0,
               left: 0,
               right: 0,
               child: Container(
                 padding: EdgeInsets.all(16),
                 height: MediaQuery.of(context).size.height * 0.4,
-                width: MediaQuery.of(context).size.width ,
+                width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.only(bottomLeft: Radius.circular(32),bottomRight: Radius.circular(32))
-                ),
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(32),
+                        bottomRight: Radius.circular(32))),
                 child: Column(
                   children: [
                     Container(
                       height: MediaQuery.of(context).size.height * 0.24,
-                      width:MediaQuery.of(context).size.width ,
+                      width: MediaQuery.of(context).size.width,
                       decoration: BoxDecoration(
-                        color: AppColors.darkOrangeColor,
-                        borderRadius: BorderRadius.circular(20)
-                      ),
+                          color: AppColors.darkOrangeColor,
+                          borderRadius: BorderRadius.circular(20)),
                     ),
                     SizedBox(
-                      height:MediaQuery.of(context).size.height * 0.025 ,
+                      height: MediaQuery.of(context).size.height * 0.025,
                     ),
                     HomeSummaryDetail()
                   ],
@@ -159,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 });
               },
               child: Obx(
-                    () => AnimatedContainer(
+                () => AnimatedContainer(
                     padding: EdgeInsets.all(16),
                     duration: Duration(milliseconds: 300),
                     height: homeController.currentHeight.value,
@@ -167,7 +164,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: AppColors.white,
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(32),
-
                       ),
                     ),
                     child: Column(
@@ -214,72 +210,76 @@ class _HomeScreenState extends State<HomeScreen> {
                           height: 8.dp,
                         ),
                         Obx(() =>
-                        // homeController.isPostLoading.value
-                        //     ? loadingWidget()
-                        //     :
-                        (homeController.postModel.value.postData?.data ??
-                            [])
-                            .isEmpty
-                            ? Center(
-                          child: AppText(
-                            text: 'No Data Found...',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 17.dp,
-                            textAlign: TextAlign.center,
-                            letterSpacing: 0.5,
-                          ),
-                        )
-
-
-                            : Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(bottom: 55),
-                            child: CustomListView<PostListData>(
-                                padding: EdgeInsets.symmetric(horizontal: 2),
-                                fetchMore: homeController
-                                    .postHasMoreData.value,
-                                controller: _scrollController,
-                                loader: const Center(
-                                  child: CircularProgressIndicator(),
-                                ),
-                                listOfData: homeController.postModel
-                                    .value.postData?.data ??
-                                    [],
-                                itemBuilder: (context, post, index) {
-                                  RxBool isLiked =
-                                      (post.isLikesByAuthUser == 1).obs;
-                                  RxInt likesCount =
-                                      (post.likes ?? 0).obs;
-                                  return PostCard(
-                                    post: post,
-                                    isLiked: isLiked,
-                                    likesCount: likesCount,
-                                    onLike: (postId) {
-                                      homeController.likePostController(
-                                          postId: postId);
-                                    },
-                                    onDislike: (postId) {
-                                      homeController
-                                          .disLikePostController(
-                                          postId: postId);
-                                    },
-                                    onComments: (postId) {
-                                      homeController
-                                          .getCommentController(
-                                          page: 1, postId: postId);
-                                      _buildBottomCommentSheet(postId);
-                                    },
-                                    onShares: (postId) {},
-                                    onLikesList: (postId) {
-                                      homeController
-                                          .getPostLikeListController(
-                                          postId: postId);
-                                      _buildBottomLikeSheet(postId);
-                                    },
-                                  );
-                                }),
-                          ),
-                        )),
+                            // homeController.isPostLoading.value
+                            //     ? loadingWidget()
+                            //     :
+                            (homeController.postModel.value.postData?.data ??
+                                        [])
+                                    .isEmpty
+                                ? Center(
+                                    child: AppText(
+                                      text: 'No Data Found...',
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 17.dp,
+                                      textAlign: TextAlign.center,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  )
+                                : Expanded(
+                                    child: Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 55),
+                                      child: CustomListView<PostListData>(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 2),
+                                          fetchMore: homeController
+                                              .postHasMoreData.value,
+                                          controller: _scrollController,
+                                          loader: const Center(
+                                            child: CircularProgressIndicator(),
+                                          ),
+                                          listOfData: homeController.postModel
+                                                  .value.postData?.data ??
+                                              [],
+                                          itemBuilder: (context, post, index) {
+                                            RxBool isLiked =
+                                                (post.isLikesByAuthUser == 1)
+                                                    .obs;
+                                            RxInt likesCount =
+                                                (post.likes ?? 0).obs;
+                                            return PostCard(
+                                              post: post,
+                                              isLiked: isLiked,
+                                              likesCount: likesCount,
+                                              onLike: (postId) {
+                                                homeController
+                                                    .likePostController(
+                                                        postId: postId);
+                                              },
+                                              onDislike: (postId) {
+                                                homeController
+                                                    .disLikePostController(
+                                                        postId: postId);
+                                              },
+                                              onComments: (postId) {
+                                                homeController
+                                                    .getCommentController(
+                                                        page: 1,
+                                                        postId: postId);
+                                                _buildBottomCommentSheet(
+                                                    postId);
+                                              },
+                                              onShares: (postId) {},
+                                              onLikesList: (postId) {
+                                                homeController
+                                                    .getPostLikeListController(
+                                                        postId: postId);
+                                                _buildBottomLikeSheet(postId);
+                                              },
+                                            );
+                                          }),
+                                    ),
+                                  )),
                       ],
                     )),
               ),
@@ -399,8 +399,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-
-
 class HomeSummaryDetail extends StatefulWidget {
   const HomeSummaryDetail({super.key});
 
@@ -408,7 +406,8 @@ class HomeSummaryDetail extends StatefulWidget {
   _HomeSummaryDetailState createState() => _HomeSummaryDetailState();
 }
 
-class _HomeSummaryDetailState extends State<HomeSummaryDetail> with SingleTickerProviderStateMixin {
+class _HomeSummaryDetailState extends State<HomeSummaryDetail>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _gradientAnimation;
 
@@ -439,9 +438,8 @@ class _HomeSummaryDetailState extends State<HomeSummaryDetail> with SingleTicker
             borderRadius: BorderRadius.circular(20),
           ),
           child: CustomPaint(
-            painter: BorderPainter(_gradientAnimation.value),
-            child:DataHomeWidget()
-          ),
+              painter: BorderPainter(_gradientAnimation.value),
+              child: DataHomeWidget()),
         );
       },
     );
@@ -465,36 +463,46 @@ class DataHomeWidget extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween, // Center the row horizontally
-           children: [
-            _buildIconWithData('Active Users','255', IconsAsset.usersTeam),
-          _buildIconWithData('Total Execution','265',IconsAsset.totalExecution),
-          _buildIconWithData('Active Teams','255',IconsAsset.activeTeam),
-
-
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Center the row horizontally
+          children: [
+            _buildIconWithData('Active Users', '255', IconsAsset.usersTeam),
+            _buildIconWithData(
+                'Total Execution', '265', IconsAsset.totalExecution),
+            _buildIconWithData('Active Teams', '255', IconsAsset.activeTeam),
           ],
         ),
       ),
     );
   }
 
-  Padding _buildIconWithData(String title,String data,String icon) {
+  Padding _buildIconWithData(String title, String data, String icon) {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(
-
-            children: [
-               IconWidget(image:icon),
-              SizedBox(height: 2.dp,),
-              AppText(text: title,fontSize: 10.dp,fontWeight: FontWeight.w400,color: AppColors.blackTextColor,),
-
-              AppText(text: data,fontSize: 18.dp,fontWeight: FontWeight.w400,color: AppColors.blackTextColor,),
-
-            ],
+        children: [
+          IconWidget(image: icon),
+          SizedBox(
+            height: 2.dp,
           ),
+          AppText(
+            text: title,
+            fontSize: 10.dp,
+            fontWeight: FontWeight.w400,
+            color: AppColors.blackTextColor,
+          ),
+          AppText(
+            text: data,
+            fontSize: 18.dp,
+            fontWeight: FontWeight.w400,
+            color: AppColors.blackTextColor,
+          ),
+        ],
+      ),
     );
   }
 }
+
 class BorderPainter extends CustomPainter {
   final double progress;
 
@@ -530,7 +538,7 @@ class BorderPainter extends CustomPainter {
       2, // Adjust for border width
       2,
       size.width - 4,
-      size.height -4,
+      size.height - 4,
     );
 
     final RRect roundedRect = RRect.fromRectAndRadius(
@@ -544,5 +552,3 @@ class BorderPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }
-
-
