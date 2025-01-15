@@ -40,7 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _scrollController.addListener(() {
       if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
         if (homeController.postHasMoreData.value && !homeController.isPostLoading.value) {
-          homeController.getPostController(page: homeController.commentCurrentPage.value,);
+          homeController.getPostController(page: homeController.postCurrentPage.value,);
         }
       }
     });

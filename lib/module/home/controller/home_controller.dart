@@ -53,6 +53,7 @@ class HomeController extends GetxController {
   Future<void> getPostController({ required int page}) async {
     try {
       isPostLoading.value = true;
+      log('message///$page');
       if (page == 1) {
         postModel.value = postData.PostModel(
             postData: postData.PostData(data: <postData.PostListData>[]));
