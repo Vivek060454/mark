@@ -7,13 +7,23 @@ import 'package:mark_app/utils/app_binding.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
+  await _requestStoragePermission();
   runApp(const MarkApp());
 }
+Future<void> _requestStoragePermission() async {
+  final status = await Permission.storage.request();
 
+  if (status.isGranted) {
+  } else if (status.isDenied) {
+  } else if (status.isPermanentlyDenied) {
+    openAppSettings();
+  }
+}
 class MarkApp extends StatelessWidget {
   const MarkApp({super.key});
 
