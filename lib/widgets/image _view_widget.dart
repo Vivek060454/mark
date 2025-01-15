@@ -1,11 +1,11 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
-import 'network_cache_image_widget.dart';
 import 'package:http/http.dart' as http;
+
+import 'network_cache_image_widget.dart';
 
 class ImageView extends StatefulWidget {
   const ImageView({
@@ -22,7 +22,7 @@ class ImageView extends StatefulWidget {
 }
 
 class _ImageViewState extends State<ImageView> {
-  late VideoPlayerController? _videoController;
+  VideoPlayerController? _videoController;
   bool isVideoInitialized = false;
 
   @override
@@ -37,6 +37,7 @@ class _ImageViewState extends State<ImageView> {
     if (isVideo) {
       // Check if the video is already downloaded
       _initializeVideo(trimmedUrl);
+      print('URL is a recognized video format: $trimmedUrl');
     } else {
       print('URL is not a recognized video format: $trimmedUrl');
     }
@@ -95,7 +96,7 @@ class _ImageViewState extends State<ImageView> {
             height: size.height,
             width: size.width,
             child: isImage
-                ?  squareNetworkCacheImgWidget(
+                ? squareNetworkCacheImgWidget(
               imageUrl: widget.image,
               height: 290.dp,
               width: MediaQuery.of(context).size.width,
@@ -158,8 +159,6 @@ class _ImageViewState extends State<ImageView> {
     );
   }
 }
-
-
 
 class FileStorageHelper {
   // Method to save image or video locally
