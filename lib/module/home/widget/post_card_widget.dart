@@ -41,26 +41,44 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.symmetric(horizontal: 11,vertical: 11),
+      margin:const EdgeInsets.symmetric(vertical: 11),
       width: MediaQuery.of(context).size.width,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        color: AppColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.boxShadeGreyColor,
+            spreadRadius: 1,
+            blurRadius: 1,
+            offset: Offset(0, 1),
+          ),
+          BoxShadow(
+            color:  AppColors.boxShadeGreyColor,
+            spreadRadius: 1,
+            blurRadius: 2,
+            offset: Offset(0, -1),
+          ),
+          BoxShadow(
+            color:  AppColors.boxShadeGreyColor,
+            spreadRadius: 1,
+            blurRadius: 2,
+            offset: Offset(1, 0),
+          ),
+          BoxShadow(
+            color:  AppColors.boxShadeGreyColor,
+            spreadRadius: 1,
+            blurRadius: 2,
+            offset: Offset(-1, 0),
+          ),
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeader(context),
-           SizedBox(height: 5.dp),
-          if (post.caption != null)
-            ReadMoreText(
-              post.caption!,
-              trimMode: TrimMode.Line,
-              trimLines: 2,
-              colorClickableText: Colors.pink,
-              trimCollapsedText: 'Show more',
-              trimExpandedText: 'Show less',
-              moreStyle: TextStyle(
-                  fontSize: 14.dp,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.grey),
-            ),
+
 
           // ReadMoreText(
           //   text: post.caption!,
@@ -87,8 +105,37 @@ class PostCard extends StatelessWidget {
           //   height: 290.dp,
           //   width: MediaQuery.of(context).size.width,
           // ),
+          SizedBox(height: 8.dp),
+          if (post.caption != null)
+            ReadMoreText(
+              post.caption!,
+              trimMode: TrimMode.Line,
+              trimLines: 2,
+              postDataTextStyle: TextStyle(
+                  fontSize: 14.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.blackTextColor
+              ),
+              preDataTextStyle:TextStyle(
+                  fontSize: 14.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.blackTextColor
+              ) ,
+              colorClickableText: Colors.pink,
+              trimCollapsedText: 'Show more',
+              trimExpandedText: 'Show less',
+              moreStyle: TextStyle(
+                  fontSize: 11.dp,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.blue),
+              lessStyle: TextStyle(
+                  fontSize: 11.dp,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.blue),
+            ),
            SizedBox(height: 8.dp),
           _buildActions(context),
+
         ],
       ),
     );
@@ -102,8 +149,8 @@ class PostCard extends StatelessWidget {
           children: [
             roundNetworkCacheImgWidget(
               imageUrl: post.postUserProfileImage ?? '',
-              height: 29.dp,
-              width: 29.dp,
+              height: 30.dp,
+              width: 30.dp,
               fit: BoxFit.contain,
             ),
              SizedBox(width: 15.dp),
@@ -117,9 +164,23 @@ class PostCard extends StatelessWidget {
             ),
           ],
         ),
-        IconWidget(
-          image: IconsAsset.moreHorizontal,
-          height: 16.dp,
+        Row(
+          children: [
+            IconWidget(
+              borderRadius:90,
+              padding: EdgeInsets.all(8),
+              backgroundColor: AppColors.primaryColor,
+              image: IconsAsset.pin,
+              height: 16.dp,
+            ),
+            SizedBox(
+              width: 11.dp,
+            ),
+            IconWidget(
+              image: IconsAsset.more,
+              height: 16.dp,
+            ),
+          ],
         ),
       ],
     );
@@ -130,6 +191,9 @@ class PostCard extends StatelessWidget {
       children: [
         Obx(
           () => ActionIconInPost(
+            height: 19.dp,
+            width: 19.dp,
+            favoriteIcon:isLiked.value? true:false,
             icon: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
             total: '${likesCount.value}',
             onTapIcon: () async {
@@ -154,18 +218,20 @@ class PostCard extends StatelessWidget {
         ),
          SizedBox(width: 13.dp),
         ActionIconInPost(
+          height: 19.dp,
+          width: 19.dp,
           icon: IconsAsset.comments,
           total: '${post.comments ?? ''}',
           onTapIcon: () => onComments(post.id ?? 0),
           onTapTotal: () => onComments(post.id ?? 0),
         ),
-         SizedBox(width: 13.dp),
-        ActionIconInPost(
-          icon: IconsAsset.share,
-          total: '${post.shares ?? ''}',
-          onTapIcon: () => onShares(post.id ?? 0),
-          onTapTotal: () => onShares(post.id ?? 0),
-        ),
+        //  SizedBox(width: 13.dp),
+        // ActionIconInPost(
+        //   icon: IconsAsset.share,
+        //   total: '${post.shares ?? ''}',
+        //   onTapIcon: () => onShares(post.id ?? 0),
+        //   onTapTotal: () => onShares(post.id ?? 0),
+        // ),
       ],
     );
   }

@@ -44,6 +44,9 @@ class HomeController extends GetxController {
   Rx<PostLikeListModel> postLikeListModel = PostLikeListModel().obs;
   final DatabaseHelper _databaseHelper = DatabaseHelper();
 
+  RxDouble currentHeight = 0.0.obs;
+
+
   TextEditingController commentText = TextEditingController();
   TextEditingController caption = TextEditingController();
 

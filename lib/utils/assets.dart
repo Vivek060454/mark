@@ -14,7 +14,7 @@ class IconsAsset {
   static const String upi = '$icons/upi.png';
   static const String bill = '$icons/bill.png';
   static const String debitCard = '$icons/debitcard.png';
-  static const String more = '$icons/more.png';
+  // static const String more = '$icons/more.png';
   static const String trash = '$icons/trash.png';
 
   /// payment screen
@@ -40,6 +40,13 @@ class IconsAsset {
   static const String execution = '$icons/execution.svg';
   static const String connect = '$icons/connect.svg';
   static const String editCircle = '$icons/edit_circle.svg';
+  static const String sheetOpener = '$icons/sheet_opener.svg';
+  static const String more = '$icons/more.svg';
+  static const String pin = '$icons/pin.svg';
+  static const String usersTeam = '$icons/users.svg';
+  static const String totalExecution = '$icons/total_execution.svg';
+  static const String activeTeam = '$icons/active_team.svg';
+
 
 }
 

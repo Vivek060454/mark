@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:mark_app/utils/app_colors.dart';
 
 import '../../../widgets/app_text.dart';
 import '../../../widgets/icon_widget.dart';
@@ -7,16 +8,19 @@ import '../../../widgets/ripple_effect_widget.dart';
 
 class ActionIconInPost extends StatelessWidget {
   final String icon;
+  final bool favoriteIcon;
   final String total;
   final Function onTapIcon;
   final Function onTapTotal;
+  final double height;
+  final double width;
 
   const ActionIconInPost({
     super.key,
     required this.icon,
     required this.total,
     required this.onTapIcon,
-    required this.onTapTotal,
+    required this.onTapTotal, required this.height, required this.width,  this.favoriteIcon=false,
   });
 
   @override
@@ -28,11 +32,11 @@ class ActionIconInPost extends StatelessWidget {
           onTap: () {
             onTapIcon();
           },
-          height: 16.dp,
-          width: 16.dp,
+          height: height,
+          width: width
         ),
         SizedBox(
-          height: 6.dp,
+          height: 4.dp,
         ),
         MyRippleEffectWidget(
           onTap: () {
@@ -41,8 +45,8 @@ class ActionIconInPost extends StatelessWidget {
           child: AppText(
             text: total,
             fontWeight: FontWeight.w400,
-            fontSize: 16,
-            color: Colors.grey,
+            fontSize: 14.dp,
+            color: favoriteIcon?AppColors.primaryColor:AppColors.black
           ),
         )
       ],

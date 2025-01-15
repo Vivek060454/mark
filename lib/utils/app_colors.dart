@@ -18,13 +18,23 @@ class AppColors {
   static Color transparent =  Colors.transparent;
 
   static const Color primaryColor = Color.fromRGBO(244, 0, 0, 1);
+
   static const Color secondaryColor = Color.fromRGBO(247, 153, 0, 1);
   static const Color dashboardColor = Color.fromRGBO(106, 201, 206, 1);
   static const Color markColor = Color.fromRGBO(247, 153, 0, 1);
   static const Color executionColor = Color.fromRGBO(215, 184, 91, 1);
   static const Color connectColor = Color.fromRGBO(255, 115, 46, 1);
 
+  static const Color lightOrangeColor = Color.fromRGBO(245, 77, 0, 1);
+  static const Color darkOrangeColor = Color.fromRGBO(230, 130, 46, 1);
+
+  static const Color lightShadeGreyColor = Color.fromRGBO(248, 248, 248, 1);
+  static const Color boxShadeGreyColor = Color.fromRGBO(0, 0, 0, 0.05);
+
+
 
   static const Color bottomTextColor = Color.fromRGBO(71, 71, 71, 1);
+  static const Color blackTextColor = Color.fromRGBO(51, 51, 51, 1);
+  static const Color black1TextColor = Color.fromRGBO(112, 112, 112, 1);
 
 }
