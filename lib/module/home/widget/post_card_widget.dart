@@ -15,6 +15,7 @@ import '../../../widgets/network_cache_image_widget.dart';
 import '../../../widgets/post_coursel.dart';
 import '../../../widgets/read_more_widget.dart';
 import '../home_screen.dart';
+import 'action_icon_post_widget.dart';
 
 class PostCard extends StatelessWidget {
   final PostListData post;
@@ -40,7 +41,7 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size=MediaQuery.of(context).size;
+    final size = MediaQuery.of(context).size;
     return Container(
       padding: const EdgeInsets.all(8),
       width: MediaQuery.of(context).size.width,
@@ -50,37 +51,38 @@ class PostCard extends StatelessWidget {
           _buildHeader(context),
           const SizedBox(height: 5),
           if (post.caption != null)
-    ReadMoreText(
-      post.caption!,
-      trimMode: TrimMode.Line,
-      trimLines: 2,
-      colorClickableText: Colors.pink,
-      trimCollapsedText: 'Show more',
-      trimExpandedText: 'Show less',
-      moreStyle: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400,color: Colors.grey),
-    ),
+            ReadMoreText(
+              post.caption!,
+              trimMode: TrimMode.Line,
+              trimLines: 2,
+              colorClickableText: Colors.pink,
+              trimCollapsedText: 'Show more',
+              trimExpandedText: 'Show less',
+              moreStyle: TextStyle(
+                  fontSize: 14.dp,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.grey),
+            ),
 
-            // ReadMoreText(
-            //   text: post.caption!,
-            //   maxLines: 3,
-            //   fontWeight: FontWeight.w400,
-            //   fontSize: 14.dp,
-            //   color: Colors.grey,
-            // ),
-         const SizedBox(height: 5),
-          (post.mediaType == 1 || (post.media?.isEmpty ?? true))?Container():  ProductDetailCoursel<String>(
-            items: post.media??[],
-            itemBuilder: (context, image, index) {
-              return ImageView(
-                size: size,
-                image: image,
-
-              );
-            },
-            containerHeight: 320.dp,
-            containerWidth: size.width,
-
-          ),
+          // ReadMoreText(
+          //   text: post.caption!,
+          //   maxLines: 3,
+          //   fontWeight: FontWeight.w400,
+          //   fontSize: 14.dp,
+          //   color: Colors.grey,
+          // ),
+          const SizedBox(height: 5),
+          (post.mediaType == 1 || (post.media?.isEmpty ?? true))
+              ? Container()
+              : ProductDetailCoursel<String>(
+                  items: post.media ?? [],
+                  itemBuilder: (context, image, index) {
+                    return ImageView(
+                      size: size,
+                      image: image,
+                    );
+                  },
+                ),
 
           // squareNetworkCacheImgWidget(
           //   imageUrl: post.media ?? '',
@@ -129,10 +131,8 @@ class PostCard extends StatelessWidget {
     return Row(
       children: [
         Obx(
-              () => ActionIconInPost(
-            icon: isLiked.value
-                ? IconsAsset.favorite
-                : IconsAsset.favoriteIcon,
+          () => ActionIconInPost(
+            icon: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
             total: '${likesCount.value}',
             onTapIcon: () async {
               if (!await CheckInternetConnection().internetAvailable()) {

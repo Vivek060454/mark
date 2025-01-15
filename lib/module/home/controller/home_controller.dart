@@ -101,7 +101,7 @@ class HomeController extends GetxController {
                 newComments.currentPage == newComments.lastPage) {
               postHasMoreData.value = false;
               AppSnackBar.showSnackBar(
-                title: 'No more comments available',
+                title: 'No more data available',
                 backgroundColor: AppColors.red,
                 message: 'You have reached the last page.',
               );
@@ -114,9 +114,9 @@ class HomeController extends GetxController {
           } else {
             postHasMoreData.value = false;
             AppSnackBar.showSnackBar(
-              title: 'No comments found',
+              title: 'No data found',
               backgroundColor: AppColors.red,
-              message: 'There are no comments for this post.',
+              message: 'There are no data for this post.',
             );
           }
         } else {

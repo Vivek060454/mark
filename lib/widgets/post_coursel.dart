@@ -6,8 +6,6 @@ import 'icon_widget.dart';
 class ProductDetailCoursel<T> extends StatefulWidget {
   final List<T> items;
   final Widget Function(BuildContext, T, int) itemBuilder;
-  final double containerHeight;
-  final double containerWidth;
   final Color borderColor;
   final double borderRadius;
 
@@ -17,8 +15,6 @@ class ProductDetailCoursel<T> extends StatefulWidget {
     super.key,
     required this.items,
     required this.itemBuilder,
-    required this.containerHeight,
-    required this.containerWidth,
 
     this.borderColor = Colors.grey,
     this.borderRadius = 16.0,

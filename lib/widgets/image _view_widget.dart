@@ -25,45 +25,76 @@ class _ImageViewState extends State<ImageView> {
   void initState() {
     super.initState();
 
-    // Check if the URL is a video
-    final isVideo = widget.image.contains('.mp4') ||
-        widget.image.contains('.mkv') ||
-        widget.image.contains('.webm');
+    final trimmedUrl = widget.image.trim(); // Ensure no leading/trailing spaces
+    final isVideo = trimmedUrl.toLowerCase().endsWith('.mp4') ||
+        trimmedUrl.toLowerCase().endsWith('.mkv') ||
+        trimmedUrl.toLowerCase().endsWith('.webm');
 
     if (isVideo) {
-      _videoController = VideoPlayerController.network(widget.image)
-        ..initialize().then((_) {
+      print('Initializing Video Player for URL: $trimmedUrl');
+      try {
+        _videoController = VideoPlayerController.network(
+          trimmedUrl, // Ensure the URL is parsed correctly
+        );
+
+        _videoController!.initialize().then((_) {
           setState(() {
             isVideoInitialized = true;
+            _videoController!.play(); // Auto-play video after initialization
           });
         }).catchError((error) {
-          print('Video initialization error: $error');
+          print('Error during video initialization: $error');
         });
+      } catch (e) {
+        print('Failed to parse or initialize VideoPlayerController: $e');
+      }
     } else {
       _videoController = null;
+      print('URL is not a recognized video format: $trimmedUrl');
     }
   }
 
   @override
   void dispose() {
-    _videoController?.dispose(); // Dispose of the video controller
+    _videoController?.dispose();
     super.dispose();
   }
 
-  void _showVideoDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          contentPadding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          content: AspectRatio(
-            aspectRatio: _videoController!.value.aspectRatio,
-            child: Stack(
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
+    // Determine if the content URL is for an image
+    final isImage = widget.image.trim().toLowerCase().endsWith('.png') ||
+        widget.image.trim().toLowerCase().endsWith('.jpg') ||
+        widget.image.trim().toLowerCase().endsWith('.jpeg') ||
+        widget.image.trim().toLowerCase().endsWith('.svg');
+
+    return SizedBox(
+      height: 320.dp,
+      child: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.onInverseSurface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Theme.of(context).colorScheme.outline),
+            ),
+            height: size.height,
+            width: size.width,
+            child: isImage
+                ? squareNetworkCacheImgWidget(
+              imageUrl: widget.image,
+              height: 290.dp,
+              width: MediaQuery.of(context).size.width,
+            )
+                : (isVideoInitialized && _videoController != null
+                ? Stack(
               children: [
-                VideoPlayer(_videoController!),
+                AspectRatio(
+                  aspectRatio: _videoController!.value.aspectRatio,
+                  child: VideoPlayer(_videoController!),
+                ),
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: VideoProgressIndicator(
@@ -91,63 +122,6 @@ class _ImageViewState extends State<ImageView> {
                   ),
                 ),
               ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-
-    // Determine if the content URL is for an image
-    final isImage = widget.image.contains('.png') ||
-        widget.image.contains('.jpg') ||
-        widget.image.contains('.jpeg') ||
-        widget.image.contains('.svg');
-
-    return SizedBox(
-      height: 320.dp,
-      child: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onInverseSurface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Theme.of(context).colorScheme.outline),
-            ),
-            height: size.height,
-            width: size.width,
-            child: isImage
-                ? squareNetworkCacheImgWidget(
-              imageUrl: widget.image,
-              height: 290.dp,
-              width: MediaQuery.of(context).size.width,
-            )
-                : (isVideoInitialized && _videoController != null
-                ? GestureDetector(
-              onTap: () {
-                _showVideoDialog(context);
-              },
-              child: Stack(
-                children: [
-                  squareNetworkCacheImgWidget(
-                    imageUrl: '${widget.image}?frame=1',
-                    height: 290.dp,
-                    width: MediaQuery.of(context).size.width,
-                  ),
-                  Align(
-                    alignment: Alignment.center,
-                    child: Icon(
-                      Icons.play_circle_outline,
-                      size: 64,
-                      color: Colors.white.withOpacity(0.8),
-                    ),
-                  ),
-                ],
-              ),
             )
                 : Center(
               child: Container(
