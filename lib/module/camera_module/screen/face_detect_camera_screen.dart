@@ -5,8 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
 import 'package:mark_app/module/camera_module/screen/open_camera_image_screen.dart';
+import 'package:mark_app/module/camera_module/widgets/box_widget.dart';
+import 'package:mark_app/module/camera_module/widgets/camera_view_singleton.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
+import 'package:pytorch_lite/pytorch_lite.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 class FaceDetectCameraScreen extends StatefulWidget {
@@ -25,10 +28,12 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
 
   @override
   void initState() {
+    controller.detectedObjects?.clear();
     controller.isActive.value = true;
     controller.personDetect.value = false;
+    controller.isLowLight.value = false;
+    controller.isFrontCamera.value = false;
     controller.initializeBackCamera();
-    controller.detectedObjects?.clear();
     controller.loadModel();
     accelerometerSubscription = SensorsPlatform.instance.accelerometerEventStream().listen((event) {
       if ((controller.detectedObjects ?? []).isNotEmpty) {
@@ -101,9 +106,41 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                       ? Expanded(
                           child: loadingWidget(),
                         )
-                      : CameraPreview(controller.cameraController),
+                      : Stack(
+                          children: [
+                            Transform(
+                              alignment: Alignment.center,
+                              transform: controller.isFrontCamera.value
+                                  ? (Matrix4.identity()..scale(-1.0, 1.0))
+                                  : Matrix4.identity(),
+                              child: GestureDetector(
+                                onTapUp: (details) {
+                                  controller.onTapFocus(details);
+                                  controller.showFocus(details.localPosition);
+                                },
+                                child: CameraPreview(controller.cameraController),
+                              ),
+                            ),
+                            if (controller.showFocusIndicator.value && controller.focusPosition != null)
+                              Positioned(
+                                top: controller.focusPosition!.dy - 25,
+                                left: controller.focusPosition!.dx - 25,
+                                child: Icon(
+                                  Icons.circle,
+                                  size: 50,
+                                  color: AppColors.white.withOpacity(0.8),
+                                ),
+                              ),
+                          ],
+                        ),
                 ],
               ),
+              if (controller.detectedObject.value == 'Model loaded successfully!' &&
+                  controller.showHint.value == false &&
+                  (controller.detectedObjects ?? []).isNotEmpty)
+                controller.boundingBoxes2(controller.detectedObjects ?? []),
+
+              /// zoom slider
               if (controller.cameraController.value.isInitialized)
                 Positioned(
                   right: 5,
@@ -127,6 +164,8 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                     ),
                   ),
                 ),
+
+              /// bottom buttons
               if (controller.cameraController.value.isInitialized)
                 Padding(
                   padding: EdgeInsets.only(
@@ -196,7 +235,10 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                                   Icons.switch_camera,
                                   color: Colors.white,
                                 ),
-                                onPressed: controller.switchCamera,
+                                onPressed: () {
+                                  controller.detectedObjects?.clear();
+                                  controller.switchCamera();
+                                },
                               ),
                             ),
                           ),
@@ -205,11 +247,32 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                   ),
                 ),
 
-              /// model loading text
+              /// low light
+              if (controller.isLowLight.value)
+                Positioned(
+                  right: MediaQuery.of(context).size.width / 2.35,
+                  bottom: MediaQuery.of(context).size.height / 7,
+                  child: Container(
+                    color: Colors.black54,
+                    padding: const EdgeInsets.all(8.0),
+                    child: const Text(
+                      'Low light',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+
+              /// model loading indicator
               if (controller.detectedObject.value == 'Detecting...')
                 Center(
                   child: loadingWidget(),
                 ),
+
+              /// init message to hold camera straight
               if (controller.detectedObject.value == 'Model loaded successfully!' && controller.showHint.value)
                 Center(
                   child: Container(
@@ -226,6 +289,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                   ),
                 ),
 
+              /// human detection and camera tilt message
               if (controller.detectedObject.value == 'Model loaded successfully!' &&
                   !controller.showHint.value &&
                   message.isNotEmpty)
