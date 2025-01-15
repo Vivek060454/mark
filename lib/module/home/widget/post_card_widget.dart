@@ -13,8 +13,6 @@ import '../../../widgets/icon_widget.dart';
 import '../../../widgets/image _view_widget.dart';
 import '../../../widgets/network_cache_image_widget.dart';
 import '../../../widgets/post_coursel.dart';
-import '../../../widgets/read_more_widget.dart';
-import '../home_screen.dart';
 import 'action_icon_post_widget.dart';
 
 class PostCard extends StatelessWidget {
@@ -28,7 +26,7 @@ class PostCard extends StatelessWidget {
   final Function(int) onLikesList;
 
   const PostCard({
-    Key? key,
+    super.key,
     required this.post,
     required this.isLiked,
     required this.likesCount,
@@ -37,7 +35,7 @@ class PostCard extends StatelessWidget {
     required this.onComments,
     required this.onShares,
     required this.onLikesList,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +47,7 @@ class PostCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeader(context),
-          const SizedBox(height: 5),
+           SizedBox(height: 5.dp),
           if (post.caption != null)
             ReadMoreText(
               post.caption!,
@@ -71,7 +69,7 @@ class PostCard extends StatelessWidget {
           //   fontSize: 14.dp,
           //   color: Colors.grey,
           // ),
-          const SizedBox(height: 5),
+           SizedBox(height: 5.dp),
           (post.mediaType == 1 || (post.media?.isEmpty ?? true))
               ? Container()
               : ProductDetailCoursel<String>(
@@ -89,7 +87,7 @@ class PostCard extends StatelessWidget {
           //   height: 290.dp,
           //   width: MediaQuery.of(context).size.width,
           // ),
-          const SizedBox(height: 8),
+           SizedBox(height: 8.dp),
           _buildActions(context),
         ],
       ),
@@ -108,7 +106,7 @@ class PostCard extends StatelessWidget {
               width: 29.dp,
               fit: BoxFit.contain,
             ),
-            const SizedBox(width: 15),
+             SizedBox(width: 15.dp),
             AppText(
               text: post.postUserName ?? '',
               fontWeight: FontWeight.w700,
@@ -154,14 +152,14 @@ class PostCard extends StatelessWidget {
             onTapTotal: () => onLikesList(post.id ?? 0),
           ),
         ),
-        const SizedBox(width: 13),
+         SizedBox(width: 13.dp),
         ActionIconInPost(
           icon: IconsAsset.comments,
           total: '${post.comments ?? ''}',
           onTapIcon: () => onComments(post.id ?? 0),
           onTapTotal: () => onComments(post.id ?? 0),
         ),
-        const SizedBox(width: 13),
+         SizedBox(width: 13.dp),
         ActionIconInPost(
           icon: IconsAsset.share,
           total: '${post.shares ?? ''}',

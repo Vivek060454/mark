@@ -1,26 +1,14 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:mark_app/helper/check_internet_connection.dart';
-import 'package:mark_app/model/comment_list_model.dart';
 import 'package:mark_app/model/post_like_list_model.dart';
 import 'package:mark_app/model/post_list_model.dart';
 import 'package:mark_app/module/home/widget/comment_widget.dart';
 import 'package:mark_app/module/home/widget/crate_post_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/widgets/app_text.dart';
-import 'package:mark_app/widgets/custom_appBar.dart';
-import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/list_view.dart';
-import 'package:mark_app/widgets/ripple_effect_widget.dart';
-
-import '../../helper/date_formatter.dart';
-import '../../helper/snackbar_helper.dart';
-import '../../utils/assets.dart';
-import '../../widgets/custom_textfield.dart';
 import '../../widgets/loading_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
 import 'controller/home_controller.dart';
@@ -34,7 +22,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final HomeController homeController = Get.put(HomeController());
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -74,13 +62,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Home Screen'),
+        title: const Text('Home Screen'),
         actions: [
           ElevatedButton(
               onPressed: () {
                 _showCreatePostBottomSheet(context);
               },
-              child: Text('Post'))
+              child: const Text('Post'))
         ],
       ),
       // appBar:  CustomAppBar(
@@ -110,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: CustomListView<PostListData>(
                       fetchMore: homeController.postHasMoreData.value,
                       controller: _scrollController,
-                      loader: Center(
+                      loader: const Center(
                         child: CircularProgressIndicator(),
                       ),
                       listOfData:
@@ -158,9 +146,9 @@ class _HomeScreenState extends State<HomeScreen> {
   _buildBottomLikeSheet(int postId) {
     return Get.bottomSheet(
       Container(
-        padding: EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16.0),
         height: MediaQuery.of(context).size.height * 0.9,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
         ),
@@ -203,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             return Column(
                               children: [
                                 Table(
-                                  columnWidths: {
+                                  columnWidths: const {
                                     0: FlexColumnWidth(1),
                                     1: FlexColumnWidth(9),
                                   },
@@ -223,7 +211,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             AppText(
                                               text: postLike.name ?? '',
                                               fontWeight: FontWeight.w700,
-                                              fontSize: 14.dp.dp,
+                                              fontSize: 14.dp,
                                             ),
                                             SizedBox(
                                               height: 5.dp,
@@ -231,7 +219,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             AppText(
                                               text: '2d',
                                               fontWeight: FontWeight.w400,
-                                              fontSize: 13,
+                                              fontSize: 13.dp,
                                               color: Colors.grey,
                                             ),
                                           ],

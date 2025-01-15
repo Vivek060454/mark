@@ -1,15 +1,17 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 import '../../../widgets/custom_textfield.dart';
 import '../controller/home_controller.dart';
 
 class CreatePostBottomSheet extends StatelessWidget {
+   CreatePostBottomSheet({super.key});
+
   final HomeController homeController = Get.put(HomeController());
+
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class CreatePostBottomSheet extends StatelessWidget {
                 'Create Post',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 16),
+               SizedBox(height: 16.dp),
               CustomTextField(
                 maxLine: 3,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
@@ -38,7 +40,7 @@ class CreatePostBottomSheet extends StatelessWidget {
                 controller: homeController.caption,
               ),
 
-              const SizedBox(height: 16),
+               SizedBox(height: 16.dp),
               Row(
                 children: [
                   ElevatedButton.icon(
@@ -46,15 +48,15 @@ class CreatePostBottomSheet extends StatelessWidget {
                     icon: const Icon(Icons.image),
                     label: const Text('Add Media'),
                   ),
-                  const SizedBox(width: 16),
+                   SizedBox(width: 16.dp),
                   if (homeController.isLoadingPost.value)
                     const CircularProgressIndicator(),
                 ],
               ),
-              const SizedBox(height: 16),
+               SizedBox(height: 16.dp),
               if (homeController.mediaFiles.isNotEmpty)
                 SizedBox(
-                  height: 100,
+                  height: 100.dp,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: homeController.mediaFiles.length,
@@ -69,11 +71,10 @@ class CreatePostBottomSheet extends StatelessWidget {
                       return Stack(
                         children: [
                           if (isLoading)
-                            Center(
+                            const Center(
                               child: CircularProgressIndicator(),
                             ),
                           if (!isLoading)
-                          // Check if the file is an image
                             if (fileExtension == 'png' ||
                                 fileExtension == 'jpg' ||
                                 fileExtension == 'jpeg' ||
@@ -81,7 +82,7 @@ class CreatePostBottomSheet extends StatelessWidget {
                               Image.file(
                                 File(filePath),
                                 fit: BoxFit.cover,
-                                width: 100,
+                                width: 100.dp,
                                 height: 100,
                               )
                             // Check if the file is a video
@@ -89,8 +90,8 @@ class CreatePostBottomSheet extends StatelessWidget {
                                 fileExtension == 'mkv' ||
                                 fileExtension == 'webm')
                               Container(
-                                width: 100,
-                                height: 100,
+                                width: 100.dp,
+                                height: 100.dp,
                                 color: Colors.grey,
                                 child: const Center(
                                   child: Icon(Icons.video_library, color: Colors.white),
@@ -101,8 +102,8 @@ class CreatePostBottomSheet extends StatelessWidget {
                                   fileExtension == 'wav' ||
                                   fileExtension == 'aac')
                                 Container(
-                                  width: 100,
-                                  height: 100,
+                                  width: 100.dp,
+                                  height: 100.dp,
                                   color: Colors.grey,
                                   child: const Center(
                                     child: Icon(Icons.headset, color: Colors.white),
@@ -127,7 +128,7 @@ class CreatePostBottomSheet extends StatelessWidget {
                   ),
                 ),
 
-              const SizedBox(height: 16),
+               SizedBox(height: 16.dp),
               ElevatedButton(
                 onPressed: homeController.isLoadingPost.value
                     ? null

@@ -105,7 +105,7 @@ class _ImageViewState extends State<ImageView> {
                 Align(
                   alignment: Alignment.center,
                   child: IconButton(
-                    iconSize: 64,
+                    iconSize: 64.dp,
                     icon: Icon(
                       _videoController!.value.isPlaying
                           ? Icons.pause_circle_filled

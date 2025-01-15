@@ -1,10 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';
@@ -34,7 +30,7 @@ class CommentWidget extends StatefulWidget {
 
 class _CommentWidgetState extends State<CommentWidget> {
   final HomeController homeController = Get.put(HomeController());
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -56,9 +52,9 @@ class _CommentWidgetState extends State<CommentWidget> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Container(
-        padding: EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16.0),
         height: MediaQuery.of(context).size.height * 0.95,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
         ),
@@ -96,13 +92,13 @@ class _CommentWidgetState extends State<CommentWidget> {
                 ),
               )
                   : SingleChildScrollView(
-                child: Container(
+                child: SizedBox(
                   height: MediaQuery.of(context).size.height * 0.75,
                   child: CustomListView<CommentListData>(
                       fetchMore:
                       homeController.commentHasMoreData.value,
                       controller: _scrollController,
-                      loader: Center(
+                      loader: const Center(
                         child: CircularProgressIndicator(),
                       ),
                       listOfData: homeController
@@ -116,7 +112,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                         return Column(
                           children: [
                             Table(
-                              columnWidths: {
+                              columnWidths: const {
                                 0: FlexColumnWidth(1),
                                 1: FlexColumnWidth(8),
                                 2: FlexColumnWidth(1)
@@ -143,7 +139,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                               comment.name ?? '',
                                               fontWeight:
                                               FontWeight.w700,
-                                              fontSize: 14.dp.dp,
+                                              fontSize: 14.dp,
                                             ),
                                             SizedBox(
                                               width: 5.dp,
@@ -156,7 +152,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                       .toString()),
                                               fontWeight:
                                               FontWeight.w400,
-                                              fontSize: 13,
+                                              fontSize: 13.dp,
                                               color: Colors.grey,
                                             ),
                                           ],
@@ -275,7 +271,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                           text:
                                           '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
                                           fontWeight: FontWeight.w400,
-                                          fontSize: 16,
+                                          fontSize: 16.dp,
                                           color: Colors.grey,
                                         )
                                       ],
@@ -293,9 +289,9 @@ class _CommentWidgetState extends State<CommentWidget> {
                 ),
               ),
             ),
-            Spacer(),
+            const Spacer(),
             Table(
-              columnWidths: {0: FlexColumnWidth(8), 1: FlexColumnWidth(2)},
+              columnWidths: const {0: FlexColumnWidth(8), 1: FlexColumnWidth(2)},
               children: [
                 TableRow(children: [
                   CustomTextField(
@@ -312,7 +308,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                             postId: widget.postId);
                       },
                       child: homeController.isWriteCommentLoading.value
-                          ? Center(
+                          ? const Center(
                         child: CircularProgressIndicator(),
                       )
                           : IconWidget(
