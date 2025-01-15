@@ -151,6 +151,7 @@ class CommentListData {
   String? profileImage;
   int? totalReplies;
   int? isLikesByAuthUser;
+  int? isCommentByAuthUser;
 
   CommentListData({
     this.id,
@@ -171,6 +172,7 @@ class CommentListData {
     this.profileImage,
     this.totalReplies,
     this.isLikesByAuthUser,
+    this.isCommentByAuthUser,
   });
 
   CommentListData copyWith({
@@ -192,6 +194,7 @@ class CommentListData {
     String? profileImage,
     int? totalReplies,
     int? isLikesByAuthUser,
+    int? isCommentByAuthUser,
   }) =>
       CommentListData(
         id: id ?? this.id,
@@ -212,6 +215,7 @@ class CommentListData {
         profileImage: profileImage ?? this.profileImage,
         totalReplies: totalReplies ?? this.totalReplies,
         isLikesByAuthUser: isLikesByAuthUser ?? this.isLikesByAuthUser,
+        isCommentByAuthUser: isCommentByAuthUser ?? this.isCommentByAuthUser,
       );
 
   factory CommentListData.fromJson(Map<String, dynamic> json) => CommentListData(
@@ -233,6 +237,7 @@ class CommentListData {
     profileImage: json["profile_image"],
     totalReplies: json["total_replies"],
     isLikesByAuthUser: json["is_likes_by_auth_user"],
+    isCommentByAuthUser: json["is_comment_by_auth_user"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -254,6 +259,7 @@ class CommentListData {
     "profile_image": profileImage,
     "total_replies": totalReplies,
     "is_likes_by_auth_user": isLikesByAuthUser,
+    "is_comment_by_auth_user": isCommentByAuthUser,
   };
 }
 

@@ -540,6 +540,10 @@ class HomeController extends GetxController {
     } finally {}
   }
 
+
+
+
+
   Future<void> disLikeCommentController({
     required int commentId,
   }) async {
@@ -595,6 +599,64 @@ class HomeController extends GetxController {
       log("disLikeCommentController e:- $e st:- $st");
     } finally {}
   }
+
+
+  Future<void> deleteCommentController({
+    required int commentId,
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response =
+        await HomeService.deleteCommentPost(commentId: commentId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("deleteCommentController json:--> $json");
+          if (json['status'] == 'success') {
+            // postLikeListModel.value = PostLikeListModel.fromJson(json);
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+            getCommentController(postId: postId, page: 1);
+
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("deleteCommentController e:- $e st:- $st");
+    } finally {}
+  }
+
 
   Future<void> pickMedia() async {
     try {

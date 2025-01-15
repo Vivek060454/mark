@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 import 'network_cache_image_widget.dart';
+import 'package:http/http.dart' as http;
 
 class ImageView extends StatefulWidget {
   const ImageView({
@@ -25,33 +29,43 @@ class _ImageViewState extends State<ImageView> {
   void initState() {
     super.initState();
 
-    final trimmedUrl = widget.image.trim(); // Ensure no leading/trailing spaces
+    final trimmedUrl = widget.image.trim();
     final isVideo = trimmedUrl.toLowerCase().endsWith('.mp4') ||
         trimmedUrl.toLowerCase().endsWith('.mkv') ||
         trimmedUrl.toLowerCase().endsWith('.webm');
 
     if (isVideo) {
-      print('Initializing Video Player for URL: $trimmedUrl');
-      try {
-        _videoController = VideoPlayerController.network(
-          trimmedUrl, // Ensure the URL is parsed correctly
-        );
-
-        _videoController!.initialize().then((_) {
-          setState(() {
-            isVideoInitialized = true;
-            _videoController!.play(); // Auto-play video after initialization
-          });
-        }).catchError((error) {
-          print('Error during video initialization: $error');
-        });
-      } catch (e) {
-        print('Failed to parse or initialize VideoPlayerController: $e');
-      }
+      // Check if the video is already downloaded
+      _initializeVideo(trimmedUrl);
     } else {
-      _videoController = null;
       print('URL is not a recognized video format: $trimmedUrl');
     }
+  }
+
+  Future<void> _initializeVideo(String url) async {
+    final directory = await getApplicationDocumentsDirectory();
+    final filePath = '${directory.path}/${url.split('/').last}';
+
+    final file = File(filePath);
+    if (await file.exists()) {
+      _setupVideoPlayer(filePath);
+    } else {
+      final storageHelper = FileStorageHelper();
+      final localPath = await storageHelper.downloadFile(url, url.split('/').last);
+      _setupVideoPlayer(localPath);
+    }
+  }
+
+  void _setupVideoPlayer(String filePath) {
+    _videoController = VideoPlayerController.file(File(filePath))
+      ..initialize().then((_) {
+        setState(() {
+          isVideoInitialized = true;
+          _videoController!.play();
+        });
+      }).catchError((error) {
+        print('Error during video initialization: $error');
+      });
   }
 
   @override
@@ -63,8 +77,6 @@ class _ImageViewState extends State<ImageView> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-
-    // Determine if the content URL is for an image
     final isImage = widget.image.trim().toLowerCase().endsWith('.png') ||
         widget.image.trim().toLowerCase().endsWith('.jpg') ||
         widget.image.trim().toLowerCase().endsWith('.jpeg') ||
@@ -83,7 +95,7 @@ class _ImageViewState extends State<ImageView> {
             height: size.height,
             width: size.width,
             child: isImage
-                ? squareNetworkCacheImgWidget(
+                ?  squareNetworkCacheImgWidget(
               imageUrl: widget.image,
               height: 290.dp,
               width: MediaQuery.of(context).size.width,
@@ -105,7 +117,7 @@ class _ImageViewState extends State<ImageView> {
                 Align(
                   alignment: Alignment.center,
                   child: IconButton(
-                    iconSize: 64.dp,
+                    iconSize: 64,
                     icon: Icon(
                       _videoController!.value.isPlaying
                           ? Icons.pause_circle_filled
@@ -144,5 +156,24 @@ class _ImageViewState extends State<ImageView> {
         ],
       ),
     );
+  }
+}
+
+
+
+class FileStorageHelper {
+  // Method to save image or video locally
+  Future<String> downloadFile(String url, String fileName) async {
+    // Get the directory to store the file
+    final directory = await getApplicationDocumentsDirectory();
+    final filePath = '${directory.path}/$fileName';
+
+    // Download the file from URL
+    final response = await http.get(Uri.parse(url));
+    final file = File(filePath);
+
+    // Save the file locally
+    await file.writeAsBytes(response.bodyBytes);
+    return filePath;
   }
 }

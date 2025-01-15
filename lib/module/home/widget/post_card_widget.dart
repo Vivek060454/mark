@@ -72,12 +72,12 @@ class PostCard extends StatelessWidget {
            SizedBox(height: 5.dp),
           (post.mediaType == 1 || (post.media?.isEmpty ?? true))
               ? Container()
-              : ProductDetailCoursel<String>(
+              : ProductDetailCoursel<String?>(
                   items: post.media ?? [],
                   itemBuilder: (context, image, index) {
                     return ImageView(
                       size: size,
-                      image: image,
+                      image: image??'',
                     );
                   },
                 ),

@@ -180,7 +180,26 @@ class HomeService {
       rethrow;
     }
   }
+  static Future<http.Response> deleteCommentPost({
+    required int commentId,
+  }) async {
+    try {
+      var body = {
+        "comment_id": commentId.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
+      final response = await _networkAPICall.post(AppConfig.deleteCommentUrl,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("commentLikePostService error :- $e $st");
+      rethrow;
+    }
+  }
   static Future<http.Response> createPost({
     required String caption,
     required List<XFile> mediaFiles,

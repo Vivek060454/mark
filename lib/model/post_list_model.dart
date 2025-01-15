@@ -144,7 +144,7 @@ class PostListData {
   int? id;
   int? userId;
   String? caption;
-  List<String>? media;
+  List<String?>? media;
   dynamic linkPreview;
   int? mediaType;
   int? likes;
@@ -191,7 +191,7 @@ class PostListData {
     int? id,
     int? userId,
     String? caption,
-    List<String>? media,
+    List<String?>? media,
     dynamic linkPreview,
     int? mediaType,
     int? likes,
@@ -238,7 +238,7 @@ class PostListData {
     id: json["id"],
     userId: json["user_id"],
     caption: json["caption"],
-    media: json["media"] == null ? [] : List<String>.from(json["media"]!.map((x) => x)),
+    media: json["media"] == null ? [] : List<String?>.from(json["media"]!.map((x) => x)),
     linkPreview: json["link_preview"],
     mediaType: json["media_type"],
     likes: json["likes"],
