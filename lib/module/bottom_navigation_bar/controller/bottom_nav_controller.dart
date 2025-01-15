@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/utils/assets.dart';
 
 class BottomNavController extends GetxController {
   RxBool isKeyboardOpen = false.obs;
   RxBool isCameraScreenOpen = false.obs;
   late PageController pageController;
 
-  RxList<IconData> bottomImage = <IconData>[
-    Icons.home_outlined,
-    Icons.dashboard_outlined,
-    Icons.document_scanner_outlined,
-    Icons.image_outlined,
-    Icons.people_outlined,
+  RxList<String> bottomImage = <String>[
+    IconsAsset.house,
+    IconsAsset.dashboard,
+    IconsAsset.mark,
+    IconsAsset.execution,
+    IconsAsset.connect,
+
   ].obs;
   RxList<String> bottomTabName = <String>[
     "Home",

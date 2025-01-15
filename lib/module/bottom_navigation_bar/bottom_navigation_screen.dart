@@ -14,6 +14,7 @@ import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 RxInt selectedTab = 0.obs;
@@ -28,23 +29,43 @@ class BottomNavigationScreen extends StatefulWidget {
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
-  final ExecutionsController _executionsController = Get.put(ExecutionsController());
+  final ExecutionsController _executionsController =
+      Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
 
   @override
   void initState() {
     super.initState();
-    bottomNavController.pageController = PageController(initialPage: 1); // Start on Bottom Nav
+    bottomNavController.pageController =
+        PageController(initialPage: 1); // Start on Bottom Nav
   }
-
+  Color _getColorForTab(int index) {
+    switch (index) {
+      case 0:
+        return AppColors.primaryColor;
+      case 1:
+        return AppColors.secondaryColor;
+      case 2:
+        return AppColors.markColor;
+      case 3:
+        return AppColors.executionColor;
+      case 4:
+        return AppColors.connectColor;
+      default:
+        return AppColors.white;
+    }
+  }
   @override
   Widget build(BuildContext context) {
-    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value =
+        MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0 ? const ClampingScrollPhysics() : const NeverScrollableScrollPhysics(),
+        physics: selectedTab.value == 0
+            ? const ClampingScrollPhysics()
+            : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
@@ -95,7 +116,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                         height: 70.dp,
                         padding: EdgeInsets.symmetric(horizontal: 10.dp),
                         decoration: BoxDecoration(
-                          color: AppColors.bottomBarGreyColor,
+                          color: AppColors.white,
                           // borderRadius: BorderRadius.circular(15),
                         ),
                         child: Row(
@@ -104,45 +125,81 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                             bottomNavController.bottomTabName.length,
                             (index) {
                               return Expanded(
-                                child: Container(
-                                  height: 60.dp,
-                                  // width: 60.dp,
-                                  margin: EdgeInsets.only(
-                                    right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
-                                  ),
-
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: index == selectedTab.value ? AppColors.primaryColor : AppColors.white,
-                                  ),
-                                  child: MyRippleEffectWidget(
-                                    borderRadius: 10,
-                                    splashColor: AppColors.hintTextColor.withOpacity(0.2),
-                                    onTap: () {
-                                      selectedTab.value = index;
-                                    },
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Icon(
-                                          bottomNavController.bottomImage[index],
-                                          size: 25,
-                                          color: selectedTab.value == index ? AppColors.white : AppColors.hintTextColor,
-                                        ),
-                                        SizedBox(height: 5.dp),
-                                        AppText(
-                                          text: bottomNavController.bottomTabName[index],
-                                          fontSize: 13,
-                                          decoration: TextDecoration.none,
-                                          color: selectedTab.value == index
-                                              ? AppColors.white
-                                              : AppColors.textFieldBorderColor,
-                                        ),
-                                        const SizedBox(height: 3),
-                                      ],
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      height:2.dp,
+                                      decoration: BoxDecoration(
+                                          color:index == selectedTab.value? _getColorForTab(index):AppColors.white,
+                                          borderRadius: BorderRadius.only(bottomRight: Radius.circular(6),bottomLeft: Radius.circular(6))
+                                      ),
                                     ),
-                                  ),
+                                    Container(
+                                      height: 60.dp,
+                                      // width: 60.dp,
+                                      margin: EdgeInsets.only(
+                                        right: index ==
+                                                bottomNavController
+                                                        .bottomTabName.length -
+                                                    1
+                                            ? 0
+                                            : 8.dp,
+                                      ),
+
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        // border: Border(
+                                        //     top: BorderSide(
+                                        //       color: index == selectedTab.value
+                                        //           ? Colors.blue
+                                        //           : AppColors.white,
+                                        //       width: 2.0,
+                                        //     ),
+                                        //     bottom: BorderSide.none,
+                                        //     left: BorderSide.none,
+                                        //     right: BorderSide.none),
+                                        // color: index == selectedTab.value ? AppColors.primaryColor : AppColors.white,
+                                      ),
+                                      child: MyRippleEffectWidget(
+                                        borderRadius: 10,
+                                        splashColor: AppColors.hintTextColor
+                                            .withOpacity(0.2),
+                                        onTap: () {
+                                          selectedTab.value = index;
+                                        },
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.end,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+
+
+                                            IconWidget(
+                                              image: bottomNavController
+                                                  .bottomImage[index],
+                                              // height: 11.dp,
+                                            ),
+
+                                            SizedBox(height: 5.dp),
+                                            AppText(
+                                              text: bottomNavController
+                                                  .bottomTabName[index],
+                                              fontSize:   selectedTab.value == index
+                                                  ? 14
+                                                  : 12,
+                                              maxLines: 1,
+                                              decoration: TextDecoration.none,
+                                              color:
+                                              AppColors.bottomTextColor
+
+                                            ,
+                                            ),
+                                            const SizedBox(height: 3),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               );
                             },
