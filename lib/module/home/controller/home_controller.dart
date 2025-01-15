@@ -15,6 +15,7 @@ import 'package:mark_app/model/post_list_model.dart' as postData ;
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../../model/post_list_model.dart';
@@ -41,6 +42,7 @@ class HomeController extends GetxController {
 
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
   Rx<PostLikeListModel> postLikeListModel = PostLikeListModel().obs;
+  final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   TextEditingController commentText = TextEditingController();
   TextEditingController caption = TextEditingController();
@@ -53,7 +55,6 @@ class HomeController extends GetxController {
   Future<void> getPostController({ required int page}) async {
     try {
       isPostLoading.value = true;
-      log('message///$page');
       if (page == 1) {
         postModel.value = postData.PostModel(
             postData: postData.PostData(data: <postData.PostListData>[]));
@@ -62,6 +63,11 @@ class HomeController extends GetxController {
 
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
+
+        final offlineData = await _databaseHelper.getPost();
+        if (offlineData != null) {
+          postModel.value = PostModel.fromJson(jsonDecode(offlineData));
+        }
         isPostLoading.value = false;
         return;
       }
@@ -102,6 +108,9 @@ class HomeController extends GetxController {
             } else {
               postCurrentPage.value = newComments.currentPage! + 1;
             }
+            await _databaseHelper.clearPosts();
+            await _databaseHelper.savePost(postModelToJson(postModel.value));
+
           } else {
             postHasMoreData.value = false;
             AppSnackBar.showSnackBar(
