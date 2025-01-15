@@ -266,4 +266,21 @@ class HomeService {
       throw Exception('Translation failed');
     }
   }
+
+  static Future<http.Response> getScoreCardService() async {
+    try {
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall
+          .get(AppConfig.scoreBoardUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getScoreCardService error :- $e $st");
+      rethrow;
+    }
+  }
+
 }

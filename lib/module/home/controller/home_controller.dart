@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mark_app/model/score_card_model.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
@@ -23,6 +24,7 @@ import '../service/home_service.dart';
 enum MediaSource { Image, Video }
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
+  RxBool isScoreCardLoading = false.obs;
   RxBool isCommentLoading = false.obs;
   RxBool isWriteCommentLoading = false.obs;
 
@@ -39,6 +41,7 @@ class HomeController extends GetxController {
   RxInt postCurrentPage = 1.obs;
   Rx<postData.PostModel> postModel = postData.PostModel().obs;
   Rx<CommonModel> createPostCommonModel = CommonModel().obs;
+  Rx<ScoreCardModel> scoreCardModel = ScoreCardModel().obs;
 
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
   Rx<PostLikeListModel> postLikeListModel = PostLikeListModel().obs;
@@ -314,6 +317,62 @@ class HomeController extends GetxController {
       isPostLikeLoading.value = false;
     }
   }
+
+  Future<void> getScoreCardController() async {
+    try {
+      isScoreCardLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isScoreCardLoading.value = false;
+      } else {
+        final response = await HomeService.getScoreCardService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getScoreCardController json:--> $json");
+          if (json['status'] == 'success') {
+            scoreCardModel.value = ScoreCardModel.fromJson(json);
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isScoreCardLoading.value = false;
+      log("getPostListController e:- $e st:- $st");
+    } finally {
+      isScoreCardLoading.value = false;
+    }
+  }
+
 
   Future<void> writeCommentController({
     required int postId,

@@ -49,7 +49,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       preferredSize: Size.fromHeight(80.dp),
       child: AppBar(
         backgroundColor: backGroundColor ?? AppColors.primaryColor,
-        title: titleWidget ?? AppText(
+        title:
+
+
+        titleWidget ?? AppText(
           text: title ?? '',
           fontWeight: FontWeight.w500,
           fontSize: 17.dp,
