@@ -33,10 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =
-          MediaQuery
-              .of(context)
-              .size
-              .height * 0.36;
+          MediaQuery.of(context).size.height * 0.36;
     });
     _scrollController.addListener(() {
       if (_scrollController.position.pixels ==
@@ -71,48 +68,52 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double _minHeight = MediaQuery
-        .of(context)
-        .size
-        .height * 0.36;
-    final double _maxHeight = MediaQuery
-        .of(context)
-        .size
-        .height * 0.88;
+    final double _minHeight = MediaQuery.of(context).size.height * 0.36;
+    final double _maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
-      appBar:  CustomAppBar(
+      appBar: CustomAppBar(
         backGroundColor: AppColors.white,
-        leadingWidth:homeController.currentHeight.value== MediaQuery
-            .of(context)
-            .size
-            .height * 0.88?null: MediaQuery.of(context).size.width * 0.28,
-     titleWidget: homeController.currentHeight.value== MediaQuery
-         .of(context)
-         .size
-         .height * 0.88? Center(child: HomeScoreCardDetail(animatedContainer: true,)):Container(),
-leading:homeController.currentHeight.value== MediaQuery
-    .of(context)
-    .size
-    .height * 0.88?null: Container(
-
-  margin: EdgeInsets.symmetric(horizontal: 16,vertical: 8),
-  padding:  EdgeInsets.all(8),
-  decoration: BoxDecoration(
-    border:Border.all(color: AppColors.markColor),
-    borderRadius: BorderRadius.circular(6)
-  ),
-  child: Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      IconWidget(image: IconsAsset.favoriteIcon),
-      SizedBox(
-        width: 6.dp,
-      ),
-      AppText(text: '600',fontWeight: FontWeight.w600,fontSize: 12.dp,)
-    ],
-  ),
-),
+        leadingWidth: homeController.currentHeight.value ==
+                MediaQuery.of(context).size.height * 0.88
+            ? null
+            : MediaQuery.of(context).size.width * 0.28,
+        titleWidget: homeController.currentHeight.value ==
+                MediaQuery.of(context).size.height * 0.88
+            ? Center(
+                child: HomeScoreCardDetail(
+                animatedContainer: true,
+              ))
+            : Container(),
+        leading: homeController.currentHeight.value ==
+                MediaQuery.of(context).size.height * 0.88
+            ? IconWidget(
+          padding: EdgeInsets.all(8),
+                image: IconsAsset.editCircle,
+                height: 24.dp,
+                width: 24.dp,
+              )
+            : Container(
+                margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.markColor),
+                    borderRadius: BorderRadius.circular(6)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    IconWidget(image: IconsAsset.favoriteIcon),
+                    SizedBox(
+                      width: 6.dp,
+                    ),
+                    AppText(
+                      text: '600',
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12.dp,
+                    )
+                  ],
+                ),
+              ),
       ),
       body: Stack(
         children: [
@@ -136,14 +137,8 @@ leading:homeController.currentHeight.value== MediaQuery
               right: 0,
               child: Container(
                 padding: EdgeInsets.all(16),
-                height: MediaQuery
-                    .of(context)
-                    .size
-                    .height * 0.4,
-                width: MediaQuery
-                    .of(context)
-                    .size
-                    .width,
+                height: MediaQuery.of(context).size.height * 0.4,
+                width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
                     color: AppColors.white,
                     borderRadius: BorderRadius.only(
@@ -152,23 +147,14 @@ leading:homeController.currentHeight.value== MediaQuery
                 child: Column(
                   children: [
                     Container(
-                      height: MediaQuery
-                          .of(context)
-                          .size
-                          .height * 0.24,
-                      width: MediaQuery
-                          .of(context)
-                          .size
-                          .width,
+                      height: MediaQuery.of(context).size.height * 0.24,
+                      width: MediaQuery.of(context).size.width,
                       decoration: BoxDecoration(
                           color: AppColors.darkOrangeColor,
                           borderRadius: BorderRadius.circular(20)),
                     ),
                     SizedBox(
-                      height: MediaQuery
-                          .of(context)
-                          .size
-                          .height * 0.025,
+                      height: MediaQuery.of(context).size.height * 0.025,
                     ),
                     const HomeScoreCardDetail()
                   ],
@@ -201,146 +187,140 @@ leading:homeController.currentHeight.value== MediaQuery
                 });
               },
               child: Obx(
-                    () =>
-                    AnimatedContainer(
-                        padding: EdgeInsets.all(16),
-                        duration: Duration(milliseconds: 300),
-                        height: homeController.currentHeight.value,
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(32),
-                          ),
+                () => AnimatedContainer(
+                    padding: EdgeInsets.all(16),
+                    duration: Duration(milliseconds: 300),
+                    height: homeController.currentHeight.value,
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(32),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Center(
+                            child: IconWidget(image: IconsAsset.sheetOpener)),
+                        SizedBox(
+                          height: 6.dp,
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-
-                            Center(
-                                child: IconWidget(
-                                    image: IconsAsset.sheetOpener)),
-                            SizedBox(
-                              height: 6.dp,
-                            ),
-                            AppText(
-                              text: 'What’s new ?',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16.dp,
-                              color: AppColors.blackTextColor,
-                            ),
-                            SizedBox(
-                              height: 6.dp,
-                            ),
-
-    homeController.currentHeight.value ==
-    MediaQuery.of(context).size.height * 0.88?Container():   Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: MediaQuery
-                                      .of(context)
-                                      .size
-                                      .width,
-                                  padding: EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                      color: AppColors.lightShadeGreyColor),
-                                  child: Row(
-                                    children: [
-                                      IconWidget(
-                                        image: IconsAsset.editCircle,
-                                        height: 29.dp,
-                                        width: 29.dp,
-                                      ),
-                                      SizedBox(
-                                        width: 8.dp,
-                                      ),
-                                      AppText(
-                                          text: '| what’s in your mind',
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14.dp,
-                                          color: AppColors.black1TextColor)
-                                    ],
+                        AppText(
+                          text: 'What’s new ?',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16.dp,
+                          color: AppColors.blackTextColor,
+                        ),
+                        SizedBox(
+                          height: 6.dp,
+                        ),
+                        homeController.currentHeight.value ==
+                                MediaQuery.of(context).size.height * 0.88
+                            ? Container()
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: MediaQuery.of(context).size.width,
+                                    padding: EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                        color: AppColors.lightShadeGreyColor),
+                                    child: Row(
+                                      children: [
+                                        IconWidget(
+                                          image: IconsAsset.editCircle,
+                                          height: 29.dp,
+                                          width: 29.dp,
+                                        ),
+                                        SizedBox(
+                                          width: 8.dp,
+                                        ),
+                                        AppText(
+                                            text: '| what’s in your mind',
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14.dp,
+                                            color: AppColors.black1TextColor)
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                SizedBox(
-                                  height: 8.dp,
-                                ),
-                              ],
-                            ),
-
-                            Obx(() =>
+                                  SizedBox(
+                                    height: 8.dp,
+                                  ),
+                                ],
+                              ),
+                        Obx(() =>
                             // homeController.isPostLoading.value
                             //     ? loadingWidget()
                             //     :
                             (homeController.postModel.value.postData?.data ??
-                                [])
-                                .isEmpty
+                                        [])
+                                    .isEmpty
                                 ? Center(
-                              child: AppText(
-                                text: 'No Data Found...',
-                                fontWeight: FontWeight.w400,
-                                fontSize: 17.dp,
-                                textAlign: TextAlign.center,
-                                letterSpacing: 0.5,
-                              ),
-                            )
-                                : Expanded(
-                              child: Padding(
-                                padding:
-                                const EdgeInsets.only(bottom: 55),
-                                child: CustomListView<PostListData>(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 2),
-                                    fetchMore: homeController
-                                        .postHasMoreData.value,
-                                    controller: _scrollController,
-                                    loader: const Center(
-                                      child: CircularProgressIndicator(),
+                                    child: AppText(
+                                      text: 'No Data Found...',
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 17.dp,
+                                      textAlign: TextAlign.center,
+                                      letterSpacing: 0.5,
                                     ),
-                                    listOfData: homeController.postModel
-                                        .value.postData?.data ??
-                                        [],
-                                    itemBuilder: (context, post, index) {
-                                      RxBool isLiked =
-                                          (post.isLikesByAuthUser == 1)
-                                              .obs;
-                                      RxInt likesCount =
-                                          (post.likes ?? 0).obs;
-                                      return PostCard(
-                                        post: post,
-                                        isLiked: isLiked,
-                                        likesCount: likesCount,
-                                        onLike: (postId) {
-                                          homeController
-                                              .likePostController(
-                                              postId: postId);
-                                        },
-                                        onDislike: (postId) {
-                                          homeController
-                                              .disLikePostController(
-                                              postId: postId);
-                                        },
-                                        onComments: (postId) {
-                                          homeController
-                                              .getCommentController(
-                                              page: 1,
-                                              postId: postId);
-                                          _buildBottomCommentSheet(
-                                              postId);
-                                        },
-                                        onShares: (postId) {},
-                                        onLikesList: (postId) {
-                                          homeController
-                                              .getPostLikeListController(
-                                              postId: postId);
-                                          _buildBottomLikeSheet(postId);
-                                        },
-                                      );
-                                    }),
-                              ),
-                            )),
-                          ],
-                        )),
+                                  )
+                                : Expanded(
+                                    child: Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 55),
+                                      child: CustomListView<PostListData>(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 2),
+                                          fetchMore: homeController
+                                              .postHasMoreData.value,
+                                          controller: _scrollController,
+                                          loader: const Center(
+                                            child: CircularProgressIndicator(),
+                                          ),
+                                          listOfData: homeController.postModel
+                                                  .value.postData?.data ??
+                                              [],
+                                          itemBuilder: (context, post, index) {
+                                            RxBool isLiked =
+                                                (post.isLikesByAuthUser == 1)
+                                                    .obs;
+                                            RxInt likesCount =
+                                                (post.likes ?? 0).obs;
+                                            return PostCard(
+                                              post: post,
+                                              isLiked: isLiked,
+                                              likesCount: likesCount,
+                                              onLike: (postId) {
+                                                homeController
+                                                    .likePostController(
+                                                        postId: postId);
+                                              },
+                                              onDislike: (postId) {
+                                                homeController
+                                                    .disLikePostController(
+                                                        postId: postId);
+                                              },
+                                              onComments: (postId) {
+                                                homeController
+                                                    .getCommentController(
+                                                        page: 1,
+                                                        postId: postId);
+                                                _buildBottomCommentSheet(
+                                                    postId);
+                                              },
+                                              onShares: (postId) {},
+                                              onLikesList: (postId) {
+                                                homeController
+                                                    .getPostLikeListController(
+                                                        postId: postId);
+                                                _buildBottomLikeSheet(postId);
+                                              },
+                                            );
+                                          }),
+                                    ),
+                                  )),
+                      ],
+                    )),
               ),
             ),
           ),
@@ -362,10 +342,7 @@ leading:homeController.currentHeight.value== MediaQuery
     return Get.bottomSheet(
       Container(
         padding: const EdgeInsets.all(16.0),
-        height: MediaQuery
-            .of(context)
-            .size
-            .height * 0.9,
+        height: MediaQuery.of(context).size.height * 0.9,
         decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
@@ -382,77 +359,76 @@ leading:homeController.currentHeight.value== MediaQuery
             ),
             Center(
                 child: AppText(
-                  text: 'Likes',
-                  fontSize: 16.dp,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w700,
-                )),
+              text: 'Likes',
+              fontSize: 16.dp,
+              color: Colors.black,
+              fontWeight: FontWeight.w700,
+            )),
             Obx(
-                  () =>
-              homeController.isPostLikeLoading.value
+              () => homeController.isPostLikeLoading.value
                   ? loadingWidget()
                   : (homeController.postLikeListModel.value.data?.data ?? [])
-                  .isEmpty
-                  ? Center(
-                child: AppText(
-                  text: 'No Data Found...',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 17.dp,
-                  textAlign: TextAlign.center,
-                  letterSpacing: 0.5,
-                ),
-              )
-                  : CustomListView<PostLikeList>(
-                  listOfData: homeController
-                      .postLikeListModel.value.data?.data ??
-                      [],
-                  itemBuilder: (context, postLike, index) {
-                    return Column(
-                      children: [
-                        Table(
-                          columnWidths: const {
-                            0: FlexColumnWidth(1),
-                            1: FlexColumnWidth(9),
-                          },
-                          children: [
-                            TableRow(children: [
-                              roundNetworkCacheImgWidget(
-                                  imageUrl: postLike.profileImage ?? '',
-                                  height: 29.dp,
-                                  width: 29.dp,
-                                  fit: BoxFit.contain),
-                              Padding(
-                                padding: EdgeInsets.only(left: 8.dp),
-                                child: Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                          .isEmpty
+                      ? Center(
+                          child: AppText(
+                            text: 'No Data Found...',
+                            fontWeight: FontWeight.w400,
+                            fontSize: 17.dp,
+                            textAlign: TextAlign.center,
+                            letterSpacing: 0.5,
+                          ),
+                        )
+                      : CustomListView<PostLikeList>(
+                          listOfData: homeController
+                                  .postLikeListModel.value.data?.data ??
+                              [],
+                          itemBuilder: (context, postLike, index) {
+                            return Column(
+                              children: [
+                                Table(
+                                  columnWidths: const {
+                                    0: FlexColumnWidth(1),
+                                    1: FlexColumnWidth(9),
+                                  },
                                   children: [
-                                    AppText(
-                                      text: postLike.name ?? '',
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 14.dp,
-                                    ),
-                                    SizedBox(
-                                      height: 5.dp,
-                                    ),
-                                    AppText(
-                                      text: '2d',
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 13.dp,
-                                      color: Colors.grey,
-                                    ),
+                                    TableRow(children: [
+                                      roundNetworkCacheImgWidget(
+                                          imageUrl: postLike.profileImage ?? '',
+                                          height: 29.dp,
+                                          width: 29.dp,
+                                          fit: BoxFit.contain),
+                                      Padding(
+                                        padding: EdgeInsets.only(left: 8.dp),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            AppText(
+                                              text: postLike.name ?? '',
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 14.dp,
+                                            ),
+                                            SizedBox(
+                                              height: 5.dp,
+                                            ),
+                                            AppText(
+                                              text: '2d',
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 13.dp,
+                                              color: Colors.grey,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ])
                                   ],
                                 ),
-                              ),
-                            ])
-                          ],
-                        ),
-                        Divider(
-                          height: 11.dp,
-                        )
-                      ],
-                    );
-                  }),
+                                Divider(
+                                  height: 11.dp,
+                                )
+                              ],
+                            );
+                          }),
             ),
           ],
         ),
@@ -461,5 +437,3 @@ leading:homeController.currentHeight.value== MediaQuery
     );
   }
 }
-
-
