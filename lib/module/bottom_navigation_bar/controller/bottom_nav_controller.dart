@@ -18,7 +18,7 @@ class BottomNavController extends GetxController {
   RxList<String> bottomTabName = <String>[
     "Home",
     "Dashboard",
-    "MIT",
+    "Mark",
     "Execution",
     "Connect",
   ].obs;

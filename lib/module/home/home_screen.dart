@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -32,36 +34,13 @@ class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
   final HomeController homeController = Get.put(HomeController());
   final ScrollController _scrollController = ScrollController();
-  late AnimationController
-      _animationController; // Use 'late' to indicate that it will be initialized later.
-  late Animation<double> _rotationAnimation;
-  late Animation<double> _degOneTranslationAnimation;
-  late Animation<double> _degTwoTranslationAnimation;
-  late Animation<double> _degThreeTranslationAnimation;
+   final GlobalKey appBarKey = GlobalKey();
+  OverlayEntry? _overlayEntry;
 
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: Duration(milliseconds: 300),
-    )..addListener(() {
-        setState(() {});
-      });
 
-    _rotationAnimation = Tween<double>(begin: 0.0, end: 45.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
-    );
-
-    _degOneTranslationAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
-    );
-    _degTwoTranslationAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
-    );
-    _degThreeTranslationAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
-    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.36;
@@ -99,74 +78,62 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
-  @override
-  void dispose() {
-    _animationController
-        .dispose(); // Make sure to dispose of the controller to free up resources
-    super.dispose();
+  void _toggleMenu() {
+    if (_overlayEntry != null) {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+    } else {
+      _showOverlayMenu();
+    }
   }
 
-  void _showOverlay(BuildContext context) {
-    OverlayState overlayState = Overlay.of(
-        context); // Adding null assertion operator (!) to ensure it's not null
-    OverlayEntry overlayEntry = OverlayEntry(
-      builder: (context) => Positioned(
-        top: kToolbarHeight + 10, // Just below the AppBar
-        left: MediaQuery.of(context).size.width / 2 -
-            50, // Center the icons horizontally
-        child: Stack(
-          children: [
-            Transform.translate(
-              offset: Offset.fromDirection(getRadiansFromDegree(270),
-                  _degOneTranslationAnimation.value * 100),
-              child: Transform(
-                  transform: Matrix4.rotationZ(
-                      getRadiansFromDegree(_rotationAnimation.value))
-                    ..scale(_degOneTranslationAnimation.value),
-                  alignment: Alignment.center,
-                  child: IconWidget(image: IconsAsset.favorite)),
+  void _showOverlayMenu() {
+    if (appBarKey.currentContext == null) {
+      debugPrint("AppBar key context is null. Cannot show overlay menu.");
+      return;
+    }
+
+    RenderBox renderBox = appBarKey.currentContext!.findRenderObject() as RenderBox;
+    Offset position = renderBox.localToGlobal(Offset.zero);
+
+    _overlayEntry = OverlayEntry(
+      builder: (context) {
+        return Positioned(
+            top: position.dy +50,
+            right: 15, min
+          child: Container(
+            height: MediaQuery.of(context).size.height *0.2,
+            width:  MediaQuery.of(context).size.width * 0.4,
+            child: Stack(
+              children: [
+             Positioned(
+                 top: 0,
+                 right: 75,
+                 child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,)),
+                Positioned(
+                    top: 50,
+                    right: 50,
+                    child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,)),
+                Positioned(
+                    top: 80,
+                    right: 0,
+                    child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,))
+
+              ],
             ),
-            Transform.translate(
-              offset: Offset.fromDirection(getRadiansFromDegree(225),
-                  _degTwoTranslationAnimation.value * 100),
-              child: Transform(
-                transform: Matrix4.rotationZ(
-                    getRadiansFromDegree(_rotationAnimation.value))
-                  ..scale(_degTwoTranslationAnimation.value),
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.add,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-            Transform.translate(
-              offset: Offset.fromDirection(getRadiansFromDegree(180),
-                  _degThreeTranslationAnimation.value * 100),
-              child: Transform(
-                transform: Matrix4.rotationZ(
-                    getRadiansFromDegree(_rotationAnimation.value))
-                  ..scale(_degThreeTranslationAnimation.value),
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.add,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+          )
+        );
+      },
     );
 
-    overlayState.insert(overlayEntry);
+    Overlay.of(context).insert(_overlayEntry!);
   }
 
   @override
-  double getRadiansFromDegree(double degree) {
-    return degree * (3.1415926535897932 / 180.0);
+  void dispose() {
+    _overlayEntry?.remove();
+    super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     final double _minHeight = MediaQuery.of(context).size.height * 0.36;
@@ -174,6 +141,7 @@ class _HomeScreenState extends State<HomeScreen>
 
     return Scaffold(
       appBar: AppBar(
+        key: appBarKey,
         elevation: 0,
         actions: [
           IconWidget(
@@ -181,14 +149,7 @@ class _HomeScreenState extends State<HomeScreen>
             image: IconsAsset.favoriteIcon,
             height: 22.dp,
             width: 22.dp,
-            onTap: () {
-              if (_animationController.isCompleted) {
-                _animationController.reverse();
-              } else {
-                _animationController.forward();
-              }
-              _showOverlay(context); // Show the overlay when button is clicked
-            },
+            onTap: _toggleMenu
           )
         ],
         backgroundColor: AppColors.white,
@@ -641,6 +602,92 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       ),
       isScrollControlled: true,
+    );
+  }
+}
+
+class CircularMenu extends StatelessWidget {
+  final Animation<double> degOneTranslationAnimation;
+  final Animation<double> degTwoTranslationAnimation;
+  final Animation<double> degThreeTranslationAnimation;
+  final Animation<double> rotationAnimation;
+
+  const CircularMenu({
+    required this.degOneTranslationAnimation,
+    required this.degTwoTranslationAnimation,
+    required this.degThreeTranslationAnimation,
+    required this.rotationAnimation,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        CircularMenuIcon(
+          degree: 180, // Left from top-right corner
+          animationValue: degOneTranslationAnimation.value,
+          rotationValue: rotationAnimation.value,
+          color: Colors.blue,
+          icon: Icons.favorite,
+        ),
+        CircularMenuIcon(
+          degree: 135, // Diagonal bottom-left
+          animationValue: degTwoTranslationAnimation.value,
+          rotationValue: rotationAnimation.value,
+          color: Colors.green,
+          icon: Icons.camera_alt,
+        ),
+        CircularMenuIcon(
+          degree: 90, // Straight down
+          animationValue: degThreeTranslationAnimation.value,
+          rotationValue: rotationAnimation.value,
+          color: Colors.orange,
+          icon: Icons.settings,
+        ),
+      ],
+    );
+  }
+}
+
+class CircularMenuIcon extends StatelessWidget {
+  final double degree;
+  final double animationValue;
+  final double rotationValue;
+  final Color color;
+  final IconData icon;
+
+  const CircularMenuIcon({
+    required this.degree,
+    required this.animationValue,
+    required this.rotationValue,
+    required this.color,
+    required this.icon,
+  });
+
+  double getRadiansFromDegree(double degree) {
+    return degree * (pi / 180);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final double radius = 130.0 * animationValue; // Adjust radius as needed
+
+    return Transform.translate(
+      offset: Offset(
+        radius * cos(getRadiansFromDegree(degree)), // X-axis
+        radius * sin(getRadiansFromDegree(degree)), // Y-axis
+      ),
+      child: Transform.rotate(
+        angle: getRadiansFromDegree(rotationValue),
+        child: CircleAvatar(
+          radius: 25, // Adjust size as needed
+          backgroundColor: color,
+          child: Icon(
+            icon,
+            color: Colors.white,
+          ),
+        ),
+      ),
     );
   }
 }
