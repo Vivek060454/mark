@@ -18,7 +18,11 @@ class AuthController extends GetxController {
   TextEditingController otpCon = TextEditingController();
 
   RxBool isLoading = false.obs;
+  RxBool isOTPFilled = false.obs;
+  RxBool termsAgree = true.obs;
+  RxBool privacyAgree = true.obs;
   Rx<LoginModel> loginModel = LoginModel().obs;
+  RxInt tabIndex = 0.obs;
 
   Future<void> getOtpController({
     required String loginId,

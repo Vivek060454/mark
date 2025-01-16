@@ -5,7 +5,7 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 class SplashController extends GetxController {
   void openScreen() async {
     await Future.delayed(
-      const Duration(seconds: 2),
+      const Duration(seconds: 3),
     );
     AppSharedPreference.jwtToken != null && AppSharedPreference.getAllTabPassed == true
         ? Get.offAllNamed(Routes.bottomNavigationScreen)

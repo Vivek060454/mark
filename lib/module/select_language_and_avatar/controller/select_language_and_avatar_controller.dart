@@ -15,6 +15,7 @@ class SelectLanguageAndAvatarController extends GetxController {
   /// select avatar
   RxBool isAvatarLoading = false.obs;
   Rx<SelectAvatarModel> avatarModel = SelectAvatarModel().obs;
+  RxInt selectedAvatarIndex = 0.obs;
 
   Future<void> selectAvatarApi() async {
     try {

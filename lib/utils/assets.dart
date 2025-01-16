@@ -4,27 +4,11 @@ class IconsAsset {
   static const String mark = '$icons/mark.png';
 
   /// login
-  static const String landScapeGSPG = '$icons/landscapegspg.png';
-  static const String eye = '$icons/eye.png';
-  static const String eyeOff = '$icons/eyeOff.png';
-  static const String user = '$icons/user.png';
-  static const String lock = '$icons/lock.png';
+  static const String chatIcon = '$icons/Chat icon.png';
+  static const String nextIcon = '$icons/forward.png';
 
-  /// home screen
-  static const String upi = '$icons/upi.png';
-  static const String bill = '$icons/bill.png';
-  static const String debitCard = '$icons/debitcard.png';
-  static const String more = '$icons/more.png';
-  static const String trash = '$icons/trash.png';
-
-  /// payment screen
-  static const String insertCard = '$icons/insertcard.jpg';
-  static const String check = '$icons/check.png';
-  static const String initial = '$icons/initial.png';
-  static const String mediumWhite = '$icons/medium_white.png';
-  static const String mediumPurple = '$icons/medium_purple.png';
-  static const String lastWhite = '$icons/last_white.png';
-  static const String lastPurple = '$icons/last_purple.png';
-  static const String upiScanImg = '$icons/upiScanImg.png';
+  /// select language and avatar
+  static const String selectLanguage = '$icons/selectLanguage.png';
+  static const String success = '$icons/success.png';
+  static const String inProcess = '$icons/in_process.png';
 }
-

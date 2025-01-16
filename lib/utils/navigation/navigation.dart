@@ -4,7 +4,9 @@ import 'package:mark_app/module/authentication/screen/verify_otp_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/progress_step_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/select_avatar_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/select_language_screen.dart';
 import 'package:mark_app/module/splash/screen/splash_screen.dart';
 
 mixin Routes {
@@ -18,6 +20,8 @@ mixin Routes {
   static const String profile = '/profile';
   static const String swipeRightCameraScreen = '/swipeRightCameraScreen';
   static const String selectAvatarScreen = '/selectAvatarScreen';
+  static const String selectLanguageScreen = '/selectLanguageScreen';
+  static const String progressStepScreen = '/progressStepScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -50,10 +54,19 @@ mixin Routes {
       page: () => const ProfileScreen(),
       transition: defaultTransition,
     ),
-
     GetPage<dynamic>(
       name: selectAvatarScreen,
       page: () => const SelectAvatarScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: selectLanguageScreen,
+      page: () => const SelectLanguageScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: progressStepScreen,
+      page: () => const ProgressStepScreen(),
       transition: defaultTransition,
     ),
   ];

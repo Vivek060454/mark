@@ -16,8 +16,37 @@ class AppString {
   static const impact = ' IMPACT.';
 
   /// authentication
-  static const loginID = 'Login ID';
-  static const password = 'Password';
+  static const signInToYourAccount = 'Sign in to your Account';
+  static const enterYourEmail = 'Enter your email';
+  static const enterYourMobileNumber = 'Enter your mobile number';
+  static const iAgreeToThe = 'I agree to the ';
+  static const termsAndConditions = 'terms and conditions';
+  static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
+  static const privacyPolicy = 'privacy policy';
+  static const signIn = 'Sign in';
+  static const emailAddress = 'email address';
+  static const mobileNumber = 'mobile number';
+  static const enterVerificationCode = 'Enter verification code';
+  static const codeSentTO = 'The 6 digit code is send to your register';
+  static const verifyOTP = 'Verify OTP';
+  static const change = 'Change';
+
+  ///  progress step
+  static const twoClicksAway = "Hey, you're just 2\nclick away from\njoining us.";
+  static const loginCompletedSuccessfully = 'Login completed successfully';
+  static const step = 'Step';
+  static const languageSelection = 'Language selection';
+  static const avatarSelection = 'Avatar selection';
+  static const selectLanguage = 'Select language';
+  static const skipForNow = 'Skip for now';
+
+  /// select language and avatar
+  static const next = 'Next';
+  static const selectYourFavoriteAvatar = 'Select your favorite avatar';
+  static const randomize = 'Randomize';
+  static const saveAndContinue = 'Save and continue';
+
+  ///
   static const logIn = 'Login';
   static const confirm = 'Confirm';
   static const enterEmail = 'Enter Email';
