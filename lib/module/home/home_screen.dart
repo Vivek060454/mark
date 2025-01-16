@@ -100,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen>
       builder: (context) {
         return Positioned(
             top: position.dy +50,
-            right: 15, min
+            right: 15, 
           child: Container(
             height: MediaQuery.of(context).size.height *0.2,
             width:  MediaQuery.of(context).size.width * 0.4,

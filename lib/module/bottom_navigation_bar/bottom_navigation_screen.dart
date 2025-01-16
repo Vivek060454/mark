@@ -128,10 +128,10 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                 child: Column(
                                   children: [
                                     Container(
-                                      height:2.dp,
+                                      height:3.dp,
                                       decoration: BoxDecoration(
                                           color:index == selectedTab.value? _getColorForTab(index):AppColors.white,
-                                          borderRadius: BorderRadius.only(bottomRight: Radius.circular(6),bottomLeft: Radius.circular(6))
+                                          borderRadius: BorderRadius.only(bottomRight: Radius.circular(8),bottomLeft: Radius.circular(8))
                                       ),
                                     ),
                                     Container(
@@ -185,10 +185,11 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                               text: bottomNavController
                                                   .bottomTabName[index],
                                               fontSize:   selectedTab.value == index
-                                                  ? 14
-                                                  : 12,
+                                                  ? 12.dp
+                                                  : 10.dp,
                                               maxLines: 1,
                                               decoration: TextDecoration.none,
+                                              overflow: TextOverflow.ellipsis,
                                               color:
                                               AppColors.bottomTextColor
 
