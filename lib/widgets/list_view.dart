@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mark_app/widgets/tag_line_loader.dart';
 
 /// A generic, reusable `StatelessWidget` that creates a list view for any type of data.
 class CustomListView<T> extends StatelessWidget {
@@ -57,7 +58,7 @@ class CustomListView<T> extends StatelessWidget {
       itemBuilder: (context, index) {
         if (fetchMore && index == listOfData.length) {
           // Display the loader if it's the last item and `fetchMore` is true
-          return loader ?? const Center(child: CircularProgressIndicator());
+          return loader ?? CircularLoader();
         }
         if (index < listOfData.length) {
           return itemBuilder(context, listOfData[index], index);

@@ -16,6 +16,7 @@ import '../../widgets/custom_appBar.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/loading_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
+import '../../widgets/tag_line_loader.dart';
 import 'controller/home_controller.dart';
 import 'widget/center_home_animated.dart';
 import 'package:shimmer/shimmer.dart';
@@ -106,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   void _showOverlay(BuildContext context) {
     OverlayState overlayState = Overlay.of(
-        context)!; // Adding null assertion operator (!) to ensure it's not null
+        context); // Adding null assertion operator (!) to ensure it's not null
     OverlayEntry overlayEntry = OverlayEntry(
       builder: (context) => Positioned(
         top: kToolbarHeight + 10, // Just below the AppBar
@@ -442,15 +443,7 @@ class _HomeScreenState extends State<HomeScreen>
                             (homeController.postModel.value.postData?.data ??
                                         [])
                                     .isEmpty
-                                ? Center(
-                                    child: AppText(
-                                      text: 'No Data Found...',
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 17.dp,
-                                      textAlign: TextAlign.center,
-                                      letterSpacing: 0.5,
-                                    ),
-                                  )
+                                ?CircularLoader()
                                 : Expanded(
                                     child: Padding(
                                       padding:
@@ -461,9 +454,9 @@ class _HomeScreenState extends State<HomeScreen>
                                           fetchMore: homeController
                                               .postHasMoreData.value,
                                           controller: _scrollController,
-                                          loader: const Center(
-                                            child: CircularProgressIndicator(),
-                                          ),
+                                          // loader: const Center(
+                                          //   child: CircularProgressIndicator(),
+                                          // ),
                                           listOfData: homeController.postModel
                                                   .value.postData?.data ??
                                               [],
