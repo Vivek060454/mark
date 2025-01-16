@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -101,13 +104,9 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             fontWeight: FontWeight.w400,
             color: AppColors.blackTextColor,
           ),
-          homeController.isScoreCardLoading.value?WaveDots():     AppText(
-            text:  '${homeController.scoreCardModel.value.totalUsers??' '}',
-            fontSize: 14.dp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.blackTextColor,
-          ),
-
+          homeController.isScoreCardLoading.value
+              ? WaveDots() // Show loading indicator when loading
+              : NumberAnimation(),
         ],
       ),
 
@@ -119,10 +118,10 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               // Center the row horizontally
               children: [
-                _buildIconWithData('Active Users',formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
+                _buildIconWithData('Active Users', '${homeController.scoreCardModel.value.totalUsers??' '}', IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
                 _buildIconWithData(
-                    'Total Execution',formatNumber(homeController.scoreCardModel.value.noOfExecutions??0)  , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
-                _buildIconWithData('Active Teams', formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
+                    'Total Execution',  '${homeController.scoreCardModel.value.noOfExecutions??' '}', IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
+                _buildIconWithData('Active Teams',  '${homeController.scoreCardModel.value.noOfTeams??' '}', IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
               ],
             ),
           ),
@@ -159,23 +158,80 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
       ),
     );
   }
-  String formatNumber(int number) {
-    if (number < 1000) {
-      return number.toString();
-    } else if (number >= 1000 && number < 100000) {
-      return (number / 1000).toStringAsFixed(1) + 'K';
-    } else if (number >= 100000 && number < 10000000) {
-      return (number / 100000).toStringAsFixed(1) + 'L';
-    } else if (number >= 10000000 && number < 1000000000) {
-      return (number / 1000000).toStringAsFixed(1) + 'M';
-    } else if (number >= 1000000000) {
-      return (number / 1000000000).toStringAsFixed(1) + 'B';
-    }
-    return number.toString(); // Default return
-  }
+}
+class NumberAnimation extends StatefulWidget {
+  const NumberAnimation({super.key});
 
+  @override
+  _NumberAnimationState createState() => _NumberAnimationState();
 }
 
+class _NumberAnimationState extends State<NumberAnimation> {
+  final homeController = Get.put(HomeController());
+
+  late Timer _timer;
+  int _displayedNumber = 0; // The random number to display
+  int _finalNumber = 0; // The actual number to show at the end
+
+  @override
+  void initState() {
+    super.initState();
+    _finalNumber = homeController.scoreCardModel.value.totalUsers ?? 0;
+    _showRandomNumbers();
+  }
+
+  void _showRandomNumbers() {
+    const duration = Duration(milliseconds: 600);
+    _timer = Timer.periodic(Duration(milliseconds: 100), (timer) {
+      if (timer.tick < duration.inMilliseconds / 100) {
+        // Generate and show a random number
+        setState(() {
+          _displayedNumber = Random().nextInt(99999);
+        });
+      } else {
+        // After the duration, stop showing random numbers and display the final number
+        setState(() {
+          _displayedNumber = _finalNumber;
+        });
+        _timer.cancel();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel(); // Cancel the timer when widget is disposed
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // AppText(
+          //   text: 'Total Execution',
+          //   fontSize: 10.dp,
+          //   fontWeight: FontWeight.w400,
+          //   color: AppColors.blackTextColor,
+          // ),
+          AnimatedSwitcher(
+            duration: Duration(milliseconds: 100),
+            child: AppText(
+              key: ValueKey<int>(_displayedNumber),
+              text: '$_displayedNumber',
+              fontSize: 14.dp,
+              fontWeight: FontWeight.w600,
+              color: AppColors.blackTextColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 class BorderPainter extends CustomPainter {
   final double progress;
 
