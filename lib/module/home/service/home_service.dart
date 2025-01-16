@@ -282,5 +282,20 @@ class HomeService {
       rethrow;
     }
   }
+  static Future<http.Response> getHomeBannerService() async {
+    try {
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall
+          .get(AppConfig.getHomeImagesUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getHomeBannerService error :- $e $st");
+      rethrow;
+    }
+  }
 
 }

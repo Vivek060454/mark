@@ -119,10 +119,10 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               // Center the row horizontally
               children: [
-                _buildIconWithData('Active Users', '${homeController.scoreCardModel.value.totalUsers??' '}', IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
+                _buildIconWithData('Active Users',formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
                 _buildIconWithData(
-                    'Total Execution',  '${homeController.scoreCardModel.value.noOfExecutions??' '}', IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
-                _buildIconWithData('Active Teams',  '${homeController.scoreCardModel.value.noOfTeams??' '}', IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
+                    'Total Execution',formatNumber(homeController.scoreCardModel.value.noOfExecutions??0)  , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
+                _buildIconWithData('Active Teams', formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
               ],
             ),
           ),
@@ -159,6 +159,21 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
       ),
     );
   }
+  String formatNumber(int number) {
+    if (number < 1000) {
+      return number.toString();
+    } else if (number >= 1000 && number < 100000) {
+      return (number / 1000).toStringAsFixed(1) + 'K';
+    } else if (number >= 100000 && number < 10000000) {
+      return (number / 100000).toStringAsFixed(1) + 'L';
+    } else if (number >= 10000000 && number < 1000000000) {
+      return (number / 1000000).toStringAsFixed(1) + 'M';
+    } else if (number >= 1000000000) {
+      return (number / 1000000000).toStringAsFixed(1) + 'B';
+    }
+    return number.toString(); // Default return
+  }
+
 }
 
 class BorderPainter extends CustomPainter {

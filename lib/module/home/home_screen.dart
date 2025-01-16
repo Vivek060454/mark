@@ -10,12 +10,15 @@ import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../utils/assets.dart';
 import '../../widgets/custom_appBar.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/loading_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
 import 'controller/home_controller.dart';
+import 'widget/center_home_animated.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,13 +27,40 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen>
+    with SingleTickerProviderStateMixin {
   final HomeController homeController = Get.put(HomeController());
   final ScrollController _scrollController = ScrollController();
+  late AnimationController
+      _animationController; // Use 'late' to indicate that it will be initialized later.
+  late Animation<double> _rotationAnimation;
+  late Animation<double> _degOneTranslationAnimation;
+  late Animation<double> _degTwoTranslationAnimation;
+  late Animation<double> _degThreeTranslationAnimation;
 
   @override
   void initState() {
     super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 300),
+    )..addListener(() {
+        setState(() {});
+      });
+
+    _rotationAnimation = Tween<double>(begin: 0.0, end: 45.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+
+    _degOneTranslationAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+    _degTwoTranslationAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+    _degThreeTranslationAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.36;
@@ -46,6 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       }
     });
+
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
   }
 
@@ -67,18 +98,103 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  void dispose() {
+    _animationController
+        .dispose(); // Make sure to dispose of the controller to free up resources
+    super.dispose();
+  }
+
+  void _showOverlay(BuildContext context) {
+    OverlayState overlayState = Overlay.of(
+        context)!; // Adding null assertion operator (!) to ensure it's not null
+    OverlayEntry overlayEntry = OverlayEntry(
+      builder: (context) => Positioned(
+        top: kToolbarHeight + 10, // Just below the AppBar
+        left: MediaQuery.of(context).size.width / 2 -
+            50, // Center the icons horizontally
+        child: Stack(
+          children: [
+            Transform.translate(
+              offset: Offset.fromDirection(getRadiansFromDegree(270),
+                  _degOneTranslationAnimation.value * 100),
+              child: Transform(
+                  transform: Matrix4.rotationZ(
+                      getRadiansFromDegree(_rotationAnimation.value))
+                    ..scale(_degOneTranslationAnimation.value),
+                  alignment: Alignment.center,
+                  child: IconWidget(image: IconsAsset.favorite)),
+            ),
+            Transform.translate(
+              offset: Offset.fromDirection(getRadiansFromDegree(225),
+                  _degTwoTranslationAnimation.value * 100),
+              child: Transform(
+                transform: Matrix4.rotationZ(
+                    getRadiansFromDegree(_rotationAnimation.value))
+                  ..scale(_degTwoTranslationAnimation.value),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.add,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            Transform.translate(
+              offset: Offset.fromDirection(getRadiansFromDegree(180),
+                  _degThreeTranslationAnimation.value * 100),
+              child: Transform(
+                transform: Matrix4.rotationZ(
+                    getRadiansFromDegree(_rotationAnimation.value))
+                  ..scale(_degThreeTranslationAnimation.value),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.add,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    overlayState.insert(overlayEntry);
+  }
+
+  @override
+  double getRadiansFromDegree(double degree) {
+    return degree * (3.1415926535897932 / 180.0);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final double _minHeight = MediaQuery.of(context).size.height * 0.36;
     final double _maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
-      appBar: CustomAppBar(
-        backGroundColor: AppColors.white,
+      appBar: AppBar(
+        elevation: 0,
+        actions: [
+          IconWidget(
+            padding: EdgeInsets.all(8),
+            image: IconsAsset.favoriteIcon,
+            height: 22.dp,
+            width: 22.dp,
+            onTap: () {
+              if (_animationController.isCompleted) {
+                _animationController.reverse();
+              } else {
+                _animationController.forward();
+              }
+              _showOverlay(context); // Show the overlay when button is clicked
+            },
+          )
+        ],
+        backgroundColor: AppColors.white,
         leadingWidth: homeController.currentHeight.value ==
                 MediaQuery.of(context).size.height * 0.88
-            ? null
+            ? MediaQuery.of(context).size.width * 0.15
             : MediaQuery.of(context).size.width * 0.28,
-        titleWidget: homeController.currentHeight.value ==
+        title: homeController.currentHeight.value ==
                 MediaQuery.of(context).size.height * 0.88
             ? Center(
                 child: HomeScoreCardDetail(
@@ -88,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
         leading: homeController.currentHeight.value ==
                 MediaQuery.of(context).size.height * 0.88
             ? IconWidget(
-          padding: EdgeInsets.all(8),
+                padding: EdgeInsets.all(8),
                 image: IconsAsset.editCircle,
                 height: 24.dp,
                 width: 24.dp,
@@ -131,6 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
+
           Positioned(
               top: 0,
               left: 0,
@@ -146,12 +263,82 @@ class _HomeScreenState extends State<HomeScreen> {
                         bottomRight: Radius.circular(32))),
                 child: Column(
                   children: [
-                    Container(
-                      height: MediaQuery.of(context).size.height * 0.24,
-                      width: MediaQuery.of(context).size.width,
-                      decoration: BoxDecoration(
-                          color: AppColors.darkOrangeColor,
-                          borderRadius: BorderRadius.circular(20)),
+                    Obx(
+                      () => homeController.isBannerLoading.value
+                          ? Shimmer.fromColors(
+                              baseColor: Colors.orange[300]!,
+                              highlightColor: Colors.orange[100]!,
+                              child: Container(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.24,
+                                width: MediaQuery.of(context).size.width,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      AppColors.primaryColor,
+                                      AppColors.lightOrangeColor,
+                                      AppColors.darkOrangeColor,
+                                      AppColors.dashboardColor
+                                    ],
+                                    begin: Alignment.centerLeft,
+                                    end: Alignment.centerRight,
+                                  ),
+                                ),
+                              ),
+                            )
+                          : squareNetworkCacheImgWidget(
+                              errorWidget: (context, error, stackTrace) =>
+                                  Shimmer.fromColors(
+                                    baseColor: Colors.orange[300]!,
+                                    highlightColor: Colors.orange[100]!,
+                                    child: Container(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.24,
+                                      width: MediaQuery.of(context).size.width,
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            AppColors.primaryColor,
+                                            AppColors.lightOrangeColor,
+                                            AppColors.darkOrangeColor,
+                                            AppColors.dashboardColor
+                                          ],
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.centerRight,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              placeholder: (context, url) => Shimmer.fromColors(
+                                    baseColor: Colors.orange[300]!,
+                                    highlightColor: Colors.orange[100]!,
+                                    child: Container(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.24,
+                                      width: MediaQuery.of(context).size.width,
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            AppColors.primaryColor,
+                                            AppColors.lightOrangeColor,
+                                            AppColors.darkOrangeColor,
+                                            AppColors.dashboardColor
+                                          ],
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.centerRight,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              radius: 20,
+                              height: MediaQuery.of(context).size.height * 0.24,
+                              width: MediaQuery.of(context).size.width,
+                              imageUrl: homeController
+                                      .homeBannerModel.value.projectImages ??
+                                  '',
+                              fit: BoxFit.contain),
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.025,
@@ -324,6 +511,32 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
+          // AnimationHomePage()
+          // Positioned(
+          //
+          //     // top:  MediaQuery.of(context).size.height * 0.4,
+          //     child:
+          //
+          //   // Container(
+          //   //   height:  MediaQuery.of(context).size.height * 0.1,
+          //   //   child: Column(
+          //   //     children: [
+          //   //       Container(
+          //   //         height:  MediaQuery.of(context).size.height * 0.1,
+          //   //         child: AppText(text: 'heloo'),
+          //   //       ),
+          //   //       Container(
+          //   //         height:  MediaQuery.of(context).size.height * 0.1,
+          //   //         child: AppText(text: 'heloo'),
+          //   //       ),
+          //   //       Container(
+          //   //         height:  MediaQuery.of(context).size.height * 0.1,
+          //   //         child: AppText(text: 'heloo'),
+          //   //       )
+          //   //     ],
+          //   //   ),
+          //   // )
+          // ),
         ],
       ),
     );

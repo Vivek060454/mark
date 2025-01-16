@@ -64,14 +64,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         foregroundColor: AppColors.white,
         automaticallyImplyLeading: automaticallyImplyLeading ?? true,
         leading: leading,
-        actions: (showProfile ?? true) ? [
+        actions:
+        (showProfile ?? true) ? [
           IconButton(
             onPressed: () {
               Get.toNamed(Routes.profile);
             },
             icon: const Icon(Icons.person),
           )
-        ] : action,
+        ] :
+        action,
         elevation: elevation ?? 0,
         centerTitle: centerTitle ?? false,
         // shadowColor: shadowColor ?? AppColors.white,

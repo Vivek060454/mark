@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mark_app/model/home_banner_model.dart';
 import 'package:mark_app/model/score_card_model.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
@@ -25,6 +26,8 @@ enum MediaSource { Image, Video }
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
   RxBool isScoreCardLoading = false.obs;
+  RxBool isBannerLoading = false.obs;
+
   RxBool isCommentLoading = false.obs;
   RxBool isWriteCommentLoading = false.obs;
 
@@ -42,6 +45,7 @@ class HomeController extends GetxController {
   Rx<postData.PostModel> postModel = postData.PostModel().obs;
   Rx<CommonModel> createPostCommonModel = CommonModel().obs;
   Rx<ScoreCardModel> scoreCardModel = ScoreCardModel().obs;
+  Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
 
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
   Rx<PostLikeListModel> postLikeListModel = PostLikeListModel().obs;
@@ -318,24 +322,32 @@ class HomeController extends GetxController {
     }
   }
 
+
   Future<void> getScoreCardController() async {
     try {
       isScoreCardLoading.value = true;
+
       if (!await CheckInternetConnection().internetAvailable()) {
-        AppSnackBar.noInterNetSnackBar();
+        String? storedData = await DatabaseHelper().getScoreCard();
+        if (storedData != null) {
+          final scoreCard = scoreCardModelFromJson(storedData);
+          scoreCardModel.value = scoreCard;
+        } else {
+          AppSnackBar.noInterNetSnackBar();
+        }
         isScoreCardLoading.value = false;
       } else {
         final response = await HomeService.getScoreCardService();
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getScoreCardController json:--> $json");
+
           if (json['status'] == 'success') {
-            scoreCardModel.value = ScoreCardModel.fromJson(json);
-            // AppSnackBar.showSnackBar(
-            //   title: 'Success',
-            //   message: json["message"],
-            //   backgroundColor: AppColors.green,
-            // );
+            final newScoreCard = ScoreCardModel.fromJson(json);
+            scoreCardModel.value = newScoreCard;
+
+            await DatabaseHelper().saveScoreCard(scoreCardModelToJson(newScoreCard));
+
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -343,15 +355,6 @@ class HomeController extends GetxController {
               message: json["message"],
             );
           }
-        } else if (response.statusCode == 500) {
-          AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
-          AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
-            message: json["message"],
-          );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
@@ -367,9 +370,62 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.red,
       );
       isScoreCardLoading.value = false;
-      log("getPostListController e:- $e st:- $st");
+      log("getScoreCardController e:- $e st:- $st");
     } finally {
       isScoreCardLoading.value = false;
+    }
+  }
+
+  Future<void> getHomeBannerController() async {
+    try {
+      isBannerLoading.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        String? storedData = await DatabaseHelper().getHomeBanner();
+        if (storedData != null) {
+          final homeBanner = homeBannerModelFromJson(storedData);
+          homeBannerModel.value = homeBanner;
+        } else {
+          AppSnackBar.noInterNetSnackBar();
+        }
+        isBannerLoading.value = false;
+      } else {
+        final response = await HomeService.getScoreCardService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getHomeBannerController json:--> $json");
+
+          if (json['status'] == 'success') {
+            final newHomeBanner = HomeBannerModel.fromJson(json);
+            homeBannerModel.value = newHomeBanner;
+
+            await DatabaseHelper().saveHomeBanner(homeBannerModelToJson(newHomeBanner));
+
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isBannerLoading.value = false;
+      log("getHomeBannerController e:- $e st:- $st");
+    } finally {
+      isBannerLoading.value = false;
     }
   }
 
