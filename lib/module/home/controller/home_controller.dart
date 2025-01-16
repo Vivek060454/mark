@@ -381,40 +381,49 @@ class HomeController extends GetxController {
       isBannerLoading.value = true;
 
       if (!await CheckInternetConnection().internetAvailable()) {
-        String? storedData = await DatabaseHelper().getHomeBanner();
-        if (storedData != null) {
-          final homeBanner = homeBannerModelFromJson(storedData);
+        AppSnackBar.noInterNetSnackBar();
+
+        // Load data from the database
+        final offlineData = await DatabaseHelper().getHomeBanner();
+        if (offlineData != null) {
+          final homeBanner = homeBannerModelFromJson(offlineData);
           homeBannerModel.value = homeBanner;
-        } else {
-          AppSnackBar.noInterNetSnackBar();
+
+          // Now, use the full JSON (including image URL or base64) as needed
+          // Render the image and other fields as required
         }
         isBannerLoading.value = false;
-      } else {
-        final response = await HomeService.getScoreCardService();
-        if (response.statusCode == 200) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("getHomeBannerController json:--> $json");
+        return;
+      }
 
-          if (json['status'] == 'success') {
-            final newHomeBanner = HomeBannerModel.fromJson(json);
-            homeBannerModel.value = newHomeBanner;
+      final response = await HomeService.getHomeBannerService();
 
-            await DatabaseHelper().saveHomeBanner(homeBannerModelToJson(newHomeBanner));
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        log("getHomeBannerController json:--> $json");
 
-          } else {
-            AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
-              message: json["message"],
-            );
-          }
+        if (json['status'] == 'success') {
+          final newHomeBanner = HomeBannerModel.fromJson(json);
+          homeBannerModel.value = newHomeBanner;
+
+          // Save the entire JSON (including image URL/base64) to the database
+          await DatabaseHelper().clearHomeBanner();
+          await DatabaseHelper().saveHomeBanner(jsonEncode(json));  // Store full JSON
+
+          // Now use the full JSON for rendering
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: 'Error',
             backgroundColor: AppColors.red,
-            message: response.body,
+            message: json["message"],
           );
         }
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
@@ -428,6 +437,7 @@ class HomeController extends GetxController {
       isBannerLoading.value = false;
     }
   }
+
 
 
   Future<void> writeCommentController({

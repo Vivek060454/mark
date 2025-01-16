@@ -83,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   apiCall() async {
     await homeController.getPostController(page: 1);
+    await homeController.getHomeBannerController();
   }
 
   void _showCreatePostBottomSheet(BuildContext context) {
@@ -224,7 +225,7 @@ class _HomeScreenState extends State<HomeScreen>
                       width: 6.dp,
                     ),
                     AppText(
-                      text: '600',
+                      text: 'AFR',
                       fontWeight: FontWeight.w600,
                       fontSize: 12.dp,
                     )
@@ -339,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen>
                               imageUrl: homeController
                                       .homeBannerModel.value.projectImages ??
                                   '',
-                              fit: BoxFit.contain),
+                              fit: BoxFit.fill),
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.025,
