@@ -8,6 +8,7 @@ import 'package:mark_app/model/post_list_model.dart';
 import 'package:mark_app/module/home/widget/comment_widget.dart';
 import 'package:mark_app/module/home/widget/crate_post_widget.dart';
 import 'package:mark_app/module/home/widget/home_summary_detail_widget.dart';
+import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
@@ -101,27 +102,7 @@ class _HomeScreenState extends State<HomeScreen>
         return Positioned(
             top: position.dy +50,
             right: 15, 
-          child: Container(
-            height: MediaQuery.of(context).size.height *0.2,
-            width:  MediaQuery.of(context).size.width * 0.4,
-            child: Stack(
-              children: [
-             Positioned(
-                 top: 0,
-                 right: 75,
-                 child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,)),
-                Positioned(
-                    top: 50,
-                    right: 50,
-                    child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,)),
-                Positioned(
-                    top: 80,
-                    right: 0,
-                    child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,))
-
-              ],
-            ),
-          )
+          child: MenuOption()
         );
       },
     );
@@ -144,13 +125,25 @@ class _HomeScreenState extends State<HomeScreen>
         key: appBarKey,
         elevation: 0,
         actions: [
-          IconWidget(
-            padding: EdgeInsets.all(8),
-            image: IconsAsset.favoriteIcon,
-            height: 22.dp,
-            width: 22.dp,
-            onTap: _toggleMenu
-          )
+
+          MyRippleEffectWidget(
+            onTap:_toggleMenu,
+            child: roundNetworkCacheImgWidget(
+
+                 errorWidget: (context, error, stackTrace) => IconWidget(image: IconsAsset.favoriteIcon),
+              imageUrl: '',
+              height: 30.dp,
+              width: 30.dp,
+              fit: BoxFit.contain,
+            ),
+          ),
+          // IconWidget(
+          //   padding: EdgeInsets.all(8),
+          //   image: IconsAsset.favoriteIcon,
+          //   height: 22.dp,
+          //   width: 22.dp,
+          //   onTap: _toggleMenu
+          // )
         ],
         backgroundColor: AppColors.white,
         leadingWidth: homeController.currentHeight.value ==
@@ -166,12 +159,18 @@ class _HomeScreenState extends State<HomeScreen>
             : Container(),
         leading: homeController.currentHeight.value ==
                 MediaQuery.of(context).size.height * 0.88
-            ? IconWidget(
-                padding: EdgeInsets.all(8),
-                image: IconsAsset.editCircle,
-                height: 24.dp,
-                width: 24.dp,
-              )
+            ? MyRippleEffectWidget(
+          onTap:        (){
+            _showCreatePostBottomSheet(context);
+          },
+
+            child: IconWidget(
+                  padding: EdgeInsets.all(8),
+                  image: IconsAsset.editCircle,
+                  height: 24.dp,
+                  width: 24.dp,
+                ),
+            )
             : Container(
                 margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 padding: EdgeInsets.all(8),
@@ -605,6 +604,7 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 }
+
 
 class CircularMenu extends StatelessWidget {
   final Animation<double> degOneTranslationAnimation;

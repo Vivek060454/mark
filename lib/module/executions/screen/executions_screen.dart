@@ -69,15 +69,16 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                   Positioned(
                       top: 0,
                       right: 75,
-                      child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,)),
+                      child: IconWidget(image: IconsAsset.chat,height: 32.dp,width: 32.dp,)),
                   Positioned(
                       top: 50,
                       right: 50,
-                      child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,)),
+                      child: IconWidget(image: IconsAsset.notification,height: 32.dp,width: 32.dp,)),
                   Positioned(
                       top: 80,
                       right: 0,
-                      child: IconWidget(image: IconsAsset.favoriteIcon,height: 24.dp,width: 24.dp,))
+                      child: IconWidget(image: IconsAsset.profile,height: 32.dp,width: 32.dp,))
+
 
                 ],
               ),
@@ -92,7 +93,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        key: appBarKey,
+key: appBarKey,
         elevation: 0,
         actions: [
           IconWidget(
@@ -106,16 +107,43 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         backgroundColor: AppColors.white,
         leadingWidth:  MediaQuery.of(context).size.width * 0.15,
 
-        title:Center(
-            child: HomeScoreCardDetail(
-              animatedContainer: true,
-            )),
-        leading: IconWidget(
-          padding: EdgeInsets.all(8),
-          image: IconsAsset.editCircle,
-          height: 24.dp,
-          width: 24.dp,
-        )
+        title:   Container(
+          height: 45.dp,
+          child: TextField(
+
+            controller: executionsController.serach,
+            decoration: InputDecoration(
+              hintText: "Search for “your city",
+              fillColor: AppColors.lightShadeGreyColor,
+              filled: true,
+              prefixIcon: IconWidget(
+              image:   IconsAsset.mic,
+                padding: EdgeInsets.all(11),
+              ),
+              suffixIcon: Padding(
+                padding: const EdgeInsets.all(6.0),
+                child:  IconWidget(
+                image:   IconsAsset.search,
+                padding: EdgeInsets.all(8),
+                  backgroundColor: AppColors.primaryColor,
+                  borderRadius: 90,
+              ),
+              ),
+              border: InputBorder.none,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
+
+            ),
+          )
+
+        ),
+
 
       ),
       body: Obx(
@@ -141,14 +169,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                       ),
                       child: Column(
                         children: [
-                          CustomTextField(
-                            fillColor:AppColors.lightShadeGreyColor,
-                            prefixIcon: IconWidget(image: IconsAsset.mic,padding: EdgeInsets.all(11),),
-                            suffixIcon: IconWidget(image: IconsAsset.search,padding: EdgeInsets.all(9),backgroundColor: AppColors.primaryColor,borderRadius: 90,) ,
-                            contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                            hintText: "Search for “your city",
-                            controller: executionsController.serach,
-                          ),
+
                           
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,

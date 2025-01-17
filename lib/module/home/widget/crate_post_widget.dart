@@ -7,11 +7,15 @@ import 'package:get/get.dart';
 import '../../../widgets/custom_textfield.dart';
 import '../controller/home_controller.dart';
 
-class CreatePostBottomSheet extends StatelessWidget {
+class CreatePostBottomSheet extends StatefulWidget {
    CreatePostBottomSheet({super.key});
 
-  final HomeController homeController = Get.put(HomeController());
+  @override
+  State<CreatePostBottomSheet> createState() => _CreatePostBottomSheetState();
+}
 
+class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
+  final HomeController homeController = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +132,8 @@ class CreatePostBottomSheet extends StatelessWidget {
                   ),
                 ),
 
-               SizedBox(height: 16.dp),
+
+              SizedBox(height: 16.dp),
               ElevatedButton(
                 onPressed: homeController.isLoadingPost.value
                     ? null

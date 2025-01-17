@@ -21,4 +21,16 @@ class ExecutionsService {
       rethrow;
     }
   }
+
+  static Future<http.Response> getOuService() async {
+    try {
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.post(AppConfig.ouUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getOuService error :- $e $st");
+      rethrow;
+    }
+  }
 }

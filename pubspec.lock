@@ -161,6 +161,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.1"
+  crisp_chat:
+    dependency: "direct main"
+    description:
+      name: crisp_chat
+      sha256: febd2412b87df213718d6d0308d72edc0a8638e07f6b89e3895e83785ffd092b
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.2.3"
   cross_file:
     dependency: transitive
     description:

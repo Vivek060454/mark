@@ -37,7 +37,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   void initState() {
     super.initState();
     bottomNavController.pageController =
-        PageController(initialPage: 1); // Start on Bottom Nav
+        PageController(initialPage: 1);
   }
   Color _getColorForTab(int index) {
     switch (index) {

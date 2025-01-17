@@ -58,7 +58,7 @@ class HomeController extends GetxController {
   TextEditingController caption = TextEditingController();
 
   var isLoadingPost = false.obs;
-  var mediaFiles = <XFile>[];
+  RxList<XFile> mediaFiles = <XFile>[].obs;
 
   final ImagePicker _picker = ImagePicker();
 
@@ -781,11 +781,9 @@ class HomeController extends GetxController {
     } finally {}
   }
 
-
   Future<void> pickMedia() async {
     try {
-      final PermissionStatus storagePermission =
-      await Permission.storage.status;
+      final PermissionStatus storagePermission = await Permission.storage.status;
       final PermissionStatus cameraPermission = await Permission.camera.status;
 
       // Check if permissions are granted
@@ -833,15 +831,16 @@ class HomeController extends GetxController {
         loadingFiles.add(true);
         mediaFiles.add(pickedFile);
 
-        await Future.delayed(Duration(seconds: 2));
-
+        // Update loading state immediately for new file
         loadingFiles[mediaFiles.length - 1] = false;
         update();
+
       }
     } catch (e) {
       Get.snackbar('Error', 'Failed to pick media. Please try again.');
     }
   }
+
 
 
   Future<MediaSource?> _showMediaSourceDialog() async {
