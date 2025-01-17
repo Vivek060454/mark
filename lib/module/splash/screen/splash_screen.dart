@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/splash/controller/splash_controller.dart';
+import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/strings_utils.dart';
+import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/line_animation/line_animation.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -9,21 +15,120 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
   final SplashController splashController = Get.find();
+  late List<Offset> points;
+  late AnimationController _controller;
+  late Animation<double> _animation;
+  double screenHeight = 0;
+  double screenWidth = 0;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    splashController.openScreen();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 3),
+      vsync: this,
+    );
+    _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        splashController.openScreen();
+      }
+    });
+    _controller.forward();
+  }
+
+  void _updatePoints() {
+    points = [
+      Offset(-screenWidth * 0.09, screenHeight * 0.1),
+      Offset(screenWidth * 0.12, screenHeight * 0.18),
+      Offset(screenWidth * 0.38, -screenHeight * 0.02),
+      Offset(screenWidth * 0.77, screenHeight * 0.03),
+      Offset(screenWidth, -screenHeight * 0.07),
+    ];
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(markLogo.image, context);
+    screenHeight = MediaQuery.of(context).size.height;
+    screenWidth = MediaQuery.of(context).size.width;
+    _updatePoints();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Image markLogo = Image.asset(
+    IconsAsset.mark,
+    scale: 4.5,
+  );
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child:  Text("WELCOME"),
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            SizedBox(height: 10.h),
+            Center(child: markLogo),
+            SizedBox(height: 1.5.h),
+            AppText(
+              text: AppString.oneNetwork,
+              fontSize: 16.dp,
+              fontWeight: FontWeight.w600,
+              fontFamily: AppString.tcccFontFamilyName,
+            ),
+            const SizedBox(height: 4),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AppText(
+                  text: AppString.trueText,
+                  fontSize: 16.dp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: AppString.tcccFontFamilyName,
+                ),
+                GradientText(
+                  AppString.global,
+                  gradient: LinearGradient(
+                    colors: AppColors.textGlobalGradient,
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
+                  gradientWidthFactor: 0.8,
+                  style: TextStyle(
+                    fontSize: 16.dp,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                ),
+                AppText(
+                  text: AppString.impact,
+                  fontSize: 16.dp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: AppString.tcccFontFamilyName,
+                ),
+              ],
+            ),
+            Expanded(
+              child: LineAnimation(
+                points: points,
+                animation: _animation,
+                color1: AppColors.redGradient1,
+                color2: AppColors.orangeGradient2,
+                color3: AppColors.lightBlueGradient4,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

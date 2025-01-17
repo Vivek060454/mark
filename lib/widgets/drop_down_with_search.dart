@@ -23,43 +23,46 @@ Widget searchDropDown({
       dropdownBuilder: (context, selectedItem) {
         return selectedItem == null
             ? AppText(
-          text: hintText ?? '',
-          fontSize: 14.dp,
-          fontWeight: FontWeight.w400,
-          color: AppColors.hintTextColor,
-        )
+                text: hintText ?? '',
+                fontSize: 14.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.blackTabHeading,
+              )
             : AppText(
-          text: selectedItem.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          fontSize: 14.dp,
-          fontWeight: FontWeight.w400,
-          color: AppColors.black,
-        );
+                text: selectedItem.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                fontSize: 14.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.blackTabHeading,
+              );
       },
       filterFn: (item, filter) {
         return item.name.toLowerCase().contains(filter.toLowerCase());
       },
-      dropdownButtonProps: const DropdownButtonProps(
+      dropdownButtonProps: DropdownButtonProps(
         icon: Padding(
-          padding: EdgeInsets.only(top: 0),
-          child: Icon(Icons.keyboard_arrow_down_sharp),
+          padding: const EdgeInsets.only(top: 0),
+          child: Icon(
+            Icons.keyboard_arrow_down_sharp,
+            color: AppColors.grey.withOpacity(0.6),
+          ),
         ),
       ),
       dropdownDecoratorProps: DropDownDecoratorProps(
         dropdownSearchDecoration: InputDecoration(
           contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(6),
             borderSide: BorderSide(color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(5),
-            borderSide: BorderSide(color: AppColors.dialogBorderGrey, width: 0.4),
+            borderRadius: BorderRadius.circular(6),
+            borderSide: BorderSide(color: AppColors.textFieldBorderColor, width: 0.4),
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(5),
-            borderSide: BorderSide(color: AppColors.dialogBorderGrey, width: 0.4),
+            borderRadius: BorderRadius.circular(6),
+            borderSide: BorderSide(color: AppColors.textFieldBorderColor, width: 0.4),
           ),
         ),
       ),

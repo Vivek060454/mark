@@ -3,9 +3,13 @@ import 'package:mark_app/module/authentication/screen/login_screen.dart';
 import 'package:mark_app/module/authentication/screen/verify_otp_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
+import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/progress_step_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/select_avatar_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/select_language_screen.dart';
 import 'package:mark_app/module/splash/screen/splash_screen.dart';
+import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 mixin Routes {
   static const defaultTransition = Transition.rightToLeft;
@@ -18,11 +22,20 @@ mixin Routes {
   static const String profile = '/profile';
   static const String swipeRightCameraScreen = '/swipeRightCameraScreen';
   static const String selectAvatarScreen = '/selectAvatarScreen';
+  static const String selectLanguageScreen = '/selectLanguageScreen';
+  static const String progressStepScreen = '/progressStepScreen';
+  static const String welcomeSplashScreen = '/welcomeSplashScreen';
+  static const String editProfileScreen = '/editProfileScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
       name: splash,
       page: () => const SplashScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: welcomeSplashScreen,
+      page: () => const WelcomeSplashScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
@@ -50,10 +63,24 @@ mixin Routes {
       page: () => const ProfileScreen(),
       transition: defaultTransition,
     ),
-
     GetPage<dynamic>(
       name: selectAvatarScreen,
       page: () => const SelectAvatarScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: selectLanguageScreen,
+      page: () => const SelectLanguageScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: progressStepScreen,
+      page: () => const ProgressStepScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: editProfileScreen,
+      page: () => const EditProfileScreen(),
       transition: defaultTransition,
     ),
   ];

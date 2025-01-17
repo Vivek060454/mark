@@ -9,6 +9,38 @@ class SelectLanguageAndAvatarService {
 
   SelectLanguageAndAvatarService();
 
+  /// get language data
+  static Future<http.Response> selectLanguageService() async {
+    try {
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.get(AppConfig.getLanguageUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("selectLanguageService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  /// change language slung
+  static Future<http.Response> changeUserLanguageService({
+    required String languageSlung,
+  }) async {
+    final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+    try {
+      var body = {
+        "language": languageSlung,
+      };
+
+      final response = await _networkAPICall.post(AppConfig.changeLanguageUrl, body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("setUserLanguageService error :- $e $st");
+      rethrow;
+    }
+  }
+
   /// get avatar data
   static Future<http.Response> selectAvatarService() async {
     try {

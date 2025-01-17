@@ -227,7 +227,12 @@ class DatabaseHelper {
       final response = await http.get(Uri.parse(imageUrl));
       if (response.statusCode == 200) {
         final bytes = response.bodyBytes;
-        final dir = await getApplicationDocumentsDirectory();
+        var dir;
+        if (Platform.isAndroid) {
+          dir = await getExternalStorageDirectory();
+        } else if (Platform.isIOS) {
+          dir = await getLibraryDirectory();
+        }
         final fileName = basename(imageUrl);
         final file = File('${dir.path}/$fileName');
         await file.writeAsBytes(bytes);
@@ -238,6 +243,7 @@ class DatabaseHelper {
       }
     } catch (e, st) {
       log('Error _saveImageLocally : $e $st');
+      return '';
       throw Exception('Error downloading image: $e');
     }
   }

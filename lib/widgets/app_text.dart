@@ -56,3 +56,39 @@ class AppText extends StatelessWidget {
     );
   }
 }
+
+class GradientText extends StatelessWidget {
+  final String text;
+  final TextStyle style;
+  final Gradient gradient;
+  final double gradientWidthFactor;
+
+  const GradientText(
+    this.text, {
+    super.key,
+    required this.gradient,
+    required this.style,
+    this.gradientWidthFactor = 1.0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ShaderMask(
+      shaderCallback: (bounds) {
+        final reducedWidth = bounds.width * gradientWidthFactor;
+        return gradient.createShader(
+          Rect.fromLTWH(
+            0,
+            0,
+            reducedWidth,
+            bounds.height,
+          ),
+        );
+      },
+      child: Text(
+        text,
+        style: style.copyWith(color: Colors.white),
+      ),
+    );
+  }
+}
