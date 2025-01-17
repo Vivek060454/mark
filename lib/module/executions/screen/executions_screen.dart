@@ -15,6 +15,7 @@ import '../../../utils/assets.dart';
 import '../../../widgets/custom_textfield.dart';
 import '../../../widgets/icon_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
+import '../../home/widget/menu_option_widget.dart';
 
 class ExecutionsScreen extends StatefulWidget {
   const ExecutionsScreen({super.key});
@@ -61,28 +62,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         return Positioned(
             top: position.dy +50,
             right: 15,
-            child: Container(
-              height: MediaQuery.of(context).size.height *0.2,
-              width:  MediaQuery.of(context).size.width * 0.4,
-              child: Stack(
-                children: [
-                  Positioned(
-                      top: 0,
-                      right: 75,
-                      child: IconWidget(image: IconsAsset.chat,height: 32.dp,width: 32.dp,)),
-                  Positioned(
-                      top: 50,
-                      right: 50,
-                      child: IconWidget(image: IconsAsset.notification,height: 32.dp,width: 32.dp,)),
-                  Positioned(
-                      top: 80,
-                      right: 0,
-                      child: IconWidget(image: IconsAsset.profile,height: 32.dp,width: 32.dp,))
-
-
-                ],
-              ),
-            )
+            child: MenuOption()
         );
       },
     );
