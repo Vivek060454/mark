@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final commentListModel = commentListModelFromJson(jsonString);
-
 import 'dart:convert';
 
 CommentListModel commentListModelFromJson(String str) => CommentListModel.fromJson(json.decode(str));
@@ -153,6 +149,10 @@ class CommentListData {
   int? isLikesByAuthUser;
   int? isCommentByAuthUser;
 
+  // Add reactive fields for translations
+  String? translatedText;
+  bool? isTranslated;
+
   CommentListData({
     this.id,
     this.userId,
@@ -173,6 +173,8 @@ class CommentListData {
     this.totalReplies,
     this.isLikesByAuthUser,
     this.isCommentByAuthUser,
+    this.translatedText,
+    this.isTranslated,
   });
 
   CommentListData copyWith({
@@ -195,6 +197,8 @@ class CommentListData {
     int? totalReplies,
     int? isLikesByAuthUser,
     int? isCommentByAuthUser,
+    String? translatedText,
+    bool? isTranslated,
   }) =>
       CommentListData(
         id: id ?? this.id,
@@ -216,6 +220,8 @@ class CommentListData {
         totalReplies: totalReplies ?? this.totalReplies,
         isLikesByAuthUser: isLikesByAuthUser ?? this.isLikesByAuthUser,
         isCommentByAuthUser: isCommentByAuthUser ?? this.isCommentByAuthUser,
+        translatedText: translatedText ?? this.translatedText,
+        isTranslated: isTranslated ?? this.isTranslated,
       );
 
   factory CommentListData.fromJson(Map<String, dynamic> json) => CommentListData(
@@ -238,6 +244,8 @@ class CommentListData {
     totalReplies: json["total_replies"],
     isLikesByAuthUser: json["is_likes_by_auth_user"],
     isCommentByAuthUser: json["is_comment_by_auth_user"],
+    translatedText: json["translated_text"], // Optional field in JSON
+    isTranslated: json["is_translated"],   // Optional field in JSON
   );
 
   Map<String, dynamic> toJson() => {
@@ -260,6 +268,8 @@ class CommentListData {
     "total_replies": totalReplies,
     "is_likes_by_auth_user": isLikesByAuthUser,
     "is_comment_by_auth_user": isCommentByAuthUser,
+    "translated_text": translatedText,
+    "is_translated": isTranslated,
   };
 }
 

@@ -246,8 +246,8 @@ class HomeService {
   }
 
 
-  Future<String> translateText(String text, String targetLanguage) async {
-    final String apiKey = 'YOUR_GOOGLE_API_KEY';
+  static Future<String> translateText(String text, String language) async {
+    final String apiKey = 'AIzaSyC9XsuYoCx8Otqekagl-RHbmMCwyX2d6c0';
     final url = Uri.parse('https://translation.googleapis.com/language/translate/v2?key=$apiKey');
 
     final response = await http.post(
@@ -255,14 +255,16 @@ class HomeService {
       headers: {"Content-Type": "application/json"},
       body: json.encode({
         'q': text,
-        'target': targetLanguage,
+        'target': 'hi',
       }),
     );
 
     if (response.statusCode == 200) {
       final responseData = json.decode(response.body);
+
       return responseData['data']['translations'][0]['translatedText'];
     } else {
+      print(response.body);
       throw Exception('Translation failed');
     }
   }

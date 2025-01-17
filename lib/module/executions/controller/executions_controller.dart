@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
@@ -14,6 +15,10 @@ class ExecutionsController extends GetxController {
   RxBool isGalleryLoading = false.obs;
   RxInt isGalleryApiCalled = 0.obs;
   Rx<GalleryModel> galleryModel = GalleryModel().obs;
+
+
+
+  TextEditingController serach = TextEditingController();
 
   Future<void> getGalleryApi({bool? loading}) async {
     try {

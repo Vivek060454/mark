@@ -12,6 +12,7 @@ import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
 
 import '../../../utils/assets.dart';
+import '../../../widgets/custom_textfield.dart';
 import '../../../widgets/icon_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
 
@@ -140,6 +141,15 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                       ),
                       child: Column(
                         children: [
+                          CustomTextField(
+                            fillColor:AppColors.lightShadeGreyColor,
+                            prefixIcon: IconWidget(image: IconsAsset.mic,padding: EdgeInsets.all(11),),
+                            suffixIcon: IconWidget(image: IconsAsset.search,padding: EdgeInsets.all(9),backgroundColor: AppColors.primaryColor,borderRadius: 90,) ,
+                            contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                            hintText: "Search for “your city",
+                            controller: executionsController.serach,
+                          ),
+                          
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [

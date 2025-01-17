@@ -176,7 +176,7 @@ class _NumberAnimationState extends State<NumberAnimation> {
   @override
   void initState() {
     super.initState();
-    _finalNumber = homeController.scoreCardModel.value.totalUsers ?? 0;
+    _finalNumber = homeController.scoreCardModel.value.noOfExecutions ?? 0;
     _showRandomNumbers();
   }
 

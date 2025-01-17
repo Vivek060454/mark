@@ -46,6 +46,9 @@ class IconsAsset {
   static const String usersTeam = '$icons/users.svg';
   static const String totalExecution = '$icons/total_execution.svg';
   static const String activeTeam = '$icons/active_team.svg';
+  static const String mic = '$icons/mic.svg';
+  static const String search = '$icons/search.svg';
+
 
 
 }

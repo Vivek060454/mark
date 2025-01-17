@@ -29,12 +29,12 @@ class HomeController extends GetxController {
   RxBool isBannerLoading = false.obs;
 
   RxBool isCommentLoading = false.obs;
-  RxBool isWriteCommentLoading = false.obs;
-
-  RxBool isPostLikeLoading = false.obs;
   RxInt commentCurrentPage = 1.obs;
   RxBool commentHasMoreData = true.obs;
   RxBool isTranslated = false.obs;
+  RxBool isWriteCommentLoading = false.obs;
+  RxBool isPostLikeLoading = false.obs;
+
   RxString translatedText = ''.obs;
   var loadingFiles = <bool>[];
 
@@ -62,7 +62,8 @@ class HomeController extends GetxController {
 
   final ImagePicker _picker = ImagePicker();
 
-  Future<void> getPostController({ required int page}) async {
+  Future<void> getPostController({ required int page})
+  async {
     try {
       isPostLoading.value = true;
       if (page == 1) {
@@ -167,22 +168,27 @@ class HomeController extends GetxController {
 
   Future<void> getCommentController({
     required int postId,
-     required int page,
+    required int page,
   }) async {
     try {
       isCommentLoading.value = true;
+
       if (page == 1) {
+        // Reset the comment list and pagination state
         commentListModel.value = data.CommentListModel(
-            data: data.Data(data: <data.CommentListData>[]));
+          data: data.Data(data: <data.CommentListData>[]),
+        );
         commentHasMoreData.value = true;
       }
 
+      // Check internet connection
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isCommentLoading.value = false;
         return;
       }
 
+      // Handle no more data case
       if (!commentHasMoreData.value) {
         AppSnackBar.showSnackBar(
           title: 'No more comments available',
@@ -193,11 +199,11 @@ class HomeController extends GetxController {
         return;
       }
 
-      final response = await HomeService.getCommentList(postId: postId,page: page);
+      // Fetch comments from API
+      final response = await HomeService.getCommentList(postId: postId, page: page);
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
-        log("getCommentController json:--> $json");
 
         if (json['status'] == 'success') {
           var newComments = data.CommentListModel.fromJson(json).data;
@@ -207,9 +213,10 @@ class HomeController extends GetxController {
               model?.data?.data?.addAll(newComments.data!);
             });
 
+            // Update pagination state
             if (newComments.nextPageUrl == null ||
                 newComments.currentPage == newComments.lastPage) {
-              commentHasMoreData.value = false;  // Stop further pagination
+              commentHasMoreData.value = false;
               AppSnackBar.showSnackBar(
                 title: 'No more comments available',
                 backgroundColor: AppColors.red,
@@ -233,15 +240,6 @@ class HomeController extends GetxController {
             message: json["message"],
           );
         }
-      } else if (response.statusCode == 500) {
-        AppSnackBar.serverErrorSnackBar();
-      } else if (response.statusCode == 401 || response.statusCode == 408) {
-        final json = jsonDecode(utf8.decode(response.bodyBytes));
-        AppSnackBar.showSnackBar(
-          title: 'Error',
-          backgroundColor: AppColors.red,
-          message: json["message"],
-        );
       } else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
@@ -255,13 +253,11 @@ class HomeController extends GetxController {
         message: e.toString(),
         backgroundColor: AppColors.red,
       );
-      commentHasMoreData.value = false;
-      isCommentLoading.value = false;
-      log("getCommentController e:- $e st:- $st");
     } finally {
       isCommentLoading.value = false;
     }
   }
+
 
 
 
@@ -946,17 +942,65 @@ class HomeController extends GetxController {
     }
   }
 
-
-  Future<void> translateComment(String comment) async {
-
+  Future<void> translateComment(int index) async {
     try {
-      translatedText.value = await homeService.translateText(comment, 'en');
-      isTranslated.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        return;
+      }
+
+      var comment = commentListModel.value.data?.data?[index];
+
+      if (comment != null) {
+        if (!(comment.isTranslated ?? false)) {
+          final translatedText = await HomeService.translateText(comment.text ?? '', 'en');
+
+          if (translatedText != null) {
+            comment.translatedText = translatedText;
+            comment.isTranslated = true;
+          } else {
+            comment.translatedText = 'Translation failed';
+            comment.isTranslated = false;
+          }
+        } else {
+          comment.translatedText = '';
+          comment.isTranslated = false;
+        }
+
+        commentListModel.update((model) {
+          model?.data?.data?[index] = comment;
+        });
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          message: 'Unable to find comment at this index.',
+          backgroundColor: AppColors.red,
+        );
+      }
+    } on SocketException {
+      AppSnackBar.noInterNetSnackBar();
     } catch (e) {
-      translatedText.value = 'Translation failed';
-      isTranslated.value = false;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'An unexpected error occurred. Please try again.',
+        backgroundColor: AppColors.red,
+      );
     }
   }
+
+
+
+
+  void resetTranslationStates() {
+    commentListModel.update((model) {
+      model?.data?.data?.forEach((comment) {
+        comment.isTranslated = false;
+        comment.translatedText = '';
+      });
+    });
+  }
+
+  // Toggle translation globally
   void toggleTranslation() {
     isTranslated.value = !isTranslated.value;
   }

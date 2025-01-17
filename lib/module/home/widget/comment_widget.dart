@@ -108,8 +108,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                   RxBool isLiked =
                                       (comment.isLikesByAuthUser == 1).obs;
                                   RxInt likesCount = (comment.likes ?? 0).obs;
-
-                                  return Column(
+                                 return Column(
                                     children: [
                                       Table(
                                         columnWidths: const {
@@ -162,12 +161,9 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                   ),
 
                                                   ReadMoreText(
-                                                    homeController
-                                                            .isTranslated.value
-                                                        ? homeController
-                                                            .translatedText
-                                                            .value
-                                                        : (comment.text ?? ''),
+                                                    comment.isTranslated != null && comment.isTranslated == true && comment.translatedText != null
+                                                        ? comment.translatedText ?? ''
+                                                        : comment.text ?? '',
                                                     trimMode: TrimMode.Line,
                                                     trimLines: 5,
                                                     colorClickableText:
@@ -205,21 +201,14 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                   comment.isTccc == 0
                                                       ? MyRippleEffectWidget(
                                                           onTap: () async {
-                                                            if (!homeController
-                                                                .isTranslated
-                                                                .value) {
-                                                              await homeController
-                                                                  .translateComment(
-                                                                      comment.text ??
-                                                                          '');
-                                                            } else {
-                                                              homeController
-                                                                  .toggleTranslation();
-                                                            }
+                                                            await homeController.translateComment(index);
                                                           },
                                                           child: Center(
                                                             child: AppText(
-                                                              text: 'Translate',
+                                                              text: (homeController.commentListModel.value.data?.data?[index].isTranslated ?? false)
+                                                                  ? 'Show Original'
+                                                                  : 'Translate',
+
                                                               fontWeight:
                                                                   FontWeight
                                                                       .w400,
