@@ -3,6 +3,7 @@ import 'package:mark_app/module/authentication/screen/login_screen.dart';
 import 'package:mark_app/module/authentication/screen/verify_otp_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
+import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/progress_step_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/select_avatar_screen.dart';
@@ -24,6 +25,7 @@ mixin Routes {
   static const String selectLanguageScreen = '/selectLanguageScreen';
   static const String progressStepScreen = '/progressStepScreen';
   static const String welcomeSplashScreen = '/welcomeSplashScreen';
+  static const String editProfileScreen = '/editProfileScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -74,6 +76,11 @@ mixin Routes {
     GetPage<dynamic>(
       name: progressStepScreen,
       page: () => const ProgressStepScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: editProfileScreen,
+      page: () => const EditProfileScreen(),
       transition: defaultTransition,
     ),
   ];

@@ -15,6 +15,7 @@ class AppString {
   static const trueText = 'TRUE ';
   static const global = 'GLOBAL';
   static const impact = ' IMPACT.';
+
   ///
   static const welcomeBack = ' Welcome Back! ';
   static const readyToDiveIn = ' Ready to dive in and make\nthings happen?';
@@ -53,9 +54,18 @@ class AppString {
   static const randomize = 'Randomize';
   static const saveAndContinue = 'Save and continue';
 
-  ///
-  static const logIn = 'Login';
-  static const confirm = 'Confirm';
-  static const enterEmail = 'Enter Email';
-  static const enterPassword = 'Enter Password';
+  /// profile
+  static const edit = 'Edit';
+  static const tnc = 'TNC';
+  static const privacyPolicyCaps = 'Privacy policy';
+  static const disclaimer = 'Disclaimer';
+  static const support = 'Support';
+  static const logout = 'Logout';
+
+  /// edit profile
+  static const tapToChangeAvatar = 'Tap to change avatar';
+  static const enterName = 'Enter name';
+  static const mobileNumberCaps = 'Mobile number';
+  static const rEnterEmail = 'Enter email';
+  static const saveChanges = 'Save changes';
 }
