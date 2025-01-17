@@ -6,6 +6,7 @@ class AppColors {
   static Color primaryColor = const Color(0xFF9092FF);
   static Color red = const Color(0xFFEE0000);
   static Color green = const Color(0xFF17C653);
+  static Color greenDarkColor = const Color.fromRGBO(67, 159, 110, 1);
   static Color hintTextColor = const Color(0xFF626262);
   static const Color lightGreyText = Color.fromRGBO(114, 119, 123, 1);
   static const Color lightTextColor = Color.fromRGBO(112, 112, 112, 1);
@@ -15,9 +16,15 @@ class AppColors {
   static Color dialogBorderGrey = const Color(0xFFD9D9D9);
 
   static const Color textColor = Color.fromRGBO(59, 34, 48, 1);
+  static const Color textHintColor = Color.fromRGBO(51, 51, 51, 1);
+  static const Color textHintColorLight = Color.fromRGBO(40, 31, 23, 1);
   static const Color redColor = Color.fromRGBO(244, 0, 0, 1);
   static const Color tealColor = Color.fromRGBO(106, 201, 206, 1);
+  static const Color whiteTealColor = Color.fromRGBO(190, 227, 229, 0.7);
   static const Color orangeColor = Color.fromRGBO(247, 153, 0, 1);
+  static const Color orangeColorLight = Color.fromRGBO(255, 184, 46, 1);
+  static const Color orderCardColorF1 = Color.fromRGBO(255, 252, 246, 1);
+  static const Color orderCardColorF2 = Color.fromRGBO(245, 255, 250, 1);
 
   static Color transparent =  Colors.transparent;
 }

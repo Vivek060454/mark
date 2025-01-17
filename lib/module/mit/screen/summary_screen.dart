@@ -65,7 +65,7 @@ class SummaryScreen extends StatelessWidget {
               count: 1,
               child: CircleAvatar(
                 backgroundColor: AppColors.orangeColor.withOpacity(0.5),
-                child: const Icon(Icons.person),
+                backgroundImage: const AssetImage('assets/icons/person.png'),
                 // Replace with actual image asset
                 radius: 20,
               ),
@@ -74,6 +74,7 @@ class SummaryScreen extends StatelessWidget {
         ),
       ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Divider(
             thickness: 0.5,
@@ -102,18 +103,15 @@ class SummaryScreen extends StatelessWidget {
                               ),
                               AppText(
                                 text: '4,324',
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  fontFamily: AppString.tcccFontFamilyName,
-
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: AppString.tcccFontFamilyName,
                               ),
                             ],
                           )
                         ],
                       ),
-
                       SizedBox(height: 16),
-
                       Row(
                         children: [
                           Icon(Icons.group_outlined,
@@ -131,13 +129,11 @@ class SummaryScreen extends StatelessWidget {
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppString.tcccFontFamilyName,
-
                               ),
                             ],
                           )
                         ],
                       ),
-
                     ],
                   ),
                 ),
@@ -158,34 +154,29 @@ class SummaryScreen extends StatelessWidget {
                                 color: AppColors.tealColor,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-
                               ),
                               AppText(
                                 text: '4,324',
                                 fontSize: 28,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppString.tcccFontFamilyName,
-
                               ),
                             ],
                           )
                         ],
                       ),
-
                     ],
                   ),
                 ),
               ],
             ),
           ),
-          const Divider(
-            thickness: 0.5,
-          ),
+          const Divider(thickness: 0.5),
 
           // Team Members Section
           Container(
-            margin: const EdgeInsets.all(16),
-            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: AppColors.orangeColor,
               borderRadius: BorderRadius.circular(12),
@@ -194,10 +185,10 @@ class SummaryScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                text:   'Team members',
-                    color: AppColors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                  text: 'Team members',
+                  color: AppColors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
                 ),
                 const SizedBox(height: 16),
                 const Row(
@@ -212,16 +203,21 @@ class SummaryScreen extends StatelessWidget {
               ],
             ),
           ),
+          const Divider(thickness: 0.5),
 
+          Center(
+              child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Image.asset('assets/icons/vertical_lines.png'),
+          )),
           // Orders History Section
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text(
-              'Orders history',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+            child: AppText(
+              text: 'Orders history',
+              fontSize: 20,
+              fontWeight: FontWeight.w400,
+              fontFamily: AppString.tcccFontFamilyName,
             ),
           ),
 
@@ -229,19 +225,18 @@ class SummaryScreen extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.all(16),
-              children: const [
+              children:  [
                 OrderItem(
                   title: 'Sandeep supermarket grocery',
                   channel: 'ABCD',
                   status: 'In progress',
-                  statusColor: Colors.orange,
+                  statusColor: AppColors.orangeColorLight,
                 ),
-                SizedBox(height: 16),
                 OrderItem(
                   title: 'Manish super shop',
                   channel: 'ABCD',
                   status: 'Complete',
-                  statusColor: Colors.green,
+                  statusColor: AppColors.greenDarkColor,
                 ),
               ],
             ),
@@ -280,20 +275,20 @@ class TeamMemberAvatar extends StatelessWidget {
     return Column(
       children: [
         const CircleAvatar(
-          radius: 25,
-          backgroundColor: Colors.white,
+          radius: 20,
+          // backgroundColor: Colors.white,
           child: CircleAvatar(
-            radius: 23,
-            backgroundImage: AssetImage('assets/avatar.png'),
+            radius: 20,
+            backgroundImage: AssetImage('assets/icons/person.png'),
+            // child: Icon(Icons.person)
           ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          name,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-          ),
+        const SizedBox(height: 4),
+        AppText(
+          text: name,
+          color: AppColors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
         ),
       ],
     );
@@ -316,69 +311,63 @@ class OrderItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: status == 'Complete'
-            ? Colors.green.withOpacity(0.1)
-            : Colors.orange.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(4),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16.0),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: status == 'Complete'
+              ? AppColors.orderCardColorF1
+              : AppColors.orderCardColorF2,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                AppText(
+                  text: 'AFR',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
                 ),
-                child: const Text(
-                  'AFR',
-                  style: TextStyle(fontSize: 12),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+              ],
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Channel : $channel',
-            style: TextStyle(
-              color: Colors.grey[600],
+            const SizedBox(height: 8),
+            AppText(
+              text: title,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textHintColor,
+            ),
+            const SizedBox(height: 4),
+            AppText(
+              text: 'Channel : $channel',
+              color: AppColors.textHintColorLight,
               fontSize: 14,
+              fontWeight: FontWeight.w400,
             ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Edit now',
-                style: TextStyle(
-                  color: Colors.red[600],
-                  fontWeight: FontWeight.bold,
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                AppText(
+                 text:  'Edit now',
+                    color: AppColors.redColor,
+                    fontWeight: FontWeight.w600,
+                  fontSize: 18,
                 ),
-              ),
-              Text(
-                status,
-                style: TextStyle(
-                  color: statusColor,
-                  fontWeight: FontWeight.bold,
+                Text(
+                  status,
+                  style: TextStyle(
+                    color: statusColor,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -31,11 +31,11 @@ class MitFirstScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: const Row(
+              child:  Row(
                 children: [
-                  Icon(Icons.map, color: AppColors.orangeColor, size: 16),
-                  SizedBox(width: 4),
-                  AppText(text: "AFR",fontSize: 18,fontFamily: AppString.tcccFontFamilyName,),
+                  Image.asset('assets/icons/map.png',),
+                  const SizedBox(width: 4),
+                  const AppText(text: "AFR",fontSize: 18,fontFamily: AppString.tcccFontFamilyName,),
                 ],
               ),
             ),
@@ -94,22 +94,21 @@ class MitFirstScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: const Padding(
-                          padding: EdgeInsets.all(16.0),
+                        child:  Padding(
+                          padding: const EdgeInsets.all(16.0),
                           child: Expanded(
                             child: Column(
                               children: [
-                                Icon(Icons.qr_code_scanner,
-                                    color: Colors.white, size: 40),
-                                SizedBox(height: 16),
-                                Text(
+                              Image.asset('assets/icons/scan.png',),
+                                const SizedBox(height: 16),
+                                const Text(
                                   textAlign: TextAlign.center,
                                   "Join a Team: To Participate",
                                   style: TextStyle(
                                       color: Colors.white, fontSize: 20),
                                 ),
-                                SizedBox(height: 4),
-                                Text(
+                                const SizedBox(height: 4),
+                                const Text(
                                   textAlign: TextAlign.center,
                                   "Ask your Route Leader to share QR code available in the 'My Profile' section.",
                                   style: TextStyle(
@@ -151,20 +150,20 @@ class MitFirstScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: const Padding(
-                          padding: EdgeInsets.all(16.0),
+                        child:  Padding(
+                          padding: const EdgeInsets.all(16.0),
                           child: Column(
                             children: [
-                              Icon(Icons.upload, color: Colors.white, size: 40),
-                              SizedBox(height: 16),
-                              Text(
+                              Image.asset('assets/icons/upload.png',),
+                              const SizedBox(height: 16),
+                              const Text(
                                 textAlign: TextAlign.center,
                                 "Upload a Pic: On the GO",
                                 style: TextStyle(
                                     color: Colors.white, fontSize: 20),
                               ),
-                              SizedBox(height: 4),
-                              Text(
+                              const SizedBox(height: 4),
+                              const Text(
                                 textAlign: TextAlign.center,
                                 "Spotted a great execution? Share it with everyone!",
                                 style: TextStyle(
