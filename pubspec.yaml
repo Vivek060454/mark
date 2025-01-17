@@ -124,6 +124,11 @@ flutter:
        fonts:
          - asset: assets/fonts/tccc/TCCC-UnityText-Regular.ttf
            weight: 400
+
+     - family: AmbridgeDemoRegular
+       fonts:
+         - asset: assets/fonts/AmbridgeDemoRegular.ttf
+           weight: 400
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

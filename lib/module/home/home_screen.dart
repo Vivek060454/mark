@@ -465,6 +465,61 @@ class _HomeScreenState extends State<HomeScreen>
               ),
             ),
           ),
+          Positioned(
+            top: MediaQuery.of(context).size.height * 0.4,
+            child: Center(
+              child: Container(
+                margin: EdgeInsets.all(8),
+                width:  MediaQuery.of(context).size.width * 0.99,
+                height:  MediaQuery.of(context).size.height * 0.1,
+                alignment: Alignment.center, // Center the content inside the container
+                // decoration: BoxDecoration(
+                //   color: Colors.white, // Background color of the container
+                //   borderRadius: BorderRadius.circular(12), // Optional: Rounded corners
+                //   boxShadow: [ // Optional: Shadow effect for the container
+                //     BoxShadow(
+                //       color: Colors.black26,
+                //       blurRadius: 5,
+                //       offset: Offset(0, 2),
+                //     ),
+                //   ],
+                // ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center, // Center the content horizontally
+                  crossAxisAlignment: CrossAxisAlignment.center, // Center the content vertically
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 5),
+                      child: AppText(
+                        text: 'Take action now ',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 22.dp,
+                        fontFamily: 'AmbridgeDemoRegular',
+                        color: AppColors.white,
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 13,vertical: 11),
+                      margin: EdgeInsets.symmetric(horizontal: 13,vertical: 16),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(90)
+                      ),
+                      child: Center(child:  AppText(
+                        text: 'Execution',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16.dp,
+                        color: AppColors.primaryColor,
+                      ),),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          )
+
+
+
           // AnimationHomePage()
           // Positioned(
           //

@@ -115,13 +115,14 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
                 prefixIcon: IconWidget(
                   image: IconsAsset.mic,
-                  padding: EdgeInsets.all(11),
+                  padding: EdgeInsets.all(13),
                 ),
+                contentPadding: EdgeInsets.only(top: 2),
                 suffixIcon: Padding(
                   padding: const EdgeInsets.all(6.0),
                   child: IconWidget(
                     image: IconsAsset.search,
-                    padding: EdgeInsets.all(11),
+                    padding: EdgeInsets.all(9),
                     backgroundColor: AppColors.primaryColor,
                     borderRadius: 90,
                   ),

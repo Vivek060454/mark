@@ -264,10 +264,10 @@ class BorderPainter extends CustomPainter {
       ..strokeWidth = 6; // Increased border width for better visibility
 
     final Rect rect = Rect.fromLTWH(
-      2, // Adjust for border width
-      2,
-      size.width - 4,
-      size.height - 4,
+      1, // Adjust for border width
+      1,
+      size.width - 2,
+      size.height - 2,
     );
 
     final RRect roundedRect = RRect.fromRectAndRadius(
