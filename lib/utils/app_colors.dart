@@ -8,12 +8,16 @@ class AppColors {
   static Color green = const Color(0xFF17C653);
   static Color hintTextColor = const Color(0xFF626262);
   static const Color lightGreyText = Color.fromRGBO(114, 119, 123, 1);
+  static const Color lightTextColor = Color.fromRGBO(112, 112, 112, 1);
   static Color bottomBarGreyColor = const Color(0xFFF3F2F3);
   static Color bottomBarBlackColor = const Color(0xFF2F2F2F);
   static Color textFieldBorderColor = const Color(0xFF979797);
   static Color dialogBorderGrey = const Color(0xFFD9D9D9);
 
   static const Color textColor = Color.fromRGBO(59, 34, 48, 1);
+  static const Color redColor = Color.fromRGBO(244, 0, 0, 1);
+  static const Color tealColor = Color.fromRGBO(106, 201, 206, 1);
+  static const Color orangeColor = Color.fromRGBO(247, 153, 0, 1);
 
   static Color transparent =  Colors.transparent;
 }

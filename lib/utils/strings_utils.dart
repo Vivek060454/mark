@@ -2,6 +2,7 @@ class AppString {
   static const appName = 'Mark';
   static const developedByKSPL = 'Developed By Kanishka Software Pvt Ltd';
   static const fontFamilyName = 'OpenSans';
+  static const fontFamilyPacifico = 'Pacifico';
   static const tcccFontFamilyName = 'TCCC-UnityText';
 
   ///
