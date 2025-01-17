@@ -10,7 +10,7 @@ String ouModelToJson(OuModel data) => json.encode(data.toJson());
 
 class OuModel {
   String? status;
-  List<Datum>? data;
+  List<OuList>? data;
 
   OuModel({
     this.status,
@@ -19,7 +19,7 @@ class OuModel {
 
   OuModel copyWith({
     String? status,
-    List<Datum>? data,
+    List<OuList>? data,
   }) =>
       OuModel(
         status: status ?? this.status,
@@ -28,7 +28,7 @@ class OuModel {
 
   factory OuModel.fromJson(Map<String, dynamic> json) => OuModel(
     status: json["status"],
-    data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+    data: json["data"] == null ? [] : List<OuList>.from(json["data"]!.map((x) => OuList.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -37,33 +37,43 @@ class OuModel {
   };
 }
 
-class Datum {
+class OuList {
+  String? image;
+  dynamic colorCode;
   String? name;
   String? acronyms;
   int? id;
   int? isActive;
 
-  Datum({
+  OuList({
+    this.image,
+    this.colorCode,
     this.name,
     this.acronyms,
     this.id,
     this.isActive,
   });
 
-  Datum copyWith({
+  OuList copyWith({
+    String? image,
+    dynamic colorCode,
     String? name,
     String? acronyms,
     int? id,
     int? isActive,
   }) =>
-      Datum(
+      OuList(
+        image: image ?? this.image,
+        colorCode: colorCode ?? this.colorCode,
         name: name ?? this.name,
         acronyms: acronyms ?? this.acronyms,
         id: id ?? this.id,
         isActive: isActive ?? this.isActive,
       );
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory OuList.fromJson(Map<String, dynamic> json) => OuList(
+    image: json["image"],
+    colorCode: json["color_code"],
     name: json["name"],
     acronyms: json["acronyms"],
     id: json["id"],
@@ -71,6 +81,8 @@ class Datum {
   );
 
   Map<String, dynamic> toJson() => {
+    "image": image,
+    "color_code": colorCode,
     "name": name,
     "acronyms": acronyms,
     "id": id,

@@ -9,7 +9,7 @@ class AppConfig {
   static const String verifyOtpUrl = "api/login_with_otp";
   static const String userProfileUrl = "api/userprofile";
   static const String getChannelsDataUrl = "api/channels";
-  static const String getGalleryDataUrl = "api/get_gallary";
+  static const String getGalleryDataUrl = "api/executions";
   static const String addOrderDataUrl = "api/add_order";
   static const String logoutUrl = "api/logout";
   static const String getAvatarsUrl = "api/avatars";
@@ -28,6 +28,8 @@ class AppConfig {
 
   static const String getHomeImagesUrl = "api/getHomeImages";
   static const String ouUrl = "api/operational_units";
+  static const String hashtagUrl = "api/hashtags";
+
 
 
 

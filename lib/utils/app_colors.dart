@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   static Color white = const Color(0xFFFFFFFF);
   static Color black = const Color(0xFF000000);
+
   // static Color primaryColor = const Color(0xFF9092FF);
   static Color red = const Color(0xFFEE0000);
   static Color green = const Color(0xFF17C653);
@@ -15,7 +16,7 @@ class AppColors {
 
   static const Color textColor = Color.fromRGBO(59, 34, 48, 1);
 
-  static Color transparent =  Colors.transparent;
+  static Color transparent = Colors.transparent;
 
   static const Color primaryColor = Color.fromRGBO(244, 0, 0, 1);
 
@@ -32,8 +33,9 @@ class AppColors {
   static const Color boxShadeGreyColor = Color.fromRGBO(0, 0, 0, 0.05);
   static const Color outlineColor = Color.fromRGBO(235, 235, 235, 1);
 
-
   static const Color bottomTextColor = Color.fromRGBO(71, 71, 71, 1);
   static const Color blackTextColor = Color.fromRGBO(51, 51, 51, 1);
+  static const Color containerShadesColor = Color.fromRGBO(158, 158, 158, 1);
+
   static const Color black1TextColor = Color.fromRGBO(112, 112, 112, 1);
 }
