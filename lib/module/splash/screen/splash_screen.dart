@@ -32,8 +32,12 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       vsync: this,
     );
     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        splashController.openScreen();
+      }
+    });
     _controller.forward();
-    splashController.openScreen();
   }
 
   void _updatePoints() {

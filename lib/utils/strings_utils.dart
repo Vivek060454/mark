@@ -5,8 +5,9 @@ class AppString {
   static const tcccFontFamilyName = 'TCCC-UnityText';
 
   ///
-  static const loading = 'Loading...';
-  static const pleaseWait = 'Please wait...';
+  static const loading = 'Loading';
+  static const pleaseWait = 'Please wait';
+  static const verifyingYou = 'we are verifying you....';
   static const continueText = 'Continue';
 
   /// splash screen
@@ -14,11 +15,16 @@ class AppString {
   static const trueText = 'TRUE ';
   static const global = 'GLOBAL';
   static const impact = ' IMPACT.';
+  ///
+  static const welcomeBack = ' Welcome Back! ';
+  static const readyToDiveIn = ' Ready to dive in and make\nthings happen?';
 
   /// authentication
   static const signInToYourAccount = 'Sign in to your Account';
   static const enterYourEmail = 'Enter your email';
+  static const wrongEmail = 'Wrong email address';
   static const enterYourMobileNumber = 'Enter your mobile number';
+  static const wrongMobileNumber = 'Wrong mobile number';
   static const iAgreeToThe = 'I agree to the ';
   static const termsAndConditions = 'terms and conditions';
   static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
@@ -38,6 +44,7 @@ class AppString {
   static const languageSelection = 'Language selection';
   static const avatarSelection = 'Avatar selection';
   static const selectLanguage = 'Select language';
+  static const selectAvatar = 'Select avatar';
   static const skipForNow = 'Skip for now';
 
   /// select language and avatar

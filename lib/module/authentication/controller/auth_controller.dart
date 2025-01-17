@@ -5,7 +5,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/argument_helper_model.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
-import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/login_model.dart';
@@ -14,15 +13,29 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 
 class AuthController extends GetxController {
-  TextEditingController loginId = TextEditingController();
+  TextEditingController loginIdEmail = TextEditingController();
+  TextEditingController loginIdPhone = TextEditingController();
   TextEditingController otpCon = TextEditingController();
 
   RxBool isLoading = false.obs;
   RxBool isOTPFilled = false.obs;
+  RxString ISOCode = 'IN'.obs;
   RxBool termsAgree = true.obs;
   RxBool privacyAgree = true.obs;
+  RxBool hasError = false.obs;
   Rx<LoginModel> loginModel = LoginModel().obs;
   RxInt tabIndex = 0.obs;
+  RxInt isEmailValid = 0.obs;
+  RxInt isPhoneValid = 0.obs;
+
+  void isValidEmail(String value) {
+    if (value.length > 5) {
+      final emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,}$');
+      isEmailValid.value = emailRegex.hasMatch(value) == true ? 2 : 1;
+    } else {
+      isEmailValid.value = 0;
+    }
+  }
 
   Future<void> getOtpController({
     required String loginId,
@@ -30,9 +43,12 @@ class AuthController extends GetxController {
   }) async {
     try {
       isLoading.value = true;
+      Get.closeAllSnackbars();
+      await Future.delayed(const Duration(milliseconds: 100));
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isLoading.value = false;
+        hasError.value = true;
       } else {
         final response = await AuthenticationService.getOtpService(
           loginId: loginId,
@@ -42,45 +58,47 @@ class AuthController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getOtpController json:--> $json");
           if (json['status'] == 'success') {
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
-            ArgumentModel model = ArgumentModel(
-              emailOrNot: emailOrNot,
-              loginId: loginId,
-            );
-            Get.toNamed(Routes.verifyOtpScreen, arguments: model);
+            hasError.value = false;
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.success,
+            // );
+            // ArgumentModel model = ArgumentModel(
+            //   emailOrNot: emailOrNot,
+            //   loginId: loginId,
+            // );
+            // Get.toNamed(Routes.verifyOtpScreen, arguments: model);
           } else {
+            hasError.value = true;
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
+          hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
+          hasError.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
+          hasError.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
       }
     } catch (e, st) {
+      hasError.value = true;
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isLoading.value = false;
       log("getOtpController e:- $e st:- $st");
@@ -96,9 +114,11 @@ class AuthController extends GetxController {
   }) async {
     try {
       isLoading.value = true;
+      hasError.value = false;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isLoading.value = false;
+        hasError.value = true;
       } else {
         final response = await AuthenticationService.verifyOtpService(
           loginId: loginId,
@@ -112,47 +132,50 @@ class AuthController extends GetxController {
             AppSnackBar.showSnackBar(
               title: 'Success',
               message: json["message"],
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.successColour,
             );
+            hasError.value = false;
             loginModel.value = LoginModel.fromJson(json);
             AppSharedPreference.setJwtToken(loginModel.value.accessToken ?? '');
             AppSharedPreference.setUserId(loginModel.value.user?.id ?? 0);
             AppSharedPreference.setRoleId(loginModel.value.user?.roleId ?? 0);
             AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
             AppSharedPreference.setUserName(loginModel.value.user?.name ?? '');
-            Get.offAllNamed(Routes.selectAvatarScreen);
+            Get.offAllNamed(Routes.progressStepScreen);
           } else {
+            hasError.value = true;
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
+              backgroundColor: AppColors.error,
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
+          hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
+          hasError.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
+            backgroundColor: AppColors.error,
             message: json["message"],
           );
-          if (response.statusCode == 401) {
-            logoutHelper();
-          }
         } else {
+          hasError.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            backgroundColor: AppColors.error,
             message: response.body,
           );
         }
       }
     } catch (e, st) {
+      hasError.value = true;
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
+        backgroundColor: AppColors.error,
       );
       isLoading.value = false;
       log("verifyOtpController e:- $e st:- $st");

@@ -27,7 +27,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    apiCall();
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
   }
 
   apiCall() async {
@@ -40,7 +40,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
       backgroundColor: AppColors.white,
       body: Obx(
         () => SafeArea(
-          child: _avatarController.isAvatarLoading.value
+          child: _avatarController.isLoading.value
               ? loadingWidget()
               : Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -138,30 +138,25 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                           ),
                           Expanded(
                             child: CustomButtonWithNextIcon(
-                              onTap: () {
-                                Get.toNamed(Routes.selectAvatarScreen);
-                              },
-                              text: AppString.saveAndContinue,
+                              onTap: _avatarController.isUploadLoading.value
+                                  ? () {}
+                                  : () async {
+                                      if (_avatarController.selectedId.value == -1) {
+                                        AppSnackBar.showSnackBar(message: 'Please select Avatar', title: 'Error');
+                                      } else {
+                                        await _avatarController.setUserAvatarController(
+                                          avatarId: _avatarController.selectedId.value.toString(),
+                                        );
+                                      }
+                                    },
+                              text: _avatarController.isUploadLoading.value
+                                  ? AppString.loading
+                                  : AppString.saveAndContinue,
                               height: 42.dp,
                             ),
                           ),
                         ],
                       ),
-                      // CustomButton(
-                      //   onTap: _avatarController.isUploadLoading.value
-                      //       ? () {}
-                      //       : () async {
-                      //           if (_avatarController.selectedId.value == -1) {
-                      //             AppSnackBar.showSnackBar(message: 'Please select Avatar', title: 'Error');
-                      //           } else {
-                      //             await _avatarController.setUserAvatarController(
-                      //               avatarId: _avatarController.selectedId.value.toString(),
-                      //             );
-                      //           }
-                      //         },
-                      //   text: _avatarController.isUploadLoading.value ? 'Loading' : 'Select',
-                      //   color: AppColors.primaryColor,
-                      // ),
                     ],
                   ),
                 ),

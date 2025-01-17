@@ -67,6 +67,7 @@ class CustomButtonWithNextIcon extends StatelessWidget {
   final Color? splashColor;
   final Color? textColor;
   final Color? borderColor;
+  final Color? iconColor;
   final String text;
   final double? myRippleEffectWidgetRadius;
   final double? height;
@@ -79,6 +80,7 @@ class CustomButtonWithNextIcon extends StatelessWidget {
       {super.key,
       required this.onTap,
       this.color,
+      this.iconColor,
       this.textColor,
       this.myRippleEffectWidgetRadius,
       this.borderColor,
@@ -119,6 +121,7 @@ class CustomButtonWithNextIcon extends StatelessWidget {
             Image.asset(
               IconsAsset.nextIcon,
               scale: 5,
+              color: iconColor,
             ),
           ],
         ),

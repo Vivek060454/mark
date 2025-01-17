@@ -6,35 +6,48 @@ import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/model/select_avatar_model.dart';
+import 'package:mark_app/model/show_language_model.dart';
 import 'package:mark_app/module/select_language_and_avatar/service/select_language_and_avatar_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 
 class SelectLanguageAndAvatarController extends GetxController {
-  /// select avatar
-  RxBool isAvatarLoading = false.obs;
-  Rx<SelectAvatarModel> avatarModel = SelectAvatarModel().obs;
-  RxInt selectedAvatarIndex = 0.obs;
+  RxBool isLoading = false.obs;
 
-  Future<void> selectAvatarApi() async {
+  /// get language
+  Rx<ShowLanguageModel> showLanguageModel = ShowLanguageModel().obs;
+  RxString selectLanguage = ''.obs;
+  RxString selectLanguageCode = ''.obs;
+  RxList<IdNamePair> languageList = <IdNamePair>[].obs;
+
+  Future<void> getLanguageApi() async {
     try {
-      isAvatarLoading.value = true;
-
+      isLoading.value = true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
-        isAvatarLoading.value = false;
+        isLoading.value = false;
       } else {
-        final response = await SelectLanguageAndAvatarService.selectAvatarService();
+        final response = await SelectLanguageAndAvatarService.selectLanguageService();
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("selectAvatarApi json:--> $json");
+          log("getLanguageApi json:--> $json");
           if (json['status'] == 'success') {
-            avatarModel.value = SelectAvatarModel.fromJson(json);
+            showLanguageModel.value = ShowLanguageModel.fromJson(json);
+            languageList.clear();
+            if ((showLanguageModel.value.data ?? []).isNotEmpty) {
+              languageList.value = (showLanguageModel.value.data ?? []).map((e) {
+                return IdNamePair(
+                  id: e.id ?? 0,
+                  name: e.name ?? '',
+                  slung: e.code ?? '',
+                );
+              }).toList();
+            }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -44,7 +57,6 @@ class SelectLanguageAndAvatarController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -53,7 +65,6 @@ class SelectLanguageAndAvatarController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -62,12 +73,125 @@ class SelectLanguageAndAvatarController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
-      isAvatarLoading.value = false;
+      isLoading.value = false;
+      log("getLanguageApi e:- $e st:- $st");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// change language slung
+  Future<void> changeLanguageController({
+    required String languageSlung,
+  }) async {
+    try {
+      print('languageSlung -- $languageSlung');
+      isUploadLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isUploadLoading.value = false;
+      } else {
+        final response = await SelectLanguageAndAvatarService.changeUserLanguageService(languageSlung: languageSlung);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("changeLanguageController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.successColour,
+            );
+            await AppSharedPreference.setLanguagePassed(true);
+            Get.toNamed(Routes.selectAvatarScreen);
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isUploadLoading.value = false;
+      log("changeLanguageController e:- $e st:- $st");
+    } finally {
+      isUploadLoading.value = false;
+    }
+  }
+
+  /// select avatar
+  Rx<SelectAvatarModel> avatarModel = SelectAvatarModel().obs;
+  RxInt selectedAvatarIndex = 0.obs;
+
+  Future<void> selectAvatarApi() async {
+    try {
+      isLoading.value = true;
+      selectedAvatarIndex.value = 0;
+      selectedId.value = 0;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isLoading.value = false;
+      } else {
+        final response = await SelectLanguageAndAvatarService.selectAvatarService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("selectAvatarApi json:--> $json");
+          if (json['status'] == 'success') {
+            avatarModel.value = SelectAvatarModel.fromJson(json);
+            if ((avatarModel.value.data ?? []).isNotEmpty) {
+              selectedId.value = avatarModel.value.data?[0].id ?? 0;
+            }
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isLoading.value = false;
       log("selectAvatarApi e:- $e st:- $st");
     } finally {
-      isAvatarLoading.value = false;
+      isLoading.value = false;
     }
   }
 
@@ -92,14 +216,14 @@ class SelectLanguageAndAvatarController extends GetxController {
             AppSnackBar.showSnackBar(
               title: 'Success',
               message: json["message"],
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.successColour,
             );
-            await AppSharedPreference.setAllTabPassed(true);
-            Get.offAllNamed(Routes.bottomNavigationScreen);
+
+            await AppSharedPreference.setAvatarPassed(true);
+            Get.offAllNamed(Routes.welcomeSplashScreen);
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -109,13 +233,11 @@ class SelectLanguageAndAvatarController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -124,7 +246,6 @@ class SelectLanguageAndAvatarController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isUploadLoading.value = false;
       log("setUserAvatarController e:- $e st:- $st");

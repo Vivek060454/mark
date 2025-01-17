@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 class ProgressStepScreen extends StatefulWidget {
   const ProgressStepScreen({super.key});
@@ -58,11 +60,13 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                         Container(
                           height: 14.9.h,
                           width: 2,
-                          color: AppColors.grey,
+                          color:
+                              AppSharedPreference.getLanguagePassed == true ? AppColors.successColour : AppColors.grey,
                         ),
                         CircleAvatar(
                           radius: 4,
-                          backgroundColor: AppColors.grey,
+                          backgroundColor:
+                              AppSharedPreference.getLanguagePassed == true ? AppColors.successColour : AppColors.grey,
                         ),
                       ],
                     ),
@@ -100,14 +104,14 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                         text: '${AppString.step} 2',
                         fontSize: 16.dp,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.grey,
+                        color: AppSharedPreference.getLanguagePassed == true ? AppColors.successColour : AppColors.grey,
                         fontFamily: AppString.tcccFontFamilyName,
                       ),
                       const SizedBox(height: 6),
                       Row(
                         children: [
                           Image.asset(
-                            IconsAsset.inProcess,
+                            AppSharedPreference.getLanguagePassed == true ? IconsAsset.success : IconsAsset.inProcess,
                             scale: 5,
                           ),
                           const SizedBox(width: 10),
@@ -115,7 +119,9 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                             text: AppString.languageSelection,
                             fontSize: 16.dp,
                             fontWeight: FontWeight.w400,
-                            color: AppColors.grey,
+                            color: AppSharedPreference.getLanguagePassed == true
+                                ? AppColors.successColour
+                                : AppColors.grey,
                             fontFamily: AppString.tcccFontFamilyName,
                           ),
                         ],
@@ -154,20 +160,42 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 40),
                 child: CustomButtonWithNextIcon(
                   onTap: () {
-                    Get.toNamed(Routes.selectLanguageScreen);
+                    if (AppSharedPreference.getLanguagePassed == true) {
+                      Get.toNamed(Routes.selectAvatarScreen);
+                    } else {
+                      Get.toNamed(Routes.selectLanguageScreen);
+                    }
                   },
-                  text: AppString.selectLanguage,
+                  text: AppSharedPreference.getLanguagePassed == true ? AppString.selectAvatar : AppString.selectLanguage,
                   height: 42.dp,
                 ),
               ),
               const SizedBox(height: 16),
-              Center(
-                child: AppText(
-                  text: AppString.skipForNow,
-                  fontSize: 14.dp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.redGradient1,
-                ),
+              Row(
+                children: [
+                  const Spacer(),
+                  MyRippleEffectWidget(
+                    onTap: () {
+                      AppSharedPreference.setAllTabPassed(true);
+                      AppSharedPreference.setLanguagePassed(true);
+                      AppSharedPreference.setAvatarPassed(true);
+                      Get.offAllNamed(Routes.welcomeSplashScreen);
+                    },
+                    borderRadius: 0,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Center(
+                        child: AppText(
+                          text: AppString.skipForNow,
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.redGradient1,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Spacer(),
+                ],
               ),
               const SizedBox(height: 10),
             ],

@@ -3,10 +3,10 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
-import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
+import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:pinput/pinput.dart';
 
@@ -16,29 +16,49 @@ Future<void> enterOTP() async {
   return showDialog(
     barrierColor: AppColors.white.withOpacity(0.93),
     context: Get.context!,
+    barrierDismissible: false,
     builder: (BuildContext context) {
-      return Dialog(
-        insetPadding: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(
-            color: AppColors.dialogBorderGrey,
-            width: 0.5,
+      return Obx(() {
+        if (authController.hasError.value) {
+          Navigator.of(context).pop();
+          return const SizedBox();
+        }
+        return Dialog(
+          insetPadding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            side: BorderSide(
+              color: AppColors.dialogBorderGrey,
+              width: 0.5,
+            ),
+            borderRadius: const BorderRadius.all(
+              Radius.circular(6.0),
+            ),
           ),
-          borderRadius: const BorderRadius.all(
-            Radius.circular(6.0),
-          ),
-        ),
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height / 2.3,
-          width: MediaQuery.of(context).size.width - 30,
-          child: Obx(
-            () => Padding(
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height / 2.3,
+            width: MediaQuery.of(context).size.width - 30,
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: SingleChildScrollView(
                 child: authController.isLoading.value
-                    ? const Column(
+                    ? Column(
                         children: [
-                          CircularProgressIndicator(),
+                          SizedBox(height: 16.h),
+                          loadingWidget(),
+                          SizedBox(height: 3.h),
+                          AppText(
+                            text: AppString.pleaseWait,
+                            fontSize: 14.dp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.grey,
+                          ),
+                          const SizedBox(height: 2),
+                          AppText(
+                            text: AppString.verifyingYou,
+                            fontSize: 14.dp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.grey,
+                          ),
                         ],
                       )
                     : Column(
@@ -75,7 +95,9 @@ Future<void> enterOTP() async {
                             width: MediaQuery.of(context).size.width - 70,
                             child: Center(
                               child: AppText(
-                                text: authController.loginId.text,
+                                text: authController.tabIndex.value == 0
+                                    ? authController.loginIdPhone.text
+                                    : authController.loginIdEmail.text,
                                 fontSize: 13.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.blackTF,
@@ -116,10 +138,23 @@ Future<void> enterOTP() async {
                           SizedBox(height: 4.h),
                           CustomButton(
                             onTap: authController.isOTPFilled.value
-                                ? () {}
-                                : () {
-                                    Get.toNamed(Routes.progressStepScreen);
-                                  },
+                                ? () async {
+                                    authController.hasError.value = false;
+                                    if (authController.tabIndex.value == 0) {
+                                      await authController.verifyOtpController(
+                                        loginId: authController.loginIdPhone.text.trim(),
+                                        emailOrNot: false,
+                                        otp: authController.otpCon.text.trim(),
+                                      );
+                                    } else {
+                                      await authController.verifyOtpController(
+                                        loginId: authController.loginIdEmail.text.trim(),
+                                        emailOrNot: true,
+                                        otp: authController.otpCon.text.trim(),
+                                      );
+                                    }
+                                  }
+                                : () {},
                             text: AppString.verifyOTP,
                             height: 42.dp,
                             width: 160.dp,
@@ -173,8 +208,8 @@ Future<void> enterOTP() async {
               ),
             ),
           ),
-        ),
-      );
+        );
+      });
     },
   );
 }

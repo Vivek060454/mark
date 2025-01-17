@@ -17,6 +17,7 @@ class AppColors {
   static Color black = const Color(0xFF000000);
   static Color successColour = const Color(0xFF439F6E);
   static Color lightSuccessColour = const Color(0xFF257663);
+  static Color error = const Color(0xFFF93232);
   static Color blackTF = const Color(0xFF474747);
   static Color blackHeading = const Color(0xFF1A1C1E);
   static Color blackTabHeading = const Color(0xFF333333);

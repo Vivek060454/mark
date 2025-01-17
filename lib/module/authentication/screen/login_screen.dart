@@ -1,19 +1,20 @@
+import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
-import 'package:mark_app/helper/toast_helper.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
-import 'package:mark_app/module/authentication/screen/otp.dart';
+import 'package:mark_app/module/authentication/screen/otp_dialog.dart';
 import 'package:mark_app/module/authentication/widget/login_textfield.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
-import 'package:mark_app/widgets/custom_textfield.dart';
-import 'package:mark_app/widgets/line_animation/line_animation.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -31,23 +32,16 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   double screenWidth = 0;
   late TabController _tabController;
 
-  bool isValidEmail(String value) {
-    final emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,}$');
-    return emailRegex.hasMatch(value);
-  }
-
-  bool isValidMobileNumber(String value) {
-    final mobileRegex = RegExp(r'^(\+|00)?[1-9][0-9]{6,14}$'); // Allows optional '+' or '00', and 7-15 digits
-    return mobileRegex.hasMatch(value);
-  }
-
-  String? validateInput(String value) {
-    if (isValidEmail(value)) {
-      return 'email';
-    } else if (isValidMobileNumber(value)) {
-      return 'mobile';
-    } else {
-      return null;
+  Future<void> _validatePhoneNumber() async {
+    try {
+      final parsedPhone = PhoneNumber.parse(authController.loginIdPhone.text,
+          callerCountry: IsoCode.values.firstWhere(
+            (iso) => iso.name == authController.ISOCode.value,
+            orElse: () => IsoCode.IN,
+          ));
+      authController.isPhoneValid.value = parsedPhone.isValid() == true ? 2 : 1;
+    } catch (e) {
+      authController.isPhoneValid.value = 1;
     }
   }
 
@@ -55,13 +49,20 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   void initState() {
     // TODO: implement initState
     super.initState();
-    authController.loginId.text = 'Kalpesh.kamble@kanishkasoftware.com';
+
     authController.tabIndex.value = 0;
+    authController.isEmailValid.value = 0;
+    authController.isPhoneValid.value = 0;
     authController.privacyAgree.value = true;
     authController.termsAgree.value = true;
-    // authController.loginId.text = '9757292663';
+    authController.ISOCode.value = 'IN';
+    if (kDebugMode) {
+      authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
+      // authController.loginIdPhone.text = '9757292663';
+      authController.isEmailValid.value = 2;
+      // authController.isPhoneValid.value = 2;
+    }
     _tabController = TabController(length: 2, vsync: this);
-
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
@@ -239,13 +240,105 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           child: authController.tabIndex.value == 0
                               ? LoginTextField(
                                   keyboardType: TextInputType.phone,
-                                  controller: authController.loginId,
+                                  controller: authController.loginIdPhone,
+                                  textInputFormatter: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  onChanged: (val) {
+                                    if (val.length >= 6) {
+                                      _validatePhoneNumber();
+                                    } else {
+                                      authController.isPhoneValid.value = 0;
+                                    }
+                                  },
+                                  prefixIcon: Theme(
+                                    data: Theme.of(context).copyWith(
+                                      splashColor: AppColors.transparent,
+                                      highlightColor: AppColors.transparent,
+                                    ),
+                                    child: CountryCodePicker(
+                                      flagWidth: 20,
+                                      onChanged: (data) {
+                                        if (data.toString() != 'null') {
+                                          authController.ISOCode.value = data.code ?? '';
+                                        }
+                                        if (authController.loginIdPhone.text.trim().length >= 6) {
+                                          _validatePhoneNumber();
+                                        }
+                                      },
+                                      initialSelection: authController.ISOCode.value,
+                                      textStyle: TextStyle(
+                                        color: AppColors.blackTF,
+                                        fontSize: 15.3.dp,
+                                        fontWeight: FontWeight.w500,
+                                        fontFamily: AppString.fontFamilyName,
+                                      ),
+                                      showCountryOnly: false,
+                                      showOnlyCountryWhenClosed: false,
+                                      alignLeft: false,
+                                      showDropDownButton: true,
+                                      padding: EdgeInsets.zero,
+                                      margin: const EdgeInsets.only(right: 10, left: 10),
+                                      searchDecoration: InputDecoration(
+                                        enabled: true,
+                                        contentPadding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16),
+                                        fillColor: AppColors.loginTF,
+                                        border: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                          borderSide: BorderSide(
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                          borderSide: BorderSide(
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                        ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                          borderSide: BorderSide(
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                        ),
+                                        disabledBorder: OutlineInputBorder(
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                          borderSide: BorderSide(
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 )
                               : LoginTextField(
                                   keyboardType: TextInputType.emailAddress,
-                                  controller: authController.loginId,
+                                  controller: authController.loginIdEmail,
+                                  onChanged: (val) {
+                                    authController.isValidEmail(val);
+                                  },
                                 ),
                         ),
+                        if (authController.tabIndex.value == 0)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: authController.isPhoneValid.value == 1
+                                ? AppText(
+                                    text: AppString.wrongMobileNumber,
+                                    fontSize: 10.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.error,
+                                  )
+                                : const SizedBox(),
+                          ),
+                        if (authController.tabIndex.value == 1)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: authController.isEmailValid.value == 1
+                                ? AppText(
+                                    text: AppString.wrongEmail,
+                                    fontSize: 10.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.error,
+                                  )
+                                : const SizedBox(),
+                          ),
                         SizedBox(height: 4.h),
                         Padding(
                           padding: const EdgeInsets.only(left: 12.0),
@@ -364,17 +457,51 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                               ),
                               Expanded(
                                 child: CustomButton(
-                                  onTap: () async {
-                                    authController.otpCon.clear();
-                                    authController.isOTPFilled.value = false;
-                                    enterOTP();
-                                    // await authController.getOtpController(
-                                    //   loginId: authController.loginId.text.trim(),
-                                    //   emailOrNot:  authController.tabIndex.value == 0,
-                                    // );
-                                  },
+                                  onTap: (authController.tabIndex.value == 1 &&
+                                              authController.isEmailValid.value != 2) ||
+                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
+                                      ? () {}
+                                      : () async {
+                                          if (authController.termsAgree.value == false) {
+                                            AppSnackBar.showSnackBar(
+                                              title: 'Error',
+                                              message: 'Please accept ${AppString.termsAndConditions}',
+                                            );
+                                          } else if (authController.privacyAgree.value == false) {
+                                            AppSnackBar.showSnackBar(
+                                              title: 'Error',
+                                              message: 'Please accept ${AppString.privacyPolicy}',
+                                            );
+                                          } else {
+                                            authController.otpCon.clear();
+                                            authController.isOTPFilled.value = false;
+                                            authController.hasError.value = false;
+                                            enterOTP();
+                                            if (authController.tabIndex.value == 0) {
+                                              await authController.getOtpController(
+                                                loginId: authController.loginIdPhone.text.trim(),
+                                                emailOrNot: false,
+                                              );
+                                            } else {
+                                              await authController.getOtpController(
+                                                loginId: authController.loginIdEmail.text.trim(),
+                                                emailOrNot: true,
+                                              );
+                                            }
+                                          }
+                                        },
                                   text: AppString.signIn,
                                   height: 42.dp,
+                                  color: (authController.tabIndex.value == 1 &&
+                                              authController.isEmailValid.value != 2) ||
+                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
+                                      ? AppColors.disableButton
+                                      : AppColors.redGradient1,
+                                  textColor: (authController.tabIndex.value == 1 &&
+                                              authController.isEmailValid.value != 2) ||
+                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
+                                      ? AppColors.disableText
+                                      : AppColors.white,
                                 ),
                               ),
                               const SizedBox(width: 10),
@@ -394,63 +521,3 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     );
   }
 }
-
-/// old code
-// Padding(
-//   padding: EdgeInsets.symmetric(horizontal: 14.dp),
-//   child: Center(
-//     child: Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         SizedBox(height: 160.dp),
-//         Center(
-//           child: AppText(
-//             text: "Login",
-//             fontWeight: FontWeight.w600,
-//             fontSize: 30.dp,
-//             color: AppColors.white,
-//             textAlign: TextAlign.center,
-//           ),
-//         ),
-//         SizedBox(height: 80.dp),
-//         AppText(
-//           text: "Enter email or mobile no. to get otp",
-//           fontWeight: FontWeight.w500,
-//           fontSize: 17.dp,
-//           color: AppColors.white,
-//           textAlign: TextAlign.center,
-//         ),
-//         SizedBox(height: 10.dp),
-//         CustomTextField(
-//           contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-//           hintText: "Enter email or mobile no",
-//           controller: authController.loginId,
-//         ),
-//         SizedBox(height: 60.dp),
-//         Obx(
-//           () => CustomButton(
-//             onTap: authController.isLoading.value
-//                 ? () {
-//                     AppToast.toastMessage('Please wait...');
-//                   }
-//                 : () async {
-//                     if (authController.loginId.text.trim().isEmpty) {
-//                       AppSnackBar.showSnackBar(
-//                           message: 'Please enter email or mobile no', title: 'Error');
-//                     } else if (validateInput(authController.loginId.text.trim()) == null) {
-//                       AppSnackBar.showSnackBar(message: 'Please enter valid input', title: 'Error');
-//                     } else {
-//                       await authController.getOtpController(
-//                         loginId: authController.loginId.text.trim(),
-//                         emailOrNot: validateInput(authController.loginId.text.trim()) == 'email',
-//                       );
-//                     }
-//                   },
-//             text: authController.isLoading.value ? 'Loading' : 'Continue',
-//           ),
-//         ),
-//         SizedBox(height: 60.dp),
-//       ],
-//     ),
-//   ),
-// ),
