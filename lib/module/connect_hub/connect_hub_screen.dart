@@ -164,19 +164,20 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
                      await connectHubController.geConnectHubApi(page: 1,type:  type.id );
                      connectHubController.selectedIndexType.value=type.id??0;
 
-                     log('message2${connectHubController.selectedIndexType.value}##${type.id}');
-
+log('/////${connectHubController.selectedIndexType.value}////${type.id}');
                    },
-                   child: Container(
-                     margin:  EdgeInsets.symmetric(horizontal: 2,vertical: 2),
-                       padding: EdgeInsets.symmetric(horizontal: 11,vertical: 4),
-                       decoration: BoxDecoration(
-                         borderRadius: BorderRadius.circular(48),
-                         color:connectHubController.selectedIndexType.value==type.id?AppColors.primaryColor1: AppColors.white
-                       ),
-                       child: Center(child: AppText(text: type.title??'',fontSize: 14.dp,fontWeight: FontWeight.w500,
-                       color: connectHubController.selectedIndexType.value==type.id?AppColors.white:AppColors.primaryColor1,
-                       ))),
+                   child: Obx(
+                       ()=> Container(
+                       margin:  EdgeInsets.symmetric(horizontal: 2,vertical: 2),
+                         padding: EdgeInsets.symmetric(horizontal: 11,vertical: 4),
+                         decoration: BoxDecoration(
+                           borderRadius: BorderRadius.circular(48),
+                           color:connectHubController.selectedIndexType.value==type.id?AppColors.primaryColor1: AppColors.white
+                         ),
+                         child: Center(child: AppText(text: type.title??'',fontSize: 14.dp,fontWeight: FontWeight.w500,
+                         color: connectHubController.selectedIndexType.value==type.id?AppColors.white:AppColors.primaryColor1,
+                         ))),
+                   ),
                  );
                })
                )

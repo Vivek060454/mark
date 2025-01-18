@@ -134,11 +134,12 @@ class ConnectHubController extends GetxController {
             if (newComments.nextPageUrl == null ||
                 newComments.currentPage == newComments.lastPage) {
               connectHasMoreData.value = false;
-              AppSnackBar.showSnackBar(
-                title: 'No more data available',
-                backgroundColor: AppColors.red,
-                message: 'You have reached the last page.',
-              );
+              // AppSnackBar.showSnackBar(
+              //   title: 'No more data available',
+              //   backgroundColor: AppColors.red,
+              //   message: 'You have reached the last page.',
+              //
+              // );
             } else {
               connectCurrentPage.value = newComments.currentPage! + 1;
             }
