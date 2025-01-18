@@ -54,8 +54,8 @@ dependencies:
   pytorch_lite: ^4.3.2
   flutter_image_compress: ^2.4.0
   mobile_scanner: ^6.0.3
-  image_picker: ^1.1.2
-  permission_handler: ^11.3.1
+#  image_picker: ^1.1.2
+#  permission_handler: ^11.3.1
   flutter_svg: ^2.0.17
   image_picker: ^1.1.2
   permission_handler: ^11.3.1

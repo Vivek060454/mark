@@ -24,6 +24,7 @@ class AppColors {
   static const Color whiteTealColor = Color.fromRGBO(190, 227, 229, 0.7);
   static const Color orangeColor = Color.fromRGBO(247, 153, 0, 1);
   static const Color orangeColorLight = Color.fromRGBO(255, 184, 46, 1);
+  static const Color orangeColorDark = Color.fromRGBO(215, 184, 91, 1);
   static const Color orderCardColorF1 = Color.fromRGBO(255, 252, 246, 1);
   static const Color orderCardColorF2 = Color.fromRGBO(245, 255, 250, 1);
 
@@ -49,4 +50,5 @@ class AppColors {
   static const Color containerShadesColor = Color.fromRGBO(158, 158, 158, 1);
 
   static const Color black1TextColor = Color.fromRGBO(112, 112, 112, 1);
+  static const Color unselectedTextColor = Color.fromRGBO(71, 71, 71, 1);
 }

@@ -9,6 +9,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../utils/app_colors.dart';
+import '../../../utils/navigation/navigation.dart';
 
 class MitFirstScreen extends StatelessWidget {
   MitFirstScreen({super.key});
@@ -19,39 +20,6 @@ class MitFirstScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: Row(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.orangeColor),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child:  Row(
-                children: [
-                  Image.asset('assets/icons/map.png',),
-                  const SizedBox(width: 4),
-                  const AppText(text: "AFR",fontSize: 18,fontFamily: AppString.tcccFontFamilyName,),
-                ],
-              ),
-            ),
-            const Spacer(),
-            Badge.count(
-              count: 1,
-              child: CircleAvatar(
-                backgroundColor: AppColors.orangeColor.withOpacity(0.5),
-                child: const Icon(Icons.person),
-                // Replace with actual image asset
-                radius: 20,
-              ),
-            ),
-          ],
-        ),
-      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -84,7 +52,7 @@ class MitFirstScreen extends StatelessWidget {
                       //   },
                       // );
                       if (await _requestCameraPermission(context)) {
-                        Get.to(const QRScannerScreen());
+                        Get.toNamed(Routes.qrScannerScreen);
                       }
                     },
                     child: SizedBox(
@@ -94,12 +62,14 @@ class MitFirstScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child:  Padding(
+                        child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Expanded(
                             child: Column(
                               children: [
-                              Image.asset('assets/icons/scan.png',),
+                                Image.asset(
+                                  'assets/icons/scan.png',
+                                ),
                                 const SizedBox(height: 16),
                                 const Text(
                                   textAlign: TextAlign.center,
@@ -150,11 +120,13 @@ class MitFirstScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child:  Padding(
+                        child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Column(
                             children: [
-                              Image.asset('assets/icons/upload.png',),
+                              Image.asset(
+                                'assets/icons/upload.png',
+                              ),
                               const SizedBox(height: 16),
                               const Text(
                                 textAlign: TextAlign.center,

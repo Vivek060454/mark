@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../helper/shared_preference.dart';
+import '../../../utils/navigation/navigation.dart';
 
 class SummaryScreen extends StatelessWidget {
   const SummaryScreen({super.key});
@@ -26,7 +30,7 @@ class SummaryScreen extends StatelessWidget {
               children: [
                 QrImageView(
                   padding: EdgeInsets.zero,
-                  foregroundColor: AppColors.redColor,
+                  foregroundColor: AppColors.primaryColor,
                   data: (AppSharedPreference.getUserId ?? 0).toString(),
                   version: QrVersions.auto,
                   size: 44,
@@ -179,7 +183,7 @@ class SummaryScreen extends StatelessWidget {
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: AppColors.orangeColor,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,10 +245,43 @@ class SummaryScreen extends StatelessWidget {
               ],
             ),
           ),
+          SizedBox(height: 80),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+      floatingActionButton: SizedBox(
+        width: MediaQuery.sizeOf(context).width / 2.3,
+        child: Padding(
+          padding:  EdgeInsets.only(bottom: 60.dp),
+          child: ElevatedButton(
+            onPressed: () {
+              Get.toNamed(Routes.createOrderScreen,);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFFF0000),
+              // Bright red color
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              elevation: 0, // Flat design
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Icon(Icons.add, size: 20),
+                const SizedBox(width: 4), // Space between icon and text
+                AppText(
+                  text: 'Create order',
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.white,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
