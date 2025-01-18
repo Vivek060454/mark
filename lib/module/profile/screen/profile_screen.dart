@@ -13,6 +13,7 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
 import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
+import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -65,6 +66,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 File(AppSharedPreference.getOfflineProfileImage ?? ''),
                                 height: 130.dp,
                                 width: 130.dp,
+                                errorBuilder: (context, error, stackTrace) => roundNetworkCacheImgWidget(
+                                  imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                                  height: 130.dp,
+                                  width: 130.dp,
+                                ),
                               ),
                             ),
                           ),

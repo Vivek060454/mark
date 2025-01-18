@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -56,6 +58,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
                         height: 130.dp,
                         width: 130.dp,
+                        errorWidget: (p0, p1, p2) => Image.file(
+                          File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                          height: 130.dp,
+                          width: 130.dp,
+                        ),
                       ),
                       Positioned(
                         right: 10.dp,
