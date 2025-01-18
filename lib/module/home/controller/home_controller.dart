@@ -12,7 +12,7 @@ import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/comment_list_model.dart' as data;
-import 'package:mark_app/model/post_like_list_model.dart';
+import 'package:mark_app/model/post_like_list_model.dart' as likeData;
 import 'package:mark_app/model/post_list_model.dart' as postData ;
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:video_player/video_player.dart';
@@ -30,10 +30,12 @@ class HomeController extends GetxController {
 
   RxBool isCommentLoading = false.obs;
   RxInt commentCurrentPage = 1.obs;
+  RxInt likeCurrentPage = 1.obs;
   RxBool commentHasMoreData = true.obs;
   RxBool isTranslated = false.obs;
   RxBool isWriteCommentLoading = false.obs;
   RxBool isPostLikeLoading = false.obs;
+  RxBool isPostLikeHasMoreData = true.obs;
 
   RxString translatedText = ''.obs;
   var loadingFiles = <bool>[];
@@ -48,7 +50,7 @@ class HomeController extends GetxController {
   Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
 
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
-  Rx<PostLikeListModel> postLikeListModel = PostLikeListModel().obs;
+  Rx<likeData.PostLikeListModel> postLikeListModel = likeData.PostLikeListModel().obs;
   final DatabaseHelper _databaseHelper = DatabaseHelper();
 
   RxDouble currentHeight = 0.0.obs;
@@ -263,47 +265,78 @@ class HomeController extends GetxController {
 
   Future<void> getPostLikeListController({
     required int postId,
+    required int page,
   }) async {
     try {
       isPostLikeLoading.value = true;
+
+      if (page == 1) {
+        postLikeListModel.value = likeData.PostLikeListModel(
+          data: likeData.LikeData(data: <likeData.PostLikeList>[]),
+        );
+        isPostLikeHasMoreData.value = true;
+      }
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
+        isPostLikeHasMoreData.value = false;
+        return;
+      }
+
+      if (!isPostLikeHasMoreData.value) {
+        AppSnackBar.showSnackBar(
+          title: 'No more like available',
+          backgroundColor: AppColors.red,
+          message: 'You have reached the last page.',
+        );
         isPostLikeLoading.value = false;
-      } else {
-        final response = await HomeService.getLikeList(postId: postId);
-        if (response.statusCode == 200) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("getPostListController json:--> $json");
-          if (json['status'] == 'success') {
-            postLikeListModel.value = PostLikeListModel.fromJson(json);
-            // AppSnackBar.showSnackBar(
-            //   title: 'Success',
-            //   message: json["message"],
-            //   backgroundColor: AppColors.green,
-            // );
+        return;
+      }
+
+      final response = await HomeService.getLikeList(postId: postId);
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+
+        if (json['status'] == 'success') {
+          var newComments = likeData.PostLikeListModel.fromJson(json).data;
+
+          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+            postLikeListModel.update((model) {
+              model?.data?.data?.addAll(newComments.data!);
+            });
+
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
+              isPostLikeHasMoreData.value = false;
+              AppSnackBar.showSnackBar(
+                title: 'No more like available',
+                backgroundColor: AppColors.red,
+                message: 'You have reached the last page.',
+              );
+            } else {
+              likeCurrentPage.value = newComments.currentPage! + 1;
+            }
           } else {
+            isPostLikeHasMoreData.value = false;
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: 'No loke found',
               backgroundColor: AppColors.red,
-              message: json["message"],
+              message: 'There are no like for this post.',
             );
           }
-        } else if (response.statusCode == 500) {
-          AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
             backgroundColor: AppColors.red,
             message: json["message"],
           );
-        } else {
-          AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
-            message: response.body,
-          );
         }
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
@@ -385,8 +418,6 @@ class HomeController extends GetxController {
           final homeBanner = homeBannerModelFromJson(offlineData);
           homeBannerModel.value = homeBanner;
 
-          // Now, use the full JSON (including image URL or base64) as needed
-          // Render the image and other fields as required
         }
         isBannerLoading.value = false;
         return;

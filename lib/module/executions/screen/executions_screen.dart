@@ -123,7 +123,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                   child: IconWidget(
                     image: IconsAsset.search,
                     padding: EdgeInsets.all(9),
-                    backgroundColor: AppColors.primaryColor,
+                    backgroundColor: AppColors.primaryColor1,
                     borderRadius: 90,
                   ),
                 ),
@@ -290,7 +290,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                             padding:
                                             EdgeInsets.symmetric(horizontal: 8),
                                             decoration: BoxDecoration(
-                                                color:executionsController.selectedHashtagIndexOu.value==hashtag.id? AppColors.primaryColor:AppColors.white,
+                                                color:executionsController.selectedHashtagIndexOu.value==hashtag.id? AppColors.primaryColor1:AppColors.white,
                                                 borderRadius:
                                                 BorderRadius.circular(15),
                                             border: Border.all(color: AppColors.outlineColor)

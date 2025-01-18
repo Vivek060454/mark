@@ -18,6 +18,8 @@ class MenuOption extends StatefulWidget {
 }
 
 class _MenuOptionState extends State<MenuOption> {
+  OverlayEntry? _overlayEntry;
+
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
   late CrispConfig config;
   @override
@@ -36,6 +38,8 @@ class _MenuOptionState extends State<MenuOption> {
 
     super.initState();
   }
+
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(

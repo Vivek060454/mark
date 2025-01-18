@@ -31,7 +31,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final ProfileController _profileController = Get.put(ProfileController());
   final ExecutionsController _executionsController =
       Get.put(ExecutionsController());
-  final ExecutionsController _executionsController = Get.put(ExecutionsController());
+  final ExecutionsController executionsController = Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
 
   @override
@@ -43,7 +43,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   Color _getColorForTab(int index) {
     switch (index) {
       case 0:
-        return AppColors.primaryColor;
+        return AppColors.primaryColor1;
       case 1:
         return AppColors.secondaryColor;
       case 2:

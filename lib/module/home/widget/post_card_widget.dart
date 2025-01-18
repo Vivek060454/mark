@@ -169,7 +169,7 @@ class PostCard extends StatelessWidget {
             IconWidget(
               borderRadius:90,
               padding: EdgeInsets.all(8),
-              backgroundColor: AppColors.primaryColor,
+              backgroundColor: AppColors.primaryColor1,
               image: IconsAsset.pin,
               height: 16.dp,
             ),

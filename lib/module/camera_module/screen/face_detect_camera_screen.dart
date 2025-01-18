@@ -156,9 +156,9 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                           min: 1.0,
                           max: 8.0,
                           onChanged: (value) => controller.zoom(value),
-                          activeColor: AppColors.primaryColor,
+                          activeColor: AppColors.primaryColor1,
                           inactiveColor: AppColors.white,
-                          thumbColor: AppColors.primaryColor,
+                          thumbColor: AppColors.primaryColor1,
                         ),
                       ),
                     ),
@@ -182,7 +182,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                         Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
-                            color: AppColors.primaryColor,
+                            color: AppColors.primaryColor1,
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(3.0),
@@ -199,7 +199,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                         Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
-                            color: AppColors.primaryColor,
+                            color: AppColors.primaryColor1,
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(10.0),
@@ -226,7 +226,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                           Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(20),
-                              color: AppColors.primaryColor,
+                              color: AppColors.primaryColor1,
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(3.0),

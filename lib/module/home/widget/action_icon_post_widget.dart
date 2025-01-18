@@ -46,7 +46,7 @@ class ActionIconInPost extends StatelessWidget {
             text: total,
             fontWeight: FontWeight.w400,
             fontSize: 14.dp,
-            color: favoriteIcon?AppColors.primaryColor:AppColors.black
+            color: favoriteIcon?AppColors.primaryColor1:AppColors.black
           ),
         )
       ],

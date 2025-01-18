@@ -134,7 +134,7 @@ class CustomTextField extends StatelessWidget {
               keyboardType: keyboardType,
               focusNode: focusNode,
               textAlignVertical: textAlignVertical,
-              cursorColor: cursorColor ?? AppColors.primaryColor,
+              cursorColor: cursorColor ?? AppColors.primaryColor1,
               textAlign: textAlign ?? TextAlign.start,
               enabled: enabled,
               validator: validator,

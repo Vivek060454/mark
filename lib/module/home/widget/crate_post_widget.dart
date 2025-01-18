@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../widgets/custom_textfield.dart';
 import '../controller/home_controller.dart';
@@ -32,10 +35,10 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+               AppText(text:
                 'Create Post',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
+              fontSize: 18.dp, fontWeight: FontWeight.bold),
+
                SizedBox(height: 16.dp),
               CustomTextField(
                 maxLine: 3,
@@ -47,11 +50,26 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                SizedBox(height: 16.dp),
               Row(
                 children: [
-                  ElevatedButton.icon(
-                    onPressed: homeController.pickMedia,
-                    icon: const Icon(Icons.image),
-                    label: const Text('Add Media'),
+                  MyRippleEffectWidget(
+                    onTap: homeController.pickMedia,
+                    child: Container(
+                      padding: EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryColor1,
+                        borderRadius: BorderRadius.circular(8)
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.image,color: AppColors.white,),
+                          SizedBox(
+                            width: 6.dp,
+                          ),
+                          AppText(text: 'Add Media',color: AppColors.white,),
+                        ],
+                      ),
+                    ),
                   ),
+
                    SizedBox(width: 16.dp),
                   if (homeController.isLoadingPost.value)
                     const CircularProgressIndicator(),
@@ -83,11 +101,14 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                                 fileExtension == 'jpg' ||
                                 fileExtension == 'jpeg' ||
                                 fileExtension == 'svg')
-                              Image.file(
-                                File(filePath),
-                                fit: BoxFit.cover,
-                                width: 100.dp,
-                                height: 100,
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Image.file(
+                                  File(filePath),
+                                  fit: BoxFit.cover,
+                                  width: 100.dp,
+                                  height: 100,
+                                ),
                               )
                             // Check if the file is a video
                             else if (fileExtension == 'mp4' ||
@@ -134,12 +155,22 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
 
 
               SizedBox(height: 16.dp),
-              ElevatedButton(
-                onPressed: homeController.isLoadingPost.value
+              MyRippleEffectWidget(
+                onTap:  homeController.isLoadingPost.value
                     ? null
                     : homeController.postContentController,
-                child: const Text('Post'),
+                child: Container(
+                  padding: EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                      color: AppColors.primaryColor1,
+                      borderRadius: BorderRadius.circular(8)
+                  ),
+                  child: AppText(text: 'Post',color: AppColors.white,),
+                ),
               ),
+
+
+
             ],
           ),
         ),

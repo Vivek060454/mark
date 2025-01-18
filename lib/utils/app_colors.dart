@@ -5,7 +5,7 @@ class AppColors {
   static Color black = const Color(0xFF000000);
 
   // static Color primaryColor = const Color(0xFF9092FF);
-  static Color primaryColor = const Color(0xFF9092FF);
+  // static Color primaryColor = const Color(0xFF9092FF);
   static Color red = const Color(0xFFEE0000);
   static Color green = const Color(0xFF17C653);
   static Color hintTextColor = const Color(0xFF626262);
@@ -18,7 +18,7 @@ class AppColors {
 
   static Color transparent = Colors.transparent;
 
-  static const Color primaryColor = Color.fromRGBO(244, 0, 0, 1);
+  static const Color primaryColor1 = Color.fromRGBO(244, 0, 0, 1);
 
   static const Color secondaryColor = Color.fromRGBO(247, 153, 0, 1);
   static const Color dashboardColor = Color.fromRGBO(106, 201, 206, 1);
@@ -39,8 +39,8 @@ class AppColors {
 
   static const Color black1TextColor = Color.fromRGBO(112, 112, 112, 1);
   /// actual colors add from below
-  static Color white = const Color(0xFFFFFFFF);
-  static Color black = const Color(0xFF000000);
+  // static Color white = const Color(0xFFFFFFFF);
+  // static Color black = const Color(0xFF000000);
   static Color successColour = const Color(0xFF439F6E);
   static Color lightSuccessColour = const Color(0xFF257663);
   static Color error = const Color(0xFFF93232);
@@ -59,7 +59,7 @@ class AppColors {
   static Color lightOrangeGradient3 = const Color(0xFFE6822E);
   static Color lightBlueGradient4 = const Color(0xFF6AC9CE);
 
-  static Color transparent = Colors.transparent;
+  // static Color transparent = Colors.transparent;
 
   /// border gradient
   static List<Color> borderGradient = <Color>[

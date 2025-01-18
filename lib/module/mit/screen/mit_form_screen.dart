@@ -173,10 +173,10 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                                 width: 20,
                                                 decoration: BoxDecoration(
                                                   color: mitController.imageSelected.value == '$index'
-                                                      ? AppColors.primaryColor
+                                                      ? AppColors.primaryColor1
                                                       : AppColors.transparent,
                                                   border: Border.all(
-                                                    color: AppColors.primaryColor.withOpacity(0.6),
+                                                    color: AppColors.primaryColor1.withOpacity(0.6),
                                                   ),
                                                 ),
                                               ),
@@ -367,7 +367,7 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                         }
                                       },
                                 text: mitController.isSubmitLoading.value ? 'Loading' : 'Submit',
-                                color: AppColors.primaryColor,
+                                color: AppColors.primaryColor1,
                               ),
                             SizedBox(height: _bottomNavController.isKeyboardOpen.value ? 30.dp : 100.dp),
                           ],
@@ -452,10 +452,10 @@ class _MitFormScreenState extends State<MitFormScreen> {
                 height: 12,
                 width: 12,
                 decoration: BoxDecoration(
-                  color: isSelected.value ? AppColors.primaryColor : AppColors.transparent,
+                  color: isSelected.value ? AppColors.primaryColor1 : AppColors.transparent,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: AppColors.primaryColor.withOpacity(0.6),
+                    color: AppColors.primaryColor1.withOpacity(0.6),
                   ),
                 ),
               ),

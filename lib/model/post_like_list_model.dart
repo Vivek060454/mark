@@ -11,7 +11,7 @@ String postLikeListModelToJson(PostLikeListModel data) => json.encode(data.toJso
 class PostLikeListModel {
   String? status;
   String? message;
-  Data? data;
+  LikeData? data;
 
   PostLikeListModel({
     this.status,
@@ -22,18 +22,18 @@ class PostLikeListModel {
   PostLikeListModel copyWith({
     String? status,
     String? message,
-    Data? data,
+    LikeData? likeData,
   }) =>
       PostLikeListModel(
         status: status ?? this.status,
         message: message ?? this.message,
-        data: data ?? this.data,
+        data: likeData ?? this.data,
       );
 
   factory PostLikeListModel.fromJson(Map<String, dynamic> json) => PostLikeListModel(
     status: json["status"],
     message: json["message"],
-    data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    data: json["data"] == null ? null : LikeData.fromJson(json["data"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -43,7 +43,7 @@ class PostLikeListModel {
   };
 }
 
-class Data {
+class LikeData {
   int? currentPage;
   List<PostLikeList>? data;
   String? firstPageUrl;
@@ -58,7 +58,7 @@ class Data {
   int? to;
   int? total;
 
-  Data({
+  LikeData({
     this.currentPage,
     this.data,
     this.firstPageUrl,
@@ -74,7 +74,7 @@ class Data {
     this.total,
   });
 
-  Data copyWith({
+  LikeData copyWith({
     int? currentPage,
     List<PostLikeList>? data,
     String? firstPageUrl,
@@ -89,7 +89,7 @@ class Data {
     int? to,
     int? total,
   }) =>
-      Data(
+      LikeData(
         currentPage: currentPage ?? this.currentPage,
         data: data ?? this.data,
         firstPageUrl: firstPageUrl ?? this.firstPageUrl,
@@ -105,7 +105,7 @@ class Data {
         total: total ?? this.total,
       );
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
+  factory LikeData.fromJson(Map<String, dynamic> json) => LikeData(
     currentPage: json["current_page"],
     data: json["data"] == null ? [] : List<PostLikeList>.from(json["data"]!.map((x) => PostLikeList.fromJson(x))),
     firstPageUrl: json["first_page_url"],

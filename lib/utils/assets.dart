@@ -46,7 +46,7 @@ class IconsAsset {
   static const String favoriteIcon = '$icons/favorite_icon.svg';
   static const String house = '$icons/house.svg';
   static const String dashboard = '$icons/dashboard.svg';
-  static const String mark = '$icons/mark.svg';
+  static const String mark1 = '$icons/mark.svg';
   static const String execution = '$icons/execution.svg';
   static const String connect = '$icons/connect.svg';
   static const String editCircle = '$icons/edit_circle.svg';

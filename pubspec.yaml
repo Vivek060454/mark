@@ -66,6 +66,8 @@ dependencies:
   speech_to_text: ^7.0.0
   crisp_chat: ^2.2.3
   pinput: ^5.0.1
+  country_code_picker:
+    path: ./CountryCodePicker
 
   flutter_libphonenumber: ^2.5.0
   phone_numbers_parser: ^9.0.3

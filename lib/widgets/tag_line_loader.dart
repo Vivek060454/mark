@@ -18,7 +18,7 @@ class CircularLoader extends StatelessWidget {
           ShaderMask(
             shaderCallback: (bounds) => LinearGradient(
               colors: [
-                AppColors.primaryColor,
+                AppColors.primaryColor1,
                 AppColors.secondaryColor,
                 AppColors.dashboardColor,
                 AppColors.connectColor,

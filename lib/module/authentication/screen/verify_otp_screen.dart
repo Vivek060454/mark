@@ -31,7 +31,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primaryColor,
+      backgroundColor: AppColors.primaryColor1,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -63,7 +63,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       SizedBox(height: 10.dp),
                       OtpTextField(
                         numberOfFields: 6,
-                        borderColor: AppColors.primaryColor,
+                        borderColor: AppColors.primaryColor1,
                         cursorColor: AppColors.white,
                         textStyle: TextStyle(
                           color: AppColors.white,

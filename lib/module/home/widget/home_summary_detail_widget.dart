@@ -242,11 +242,11 @@ class BorderPainter extends CustomPainter {
     final Paint paint = Paint()
       ..shader = SweepGradient(
         colors: [
-          AppColors.primaryColor,
+          AppColors.primaryColor1,
           AppColors.lightOrangeColor,
           AppColors.darkOrangeColor,
           AppColors.dashboardColor,
-          AppColors.primaryColor, // Loop back to the start for smoothness
+          AppColors.primaryColor1, // Loop back to the start for smoothness
         ],
         stops: [
           0.0,
@@ -261,7 +261,7 @@ class BorderPainter extends CustomPainter {
         radius: size.shortestSide / 2,
       ))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 6; // Increased border width for better visibility
+      ..strokeWidth = 4; // Increased border width for better visibility
 
     final Rect rect = Rect.fromLTWH(
       1, // Adjust for border width

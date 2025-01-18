@@ -48,7 +48,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return PreferredSize(
       preferredSize: Size.fromHeight(80.dp),
       child: AppBar(
-        backgroundColor: backGroundColor ?? AppColors.primaryColor,
+        backgroundColor: backGroundColor ?? AppColors.primaryColor1,
         title:
 
 
