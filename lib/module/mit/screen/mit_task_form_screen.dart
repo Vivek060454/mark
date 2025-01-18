@@ -245,18 +245,18 @@ class TaskCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "Task ${task.id}",
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                    AppText(
+                      text: "Task ${task.id}",
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.white,
+
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      task.description,
-                      style: const TextStyle(fontSize: 14, color: Colors.white),
+                    AppText(
+                    text:   task.description,
+                     fontSize: 14, color: AppColors.white,
+                      fontWeight: FontWeight.w600,
                     ),
                     const SizedBox(height: 16),
                     Row(
@@ -267,16 +267,16 @@ class TaskCard extends StatelessWidget {
                           onChanged: onAnswerChanged,
                           activeColor: Colors.white,
                         ),
-                        const Text("Yes",
-                            style: TextStyle(color: Colors.white, fontSize: 14)),
+                         AppText(text: "Yes",
+                           color: AppColors.white, fontSize: 16),
                         Radio<bool>(
                           value: false,
                           groupValue: task.answer,
                           onChanged: onAnswerChanged,
                           activeColor: Colors.white,
                         ),
-                        const Text("No",
-                            style: TextStyle(color: Colors.white, fontSize: 14)),
+                        AppText(text: "No",
+                            color: AppColors.white, fontSize: 16),
                       ],
                     ),
                   ],
