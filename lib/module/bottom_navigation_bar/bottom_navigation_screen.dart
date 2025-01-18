@@ -22,7 +22,10 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 RxInt selectedTab = 0.obs;
 
 class BottomNavigationScreen extends StatefulWidget {
-  const BottomNavigationScreen({super.key});
+  final int initialTabIndex;
+
+  const BottomNavigationScreen({super.key, this.initialTabIndex = 0});
+
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();

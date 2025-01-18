@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -12,9 +13,11 @@ import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/module/home/widget/post_like_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import '../../helper/shared_preference.dart';
 import '../../model/home_banner_model.dart';
 import '../../utils/assets.dart';
 import '../../widgets/custom_appBar.dart';
@@ -24,6 +27,7 @@ import '../../widgets/loading_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
 import '../../widgets/post_coursel.dart';
 import '../../widgets/tag_line_loader.dart';
+import '../bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'controller/home_controller.dart';
 import 'widget/center_home_animated.dart';
 import 'package:shimmer/shimmer.dart';
@@ -39,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
   final HomeController homeController = Get.put(HomeController());
   final ScrollController _scrollController = ScrollController();
-   final GlobalKey appBarKey = GlobalKey();
+  final GlobalKey appBarKey = GlobalKey();
   OverlayEntry? _overlayEntry;
 
   @override
@@ -98,16 +102,14 @@ class _HomeScreenState extends State<HomeScreen>
       return;
     }
 
-    RenderBox renderBox = appBarKey.currentContext!.findRenderObject() as RenderBox;
+    RenderBox renderBox =
+        appBarKey.currentContext!.findRenderObject() as RenderBox;
     Offset position = renderBox.localToGlobal(Offset.zero);
 
     _overlayEntry = OverlayEntry(
       builder: (context) {
         return Positioned(
-            top: position.dy +50,
-            right: 15, 
-          child: MenuOption()
-        );
+            top: position.dy + 50, right: 15, child: MenuOption());
       },
     );
 
@@ -119,6 +121,7 @@ class _HomeScreenState extends State<HomeScreen>
     _overlayEntry?.remove();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     final double _minHeight = MediaQuery.of(context).size.height * 0.36;
@@ -129,16 +132,26 @@ class _HomeScreenState extends State<HomeScreen>
         key: appBarKey,
         elevation: 0,
         actions: [
-
           MyRippleEffectWidget(
-            onTap:_toggleMenu,
-            child: roundNetworkCacheImgWidget(
-
-                 errorWidget: (context, error, stackTrace) => IconWidget(image: IconsAsset.favoriteIcon),
-              imageUrl: '',
-              height: 30.dp,
-              width: 30.dp,
-              fit: BoxFit.contain,
+            onTap: _toggleMenu,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(130.dp),
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                    height: 32.dp,
+                    width: 32.dp,
+                    errorBuilder: (context, error, stackTrace) =>
+                        roundNetworkCacheImgWidget(
+                      imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                      height: 32.dp,
+                      width: 32.dp,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
           // IconWidget(
@@ -164,17 +177,16 @@ class _HomeScreenState extends State<HomeScreen>
         leading: homeController.currentHeight.value ==
                 MediaQuery.of(context).size.height * 0.88
             ? MyRippleEffectWidget(
-          onTap:        (){
-            _showCreatePostBottomSheet(context);
-          },
-
-            child: IconWidget(
+                onTap: () {
+                  _showCreatePostBottomSheet(context);
+                },
+                child: IconWidget(
                   padding: EdgeInsets.all(8),
                   image: IconsAsset.editCircle,
                   height: 24.dp,
                   width: 24.dp,
                 ),
-            )
+              )
             : Container(
                 margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 padding: EdgeInsets.all(8),
@@ -184,14 +196,30 @@ class _HomeScreenState extends State<HomeScreen>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    IconWidget(image: IconsAsset.favoriteIcon),
+                    Center(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(130.dp),
+                        child: Image.file(
+                          File(AppSharedPreference.getOfflineOuImage ?? ''),
+                          height: 32.dp,
+                          width: 32.dp,
+                          errorBuilder: (context, error, stackTrace) =>
+                              squareNetworkCacheImgWidget(
+                                imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                                height: 32.dp,
+                                width: 32.dp,
+                              ),
+                        ),
+                      ),
+                    ),
                     SizedBox(
                       width: 6.dp,
                     ),
                     AppText(
-                      text: 'AFR',
+                      text: AppSharedPreference.getOuShortName??'',
                       fontWeight: FontWeight.w600,
                       fontSize: 12.dp,
+                      color: AppColors.black,
                     )
                   ],
                 ),
@@ -218,9 +246,10 @@ class _HomeScreenState extends State<HomeScreen>
             child: Center(
               child: Container(
                 margin: EdgeInsets.all(8),
-                width:  MediaQuery.of(context).size.width * 0.99,
-                height:  MediaQuery.of(context).size.height * 0.1,
-                alignment: Alignment.center, // Center the content inside the container
+                width: MediaQuery.of(context).size.width * 0.99,
+                height: MediaQuery.of(context).size.height * 0.1,
+                alignment: Alignment.center,
+                // Center the content inside the container
                 // decoration: BoxDecoration(
                 //   color: Colors.white, // Background color of the container
                 //   borderRadius: BorderRadius.circular(12), // Optional: Rounded corners
@@ -233,8 +262,10 @@ class _HomeScreenState extends State<HomeScreen>
                 //   ],
                 // ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center, // Center the content horizontally
-                  crossAxisAlignment: CrossAxisAlignment.center, // Center the content vertically
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  // Center the content horizontally
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  // Center the content vertically
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 5),
@@ -247,18 +278,21 @@ class _HomeScreenState extends State<HomeScreen>
                       ),
                     ),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: 13,vertical: 11),
-                      margin: EdgeInsets.symmetric(horizontal: 13,vertical: 16),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                      margin:
+                          EdgeInsets.symmetric(horizontal: 13, vertical: 16),
                       decoration: BoxDecoration(
                           color: AppColors.white,
-                          borderRadius: BorderRadius.circular(90)
+                          borderRadius: BorderRadius.circular(90)),
+                      child: Center(
+                        child: AppText(
+                          text: 'Execution',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16.dp,
+                          color: AppColors.primaryColor1,
+                        ),
                       ),
-                      child: Center(child:  AppText(
-                        text: 'Execution',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16.dp,
-                        color: AppColors.primaryColor1,
-                      ),),
                     )
                   ],
                 ),
@@ -303,25 +337,28 @@ class _HomeScreenState extends State<HomeScreen>
                                 ),
                               ),
                             )
-                          :
+                          : ProductDetailCoursel<ProjectImage>(
+                              items: homeController
+                                      .homeBannerModel.value.projectImages ??
+                                  [],
+                              itemBuilder: (context, image, index) {
+                                final size = MediaQuery.of(context).size;
 
-    ProductDetailCoursel<ProjectImage>(
-                                items:  homeController
-    .homeBannerModel.value.projectImages??[],
-                                itemBuilder: (context, image, index) {
-                                  final size = MediaQuery.of(context).size;
-
-                                  return ImageView(
+                                return MyRippleEffectWidget(
+                                  onTap: () {
+                                    selectedTab.value = 4;
+                                    // Get.toNamed(Routes.bottomNavigationScreen,);
+                                  },
+                                  child: ImageView(
                                     borderRadius: 20,
-                                      height:    MediaQuery.of(context).size.height *
+                                    height: MediaQuery.of(context).size.height *
                                         0.24,
                                     size: size,
-                                    image: image.file??'',
-                                  );
-                                },
-                              ),
-
-
+                                    image: image.file ?? '',
+                                  ),
+                                );
+                              },
+                            ),
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.025,
@@ -388,10 +425,10 @@ class _HomeScreenState extends State<HomeScreen>
                                 MediaQuery.of(context).size.height * 0.88
                             ? Container()
                             : MyRippleEffectWidget(
-                          onTap:(){
-    _showCreatePostBottomSheet(context);
-    },
-                              child: Column(
+                                onTap: () {
+                                  _showCreatePostBottomSheet(context);
+                                },
+                                child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Container(
@@ -422,7 +459,7 @@ class _HomeScreenState extends State<HomeScreen>
                                     ),
                                   ],
                                 ),
-                            ),
+                              ),
                         Obx(() =>
                             // homeController.isPostLoading.value
                             //     ? loadingWidget()
@@ -430,7 +467,7 @@ class _HomeScreenState extends State<HomeScreen>
                             (homeController.postModel.value.postData?.data ??
                                         [])
                                     .isEmpty
-                                ?CircularLoader()
+                                ? CircularLoader()
                                 : Expanded(
                                     child: Padding(
                                       padding:
@@ -479,7 +516,7 @@ class _HomeScreenState extends State<HomeScreen>
                                               onLikesList: (postId) {
                                                 homeController
                                                     .getPostLikeListController(
-                                                    page: 1,
+                                                        page: 1,
                                                         postId: postId);
                                                 _buildBottomLikeSheet(postId);
                                               },
@@ -492,9 +529,6 @@ class _HomeScreenState extends State<HomeScreen>
               ),
             ),
           ),
-
-
-
 
           // AnimationHomePage()
           // Positioned(
@@ -538,13 +572,13 @@ class _HomeScreenState extends State<HomeScreen>
 
   _buildBottomLikeSheet(int postId) {
     return Get.bottomSheet(
-      PostLikeWidget(  postId: postId,),
+      PostLikeWidget(
+        postId: postId,
+      ),
       isScrollControlled: true,
     );
   }
 }
-
-
 
 class CircularMenu extends StatelessWidget {
   final Animation<double> degOneTranslationAnimation;
@@ -564,21 +598,24 @@ class CircularMenu extends StatelessWidget {
     return Stack(
       children: [
         CircularMenuIcon(
-          degree: 180, // Left from top-right corner
+          degree: 180,
+          // Left from top-right corner
           animationValue: degOneTranslationAnimation.value,
           rotationValue: rotationAnimation.value,
           color: Colors.blue,
           icon: Icons.favorite,
         ),
         CircularMenuIcon(
-          degree: 135, // Diagonal bottom-left
+          degree: 135,
+          // Diagonal bottom-left
           animationValue: degTwoTranslationAnimation.value,
           rotationValue: rotationAnimation.value,
           color: Colors.green,
           icon: Icons.camera_alt,
         ),
         CircularMenuIcon(
-          degree: 90, // Straight down
+          degree: 90,
+          // Straight down
           animationValue: degThreeTranslationAnimation.value,
           rotationValue: rotationAnimation.value,
           color: Colors.orange,

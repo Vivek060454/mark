@@ -60,18 +60,25 @@ class ProfileController extends GetxController {
               AppSharedPreference.setLanguagePassed(true);
               AppSharedPreference.setAvatarPassed(true);
             }
-            if (saveProfileImage == true) {
-              String profileImagePath = await saveImageLocally(profileModel.value.user?.profileImage ?? '');
+            try {
+              if (saveProfileImage == true) {
+                String profileImagePath = await saveImageLocally(
+                    profileModel.value.user?.profileImage ?? '');
 
-              if (profileImagePath.isNotEmpty) {
-                AppSharedPreference.setOfflineProfileImage(profileImagePath);
+                if (profileImagePath.isNotEmpty) {
+                  AppSharedPreference.setOfflineProfileImage(profileImagePath);
+                }
+              }
+              if (saveOuImage == true) {
+                String ouImagePath = await saveImageLocally(
+                    profileModel.value.user?.ouImage ?? '');
+                if (ouImagePath.isNotEmpty) {
+                  AppSharedPreference.setOfflineOuImage(ouImagePath);
+                }
               }
             }
-            if (saveOuImage == true) {
-              String ouImagePath = await saveImageLocally(profileModel.value.user?.ouImage ?? '');
-              if (ouImagePath.isNotEmpty) {
-                AppSharedPreference.setOfflineOuImage(ouImagePath);
-              }
+            catch(e){
+
             }
           } else {
             AppSnackBar.showSnackBar(

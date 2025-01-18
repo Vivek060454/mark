@@ -30,7 +30,7 @@ class SummaryScreen extends StatelessWidget {
               children: [
                 QrImageView(
                   padding: EdgeInsets.zero,
-                  foregroundColor: AppColors.primaryColor,
+                  foregroundColor: AppColors.primaryColor1,
                   data: (AppSharedPreference.getUserId ?? 0).toString(),
                   version: QrVersions.auto,
                   size: 44,

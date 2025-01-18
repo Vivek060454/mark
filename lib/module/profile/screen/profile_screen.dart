@@ -16,6 +16,11 @@ import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
+import '../../../widgets/icon_widget.dart';
+import '../../home/widget/crate_post_widget.dart';
+import '../../home/widget/home_summary_detail_widget.dart';
+import '../../home/widget/menu_option_widget.dart';
+
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -25,6 +30,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
+  final GlobalKey appBarKey = GlobalKey();
+  OverlayEntry? _overlayEntry;
 
   @override
   void initState() {
@@ -36,14 +43,96 @@ class _ProfileScreenState extends State<ProfileScreen> {
   apiCall() async {
     await profileController.getUserProfileApi();
   }
+  void _showCreatePostBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) {
+        return CreatePostBottomSheet();
+      },
+    );
+  }
 
+  void _toggleMenu() {
+    if (_overlayEntry != null) {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+    } else {
+      _showOverlayMenu();
+    }
+  }
+
+  void _showOverlayMenu() {
+    if (appBarKey.currentContext == null) {
+      debugPrint("AppBar key context is null. Cannot show overlay menu.");
+      return;
+    }
+
+    RenderBox renderBox =
+    appBarKey.currentContext!.findRenderObject() as RenderBox;
+    Offset position = renderBox.localToGlobal(Offset.zero);
+
+    _overlayEntry = OverlayEntry(
+      builder: (context) {
+        return Positioned(
+            top: position.dy + 50, right: 15, child: const MenuOption());
+      },
+    );
+
+    Overlay.of(context).insert(_overlayEntry!);
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const CustomAppBar(
-        title: "Profile Screen",
-        showProfile: false,
+      appBar:AppBar(
+        key: appBarKey,
+        elevation: 0,
+        actions: [
+          MyRippleEffectWidget(
+            onTap: _toggleMenu,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(130.dp),
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                    height: 32.dp,
+                    width: 32.dp,
+                    errorBuilder: (context, error, stackTrace) =>
+                        roundNetworkCacheImgWidget(
+                          imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                          height: 32.dp,
+                          width: 32.dp,
+                        ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+        backgroundColor: AppColors.white,
+        leadingWidth: MediaQuery.of(context).size.width * 0.15,
+        title:  Center(
+          child: HomeScoreCardDetail(
+            animatedContainer: true,
+          ),
+        ),
+        leading: MyRippleEffectWidget(
+          onTap: () {
+            _showCreatePostBottomSheet(context);
+          },
+          child:  IconWidget(
+            padding: EdgeInsets.all(8),
+            image: IconsAsset.editCircle,
+            height: 24.dp,
+            width: 24.dp,
+          ),
+        ),
       ),
       body: Obx(
         () => SafeArea(

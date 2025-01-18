@@ -275,7 +275,7 @@ class HomeService {
       headers: {"Content-Type": "application/json"},
       body: json.encode({
         'q': text,
-        'target': 'hi',
+        'target': AppSharedPreference.getLanguageCode ,
       }),
     );
 

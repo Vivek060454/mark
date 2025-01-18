@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -6,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:mark_app/model/connect_hub_type_model.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
+import '../../helper/shared_preference.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
 import '../../widgets/icon_widget.dart';
@@ -102,13 +104,24 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
         actions: [
           MyRippleEffectWidget(
             onTap: _toggleMenu,
-            child: roundNetworkCacheImgWidget(
-              errorWidget: (context, error, stackTrace) =>
-              const IconWidget(image: IconsAsset.favoriteIcon),
-              imageUrl: '',
-              height: 30.dp,
-              width: 30.dp,
-              fit: BoxFit.contain,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(130.dp),
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                    height: 32.dp,
+                    width: 32.dp,
+                    errorBuilder: (context, error, stackTrace) =>
+                        roundNetworkCacheImgWidget(
+                          imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                          height: 32.dp,
+                          width: 32.dp,
+                        ),
+                  ),
+                ),
+              ),
             ),
           ),
         ],
@@ -164,7 +177,6 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
                      await connectHubController.geConnectHubApi(page: 1,type:  type.id );
                      connectHubController.selectedIndexType.value=type.id??0;
 
-log('/////${connectHubController.selectedIndexType.value}////${type.id}');
                    },
                    child: Obx(
                        ()=> Container(
