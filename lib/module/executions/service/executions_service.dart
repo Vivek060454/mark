@@ -10,14 +10,60 @@ class ExecutionsService {
   ExecutionsService();
 
   /// get gallery data
-  static Future<http.Response> getGalleryService() async {
+  static Future<http.Response> getGalleryService(int ou,int hashtag,String query) async {
     try {
+      var body = <String, dynamic>{};
+
+      if (ou != 0) {
+        body["ou_id"] = ou.toString();
+      }
+
+      if (hashtag != 0) {
+        body["hashtag_id"] = hashtag.toString();
+      }
+
+      if (query.isNotEmpty) {
+        body["search"] = query;
+      }
+
+
+      log('$body');
       final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
-      final response = await _networkAPICall.post(AppConfig.getGalleryDataUrl, header: headers);
+      final response = await _networkAPICall.post(AppConfig.getGalleryDataUrl, header: headers,body: body);
+      log("getGalleryService response :- $response ");
+
       return response;
     } catch (e, st) {
       log("getGalleryService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> getHashTagService(int ou) async {
+    try {
+
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.get('${AppConfig.hashtagUrl}?ou_id=$ou', header: headers);
+      log("getHashTagService response :- $response ");
+
+      return response;
+    } catch (e, st) {
+
+      log("getHashTagService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> getOuService() async {
+    try {
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.get(AppConfig.ouUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getOuService error :- $e $st");
       rethrow;
     }
   }

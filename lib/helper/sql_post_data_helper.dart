@@ -1,0 +1,128 @@
+import 'package:sqflite/sqflite.dart';
+import 'package:path/path.dart';
+
+class DatabaseHelper {
+  static final DatabaseHelper _instance = DatabaseHelper._internal();
+  static Database? _database;
+
+  factory DatabaseHelper() => _instance;
+
+  DatabaseHelper._internal();
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDatabase();
+    return _database!;
+  }
+
+  Future<Database> _initDatabase() async {
+    final path = await getDatabasesPath();
+    return openDatabase(
+      join(path, 'app_data.db'), // Use a meaningful name like 'app_data.db'
+      onCreate: (db, version) async {
+        // Create the posts table
+        await db.execute('''
+          CREATE TABLE posts (
+            id INTEGER PRIMARY KEY,
+            json TEXT
+          )
+        ''');
+
+        // Create the home_banner table
+        await db.execute('''
+          CREATE TABLE home_banner (
+            id INTEGER PRIMARY KEY,
+            json TEXT
+          )
+        ''');
+
+        // Create the score_card table
+        await db.execute('''
+          CREATE TABLE score_card (
+            id INTEGER PRIMARY KEY,
+            json TEXT
+          )
+        ''');
+      },
+      version: 2, // Incremented the version to trigger a schema update
+    );
+  }
+
+  // Save post to database
+  Future<void> savePost(String json) async {
+    final db = await database;
+    await db.insert(
+      'posts',
+      {'json': json},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  // Get the post from database
+  Future<String?> getPost() async {
+    final db = await database;
+    final result = await db.query('posts', limit: 1);
+    if (result.isNotEmpty) {
+      return result.first['json'] as String?;
+    }
+    return null;
+  }
+
+  // Clear the posts table
+  Future<void> clearPosts() async {
+    final db = await database;
+    await db.delete('posts');
+  }
+
+  // Save home banner to database
+  Future<void> saveHomeBanner(String json) async {
+    final db = await database;
+    await db.insert(
+      'home_banner',
+      {'json': json},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  // Get the home banner from database
+  Future<String?> getHomeBanner() async {
+    final db = await database;
+    final result = await db.query('home_banner', limit: 1);
+    if (result.isNotEmpty) {
+      return result.first['json'] as String?;
+    }
+    return null;
+  }
+
+  // Clear the home banner table
+  Future<void> clearHomeBanner() async {
+    final db = await database;
+    await db.delete('home_banner');
+  }
+
+  // Save score card to database
+  Future<void> saveScoreCard(String json) async {
+    final db = await database;
+    await db.insert(
+      'score_card',
+      {'json': json},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  // Get the score card from database
+  Future<String?> getScoreCard() async {
+    final db = await database;
+    final result = await db.query('score_card', limit: 1);
+    if (result.isNotEmpty) {
+      return result.first['json'] as String?;
+    }
+    return null;
+  }
+
+  // Clear the score card table
+  Future<void> clearScoreCard() async {
+    final db = await database;
+    await db.delete('score_card');
+  }
+}

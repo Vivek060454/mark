@@ -56,6 +56,19 @@ dependencies:
   mobile_scanner: ^6.0.3
   image_picker: ^1.1.2
   permission_handler: ^11.3.1
+  flutter_svg: ^2.0.17
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  http_parser: ^4.0.2
+  carousel_slider: ^5.0.0
+  video_player: ^2.9.2
+  readmore: ^3.0.0
+  file_picker: ^8.1.7
+  sqflite: ^2.4.1
+  shimmer: ^3.0.0
+  speech_to_text: ^7.0.0
+  crisp_chat: ^2.2.3
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -113,6 +126,11 @@ flutter:
      - family: TCCC-UnityText
        fonts:
          - asset: assets/fonts/tccc/TCCC-UnityText-Regular.ttf
+           weight: 400
+
+     - family: AmbridgeDemoRegular
+       fonts:
+         - asset: assets/fonts/AmbridgeDemoRegular.ttf
            weight: 400
   #
   # For details regarding fonts from package dependencies,

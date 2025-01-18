@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class AppColors {
   static Color white = const Color(0xFFFFFFFF);
   static Color black = const Color(0xFF000000);
-  static Color primaryColor = const Color(0xFF9092FF);
+
+  // static Color primaryColor = const Color(0xFF9092FF);
   static Color red = const Color(0xFFEE0000);
   static Color green = const Color(0xFF17C653);
   static Color greenDarkColor = const Color.fromRGBO(67, 159, 110, 1);
@@ -26,5 +27,26 @@ class AppColors {
   static const Color orderCardColorF1 = Color.fromRGBO(255, 252, 246, 1);
   static const Color orderCardColorF2 = Color.fromRGBO(245, 255, 250, 1);
 
-  static Color transparent =  Colors.transparent;
+  static Color transparent = Colors.transparent;
+
+  static const Color primaryColor = Color.fromRGBO(244, 0, 0, 1);
+
+  static const Color secondaryColor = Color.fromRGBO(247, 153, 0, 1);
+  static const Color dashboardColor = Color.fromRGBO(106, 201, 206, 1);
+  static const Color markColor = Color.fromRGBO(247, 153, 0, 1);
+  static const Color executionColor = Color.fromRGBO(215, 184, 91, 1);
+  static const Color connectColor = Color.fromRGBO(255, 115, 46, 1);
+
+  static const Color lightOrangeColor = Color.fromRGBO(245, 77, 0, 1);
+  static const Color darkOrangeColor = Color.fromRGBO(230, 130, 46, 1);
+
+  static const Color lightShadeGreyColor = Color.fromRGBO(248, 248, 248, 1);
+  static const Color boxShadeGreyColor = Color.fromRGBO(0, 0, 0, 0.05);
+  static const Color outlineColor = Color.fromRGBO(235, 235, 235, 1);
+
+  static const Color bottomTextColor = Color.fromRGBO(71, 71, 71, 1);
+  static const Color blackTextColor = Color.fromRGBO(51, 51, 51, 1);
+  static const Color containerShadesColor = Color.fromRGBO(158, 158, 158, 1);
+
+  static const Color black1TextColor = Color.fromRGBO(112, 112, 112, 1);
 }

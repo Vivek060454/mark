@@ -21,7 +21,6 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
   final MitController mitController = Get.find();
   final BottomNavController bottomNavController = Get.find();
   bool loading = false;
-
   @override
   void initState() {
     // TODO: implement initState

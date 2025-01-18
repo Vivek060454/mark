@@ -1,16 +1,38 @@
 class AppConfig {
   static const String BASE_URL = "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
 
+
+
+
   ///
   static const String getOtpUrl = "api/get_otp";
   static const String verifyOtpUrl = "api/login_with_otp";
   static const String userProfileUrl = "api/userprofile";
   static const String getChannelsDataUrl = "api/channels";
-  static const String getGalleryDataUrl = "api/get_gallary";
+  static const String getGalleryDataUrl = "api/executions";
   static const String addOrderDataUrl = "api/add_order";
   static const String logoutUrl = "api/logout";
   static const String getAvatarsUrl = "api/avatars";
   static const String setUserAvatarsUrl = "api/update_user_avatar";
+  static const String getPostUrl = "api/getposts";
+  static const String writeCommentUrl = "api/create_comment";
+  static const String getCommentUrl = "api/getPostComments";
+  static const String getPostLikesUrl = "api/getpostlikes";
+  static const String likePostUrl = "api/likepost";
+  static const String disLikePostUrl = "api/dislikepost";
+  static const String commentLikeUrl = "api/likeComment";
+  static const String commentDisLikeUrl = "api/dislikeComment";
+  static const String createPostUrl = "api/createPost";
+  static const String deleteCommentUrl = "api/deleteComment";
+  static const String scoreBoardUrl = "api/scoreboard";
+
+  static const String getHomeImagesUrl = "api/getHomeImages";
+  static const String ouUrl = "api/operational_units";
+  static const String hashtagUrl = "api/hashtags";
+
+
+
+
 }
 
 /// role information

@@ -39,6 +39,9 @@ android {
             minifyEnabled false
         }
     }
+    dependencies {
+
+    }
 }
 
 flutter {

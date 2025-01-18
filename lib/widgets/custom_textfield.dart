@@ -156,10 +156,7 @@ class CustomTextField extends StatelessWidget {
                       )
                     : suffixIcon == null
                         ? const SizedBox()
-                        : Image.asset(
-                            suffixImage.toString(),
-                            scale: 4,
-                          ),
+                        : suffixIcon,
                 counterText: "",
                 hintText: hintText,
                 // helperText: helperText,

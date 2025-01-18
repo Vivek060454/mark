@@ -1,0 +1,1016 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:mark_app/model/home_banner_model.dart';
+import 'package:mark_app/model/score_card_model.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:get/get.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:mark_app/helper/check_internet_connection.dart';
+import 'package:mark_app/helper/logout_helper.dart';
+import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/model/comment_list_model.dart' as data;
+import 'package:mark_app/model/post_like_list_model.dart';
+import 'package:mark_app/model/post_list_model.dart' as postData ;
+import 'package:mark_app/utils/app_colors.dart';
+import 'package:video_player/video_player.dart';
+
+import '../../../helper/sql_post_data_helper.dart';
+import '../../../model/common_model.dart';
+import '../../../model/post_list_model.dart';
+import '../../../model/post_list_model.dart';
+import '../service/home_service.dart';
+enum MediaSource { Image, Video }
+class HomeController extends GetxController {
+  RxBool isPostLoading = false.obs;
+  RxBool isScoreCardLoading = false.obs;
+  RxBool isBannerLoading = false.obs;
+
+  RxBool isCommentLoading = false.obs;
+  RxInt commentCurrentPage = 1.obs;
+  RxBool commentHasMoreData = true.obs;
+  RxBool isTranslated = false.obs;
+  RxBool isWriteCommentLoading = false.obs;
+  RxBool isPostLikeLoading = false.obs;
+
+  RxString translatedText = ''.obs;
+  var loadingFiles = <bool>[];
+
+  HomeService homeService = HomeService();
+
+  RxBool postHasMoreData = true.obs;
+  RxInt postCurrentPage = 1.obs;
+  Rx<postData.PostModel> postModel = postData.PostModel().obs;
+  Rx<CommonModel> createPostCommonModel = CommonModel().obs;
+  Rx<ScoreCardModel> scoreCardModel = ScoreCardModel().obs;
+  Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
+
+  Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
+  Rx<PostLikeListModel> postLikeListModel = PostLikeListModel().obs;
+  final DatabaseHelper _databaseHelper = DatabaseHelper();
+
+  RxDouble currentHeight = 0.0.obs;
+
+
+  TextEditingController commentText = TextEditingController();
+  TextEditingController caption = TextEditingController();
+
+  var isLoadingPost = false.obs;
+  RxList<XFile> mediaFiles = <XFile>[].obs;
+
+  final ImagePicker _picker = ImagePicker();
+
+  Future<void> getPostController({ required int page})
+  async {
+    try {
+      isPostLoading.value = true;
+      if (page == 1) {
+        postModel.value = postData.PostModel(
+            postData: postData.PostData(data: <postData.PostListData>[]));
+        postHasMoreData.value = true;
+      }
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+
+        final offlineData = await _databaseHelper.getPost();
+        if (offlineData != null) {
+          postModel.value = PostModel.fromJson(jsonDecode(offlineData));
+        }
+        isPostLoading.value = false;
+        return;
+      }
+
+      if (!postHasMoreData.value) {
+        AppSnackBar.showSnackBar(
+          title: 'No more comments available',
+          backgroundColor: AppColors.red,
+          message: 'You have reached the last page.',
+        );
+        isPostLoading.value = false;
+        return;
+      }
+
+      final response = await HomeService.getPostService(page: page);
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        log("getCommentController json:--> $json");
+
+        if (json['status'] == 'success') {
+          var newComments = postData.PostModel.fromJson(json).postData;
+
+          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+            postModel.update((model) {
+
+              model?.postData?.data?.addAll(newComments.data!);
+            });
+
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
+              postHasMoreData.value = false;
+              AppSnackBar.showSnackBar(
+                title: 'No more data available',
+                backgroundColor: AppColors.red,
+                message: 'You have reached the last page.',
+              );
+            } else {
+              postCurrentPage.value = newComments.currentPage! + 1;
+            }
+            await _databaseHelper.clearPosts();
+            await _databaseHelper.savePost(postModelToJson(postModel.value));
+
+          } else {
+            postHasMoreData.value = false;
+            AppSnackBar.showSnackBar(
+              title: 'No data found',
+              backgroundColor: AppColors.red,
+              message: 'There are no data for this post.',
+            );
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        }
+      } else if (response.statusCode == 500) {
+        AppSnackBar.serverErrorSnackBar();
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          backgroundColor: AppColors.red,
+          message: json["message"],
+        );
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isPostLoading.value = false;
+      log("getPostController e:- $e st:- $st");
+    } finally {
+      isPostLoading.value = false;
+    }
+  }
+
+  Future<void> getCommentController({
+    required int postId,
+    required int page,
+  }) async {
+    try {
+      isCommentLoading.value = true;
+
+      if (page == 1) {
+        // Reset the comment list and pagination state
+        commentListModel.value = data.CommentListModel(
+          data: data.Data(data: <data.CommentListData>[]),
+        );
+        commentHasMoreData.value = true;
+      }
+
+      // Check internet connection
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isCommentLoading.value = false;
+        return;
+      }
+
+      // Handle no more data case
+      if (!commentHasMoreData.value) {
+        AppSnackBar.showSnackBar(
+          title: 'No more comments available',
+          backgroundColor: AppColors.red,
+          message: 'You have reached the last page.',
+        );
+        isCommentLoading.value = false;
+        return;
+      }
+
+      // Fetch comments from API
+      final response = await HomeService.getCommentList(postId: postId, page: page);
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+
+        if (json['status'] == 'success') {
+          var newComments = data.CommentListModel.fromJson(json).data;
+
+          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+            commentListModel.update((model) {
+              model?.data?.data?.addAll(newComments.data!);
+            });
+
+            // Update pagination state
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
+              commentHasMoreData.value = false;
+              AppSnackBar.showSnackBar(
+                title: 'No more comments available',
+                backgroundColor: AppColors.red,
+                message: 'You have reached the last page.',
+              );
+            } else {
+              commentCurrentPage.value = newComments.currentPage! + 1;
+            }
+          } else {
+            commentHasMoreData.value = false;
+            AppSnackBar.showSnackBar(
+              title: 'No comments found',
+              backgroundColor: AppColors.red,
+              message: 'There are no comments for this post.',
+            );
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        }
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+    } finally {
+      isCommentLoading.value = false;
+    }
+  }
+
+
+
+
+  Future<void> getPostLikeListController({
+    required int postId,
+  }) async {
+    try {
+      isPostLikeLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isPostLikeLoading.value = false;
+      } else {
+        final response = await HomeService.getLikeList(postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getPostListController json:--> $json");
+          if (json['status'] == 'success') {
+            postLikeListModel.value = PostLikeListModel.fromJson(json);
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isPostLikeLoading.value = false;
+      log("getPostListController e:- $e st:- $st");
+    } finally {
+      isPostLikeLoading.value = false;
+    }
+  }
+
+
+  Future<void> getScoreCardController() async {
+    try {
+      isScoreCardLoading.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        String? storedData = await DatabaseHelper().getScoreCard();
+        if (storedData != null) {
+          final scoreCard = scoreCardModelFromJson(storedData);
+          scoreCardModel.value = scoreCard;
+        } else {
+          AppSnackBar.noInterNetSnackBar();
+        }
+        isScoreCardLoading.value = false;
+      } else {
+        final response = await HomeService.getScoreCardService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getScoreCardController json:--> $json");
+
+          if (json['status'] == 'success') {
+            final newScoreCard = ScoreCardModel.fromJson(json);
+            scoreCardModel.value = newScoreCard;
+
+            await DatabaseHelper().saveScoreCard(scoreCardModelToJson(newScoreCard));
+
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isScoreCardLoading.value = false;
+      log("getScoreCardController e:- $e st:- $st");
+    } finally {
+      isScoreCardLoading.value = false;
+    }
+  }
+
+  Future<void> getHomeBannerController() async {
+    try {
+      isBannerLoading.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+
+        // Load data from the database
+        final offlineData = await DatabaseHelper().getHomeBanner();
+        if (offlineData != null) {
+          final homeBanner = homeBannerModelFromJson(offlineData);
+          homeBannerModel.value = homeBanner;
+
+          // Now, use the full JSON (including image URL or base64) as needed
+          // Render the image and other fields as required
+        }
+        isBannerLoading.value = false;
+        return;
+      }
+
+      final response = await HomeService.getHomeBannerService();
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        log("getHomeBannerController json:--> $json");
+
+        if (json['status'] == 'success') {
+          final newHomeBanner = HomeBannerModel.fromJson(json);
+          homeBannerModel.value = newHomeBanner;
+
+          // Save the entire JSON (including image URL/base64) to the database
+          await DatabaseHelper().clearHomeBanner();
+          await DatabaseHelper().saveHomeBanner(jsonEncode(json));  // Store full JSON
+
+          // Now use the full JSON for rendering
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        }
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isBannerLoading.value = false;
+      log("getHomeBannerController e:- $e st:- $st");
+    } finally {
+      isBannerLoading.value = false;
+    }
+  }
+
+
+
+  Future<void> writeCommentController({
+    required int postId,
+  }) async {
+    try {
+
+      isWriteCommentLoading.value= true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isWriteCommentLoading.value= false;
+
+      } else {
+        final response = await HomeService.writeComment(
+            text: commentText.value.text, postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("writeCommentController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+            isWriteCommentLoading.value= false;
+            getCommentController(postId: postId, page: 1);
+            commentText.clear();
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+            isWriteCommentLoading.value= false;
+
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+
+      );
+      isWriteCommentLoading.value= false;
+
+      log("writeCommentController e:- $e st:- $st");
+    } finally {
+      isWriteCommentLoading.value= false;
+
+
+    }
+  }
+
+  Future<void> likePostController({
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.likePost(postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getPostListController json:--> $json");
+          if (json['status'] == 'success') {
+            // postLikeListModel.value = PostLikeListModel.fromJson(json);
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("getPostListController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> disLikePostController({
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.disLikePost(postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("disLikePostController json:--> $json");
+          if (json['status'] == 'success') {
+            // postLikeListModel.value = PostLikeListModel.fromJson(json);
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("disLikePostController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> likeCommentController({
+    required int commentId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response =
+            await HomeService.commentLikePost(commentId: commentId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("likeCommentController json:--> $json");
+          if (json['status'] == 'success') {
+            // postLikeListModel.value = PostLikeListModel.fromJson(json);
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("likeCommentController e:- $e st:- $st");
+    } finally {}
+  }
+
+
+
+
+
+  Future<void> disLikeCommentController({
+    required int commentId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response =
+            await HomeService.commentDisLikePost(commentId: commentId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("disLikeCommentController json:--> $json");
+          if (json['status'] == 'success') {
+            // postLikeListModel.value = PostLikeListModel.fromJson(json);
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        }
+        else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        }
+        else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        }
+        else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("disLikeCommentController e:- $e st:- $st");
+    } finally {}
+  }
+
+
+  Future<void> deleteCommentController({
+    required int commentId,
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response =
+        await HomeService.deleteCommentPost(commentId: commentId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("deleteCommentController json:--> $json");
+          if (json['status'] == 'success') {
+            // postLikeListModel.value = PostLikeListModel.fromJson(json);
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+            getCommentController(postId: postId, page: 1);
+
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("deleteCommentController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> pickMedia() async {
+    try {
+      final PermissionStatus storagePermission = await Permission.storage.status;
+      final PermissionStatus cameraPermission = await Permission.camera.status;
+
+      // Check if permissions are granted
+      if (storagePermission.isDenied || cameraPermission.isDenied) {
+        final Map<Permission, PermissionStatus> statuses = await [
+          Permission.storage,
+          Permission.camera,
+        ].request();
+
+        if (statuses[Permission.storage] != PermissionStatus.granted ||
+            statuses[Permission.camera] != PermissionStatus.granted) {
+          Get.snackbar(
+            'Permission Denied',
+            'Storage and Camera permissions are required to pick media.',
+          );
+          return;
+        }
+      }
+
+      final MediaSource? selectedSource = await _showMediaSourceDialog();
+
+      if (selectedSource == null) return;
+
+      XFile? pickedFile;
+      if (selectedSource == MediaSource.Image) {
+        pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+      } else if (selectedSource == MediaSource.Video) {
+        pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
+      }
+
+      if (pickedFile != null) {
+        final file = File(pickedFile.path);
+        final fileSize = await file.length();
+
+        // For video files, check the size
+        if (pickedFile.path.endsWith('.mp4') ||
+            pickedFile.path.endsWith('.mkv') ||
+            pickedFile.path.endsWith('.webm')) {
+          if (fileSize > 20 * 1024 * 1024) {
+            Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
+            return;
+          }
+        }
+
+        loadingFiles.add(true);
+        mediaFiles.add(pickedFile);
+
+        // Update loading state immediately for new file
+        loadingFiles[mediaFiles.length - 1] = false;
+        update();
+
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to pick media. Please try again.');
+    }
+  }
+
+
+
+  Future<MediaSource?> _showMediaSourceDialog() async {
+    return await showDialog<MediaSource>(
+      context: Get.context!,
+      builder: (context) => AlertDialog(
+        title: Text('Select Media Type'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: Text('Image'),
+              onTap: () => Navigator.of(context).pop(MediaSource.Image),
+            ),
+            ListTile(
+              title: Text('Video'),
+              onTap: () => Navigator.of(context).pop(MediaSource.Video),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+
+
+  Future<void> postContentController() async {
+    if (caption.text.isEmpty && mediaFiles.isEmpty) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'Please add a caption or media to post.',
+        backgroundColor: AppColors.red,
+      );
+      return;
+    }
+
+    try {
+      isLoadingPost.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isLoadingPost.value = false;
+        return;
+      }
+
+      final response = await HomeService.createPost(
+        caption: caption.text,
+        mediaFiles: mediaFiles,
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        log("postContentController json:--> $json");
+
+        if (json['status'] == 'success') {
+          AppSnackBar.showSnackBar(
+            title: 'Success',
+            message: json["message"],
+            backgroundColor: AppColors.green,
+          );
+          clearFields();
+          Get.back();
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+            backgroundColor: AppColors.red,
+          );
+        }
+      }  else if (response.statusCode == 500) {
+        AppSnackBar.serverErrorSnackBar();
+      }
+      else if (response.statusCode == 401 || response.statusCode == 408) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          backgroundColor: AppColors.red,
+          message: json["message"],
+        );
+      }
+      else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'Something went wrong. Please try again.',
+        backgroundColor: AppColors.red,
+      );
+      log("postContentController error: $e $st");
+    } finally {
+      isLoadingPost.value = false;
+    }
+  }
+
+  Future<void> translateComment(int index) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        return;
+      }
+
+      var comment = commentListModel.value.data?.data?[index];
+
+      if (comment != null) {
+        if (!(comment.isTranslated ?? false)) {
+          final translatedText = await HomeService.translateText(comment.text ?? '', 'en');
+
+          if (translatedText != null) {
+            comment.translatedText = translatedText;
+            comment.isTranslated = true;
+          } else {
+            comment.translatedText = 'Translation failed';
+            comment.isTranslated = false;
+          }
+        } else {
+          comment.translatedText = '';
+          comment.isTranslated = false;
+        }
+
+        commentListModel.update((model) {
+          model?.data?.data?[index] = comment;
+        });
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          message: 'Unable to find comment at this index.',
+          backgroundColor: AppColors.red,
+        );
+      }
+    } on SocketException {
+      AppSnackBar.noInterNetSnackBar();
+    } catch (e) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'An unexpected error occurred. Please try again.',
+        backgroundColor: AppColors.red,
+      );
+    }
+  }
+
+
+
+
+  void resetTranslationStates() {
+    commentListModel.update((model) {
+      model?.data?.data?.forEach((comment) {
+        comment.isTranslated = false;
+        comment.translatedText = '';
+      });
+    });
+  }
+
+  // Toggle translation globally
+  void toggleTranslation() {
+    isTranslated.value = !isTranslated.value;
+  }
+
+  void clearFields() {
+    caption.clear();
+    mediaFiles.clear();
+  }
+
+  void removeMedia(int index) {
+    mediaFiles.removeAt(index);
+    update();
+  }
+}
