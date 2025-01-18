@@ -63,6 +63,10 @@ class IconsAsset {
   static const String profile = '$icons/profile.svg';
 
 
+  ///mit screens
+  static const String imagePlaceholder = '$icons/image_placeholder.png';
+
+
 
   static const String support = '$icons/support.png';
 }

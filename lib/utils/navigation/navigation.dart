@@ -2,6 +2,10 @@ import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
+import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
+import 'package:mark_app/module/mit/screen/create_order_screen.dart';
+import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
+import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
 import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/progress_step_screen.dart';
@@ -24,6 +28,10 @@ mixin Routes {
   static const String progressStepScreen = '/progressStepScreen';
   static const String welcomeSplashScreen = '/welcomeSplashScreen';
   static const String editProfileScreen = '/editProfileScreen';
+  static const String qrScannerScreen = '/qrScannerScreen';
+  static const String createOrderScreen = '/createOrderScreen';
+  static const String congratulationsScreen = '/congratulationsScreen';
+  static const String mitTaskFormScreen = '/mitTaskFormScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -74,6 +82,25 @@ mixin Routes {
     GetPage<dynamic>(
       name: editProfileScreen,
       page: () => const EditProfileScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: createOrderScreen,
+      page: () => const CreateOrderScreen(),
+      transition: Transition.downToUp,
+    ),
+    GetPage<dynamic>(
+      name: congratulationsScreen,
+      page: () => const CongratulationsScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: qrScannerScreen,
+      page: () => const QRScannerScreen(),
+      transition: defaultTransition,
+    ),GetPage<dynamic>(
+      name: mitTaskFormScreen,
+      page: () => const TaskFormScreen(),
       transition: defaultTransition,
     ),
   ];
