@@ -81,7 +81,7 @@ class SummaryScreen extends StatelessWidget {
           ),
           // Stats Section
           const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 4),
+            padding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
             child: Row(
               children: [
                 // Live MITS
@@ -225,9 +225,9 @@ class SummaryScreen extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.all(16),
-              children:  [
-                OrderItem(
-                  title: 'Sandeep supermarket grocery',
+              children: [
+                const OrderItem(
+                  title: 'Sandeep supermarket grocery shop',
                   channel: 'ABCD',
                   status: 'In progress',
                   statusColor: AppColors.orangeColorLight,
@@ -243,20 +243,8 @@ class SummaryScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.orange,
-        unselectedItemColor: Colors.grey,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.dashboard), label: 'Dashboard'),
-          BottomNavigationBarItem(icon: Icon(Icons.location_on), label: 'MARK'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.assignment), label: 'Execution'),
-          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Connect'),
-        ],
-        currentIndex: 2,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
       ),
     );
   }
@@ -334,29 +322,18 @@ class OrderItem extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            AppText(
-              text: title,
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textHintColor,
-            ),
-            const SizedBox(height: 4),
-            AppText(
-              text: 'Channel : $channel',
-              color: AppColors.textHintColorLight,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-            ),
-            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                AppText(
-                 text:  'Edit now',
-                    color: AppColors.redColor,
+                Expanded(
+                  child: AppText(
+                    text: title,
+                    fontSize: 18,
                     fontWeight: FontWeight.w600,
-                  fontSize: 18,
+                    color: AppColors.textHintColor,
+                  ),
                 ),
+                const SizedBox(width: 8),
                 Text(
                   status,
                   style: TextStyle(
@@ -365,6 +342,22 @@ class OrderItem extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 4),
+            AppText(
+              text: 'Channel : $channel',
+              color: AppColors.textHintColorLight,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
+            const SizedBox(height: 16),
+            Center(
+              child: const AppText(
+                text: 'Edit now',
+                color: AppColors.redColor,
+                fontWeight: FontWeight.w600,
+                fontSize: 18,
+              ),
             ),
           ],
         ),
