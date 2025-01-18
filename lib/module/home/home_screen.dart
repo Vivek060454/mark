@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen>
                   width: 24.dp,
                 ),
               )
-            : Container(
+            :(AppSharedPreference.getOuShortName==null||AppSharedPreference.getOuShortName=="")?Container(): Container(
                 margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
@@ -206,6 +206,7 @@ class _HomeScreenState extends State<HomeScreen>
                           File(AppSharedPreference.getOfflineOuImage ?? ''),
                           height: 32.dp,
                           width: 32.dp,
+
                           errorBuilder: (context, error, stackTrace) =>
                               squareNetworkCacheImgWidget(
                                 imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
