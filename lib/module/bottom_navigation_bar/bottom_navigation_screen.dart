@@ -111,7 +111,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ?  SummaryScreen()
+                              ?  MitFirstScreen()
                               : selectedTab.value == 3
                                   ? const ExecutionsScreen()
                                   : const ConnectHubScreen(),

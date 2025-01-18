@@ -19,6 +19,46 @@ class MitFirstScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: Row(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.orangeColor),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Row(
+                children: [
+                  Image.asset(
+                    'assets/icons/map.png',
+                  ),
+                  const SizedBox(width: 4),
+                  const AppText(
+                    text: "AFR",
+                    fontSize: 18,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                ],
+              ),
+            ),
+            const Spacer(),
+            Badge.count(
+              count: 1,
+              child: CircleAvatar(
+                backgroundColor: AppColors.orangeColor.withOpacity(0.5),
+                child: const Icon(Icons.person),
+                // Replace with actual image asset
+                radius: 20,
+              ),
+            ),
+          ],
+        ),
+      ),
+
       backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
