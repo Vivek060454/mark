@@ -8,7 +8,20 @@ class AppSharedPreference {
   static const String _userName = 'user_name';
   static const String _countryId = 'country_id';
   static const String _roleId = 'role_id';
+  static const String _mobileNo = 'mobile_no';
+  static const String _email = 'email';
   static const String _allTabPassed = 'all_tab_passed';
+  static const String _offlineProfile = 'offline_profile';
+  static const String _offlineOuImage = 'offline_ouImage';
+  static const String _onlineProfile = 'online_profile';
+  static const String _onlineOuImage = 'online_ouImage';
+  static const String _ouFullName = 'ou_full_name';
+  static const String _ouShortName = 'ou_short_name';
+  static const String _languageCode = 'language_code';
+  static const String _ouColorCode = 'ou_color_code';
+  static const String _languageSelection = 'language_selection';
+  static const String _avatarSelection = 'avatar_selection';
+  static const String _avatarId = 'avatar_id';
 
   /// JWT
   static Future<void> setJwtToken(String jwtToken) async => await _getStorage.write(_jwtToken, jwtToken);
@@ -20,15 +33,42 @@ class AppSharedPreference {
 
   static bool? get getAllTabPassed => _getStorage.read(_allTabPassed);
 
+  /// User language selection Passed
+  static Future<void> setLanguagePassed(bool allTabPassed) async =>
+      await _getStorage.write(_languageSelection, allTabPassed);
+
+  static bool? get getLanguagePassed => _getStorage.read(_languageSelection);
+
+  /// User avatar selection Passed
+  static Future<void> setAvatarPassed(bool allTabPassed) async =>
+      await _getStorage.write(_avatarSelection, allTabPassed);
+
+  static bool? get getAvatarPassed => _getStorage.read(_avatarSelection);
+
   /// User ID
   static Future<void> setUserId(int userId) async => await _getStorage.write(_userId, userId);
 
   static int? get getUserId => _getStorage.read(_userId);
 
+  /// Avatar ID
+  static Future<void> setAvatarId(int avatarId) async => await _getStorage.write(_avatarId, avatarId);
+
+  static int? get getAvatarId => _getStorage.read(_avatarId);
+
   /// User ID
   static Future<void> setCountryId(String countryId) async => await _getStorage.write(_countryId, countryId);
 
   static String? get getCountryId => _getStorage.read(_countryId);
+
+  /// mobile number
+  static Future<void> setMobileNumber(String number) async => await _getStorage.write(_mobileNo, number);
+
+  static String? get getMobileNumber => _getStorage.read(_mobileNo);
+
+  /// email
+  static Future<void> setEmail(String mail) async => await _getStorage.write(_email, mail);
+
+  static String? get getEmail => _getStorage.read(_email);
 
   /// User Name
   static Future<void> setUserName(String userName) async => await _getStorage.write(_userName, userName);
@@ -39,6 +79,48 @@ class AppSharedPreference {
   static Future<void> setRoleId(int roleId) async => await _getStorage.write(_roleId, roleId);
 
   static int? get getRoleId => _getStorage.read(_roleId);
+
+  /// offline profile image
+  static Future<void> setOfflineProfileImage(String imagePath) async =>
+      await _getStorage.write(_offlineProfile, imagePath);
+
+  static String? get getOfflineProfileImage => _getStorage.read(_offlineProfile);
+
+  /// online profile image
+  static Future<void> setOnlineProfileImage(String imagePath) async =>
+      await _getStorage.write(_onlineProfile, imagePath);
+
+  static String? get getOnlineProfileImage => _getStorage.read(_onlineProfile);
+
+  /// offline Ou image
+  static Future<void> setOfflineOuImage(String imagePath) async => await _getStorage.write(_offlineOuImage, imagePath);
+
+  static String? get getOfflineOuImage => _getStorage.read(_offlineOuImage);
+
+  /// online Ou image
+  static Future<void> setOnlineOuImage(String imagePath) async => await _getStorage.write(_onlineOuImage, imagePath);
+
+  static String? get getOnlineOuImage => _getStorage.read(_onlineOuImage);
+
+  /// language code
+  static Future<void> setLanguageCode(String slung) async => await _getStorage.write(_languageCode, slung);
+
+  static String? get getLanguageCode => _getStorage.read(_languageCode);
+
+  /// Ou short name
+  static Future<void> setOuShortName(String name) async => await _getStorage.write(_ouShortName, name);
+
+  static String? get getOuShortName => _getStorage.read(_ouShortName);
+
+  /// Ou long name
+  static Future<void> setOuLongName(String name) async => await _getStorage.write(_ouFullName, name);
+
+  static String? get getOuLongName => _getStorage.read(_ouFullName);
+
+  /// Ou color code
+  static Future<void> setOuColorCode(String color) async => await _getStorage.write(_ouColorCode, color);
+
+  static String? get getOuColorCode => _getStorage.read(_ouColorCode);
 
   /// Clear all data
   static void clear() => _getStorage.erase();

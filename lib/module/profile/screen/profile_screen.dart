@@ -1,15 +1,25 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
 import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
-import 'package:qr_flutter/qr_flutter.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
+
+import '../../../widgets/icon_widget.dart';
+import '../../home/widget/crate_post_widget.dart';
+import '../../home/widget/home_summary_detail_widget.dart';
+import '../../home/widget/menu_option_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -20,6 +30,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
+  final GlobalKey appBarKey = GlobalKey();
+  OverlayEntry? _overlayEntry;
 
   @override
   void initState() {
@@ -31,92 +43,215 @@ class _ProfileScreenState extends State<ProfileScreen> {
   apiCall() async {
     await profileController.getUserProfileApi();
   }
+  void _showCreatePostBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) {
+        return CreatePostBottomSheet();
+      },
+    );
+  }
 
+  void _toggleMenu() {
+    if (_overlayEntry != null) {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+    } else {
+      _showOverlayMenu();
+    }
+  }
+
+  void _showOverlayMenu() {
+    if (appBarKey.currentContext == null) {
+      debugPrint("AppBar key context is null. Cannot show overlay menu.");
+      return;
+    }
+
+    RenderBox renderBox =
+    appBarKey.currentContext!.findRenderObject() as RenderBox;
+    Offset position = renderBox.localToGlobal(Offset.zero);
+
+    _overlayEntry = OverlayEntry(
+      builder: (context) {
+        return Positioned(
+            top: position.dy + 50, right: 15, child: const MenuOption());
+      },
+    );
+
+    Overlay.of(context).insert(_overlayEntry!);
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const CustomAppBar(
-        title: "Profile Screen",
-        showProfile: false,
+      appBar:AppBar(
+        key: appBarKey,
+        elevation: 0,
+        actions: [
+          MyRippleEffectWidget(
+            onTap: _toggleMenu,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(130.dp),
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                    height: 32.dp,
+                    width: 32.dp,
+                    errorBuilder: (context, error, stackTrace) =>
+                        roundNetworkCacheImgWidget(
+                          imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                          height: 32.dp,
+                          width: 32.dp,
+                        ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+        backgroundColor: AppColors.white,
+        leadingWidth: MediaQuery.of(context).size.width * 0.15,
+        title:  Center(
+          child: HomeScoreCardDetail(
+            animatedContainer: true,
+          ),
+        ),
+        leading: MyRippleEffectWidget(
+          onTap: () {
+            _showCreatePostBottomSheet(context);
+          },
+          child:  IconWidget(
+            padding: EdgeInsets.all(8),
+            image: IconsAsset.editCircle,
+            height: 24.dp,
+            width: 24.dp,
+          ),
+        ),
       ),
       body: Obx(
         () => SafeArea(
           child: profileController.isProfileLoading.value
               ? loadingWidget()
               : Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 14.dp),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       SizedBox(height: 20.dp),
-                      Row(
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          roundNetworkCacheImgWidget(
-                            imageUrl: profileController.profileModel.value.user?.profileImage ?? '',
+                          Center(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(130.dp),
+                              child: Image.file(
+                                File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                                height: 130.dp,
+                                width: 130.dp,
+                                errorBuilder: (context, error, stackTrace) => roundNetworkCacheImgWidget(
+                                  imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                                  height: 130.dp,
+                                  width: 130.dp,
+                                ),
+                              ),
+                            ),
                           ),
-                          SizedBox(width: 10.dp),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                width: 68.w,
-                                child: AppText(
-                                  text: profileController.profileModel.value.user?.name ?? '',
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 17.dp,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                          SizedBox(height: 2.h),
+                          SizedBox(
+                            width: 90.w,
+                            child: Center(
+                              child: AppText(
+                                text: AppSharedPreference.getUserName ?? '',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 19.dp,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                fontFamily: AppString.tcccFontFamilyName,
+                                color: AppColors.blackTabHeading,
                               ),
-                              SizedBox(height: 6.dp),
-                              SizedBox(
-                                width: 68.w,
-                                child: AppText(
-                                  text: profileController.profileModel.value.user?.email ??
-                                      profileController.profileModel.value.user?.mobileNo ??
-                                      '-',
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 14.dp,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                            ),
+                          ),
+                          SizedBox(height: 6.dp),
+                          SizedBox(
+                            width: 90.w,
+                            child: Center(
+                              child: AppText(
+                                text: AppSharedPreference.getEmail ?? '',
+                                fontWeight: FontWeight.w400,
+                                fontSize: 15.dp,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                color: AppColors.grey,
                               ),
-                              SizedBox(height: 6.dp),
-                              SizedBox(
-                                width: 68.w,
-                                child: AppText(
-                                  text: profileController.profileModel.value.user?.mobileNo ?? '-',
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 14.dp,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                            ),
+                          ),
+                          SizedBox(height: 6.dp),
+                          SizedBox(
+                            width: 90.w,
+                            child: Center(
+                              child: AppText(
+                                text: AppSharedPreference.getMobileNumber ?? '',
+                                fontWeight: FontWeight.w400,
+                                fontSize: 14.dp,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                color: AppColors.grey,
                               ),
-                            ],
+                            ),
                           ),
                         ],
                       ),
-                      const Spacer(),
+                      SizedBox(height: 3.h),
                       Center(
-                        child: QrImageView(
-                          data: (AppSharedPreference.getUserId ?? 0).toString(),
-                          version: QrVersions.auto,
-                          size: 250.0,
+                        child: CustomButton(
+                          onTap: () {
+                            Get.toNamed(Routes.editProfileScreen);
+                          },
+                          text: AppString.edit,
+                          width: 50.w,
+                          height: 42.dp,
                         ),
                       ),
-                      const Spacer(),
-                      Obx(
-                        () => CustomButton(
-                          onTap: profileController.isLogOutLoading.value
-                              ? () {}
-                              : () async {
-                                  await profileController.logOutApi();
-                                },
-                          text: profileController.isLogOutLoading.value ? 'Logging you out' : 'Log Out',
-                          color: AppColors.primaryColor,
-                        ),
+                      SizedBox(height: 6.h),
+                      menuOption(
+                        onTap: () {},
+                        title: AppString.tnc,
+                        imagePath: IconsAsset.setting,
+                      ),
+                      SizedBox(height: 8.dp),
+                      menuOption(
+                        onTap: () {},
+                        title: AppString.privacyPolicyCaps,
+                        imagePath: IconsAsset.privacy,
+                      ),
+                      SizedBox(height: 8.dp),
+                      menuOption(
+                        onTap: () {},
+                        title: AppString.disclaimer,
+                        imagePath: IconsAsset.user,
+                      ),
+                      SizedBox(height: 8.dp),
+                      menuOption(
+                        onTap: () {},
+                        title: AppString.support,
+                        imagePath: IconsAsset.support,
+                      ),
+                      SizedBox(height: 8.dp),
+                      menuOption(
+                        onTap: profileController.isLogOutLoading.value
+                            ? () {}
+                            : () async {
+                                await profileController.logOutApi();
+                              },
+                        title: AppString.logout,
+                        imagePath: IconsAsset.logout,
                       ),
                       SizedBox(height: 30.dp),
                     ],
@@ -126,4 +261,40 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
-}
+
+  Widget menuOption({
+    required String imagePath,
+    required String title,
+    required void Function()? onTap,
+  }) {
+    return MyRippleEffectWidget(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12.0),
+        child: Row(
+          children: [
+            Image.asset(
+              imagePath,
+              scale: 4,
+            ),
+            const SizedBox(width: 18),
+            AppText(
+              text: title,
+              fontWeight: FontWeight.w400,
+              fontSize: 14.dp,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              color: AppColors.blackTabHeading,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+} // Center(
+//   child: QrImageView(
+//     data: (AppSharedPreference.getUserId ?? 0).toString(),
+//     version: QrVersions.auto,
+//     size: 250.0,
+//   ),
+// ),

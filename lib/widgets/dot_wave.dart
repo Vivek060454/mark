@@ -42,20 +42,20 @@ class _WaveDotsState extends State<WaveDots> with SingleTickerProviderStateMixin
           children: <Widget>[
             DotWidget(
               offset: sin(_controller.value * 2 * pi),
-              positiveColor:widget.color?? AppColors.primaryColor,
-              negativeColor:widget.color?? AppColors.primaryColor.withOpacity(0.4),
+              positiveColor:widget.color?? AppColors.primaryColor1,
+              negativeColor:widget.color?? AppColors.primaryColor1.withOpacity(0.4),
             ),
             const SizedBox(width: 8),
             DotWidget(
               offset: sin((_controller.value * 2 * pi) + pi / 2),
-              positiveColor:widget.color?? AppColors.primaryColor,
-              negativeColor:widget.color?? AppColors.primaryColor.withOpacity(0.4),
+              positiveColor:widget.color?? AppColors.primaryColor1,
+              negativeColor:widget.color?? AppColors.primaryColor1.withOpacity(0.4),
             ),
             const SizedBox(width: 8),
             DotWidget(
               offset: sin((_controller.value * 2 * pi) + pi),
-              positiveColor: widget.color?? AppColors.primaryColor,
-              negativeColor: widget.color?? AppColors.primaryColor.withOpacity(0.4),
+              positiveColor: widget.color?? AppColors.primaryColor1,
+              negativeColor: widget.color?? AppColors.primaryColor1.withOpacity(0.4),
             ),
           ],
         );

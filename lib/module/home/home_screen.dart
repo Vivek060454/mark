@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -10,16 +11,23 @@ import 'package:mark_app/module/home/widget/crate_post_widget.dart';
 import 'package:mark_app/module/home/widget/home_summary_detail_widget.dart';
 import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
+import 'package:mark_app/module/home/widget/post_like_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import '../../helper/shared_preference.dart';
+import '../../model/home_banner_model.dart';
 import '../../utils/assets.dart';
 import '../../widgets/custom_appBar.dart';
 import '../../widgets/icon_widget.dart';
+import '../../widgets/image _view_widget.dart';
 import '../../widgets/loading_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
+import '../../widgets/post_coursel.dart';
 import '../../widgets/tag_line_loader.dart';
+import '../bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'controller/home_controller.dart';
 import 'widget/center_home_animated.dart';
 import 'package:shimmer/shimmer.dart';
@@ -35,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
   final HomeController homeController = Get.put(HomeController());
   final ScrollController _scrollController = ScrollController();
-   final GlobalKey appBarKey = GlobalKey();
+  final GlobalKey appBarKey = GlobalKey();
   OverlayEntry? _overlayEntry;
 
   @override
@@ -94,16 +102,14 @@ class _HomeScreenState extends State<HomeScreen>
       return;
     }
 
-    RenderBox renderBox = appBarKey.currentContext!.findRenderObject() as RenderBox;
+    RenderBox renderBox =
+        appBarKey.currentContext!.findRenderObject() as RenderBox;
     Offset position = renderBox.localToGlobal(Offset.zero);
 
     _overlayEntry = OverlayEntry(
       builder: (context) {
         return Positioned(
-            top: position.dy +50,
-            right: 15, 
-          child: MenuOption()
-        );
+            top: position.dy + 50, right: 15, child: MenuOption());
       },
     );
 
@@ -115,6 +121,7 @@ class _HomeScreenState extends State<HomeScreen>
     _overlayEntry?.remove();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     final double _minHeight = MediaQuery.of(context).size.height * 0.36;
@@ -125,16 +132,26 @@ class _HomeScreenState extends State<HomeScreen>
         key: appBarKey,
         elevation: 0,
         actions: [
-
           MyRippleEffectWidget(
-            onTap:_toggleMenu,
-            child: roundNetworkCacheImgWidget(
-
-                 errorWidget: (context, error, stackTrace) => IconWidget(image: IconsAsset.favoriteIcon),
-              imageUrl: '',
-              height: 30.dp,
-              width: 30.dp,
-              fit: BoxFit.contain,
+            onTap: _toggleMenu,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(130.dp),
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                    height: 32.dp,
+                    width: 32.dp,
+                    errorBuilder: (context, error, stackTrace) =>
+                        roundNetworkCacheImgWidget(
+                      imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                      height: 32.dp,
+                      width: 32.dp,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
           // IconWidget(
@@ -160,17 +177,16 @@ class _HomeScreenState extends State<HomeScreen>
         leading: homeController.currentHeight.value ==
                 MediaQuery.of(context).size.height * 0.88
             ? MyRippleEffectWidget(
-          onTap:        (){
-            _showCreatePostBottomSheet(context);
-          },
-
-            child: IconWidget(
+                onTap: () {
+                  _showCreatePostBottomSheet(context);
+                },
+                child: IconWidget(
                   padding: EdgeInsets.all(8),
                   image: IconsAsset.editCircle,
                   height: 24.dp,
                   width: 24.dp,
                 ),
-            )
+              )
             : Container(
                 margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 padding: EdgeInsets.all(8),
@@ -180,14 +196,30 @@ class _HomeScreenState extends State<HomeScreen>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    IconWidget(image: IconsAsset.favoriteIcon),
+                    Center(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(130.dp),
+                        child: Image.file(
+                          File(AppSharedPreference.getOfflineOuImage ?? ''),
+                          height: 32.dp,
+                          width: 32.dp,
+                          errorBuilder: (context, error, stackTrace) =>
+                              squareNetworkCacheImgWidget(
+                                imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                                height: 32.dp,
+                                width: 32.dp,
+                              ),
+                        ),
+                      ),
+                    ),
                     SizedBox(
                       width: 6.dp,
                     ),
                     AppText(
-                      text: 'AFR',
+                      text: AppSharedPreference.getOuShortName??'',
                       fontWeight: FontWeight.w600,
                       fontSize: 12.dp,
+                      color: AppColors.black,
                     )
                   ],
                 ),
@@ -199,7 +231,7 @@ class _HomeScreenState extends State<HomeScreen>
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  AppColors.primaryColor,
+                  AppColors.primaryColor1,
                   AppColors.lightOrangeColor,
                   AppColors.darkOrangeColor,
                   AppColors.dashboardColor
@@ -209,7 +241,64 @@ class _HomeScreenState extends State<HomeScreen>
               ),
             ),
           ),
-
+          Positioned(
+            top: MediaQuery.of(context).size.height * 0.4,
+            child: Center(
+              child: Container(
+                margin: EdgeInsets.all(8),
+                width: MediaQuery.of(context).size.width * 0.99,
+                height: MediaQuery.of(context).size.height * 0.1,
+                alignment: Alignment.center,
+                // Center the content inside the container
+                // decoration: BoxDecoration(
+                //   color: Colors.white, // Background color of the container
+                //   borderRadius: BorderRadius.circular(12), // Optional: Rounded corners
+                //   boxShadow: [ // Optional: Shadow effect for the container
+                //     BoxShadow(
+                //       color: Colors.black26,
+                //       blurRadius: 5,
+                //       offset: Offset(0, 2),
+                //     ),
+                //   ],
+                // ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  // Center the content horizontally
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  // Center the content vertically
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 5),
+                      child: AppText(
+                        text: 'Take action now ',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 22.dp,
+                        fontFamily: 'AmbridgeDemoRegular',
+                        color: AppColors.white,
+                      ),
+                    ),
+                    Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                      margin:
+                          EdgeInsets.symmetric(horizontal: 13, vertical: 16),
+                      decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(90)),
+                      child: Center(
+                        child: AppText(
+                          text: 'Execution',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16.dp,
+                          color: AppColors.primaryColor1,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
           Positioned(
               top: 0,
               left: 0,
@@ -237,7 +326,7 @@ class _HomeScreenState extends State<HomeScreen>
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(
                                     colors: [
-                                      AppColors.primaryColor,
+                                      AppColors.primaryColor1,
                                       AppColors.lightOrangeColor,
                                       AppColors.darkOrangeColor,
                                       AppColors.dashboardColor
@@ -248,59 +337,28 @@ class _HomeScreenState extends State<HomeScreen>
                                 ),
                               ),
                             )
-                          : squareNetworkCacheImgWidget(
-                              errorWidget: (context, error, stackTrace) =>
-                                  Shimmer.fromColors(
-                                    baseColor: Colors.orange[300]!,
-                                    highlightColor: Colors.orange[100]!,
-                                    child: Container(
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.24,
-                                      width: MediaQuery.of(context).size.width,
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: [
-                                            AppColors.primaryColor,
-                                            AppColors.lightOrangeColor,
-                                            AppColors.darkOrangeColor,
-                                            AppColors.dashboardColor
-                                          ],
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.centerRight,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              placeholder: (context, url) => Shimmer.fromColors(
-                                    baseColor: Colors.orange[300]!,
-                                    highlightColor: Colors.orange[100]!,
-                                    child: Container(
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.24,
-                                      width: MediaQuery.of(context).size.width,
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: [
-                                            AppColors.primaryColor,
-                                            AppColors.lightOrangeColor,
-                                            AppColors.darkOrangeColor,
-                                            AppColors.dashboardColor
-                                          ],
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.centerRight,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              radius: 20,
-                              height: MediaQuery.of(context).size.height * 0.24,
-                              width: MediaQuery.of(context).size.width,
-                              imageUrl: homeController
+                          : ProductDetailCoursel<ProjectImage>(
+                              items: homeController
                                       .homeBannerModel.value.projectImages ??
-                                  '',
-                              fit: BoxFit.fill),
+                                  [],
+                              itemBuilder: (context, image, index) {
+                                final size = MediaQuery.of(context).size;
+
+                                return MyRippleEffectWidget(
+                                  onTap: () {
+                                    selectedTab.value = 4;
+                                    // Get.toNamed(Routes.bottomNavigationScreen,);
+                                  },
+                                  child: ImageView(
+                                    borderRadius: 20,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.24,
+                                    size: size,
+                                    image: image.file ?? '',
+                                  ),
+                                );
+                              },
+                            ),
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.025,
@@ -366,36 +424,41 @@ class _HomeScreenState extends State<HomeScreen>
                         homeController.currentHeight.value ==
                                 MediaQuery.of(context).size.height * 0.88
                             ? Container()
-                            : Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width: MediaQuery.of(context).size.width,
-                                    padding: EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                        color: AppColors.lightShadeGreyColor),
-                                    child: Row(
-                                      children: [
-                                        IconWidget(
-                                          image: IconsAsset.editCircle,
-                                          height: 29.dp,
-                                          width: 29.dp,
-                                        ),
-                                        SizedBox(
-                                          width: 8.dp,
-                                        ),
-                                        AppText(
-                                            text: '| what’s in your mind',
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 14.dp,
-                                            color: AppColors.black1TextColor)
-                                      ],
+                            : MyRippleEffectWidget(
+                                onTap: () {
+                                  _showCreatePostBottomSheet(context);
+                                },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      width: MediaQuery.of(context).size.width,
+                                      padding: EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                          color: AppColors.lightShadeGreyColor),
+                                      child: Row(
+                                        children: [
+                                          IconWidget(
+                                            image: IconsAsset.editCircle,
+                                            height: 29.dp,
+                                            width: 29.dp,
+                                          ),
+                                          SizedBox(
+                                            width: 8.dp,
+                                          ),
+                                          AppText(
+                                              text: '| what’s in your mind',
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 14.dp,
+                                              color: AppColors.black1TextColor)
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: 8.dp,
-                                  ),
-                                ],
+                                    SizedBox(
+                                      height: 8.dp,
+                                    ),
+                                  ],
+                                ),
                               ),
                         Obx(() =>
                             // homeController.isPostLoading.value
@@ -404,7 +467,7 @@ class _HomeScreenState extends State<HomeScreen>
                             (homeController.postModel.value.postData?.data ??
                                         [])
                                     .isEmpty
-                                ?CircularLoader()
+                                ? CircularLoader()
                                 : Expanded(
                                     child: Padding(
                                       padding:
@@ -453,6 +516,7 @@ class _HomeScreenState extends State<HomeScreen>
                                               onLikesList: (postId) {
                                                 homeController
                                                     .getPostLikeListController(
+                                                        page: 1,
                                                         postId: postId);
                                                 _buildBottomLikeSheet(postId);
                                               },
@@ -465,60 +529,6 @@ class _HomeScreenState extends State<HomeScreen>
               ),
             ),
           ),
-          Positioned(
-            top: MediaQuery.of(context).size.height * 0.4,
-            child: Center(
-              child: Container(
-                margin: EdgeInsets.all(8),
-                width:  MediaQuery.of(context).size.width * 0.99,
-                height:  MediaQuery.of(context).size.height * 0.1,
-                alignment: Alignment.center, // Center the content inside the container
-                // decoration: BoxDecoration(
-                //   color: Colors.white, // Background color of the container
-                //   borderRadius: BorderRadius.circular(12), // Optional: Rounded corners
-                //   boxShadow: [ // Optional: Shadow effect for the container
-                //     BoxShadow(
-                //       color: Colors.black26,
-                //       blurRadius: 5,
-                //       offset: Offset(0, 2),
-                //     ),
-                //   ],
-                // ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center, // Center the content horizontally
-                  crossAxisAlignment: CrossAxisAlignment.center, // Center the content vertically
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 5),
-                      child: AppText(
-                        text: 'Take action now ',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 22.dp,
-                        fontFamily: 'AmbridgeDemoRegular',
-                        color: AppColors.white,
-                      ),
-                    ),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 13,vertical: 11),
-                      margin: EdgeInsets.symmetric(horizontal: 13,vertical: 16),
-                      decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(90)
-                      ),
-                      child: Center(child:  AppText(
-                        text: 'Execution',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16.dp,
-                        color: AppColors.primaryColor,
-                      ),),
-                    )
-                  ],
-                ),
-              ),
-            ),
-          )
-
-
 
           // AnimationHomePage()
           // Positioned(
@@ -562,104 +572,13 @@ class _HomeScreenState extends State<HomeScreen>
 
   _buildBottomLikeSheet(int postId) {
     return Get.bottomSheet(
-      Container(
-        padding: const EdgeInsets.all(16.0),
-        height: MediaQuery.of(context).size.height * 0.9,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Icon(
-                Icons.more_horiz_sharp,
-                color: Colors.grey,
-                size: 46.dp,
-              ),
-            ),
-            Center(
-                child: AppText(
-              text: 'Likes',
-              fontSize: 16.dp,
-              color: Colors.black,
-              fontWeight: FontWeight.w700,
-            )),
-            Obx(
-              () => homeController.isPostLikeLoading.value
-                  ? loadingWidget()
-                  : (homeController.postLikeListModel.value.data?.data ?? [])
-                          .isEmpty
-                      ? Center(
-                          child: AppText(
-                            text: 'No Data Found...',
-                            fontWeight: FontWeight.w400,
-                            fontSize: 17.dp,
-                            textAlign: TextAlign.center,
-                            letterSpacing: 0.5,
-                          ),
-                        )
-                      : CustomListView<PostLikeList>(
-                          listOfData: homeController
-                                  .postLikeListModel.value.data?.data ??
-                              [],
-                          itemBuilder: (context, postLike, index) {
-                            return Column(
-                              children: [
-                                Table(
-                                  columnWidths: const {
-                                    0: FlexColumnWidth(1),
-                                    1: FlexColumnWidth(9),
-                                  },
-                                  children: [
-                                    TableRow(children: [
-                                      roundNetworkCacheImgWidget(
-                                          imageUrl: postLike.profileImage ?? '',
-                                          height: 29.dp,
-                                          width: 29.dp,
-                                          fit: BoxFit.contain),
-                                      Padding(
-                                        padding: EdgeInsets.only(left: 8.dp),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            AppText(
-                                              text: postLike.name ?? '',
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 14.dp,
-                                            ),
-                                            SizedBox(
-                                              height: 5.dp,
-                                            ),
-                                            AppText(
-                                              text: '2d',
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 13.dp,
-                                              color: Colors.grey,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ])
-                                  ],
-                                ),
-                                Divider(
-                                  height: 11.dp,
-                                )
-                              ],
-                            );
-                          }),
-            ),
-          ],
-        ),
+      PostLikeWidget(
+        postId: postId,
       ),
       isScrollControlled: true,
     );
   }
 }
-
 
 class CircularMenu extends StatelessWidget {
   final Animation<double> degOneTranslationAnimation;
@@ -679,21 +598,24 @@ class CircularMenu extends StatelessWidget {
     return Stack(
       children: [
         CircularMenuIcon(
-          degree: 180, // Left from top-right corner
+          degree: 180,
+          // Left from top-right corner
           animationValue: degOneTranslationAnimation.value,
           rotationValue: rotationAnimation.value,
           color: Colors.blue,
           icon: Icons.favorite,
         ),
         CircularMenuIcon(
-          degree: 135, // Diagonal bottom-left
+          degree: 135,
+          // Diagonal bottom-left
           animationValue: degTwoTranslationAnimation.value,
           rotationValue: rotationAnimation.value,
           color: Colors.green,
           icon: Icons.camera_alt,
         ),
         CircularMenuIcon(
-          degree: 90, // Straight down
+          degree: 90,
+          // Straight down
           animationValue: degThreeTranslationAnimation.value,
           rotationValue: rotationAnimation.value,
           color: Colors.orange,

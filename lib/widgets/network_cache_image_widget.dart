@@ -18,7 +18,7 @@ Widget roundNetworkCacheImgWidget({
     width: width ?? 80,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      color: AppColors.black.withOpacity(0.3),
+      color: AppColors.white,
     ),
     child: ClipRRect(
       borderRadius: BorderRadius.circular(height ?? 80.dp),
@@ -63,7 +63,7 @@ Widget squareNetworkCacheImgWidget({
     height: height ?? 80,
     width: width ?? 80,
     decoration: BoxDecoration(
-      color: AppColors.black.withOpacity(0.3),
+      color: AppColors.white,
       borderRadius: BorderRadius.circular(radius ?? 0),
     ),
     child: ClipRRect(

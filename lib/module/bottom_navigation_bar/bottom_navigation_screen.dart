@@ -22,7 +22,10 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 RxInt selectedTab = 0.obs;
 
 class BottomNavigationScreen extends StatefulWidget {
-  const BottomNavigationScreen({super.key});
+  final int initialTabIndex;
+
+  const BottomNavigationScreen({super.key, this.initialTabIndex = 0});
+
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
@@ -33,6 +36,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final ProfileController _profileController = Get.put(ProfileController());
   final ExecutionsController _executionsController =
       Get.put(ExecutionsController());
+  final ExecutionsController executionsController = Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
 
   @override
@@ -44,7 +48,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   Color _getColorForTab(int index) {
     switch (index) {
       case 0:
-        return AppColors.primaryColor;
+        return AppColors.primaryColor1;
       case 1:
         return AppColors.secondaryColor;
       case 2:

@@ -10,7 +10,7 @@ class BottomNavController extends GetxController {
   RxList<String> bottomImage = <String>[
     IconsAsset.house,
     IconsAsset.dashboard,
-    IconsAsset.mark,
+    IconsAsset.mark1,
     IconsAsset.execution,
     IconsAsset.connect,
 

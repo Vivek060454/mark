@@ -29,16 +29,17 @@ class MarkApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    hideKeyboard(context);
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: AppColors.black.withOpacity(0.18),
-      systemNavigationBarColor: AppColors.transparent,
-    ));
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+
     return FlutterSizer(builder: (context, orientation, deviceType) {
+      hideKeyboard(context);
+      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarColor: AppColors.black.withOpacity(0.18),
+        systemNavigationBarColor: AppColors.transparent,
+      ));
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
       return GetMaterialApp(
         title: 'Konverge',
         debugShowCheckedModeBanner: false,

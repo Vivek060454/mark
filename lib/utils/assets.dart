@@ -1,12 +1,22 @@
 class IconsAsset {
   static const String icons = 'assets/icons';
 
-  static const String logo = '$icons/logo.png';
+  static const String mark = '$icons/mark.png';
 
   /// login
-  static const String landScapeGSPG = '$icons/landscapegspg.png';
-  static const String eye = '$icons/eye.png';
-  static const String eyeOff = '$icons/eyeOff.png';
+  static const String chatIcon = '$icons/Chat icon.png';
+  static const String nextIcon = '$icons/forward.png';
+
+  /// select language and avatar
+  static const String selectLanguage = '$icons/selectLanguage.png';
+  static const String success = '$icons/success.png';
+  static const String inProcess = '$icons/in_process.png';
+
+  /// profile
+  static const String logout = '$icons/logout.png';
+  static const String plus = '$icons/plus.png';
+  static const String privacy = '$icons/privacy.png';
+  static const String setting = '$icons/setting.png';
   static const String user = '$icons/user.png';
   static const String lock = '$icons/lock.png';
 
@@ -36,7 +46,7 @@ class IconsAsset {
   static const String favoriteIcon = '$icons/favorite_icon.svg';
   static const String house = '$icons/house.svg';
   static const String dashboard = '$icons/dashboard.svg';
-  static const String mark = '$icons/mark.svg';
+  static const String mark1 = '$icons/mark.svg';
   static const String execution = '$icons/execution.svg';
   static const String connect = '$icons/connect.svg';
   static const String editCircle = '$icons/edit_circle.svg';
@@ -58,5 +68,5 @@ class IconsAsset {
 
 
 
+  static const String support = '$icons/support.png';
 }
-

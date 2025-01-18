@@ -12,6 +12,8 @@ class AppConfig {
   static const String getGalleryDataUrl = "api/executions";
   static const String addOrderDataUrl = "api/add_order";
   static const String logoutUrl = "api/logout";
+  static const String getLanguageUrl = "api/showlanguage";
+  static const String changeLanguageUrl = "api/changeLanguage";
   static const String getAvatarsUrl = "api/avatars";
   static const String setUserAvatarsUrl = "api/update_user_avatar";
   static const String getPostUrl = "api/getposts";
@@ -30,6 +32,8 @@ class AppConfig {
   static const String ouUrl = "api/operational_units";
   static const String hashtagUrl = "api/hashtags";
 
+  static const String connectTypeUrl = "api/connect_hub_types";
+  static const String connectHubUrl = "api/connect_hubs";
 
 
 

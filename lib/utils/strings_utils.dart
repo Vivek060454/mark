@@ -6,15 +6,67 @@ class AppString {
   static const tcccFontFamilyName = 'TCCC-UnityText';
 
   ///
-  static const loading = 'Loading...';
-  static const pleaseWait = 'Please wait...';
+  static const loading = 'Loading';
+  static const pleaseWait = 'Please wait';
+  static const verifyingYou = 'we are verifying you....';
   static const continueText = 'Continue';
 
+  /// splash screen
+  static const oneNetwork = 'ONE NETWORK, ONE WEEK,';
+  static const trueText = 'TRUE ';
+  static const global = 'GLOBAL';
+  static const impact = ' IMPACT.';
+
+  ///
+  static const welcomeBack = ' Welcome Back! ';
+  static const readyToDiveIn = ' Ready to dive in and make\nthings happen?';
+
   /// authentication
-  static const loginID = 'Login ID';
-  static const password = 'Password';
-  static const logIn = 'Login';
-  static const confirm = 'Confirm';
-  static const enterEmail = 'Enter Email';
-  static const enterPassword = 'Enter Password';
+  static const signInToYourAccount = 'Sign in to your Account';
+  static const enterYourEmail = 'Enter your email';
+  static const wrongEmail = 'Wrong email address';
+  static const enterYourMobileNumber = 'Enter your mobile number';
+  static const wrongMobileNumber = 'Wrong mobile number';
+  static const iAgreeToThe = 'I agree to the ';
+  static const termsAndConditions = 'terms and conditions';
+  static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
+  static const privacyPolicy = 'privacy policy';
+  static const signIn = 'Sign in';
+  static const emailAddress = 'email address';
+  static const mobileNumber = 'mobile number';
+  static const enterVerificationCode = 'Enter verification code';
+  static const codeSentTO = 'The 6 digit code is send to your register';
+  static const verifyOTP = 'Verify OTP';
+  static const change = 'Change';
+
+  ///  progress step
+  static const twoClicksAway = "Hey, you're just 2\nclick away from\njoining us.";
+  static const loginCompletedSuccessfully = 'Login completed successfully';
+  static const step = 'Step';
+  static const languageSelection = 'Language selection';
+  static const avatarSelection = 'Avatar selection';
+  static const selectLanguage = 'Select language';
+  static const selectAvatar = 'Select avatar';
+  static const skipForNow = 'Skip for now';
+
+  /// select language and avatar
+  static const next = 'Next';
+  static const selectYourFavoriteAvatar = 'Select your favorite avatar';
+  static const randomize = 'Randomize';
+  static const saveAndContinue = 'Save and continue';
+
+  /// profile
+  static const edit = 'Edit';
+  static const tnc = 'TNC';
+  static const privacyPolicyCaps = 'Privacy policy';
+  static const disclaimer = 'Disclaimer';
+  static const support = 'Support';
+  static const logout = 'Logout';
+
+  /// edit profile
+  static const tapToChangeAvatar = 'Tap to change avatar';
+  static const enterName = 'Enter name';
+  static const mobileNumberCaps = 'Mobile number';
+  static const enterEmail = 'Enter email';
+  static const saveChanges = 'Save changes';
 }

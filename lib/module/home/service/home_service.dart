@@ -78,6 +78,7 @@ class HomeService {
 
   static Future<http.Response> getLikeList({
     required int postId,
+    int page=1
   }) async {
     try {
       var body = {
@@ -88,7 +89,7 @@ class HomeService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall.post(AppConfig.getPostLikesUrl,
+      final response = await _networkAPICall.post('${AppConfig.getPostLikesUrl}?page=$page',
           body: body, header: headers);
       return response;
     } catch (e, st) {
@@ -274,7 +275,7 @@ class HomeService {
       headers: {"Content-Type": "application/json"},
       body: json.encode({
         'q': text,
-        'target': 'hi',
+        'target': AppSharedPreference.getLanguageCode ,
       }),
     );
 

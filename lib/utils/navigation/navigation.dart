@@ -1,27 +1,33 @@
 import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
-import 'package:mark_app/module/authentication/screen/verify_otp_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
+import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/progress_step_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/select_avatar_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/select_language_screen.dart';
 import 'package:mark_app/module/splash/screen/splash_screen.dart';
+import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 mixin Routes {
   static const defaultTransition = Transition.rightToLeft;
 
   static const String splash = '/splash';
   static const String login = '/login';
-  static const String verifyOtpScreen = '/verifyOtpScreen';
   static const String bottomNavigationScreen = '/bottomNavigationScreen';
   static const String home = '/home';
   static const String profile = '/profile';
   static const String swipeRightCameraScreen = '/swipeRightCameraScreen';
   static const String selectAvatarScreen = '/selectAvatarScreen';
+  static const String selectLanguageScreen = '/selectLanguageScreen';
+  static const String progressStepScreen = '/progressStepScreen';
+  static const String welcomeSplashScreen = '/welcomeSplashScreen';
+  static const String editProfileScreen = '/editProfileScreen';
   static const String qrScannerScreen = '/qrScannerScreen';
   static const String createOrderScreen = '/createOrderScreen';
   static const String congratulationsScreen = '/congratulationsScreen';
@@ -34,13 +40,13 @@ mixin Routes {
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
-      name: login,
-      page: () => const LoginScreen(),
+      name: welcomeSplashScreen,
+      page: () => const WelcomeSplashScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
-      name: verifyOtpScreen,
-      page: () => const VerifyOtpScreen(),
+      name: login,
+      page: () => const LoginScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
@@ -61,6 +67,21 @@ mixin Routes {
     GetPage<dynamic>(
       name: selectAvatarScreen,
       page: () => const SelectAvatarScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: selectLanguageScreen,
+      page: () => const SelectLanguageScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: progressStepScreen,
+      page: () => const ProgressStepScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: editProfileScreen,
+      page: () => const EditProfileScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(

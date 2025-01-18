@@ -38,18 +38,27 @@ class User {
   String? email;
   dynamic emailVerifiedAt;
   dynamic userTypeId;
-  dynamic countryId;
+  int? countryId;
   dynamic state;
   dynamic city;
   dynamic createdBy;
   int? roleId;
   String? mobileNo;
   dynamic emailOtp;
-  dynamic mobileOtp;
+  int? mobileOtp;
   String? lastLoginAt;
+  int? isActive;
+  String? language;
+  int? avatarId;
   dynamic createdAt;
   String? updatedAt;
   String? profileImage;
+  String? countryName;
+  String? phoneCode;
+  String? ouName;
+  String? acronynms;
+  dynamic ouImage;
+  dynamic ouColorCode;
 
   User({
     this.id,
@@ -66,9 +75,18 @@ class User {
     this.emailOtp,
     this.mobileOtp,
     this.lastLoginAt,
+    this.isActive,
+    this.language,
+    this.avatarId,
     this.createdAt,
     this.updatedAt,
     this.profileImage,
+    this.countryName,
+    this.phoneCode,
+    this.ouName,
+    this.acronynms,
+    this.ouImage,
+    this.ouColorCode,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
@@ -86,9 +104,18 @@ class User {
     emailOtp: json["email_otp"],
     mobileOtp: json["mobile_otp"],
     lastLoginAt: json["last_login_at"],
+    isActive: json["is_active"],
+    language: json["language"],
+    avatarId: json["avatar_id"],
     createdAt: json["created_at"],
     updatedAt: json["updated_at"],
     profileImage: json["profile_image"],
+    countryName: json["country_name"],
+    phoneCode: json["phone_code"],
+    ouName: json["ou_name"],
+    acronynms: json["acronynms"],
+    ouImage: json["ou_image"],
+    ouColorCode: json["ou_color_code"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -106,8 +133,17 @@ class User {
     "email_otp": emailOtp,
     "mobile_otp": mobileOtp,
     "last_login_at": lastLoginAt,
+    "is_active": isActive,
+    "language": language,
+    "avatar_id": avatarId,
     "created_at": createdAt,
     "updated_at": updatedAt,
     "profile_image": profileImage,
+    "country_name": countryName,
+    "phone_code": phoneCode,
+    "ou_name": ouName,
+    "acronynms": acronynms,
+    "ou_image": ouImage,
+    "ou_color_code": ouColorCode,
   };
 }

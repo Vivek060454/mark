@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
+import 'package:mark_app/helper/save_offline_image.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
@@ -17,12 +19,18 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 class ProfileController extends GetxController {
   final BottomNavController _bottomNavController = Get.find();
 
+  ///
+  TextEditingController nameCon = TextEditingController();
+  TextEditingController numberCon = TextEditingController();
+  TextEditingController emailCon = TextEditingController();
+
   /// get profile
   RxBool isProfileLoading = false.obs;
 
   Rx<ProfileModel> profileModel = ProfileModel().obs;
 
-  Future<void> getUserProfileApi() async {
+  Future<void> getUserProfileApi(
+      {bool? saveProfileImage, bool? saveOuImage, bool? updateOtherData, bool? navigationOffAllHome}) async {
     try {
       isProfileLoading.value = true;
 
@@ -37,10 +45,44 @@ class ProfileController extends GetxController {
           log("getUserProfileApi json:--> $json");
           if (json['status'] == 'success') {
             profileModel.value = ProfileModel.fromJson(json);
+            if (updateOtherData == true) {
+              AppSharedPreference.setOuShortName(profileModel.value.user?.acronynms ?? '');
+              AppSharedPreference.setOuLongName(profileModel.value.user?.ouName ?? '');
+              AppSharedPreference.setOuColorCode(profileModel.value.user?.ouColorCode ?? '');
+              AppSharedPreference.setOnlineOuImage(profileModel.value.user?.ouImage ?? '');
+              AppSharedPreference.setOnlineProfileImage(profileModel.value.user?.profileImage ?? '');
+              AppSharedPreference.setLanguageCode(profileModel.value.user?.language ?? '');
+              AppSharedPreference.setMobileNumber(profileModel.value.user?.mobileNo ?? '');
+              AppSharedPreference.setEmail(profileModel.value.user?.email ?? '');
+              AppSharedPreference.setAvatarId(profileModel.value.user?.avatarId ?? 0);
+
+              AppSharedPreference.setAllTabPassed(true);
+              AppSharedPreference.setLanguagePassed(true);
+              AppSharedPreference.setAvatarPassed(true);
+            }
+            try {
+              if (saveProfileImage == true) {
+                String profileImagePath = await saveImageLocally(
+                    profileModel.value.user?.profileImage ?? '');
+
+                if (profileImagePath.isNotEmpty) {
+                  AppSharedPreference.setOfflineProfileImage(profileImagePath);
+                }
+              }
+              if (saveOuImage == true) {
+                String ouImagePath = await saveImageLocally(
+                    profileModel.value.user?.ouImage ?? '');
+                if (ouImagePath.isNotEmpty) {
+                  AppSharedPreference.setOfflineOuImage(ouImagePath);
+                }
+              }
+            }
+            catch(e){
+
+            }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -50,7 +92,6 @@ class ProfileController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -59,7 +100,6 @@ class ProfileController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -68,13 +108,16 @@ class ProfileController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isProfileLoading.value = false;
 
       log("getUserProfileApi e:- $e st:- $st");
     } finally {
       isProfileLoading.value = false;
+      if (navigationOffAllHome == true) {
+        await Future.delayed(const Duration(seconds: 2));
+        Get.offAllNamed(Routes.bottomNavigationScreen);
+      }
     }
   }
 
@@ -98,7 +141,7 @@ class ProfileController extends GetxController {
             AppSnackBar.showSnackBar(
               title: 'Success',
               message: json["message"],
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.successColour,
             );
             AppSharedPreference.clear();
             Get.offAllNamed(Routes.login);
@@ -106,7 +149,6 @@ class ProfileController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -116,7 +158,6 @@ class ProfileController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -125,7 +166,6 @@ class ProfileController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -134,13 +174,12 @@ class ProfileController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isLogOutLoading.value = false;
 
       log("logOutApi e:- $e st:- $st");
     } finally {
-      isProfileLoading.value = false;
+      isLogOutLoading.value = false;
     }
   }
 }

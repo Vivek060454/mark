@@ -16,7 +16,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
 
     <application
-        android:label="Mark"
+        android:label="KO MARK"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -14,6 +15,7 @@ import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
 
+import '../../../helper/shared_preference.dart';
 import '../../../model/hashtag_model.dart';
 import '../../../model/ou_model.dart';
 import '../../../utils/assets.dart';
@@ -87,12 +89,28 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         key: appBarKey,
         elevation: 0,
         actions: [
-          IconWidget(
-              padding: EdgeInsets.all(8),
-              image: IconsAsset.favoriteIcon,
-              height: 22.dp,
-              width: 22.dp,
-              onTap: _toggleMenu)
+          MyRippleEffectWidget(
+            onTap: _toggleMenu,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(130.dp),
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                    height: 32.dp,
+                    width: 32.dp,
+                    errorBuilder: (context, error, stackTrace) =>
+                        roundNetworkCacheImgWidget(
+                          imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                          height: 32.dp,
+                          width: 32.dp,
+                        ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
         backgroundColor: AppColors.white,
         leadingWidth: MediaQuery.of(context).size.width * 0.15,
@@ -123,7 +141,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                   child: IconWidget(
                     image: IconsAsset.search,
                     padding: EdgeInsets.all(9),
-                    backgroundColor: AppColors.primaryColor,
+                    backgroundColor: AppColors.primaryColor1,
                     borderRadius: 90,
                   ),
                 ),
@@ -290,7 +308,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                             padding:
                                             EdgeInsets.symmetric(horizontal: 8),
                                             decoration: BoxDecoration(
-                                                color:executionsController.selectedHashtagIndexOu.value==hashtag.id? AppColors.primaryColor:AppColors.white,
+                                                color:executionsController.selectedHashtagIndexOu.value==hashtag.id? AppColors.primaryColor1:AppColors.white,
                                                 borderRadius:
                                                 BorderRadius.circular(15),
                                             border: Border.all(color: AppColors.outlineColor)

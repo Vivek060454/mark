@@ -11,11 +11,13 @@ class ImageView extends StatefulWidget {
   const ImageView({
     super.key,
     required this.size,
-    required this.image,
+    required this.image,  this.height, this.borderRadius,
   });
 
   final Size size;
   final String image;
+  final double? height;
+  final double? borderRadius;
 
   @override
   State<ImageView> createState() => _ImageViewState();
@@ -84,7 +86,7 @@ class _ImageViewState extends State<ImageView> {
         widget.image.trim().toLowerCase().endsWith('.svg');
 
     return SizedBox(
-      height: 320.dp,
+      height: widget.height?? 320.dp,
       child: Stack(
         children: [
           Container(
@@ -97,8 +99,9 @@ class _ImageViewState extends State<ImageView> {
             width: size.width,
             child: isImage
                 ? squareNetworkCacheImgWidget(
+              radius:widget.borderRadius ,
               imageUrl: widget.image,
-              height: 290.dp,
+              height: widget.height??290.dp,
               width: MediaQuery.of(context).size.width,
             )
                 : (isVideoInitialized && _videoController != null
@@ -138,9 +141,13 @@ class _ImageViewState extends State<ImageView> {
             )
                 : Center(
               child: Container(
-                height: 290.dp,
+                height:widget.height?? 290.dp,
                 width: MediaQuery.of(context).size.width,
-                color: Colors.grey[200],
+                decoration: BoxDecoration(
+                    color: Colors.grey[200],
+
+                  borderRadius: BorderRadius.circular(widget.borderRadius??0)
+                ),
                 child: Center(
                   child: Text(
                     "Invalid or unsupported format",

@@ -51,7 +51,7 @@ class NetworkController extends GetxController {
           borderRadius: 8,
           duration: const Duration(seconds: 2),
           animationDuration: const Duration(milliseconds: 500),
-          backgroundColor: isConnected.value ? AppColors.green : AppColors.red.withOpacity(0.7),
+          backgroundColor: isConnected.value ? AppColors.successColour : AppColors.error,
           colorText: AppColors.white,
           isDismissible: true,
           barBlur: 10,
