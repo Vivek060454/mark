@@ -40,6 +40,7 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> {
     await _profileController.getUserProfileApi(
       updateOtherData: true,
       saveProfileImage: true,
+      saveOuImage: true,
       navigationOffAllHome: true,
     );
   }

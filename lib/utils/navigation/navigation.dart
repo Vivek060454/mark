@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
-import 'package:mark_app/module/authentication/screen/verify_otp_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
@@ -16,7 +15,6 @@ mixin Routes {
 
   static const String splash = '/splash';
   static const String login = '/login';
-  static const String verifyOtpScreen = '/verifyOtpScreen';
   static const String bottomNavigationScreen = '/bottomNavigationScreen';
   static const String home = '/home';
   static const String profile = '/profile';
@@ -41,11 +39,6 @@ mixin Routes {
     GetPage<dynamic>(
       name: login,
       page: () => const LoginScreen(),
-      transition: defaultTransition,
-    ),
-    GetPage<dynamic>(
-      name: verifyOtpScreen,
-      page: () => const VerifyOtpScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
