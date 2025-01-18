@@ -5,7 +5,6 @@ import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
-import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
@@ -22,12 +21,14 @@ class SelectAvatarScreen extends StatefulWidget {
 
 class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
   final SelectLanguageAndAvatarController _avatarController = Get.find();
+  String? argument;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+    argument = Get.arguments;
   }
 
   apiCall() async {
@@ -128,14 +129,15 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                       ),
                       Row(
                         children: [
-                          MyRippleEffectWidget(
-                            onTap: () {},
-                            borderRadius: 100,
-                            child: Image.asset(
-                              IconsAsset.chatIcon,
-                              scale: 5,
+                          if ((argument ?? '') != 'profile')
+                            MyRippleEffectWidget(
+                              onTap: () {},
+                              borderRadius: 100,
+                              child: Image.asset(
+                                IconsAsset.chatIcon,
+                                scale: 5,
+                              ),
                             ),
-                          ),
                           Expanded(
                             child: CustomButtonWithNextIcon(
                               onTap: _avatarController.isUploadLoading.value
@@ -146,17 +148,19 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                       } else {
                                         await _avatarController.setUserAvatarController(
                                           avatarId: _avatarController.selectedId.value.toString(),
+                                          fromWhere: argument ?? '',
                                         );
                                       }
                                     },
                               text: _avatarController.isUploadLoading.value
                                   ? AppString.loading
-                                  : AppString.saveAndContinue,
+                                  : ((argument ?? '') == 'profile') ? AppString.saveChanges:AppString.saveAndContinue,
                               height: 42.dp,
                             ),
                           ),
                         ],
                       ),
+                      if ((argument ?? '') == 'profile') const SizedBox(height: 10),
                     ],
                   ),
                 ),

@@ -66,6 +66,6 @@ class AppString {
   static const tapToChangeAvatar = 'Tap to change avatar';
   static const enterName = 'Enter name';
   static const mobileNumberCaps = 'Mobile number';
-  static const rEnterEmail = 'Enter email';
+  static const enterEmail = 'Enter email';
   static const saveChanges = 'Save changes';
 }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
@@ -18,12 +19,18 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 class ProfileController extends GetxController {
   final BottomNavController _bottomNavController = Get.find();
 
+  ///
+  TextEditingController nameCon = TextEditingController();
+  TextEditingController numberCon = TextEditingController();
+  TextEditingController emailCon = TextEditingController();
+
   /// get profile
   RxBool isProfileLoading = false.obs;
 
   Rx<ProfileModel> profileModel = ProfileModel().obs;
 
-  Future<void> getUserProfileApi({bool? saveProfileImage, bool? updateOtherData, bool? navigationOffAllHome}) async {
+  Future<void> getUserProfileApi(
+      {bool? saveProfileImage, bool? saveOuImage, bool? updateOtherData, bool? navigationOffAllHome}) async {
     try {
       isProfileLoading.value = true;
 
@@ -45,6 +52,10 @@ class ProfileController extends GetxController {
               AppSharedPreference.setOnlineOuImage(profileModel.value.user?.ouImage ?? '');
               AppSharedPreference.setOnlineProfileImage(profileModel.value.user?.profileImage ?? '');
               AppSharedPreference.setLanguageCode(profileModel.value.user?.language ?? '');
+              AppSharedPreference.setMobileNumber(profileModel.value.user?.mobileNo ?? '');
+              AppSharedPreference.setEmail(profileModel.value.user?.email ?? '');
+              AppSharedPreference.setAvatarId(profileModel.value.user?.avatarId ?? 0);
+
               AppSharedPreference.setAllTabPassed(true);
               AppSharedPreference.setLanguagePassed(true);
               AppSharedPreference.setAvatarPassed(true);
@@ -55,6 +66,8 @@ class ProfileController extends GetxController {
               if (profileImagePath.isNotEmpty) {
                 AppSharedPreference.setOfflineProfileImage(profileImagePath);
               }
+            }
+            if (saveOuImage == true) {
               String ouImagePath = await saveImageLocally(profileModel.value.user?.ouImage ?? '');
               if (ouImagePath.isNotEmpty) {
                 AppSharedPreference.setOfflineOuImage(ouImagePath);

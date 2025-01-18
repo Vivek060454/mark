@@ -13,9 +13,7 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
 import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
-import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -61,10 +59,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Center(
-                            child: roundNetworkCacheImgWidget(
-                              imageUrl: profileController.profileModel.value.user?.profileImage ?? '',
-                              height: 130.dp,
-                              width: 130.dp,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(130.dp),
+                              child: Image.file(
+                                File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                                height: 130.dp,
+                                width: 130.dp,
+                              ),
                             ),
                           ),
                           SizedBox(height: 2.h),
@@ -72,7 +73,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             width: 90.w,
                             child: Center(
                               child: AppText(
-                                text: profileController.profileModel.value.user?.name ?? '',
+                                text: AppSharedPreference.getUserName ?? '',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 19.dp,
                                 maxLines: 1,
@@ -87,7 +88,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             width: 90.w,
                             child: Center(
                               child: AppText(
-                                text: profileController.profileModel.value.user?.email ?? '',
+                                text: AppSharedPreference.getEmail ?? '',
                                 fontWeight: FontWeight.w400,
                                 fontSize: 15.dp,
                                 maxLines: 1,
@@ -101,7 +102,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             width: 90.w,
                             child: Center(
                               child: AppText(
-                                text: profileController.profileModel.value.user?.mobileNo ?? '',
+                                text: AppSharedPreference.getMobileNumber ?? '',
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14.dp,
                                 maxLines: 1,
@@ -172,7 +173,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required void Function()? onTap,
   }) {
     return MyRippleEffectWidget(
-      onTap: () {},
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12.0),
         child: Row(
