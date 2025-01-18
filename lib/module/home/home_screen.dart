@@ -118,7 +118,10 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
-    _overlayEntry?.remove();
+     if (_overlayEntry != null) {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+    }
     super.dispose();
   }
 

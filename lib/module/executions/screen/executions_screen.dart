@@ -81,7 +81,14 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
     Overlay.of(context).insert(_overlayEntry!);
   }
-
+  @override
+  void dispose() {
+    if (_overlayEntry != null) {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+    }
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

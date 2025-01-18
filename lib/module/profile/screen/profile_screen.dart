@@ -85,6 +85,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Overlay.of(context).insert(_overlayEntry!);
   }
   @override
+  void dispose() {
+    if (_overlayEntry != null) {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+    }
+    super.dispose();
+  }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,

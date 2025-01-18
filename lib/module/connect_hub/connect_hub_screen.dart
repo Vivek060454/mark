@@ -90,7 +90,10 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
 
   @override
   void dispose() {
-    _overlayEntry?.remove();
+    if (_overlayEntry != null) {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+    }
     super.dispose();
   }
 
