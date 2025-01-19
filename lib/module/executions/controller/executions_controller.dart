@@ -30,7 +30,6 @@ class ExecutionsController extends GetxController {
 
 
 
-  TextEditingController serach = TextEditingController();
 
   Future<void> getGalleryApi({bool? loading, int? selectedIndexOfOu , int? selectedHashtag ,String? query }) async {
     try {

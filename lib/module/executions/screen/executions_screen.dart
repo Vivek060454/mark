@@ -10,10 +10,10 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
 import 'package:mark_app/widgets/list_view.dart';
-import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../../helper/shared_preference.dart';
 import '../../../model/hashtag_model.dart';
@@ -21,8 +21,10 @@ import '../../../model/ou_model.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/custom_textfield.dart';
 import '../../../widgets/icon_widget.dart';
+import '../../home/widget/comment_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
+import '../../home/widget/post_like_widget.dart';
 
 class ExecutionsScreen extends StatefulWidget {
   const ExecutionsScreen({super.key});
@@ -35,60 +37,132 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   final ExecutionsController executionsController = Get.find();
   final GlobalKey appBarKey = GlobalKey();
   OverlayEntry? _overlayEntry;
-  Timer? _debounce;
+  TextEditingController serach = TextEditingController();
 
+  Timer? _debounce;
+  final stt.SpeechToText _speechToText = stt.SpeechToText();
+  bool _isListening = false;
 
   @override
   void initState() {
     super.initState();
     apiCall();
   }
+  Future<void> _startListening() async {
+    bool available = await _speechToText.initialize(
+      onStatus: (status) => print('Speech status: $status'),
+      onError: (error) => print('Speech error: $error'),
+    );
+
+    if (available) {
+      setState(() {
+        _isListening = true;
+      });
+
+      _showListeningDialog("Listening...", "Your microphone is now active.");
+
+      _speechToText.listen(
+        onResult: (result) {
+          print("Recognized words: ${result.recognizedWords}");
+          setState(() {
+            serach.text = result.recognizedWords;
+            _performSearch(serach.text);
+          });
+
+          _closeListeningDialog();
+        },
+      );
+    } else {
+      _showListeningDialog("Microphone Disabled", "Unable to start speech recognition. Please check your device.");
+    }
+  }
+
+  void _stopListening() {
+    setState(() {
+      _isListening = false;
+    });
+    _speechToText.stop();
+
+    _showListeningDialog("Speech Stopped", "The microphone is now turned off.");
+
+    Future.delayed(Duration(seconds: 2), () {
+      _closeListeningDialog();
+    });
+  }
+
+
+  void _performSearch(String query) async {
+    if (_debounce?.isActive ?? false) _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () async {
+      await executionsController.getGalleryApi(query: query);
+    });
+  }
 
   apiCall() async {
     await executionsController.getGalleryApi(
-        loading: executionsController.isGalleryApiCalled.value == 0,
+      loading: executionsController.isGalleryApiCalled.value == 0,
       selectedIndexOfOu: 1,
       selectedHashtag: 1,);
     await executionsController.getOuApi();
-
   }
 
-  void _toggleMenu() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    } else {
-      _showOverlayMenu();
-    }
-  }
-
-  void _showOverlayMenu() {
-    if (appBarKey.currentContext == null) {
-      debugPrint("AppBar key context is null. Cannot show overlay menu.");
-      return;
-    }
-
-    RenderBox renderBox =
-        appBarKey.currentContext!.findRenderObject() as RenderBox;
-    Offset position = renderBox.localToGlobal(Offset.zero);
-
-    _overlayEntry = OverlayEntry(
-      builder: (context) {
-        return Positioned(
-            top: position.dy + 50, right: 15, child: MenuOption());
+  void _showListeningDialog(String title, String message) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          elevation: 5,
+          child: Container(
+            padding: EdgeInsets.all(20),
+            color: _isListening ? Colors.green[200] : Colors.red[200], // Green if listening, Red if not
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  _isListening ? Icons.mic : Icons.mic_off,
+                  size: 50,
+                  color: _isListening ? Colors.green[900] : Colors.red[900],
+                ),
+                SizedBox(height: 10),
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: _isListening ? Colors.green[900] : Colors.red[900],
+                  ),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  message,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: _isListening ? Colors.green[900] : Colors.red[900],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
       },
     );
-
-    Overlay.of(context).insert(_overlayEntry!);
+  }
+  void _closeListeningDialog() {
+    if (Navigator.canPop(context)) {
+      Navigator.of(context).pop();
+    }
   }
   @override
   void dispose() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    }
+    _speechToText.stop();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -103,23 +177,19 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         title: Container(
             height: 45.dp,
             child: TextField(
-              controller: executionsController.serach,
-              onChanged: (val){
-                if (_debounce?.isActive ?? false) _debounce?.cancel();
-                _debounce = Timer(const Duration(milliseconds: 300), () async {
-                  await executionsController.getGalleryApi(
-                    query: val
-                   );
-                });
-              },
+              controller: serach,
+              onChanged: (val) => _performSearch(val),
               decoration: InputDecoration(
                 hintText: "Search for “your city",
                 fillColor: AppColors.lightShadeGreyColor,
                 filled: true,
 
-                prefixIcon: IconWidget(
-                  image: IconsAsset.mic,
-                  padding: EdgeInsets.all(13),
+                prefixIcon: MyRippleEffectWidget(
+                  onTap:  _isListening ? _stopListening : _startListening,
+                  child: IconWidget(
+                    image: IconsAsset.mic,
+                    padding: EdgeInsets.all(13),
+                  ),
                 ),
                 contentPadding: EdgeInsets.only(top: 2),
                 suffixIcon: Padding(
@@ -328,42 +398,155 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             ),
                           )
                               :         Expanded(
-                            child: MasonryGridView.builder(
-                              gridDelegate:
-                                  const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                            child:MasonryGridView.builder(
+                              gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                               ),
                               mainAxisSpacing: 8,
                               crossAxisSpacing: 8,
-                              itemCount: executionsController
-                                      .galleryModel.value.data?.length ??
-                                  0,
+                              itemCount: executionsController.galleryModel.value.data?.length ?? 0,
                               itemBuilder: (context, index) {
                                 return Padding(
-                                  padding: executionsController.galleryModel
-                                              .value.data?.length ==
-                                          index + 1
+                                  padding: executionsController.galleryModel.value.data?.length == index + 1
                                       ? EdgeInsets.only(
-                                          bottom: 20.dp,
-                                        )
+                                    bottom: 20.dp,
+                                  )
                                       : EdgeInsets.zero,
-                                  child: squareNetworkCacheImgWidget(
-                                    height: 200.dp,
-                                    imageUrl: executionsController.galleryModel
-                                            .value.data?[index].image ??
-                                        '',
-                                    // 'https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500',
-                                    radius: 8,
+                                  child: Stack(
+                                    children: [
+                                      // Background image
+                                      squareNetworkCacheImgWidget(
+                                        height: 200.dp,
+                                        width: MediaQuery.of(context).size.width,
+                                        imageUrl: executionsController.galleryModel.value.data?[index].image ?? '',
+                                        radius: 8,
+                                      ),
+                                      // Comment icon
+                                      Positioned(
+                                        bottom: 5,
+                                        right: 5,
+                                        child: Column(
+                                          children: [
+                                            IconWidget(
+                                              height: 14.dp,
+                                              width: 14.dp,
+                                              borderRadius: 90,
+                                              image: IconsAsset.favorite,
+                                              // backgroundColor: AppColors.white,
+                                              borderColor: Border.all(color: AppColors.white),
+                                              padding: EdgeInsets.all(8),
+                                            ),
+                                            SizedBox(
+                                              height: 2.dp,
+                                            ),
+                                            MyRippleEffectWidget(
+                                                onTap: (){
+
+                                                },
+                                                child: AppText(text: '89K',fontWeight: FontWeight.w400,fontSize: 12.dp,color: AppColors.white,)),
+                                            SizedBox(
+                                              height: 6.dp,
+                                            ),
+
+                                            MyRippleEffectWidget(
+                                              onTap: (){
+
+                                                // _buildBottomCommentSheet(
+                                                //     postId);
+                                              },
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  IconWidget(
+                                                    height: 22.dp,
+                                                    width: 22.dp,
+                                                    borderRadius: 90,
+                                                    image: IconsAsset.comment1,
+                                                    backgroundColor: AppColors.white,
+                                                    padding: EdgeInsets.all(4),
+                                                  ),
+                                                  SizedBox(
+                                                    height: 2.dp,
+                                                  ),
+                                                  AppText(text: '89K',fontWeight: FontWeight.w400,fontSize: 12.dp,color: AppColors.white,)
+
+                                                ],
+                                              ),
+                                            )
+
+                                           ],
+                                        ),
+                                      ),
+                                      // Text container on the left
+                                      Positioned(
+                                        bottom: 5,
+                                        left: 5,
+                                        child: Row(
+
+                                          children: [
+                                            // Profile image
+                                            roundNetworkCacheImgWidget(
+                                              imageUrl: 'imageUrl',
+                                              height: 22.dp,
+                                              width: 22.dp,
+                                            ),
+                                            // Text details
+                                            Padding(
+                                              padding: const EdgeInsets.only(left: 5),
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  AppText(
+                                                    text: 'hlkshjhjrkk',
+                                                    fontSize: 9.dp,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: AppColors.white,
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                  AppText(
+                                                    text: 'hrlnjknlmkkk',
+                                                    fontSize: 8.dp,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: AppColors.greyTextColor,
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 );
                               },
-                            ),
+                            )
+
                           ),
                         ],
                       ),
                     ),
         ),
       ),
+    );
+  }
+  _buildBottomCommentSheet(int postId) {
+    return Get.bottomSheet(
+      CommentWidget(
+        postId: postId,
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  _buildBottomLikeSheet(int postId) {
+    return Get.bottomSheet(
+      PostLikeWidget(
+        postId: postId,
+      ),
+      isScrollControlled: true,
     );
   }
 }

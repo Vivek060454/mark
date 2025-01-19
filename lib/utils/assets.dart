@@ -61,7 +61,7 @@ class IconsAsset {
   static const String chat = '$icons/chat.svg';
   static const String notification = '$icons/notification.svg';
   static const String profile = '$icons/profile.svg';
-
+  static const String comment1 = '$icons/comment1.svg';
 
   ///mit screens
   static const String imagePlaceholder = '$icons/image_placeholder.png';
