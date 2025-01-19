@@ -206,28 +206,32 @@ class HomeService {
     required List<XFile> mediaFiles,
   }) async {
     try {
-      log('khj${mediaFiles[0].path }');
       var headers = {
-        'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiNjQ2YjkxMWU0MmFlNGE1ZDQyM2JmZjYxOTE1N2ExZTBjYThhMmE0ZDI4Y2JmMzNhNDFmOGU2NWRlNDZkYWUyOWM1MjkyZDRkNGU5YThjZDQiLCJpYXQiOjE3MzY1MDYxNjcuMzUwMjU2LCJuYmYiOjE3MzY1MDYxNjcuMzUwMjYsImV4cCI6MTc2ODA0MjE2Ny4zNDI0MDYsInN1YiI6IjEiLCJzY29wZXMiOltdfQ.p9Sp3otNsJo2VbpkvBTLdkf4PZIiV8kTWu2ITulWNju5UHcP04rSG31qvnCiZmO_jF-hv4Y-UpuHQFU8pYGm1CeRWrIaoVoRjDvS32oZSSLTPujT2diG4Rd_U_AjM1WHcO5j7GMVIheK3joGwWercYBB3qV-9dBo0mRw266S9HtVhnlnH0za8AjNKwyO40_ooFkWN3K5K27YiTb7zi3e9pUZbk_NkcH-BQwE36mOxIAD-g-4xPV6DwngZoe9QzOtU4XHCPzs9XN38z4ejVQmPV1jNEcF0zTJNbsAKcIjq6wrq8kYrg6_nhYlcuo6XS6ZdqaZYrGAblh1xfklBNcZmbVbIhLiAAYh1IyRYmbx4HztBnIIt7u71DSBrYrpIulIGqXa2dOBd1if9Jm90x4UHlhJ1YtTGJZv8mSXrJ6RqHn9P93DuvxuOsm6UtJt6hCcFDeZUBYctYKsraX7mibq-PUoGqoBsGrWn41jbcoEosesyyvqf8KohSp-tXvnNz7RzivwHrXgXDs3EFVjFg6jri4xcFHKv9-1ptptIld6sDdJd0EP6_LT3XLdCNDMvk1bjPMjcOpnPCetQhzL5aJD5K2NH1_KEZgBbobF1cweTDa2ugahMql1oG3TPB-ssckTwU5vHTfzcl0H7iK2kwHopUYDhV1E2Foi-Vn1Ob7QZWU'
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
       var request = http.MultipartRequest(
-          'POST', Uri.parse('http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/api/createPost')
+        'POST',
+        Uri.parse('http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/api/createPost'),
       );
 
-      // Determine media type
-      int mediaType = 1; // Default to 1 (caption)
+      int mediaType = 1;
 
       if (mediaFiles.isEmpty) {
-        mediaType = 1; // Only caption
-      } else if (mediaFiles.length == 1 && mediaFiles[0].path.endsWith('.jpg')) {
-        mediaType = 2; // Only image
-      } else if (mediaFiles.length == 1 && mediaFiles[0].path.endsWith('.mp4')) {
-        mediaType = 3; // Only video
-      } else if (mediaFiles.length == 1 && mediaFiles[0].path.endsWith('.pdf')) {
-        mediaType = 4; // Only file
+        mediaType = 1;
+      } else if (mediaFiles.length == 1) {
+        if (caption.isNotEmpty) {
+          mediaType = 5;
+        } else if (mediaFiles[0].path.endsWith('.jpg')) {
+          mediaType = 2;
+        } else if (mediaFiles[0].path.endsWith('.mp4')) {
+          mediaType = 3;
+        } else if (mediaFiles[0].path.endsWith('.pdf')) {
+          mediaType = 4;
+        }
       } else {
-        mediaType = 5; // Multiple files, images, or videos
+        mediaType = 5;
       }
 
       request.fields.addAll({
@@ -235,11 +239,15 @@ class HomeService {
         'media_type': mediaType.toString(),
       });
 
-      if (mediaFiles.isEmpty) {
-        request.fields['media'] = ''; // No media
-      } else {
+      log('Media: ${mediaFiles.isNotEmpty ? mediaFiles[0].path : 'No media'}, Media Type: $mediaType');
+
+      if (mediaFiles.isNotEmpty) {
         if (mediaFiles.length == 1) {
-          request.files.add(await http.MultipartFile.fromPath('media', mediaFiles[0].path));
+          if (caption.isNotEmpty) {
+            request.files.add(await http.MultipartFile.fromPath('media[]', mediaFiles[0].path));
+          } else {
+            request.files.add(await http.MultipartFile.fromPath('media', mediaFiles[0].path));
+          }
         } else {
           for (var file in mediaFiles) {
             request.files.add(await http.MultipartFile.fromPath('media[]', file.path));
@@ -249,10 +257,8 @@ class HomeService {
 
       request.headers.addAll(headers);
 
-      // Send the request
       final http.StreamedResponse response = await request.send();
 
-      // Check response
       if (response.statusCode == 200) {
         return http.Response.fromStream(response);
       } else {
@@ -263,6 +269,9 @@ class HomeService {
       rethrow;
     }
   }
+
+
+
 
 
 

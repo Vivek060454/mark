@@ -105,28 +105,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
         key: appBarKey,
         elevation: 0,
         actions: [
-          MyRippleEffectWidget(
-            onTap: _toggleMenu,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Center(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(130.dp),
-                  child: Image.file(
-                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                    height: 32.dp,
-                    width: 32.dp,
-                    errorBuilder: (context, error, stackTrace) =>
-                        roundNetworkCacheImgWidget(
-                          imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                          height: 32.dp,
-                          width: 32.dp,
-                        ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          MenuOption()
         ],
         backgroundColor: AppColors.white,
         leadingWidth: MediaQuery.of(context).size.width * 0.15,

@@ -132,31 +132,32 @@ class _HomeScreenState extends State<HomeScreen>
 
     return Scaffold(
       appBar: AppBar(
-        key: appBarKey,
+        // key: appBarKey,
         elevation: 0,
         actions: [
-          MyRippleEffectWidget(
-            onTap: _toggleMenu,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Center(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(130.dp),
-                  child: Image.file(
-                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                    height: 32.dp,
-                    width: 32.dp,
-                    errorBuilder: (context, error, stackTrace) =>
-                        roundNetworkCacheImgWidget(
-                      imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                      height: 32.dp,
-                      width: 32.dp,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          MenuOption()
+          // MyRippleEffectWidget(
+          //   onTap: _toggleMenu,
+          //   child: Padding(
+          //     padding: const EdgeInsets.only(right: 8),
+          //     child: Center(
+          //       child: ClipRRect(
+          //         borderRadius: BorderRadius.circular(130.dp),
+          //         child: Image.file(
+          //           File(AppSharedPreference.getOfflineProfileImage ?? ''),
+          //           height: 32.dp,
+          //           width: 32.dp,
+          //           errorBuilder: (context, error, stackTrace) =>
+          //               roundNetworkCacheImgWidget(
+          //             imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+          //             height: 32.dp,
+          //             width: 32.dp,
+          //           ),
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          // ),
           // IconWidget(
           //   padding: EdgeInsets.all(8),
           //   image: IconsAsset.favoriteIcon,
