@@ -280,7 +280,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                         return Padding(
                           padding: const EdgeInsets.only(
                               right: 16, top: 10, bottom: 10),
-                          child: MyRippleEffectWidget(
+                          child: Obx(()=>MyRippleEffectWidget(
                             onTap: () {
                               executionsController.selectedIndexOu
                                   .value = ou.id ?? 0;
@@ -324,7 +324,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                 ],
                               ),
                             ),
-                          ),
+                          ),)
                         );
                       },
                     ),
@@ -372,7 +372,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                           .hashtagModel.value.data ??
                           [],
                       itemBuilder: (context, hashtag, index) {
-                        return Padding(
+                        return Obx(()=>Padding(
                             padding: const EdgeInsets.only(
                                 right: 16, top: 10, bottom: 10),
                             child: MyRippleEffectWidget(
@@ -413,7 +413,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           .containerShadesColor,
                                     )),
                               ),
-                            ));
+                            )));
                       },
                     ),
                   ),
