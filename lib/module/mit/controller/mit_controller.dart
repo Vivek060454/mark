@@ -7,6 +7,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
+import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
@@ -25,6 +26,11 @@ class MitController extends GetxController {
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
   RxBool isConnectWithRlLoading = false.obs;
+  RxBool roleId = false.obs;
+
+  getRole() {
+    roleId = AppSharedPreference.getRoleId == 2 ? true.obs : false.obs;
+  }
 
   clearCons() {
     imageSelected.value = '';
@@ -157,7 +163,9 @@ class MitController extends GetxController {
               backgroundColor: AppColors.green,
             );
             isConnectWithRlLoading.value = true;
-            Get.to(const CongratulationsScreen());
+            Get.to(const CongratulationsScreen())?.then(
+              (value) => roleId = true.obs,
+            );
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

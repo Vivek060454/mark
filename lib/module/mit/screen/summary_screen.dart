@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
@@ -9,9 +10,12 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../helper/shared_preference.dart';
 import '../../../utils/navigation/navigation.dart';
+import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
 
 class SummaryScreen extends StatelessWidget {
-  const SummaryScreen({super.key});
+  SummaryScreen({super.key});
+
+  final MitController mitController = Get.put(MitController());
 
   @override
   Widget build(BuildContext context) {
@@ -251,10 +255,12 @@ class SummaryScreen extends StatelessWidget {
       floatingActionButton: SizedBox(
         width: MediaQuery.sizeOf(context).width / 2.3,
         child: Padding(
-          padding:  EdgeInsets.only(bottom: 60.dp),
+          padding: EdgeInsets.only(bottom: 60.dp),
           child: ElevatedButton(
             onPressed: () {
-              Get.toNamed(Routes.createOrderScreen,);
+              Get.toNamed(
+                Routes.createOrderScreen,
+              );
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFFF0000),
@@ -282,6 +288,10 @@ class SummaryScreen extends StatelessWidget {
             ),
           ),
         ),
+      ),
+      bottomNavigationBar: BottomNavigationScreen(
+        initialTabIndex: 2,
+        showAlternateScreen: mitController.roleId.value,
       ),
     );
   }

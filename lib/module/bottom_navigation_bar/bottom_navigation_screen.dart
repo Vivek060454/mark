@@ -23,8 +23,9 @@ RxInt selectedTab = 0.obs;
 
 class BottomNavigationScreen extends StatefulWidget {
   final int initialTabIndex;
+  final bool showAlternateScreen;
 
-  const BottomNavigationScreen({super.key, this.initialTabIndex = 0});
+  const BottomNavigationScreen({super.key, this.initialTabIndex = 0,this.showAlternateScreen=false});
 
 
   @override
@@ -111,7 +112,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ?  MitFirstScreen()
+                              ?  widget.showAlternateScreen? SummaryScreen(): MitFirstScreen()
                               : selectedTab.value == 3
                                   ? const ExecutionsScreen()
                                   : const ConnectHubScreen(),
@@ -137,7 +138,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                       height:3.dp,
                                       decoration: BoxDecoration(
                                           color:index == selectedTab.value? _getColorForTab(index):AppColors.white,
-                                          borderRadius: BorderRadius.only(bottomRight: Radius.circular(8),bottomLeft: Radius.circular(8))
+                                          borderRadius: const BorderRadius.only(bottomRight: Radius.circular(8),bottomLeft: Radius.circular(8))
                                       ),
                                     ),
                                     Container(
