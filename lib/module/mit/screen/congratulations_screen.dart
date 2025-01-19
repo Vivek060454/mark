@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 
-class CongratulationsScreen extends StatelessWidget {
+class CongratulationsScreen extends StatefulWidget {
   const CongratulationsScreen({super.key});
 
+  @override
+  State<CongratulationsScreen> createState() => _CongratulationsScreenState();
+}
+
+class _CongratulationsScreenState extends State<CongratulationsScreen> {
+  @override
+  void initState() {
+    Future.delayed(Duration(seconds: 2),() => Get.to(SummaryScreen()),);
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

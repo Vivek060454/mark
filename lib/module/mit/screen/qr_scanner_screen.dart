@@ -11,21 +11,19 @@ class QRScannerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Expanded(
-        child: MobileScanner(
-          onDetect: (BarcodeCapture capture) {
-            final List<Barcode> barcodes = capture.barcodes;
-            for (final barcode in barcodes) {
-              if (barcode.rawValue != null) {
-                final String code = barcode.rawValue!;
-                Navigator.pop(context); // Close scanner screen
-                Get.toNamed(Routes.congratulationsScreen);
-                break; // Process only the first detected barcode
-              }
+      body: MobileScanner(
+        onDetect: (BarcodeCapture capture) {
+          final List<Barcode> barcodes = capture.barcodes;
+          for (final barcode in barcodes) {
+            if (barcode.rawValue != null) {
+              final String code = barcode.rawValue!;
+              Navigator.pop(context); // Close scanner screen
+              Get.toNamed(Routes.congratulationsScreen);
+              break; // Process only the first detected barcode
             }
-          },
-          fit: BoxFit.cover,
-        ),
+          }
+        },
+        fit: BoxFit.cover,
       ),
     );
   }

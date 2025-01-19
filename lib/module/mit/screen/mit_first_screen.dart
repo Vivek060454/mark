@@ -58,7 +58,6 @@ class MitFirstScreen extends StatelessWidget {
           ],
         ),
       ),
-
       backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -83,14 +82,6 @@ class MitFirstScreen extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () async {
-                      // showDialog(
-                      //   context: context,
-                      //   builder: (BuildContext context) {
-                      //     return const Center(
-                      //       child: QRCodePopup(),
-                      //     );
-                      //   },
-                      // );
                       if (await _requestCameraPermission(context)) {
                         Get.toNamed(Routes.qrScannerScreen);
                       }
@@ -104,28 +95,26 @@ class MitFirstScreen extends StatelessWidget {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
-                          child: Expanded(
-                            child: Column(
-                              children: [
-                                Image.asset(
-                                  'assets/icons/scan.png',
-                                ),
-                                const SizedBox(height: 16),
-                                const Text(
-                                  textAlign: TextAlign.center,
-                                  "Join a Team: To Participate",
-                                  style: TextStyle(
-                                      color: Colors.white, fontSize: 20),
-                                ),
-                                const SizedBox(height: 4),
-                                const Text(
-                                  textAlign: TextAlign.center,
-                                  "Ask your Route Leader to share QR code available in the 'My Profile' section.",
-                                  style: TextStyle(
-                                      color: Colors.white, fontSize: 16),
-                                ),
-                              ],
-                            ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                'assets/icons/scan.png',
+                                fit: BoxFit.contain,
+                              ),
+                              const SizedBox(height: 16),
+                              const Text(
+                                "Join a Team: To Participate",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.white, fontSize: 20),
+                              ),
+                              const SizedBox(height: 4),
+                              const Text(
+                                "Ask your Route Leader to share QR code available in the 'My Profile' section.",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.white, fontSize: 16),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -134,23 +123,21 @@ class MitFirstScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   GestureDetector(
                     onTap: () async {
-                      if (await _requestGalleryPermission(context)) {
-                        final XFile? image = await _picker.pickImage(
-                          source: ImageSource.gallery,
+                      final XFile? image = await _picker.pickImage(
+                        source: ImageSource.gallery,
+                      );
+                      if (image != null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Image Selected'),
+                          ),
                         );
-                        if (image != null) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Image Selected'),
-                            ),
-                          );
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('No Image Selected'),
-                            ),
-                          );
-                        }
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('No Image Selected'),
+                          ),
+                        );
                       }
                     },
                     child: SizedBox(
@@ -163,23 +150,23 @@ class MitFirstScreen extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset(
                                 'assets/icons/upload.png',
+                                fit: BoxFit.contain,
                               ),
                               const SizedBox(height: 16),
                               const Text(
-                                textAlign: TextAlign.center,
                                 "Upload a Pic: On the GO",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 20),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.white, fontSize: 20),
                               ),
                               const SizedBox(height: 4),
                               const Text(
-                                textAlign: TextAlign.center,
                                 "Spotted a great execution? Share it with everyone!",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 16),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.white, fontSize: 16),
                               ),
                             ],
                           ),
@@ -207,7 +194,7 @@ class MitFirstScreen extends StatelessWidget {
   }
 
   Future<bool> _requestGalleryPermission(BuildContext context) async {
-    final status = await Permission.photos.request();
+    final status = await Permission.storage.request();
     if (status.isGranted) {
       return true;
     } else {
