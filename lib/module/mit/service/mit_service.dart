@@ -134,4 +134,55 @@ class MitService {
       rethrow;
     }
   }
+
+  /// getOrdersHistoryService
+  static Future<http.Response> getOrdersHistoryService() async {
+    try {
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.get(AppConfig.getOrdersHistoryUrl,
+          header: headers);
+      return response;
+    } catch (e, st) {
+      log("getChannelDataService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> teamMemberService({
+    required String rlId,
+  }) async {
+    try {
+      var body = {
+        "rl_id": rlId,
+      };
+
+      final response =
+          await _networkAPICall.post(AppConfig.teamMembersUrl, body: body);
+      return response;
+    } catch (e, st) {
+      log("teamMemberService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> getMilestonesByChannelService({
+    required String rlId,
+  }) async {
+    try {
+      var body = {
+        "channel_id": rlId,
+      };
+
+      final response = await _networkAPICall
+          .post(AppConfig.getMilestonesByChannelUrl, body: body);
+      return response;
+    } catch (e, st) {
+      log("getMilestonesByChannelService error :- $e $st");
+      rethrow;
+    }
+  }
 }

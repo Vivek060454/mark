@@ -4,7 +4,8 @@
 
 import 'dart:convert';
 
-LoginModel loginModelFromJson(String str) => LoginModel.fromJson(json.decode(str));
+LoginModel loginModelFromJson(String str) =>
+    LoginModel.fromJson(json.decode(str));
 
 String loginModelToJson(LoginModel data) => json.encode(data.toJson());
 
@@ -22,18 +23,18 @@ class LoginModel {
   });
 
   factory LoginModel.fromJson(Map<String, dynamic> json) => LoginModel(
-    message: json["message"],
-    accessToken: json["access_token"],
-    tokenType: json["token_type"],
-    user: json["user"] == null ? null : User.fromJson(json["user"]),
-  );
+        message: json["message"],
+        accessToken: json["access_token"],
+        tokenType: json["token_type"],
+        user: json["user"] ? null : User.fromJson(json["user"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "message": message,
-    "access_token": accessToken,
-    "token_type": tokenType,
-    "user": user?.toJson(),
-  };
+        "message": message,
+        "access_token": accessToken,
+        "token_type": tokenType,
+        "user": user?.toJson(),
+      };
 }
 
 class User {
@@ -74,40 +75,40 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-    id: json["id"],
-    name: json["name"],
-    email: json["email"],
-    emailVerifiedAt: json["email_verified_at"],
-    userTypeId: json["user_type_id"],
-    countryId: json["country_id"],
-    state: json["state"],
-    city: json["city"],
-    createdBy: json["created_by"],
-    roleId: json["role_id"],
-    mobileNo: json["mobile_no"],
-    emailOtp: json["email_otp"],
-    mobileOtp: json["mobile_otp"],
-    lastLoginAt: json["last_login_at"],
-    createdAt: json["created_at"],
-    updatedAt: json["updated_at"],
-  );
+        id: json["id"],
+        name: json["name"],
+        email: json["email"],
+        emailVerifiedAt: json["email_verified_at"],
+        userTypeId: json["user_type_id"],
+        countryId: json["country_id"],
+        state: json["state"],
+        city: json["city"],
+        createdBy: json["created_by"],
+        roleId: json["role_id"],
+        mobileNo: json["mobile_no"],
+        emailOtp: json["email_otp"],
+        mobileOtp: json["mobile_otp"],
+        lastLoginAt: json["last_login_at"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "name": name,
-    "email": email,
-    "email_verified_at": emailVerifiedAt,
-    "user_type_id": userTypeId,
-    "country_id": countryId,
-    "state": state,
-    "city": city,
-    "created_by": createdBy,
-    "role_id": roleId,
-    "mobile_no": mobileNo,
-    "email_otp": emailOtp,
-    "mobile_otp": mobileOtp,
-    "last_login_at": lastLoginAt,
-    "created_at": createdAt,
-    "updated_at": updatedAt,
-  };
+        "id": id,
+        "name": name,
+        "email": email,
+        "email_verified_at": emailVerifiedAt,
+        "user_type_id": userTypeId,
+        "country_id": countryId,
+        "state": state,
+        "city": city,
+        "created_by": createdBy,
+        "role_id": roleId,
+        "mobile_no": mobileNo,
+        "email_otp": emailOtp,
+        "mobile_otp": mobileOtp,
+        "last_login_at": lastLoginAt,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+      };
 }

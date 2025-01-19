@@ -27,14 +27,18 @@ class OuModel {
       );
 
   factory OuModel.fromJson(Map<String, dynamic> json) => OuModel(
-    status: json["status"],
-    data: json["data"] == null ? [] : List<OuList>.from(json["data"]!.map((x) => OuList.fromJson(x))),
-  );
+        status: json["status"],
+        data: json["data"] == null
+            ? []
+            : List<OuList>.from(json["data"]!.map((x) => OuList.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
 }
 
 class OuList {
@@ -72,20 +76,20 @@ class OuList {
       );
 
   factory OuList.fromJson(Map<String, dynamic> json) => OuList(
-    image: json["image"],
-    colorCode: json["color_code"],
-    name: json["name"],
-    acronyms: json["acronyms"],
-    id: json["id"],
-    isActive: json["is_active"],
-  );
+        image: json["image"],
+        colorCode: json["color_code"],
+        name: json["name"],
+        acronyms: json["acronyms"],
+        id: json["id"],
+        isActive: json["is_active"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "image": image,
-    "color_code": colorCode,
-    "name": name,
-    "acronyms": acronyms,
-    "id": id,
-    "is_active": isActive,
-  };
+        "image": image,
+        "color_code": colorCode,
+        "name": name,
+        "acronyms": acronyms,
+        "id": id,
+        "is_active": isActive,
+      };
 }

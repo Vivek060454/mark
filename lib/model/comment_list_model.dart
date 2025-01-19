@@ -1,8 +1,10 @@
 import 'dart:convert';
 
-CommentListModel commentListModelFromJson(String str) => CommentListModel.fromJson(json.decode(str));
+CommentListModel commentListModelFromJson(String str) =>
+    CommentListModel.fromJson(json.decode(str));
 
-String commentListModelToJson(CommentListModel data) => json.encode(data.toJson());
+String commentListModelToJson(CommentListModel data) =>
+    json.encode(data.toJson());
 
 class CommentListModel {
   String? status;
@@ -22,15 +24,16 @@ class CommentListModel {
         data: data ?? this.data,
       );
 
-  factory CommentListModel.fromJson(Map<String, dynamic> json) => CommentListModel(
-    status: json["status"],
-    data: json["data"] == null ? null : Data.fromJson(json["data"]),
-  );
+  factory CommentListModel.fromJson(Map<String, dynamic> json) =>
+      CommentListModel(
+        status: json["status"],
+        data: json["data"] == null ? null : Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "data": data?.toJson(),
-  };
+        "status": status,
+        "data": data?.toJson(),
+      };
 }
 
 class Data {
@@ -96,36 +99,45 @@ class Data {
       );
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    currentPage: json["current_page"],
-    data: json["data"] == null ? [] : List<CommentListData>.from(json["data"]!.map((x) => CommentListData.fromJson(x))),
-    firstPageUrl: json["first_page_url"],
-    from: json["from"],
-    lastPage: json["last_page"],
-    lastPageUrl: json["last_page_url"],
-    links: json["links"] == null ? [] : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
-    nextPageUrl: json["next_page_url"],
-    path: json["path"],
-    perPage: json["per_page"],
-    prevPageUrl: json["prev_page_url"],
-    to: json["to"],
-    total: json["total"],
-  );
+        currentPage: json["current_page"],
+        data: json["data"] == null
+            ? []
+            : List<CommentListData>.from(
+                json["data"]!.map((x) => CommentListData.fromJson(x))),
+        firstPageUrl: json["first_page_url"],
+        from: json["from"],
+        lastPage: json["last_page"],
+        lastPageUrl: json["last_page_url"],
+        links: json["links"] == null
+            ? []
+            : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
+        nextPageUrl: json["next_page_url"],
+        path: json["path"],
+        perPage: json["per_page"],
+        prevPageUrl: json["prev_page_url"],
+        to: json["to"],
+        total: json["total"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "current_page": currentPage,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-    "first_page_url": firstPageUrl,
-    "from": from,
-    "last_page": lastPage,
-    "last_page_url": lastPageUrl,
-    "links": links == null ? [] : List<dynamic>.from(links!.map((x) => x.toJson())),
-    "next_page_url": nextPageUrl,
-    "path": path,
-    "per_page": perPage,
-    "prev_page_url": prevPageUrl,
-    "to": to,
-    "total": total,
-  };
+        "current_page": currentPage,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "first_page_url": firstPageUrl,
+        "from": from,
+        "last_page": lastPage,
+        "last_page_url": lastPageUrl,
+        "links": links == null
+            ? []
+            : List<dynamic>.from(links!.map((x) => x.toJson())),
+        "next_page_url": nextPageUrl,
+        "path": path,
+        "per_page": perPage,
+        "prev_page_url": prevPageUrl,
+        "to": to,
+        "total": total,
+      };
 }
 
 class CommentListData {
@@ -140,8 +152,8 @@ class CommentListData {
   dynamic creplyId;
   dynamic creplyName;
   dynamic deletedAt;
-  DateTime? createdAt;
-  DateTime? updatedAt;
+  String? createdAt;
+  String? updatedAt;
   String? name;
   int? commentRoleId;
   String? profileImage;
@@ -189,8 +201,8 @@ class CommentListData {
     dynamic creplyId,
     dynamic creplyName,
     dynamic deletedAt,
-    DateTime? createdAt,
-    DateTime? updatedAt,
+    String? createdAt,
+    String? updatedAt,
     String? name,
     int? commentRoleId,
     String? profileImage,
@@ -224,53 +236,54 @@ class CommentListData {
         isTranslated: isTranslated ?? this.isTranslated,
       );
 
-  factory CommentListData.fromJson(Map<String, dynamic> json) => CommentListData(
-    id: json["id"],
-    userId: json["user_id"],
-    text: json["text"],
-    parentId: json["parent_id"],
-    postId: json["post_id"],
-    likes: json["likes"],
-    isTccc: json["is_tccc"],
-    isActive: json["is_active"],
-    creplyId: json["creply_id"],
-    creplyName: json["creply_name"],
-    deletedAt: json["deleted_at"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    name: json["name"],
-    commentRoleId: json["comment_role_id"],
-    profileImage: json["profile_image"],
-    totalReplies: json["total_replies"],
-    isLikesByAuthUser: json["is_likes_by_auth_user"],
-    isCommentByAuthUser: json["is_comment_by_auth_user"],
-    translatedText: json["translated_text"], // Optional field in JSON
-    isTranslated: json["is_translated"],   // Optional field in JSON
-  );
+  factory CommentListData.fromJson(Map<String, dynamic> json) =>
+      CommentListData(
+        id: json["id"],
+        userId: json["user_id"],
+        text: json["text"],
+        parentId: json["parent_id"],
+        postId: json["post_id"],
+        likes: json["likes"],
+        isTccc: json["is_tccc"],
+        isActive: json["is_active"],
+        creplyId: json["creply_id"],
+        creplyName: json["creply_name"],
+        deletedAt: json["deleted_at"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+        name: json["name"],
+        commentRoleId: json["comment_role_id"],
+        profileImage: json["profile_image"],
+        totalReplies: json["total_replies"],
+        isLikesByAuthUser: json["is_likes_by_auth_user"],
+        isCommentByAuthUser: json["is_comment_by_auth_user"],
+        translatedText: json["translated_text"], // Optional field in JSON
+        isTranslated: json["is_translated"], // Optional field in JSON
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "user_id": userId,
-    "text": text,
-    "parent_id": parentId,
-    "post_id": postId,
-    "likes": likes,
-    "is_tccc": isTccc,
-    "is_active": isActive,
-    "creply_id": creplyId,
-    "creply_name": creplyName,
-    "deleted_at": deletedAt,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
-    "name": name,
-    "comment_role_id": commentRoleId,
-    "profile_image": profileImage,
-    "total_replies": totalReplies,
-    "is_likes_by_auth_user": isLikesByAuthUser,
-    "is_comment_by_auth_user": isCommentByAuthUser,
-    "translated_text": translatedText,
-    "is_translated": isTranslated,
-  };
+        "id": id,
+        "user_id": userId,
+        "text": text,
+        "parent_id": parentId,
+        "post_id": postId,
+        "likes": likes,
+        "is_tccc": isTccc,
+        "is_active": isActive,
+        "creply_id": creplyId,
+        "creply_name": creplyName,
+        "deleted_at": deletedAt,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+        "name": name,
+        "comment_role_id": commentRoleId,
+        "profile_image": profileImage,
+        "total_replies": totalReplies,
+        "is_likes_by_auth_user": isLikesByAuthUser,
+        "is_comment_by_auth_user": isCommentByAuthUser,
+        "translated_text": translatedText,
+        "is_translated": isTranslated,
+      };
 }
 
 class Link {
@@ -296,14 +309,14 @@ class Link {
       );
 
   factory Link.fromJson(Map<String, dynamic> json) => Link(
-    url: json["url"],
-    label: json["label"],
-    active: json["active"],
-  );
+        url: json["url"],
+        label: json["label"],
+        active: json["active"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "url": url,
-    "label": label,
-    "active": active,
-  };
+        "url": url,
+        "label": label,
+        "active": active,
+      };
 }
