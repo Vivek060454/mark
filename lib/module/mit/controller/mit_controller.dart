@@ -12,16 +12,19 @@ import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/channel_data_model.dart';
 import 'package:mark_app/model/outlet_model.dart';
+import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/service/mit_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:path_provider/path_provider.dart';
 
 class MitController extends GetxController {
   TextEditingController outletNameCon = TextEditingController();
-  RxList<RxList<Map<String, dynamic>>> argDataList = <RxList<Map<String, dynamic>>>[].obs;
+  RxList<RxList<Map<String, dynamic>>> argDataList =
+      <RxList<Map<String, dynamic>>>[].obs;
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
+  RxBool isConnectWithRlLoading = false.obs;
 
   clearCons() {
     imageSelected.value = '';
@@ -132,6 +135,71 @@ class MitController extends GetxController {
     }
   }
 
+  Future<void> connectWithRlController({
+    required int rlID,
+    required int userID,
+  }) async {
+    try {
+      isConnectWithRlLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isConnectWithRlLoading.value = true;
+      } else {
+        final response =
+            await MitService.connectWithRl(rlID: rlID, userID: userID);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("connectWithRlController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+            isConnectWithRlLoading.value = true;
+            Get.to(const CongratulationsScreen());
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+            isConnectWithRlLoading.value = true;
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isConnectWithRlLoading.value = true;
+
+      log("writeCommentController e:- $e st:- $st");
+    } finally {
+      isConnectWithRlLoading.value = true;
+    }
+  }
+
   Future<void> fetchLocalChannelData() async {
     try {
       final jsonData = await DatabaseHelper.instance.fetchJsonData();
@@ -206,7 +274,8 @@ class MitController extends GetxController {
       isSubmitLoading.value = false;
       clearCons();
     } else {
-      var filteredData = outlets.where((element) => element.isSynced == false).toList();
+      var filteredData =
+          outlets.where((element) => element.isSynced == false).toList();
       if (filteredData.isNotEmpty) {
         for (var a in filteredData) {
           File? compressed1File = await testCompressAndGetFile(File(a.ml1Img),

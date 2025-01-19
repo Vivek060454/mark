@@ -34,6 +34,7 @@ class AppConfig {
 
   static const String connectTypeUrl = "api/connect_hub_types";
   static const String connectHubUrl = "api/connect_hubs";
+  static const String connectWithRlUrl = "api/connect_with_rl";
 
 
 

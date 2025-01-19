@@ -14,7 +14,7 @@ class CongratulationsScreen extends StatefulWidget {
 class _CongratulationsScreenState extends State<CongratulationsScreen> {
   @override
   void initState() {
-    Future.delayed(Duration(seconds: 2),() => Get.to(SummaryScreen()),);
+    Future.delayed(const Duration(seconds: 5),() => Get.to(const SummaryScreen()),);
     super.initState();
   }
   @override
@@ -97,7 +97,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  CenteredText(),
+                  const CenteredText(),
                   const SizedBox(height: 40),
                   const AppText(
                     text: "Meet your teammates.",
@@ -163,7 +163,7 @@ class _TeammateTile extends StatelessWidget {
                 color: Colors.white, fontWeight: FontWeight.bold),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: 8,
         ),
         Text(name),
@@ -195,7 +195,7 @@ class CenteredText extends StatelessWidget {
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            AppText(
+            const AppText(
               text: "You've successfully joined the ",
               fontSize: 18,
             ),
@@ -224,7 +224,7 @@ class CenteredText extends StatelessWidget {
                 ),
               ),
             ),
-            AppText(
+            const AppText(
               text: ' Team.',
               fontSize: 18,
             ),

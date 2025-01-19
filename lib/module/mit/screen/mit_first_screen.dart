@@ -83,7 +83,7 @@ class MitFirstScreen extends StatelessWidget {
                   GestureDetector(
                     onTap: () async {
                       if (await _requestCameraPermission(context)) {
-                        Get.toNamed(Routes.qrScannerScreen);
+                        Get.to(QRScannerScreen());
                       }
                     },
                     child: SizedBox(
@@ -122,23 +122,24 @@ class MitFirstScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   GestureDetector(
-                    onTap: () async {
-                      final XFile? image = await _picker.pickImage(
-                        source: ImageSource.gallery,
-                      );
-                      if (image != null) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Image Selected'),
-                          ),
-                        );
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('No Image Selected'),
-                          ),
-                        );
-                      }
+                    onTap: ()
+                    async {
+                      // final XFile? image = await _picker.pickImage(
+                      //   source: ImageSource.gallery,
+                      // );
+                      // if (image != null) {
+                      //   ScaffoldMessenger.of(context).showSnackBar(
+                      //     const SnackBar(
+                      //       content: Text('Image Selected'),
+                      //     ),
+                      //   );
+                      // } else {
+                      //   ScaffoldMessenger.of(context).showSnackBar(
+                      //     const SnackBar(
+                      //       content: Text('No Image Selected'),
+                      //     ),
+                      //   );
+                      // }
                     },
                     child: SizedBox(
                       height: MediaQuery.sizeOf(context).height / 4,
