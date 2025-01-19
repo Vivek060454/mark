@@ -157,6 +157,8 @@ class MitService {
   static Future<http.Response> teamMemberService({
     required String rlId,
   }) async {
+    log('endpoint teamMemberService called');
+
     try {
       var body = {
         "rl_id": rlId,
@@ -164,6 +166,8 @@ class MitService {
 
       final response =
           await _networkAPICall.post(AppConfig.teamMembersUrl, body: body);
+      log("teamMemberService response :- ${response.body}");
+
       return response;
     } catch (e, st) {
       log("teamMemberService error :- $e $st");

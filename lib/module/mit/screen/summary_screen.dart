@@ -568,7 +568,7 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ? SummaryScreen()
+                              ? CongratulationsScreen()
 
                               ///TODO remove hardcoded logic
                               // showAlernatescreen
