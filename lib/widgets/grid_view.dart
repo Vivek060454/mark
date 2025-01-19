@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 /// A generic `StatelessWidget` that provides a grid view layout
 /// for displaying items of any type `T`.
@@ -52,20 +53,19 @@ class CustomGridView<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final totalItemCount = itemCount ?? listOfData!.length + (fetchMore ? 1 : 0);
 
-    return GridView.builder(
+    return MasonryGridView.builder(
       controller: controller,
       shrinkWrap: true,
       physics: const ScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount ?? 2,
-        crossAxisSpacing: crossAxisSpacing ?? 2.0,
-        mainAxisSpacing: mainAxisSpacing ?? 10.0,
-        mainAxisExtent: mainAxisExtent ?? 280,
-      ),
+            gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+            ),
       itemCount: totalItemCount,
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+
       itemBuilder: (context, index) {
         if (fetchMore && index == listOfData!.length) {
-          // Display the loader if it's the last item and `fetchMore` is true
           return loader ?? const Center(child: CircularProgressIndicator());
         }
         if (index < listOfData!.length) {
@@ -73,7 +73,7 @@ class CustomGridView<T> extends StatelessWidget {
         }
         return const SizedBox.shrink();
       },
-      padding: const EdgeInsets.all(10.0),
+      // padding: const EdgeInsets.all(10.0),
     );
   }
 }

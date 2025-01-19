@@ -105,6 +105,7 @@ class HomeController extends GetxController {
           var newComments = postData.PostModel.fromJson(json).postData;
 
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+
             postModel.update((model) {
 
               model?.postData?.data?.addAll(newComments.data!);

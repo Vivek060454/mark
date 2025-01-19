@@ -45,7 +45,7 @@ class GalleryModel {
 
 class Data {
   int? currentPage;
-  List<Datum>? data;
+  List<GalleryList>? data;
   String? firstPageUrl;
   int? from;
   int? lastPage;
@@ -76,7 +76,7 @@ class Data {
 
   Data copyWith({
     int? currentPage,
-    List<Datum>? data,
+    List<GalleryList>? data,
     String? firstPageUrl,
     int? from,
     int? lastPage,
@@ -107,7 +107,7 @@ class Data {
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     currentPage: json["current_page"],
-    data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+    data: json["data"] == null ? [] : List<GalleryList>.from(json["data"]!.map((x) => GalleryList.fromJson(x))),
     firstPageUrl: json["first_page_url"],
     from: json["from"],
     lastPage: json["last_page"],
@@ -138,7 +138,7 @@ class Data {
   };
 }
 
-class Datum {
+class GalleryList {
   String? postUserName;
   String? postUserProfileImage;
   int? id;
@@ -161,7 +161,7 @@ class Datum {
   List<Comment>? comment;
   List<Like>? like;
 
-  Datum({
+  GalleryList({
     this.postUserName,
     this.postUserProfileImage,
     this.id,
@@ -185,7 +185,7 @@ class Datum {
     this.like,
   });
 
-  Datum copyWith({
+  GalleryList copyWith({
     String? postUserName,
     String? postUserProfileImage,
     int? id,
@@ -208,7 +208,7 @@ class Datum {
     List<Comment>? comment,
     List<Like>? like,
   }) =>
-      Datum(
+      GalleryList(
         postUserName: postUserName ?? this.postUserName,
         postUserProfileImage: postUserProfileImage ?? this.postUserProfileImage,
         id: id ?? this.id,
@@ -232,7 +232,7 @@ class Datum {
         like: like ?? this.like,
       );
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory GalleryList.fromJson(Map<String, dynamic> json) => GalleryList(
     postUserName: json["post_user_name"],
     postUserProfileImage: json["post_user_profile_image"],
     id: json["id"],

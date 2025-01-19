@@ -10,7 +10,8 @@ class ExecutionsService {
   ExecutionsService();
 
   /// get gallery data
-  static Future<http.Response> getGalleryService(int ou,int hashtag,String query) async {
+  static Future<http.Response> getGalleryService(
+      {int? ou, int? hashtag, String? query, int page = 1}) async {
     try {
       var body = <String, dynamic>{};
 
@@ -22,7 +23,7 @@ class ExecutionsService {
         body["hashtag_id"] = hashtag.toString();
       }
 
-      if (query.isNotEmpty) {
+      if (query!.isNotEmpty) {
         body["search"] = query;
       }
 
@@ -30,7 +31,7 @@ class ExecutionsService {
       log('$body');
       final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
-      final response = await _networkAPICall.post(AppConfig.getGalleryDataUrl, header: headers,body: body);
+      final response = await _networkAPICall.post('${AppConfig.getGalleryDataUrl}?page=$page', header: headers,body: body);
       log("getGalleryService response :- $response ");
 
       return response;
@@ -39,6 +40,11 @@ class ExecutionsService {
       rethrow;
     }
   }
+
+
+
+
+
 
   static Future<http.Response> getHashTagService(int ou) async {
     try {
