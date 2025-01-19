@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/route_manager.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
@@ -11,11 +13,22 @@ import '../../../helper/shared_preference.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/navigation/navigation.dart';
 
-class MitFirstScreen extends StatelessWidget {
+class MitFirstScreen extends StatefulWidget {
   MitFirstScreen({super.key});
 
-  final ImagePicker _picker = ImagePicker();
+  @override
+  State<MitFirstScreen> createState() => _MitFirstScreenState();
+}
 
+class _MitFirstScreenState extends State<MitFirstScreen> {
+  final ImagePicker _picker = ImagePicker();
+  final MitController mitController =Get.put(MitController());
+@override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    mitController.getRole();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

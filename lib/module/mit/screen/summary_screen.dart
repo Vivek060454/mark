@@ -12,10 +12,22 @@ import '../../../helper/shared_preference.dart';
 import '../../../utils/navigation/navigation.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
 
-class SummaryScreen extends StatelessWidget {
-  SummaryScreen({super.key});
+class SummaryScreen extends StatefulWidget {
+  const SummaryScreen({super.key});
 
+  @override
+  State<SummaryScreen> createState() => _SummaryScreenState();
+}
+
+class _SummaryScreenState extends State<SummaryScreen> {
   final MitController mitController = Get.put(MitController());
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    mitController.getRole();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -289,10 +301,10 @@ class SummaryScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavigationScreen(
-        initialTabIndex: 2,
-        showAlternateScreen: mitController.roleId.value,
-      ),
+      // bottomNavigationBar: BottomNavigationScreen(
+      //   initialTabIndex: 2,
+      //   showAlternateScreen: mitController.roleId.value,
+      // ),
     );
   }
 }

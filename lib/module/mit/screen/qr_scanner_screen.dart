@@ -28,7 +28,6 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           for (final barcode in barcodes) {
             if (barcode.rawValue != null) {
               final String code = barcode.rawValue!;
-              Navigator.pop(context); // Close scanner screen
               mitController.connectWithRlController(
                   rlID: AppSharedPreference.getRoleId ?? -1,
                   userID: AppSharedPreference.getUserId ?? -1);

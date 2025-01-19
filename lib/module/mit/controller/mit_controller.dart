@@ -435,5 +435,6 @@ class MitController extends GetxController {
     // TODO: implement onInit
     super.onInit();
     getExternalPath();
+    getRole();
   }
 }

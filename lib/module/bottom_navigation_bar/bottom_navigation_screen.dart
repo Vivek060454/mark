@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -9,6 +11,7 @@ import 'package:mark_app/module/executions/controller/executions_controller.dart
 import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
@@ -25,8 +28,8 @@ class BottomNavigationScreen extends StatefulWidget {
   final int initialTabIndex;
   final bool showAlternateScreen;
 
-  const BottomNavigationScreen({super.key, this.initialTabIndex = 0,this.showAlternateScreen=false});
-
+  const BottomNavigationScreen(
+      {super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
@@ -37,15 +40,24 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final ProfileController _profileController = Get.put(ProfileController());
   final ExecutionsController _executionsController =
       Get.put(ExecutionsController());
-  final ExecutionsController executionsController = Get.put(ExecutionsController());
+  final ExecutionsController executionsController =
+      Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
+  final MitController mitController = Get.put(MitController());
+  bool showAlernatescreen = false;
 
   @override
   void initState() {
     super.initState();
-    bottomNavController.pageController =
-        PageController(initialPage: 1);
+    bottomNavController.pageController = PageController(initialPage: 1);
+    mitController.getRole();
+
+    showAlernatescreen = mitController.roleId.value;
+    log('show alternate screen getRole  ${showAlernatescreen}');
+    log('getRole ${showAlernatescreen}');
+
   }
+
   Color _getColorForTab(int index) {
     switch (index) {
       case 0:
@@ -62,6 +74,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
         return AppColors.white;
     }
   }
+
   @override
   Widget build(BuildContext context) {
     bottomNavController.isKeyboardOpen.value =
@@ -112,7 +125,9 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ?  widget.showAlternateScreen? SummaryScreen(): MitFirstScreen()
+                              ? showAlernatescreen
+                                  ? SummaryScreen()
+                                  : MitFirstScreen()
                               : selectedTab.value == 3
                                   ? const ExecutionsScreen()
                                   : const ConnectHubScreen(),
@@ -135,11 +150,14 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                 child: Column(
                                   children: [
                                     Container(
-                                      height:3.dp,
+                                      height: 3.dp,
                                       decoration: BoxDecoration(
-                                          color:index == selectedTab.value? _getColorForTab(index):AppColors.white,
-                                          borderRadius: const BorderRadius.only(bottomRight: Radius.circular(8),bottomLeft: Radius.circular(8))
-                                      ),
+                                          color: index == selectedTab.value
+                                              ? _getColorForTab(index)
+                                              : AppColors.white,
+                                          borderRadius: const BorderRadius.only(
+                                              bottomRight: Radius.circular(8),
+                                              bottomLeft: Radius.circular(8))),
                                     ),
                                     Container(
                                       height: 60.dp,
@@ -175,32 +193,28 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                           selectedTab.value = index;
                                         },
                                         child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.end,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.center,
                                           children: [
-
-
                                             IconWidget(
                                               image: bottomNavController
                                                   .bottomImage[index],
                                               // height: 11.dp,
                                             ),
-
                                             SizedBox(height: 5.dp),
                                             AppText(
                                               text: bottomNavController
                                                   .bottomTabName[index],
-                                              fontSize:   selectedTab.value == index
-                                                  ? 12.dp
-                                                  : 10.dp,
+                                              fontSize:
+                                                  selectedTab.value == index
+                                                      ? 12.dp
+                                                      : 10.dp,
                                               maxLines: 1,
                                               decoration: TextDecoration.none,
                                               overflow: TextOverflow.ellipsis,
-                                              color:
-                                              AppColors.bottomTextColor
-
-                                            ,
+                                              color: AppColors.bottomTextColor,
                                             ),
                                             const SizedBox(height: 3),
                                           ],

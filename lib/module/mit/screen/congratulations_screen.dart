@@ -14,7 +14,7 @@ class CongratulationsScreen extends StatefulWidget {
 class _CongratulationsScreenState extends State<CongratulationsScreen> {
   @override
   void initState() {
-    Future.delayed(const Duration(seconds: 5),() => Get.to( SummaryScreen()),);
+    Future.delayed(const Duration(seconds: 5),() => Get.offAll( const SummaryScreen()),);
     super.initState();
   }
   @override

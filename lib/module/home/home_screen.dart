@@ -28,6 +28,7 @@ import '../../widgets/network_cache_image_widget.dart';
 import '../../widgets/post_coursel.dart';
 import '../../widgets/tag_line_loader.dart';
 import '../bottom_navigation_bar/bottom_navigation_screen.dart';
+import '../mit/controller/mit_controller.dart';
 import 'controller/home_controller.dart';
 import 'widget/center_home_animated.dart';
 import 'package:shimmer/shimmer.dart';
@@ -45,10 +46,12 @@ class _HomeScreenState extends State<HomeScreen>
   final ScrollController _scrollController = ScrollController();
   final GlobalKey appBarKey = GlobalKey();
   OverlayEntry? _overlayEntry;
+  final MitController mitController = Get.put(MitController());
 
   @override
   void initState() {
     super.initState();
+    mitController.getRole();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =
@@ -118,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
-     if (_overlayEntry != null) {
+    if (_overlayEntry != null) {
       _overlayEntry?.remove();
       _overlayEntry = null;
     }
@@ -191,44 +194,47 @@ class _HomeScreenState extends State<HomeScreen>
                   width: 24.dp,
                 ),
               )
-            :(AppSharedPreference.getOuShortName==null||AppSharedPreference.getOuShortName=="")?Container(): Container(
-                margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.markColor),
-                    borderRadius: BorderRadius.circular(6)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Center(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(130.dp),
-                        child: Image.file(
-                          File(AppSharedPreference.getOfflineOuImage ?? ''),
-                          height: 32.dp,
-                          width: 32.dp,
-
-                          errorBuilder: (context, error, stackTrace) =>
-                              squareNetworkCacheImgWidget(
-                                imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+            : (AppSharedPreference.getOuShortName == null ||
+                    AppSharedPreference.getOuShortName == "")
+                ? Container()
+                : Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.markColor),
+                        borderRadius: BorderRadius.circular(6)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Center(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(130.dp),
+                            child: Image.file(
+                              File(AppSharedPreference.getOfflineOuImage ?? ''),
+                              height: 32.dp,
+                              width: 32.dp,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  squareNetworkCacheImgWidget(
+                                imageUrl:
+                                    AppSharedPreference.getOnlineOuImage ?? '',
                                 height: 32.dp,
                                 width: 32.dp,
                               ),
+                            ),
+                          ),
                         ),
-                      ),
+                        SizedBox(
+                          width: 6.dp,
+                        ),
+                        AppText(
+                          text: AppSharedPreference.getOuShortName ?? '',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12.dp,
+                          color: AppColors.black,
+                        )
+                      ],
                     ),
-                    SizedBox(
-                      width: 6.dp,
-                    ),
-                    AppText(
-                      text: AppSharedPreference.getOuShortName??'',
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12.dp,
-                      color: AppColors.black,
-                    )
-                  ],
-                ),
-              ),
+                  ),
       ),
       body: Stack(
         children: [
