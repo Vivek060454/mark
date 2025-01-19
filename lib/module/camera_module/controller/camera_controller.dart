@@ -157,7 +157,7 @@ class CameraControllerX extends GetxController {
       final previewSize = cameraController.value.previewSize;
       objectModel = await PytorchLite.loadObjectDetectionModel(
         pathObjectDetectionModel,
-        12, // length of assets/labels.txt
+        80, // length of assets/labels.txt
         previewSize?.width.toInt() ?? 640,
         previewSize?.height.toInt() ?? 640,
         labelPath: pathObjectDetectionTxt,
@@ -228,10 +228,18 @@ class CameraControllerX extends GetxController {
           minimumScore: 0.3,
           iOUThreshold: 0.3,
         );
+        Set<int> validIndices = {0, 13, 39, 40, 41, 56, 60, 67, 68, 69, 70, 72};
+        detectedObjects?.value.clear();
 
         // Stop the stopwatch
         // stopwatch.stop();
-        detectedObjects?.value = data;
+        data.forEach((element) {
+          if (validIndices.contains(element.classIndex)) {
+            detectedObjects?.value.add(element);
+          }
+        });
+
+        detectedObjects?.value = detectedObjects?.value.toSet().toList() ?? [];
         update(detectedObjects);
         boundingBoxes2(detectedObjects ?? []);
       }
