@@ -78,49 +78,6 @@ class _MenuOptionState extends State<MenuOption> {
                     },
                     child: IconWidget(image: IconsAsset.profile,height: 32.dp,width: 32.dp,)))
 
-            // Positioned(
-            //   top: position.dy + renderBox.size.height,
-            //   right: 16, // Adjust the right padding if necessary
-            //   child: Column(
-            //     children: [
-            //       MyRippleEffectWidget(
-            //         onTap: () async {
-            //           await FlutterCrispChat.openCrispChat(config: config);
-            //           _removeOverlay();
-            //         },
-            //         child: IconWidget(
-            //           image: IconsAsset.chat,
-            //           height: 32,
-            //           width: 32,
-            //         ),
-            //       ),
-            //       const SizedBox(height: 16),
-            //       MyRippleEffectWidget(
-            //         onTap: () {
-            //           debugPrint("Notification tapped");
-            //           _removeOverlay();
-            //         },
-            //         child: IconWidget(
-            //           image: IconsAsset.notification,
-            //           height: 32,
-            //           width: 32,
-            //         ),
-            //       ),
-            //       const SizedBox(height: 16),
-            //       MyRippleEffectWidget(
-            //         onTap: () {
-            //           Get.toNamed(Routes.profile);
-            //           _removeOverlay();
-            //         },
-            //         child: IconWidget(
-            //           image: IconsAsset.profile,
-            //           height: 32,
-            //           width: 32,
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
           ],
         );
       },

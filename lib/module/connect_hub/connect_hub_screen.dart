@@ -29,7 +29,6 @@ class ConnectHubScreen extends StatefulWidget {
 class _ConnectHubScreenState extends State<ConnectHubScreen>
     with SingleTickerProviderStateMixin {
   final GlobalKey appBarKey = GlobalKey();
-  OverlayEntry? _overlayEntry;
   final ConnectHubController connectHubController = Get.put(ConnectHubController());
 
   @override
@@ -56,46 +55,9 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
     );
   }
 
-  void _toggleMenu() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    } else {
-      _showOverlayMenu();
-    }
-  }
 
-  void _showOverlayMenu() {
-    if (appBarKey.currentContext == null) {
-      debugPrint("AppBar key context is null. Cannot show overlay menu.");
-      return;
-    }
 
-    RenderBox renderBox =
-    appBarKey.currentContext!.findRenderObject() as RenderBox;
-    Offset position = renderBox.localToGlobal(Offset.zero);
 
-    _overlayEntry = OverlayEntry(
-      builder: (context) {
-        return Positioned(
-          top: position.dy + 50,
-          right: 15,
-          child: const MenuOption(),
-        );
-      },
-    );
-
-    Overlay.of(context).insert(_overlayEntry!);
-  }
-
-  @override
-  void dispose() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    }
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {

@@ -9,8 +9,7 @@
 
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>your usage description here</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>your usage description here</string>
+
 	<string>KO MARK</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
@@ -34,6 +33,10 @@
 	<string>LaunchScreen</string>
 	<key>NSPhotoLibraryUsageDescription</key>
     <string>We need access to your photo library to pick images.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>We need access to recognize your voice for search functionality.</string>
+   <key>NSMicrophoneUsageDescription</key>
+   <string>We need access to your microphone for voice search.</string>
 
     <key>NSCameraUsageDescription</key>
     <string>We need access to your camera to take photos.</string>

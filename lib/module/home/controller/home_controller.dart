@@ -113,11 +113,16 @@ class HomeController extends GetxController {
             if (newComments.nextPageUrl == null ||
                 newComments.currentPage == newComments.lastPage) {
               postHasMoreData.value = false;
-              AppSnackBar.showSnackBar(
-                title: 'No more data available',
-                backgroundColor: AppColors.red,
-                message: 'You have reached the last page.',
-              );
+              if( ((newComments.total ?? 0) < 10)){
+              }else{
+                AppSnackBar.showSnackBar(
+                  title: 'No more data available',
+                  backgroundColor: AppColors.red,
+                  message: 'You have reached the last page.',
+                );
+              }
+
+
             } else {
               postCurrentPage.value = newComments.currentPage! + 1;
             }
@@ -168,188 +173,6 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> getCommentController({
-    required int postId,
-    required int page,
-  }) async {
-    try {
-      isCommentLoading.value = true;
-
-      if (page == 1) {
-        // Reset the comment list and pagination state
-        commentListModel.value = data.CommentListModel(
-          data: data.Data(data: <data.CommentListData>[]),
-        );
-        commentHasMoreData.value = true;
-      }
-
-      // Check internet connection
-      if (!await CheckInternetConnection().internetAvailable()) {
-        AppSnackBar.noInterNetSnackBar();
-        isCommentLoading.value = false;
-        return;
-      }
-
-      // Handle no more data case
-      if (!commentHasMoreData.value) {
-        AppSnackBar.showSnackBar(
-          title: 'No more comments available',
-          backgroundColor: AppColors.red,
-          message: 'You have reached the last page.',
-        );
-        isCommentLoading.value = false;
-        return;
-      }
-
-      // Fetch comments from API
-      final response = await HomeService.getCommentList(postId: postId, page: page);
-
-      if (response.statusCode == 200) {
-        final json = jsonDecode(utf8.decode(response.bodyBytes));
-
-        if (json['status'] == 'success') {
-          var newComments = data.CommentListModel.fromJson(json).data;
-
-          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
-            commentListModel.update((model) {
-              model?.data?.data?.addAll(newComments.data!);
-            });
-
-            // Update pagination state
-            if (newComments.nextPageUrl == null ||
-                newComments.currentPage == newComments.lastPage) {
-              commentHasMoreData.value = false;
-              AppSnackBar.showSnackBar(
-                title: 'No more comments available',
-                backgroundColor: AppColors.red,
-                message: 'You have reached the last page.',
-              );
-            } else {
-              commentCurrentPage.value = newComments.currentPage! + 1;
-            }
-          } else {
-            commentHasMoreData.value = false;
-            AppSnackBar.showSnackBar(
-              title: 'No comments found',
-              backgroundColor: AppColors.red,
-              message: 'There are no comments for this post.',
-            );
-          }
-        } else {
-          AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
-            message: json["message"],
-          );
-        }
-      } else {
-        AppSnackBar.showSnackBar(
-          title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
-          message: response.body,
-        );
-      }
-    } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: 'Error',
-        message: e.toString(),
-        backgroundColor: AppColors.red,
-      );
-    } finally {
-      isCommentLoading.value = false;
-    }
-  }
-
-
-
-
-  Future<void> getPostLikeListController({
-    required int postId,
-    required int page,
-  }) async {
-    try {
-      isPostLikeLoading.value = true;
-
-      if (page == 1) {
-        postLikeListModel.value = likeData.PostLikeListModel(
-          data: likeData.LikeData(data: <likeData.PostLikeList>[]),
-        );
-        isPostLikeHasMoreData.value = true;
-      }
-      if (!await CheckInternetConnection().internetAvailable()) {
-        AppSnackBar.noInterNetSnackBar();
-        isPostLikeHasMoreData.value = false;
-        return;
-      }
-
-      if (!isPostLikeHasMoreData.value) {
-        AppSnackBar.showSnackBar(
-          title: 'No more like available',
-          backgroundColor: AppColors.red,
-          message: 'You have reached the last page.',
-        );
-        isPostLikeLoading.value = false;
-        return;
-      }
-
-      final response = await HomeService.getLikeList(postId: postId);
-
-      if (response.statusCode == 200) {
-        final json = jsonDecode(utf8.decode(response.bodyBytes));
-
-        if (json['status'] == 'success') {
-          var newComments = likeData.PostLikeListModel.fromJson(json).data;
-
-          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
-            postLikeListModel.update((model) {
-              model?.data?.data?.addAll(newComments.data!);
-            });
-
-            if (newComments.nextPageUrl == null ||
-                newComments.currentPage == newComments.lastPage) {
-              isPostLikeHasMoreData.value = false;
-              AppSnackBar.showSnackBar(
-                title: 'No more like available',
-                backgroundColor: AppColors.red,
-                message: 'You have reached the last page.',
-              );
-            } else {
-              likeCurrentPage.value = newComments.currentPage! + 1;
-            }
-          } else {
-            isPostLikeHasMoreData.value = false;
-            AppSnackBar.showSnackBar(
-              title: 'No loke found',
-              backgroundColor: AppColors.red,
-              message: 'There are no like for this post.',
-            );
-          }
-        } else {
-          AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
-            message: json["message"],
-          );
-        }
-      } else {
-        AppSnackBar.showSnackBar(
-          title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
-          message: response.body,
-        );
-      }
-    } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: 'Error',
-        message: e.toString(),
-        backgroundColor: AppColors.red,
-      );
-      isPostLikeLoading.value = false;
-      log("getPostListController e:- $e st:- $st");
-    } finally {
-      isPostLikeLoading.value = false;
-    }
-  }
 
 
   Future<void> getScoreCardController() async {
@@ -537,6 +360,195 @@ class HomeController extends GetxController {
 
     }
   }
+  Future<void> getCommentController({
+    required int postId,
+    required int page,
+  }) async {
+    try {
+      isCommentLoading.value = true;
+
+      if (page == 1) {
+        // Reset the comment list and pagination state
+        commentListModel.value = data.CommentListModel(
+          data: data.Data(data: <data.CommentListData>[]),
+        );
+        commentHasMoreData.value = true;
+      }
+
+      // Check internet connection
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isCommentLoading.value = false;
+        return;
+      }
+
+      // Handle no more data case
+      if (!commentHasMoreData.value) {
+        AppSnackBar.showSnackBar(
+          title: 'No more comments available',
+          backgroundColor: AppColors.red,
+          message: 'You have reached the last page.',
+        );
+        isCommentLoading.value = false;
+        return;
+      }
+
+      // Fetch comments from API
+      final response = await HomeService.getCommentList(postId: postId, page: page);
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+
+        if (json['status'] == 'success') {
+          var newComments = data.CommentListModel.fromJson(json).data;
+
+          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+            commentListModel.update((model) {
+              model?.data?.data?.addAll(newComments.data!);
+            });
+
+            // Update pagination state
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
+              commentHasMoreData.value = false;
+              if( ((newComments.total ?? 0) < 10)){
+              }else{
+                AppSnackBar.showSnackBar(
+                  title: 'No more comments available',
+                  backgroundColor: AppColors.red,
+                  message: 'You have reached the last page.',
+                );}
+            } else {
+              commentCurrentPage.value = newComments.currentPage! + 1;
+            }
+          } else {
+            commentHasMoreData.value = false;
+            AppSnackBar.showSnackBar(
+              title: 'No comments found',
+              backgroundColor: AppColors.red,
+              message: 'There are no comments for this post.',
+            );
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        }
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+    } finally {
+      isCommentLoading.value = false;
+    }
+  }
+
+
+
+
+  Future<void> getPostLikeListController({
+    required int postId,
+    required int page,
+  }) async {
+    try {
+      isPostLikeLoading.value = true;
+
+      if (page == 1) {
+        postLikeListModel.value = likeData.PostLikeListModel(
+          data: likeData.LikeData(data: <likeData.PostLikeList>[]),
+        );
+        isPostLikeHasMoreData.value = true;
+      }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isPostLikeHasMoreData.value = false;
+        return;
+      }
+
+      if (!isPostLikeHasMoreData.value) {
+        AppSnackBar.showSnackBar(
+          title: 'No more like available',
+          backgroundColor: AppColors.red,
+          message: 'You have reached the last page.',
+        );
+        isPostLikeLoading.value = false;
+        return;
+      }
+
+      final response = await HomeService.getLikeList(postId: postId);
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+
+        if (json['status'] == 'success') {
+          var newComments = likeData.PostLikeListModel.fromJson(json).data;
+
+          if (newComments?.data != null && newComments!.data!.isNotEmpty) {
+            postLikeListModel.update((model) {
+              model?.data?.data?.addAll(newComments.data!);
+            });
+
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
+              isPostLikeHasMoreData.value = false;
+
+              if( ((newComments.total ?? 0) < 10)){
+              }else{
+                AppSnackBar.showSnackBar(
+                  title: 'No more like available',
+                  backgroundColor: AppColors.red,
+                  message: 'You have reached the last page.',
+                );
+              }
+
+            } else {
+              likeCurrentPage.value = newComments.currentPage! + 1;
+            }
+          } else {
+            isPostLikeHasMoreData.value = false;
+            AppSnackBar.showSnackBar(
+              title: 'No loke found',
+              backgroundColor: AppColors.red,
+              message: 'There are no like for this post.',
+            );
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        }
+      } else {
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          backgroundColor: AppColors.red,
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isPostLikeLoading.value = false;
+      log("getPostListController e:- $e st:- $st");
+    } finally {
+      isPostLikeLoading.value = false;
+    }
+  }
 
   Future<void> likePostController({
     required int postId,
@@ -694,9 +706,6 @@ class HomeController extends GetxController {
       log("likeCommentController e:- $e st:- $st");
     } finally {}
   }
-
-
-
 
 
   Future<void> disLikeCommentController({
