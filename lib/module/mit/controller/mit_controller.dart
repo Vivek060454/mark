@@ -7,11 +7,14 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
+import 'package:mark_app/model/channel_milestones_model.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/channel_data_model.dart';
+import 'package:mark_app/model/order_history_model.dart';
 import 'package:mark_app/model/outlet_model.dart';
+import 'package:mark_app/model/team_member_model.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/service/mit_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -419,6 +422,229 @@ class MitController extends GetxController {
     } finally {
       clearCons();
       isSubmitLoading.value = false;
+    }
+  }
+
+  Rx<OrderHistoryModel> orderHistoryModel = OrderHistoryModel().obs;
+
+  Future<void> getOrdersHistoryService({bool? loading}) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChannelLoading.value = false;
+        errorInApiCall.value = true;
+        fetchLocalChannelData();
+      } else {
+        final response = await MitService.getOrdersHistoryService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getChannelDataApi json:--> $json");
+          if (json['status'] == 'success') {
+            orderHistoryModel.value = OrderHistoryModel.fromJson(json);
+            errorInApiCall.value = false;
+            isChannelLoading.value = false;
+
+            // TODO: LOCAL DB
+            // await DatabaseHelper.instance.insertJsonData(json);
+          } else {
+            errorInApiCall.value = true;
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          errorInApiCall.value = true;
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          errorInApiCall.value = true;
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {}
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isChannelLoading.value = false;
+
+      log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
+    }
+  }
+
+  Rx<TeamMemberModel> teamMemberModel = TeamMemberModel().obs;
+
+  Future<void> teamMemberService({
+    bool? loading,
+    required int rlID,
+  }) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChannelLoading.value = false;
+        errorInApiCall.value = true;
+        fetchLocalChannelData();
+      } else {
+        final response =
+            await MitService.teamMemberService(rlId: rlID.toString());
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getChannelDataApi json:--> $json");
+          if (json['status'] == 'success') {
+            teamMemberModel.value = TeamMemberModel.fromJson(json);
+            errorInApiCall.value = false;
+            isChannelLoading.value = false;
+
+            // await DatabaseHelper.instance.insertJsonData(json);
+          } else {
+            errorInApiCall.value = true;
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          errorInApiCall.value = true;
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          errorInApiCall.value = true;
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {}
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isChannelLoading.value = false;
+
+      log("getOrdersHistoryService e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
+    }
+  }
+
+  Rx<ChannelMilestonesModel> channelMilestonesModel =
+      ChannelMilestonesModel().obs;
+
+  Future<void> getMilestonesByChannelService({
+    bool? loading,
+    required int rlID,
+  }) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChannelLoading.value = false;
+        errorInApiCall.value = true;
+      } else {
+        final response = await MitService.getMilestonesByChannelService(
+            rlId: rlID.toString());
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getChannelDataApi json:--> $json");
+          if (json['status'] == 'success') {
+            channelMilestonesModel.value =
+                ChannelMilestonesModel.fromJson(json);
+            errorInApiCall.value = false;
+            isChannelLoading.value = false;
+
+            // await DatabaseHelper.instance.insertJsonData(json);
+          } else {
+            errorInApiCall.value = true;
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          errorInApiCall.value = true;
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          errorInApiCall.value = true;
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {}
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isChannelLoading.value = false;
+
+      log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
     }
   }
 
