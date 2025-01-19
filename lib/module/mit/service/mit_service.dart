@@ -145,6 +145,8 @@ class MitService {
 
       final response = await _networkAPICall.get(AppConfig.getOrdersHistoryUrl,
           header: headers);
+      log("getOrdersHistoryService response :- ${response.body}");
+
       return response;
     } catch (e, st) {
       log("getChannelDataService error :- $e $st");

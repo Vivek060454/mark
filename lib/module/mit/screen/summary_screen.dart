@@ -6,6 +6,7 @@ import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../helper/shared_preference.dart';
@@ -44,6 +45,18 @@ class SummaryScreen extends StatefulWidget {
 
 class _SummaryScreenState extends State<SummaryScreen> {
   final MitController mitController = Get.put(MitController());
+
+  final MitController mitControllerView =Get.find();
+  apiCall() async {
+    await mitController.getOrdersHistoryService();
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,176 +122,185 @@ class _SummaryScreenState extends State<SummaryScreen> {
           ],
         ),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Divider(
-            thickness: 0.5,
-          ),
-          // Stats Section
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
-            child: Row(
-              children: [
-                // Live MITS
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.groups_outlined,
-                              color: Colors.red, size: 30),
-                          SizedBox(width: 8),
-                          Column(
-                            children: [
-                              AppText(
-                                text: 'Live MITS',
-                                color: AppColors.redColor,
-                                fontSize: 10,
-                              ),
-                              AppText(
-                                text: '4,324',
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: AppString.tcccFontFamilyName,
-                              ),
-                            ],
-                          )
-                        ],
-                      ),
-                      SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Icon(Icons.group_outlined,
-                              color: Colors.red, size: 30),
-                          SizedBox(width: 8),
-                          Column(
-                            children: [
-                              AppText(
-                                text: 'Total MITS',
-                                color: AppColors.redColor,
-                                fontSize: 10,
-                              ),
-                              AppText(
-                                text: '4,324',
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: AppString.tcccFontFamilyName,
-                              ),
-                            ],
-                          )
-                        ],
-                      ),
-                    ],
+      body: Obx(
+        () => mitController.isChannelLoading.value
+            ? loadingWidget()
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Divider(
+                    thickness: 0.5,
                   ),
-                ),
-                // Total Execution
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.settings,
-                              color: AppColors.tealColor, size: 35),
-                          SizedBox(width: 8),
-                          Column(
+                  // Stats Section
+                   Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
+                    child: Row(
+                      children: [
+                        // Live MITS
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              AppText(
-                                text: 'Total Execution',
-                                color: AppColors.tealColor,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                              Row(
+                                children: [
+                                  Icon(Icons.groups_outlined,
+                                      color: Colors.red, size: 30),
+                                  SizedBox(width: 8),
+                                  Column(
+                                    children: [
+                                      AppText(
+                                        text: 'Live MITS',
+                                        color: AppColors.redColor,
+                                        fontSize: 10,
+                                      ),
+                                      AppText(
+                                        text: mitController.orderHistoryModel.value.liveMits??'',
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily:
+                                            AppString.tcccFontFamilyName,
+                                      ),
+                                    ],
+                                  )
+                                ],
                               ),
-                              AppText(
-                                text: '4,324',
-                                fontSize: 28,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: AppString.tcccFontFamilyName,
+                              SizedBox(height: 16),
+                              Row(
+                                children: [
+                                  Icon(Icons.group_outlined,
+                                      color: Colors.red, size: 30),
+                                  SizedBox(width: 8),
+                                  Column(
+                                    children: [
+                                      AppText(
+                                        text: 'Total MITS',
+                                        color: AppColors.redColor,
+                                        fontSize: 10,
+                                      ),
+                                      AppText(
+                                        text: mitController.orderHistoryModel.value.totalMits??'',
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily:
+                                            AppString.tcccFontFamilyName,
+                                      ),
+                                    ],
+                                  )
+                                ],
                               ),
                             ],
-                          )
-                        ],
-                      ),
-                    ],
+                          ),
+                        ),
+                        // Total Execution
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Icon(Icons.settings,
+                                      color: AppColors.tealColor, size: 35),
+                                  SizedBox(width: 8),
+                                  Column(
+                                    children: [
+                                      AppText(
+                                        text: 'Total Execution',
+                                        color: AppColors.tealColor,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      AppText(
+                                        text: mitController.orderHistoryModel.value.totalExecutions??'',
+                                        fontSize: 28,
+                                        fontWeight: FontWeight.w600,
+                                        fontFamily:
+                                            AppString.tcccFontFamilyName,
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          const Divider(thickness: 0.5),
+                  const Divider(thickness: 0.5),
 
-          // Team Members Section
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppColors.orangeColor,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: 'Team members',
-                  color: AppColors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
-                const SizedBox(height: 16),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    TeamMemberAvatar(name: 'Arthur'),
-                    TeamMemberAvatar(name: 'Colleen'),
-                    TeamMemberAvatar(name: 'Esther'),
-                    TeamMemberAvatar(name: 'Edffs'),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const Divider(thickness: 0.5),
+                  // Team Members Section
+                  Container(
+                    margin:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.orangeColor,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: 'Team members',
+                          color: AppColors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        const SizedBox(height: 16),
+                        const Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            TeamMemberAvatar(name: 'Arthur'),
+                            TeamMemberAvatar(name: 'Colleen'),
+                            TeamMemberAvatar(name: 'Esther'),
+                            TeamMemberAvatar(name: 'Edffs'),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(thickness: 0.5),
 
-          Center(
-              child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Image.asset('assets/icons/vertical_lines.png'),
-          )),
-          // Orders History Section
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: AppText(
-              text: 'Orders history',
-              fontSize: 20,
-              fontWeight: FontWeight.w400,
-              fontFamily: AppString.tcccFontFamilyName,
-            ),
-          ),
+                  Center(
+                      child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Image.asset('assets/icons/vertical_lines.png'),
+                  )),
+                  // Orders History Section
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.0),
+                    child: AppText(
+                      text: 'Orders history',
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: AppString.tcccFontFamilyName,
+                    ),
+                  ),
 
-          // Order Items
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                const OrderItem(
-                  title: 'Sandeep supermarket grocery shop',
-                  channel: 'ABCD',
-                  status: 'In progress',
-                  statusColor: AppColors.orangeColorLight,
-                ),
-                OrderItem(
-                  title: 'Manish super shop',
-                  channel: 'ABCD',
-                  status: 'Complete',
-                  statusColor: AppColors.greenDarkColor,
-                ),
-              ],
-            ),
-          ),
-          // SizedBox(height: 80),
-        ],
+                  // Order Items
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        const OrderItem(
+                          title: 'Sandeep supermarket grocery shop',
+                          channel: 'ABCD',
+                          status: 'In progress',
+                          statusColor: AppColors.orangeColorLight,
+                        ),
+                        OrderItem(
+                          title: 'Manish super shop',
+                          channel: 'ABCD',
+                          status: 'Complete',
+                          statusColor: AppColors.greenDarkColor,
+                        ),
+                      ],
+                    ),
+                  ),
+                  // SizedBox(height: 80),
+                ],
+              ),
       ),
       floatingActionButton: SizedBox(
         width: MediaQuery.sizeOf(context).width / 2.3,
@@ -547,12 +569,13 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
                               ? SummaryScreen()
-                  ///TODO remove hardcoded logic
-                  // showAlernatescreen
-                  //                 ? const SummaryScreen()
-                  //                 : checkTodayFormSubmitted
-                  //                     ? const SummaryScreen()
-                  //                     : const MitFirstScreen()
+
+                              ///TODO remove hardcoded logic
+                              // showAlernatescreen
+                              //                 ? const SummaryScreen()
+                              //                 : checkTodayFormSubmitted
+                              //                     ? const SummaryScreen()
+                              //                     : const MitFirstScreen()
                               : selectedTab.value == 3
                                   ? const ExecutionsScreen()
                                   : const ConnectHubScreen(),
