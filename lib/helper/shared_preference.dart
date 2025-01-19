@@ -8,6 +8,7 @@ class AppSharedPreference {
   static const String _userName = 'user_name';
   static const String _countryId = 'country_id';
   static const String _roleId = 'role_id';
+  static const String _lastSubmissionDate = 'lastSubmissionDate';
   static const String _mobileNo = 'mobile_no';
   static const String _email = 'email';
   static const String _allTabPassed = 'all_tab_passed';
@@ -77,8 +78,10 @@ class AppSharedPreference {
 
   /// Role ID
   static Future<void> setRoleId(int roleId) async => await _getStorage.write(_roleId, roleId);
+  static Future<void> setLastSubmissionDate(String lastDate) async => await _getStorage.write(_roleId, lastDate);
 
   static int? get getRoleId => _getStorage.read(_roleId);
+  static String? get getLastSubmissionDate => _getStorage.read(_lastSubmissionDate);
 
   /// offline profile image
   static Future<void> setOfflineProfileImage(String imagePath) async =>
@@ -124,4 +127,5 @@ class AppSharedPreference {
 
   /// Clear all data
   static void clear() => _getStorage.erase();
+  static void clearLastSubmissionDate( ) => _getStorage.remove(_lastSubmissionDate);
 }

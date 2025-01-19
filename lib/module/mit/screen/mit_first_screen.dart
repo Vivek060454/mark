@@ -14,7 +14,7 @@ import '../../../utils/app_colors.dart';
 import '../../../utils/navigation/navigation.dart';
 
 class MitFirstScreen extends StatefulWidget {
-  MitFirstScreen({super.key});
+  const MitFirstScreen({super.key});
 
   @override
   State<MitFirstScreen> createState() => _MitFirstScreenState();

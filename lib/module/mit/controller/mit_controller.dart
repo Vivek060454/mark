@@ -30,6 +30,9 @@ class MitController extends GetxController {
   RxInt channelIndex = (-1).obs;
   RxBool isConnectWithRlLoading = false.obs;
   RxBool roleId = false.obs;
+  RxBool hasSubmittedData = false.obs; // Tracks submission status
+  Rx<DateTime> lastSubmissionDate =
+      DateTime.now().obs; // Tracks last submission date
 
   getRole() {
     roleId = AppSharedPreference.getRoleId == 2 ? true.obs : false.obs;
@@ -391,6 +394,10 @@ class MitController extends GetxController {
             );
             await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
+            hasSubmittedData.value = true;
+            lastSubmissionDate.value = DateTime.now(); // Local timezone
+            await AppSharedPreference.setLastSubmissionDate(
+                lastSubmissionDate.value.toIso8601String());
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -656,11 +663,35 @@ class MitController extends GetxController {
     }
   }
 
+  // Method to reset the submission status if the date changes
+  Future<void> _checkAndResetSubmissionStatus() async {
+    String? storedDate = AppSharedPreference.getLastSubmissionDate;
+
+    if (storedDate != null) {
+      DateTime savedDate =
+          DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
+
+      // Check if the saved date is not today
+      if (!_isSameDay(DateTime.now(), savedDate)) {
+        hasSubmittedData.value = false;
+        AppSharedPreference.clearLastSubmissionDate(); // Clear the stored date
+      }
+    }
+  }
+
+  // Helper to compare if two dates are on the same calendar day
+  bool _isSameDay(DateTime date1, DateTime date2) {
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
+  }
+
   @override
   void onInit() {
     // TODO: implement onInit
     super.onInit();
     getExternalPath();
     getRole();
+    _checkAndResetSubmissionStatus(); // Check and reset submission status at startup
   }
 }
