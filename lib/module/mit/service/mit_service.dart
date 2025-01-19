@@ -20,10 +20,14 @@ class MitService {
       if (kDebugMode) {
         print('countryId -- $countryId');
       }
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
-      final response =
-          await _networkAPICall.get('${AppConfig.getChannelsDataUrl}?country_id=$countryId', header: headers);
+      final response = await _networkAPICall.get(
+          '${AppConfig.getChannelsDataUrl}?country_id=$countryId',
+          header: headers);
       return response;
     } catch (e, st) {
       log("getChannelDataService error :- $e $st");
@@ -51,7 +55,9 @@ class MitService {
     File? milestoneImage3,
   }) async {
     try {
-      final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
       final request = http.MultipartRequest(
         'POST',
         Uri.parse('${AppConfig.BASE_URL}${AppConfig.addOrderDataUrl}'),
@@ -59,15 +65,18 @@ class MitService {
 
       request.headers.addAll(headers);
       if (milestoneImage1 != null) {
-        request.files.add(await http.MultipartFile.fromPath("milestone_image1", milestoneImage1.path,
+        request.files.add(await http.MultipartFile.fromPath(
+            "milestone_image1", milestoneImage1.path,
             filename: milestoneImage1.path.split('/').last));
       }
       if (milestoneImage2 != null) {
-        request.files.add(await http.MultipartFile.fromPath("milestone_image2", milestoneImage2.path,
+        request.files.add(await http.MultipartFile.fromPath(
+            "milestone_image2", milestoneImage2.path,
             filename: milestoneImage2.path.split('/').last));
       }
       if (milestoneImage3 != null) {
-        request.files.add(await http.MultipartFile.fromPath("milestone_image3", milestoneImage3.path,
+        request.files.add(await http.MultipartFile.fromPath(
+            "milestone_image3", milestoneImage3.path,
             filename: milestoneImage3.path.split('/').last));
       }
 
@@ -89,7 +98,8 @@ class MitService {
 
       const timeoutDuration = Duration(seconds: 40);
 
-      final response = await _networkAPICall.sendMultipartRequestWithTimeout(request, timeoutDuration);
+      final response = await _networkAPICall.sendMultipartRequestWithTimeout(
+          request, timeoutDuration);
 
       log("submitFormService type: ${response.runtimeType}");
       log("submitFormService status code: ${response.statusCode}");
@@ -97,6 +107,57 @@ class MitService {
       return response;
     } catch (e, st) {
       log("submitFormService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  /// getOrdersHistoryService
+  static Future<http.Response> getOrdersHistoryService() async {
+    try {
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.get(AppConfig.getOrdersHistoryUrl,
+          header: headers);
+      return response;
+    } catch (e, st) {
+      log("getChannelDataService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> teamMemberService({
+    required String rlId,
+  }) async {
+    try {
+      var body = {
+        "rl_id": rlId,
+      };
+
+      final response =
+          await _networkAPICall.post(AppConfig.teamMembersUrl, body: body);
+      return response;
+    } catch (e, st) {
+      log("teamMemberService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> getMilestonesByChannelService({
+    required String rlId,
+  }) async {
+    try {
+      var body = {
+        "channel_id": rlId,
+      };
+
+      final response = await _networkAPICall
+          .post(AppConfig.getMilestonesByChannelUrl, body: body);
+      return response;
+    } catch (e, st) {
+      log("getMilestonesByChannelService error :- $e $st");
       rethrow;
     }
   }
