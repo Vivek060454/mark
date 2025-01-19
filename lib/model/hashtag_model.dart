@@ -4,7 +4,8 @@
 
 import 'dart:convert';
 
-HashtagModel hashtagModelFromJson(String str) => HashtagModel.fromJson(json.decode(str));
+HashtagModel hashtagModelFromJson(String str) =>
+    HashtagModel.fromJson(json.decode(str));
 
 String hashtagModelToJson(HashtagModel data) => json.encode(data.toJson());
 
@@ -27,14 +28,19 @@ class HashtagModel {
       );
 
   factory HashtagModel.fromJson(Map<String, dynamic> json) => HashtagModel(
-    status: json["status"],
-    data: json["data"] == null ? [] : List<HashtagList>.from(json["data"]!.map((x) => HashtagList.fromJson(x))),
-  );
+        status: json["status"],
+        data: json["data"] == null
+            ? []
+            : List<HashtagList>.from(
+                json["data"]!.map((x) => HashtagList.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
 }
 
 class HashtagList {
@@ -76,22 +82,22 @@ class HashtagList {
       );
 
   factory HashtagList.fromJson(Map<String, dynamic> json) => HashtagList(
-    id: json["id"],
-    title: json["title"],
-    countryName: json["country_name"],
-    phoneCode: json["phone_code"],
-    createdBy: json["created_by"],
-    ouName: json["ou_name"],
-    ouImage: json["ou_image"],
-  );
+        id: json["id"],
+        title: json["title"],
+        countryName: json["country_name"],
+        phoneCode: json["phone_code"],
+        createdBy: json["created_by"],
+        ouName: json["ou_name"],
+        ouImage: json["ou_image"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "title": title,
-    "country_name": countryName,
-    "phone_code": phoneCode,
-    "created_by": createdBy,
-    "ou_name": ouName,
-    "ou_image": ouImage,
-  };
+        "id": id,
+        "title": title,
+        "country_name": countryName,
+        "phone_code": phoneCode,
+        "created_by": createdBy,
+        "ou_name": ouName,
+        "ou_image": ouImage,
+      };
 }

@@ -4,7 +4,8 @@
 
 import 'dart:convert';
 
-GalleryModel galleryModelFromJson(String str) => GalleryModel.fromJson(json.decode(str));
+GalleryModel galleryModelFromJson(String str) =>
+    GalleryModel.fromJson(json.decode(str));
 
 String galleryModelToJson(GalleryModel data) => json.encode(data.toJson());
 
@@ -31,16 +32,20 @@ class GalleryModel {
       );
 
   factory GalleryModel.fromJson(Map<String, dynamic> json) => GalleryModel(
-    status: json["status"],
-    message: json["message"],
-    data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
-  );
+        status: json["status"],
+        message: json["message"],
+        data: json["data"] == null
+            ? []
+            : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "message": message,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
 }
 
 class Datum {
@@ -50,8 +55,8 @@ class Datum {
   int? optionId;
   String? taskImage;
   int? isApproved;
-  DateTime? createdAt;
-  DateTime? updatedAt;
+  String? createdAt;
+  String? updatedAt;
   String? title;
   String? image;
   int? countryId;
@@ -83,8 +88,8 @@ class Datum {
     int? optionId,
     String? taskImage,
     int? isApproved,
-    DateTime? createdAt,
-    DateTime? updatedAt,
+    String? createdAt,
+    String? updatedAt,
     String? title,
     String? image,
     int? countryId,
@@ -110,36 +115,36 @@ class Datum {
       );
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-    id: json["id"],
-    orderId: json["order_id"],
-    milestoneId: json["milestone_id"],
-    optionId: json["option_id"],
-    taskImage: json["task_image"],
-    isApproved: json["is_approved"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    title: json["title"],
-    image: json["image"],
-    countryId: json["country_id"],
-    channelId: json["channel_id"],
-    createdBy: json["created_by"],
-    isActive: json["is_active"],
-  );
+        id: json["id"],
+        orderId: json["order_id"],
+        milestoneId: json["milestone_id"],
+        optionId: json["option_id"],
+        taskImage: json["task_image"],
+        isApproved: json["is_approved"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+        title: json["title"],
+        image: json["image"],
+        countryId: json["country_id"],
+        channelId: json["channel_id"],
+        createdBy: json["created_by"],
+        isActive: json["is_active"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "order_id": orderId,
-    "milestone_id": milestoneId,
-    "option_id": optionId,
-    "task_image": taskImage,
-    "is_approved": isApproved,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
-    "title": title,
-    "image": image,
-    "country_id": countryId,
-    "channel_id": channelId,
-    "created_by": createdBy,
-    "is_active": isActive,
-  };
+        "id": id,
+        "order_id": orderId,
+        "milestone_id": milestoneId,
+        "option_id": optionId,
+        "task_image": taskImage,
+        "is_approved": isApproved,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+        "title": title,
+        "image": image,
+        "country_id": countryId,
+        "channel_id": channelId,
+        "created_by": createdBy,
+        "is_active": isActive,
+      };
 }

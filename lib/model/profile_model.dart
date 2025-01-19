@@ -4,7 +4,8 @@
 
 import 'dart:convert';
 
-ProfileModel profileModelFromJson(String str) => ProfileModel.fromJson(json.decode(str));
+ProfileModel profileModelFromJson(String str) =>
+    ProfileModel.fromJson(json.decode(str));
 
 String profileModelToJson(ProfileModel data) => json.encode(data.toJson());
 
@@ -20,16 +21,16 @@ class ProfileModel {
   });
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
-    status: json["status"],
-    message: json["message"],
-    user: json["user"] == null ? null : User.fromJson(json["user"]),
-  );
+        status: json["status"],
+        message: json["message"],
+        user: json["user"] ? null : User.fromJson(json["user"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "user": user?.toJson(),
-  };
+        "status": status,
+        "message": message,
+        "user": user?.toJson(),
+      };
 }
 
 class User {
@@ -90,60 +91,60 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-    id: json["id"],
-    name: json["name"],
-    email: json["email"],
-    emailVerifiedAt: json["email_verified_at"],
-    userTypeId: json["user_type_id"],
-    countryId: json["country_id"],
-    state: json["state"],
-    city: json["city"],
-    createdBy: json["created_by"],
-    roleId: json["role_id"],
-    mobileNo: json["mobile_no"],
-    emailOtp: json["email_otp"],
-    mobileOtp: json["mobile_otp"],
-    lastLoginAt: json["last_login_at"],
-    isActive: json["is_active"],
-    language: json["language"],
-    avatarId: json["avatar_id"],
-    createdAt: json["created_at"],
-    updatedAt: json["updated_at"],
-    profileImage: json["profile_image"],
-    countryName: json["country_name"],
-    phoneCode: json["phone_code"],
-    ouName: json["ou_name"],
-    acronynms: json["acronynms"],
-    ouImage: json["ou_image"],
-    ouColorCode: json["ou_color_code"],
-  );
+        id: json["id"],
+        name: json["name"],
+        email: json["email"],
+        emailVerifiedAt: json["email_verified_at"],
+        userTypeId: json["user_type_id"],
+        countryId: json["country_id"],
+        state: json["state"],
+        city: json["city"],
+        createdBy: json["created_by"],
+        roleId: json["role_id"],
+        mobileNo: json["mobile_no"],
+        emailOtp: json["email_otp"],
+        mobileOtp: json["mobile_otp"],
+        lastLoginAt: json["last_login_at"],
+        isActive: json["is_active"],
+        language: json["language"],
+        avatarId: json["avatar_id"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+        profileImage: json["profile_image"],
+        countryName: json["country_name"],
+        phoneCode: json["phone_code"],
+        ouName: json["ou_name"],
+        acronynms: json["acronynms"],
+        ouImage: json["ou_image"],
+        ouColorCode: json["ou_color_code"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "name": name,
-    "email": email,
-    "email_verified_at": emailVerifiedAt,
-    "user_type_id": userTypeId,
-    "country_id": countryId,
-    "state": state,
-    "city": city,
-    "created_by": createdBy,
-    "role_id": roleId,
-    "mobile_no": mobileNo,
-    "email_otp": emailOtp,
-    "mobile_otp": mobileOtp,
-    "last_login_at": lastLoginAt,
-    "is_active": isActive,
-    "language": language,
-    "avatar_id": avatarId,
-    "created_at": createdAt,
-    "updated_at": updatedAt,
-    "profile_image": profileImage,
-    "country_name": countryName,
-    "phone_code": phoneCode,
-    "ou_name": ouName,
-    "acronynms": acronynms,
-    "ou_image": ouImage,
-    "ou_color_code": ouColorCode,
-  };
+        "id": id,
+        "name": name,
+        "email": email,
+        "email_verified_at": emailVerifiedAt,
+        "user_type_id": userTypeId,
+        "country_id": countryId,
+        "state": state,
+        "city": city,
+        "created_by": createdBy,
+        "role_id": roleId,
+        "mobile_no": mobileNo,
+        "email_otp": emailOtp,
+        "mobile_otp": mobileOtp,
+        "last_login_at": lastLoginAt,
+        "is_active": isActive,
+        "language": language,
+        "avatar_id": avatarId,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+        "profile_image": profileImage,
+        "country_name": countryName,
+        "phone_code": phoneCode,
+        "ou_name": ouName,
+        "acronynms": acronynms,
+        "ou_image": ouImage,
+        "ou_color_code": ouColorCode,
+      };
 }

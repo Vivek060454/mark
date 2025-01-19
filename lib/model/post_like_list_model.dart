@@ -4,9 +4,11 @@
 
 import 'dart:convert';
 
-PostLikeListModel postLikeListModelFromJson(String str) => PostLikeListModel.fromJson(json.decode(str));
+PostLikeListModel postLikeListModelFromJson(String str) =>
+    PostLikeListModel.fromJson(json.decode(str));
 
-String postLikeListModelToJson(PostLikeListModel data) => json.encode(data.toJson());
+String postLikeListModelToJson(PostLikeListModel data) =>
+    json.encode(data.toJson());
 
 class PostLikeListModel {
   String? status;
@@ -30,17 +32,18 @@ class PostLikeListModel {
         data: likeData ?? this.data,
       );
 
-  factory PostLikeListModel.fromJson(Map<String, dynamic> json) => PostLikeListModel(
-    status: json["status"],
-    message: json["message"],
-    data: json["data"] == null ? null : LikeData.fromJson(json["data"]),
-  );
+  factory PostLikeListModel.fromJson(Map<String, dynamic> json) =>
+      PostLikeListModel(
+        status: json["status"],
+        message: json["message"],
+        data: json["data"] == null ? null : LikeData.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "data": data?.toJson(),
-  };
+        "status": status,
+        "message": message,
+        "data": data?.toJson(),
+      };
 }
 
 class LikeData {
@@ -106,36 +109,45 @@ class LikeData {
       );
 
   factory LikeData.fromJson(Map<String, dynamic> json) => LikeData(
-    currentPage: json["current_page"],
-    data: json["data"] == null ? [] : List<PostLikeList>.from(json["data"]!.map((x) => PostLikeList.fromJson(x))),
-    firstPageUrl: json["first_page_url"],
-    from: json["from"],
-    lastPage: json["last_page"],
-    lastPageUrl: json["last_page_url"],
-    links: json["links"] == null ? [] : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
-    nextPageUrl: json["next_page_url"],
-    path: json["path"],
-    perPage: json["per_page"],
-    prevPageUrl: json["prev_page_url"],
-    to: json["to"],
-    total: json["total"],
-  );
+        currentPage: json["current_page"],
+        data: json["data"] == null
+            ? []
+            : List<PostLikeList>.from(
+                json["data"]!.map((x) => PostLikeList.fromJson(x))),
+        firstPageUrl: json["first_page_url"],
+        from: json["from"],
+        lastPage: json["last_page"],
+        lastPageUrl: json["last_page_url"],
+        links: json["links"] == null
+            ? []
+            : List<Link>.from(json["links"]!.map((x) => Link.fromJson(x))),
+        nextPageUrl: json["next_page_url"],
+        path: json["path"],
+        perPage: json["per_page"],
+        prevPageUrl: json["prev_page_url"],
+        to: json["to"],
+        total: json["total"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "current_page": currentPage,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-    "first_page_url": firstPageUrl,
-    "from": from,
-    "last_page": lastPage,
-    "last_page_url": lastPageUrl,
-    "links": links == null ? [] : List<dynamic>.from(links!.map((x) => x.toJson())),
-    "next_page_url": nextPageUrl,
-    "path": path,
-    "per_page": perPage,
-    "prev_page_url": prevPageUrl,
-    "to": to,
-    "total": total,
-  };
+        "current_page": currentPage,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "first_page_url": firstPageUrl,
+        "from": from,
+        "last_page": lastPage,
+        "last_page_url": lastPageUrl,
+        "links": links == null
+            ? []
+            : List<dynamic>.from(links!.map((x) => x.toJson())),
+        "next_page_url": nextPageUrl,
+        "path": path,
+        "per_page": perPage,
+        "prev_page_url": prevPageUrl,
+        "to": to,
+        "total": total,
+      };
 }
 
 class PostLikeList {
@@ -161,16 +173,16 @@ class PostLikeList {
       );
 
   factory PostLikeList.fromJson(Map<String, dynamic> json) => PostLikeList(
-    name: json["name"],
-    profileImage: json["profile_image"],
-    userId: json["user_id"],
-  );
+        name: json["name"],
+        profileImage: json["profile_image"],
+        userId: json["user_id"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "name": name,
-    "profile_image": profileImage,
-    "user_id": userId,
-  };
+        "name": name,
+        "profile_image": profileImage,
+        "user_id": userId,
+      };
 }
 
 class Link {
@@ -196,14 +208,14 @@ class Link {
       );
 
   factory Link.fromJson(Map<String, dynamic> json) => Link(
-    url: json["url"],
-    label: json["label"],
-    active: json["active"],
-  );
+        url: json["url"],
+        label: json["label"],
+        active: json["active"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "url": url,
-    "label": label,
-    "active": active,
-  };
+        "url": url,
+        "label": label,
+        "active": active,
+      };
 }
