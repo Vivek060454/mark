@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/route_manager.dart';
+import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../utils/navigation/navigation.dart';
+import '../../home/controller/home_controller.dart';
 
-class QRScannerScreen extends StatelessWidget {
+class QRScannerScreen extends StatefulWidget {
   const QRScannerScreen({super.key});
+
+  @override
+  State<QRScannerScreen> createState() => _QRScannerScreenState();
+}
+
+class _QRScannerScreenState extends State<QRScannerScreen> {
+  final MitController mitController = Get.put(MitController());
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +29,9 @@ class QRScannerScreen extends StatelessWidget {
             if (barcode.rawValue != null) {
               final String code = barcode.rawValue!;
               Navigator.pop(context); // Close scanner screen
-              Get.toNamed(Routes.congratulationsScreen);
+              mitController.connectWithRlController(
+                  rlID: AppSharedPreference.getRoleId ?? -1,
+                  userID: AppSharedPreference.getUserId ?? -1);
               break; // Process only the first detected barcode
             }
           }

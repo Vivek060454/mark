@@ -12,6 +12,30 @@ class MitService {
 
   MitService();
 
+  static Future<http.Response> connectWithRl({
+    required int rlID,
+    required int userID,
+  }) async {
+    try {
+      var body = {
+        'rl_id': rlID.toString(),
+        'user_id': userID.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.post(AppConfig.connectWithRlUrl,
+          body: body, header: headers);
+      log('response ${response.body}');
+      return response;
+    } catch (e, st) {
+      log("connectWithRl error :- $e $st");
+      rethrow;
+    }
+  }
+
   /// get channel data
   static Future<http.Response> getChannelDataService() async {
     try {
