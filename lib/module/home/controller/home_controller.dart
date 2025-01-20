@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mark_app/model/home_banner_model.dart';
 import 'package:mark_app/model/score_card_model.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
@@ -15,12 +16,14 @@ import 'package:mark_app/model/comment_list_model.dart' as data;
 import 'package:mark_app/model/post_like_list_model.dart' as likeData;
 import 'package:mark_app/model/post_list_model.dart' as postData ;
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:photo_manager/photo_manager.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../../model/post_list_model.dart';
+import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
 import '../service/home_service.dart';
 enum MediaSource { Image, Video }
 class HomeController extends GetxController {
@@ -42,6 +45,11 @@ class HomeController extends GetxController {
 
   HomeService homeService = HomeService();
 
+  RxList<AssetEntity> galleryMedia = <AssetEntity>[].obs;
+  RxBool isLoading = true.obs;
+  final ImagePicker picker = ImagePicker();
+
+
   RxBool postHasMoreData = true.obs;
   RxInt postCurrentPage = 1.obs;
   Rx<postData.PostModel> postModel = postData.PostModel().obs;
@@ -61,6 +69,7 @@ class HomeController extends GetxController {
 
   var isLoadingPost = false.obs;
   RxList<XFile> mediaFiles = <XFile>[].obs;
+  RxSet<int> selectedMediaIndices = <int>{}.obs; // Track selected media indices
 
   final ImagePicker _picker = ImagePicker();
 
@@ -519,7 +528,7 @@ class HomeController extends GetxController {
           } else {
             isPostLikeHasMoreData.value = false;
             AppSnackBar.showSnackBar(
-              title: 'No loke found',
+              title: 'No like found',
               backgroundColor: AppColors.red,
               message: 'There are no like for this post.',
             );
@@ -564,11 +573,11 @@ class HomeController extends GetxController {
           log("getPostListController json:--> $json");
           if (json['status'] == 'success') {
             // postLikeListModel.value = PostLikeListModel.fromJson(json);
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -616,11 +625,11 @@ class HomeController extends GetxController {
           log("disLikePostController json:--> $json");
           if (json['status'] == 'success') {
             // postLikeListModel.value = PostLikeListModel.fromJson(json);
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -669,11 +678,11 @@ class HomeController extends GetxController {
           log("likeCommentController json:--> $json");
           if (json['status'] == 'success') {
             // postLikeListModel.value = PostLikeListModel.fromJson(json);
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -723,11 +732,11 @@ class HomeController extends GetxController {
           log("disLikeCommentController json:--> $json");
           if (json['status'] == 'success') {
             // postLikeListModel.value = PostLikeListModel.fromJson(json);
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -944,7 +953,8 @@ class HomeController extends GetxController {
             backgroundColor: AppColors.green,
           );
           clearFields();
-          Get.back();
+          selectedTab.value = 0;
+          Get.offAllNamed(Routes.bottomNavigationScreen);
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -1048,10 +1058,92 @@ class HomeController extends GetxController {
   void clearFields() {
     caption.clear();
     mediaFiles.clear();
-  }
-
-  void removeMedia(int index) {
-    mediaFiles.removeAt(index);
+    selectedMediaIndices.clear();
     update();
   }
+
+
+  void removeMedia(int index, File selectedFile) {
+    if (selectedMediaIndices.contains(index)) {
+      selectedMediaIndices.remove(index);
+    }
+
+    mediaFiles.removeWhere((file) => file.path == selectedFile.path);
+    update();  // Notify UI to refresh
+  }
+
+  Future<void> fetchGalleryMedia() async {
+    final PermissionState permission = await PhotoManager.requestPermissionExtend();
+    if (permission.isAuth) {
+      List<AssetPathEntity> albums = await PhotoManager.getAssetPathList(
+        onlyAll: true,
+        type: RequestType.common,
+      );
+
+      if (albums.isNotEmpty) {
+        final List<AssetEntity> media = await albums.first.getAssetListPaged(page: 0, size: 100);
+        galleryMedia.assignAll(media);
+        isLoading.value = false;
+      }
+    } else {
+      PhotoManager.openSetting();
+    }
+  }
+
+  void handleGallerySelection(int index, File selectedFile) {
+    if (selectedMediaIndices.contains(index)) {
+      selectedMediaIndices.remove(index);
+      mediaFiles.removeWhere((file) => file.path == selectedFile.path);
+    } else {
+      selectedMediaIndices.add(index);
+      mediaFiles.add(XFile(selectedFile.path));
+    }
+    update();  // Notify UI to refresh
+  }
+
+  Future<void> chooseMediaSource(BuildContext context) async {
+    final mediaSource = await showDialog<MediaSource>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Choose media type'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, MediaSource.Image),
+            child: const Text('Image'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, MediaSource.Video),
+            child: const Text('Video'),
+          ),
+        ],
+      ),
+    );
+
+    if (mediaSource != null) {
+      if (mediaSource == MediaSource.Image) {
+        pickImageFromCamera();
+      } else if (mediaSource == MediaSource.Video) {
+        pickVideoFromCamera();
+      }
+    }
+  }
+
+  Future<void> pickImageFromCamera() async {
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.camera);
+    if (pickedFile != null) {
+      mediaFiles.add(XFile(pickedFile.path));
+      Get.toNamed(Routes.createPostBottomSheet);
+    }
+  }
+
+  Future<void> pickVideoFromCamera() async {
+    final XFile? pickedFile = await picker.pickVideo(source: ImageSource.camera);
+    if (pickedFile != null) {
+      mediaFiles.add(XFile(pickedFile.path));
+      Get.toNamed(Routes.createPostBottomSheet);
+    }
+  }
 }
+
+
+

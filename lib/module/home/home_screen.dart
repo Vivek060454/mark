@@ -97,39 +97,9 @@ class _HomeScreenState extends State<HomeScreen>
 
     return Scaffold(
       appBar: AppBar(
-        // key: appBarKey,
         elevation: 0,
-        actions: [
+        actions: const [
           MenuOption()
-          // MyRippleEffectWidget(
-          //   onTap: _toggleMenu,
-          //   child: Padding(
-          //     padding: const EdgeInsets.only(right: 8),
-          //     child: Center(
-          //       child: ClipRRect(
-          //         borderRadius: BorderRadius.circular(130.dp),
-          //         child: Image.file(
-          //           File(AppSharedPreference.getOfflineProfileImage ?? ''),
-          //           height: 32.dp,
-          //           width: 32.dp,
-          //           errorBuilder: (context, error, stackTrace) =>
-          //               roundNetworkCacheImgWidget(
-          //             imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-          //             height: 32.dp,
-          //             width: 32.dp,
-          //           ),
-          //         ),
-          //       ),
-          //     ),
-          //   ),
-          // ),
-          // IconWidget(
-          //   padding: EdgeInsets.all(8),
-          //   image: IconsAsset.favoriteIcon,
-          //   height: 22.dp,
-          //   width: 22.dp,
-          //   onTap: _toggleMenu
-          // )
         ],
         backgroundColor: AppColors.white,
         leadingWidth: homeController.currentHeight.value ==
@@ -147,7 +117,9 @@ class _HomeScreenState extends State<HomeScreen>
                 MediaQuery.of(context).size.height * 0.88
             ? MyRippleEffectWidget(
                 onTap: () {
-                  _showCreatePostBottomSheet(context);
+
+                  Get.toNamed(Routes.postGalleryScreen);
+                  // _showCreatePostBottomSheet(context);
                 },
                 child: IconWidget(
                   padding: EdgeInsets.all(8),
@@ -396,7 +368,9 @@ class _HomeScreenState extends State<HomeScreen>
                             ? Container()
                             : MyRippleEffectWidget(
                                 onTap: () {
-                                  _showCreatePostBottomSheet(context);
+                                  // Get.toNamed(Routes.createPostBottomSheet);
+
+                                  // _showCreatePostBottomSheet(context);
                                 },
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,

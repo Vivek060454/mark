@@ -14,6 +14,9 @@ import 'package:mark_app/module/select_language_and_avatar/screen/select_languag
 import 'package:mark_app/module/splash/screen/splash_screen.dart';
 import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
+import '../../module/home/post_screen.dart';
+import '../../module/home/widget/crate_post_widget.dart';
+
 mixin Routes {
   static const defaultTransition = Transition.rightToLeft;
 
@@ -32,6 +35,11 @@ mixin Routes {
   static const String createOrderScreen = '/createOrderScreen';
   static const String congratulationsScreen = '/congratulationsScreen';
   static const String mitTaskFormScreen = '/mitTaskFormScreen';
+  static const String createPostBottomSheet = '/createPostBottomSheet';
+  static const String postGalleryScreen = '/postGalleryScreen';
+
+
+
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -98,10 +106,24 @@ mixin Routes {
       name: qrScannerScreen,
       page: () => const QRScannerScreen(),
       transition: defaultTransition,
-    ),GetPage<dynamic>(
+    ),
+    GetPage<dynamic>(
       name: mitTaskFormScreen,
       page: () => const TaskFormScreen(),
       transition: defaultTransition,
     ),
+    GetPage<dynamic>(
+      name: createPostBottomSheet,
+      page: () =>  CreatePostBottomSheet(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: postGalleryScreen,
+      page: () =>  PostGalleryScreen(),
+      transition: defaultTransition,
+    ),
+
+
+
   ];
 }

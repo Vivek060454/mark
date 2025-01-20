@@ -34,7 +34,7 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail>
     _controller = AnimationController(
       vsync: this,
       duration: Duration(seconds: 2),
-    )..repeat(); // Repeat the animation indefinitely
+    )..repeat();
 
     _gradientAnimation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: _controller, curve: Curves.linear),
@@ -225,7 +225,7 @@ class _NumberAnimationState extends State<NumberAnimation> {
               text: '$_displayedNumber',
               fontSize: 14.dp,
               fontWeight: FontWeight.w600,
-              color: AppColors.blackTextColor,
+              color: AppColors.primaryColor1,
             ),
           ),
         ],

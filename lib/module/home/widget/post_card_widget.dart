@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';
+import '../../../helper/number_formatter.dart';
 import '../../../helper/snackbar_helper.dart';
 import '../../../model/post_list_model.dart';
 import '../../../utils/app_colors.dart';
@@ -195,7 +196,7 @@ class PostCard extends StatelessWidget {
             width: 19.dp,
             favoriteIcon:isLiked.value? true:false,
             icon: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
-            total: '${likesCount.value}',
+            total:NumberFormatter().formatNumber( likesCount.value??0),
             onTapIcon: () async {
               if (!await CheckInternetConnection().internetAvailable()) {
                 AppSnackBar.noInterNetSnackBar();
@@ -221,7 +222,7 @@ class PostCard extends StatelessWidget {
           height: 19.dp,
           width: 19.dp,
           icon: IconsAsset.comments,
-          total: '${post.comments ?? ''}',
+          total:NumberFormatter().formatNumber( post.comments ?? 0),
           onTapIcon: () => onComments(post.id ?? 0),
           onTapTotal: () => onComments(post.id ?? 0),
         ),
