@@ -83,14 +83,17 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                 CustomTextField(
                   controller: _outletNameController,
                   hintText: "Lorem ipsum dolor sit amet",
+                  textCapitalization: TextCapitalization.characters,
+
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'This field is required';
                     }
-                    // Check if value contains only alphanumeric characters
-                    if (!RegExp(r'^[a-zA-Z0-9]+$').hasMatch(value)) {
-                      return 'Only letters and numbers are allowed';
+                    // Check if value contains only alphanumeric characters and spaces
+                    if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(value)) {
+                      return 'Only letters, numbers, and spaces are allowed';
                     }
+
                     return null;
                   },
                 ),
