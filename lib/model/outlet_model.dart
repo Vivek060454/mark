@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class Outlet {
   int? id;
   String outletName;
@@ -6,22 +8,22 @@ class Outlet {
   String createdAt;
   String? ml1Que;
   String? ml1Ans;
-  String? ml1Img;
+  List<String>? ml1Img;
   String? ml2Que;
   String? ml2Ans;
-  String? ml2Img;
+  List<String>? ml2Img;
   String? ml3Que;
   String? ml3Ans;
-  String? ml3Img;
+  List<String>? ml3Img;
+  String? ml4Que;
+  String? ml4Ans;
+  List<String>? ml4Img;
+  String? ml5Que;
+  String? ml5Ans;
+  List<String>? ml5Img;
   String? isApproved1;
   String? isApproved2;
   String? isApproved3;
-  String? ml4Que;
-  String? ml4Ans;
-  String? ml4Img;
-  String? ml5Que;
-  String? ml5Ans;
-  String? ml5Img;
   String? isApproved4;
   String? isApproved5;
   String userId;
@@ -42,15 +44,15 @@ class Outlet {
     this.ml3Que,
     this.ml3Ans,
     this.ml3Img,
-    this.isApproved1,
-    this.isApproved2,
-    this.isApproved3,
     this.ml4Que,
     this.ml4Ans,
     this.ml4Img,
     this.ml5Que,
     this.ml5Ans,
     this.ml5Img,
+    this.isApproved1,
+    this.isApproved2,
+    this.isApproved3,
     this.isApproved4,
     this.isApproved5,
     required this.userId,
@@ -66,22 +68,22 @@ class Outlet {
       'createdAt': createdAt,
       'ml1Que': ml1Que,
       'ml1Ans': ml1Ans,
-      'ml1Img': ml1Img,
+      'ml1Img': jsonEncode(ml1Img), // Encode list as JSON string
       'ml2Que': ml2Que,
       'ml2Ans': ml2Ans,
-      'ml2Img': ml2Img,
+      'ml2Img': jsonEncode(ml2Img),
       'ml3Que': ml3Que,
       'ml3Ans': ml3Ans,
-      'ml3Img': ml3Img,
+      'ml3Img': jsonEncode(ml3Img),
+      'ml4Que': ml4Que,
+      'ml4Ans': ml4Ans,
+      'ml4Img': jsonEncode(ml4Img),
+      'ml5Que': ml5Que,
+      'ml5Ans': ml5Ans,
+      'ml5Img': jsonEncode(ml5Img),
       'isApproved1': isApproved1,
       'isApproved2': isApproved2,
       'isApproved3': isApproved3,
-      'ml4Que': ml4Que,
-      'ml4Ans': ml4Ans,
-      'ml4Img': ml4Img,
-      'ml5Que': ml5Que,
-      'ml5Ans': ml5Ans,
-      'ml5Img': ml5Img,
       'isApproved4': isApproved4,
       'isApproved5': isApproved5,
       'userId': userId,
@@ -98,22 +100,22 @@ class Outlet {
       createdAt: map['createdAt'],
       ml1Que: map['ml1Que'],
       ml1Ans: map['ml1Ans'],
-      ml1Img: map['ml1Img'],
+      ml1Img: map['ml1Img'] != null ? List<String>.from(jsonDecode(map['ml1Img'])) : null,
       ml2Que: map['ml2Que'],
       ml2Ans: map['ml2Ans'],
-      ml2Img: map['ml2Img'],
+      ml2Img: map['ml2Img'] != null ? List<String>.from(jsonDecode(map['ml2Img'])) : null,
       ml3Que: map['ml3Que'],
       ml3Ans: map['ml3Ans'],
-      ml3Img: map['ml3Img'],
+      ml3Img: map['ml3Img'] != null ? List<String>.from(jsonDecode(map['ml3Img'])) : null,
+      ml4Que: map['ml4Que'],
+      ml4Ans: map['ml4Ans'],
+      ml4Img: map['ml4Img'] != null ? List<String>.from(jsonDecode(map['ml4Img'])) : null,
+      ml5Que: map['ml5Que'],
+      ml5Ans: map['ml5Ans'],
+      ml5Img: map['ml5Img'] != null ? List<String>.from(jsonDecode(map['ml5Img'])) : null,
       isApproved1: map['isApproved1'],
       isApproved2: map['isApproved2'],
       isApproved3: map['isApproved3'],
-      ml4Que: map['ml4Que'],
-      ml4Ans: map['ml4Ans'],
-      ml4Img: map['ml4Img'],
-      ml5Que: map['ml5Que'],
-      ml5Ans: map['ml5Ans'],
-      ml5Img: map['ml5Img'],
       isApproved4: map['isApproved4'],
       isApproved5: map['isApproved5'],
       userId: map['userId'],
