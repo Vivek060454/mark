@@ -176,6 +176,7 @@ class MitController extends GetxController {
               backgroundColor: AppColors.red,
               message: json["message"],
             );
+            Get.back();
             isConnectWithRlLoading.value = true;
           }
         } else if (response.statusCode == 500) {

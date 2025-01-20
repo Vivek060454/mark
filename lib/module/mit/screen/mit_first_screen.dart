@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,13 +23,15 @@ class MitFirstScreen extends StatefulWidget {
 
 class _MitFirstScreenState extends State<MitFirstScreen> {
   final ImagePicker _picker = ImagePicker();
-  final MitController mitController =Get.put(MitController());
-@override
+  final MitController mitController = Get.put(MitController());
+
+  @override
   void initState() {
     // TODO: implement initState
     super.initState();
     mitController.getRole();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -119,13 +122,15 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                               const Text(
                                 "Join a Team: To Participate",
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 20),
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 20),
                               ),
                               const SizedBox(height: 4),
                               const Text(
                                 "Ask your Route Leader to share QR code available in the 'My Profile' section.",
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 16),
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 16),
                               ),
                             ],
                           ),
@@ -135,24 +140,25 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                   ),
                   const SizedBox(height: 16),
                   GestureDetector(
-                    onTap: ()
-                    async {
-                      // final XFile? image = await _picker.pickImage(
-                      //   source: ImageSource.gallery,
-                      // );
-                      // if (image != null) {
-                      //   ScaffoldMessenger.of(context).showSnackBar(
-                      //     const SnackBar(
-                      //       content: Text('Image Selected'),
-                      //     ),
-                      //   );
-                      // } else {
-                      //   ScaffoldMessenger.of(context).showSnackBar(
-                      //     const SnackBar(
-                      //       content: Text('No Image Selected'),
-                      //     ),
-                      //   );
-                      // }
+                    onTap: () async {
+                      if (await _requestGalleryPermission(context)) {
+                        final XFile? image = await _picker.pickImage(
+                          source: ImageSource.gallery,
+                        );
+                        if (image != null) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Image Selected'),
+                            ),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('No Image Selected'),
+                            ),
+                          );
+                        }
+                      }
                     },
                     child: SizedBox(
                       height: MediaQuery.sizeOf(context).height / 4,
@@ -174,13 +180,15 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                               const Text(
                                 "Upload a Pic: On the GO",
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 20),
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 20),
                               ),
                               const SizedBox(height: 4),
                               const Text(
                                 "Spotted a great execution? Share it with everyone!",
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 16),
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 16),
                               ),
                             ],
                           ),
@@ -208,11 +216,61 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
   }
 
   Future<bool> _requestGalleryPermission(BuildContext context) async {
-    final status = await Permission.storage.request();
-    if (status.isGranted) {
-      return true;
-    } else {
-      _showPermissionDeniedDialog(context, "Gallery");
+    try {
+      if (await Permission.photos.request().isGranted) {
+        return true;
+      }
+
+      if (await Permission.photos.status.isPermanentlyDenied) {
+        await openAppSettings();
+        return false;
+      }
+
+      if (await Permission.photos.request().isDenied) {
+        _showPermissionDeniedDialog(context, 'Gallery');
+        return false;
+      }
+
+      return false;
+    } catch (e, st) {
+      log('requestGalleryPermission error', error: e, stackTrace: st);
+      return false;
+    }
+
+    try {
+      // For Android 13 and above
+      if (await Permission.storage.status == PermissionStatus.granted) {
+        return true;
+      }
+
+      // Request permissions
+      Map<Permission, PermissionStatus> statuses = await [
+        Permission.storage,
+        Permission.photos,
+        // Permission.videos,
+      ].request();
+
+      // Check if all required permissions are granted
+      bool allGranted = statuses.values.every((status) => status.isGranted);
+
+      if (allGranted) {
+        return true;
+      } else {
+        // Check which permission was denied
+        String deniedPermission = "";
+        if (statuses[Permission.storage] == PermissionStatus.denied) {
+          deniedPermission = "Storage";
+        } else if (statuses[Permission.photos] == PermissionStatus.denied) {
+          deniedPermission = "Photos";
+        } else if (statuses[Permission.videos] == PermissionStatus.denied) {
+          deniedPermission = "Videos";
+        }
+
+        _showPermissionDeniedDialog(context, deniedPermission);
+        return false;
+      }
+    } catch (e, st) {
+      log('requestGalleryPermission error', error: e, stackTrace: st);
       return false;
     }
   }
