@@ -23,16 +23,14 @@ import 'package:path_provider/path_provider.dart';
 
 class MitController extends GetxController {
   TextEditingController outletNameCon = TextEditingController();
-  RxList<RxList<Map<String, dynamic>>> argDataList =
-      <RxList<Map<String, dynamic>>>[].obs;
+  RxList<RxList<Map<String, dynamic>>> argDataList = <RxList<Map<String, dynamic>>>[].obs;
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
   RxBool isConnectWithRlLoading = false.obs;
   RxBool roleId = false.obs;
   RxBool hasSubmittedData = false.obs; // Tracks submission status
-  Rx<DateTime> lastSubmissionDate =
-      DateTime.now().obs; // Tracks last submission date
+  Rx<DateTime> lastSubmissionDate = DateTime.now().obs; // Tracks last submission date
 
   getRole() {
     roleId.value = AppSharedPreference.getRoleId == 2 ? true : false;
@@ -157,8 +155,7 @@ class MitController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isConnectWithRlLoading.value = true;
       } else {
-        final response =
-            await MitService.connectWithRl(rlID: rlID, userID: userID);
+        final response = await MitService.connectWithRl(rlID: rlID, userID: userID);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("connectWithRlController json:--> $json");
@@ -282,43 +279,43 @@ class MitController extends GetxController {
   Future<void> fetchOutlets() async {
     outlets.clear();
     outlets.value = await DatabaseHelper.instance.fetchOutlets();
-    if (!await CheckInternetConnection().internetAvailable()) {
-      isSubmitLoading.value = false;
-      clearCons();
-    } else {
-      var filteredData =
-          outlets.where((element) => element.isSynced == false).toList();
-      if (filteredData.isNotEmpty) {
-        for (var a in filteredData) {
-          File? compressed1File = await testCompressAndGetFile(File(a.ml1Img),
-              '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml1Img.split('.').last}');
-          File? compressed2File = await testCompressAndGetFile(File(a.ml2Img),
-              '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml2Img.split('.').last}');
-          File? compressed3File = await testCompressAndGetFile(File(a.ml3Img),
-              '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml3Img.split('.').last}');
-
-          await submitFormDataApi(
-            offlineDataId: a.id,
-            outletName: a.outletName,
-            channelId: a.channelId,
-            userId: a.userId,
-            createdAt: a.createdAt,
-            milestoneId1: a.ml1Que,
-            milestoneId2: a.ml2Que,
-            milestoneId3: a.ml3Que,
-            milestoneAnswer1: a.ml1Ans,
-            milestoneAnswer2: a.ml2Ans,
-            milestoneAnswer3: a.ml3Ans,
-            isApproved1: a.isApproved1,
-            isApproved2: a.isApproved2,
-            isApproved3: a.isApproved3,
-            milestoneImage1: compressed1File,
-            milestoneImage2: compressed2File,
-            milestoneImage3: compressed3File,
-          );
-        }
-      }
-    }
+    log('outlets.value --- ${outlets.toJson()}');
+    // if (!await CheckInternetConnection().internetAvailable()) {
+    //   isSubmitLoading.value = false;
+    //   clearCons();
+    // } else {
+    //   var filteredData = outlets.where((element) => element.isSynced == false).toList();
+    //   if (filteredData.isNotEmpty) {
+    //     for (var a in filteredData) {
+    //       File? compressed1File = await testCompressAndGetFile(File(a.ml1Img ?? ''),
+    //           '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml1Img?.split('.').last}');
+    //       File? compressed2File = await testCompressAndGetFile(File(a.ml2Img ?? ''),
+    //           '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml2Img?.split('.').last}');
+    //       File? compressed3File = await testCompressAndGetFile(File(a.ml3Img ?? ''),
+    //           '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml3Img?.split('.').last}');
+    //
+    //       await submitFormDataApi(
+    //         offlineDataId: a.id,
+    //         outletName: a.outletName,
+    //         channelId: a.channelId,
+    //         userId: a.userId,
+    //         createdAt: a.createdAt,
+    //         milestoneId1: a.ml1Que,
+    //         milestoneId2: a.ml2Que,
+    //         milestoneId3: a.ml3Que,
+    //         milestoneAnswer1: a.ml1Ans,
+    //         milestoneAnswer2: a.ml2Ans,
+    //         milestoneAnswer3: a.ml3Ans,
+    //         isApproved1: a.isApproved1,
+    //         isApproved2: a.isApproved2,
+    //         isApproved3: a.isApproved3,
+    //         milestoneImage1: compressed1File,
+    //         milestoneImage2: compressed2File,
+    //         milestoneImage3: compressed3File,
+    //       );
+    //     }
+    //   }
+    // }
   }
 
   Future<void> addOutlet(Outlet outlet) async {
@@ -394,8 +391,7 @@ class MitController extends GetxController {
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
             hasSubmittedData.value = true;
             lastSubmissionDate.value = DateTime.now(); // Local timezone
-            await AppSharedPreference.setLastSubmissionDate(
-                lastSubmissionDate.value.toIso8601String());
+            await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -528,8 +524,7 @@ class MitController extends GetxController {
         errorInApiCall.value = true;
         fetchLocalChannelData();
       } else {
-        final response =
-            await MitService.teamMemberService(rlId: rlID.toString());
+        final response = await MitService.teamMemberService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
@@ -585,8 +580,7 @@ class MitController extends GetxController {
     }
   }
 
-  Rx<ChannelMilestonesModel> channelMilestonesModel =
-      ChannelMilestonesModel().obs;
+  Rx<ChannelMilestonesModel> channelMilestonesModel = ChannelMilestonesModel().obs;
 
   Future<void> getMilestonesByChannelService({
     bool? loading,
@@ -603,14 +597,12 @@ class MitController extends GetxController {
         isChannelLoading.value = false;
         errorInApiCall.value = true;
       } else {
-        final response = await MitService.getMilestonesByChannelService(
-            rlId: rlID.toString());
+        final response = await MitService.getMilestonesByChannelService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
           if (json['status'] == 'success') {
-            channelMilestonesModel.value =
-                ChannelMilestonesModel.fromJson(json);
+            channelMilestonesModel.value = ChannelMilestonesModel.fromJson(json);
             errorInApiCall.value = false;
             isChannelLoading.value = false;
 
@@ -666,8 +658,7 @@ class MitController extends GetxController {
     String? storedDate = AppSharedPreference.getLastSubmissionDate;
 
     if (storedDate != null) {
-      DateTime savedDate =
-          DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
+      DateTime savedDate = DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
 
       // Check if the saved date is not today
       if (!_isSameDay(DateTime.now(), savedDate)) {
@@ -679,9 +670,7 @@ class MitController extends GetxController {
 
   // Helper to compare if two dates are on the same calendar day
   bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year &&
-        date1.month == date2.month &&
-        date1.day == date2.day;
+    return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
   }
 
   @override

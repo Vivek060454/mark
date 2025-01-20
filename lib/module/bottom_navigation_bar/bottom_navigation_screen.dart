@@ -14,6 +14,7 @@ import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.d
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
+import 'package:mark_app/module/mit/screen/mit_form_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
@@ -114,10 +115,11 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       ? const HomeScreen()
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
-                          : selectedTab.value == 2 && mitController.roleId.value
-                              ? SummaryScreen()
-                              : selectedTab.value == 2
-                                  ? MitFirstScreen()
+                          : selectedTab.value == 2
+                      // && mitController.roleId.value
+                      //         ? SummaryScreen()
+                      //         : selectedTab.value == 2
+                                  ? MitFormScreen()
                                   : selectedTab.value == 3
                                       ? const ExecutionsScreen()
                                       : const ConnectHubScreen(),
