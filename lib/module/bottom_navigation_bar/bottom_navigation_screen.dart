@@ -28,8 +28,7 @@ class BottomNavigationScreen extends StatefulWidget {
   final int initialTabIndex;
   final bool showAlternateScreen;
 
-  const BottomNavigationScreen(
-      {super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
+  const BottomNavigationScreen({super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
@@ -38,13 +37,10 @@ class BottomNavigationScreen extends StatefulWidget {
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
-  final ExecutionsController _executionsController =
-      Get.put(ExecutionsController());
-  final ExecutionsController executionsController =
-      Get.put(ExecutionsController());
+  final ExecutionsController _executionsController = Get.put(ExecutionsController());
+  final ExecutionsController executionsController = Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
-  final MitController mitController = Get.put(MitController());
-  bool showAlernatescreen = false;
+  final MitController mitController = Get.find();
 
   @override
   void initState() {
@@ -52,10 +48,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
     bottomNavController.pageController = PageController(initialPage: 1);
     mitController.getRole();
 
-    showAlernatescreen = mitController.roleId.value;
-    log('show alternate screen getRole  ${showAlernatescreen}');
-    log('getRole ${showAlernatescreen}');
-
+    log('show alternate screen getRole- ${mitController.roleId.value}');
   }
 
   Color _getColorForTab(int index) {
@@ -77,15 +70,12 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bottomNavController.isKeyboardOpen.value =
-        MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0
-            ? const ClampingScrollPhysics()
-            : const NeverScrollableScrollPhysics(),
+        physics: selectedTab.value == 0 ? const ClampingScrollPhysics() : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
@@ -124,13 +114,13 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       ? const HomeScreen()
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
-                          : selectedTab.value == 2
-                              ? showAlernatescreen
-                                  ? SummaryScreen()
-                                  : MitFirstScreen()
-                              : selectedTab.value == 3
-                                  ? const ExecutionsScreen()
-                                  : const ConnectHubScreen(),
+                          : selectedTab.value == 2 && mitController.roleId.value
+                              ? SummaryScreen()
+                              : selectedTab.value == 2
+                                  ? MitFirstScreen()
+                                  : selectedTab.value == 3
+                                      ? const ExecutionsScreen()
+                                      : const ConnectHubScreen(),
                   Stack(
                     alignment: Alignment.center,
                     children: [
@@ -152,23 +142,15 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                     Container(
                                       height: 3.dp,
                                       decoration: BoxDecoration(
-                                          color: index == selectedTab.value
-                                              ? _getColorForTab(index)
-                                              : AppColors.white,
+                                          color: index == selectedTab.value ? _getColorForTab(index) : AppColors.white,
                                           borderRadius: const BorderRadius.only(
-                                              bottomRight: Radius.circular(8),
-                                              bottomLeft: Radius.circular(8))),
+                                              bottomRight: Radius.circular(8), bottomLeft: Radius.circular(8))),
                                     ),
                                     Container(
                                       height: 60.dp,
                                       // width: 60.dp,
                                       margin: EdgeInsets.only(
-                                        right: index ==
-                                                bottomNavController
-                                                        .bottomTabName.length -
-                                                    1
-                                            ? 0
-                                            : 8.dp,
+                                        right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
                                       ),
 
                                       decoration: BoxDecoration(
@@ -187,30 +169,22 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                       ),
                                       child: MyRippleEffectWidget(
                                         borderRadius: 10,
-                                        splashColor: AppColors.hintTextColor
-                                            .withOpacity(0.2),
+                                        splashColor: AppColors.hintTextColor.withOpacity(0.2),
                                         onTap: () {
                                           selectedTab.value = index;
                                         },
                                         child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.end,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
                                             IconWidget(
-                                              image: bottomNavController
-                                                  .bottomImage[index],
+                                              image: bottomNavController.bottomImage[index],
                                               // height: 11.dp,
                                             ),
                                             SizedBox(height: 5.dp),
                                             AppText(
-                                              text: bottomNavController
-                                                  .bottomTabName[index],
-                                              fontSize:
-                                                  selectedTab.value == index
-                                                      ? 12.dp
-                                                      : 10.dp,
+                                              text: bottomNavController.bottomTabName[index],
+                                              fontSize: selectedTab.value == index ? 12.dp : 10.dp,
                                               maxLines: 1,
                                               decoration: TextDecoration.none,
                                               overflow: TextOverflow.ellipsis,

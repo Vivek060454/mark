@@ -35,7 +35,7 @@ class MitController extends GetxController {
       DateTime.now().obs; // Tracks last submission date
 
   getRole() {
-    roleId = AppSharedPreference.getRoleId == 2 ? true.obs : false.obs;
+    roleId.value = AppSharedPreference.getRoleId == 2 ? true : false;
   }
 
   clearCons() {
