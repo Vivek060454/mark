@@ -129,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
               )
             :(AppSharedPreference.getOuShortName==null||AppSharedPreference.getOuShortName=="")?Container(): Container(
-                margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                margin: EdgeInsets.symmetric(horizontal: 11, vertical: 8),
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
                     border: Border.all(color: AppColors.markColor),
@@ -142,25 +142,25 @@ class _HomeScreenState extends State<HomeScreen>
                         borderRadius: BorderRadius.circular(130.dp),
                         child: Image.file(
                           File(AppSharedPreference.getOfflineOuImage ?? ''),
-                          height: 32.dp,
-                          width: 32.dp,
+                          height: 19.dp,
+                          width: 19.dp,
 
                           errorBuilder: (context, error, stackTrace) =>
                               squareNetworkCacheImgWidget(
                                 imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
-                                height: 32.dp,
-                                width: 32.dp,
+                                height: 19.dp,
+                                width: 19.dp,
                               ),
                         ),
                       ),
                     ),
-                    SizedBox(
-                      width: 6.dp,
-                    ),
+                    // SizedBox(
+                    //   width: 6.dp,
+                    // ),
                     AppText(
                       text: AppSharedPreference.getOuShortName??'',
                       fontWeight: FontWeight.w600,
-                      fontSize: 12.dp,
+                      fontSize: 10.dp,
                       color: AppColors.black,
                     )
                   ],
@@ -368,6 +368,8 @@ class _HomeScreenState extends State<HomeScreen>
                             ? Container()
                             : MyRippleEffectWidget(
                                 onTap: () {
+                                  Get.toNamed(Routes.postGalleryScreen);
+
                                   // Get.toNamed(Routes.createPostBottomSheet);
 
                                   // _showCreatePostBottomSheet(context);

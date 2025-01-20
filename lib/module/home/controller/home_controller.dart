@@ -95,11 +95,11 @@ class HomeController extends GetxController {
       }
 
       if (!postHasMoreData.value) {
-        AppSnackBar.showSnackBar(
-          title: 'No more comments available',
-          backgroundColor: AppColors.red,
-          message: 'You have reached the last page.',
-        );
+        // AppSnackBar.showSnackBar(
+        //   title: 'No more comments available',
+        //   backgroundColor: AppColors.red,
+        //   message: 'You have reached the last page.',
+        // );
         isPostLoading.value = false;
         return;
       }
@@ -125,11 +125,11 @@ class HomeController extends GetxController {
               postHasMoreData.value = false;
               if( ((newComments.total ?? 0) < 10)){
               }else{
-                AppSnackBar.showSnackBar(
-                  title: 'No more data available',
-                  backgroundColor: AppColors.red,
-                  message: 'You have reached the last page.',
-                );
+                // AppSnackBar.showSnackBar(
+                //   title: 'No more data available',
+                //   backgroundColor: AppColors.red,
+                //   message: 'You have reached the last page.',
+                // );
               }
 
 
@@ -141,11 +141,11 @@ class HomeController extends GetxController {
 
           } else {
             postHasMoreData.value = false;
-            AppSnackBar.showSnackBar(
-              title: 'No data found',
-              backgroundColor: AppColors.red,
-              message: 'There are no data for this post.',
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'No data found',
+            //   backgroundColor: AppColors.red,
+            //   message: 'There are no data for this post.',
+            // );
           }
         } else {
           AppSnackBar.showSnackBar(
@@ -394,11 +394,11 @@ class HomeController extends GetxController {
 
       // Handle no more data case
       if (!commentHasMoreData.value) {
-        AppSnackBar.showSnackBar(
-          title: 'No more comments available',
-          backgroundColor: AppColors.red,
-          message: 'You have reached the last page.',
-        );
+        // AppSnackBar.showSnackBar(
+        //   title: 'No more comments available',
+        //   backgroundColor: AppColors.red,
+        //   message: 'You have reached the last page.',
+        // );
         isCommentLoading.value = false;
         return;
       }
@@ -423,11 +423,12 @@ class HomeController extends GetxController {
               commentHasMoreData.value = false;
               if( ((newComments.total ?? 0) < 10)){
               }else{
-                AppSnackBar.showSnackBar(
-                  title: 'No more comments available',
-                  backgroundColor: AppColors.red,
-                  message: 'You have reached the last page.',
-                );}
+                // AppSnackBar.showSnackBar(
+                //   title: 'No more comments available',
+                //   backgroundColor: AppColors.red,
+                //   message: 'You have reached the last page.',
+                // );
+              }
             } else {
               commentCurrentPage.value = newComments.currentPage! + 1;
             }
@@ -487,11 +488,11 @@ class HomeController extends GetxController {
       }
 
       if (!isPostLikeHasMoreData.value) {
-        AppSnackBar.showSnackBar(
-          title: 'No more like available',
-          backgroundColor: AppColors.red,
-          message: 'You have reached the last page.',
-        );
+        // AppSnackBar.showSnackBar(
+        //   title: 'No more like available',
+        //   backgroundColor: AppColors.red,
+        //   message: 'You have reached the last page.',
+        // );
         isPostLikeLoading.value = false;
         return;
       }
@@ -515,11 +516,11 @@ class HomeController extends GetxController {
 
               if( ((newComments.total ?? 0) < 10)){
               }else{
-                AppSnackBar.showSnackBar(
-                  title: 'No more like available',
-                  backgroundColor: AppColors.red,
-                  message: 'You have reached the last page.',
-                );
+                // AppSnackBar.showSnackBar(
+                //   title: 'No more like available',
+                //   backgroundColor: AppColors.red,
+                //   message: 'You have reached the last page.',
+                // );
               }
 
             } else {
@@ -527,11 +528,11 @@ class HomeController extends GetxController {
             }
           } else {
             isPostLikeHasMoreData.value = false;
-            AppSnackBar.showSnackBar(
-              title: 'No like found',
-              backgroundColor: AppColors.red,
-              message: 'There are no like for this post.',
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'No like found',
+            //   backgroundColor: AppColors.red,
+            //   message: 'There are no like for this post.',
+            // );
           }
         } else {
           AppSnackBar.showSnackBar(

@@ -103,6 +103,7 @@ class _ImageViewState extends State<ImageView> {
               imageUrl: widget.image,
               height: widget.height??290.dp,
               width: MediaQuery.of(context).size.width,
+              fit: BoxFit.fill
             )
                 : (isVideoInitialized && _videoController != null
                 ? Stack(

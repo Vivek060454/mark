@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
+import 'package:mark_app/module/home/controller/home_controller.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
@@ -21,6 +23,8 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
   final MitController mitController = Get.find();
   final BottomNavController bottomNavController = Get.find();
   bool loading = false;
+  final homeController = Get.put(HomeController());
+
   @override
   void initState() {
     // TODO: implement initState
@@ -67,13 +71,23 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                           IconButton(
                             onPressed: () {
                               if (widget.index != null) {
-                                Map<String, dynamic> a = <String, dynamic>{'file': File(widget.imagePath)};
-                                mitController.argDataList[widget.index ?? 0].value = [a];
+                                Map<String, dynamic> a = <String, dynamic>{
+                                  'file': File(widget.imagePath)
+                                };
+                                mitController
+                                    .argDataList[widget.index ?? 0].value = [a];
                                 Navigator.pop(context);
                                 Navigator.pop(context);
                               } else {
                                 Navigator.pop(context);
-                                bottomNavController.pageController.animateToPage(
+
+                                // homeController.mediaFiles
+                                //     .add(XFile(widget.imagePath));
+                                // homeController.postContentController();
+                                //
+
+                                bottomNavController.pageController
+                                    .animateToPage(
                                   1,
                                   duration: const Duration(milliseconds: 400),
                                   curve: Curves.easeInOut,

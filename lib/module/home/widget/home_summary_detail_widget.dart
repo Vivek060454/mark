@@ -5,6 +5,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../helper/number_formatter.dart';
 import '../../../utils/app_colors.dart';
@@ -115,15 +117,20 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
         Center(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              // Center the row horizontally
-              children: [
-                _buildIconWithData('Active Users',NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
-                _buildIconWithData(
-                    'Total Execution', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions??0) , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
-                _buildIconWithData('Active Teams', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
-              ],
+            child: MyRippleEffectWidget(
+              onTap: (){
+                selectedTab.value=1;
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // Center the row horizontally
+                children: [
+                  _buildIconWithData('Active Users',NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
+                  _buildIconWithData(
+                      'Total Execution', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions??0) , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
+                  _buildIconWithData('Active Teams', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
+                ],
+              ),
             ),
           ),
         )
