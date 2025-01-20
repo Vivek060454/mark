@@ -23,7 +23,7 @@ class ProfileModel {
   factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
         status: json["status"],
         message: json["message"],
-        user: json["user"] ? null : User.fromJson(json["user"]),
+        user: json["user"]== null ? null : User.fromJson(json["user"]),
       );
 
   Map<String, dynamic> toJson() => {
