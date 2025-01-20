@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/executions/controller/executions_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -64,8 +63,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
   Future<void> _startListening() async {
     bool available = await _speechToText.initialize(
-      onStatus: (status) => print('Speech status: $status'),
-      onError: (error) => print('Speech error: $error'),
+      onStatus: (status) => log('Speech status: $status'),
+      onError: (error) => log('Speech error: $error'),
     );
 
     if (available) {
@@ -77,7 +76,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
       _speechToText.listen(
         onResult: (result) {
-          print("Recognized words: ${result.recognizedWords}");
+          log("Recognized words: ${result.recognizedWords}");
           setState(() {
             serach.text = result.recognizedWords;
             _performSearch(serach.text);
@@ -99,7 +98,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
     _showListeningDialog("Speech Stopped", "The microphone is now turned off.");
 
-    Future.delayed(Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 2), () {
       _closeListeningDialog();
     });
   }
@@ -132,7 +131,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
           ),
           elevation: 5,
           child: Container(
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             color: _isListening ? Colors.green[200] : Colors.red[200], // Green if listening, Red if not
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -142,7 +141,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                   size: 50,
                   color: _isListening ? Colors.green[900] : Colors.red[900],
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Text(
                   title,
                   style: TextStyle(
@@ -151,7 +150,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                     color: _isListening ? Colors.green[900] : Colors.red[900],
                   ),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Text(
                   message,
                   textAlign: TextAlign.center,
@@ -182,13 +181,14 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppBar(
         key: appBarKey,
         elevation: 0,
-        actions: [MenuOption()],
+        actions: const [MenuOption()],
         backgroundColor: AppColors.white,
         leadingWidth: MediaQuery.of(context).size.width * 0.15,
-        title: Container(
+        title: SizedBox(
             height: 45.dp,
             child: TextField(
               controller: serach,
@@ -199,14 +199,14 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                 filled: true,
                 prefixIcon: MyRippleEffectWidget(
                   onTap: _isListening ? _stopListening : _startListening,
-                  child: IconWidget(
+                  child: const IconWidget(
                     image: IconsAsset.mic,
                     padding: EdgeInsets.all(13),
                   ),
                 ),
-                contentPadding: EdgeInsets.only(top: 2),
-                suffixIcon: Padding(
-                  padding: const EdgeInsets.all(6.0),
+                contentPadding: const EdgeInsets.only(top: 2),
+                suffixIcon: const Padding(
+                  padding: EdgeInsets.all(6.0),
                   child: IconWidget(
                     image: IconsAsset.search,
                     padding: EdgeInsets.all(9),
@@ -238,9 +238,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Obx(() => executionsController.isOuLoading.value
-                  ? SizedBox()
+                  ? const SizedBox()
                   : (executionsController.ouModel.value.data ?? []).isEmpty
-                  ? SizedBox()
+                  ? const SizedBox()
                   : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -288,7 +288,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                   .getHashTagApi(ou.id ?? 1);
                             },
                             child: Container(
-                              padding: EdgeInsets.all(4),
+                              padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
                                   borderRadius:
                                   BorderRadius.circular(8),
@@ -318,7 +318,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               .isNotEmpty
                                           ? Color(int.parse(
                                           "0xFF${ou.colorCode!}"))
-                                          : Color(
+                                          : const Color(
                                           0xFF000000) // Default to black
                                   )
                                 ],
@@ -332,10 +332,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                 ],
               )),
               Obx(() => executionsController.isHashTagLoading.value
-                  ? SizedBox()
+                  ? const SizedBox()
                   : (executionsController.hashtagModel.value.data ?? [])
                   .isEmpty
-                  ? SizedBox()
+                  ? const SizedBox()
                   : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -385,7 +385,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                     hashtag.id ?? 1,page: 1);
                               },
                               child: Container(
-                                padding: EdgeInsets.symmetric(
+                                padding: const EdgeInsets.symmetric(
                                     horizontal: 8),
                                 decoration: BoxDecoration(
                                     color: executionsController
@@ -424,7 +424,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
               (executionsController.galleryModel.value.data?.data ?? [])
                   .isEmpty
-                  ? CircularLoader():
+                  ? const CircularLoader():
               Expanded(
                 child: CustomGridView<GalleryList>(
                     listOfData:executionsController.galleryModel.value.data?.data ?? [],
@@ -493,7 +493,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                   ? IconsAsset.favorite // Show liked icon
                                                   : IconsAsset.favoriteIcon, // Show unliked icon
                                               borderColor: Border.all(color: isLiked.value?AppColors.primaryColor1: AppColors.white),
-                                              padding: EdgeInsets.all(8),
+                                              padding: const EdgeInsets.all(8),
                                             ),
                                           ),
                                       ),
@@ -535,7 +535,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               borderRadius: 90,
                                               image: IconsAsset.comment1,
                                               backgroundColor: AppColors.white,
-                                              padding: EdgeInsets.all(4),
+                                              padding: const EdgeInsets.all(4),
                                             ),
                                             SizedBox(height: 2.dp),
                                             AppText(

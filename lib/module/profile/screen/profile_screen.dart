@@ -69,157 +69,168 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar:AppBar(
-        key: appBarKey,
-        elevation: 0,
-        actions: [
-          MenuOption()
-        ],
-        backgroundColor: AppColors.white,
-        leadingWidth: MediaQuery.of(context).size.width * 0.15,
-        title:  Center(
-          child: HomeScoreCardDetail(
-            animatedContainer: true,
-          ),
-        ),
-        leading: MyRippleEffectWidget(
-          onTap: () {
-            _showCreatePostBottomSheet(context);
-          },
-          child:  IconWidget(
-            padding: EdgeInsets.all(8),
-            image: IconsAsset.editCircle,
-            height: 24.dp,
-            width: 24.dp,
+      appBar:PreferredSize(
+        preferredSize: Size.fromHeight(60.dp),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: AppBar(
+
+            key: appBarKey,
+            elevation: 0,
+            actions: [
+              MenuOption()
+            ],
+            backgroundColor: AppColors.white,
+            leadingWidth: MediaQuery.of(context).size.width * 0.15,
+            title:  Center(
+              child: HomeScoreCardDetail(
+                animatedContainer: true,
+              ),
+            ),
+            leading: MyRippleEffectWidget(
+              onTap: () {
+                Get.toNamed(Routes.postGalleryScreen);
+
+                // _showCreatePostBottomSheet(context);
+              },
+              child:  IconWidget(
+                padding: EdgeInsets.all(4),
+                image: IconsAsset.editCircle,
+                height: 24.dp,
+                width: 24.dp,
+              ),
+            ),
           ),
         ),
       ),
       body: Obx(
-        () => SafeArea(
-          child: profileController.isProfileLoading.value
-              ? loadingWidget()
-              : Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 20.dp),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Center(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(130.dp),
-                              child: Image.file(
-                                File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                                height: 130.dp,
-                                width: 130.dp,
-                                errorBuilder: (context, error, stackTrace) => roundNetworkCacheImgWidget(
-                                  imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+        () => SingleChildScrollView(
+          child: SafeArea(
+            child: profileController.isProfileLoading.value
+                ? loadingWidget()
+                : Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 20.dp),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Center(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(130.dp),
+                                child: Image.file(
+                                  File(AppSharedPreference.getOfflineProfileImage ?? ''),
                                   height: 130.dp,
                                   width: 130.dp,
+                                  errorBuilder: (context, error, stackTrace) => roundNetworkCacheImgWidget(
+                                    imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                                    height: 130.dp,
+                                    width: 130.dp,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          SizedBox(height: 2.h),
-                          SizedBox(
-                            width: 90.w,
-                            child: Center(
-                              child: AppText(
-                                text: AppSharedPreference.getUserName ?? '',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 19.dp,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                fontFamily: AppString.tcccFontFamilyName,
-                                color: AppColors.blackTabHeading,
+                            SizedBox(height: 2.h),
+                            SizedBox(
+                              width: 90.w,
+                              child: Center(
+                                child: AppText(
+                                  text: AppSharedPreference.getUserName ?? '',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 19.dp,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  color: AppColors.blackTabHeading,
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(height: 6.dp),
-                          SizedBox(
-                            width: 90.w,
-                            child: Center(
-                              child: AppText(
-                                text: AppSharedPreference.getEmail ?? '',
-                                fontWeight: FontWeight.w400,
-                                fontSize: 15.dp,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                color: AppColors.grey,
+                            SizedBox(height: 6.dp),
+                            SizedBox(
+                              width: 90.w,
+                              child: Center(
+                                child: AppText(
+                                  text: AppSharedPreference.getEmail ?? '',
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 15.dp,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  color: AppColors.grey,
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(height: 6.dp),
-                          SizedBox(
-                            width: 90.w,
-                            child: Center(
-                              child: AppText(
-                                text: AppSharedPreference.getMobileNumber ?? '',
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14.dp,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                color: AppColors.grey,
+                            SizedBox(height: 6.dp),
+                            SizedBox(
+                              width: 90.w,
+                              child: Center(
+                                child: AppText(
+                                  text: AppSharedPreference.getMobileNumber ?? '',
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14.dp,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  color: AppColors.grey,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 3.h),
-                      Center(
-                        child: CustomButton(
-                          onTap: () {
-                            Get.toNamed(Routes.editProfileScreen);
-                          },
-                          text: AppString.edit,
-                          width: 50.w,
-                          height: 42.dp,
+                          ],
                         ),
-                      ),
-                      SizedBox(height: 6.h),
-                      menuOption(
-                        onTap: () {},
-                        title: AppString.tnc,
-                        imagePath: IconsAsset.setting,
-                      ),
-                      SizedBox(height: 8.dp),
-                      menuOption(
-                        onTap: () {},
-                        title: AppString.privacyPolicyCaps,
-                        imagePath: IconsAsset.privacy,
-                      ),
-                      SizedBox(height: 8.dp),
-                      menuOption(
-                        onTap: () {},
-                        title: AppString.disclaimer,
-                        imagePath: IconsAsset.user,
-                      ),
-                      SizedBox(height: 8.dp),
-                      menuOption(
-                        onTap: () async {
-                          await FlutterCrispChat.openCrispChat(config: config);
-
-                        },
-                        title: AppString.support,
-                        imagePath: IconsAsset.support,
-                      ),
-                      SizedBox(height: 8.dp),
-                      menuOption(
-                        onTap: profileController.isLogOutLoading.value
-                            ? () {}
-                            : () async {
-                                await profileController.logOutApi();
-                              },
-                        title: AppString.logout,
-                        imagePath: IconsAsset.logout,
-                      ),
-                      SizedBox(height: 30.dp),
-                    ],
+                        SizedBox(height: 3.h),
+                        Center(
+                          child: CustomButton(
+                            onTap: () {
+                              Get.toNamed(Routes.editProfileScreen);
+                            },
+                            text: AppString.edit,
+                            width: 50.w,
+                            height: 42.dp,
+                          ),
+                        ),
+                        SizedBox(height: 6.h),
+                        menuOption(
+                          onTap: () {},
+                          title: AppString.tnc,
+                          imagePath: IconsAsset.setting,
+                        ),
+                        SizedBox(height: 8.dp),
+                        menuOption(
+                          onTap: () {},
+                          title: AppString.privacyPolicyCaps,
+                          imagePath: IconsAsset.privacy,
+                        ),
+                        SizedBox(height: 8.dp),
+                        menuOption(
+                          onTap: () {},
+                          title: AppString.disclaimer,
+                          imagePath: IconsAsset.user,
+                        ),
+                        SizedBox(height: 8.dp),
+                        menuOption(
+                          onTap: () async {
+                            await FlutterCrispChat.openCrispChat(config: config);
+          
+                          },
+                          title: AppString.support,
+                          imagePath: IconsAsset.support,
+                        ),
+                        SizedBox(height: 8.dp),
+                        menuOption(
+                          onTap: profileController.isLogOutLoading.value
+                              ? () {}
+                              : () async {
+                                  await profileController.logOutApi();
+                                },
+                          title: AppString.logout,
+                          imagePath: IconsAsset.logout,
+                        ),
+                        SizedBox(height: 30.dp),
+                      ],
+                    ),
                   ),
-                ),
+          ),
         ),
       ),
     );

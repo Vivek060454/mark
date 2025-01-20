@@ -52,26 +52,51 @@ class MitService {
   }) async {
     try {
       final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      log("Headers: $headers");
+
       final request = http.MultipartRequest(
         'POST',
         Uri.parse('${AppConfig.BASE_URL}${AppConfig.addOrderDataUrl}'),
       );
 
       request.headers.addAll(headers);
+
+      // Adding milestone images with logging
       if (milestoneImage1 != null) {
-        request.files.add(await http.MultipartFile.fromPath("milestone_image1", milestoneImage1.path,
-            filename: milestoneImage1.path.split('/').last));
-      }
-      if (milestoneImage2 != null) {
-        request.files.add(await http.MultipartFile.fromPath("milestone_image2", milestoneImage2.path,
-            filename: milestoneImage2.path.split('/').last));
-      }
-      if (milestoneImage3 != null) {
-        request.files.add(await http.MultipartFile.fromPath("milestone_image3", milestoneImage3.path,
-            filename: milestoneImage3.path.split('/').last));
+        log("Adding milestone_image1: ${milestoneImage1.path}");
+        request.files.add(await http.MultipartFile.fromPath(
+          "milestone_image1[]",
+          milestoneImage1.path,
+          filename: milestoneImage1.path.split('/').last,
+        ));
+      } else {
+        log("milestoneImage1 is null");
       }
 
-      request.fields.addAll({
+      if (milestoneImage2 != null) {
+        log("Adding milestone_image2: ${milestoneImage2.path}");
+        request.files.add(await http.MultipartFile.fromPath(
+          "milestone_image2[]",
+          milestoneImage2.path,
+          filename: milestoneImage2.path.split('/').last,
+        ));
+      } else {
+        log("milestoneImage2 is null");
+      }
+
+      if (milestoneImage3 != null) {
+        log("Adding milestone_image3: ${milestoneImage3.path}");
+        request.files.add(await http.MultipartFile.fromPath(
+          "milestone_image3[]",
+          milestoneImage3.path,
+          filename: milestoneImage3.path.split('/').last,
+        ));
+      } else {
+        log("milestoneImage3 is null");
+      }
+
+      // Adding form fields with logging
+      final requestBody = {
         'outlet_name': outletName ?? '',
         'channel_id': channelId ?? '',
         'user_id': userId ?? '',
@@ -85,16 +110,23 @@ class MitService {
         'milestone_answer3': milestoneAnswer3 ?? '',
         'is_approved3': isApproved3 ?? '',
         'offline_time': createdAt ?? '',
-      });
+      };
+
+      request.fields.addAll(requestBody);
+
+      log("Request fields: $requestBody");
 
       const timeoutDuration = Duration(seconds: 40);
 
+      // Send the request
       final response = await _networkAPICall.sendMultipartRequestWithTimeout(request, timeoutDuration);
 
       log("submitFormService type: ${response.runtimeType}");
       log("submitFormService status code: ${response.statusCode}");
       log("submitFormService body as string: ${utf8.decode(response.bodyBytes)}");
+
       return response;
+
     } catch (e, st) {
       log("submitFormService error :- $e $st");
       rethrow;

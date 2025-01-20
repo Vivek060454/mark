@@ -1,18 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:readmore/readmore.dart';
-
-import '../../../helper/check_internet_connection.dart';
-import '../../../helper/date_formatter.dart';
-import '../../../helper/snackbar_helper.dart';
-import '../../../utils/assets.dart';
 import '../../../widgets/app_text.dart';
-import '../../../widgets/custom_textfield.dart';
-import '../../../widgets/icon_widget.dart';
 import '../../../widgets/list_view.dart';
 import '../../../widgets/network_cache_image_widget.dart';
-import '../../../widgets/ripple_effect_widget.dart';
 import '../../model/connect_hub_model.dart';
 import 'controller/connect_hub_controller.dart';
 
@@ -86,11 +77,11 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                       [],
                   itemBuilder: (context, connectHub, index) {
                     return Container(
-                      margin: EdgeInsets.symmetric(vertical: 8),
+                      margin: const EdgeInsets.symmetric(vertical: 8),
                       child: Table(
-                        columnWidths: {
-                          0: FlexColumnWidth(3),
-                          1: FlexColumnWidth(7)
+                        columnWidths: const {
+                          0: FlexColumnWidth(4),
+                          1: FlexColumnWidth(6)
                         },
                         children: [
                           TableRow(children: [

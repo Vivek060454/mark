@@ -1,5 +1,3 @@
-import 'dart:developer';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -7,13 +5,11 @@ import 'package:get/get.dart';
 import 'package:mark_app/model/connect_hub_type_model.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
-import '../../helper/shared_preference.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
+import '../../utils/navigation/navigation.dart';
 import '../../widgets/icon_widget.dart';
-import '../../widgets/network_cache_image_widget.dart';
 import '../../widgets/ripple_effect_widget.dart';
-import '../home/widget/crate_post_widget.dart';
 import '../home/widget/home_summary_detail_widget.dart';
 import '../home/widget/menu_option_widget.dart';
 import 'connecthub_list_widget.dart';
@@ -42,18 +38,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
 
   }
 
-  void _showCreatePostBottomSheet(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (context) {
-        return CreatePostBottomSheet();
-      },
-    );
-  }
+
 
 
 
@@ -63,28 +48,38 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: AppBar(
-        key: appBarKey,
-        elevation: 0,
-        actions: [
-          MenuOption()
-        ],
         backgroundColor: AppColors.white,
-        leadingWidth: MediaQuery.of(context).size.width * 0.15,
-        title: const Center(
-          child: HomeScoreCardDetail(
-            animatedContainer: true,
-          ),
-        ),
-        leading: MyRippleEffectWidget(
-          onTap: () {
-            _showCreatePostBottomSheet(context);
-          },
-          child:  IconWidget(
-            padding: EdgeInsets.all(8),
-            image: IconsAsset.editCircle,
-            height: 24.dp,
-            width: 24.dp,
+
+      appBar:PreferredSize(
+        preferredSize: Size.fromHeight(60.dp),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: AppBar(
+            key: appBarKey,
+            elevation: 0,
+            actions: const [
+              MenuOption()
+            ],
+            backgroundColor: AppColors.white,
+            leadingWidth: MediaQuery.of(context).size.width * 0.15,
+            title: const Center(
+              child: HomeScoreCardDetail(
+                animatedContainer: true,
+              ),
+            ),
+            leading: MyRippleEffectWidget(
+              onTap: () {
+                Get.toNamed(Routes.postGalleryScreen);
+
+                // _showCreatePostBottomSheet(context);
+              },
+              child:  IconWidget(
+                padding: const EdgeInsets.all(4),
+                image: IconsAsset.editCircle,
+                height: 24.dp,
+                width: 24.dp,
+              ),
+            ),
           ),
         ),
       ),
@@ -97,13 +92,13 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
             ),
            Obx(()=>
            connectHubController.isConnectHubTypeLoading.value
-               ? SizedBox()
+               ? const SizedBox()
                : (connectHubController.connectHubTypeModel.value.data ?? []).isEmpty
-               ? SizedBox()
+               ? const SizedBox()
                :
 
                Container(
-                 padding: EdgeInsets.symmetric(horizontal: 8),
+                 padding: const EdgeInsets.symmetric(horizontal: 8),
                  height: 50.dp,
                    decoration: BoxDecoration(border: Border.all(color: AppColors.outlineColor),
                borderRadius: BorderRadius.circular(90),
@@ -124,8 +119,8 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
                    },
                    child: Obx(
                        ()=> Container(
-                       margin:  EdgeInsets.symmetric(horizontal: 2,vertical: 2),
-                         padding: EdgeInsets.symmetric(horizontal: 11,vertical: 4),
+                       margin:  const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
+                         padding: const EdgeInsets.symmetric(horizontal: 11,vertical: 4),
                          decoration: BoxDecoration(
                            borderRadius: BorderRadius.circular(48),
                            color:connectHubController.selectedIndexType.value==type.id?AppColors.primaryColor1: AppColors.white

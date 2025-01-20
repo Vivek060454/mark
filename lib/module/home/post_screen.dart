@@ -42,7 +42,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
         leading: MyRippleEffectWidget(
           onTap: () => Get.back(),
           child: IconWidget(
-            padding: EdgeInsets.all(19),
+            padding: const EdgeInsets.all(19),
             image: IconsAsset.cancel,
             height: 14.dp,
             width: 14.dp,
@@ -71,7 +71,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                         }
                       },
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                             color: controller.selectedMediaIndices.isNotEmpty
                                 ? AppColors.primaryColor1
@@ -103,7 +103,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                 SizedBox(height: 16.dp),
                 Obx(
                       () => controller.isLoading.value
-                      ? Expanded(child: Center(child: CircularProgressIndicator()))
+                      ? const Expanded(child: Center(child: CircularProgressIndicator()))
                       : Expanded(
                     child: controller.galleryMedia.isEmpty
                         ? Center(
@@ -124,9 +124,9 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                 controller.chooseMediaSource(context),
                             child: Container(
                               color: AppColors.black,
-                              padding: EdgeInsets.all(19),
+                              padding: const EdgeInsets.all(19),
                               child:
-                              IconWidget(image: IconsAsset.camera),
+                              const IconWidget(image: IconsAsset.camera),
                             ),
                           );
                         }
@@ -139,10 +139,6 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                 snapshot.hasData) {
                               final media =
                               controller.galleryMedia[index - 1];
-                              final isSelected = controller
-                                  .selectedMediaIndices
-                                  .contains(index).obs;
-                              final filePath = snapshot.data!.path;
 
                               return Stack(
                                 alignment: Alignment.bottomRight,
@@ -161,7 +157,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                                 Uint8List?>(
                                               future: media
                                                   .thumbnailDataWithSize(
-                                                ThumbnailSize(
+                                                const ThumbnailSize(
                                                     200, 200),
                                               ),
                                               builder: (context,
@@ -181,7 +177,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                                         fit: BoxFit
                                                             .cover,
                                                       ),
-                                                      Positioned
+                                                      const Positioned
                                                           .fill(
                                                         child:
                                                         Center(
@@ -197,7 +193,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                                     color: Colors
                                                         .grey[
                                                     300],
-                                                    child: Center(
+                                                    child: const Center(
                                                         child:
                                                         CircularProgressIndicator()),
                                                   );
@@ -218,7 +214,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                     child: Center(
                                       child: IconWidget(
                                         image: IconsAsset.check,
-                                        padding: EdgeInsets.all(13),
+                                        padding: const EdgeInsets.all(13),
                                         backgroundColor:
                                         AppColors.white,
                                         borderRadius: 110,

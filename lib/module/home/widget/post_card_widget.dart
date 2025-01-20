@@ -48,7 +48,7 @@ class PostCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: AppColors.white,
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: AppColors.boxShadeGreyColor,
             spreadRadius: 1,
@@ -169,7 +169,7 @@ class PostCard extends StatelessWidget {
           children: [
             IconWidget(
               borderRadius:90,
-              padding: EdgeInsets.all(8),
+              padding: const EdgeInsets.all(8),
               backgroundColor: AppColors.primaryColor1,
               image: IconsAsset.pin,
               height: 16.dp,
@@ -196,7 +196,7 @@ class PostCard extends StatelessWidget {
             width: 19.dp,
             favoriteIcon:isLiked.value? true:false,
             icon: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
-            total:NumberFormatter().formatNumber( likesCount.value??0),
+            total:NumberFormatter().formatNumber( likesCount.value),
             onTapIcon: () async {
               if (!await CheckInternetConnection().internetAvailable()) {
                 AppSnackBar.noInterNetSnackBar();

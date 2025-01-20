@@ -3,6 +3,8 @@ import 'dart:async';
 
 
 class AnimationHomePage extends StatefulWidget {
+  const AnimationHomePage({super.key});
+
   @override
   _AnimationHomePageState createState() => _AnimationHomePageState();
 }
@@ -22,13 +24,13 @@ class _AnimationHomePageState extends State<AnimationHomePage> {
   }
 
   void startVerticalScroll() {
-    _timer = Timer.periodic(Duration(seconds: 3), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
       setState(() {
         currentIndex = (currentIndex + 1) % verticalItems.length;
       });
       _pageController.animateToPage(
         currentIndex,
-        duration: Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
     });
@@ -45,7 +47,7 @@ class _AnimationHomePageState extends State<AnimationHomePage> {
   Widget build(BuildContext context) {
     return Positioned(
       height: MediaQuery.of(context).size.height * 0.4,
-      child: Container(
+      child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.2,
 
         child: Stack(
@@ -66,7 +68,7 @@ class _AnimationHomePageState extends State<AnimationHomePage> {
                           alignment: Alignment.center,
                           child: Text(
                             verticalItems[index],
-                            style: TextStyle(color: Colors.white, fontSize: 24),
+                            style: const TextStyle(color: Colors.white, fontSize: 24),
                           ),
                         ),
                       );
@@ -74,19 +76,19 @@ class _AnimationHomePageState extends State<AnimationHomePage> {
                   ),
                 ),
                 // Horizontal Scroll List
-                Container(
+                SizedBox(
                   height: 100,
                   child: PageView.builder(
                     itemCount: horizontalItems.length,
                     itemBuilder: (context, index) {
                       return Container(
                         width: 200,
-                        margin: EdgeInsets.symmetric(horizontal: 10),
+                        margin: const EdgeInsets.symmetric(horizontal: 10),
                         alignment: Alignment.center,
                         color: Colors.green,
                         child: Text(
                           horizontalItems[index],
-                          style: TextStyle(color: Colors.white, fontSize: 24),
+                          style: const TextStyle(color: Colors.white, fontSize: 24),
                         ),
                       );
                     },
@@ -102,7 +104,7 @@ class _AnimationHomePageState extends State<AnimationHomePage> {
                 height: 60,
                 color: Colors.red,
                 alignment: Alignment.center,
-                child: Text(
+                child: const Text(
                   'Fixed Container',
                   style: TextStyle(color: Colors.white, fontSize: 20),
                 ),

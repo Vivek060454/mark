@@ -16,6 +16,10 @@ import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
+import '../../../widgets/icon_widget.dart';
+import '../../home/widget/home_summary_detail_widget.dart';
+import '../../home/widget/menu_option_widget.dart';
+
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -39,6 +43,39 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
+      appBar:PreferredSize(
+        preferredSize: Size.fromHeight(60.dp),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: AppBar(
+
+            elevation: 0,
+            actions: const [
+              MenuOption()
+            ],
+            backgroundColor: AppColors.white,
+            leadingWidth: MediaQuery.of(context).size.width * 0.15,
+            title:  const Center(
+              child: HomeScoreCardDetail(
+                animatedContainer: true,
+              ),
+            ),
+            leading: MyRippleEffectWidget(
+              onTap: () {
+                Get.toNamed(Routes.postGalleryScreen);
+
+                // _showCreatePostBottomSheet(context);
+              },
+              child:  IconWidget(
+                padding: EdgeInsets.all(4),
+                image: IconsAsset.editCircle,
+                height: 24.dp,
+                width: 24.dp,
+              ),
+            ),
+          ),
+        ),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),

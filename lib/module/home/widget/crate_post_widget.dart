@@ -9,12 +9,11 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../utils/assets.dart';
 import '../../../utils/strings_utils.dart';
-import '../../../widgets/custom_textfield.dart';
 import '../../../widgets/icon_widget.dart';
 import '../controller/home_controller.dart';
 
 class CreatePostBottomSheet extends StatefulWidget {
-  CreatePostBottomSheet({super.key});
+  const CreatePostBottomSheet({super.key});
 
   @override
   State<CreatePostBottomSheet> createState() => _CreatePostBottomSheetState();
@@ -38,7 +37,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             homeController.clearFields();
             Get.back();},
           child: IconWidget(
-            padding: EdgeInsets.all(19),
+            padding: const EdgeInsets.all(19),
             image: IconsAsset.cancel,
             height: 14.dp,
             width: 14.dp,
@@ -166,11 +165,11 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                         fontFamily: AppString.fontFamilyName),
                     fillColor: AppColors.white,
                     filled: true,
-                    prefixIcon: IconWidget(
+                    prefixIcon: const IconWidget(
                       image: IconsAsset.write,
                       padding: EdgeInsets.all(13),
                     ),
-                    contentPadding: EdgeInsets.only(top: 2),
+                    contentPadding: const EdgeInsets.only(top: 2),
                     border: InputBorder.none,
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -185,7 +184,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
 
                 Container(
                   height: 2, // Set the height of the line (adjustable)
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
                         AppColors.primaryColor1,
@@ -242,7 +241,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                           },
                     child: Container(
                       padding:
-                          EdgeInsets.symmetric(horizontal: 26, vertical: 8),
+                          const EdgeInsets.symmetric(horizontal: 26, vertical: 8),
                       decoration: BoxDecoration(
                           color: AppColors.primaryColor1,
                           borderRadius: BorderRadius.circular(8)),
