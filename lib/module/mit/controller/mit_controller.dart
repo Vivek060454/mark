@@ -166,7 +166,7 @@ class MitController extends GetxController {
               backgroundColor: AppColors.green,
             );
             isConnectWithRlLoading.value = true;
-            Get.to(const CongratulationsScreen());
+            Get.off(const CongratulationsScreen());
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

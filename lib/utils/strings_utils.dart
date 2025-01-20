@@ -4,6 +4,7 @@ class AppString {
   static const fontFamilyName = 'OpenSans';
   static const fontFamilyPacifico = 'Pacifico';
   static const tcccFontFamilyName = 'TCCC-UnityText';
+  static const ambridgeRegular = 'AmbridgeDemoRegular';
 
   ///
   static const loading = 'Loading';

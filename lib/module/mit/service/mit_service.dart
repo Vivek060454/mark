@@ -158,14 +158,18 @@ class MitService {
     required String rlId,
   }) async {
     log('endpoint teamMemberService called');
+    final headers = {
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+    };
 
     try {
       var body = {
         "rl_id": rlId,
       };
 
-      final response =
-          await _networkAPICall.post(AppConfig.teamMembersUrl, body: body);
+      final response = await _networkAPICall.post(AppConfig.teamMembersUrl,
+          body: body, header: headers);
       log("teamMemberService response :- ${response.body}");
 
       return response;
