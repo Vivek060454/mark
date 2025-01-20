@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
@@ -6,6 +9,7 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 
 import '../../../helper/shared_preference.dart';
+import '../../../utils/app_colors.dart';
 import '../../../widgets/loading_widget.dart';
 
 class CongratulationsScreen extends StatefulWidget {
@@ -30,7 +34,9 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
     // TODO: implement initState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
-    // Future.delayed(const Duration(seconds: 5),() => Get.offAll( const BottomNavigationScreenN()),);
+    Timer(const Duration(seconds: 3),
+        () => Get.offAll(const BottomNavigationScreenN()));
+    // Future.delayed(const Duration(seconds: 3),() => Get.offAll( const BottomNavigationScreenN()),);
   }
 
   @override
@@ -96,48 +102,52 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SizedBox(height: MediaQuery.sizeOf(context).height / 4),
-                        Text(
-                          "Congratulations",
-                          style: TextStyle(
+                        GradientText(
+                          'Congratulations',
+                          gradient: LinearGradient(
+                            colors: AppColors.textGlobalGradient,
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                          ),
+                          // gradientWidthFactor: 0.9,
+                          style: const TextStyle(
                             fontSize: 36,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: AppString.fontFamilyPacifico,
-                            foreground: Paint()
-                              ..shader = const LinearGradient(
-                                colors: [
-                                  Color.fromRGBO(244, 0, 0, 1),
-                                  Color.fromRGBO(245, 77, 0, 1),
-                                  Color.fromRGBO(230, 130, 46, 1),
-                                  Color.fromRGBO(106, 201, 206, 1),
-                                ],
-                              ).createShader(
-                                const Rect.fromLTWH(0.0, 0.0, 300.0, 70.0),
-                              ),
+                            fontWeight: FontWeight.w400,
+                            fontFamily: AppString.ambridgeRegular,
                           ),
                         ),
+                        // AppText(
+                        // text:   "Congratulations",
+                        //     fontSize: 36,
+                        //     fontWeight: FontWeight.bold,
+                        //     fontFamily: AppString.ambridgeRegular,
+                        // ),
                         const SizedBox(height: 16),
                         const CenteredText(),
                         const SizedBox(height: 40),
                         const AppText(
                           text: "Meet your teammates.",
+                          fontSize: 18,
                         ),
                         const SizedBox(height: 16),
                         Expanded(
-                          child: ListView.builder(
-                            itemCount: mitController
-                                .teamMemberModel.value.teamMembers?.length,
-                            itemBuilder: (context, index) {
-                              return _TeammateTile(
-                                name: mitController.teamMemberModel.value
-                                        .teamMembers?[index].name ??
-                                    "",
-                                imageUrl: mitController.teamMemberModel.value
-                                        .teamMembers?[index].profileImage ??
-                                    '',
-                                // color: Colors.red,
-                              );
-                            },
-                          ),
+                          child: Obx(() {
+                            final teamMembers =
+                                mitController.teamMemberModel.value.teamMembers;
+                            if (teamMembers == null || teamMembers.isEmpty) {
+                              return const SizedBox();
+                            }
+                            return ListView.builder(
+                              itemCount: teamMembers.length,
+                              itemBuilder: (context, index) {
+                                final member = teamMembers[index];
+                                return _TeammateTile(
+                                  name: member.name ?? "Unknown",
+                                  imageUrl: member.profileImage ?? "",
+                                );
+                              },
+                            );
+                          }),
                         ),
                       ],
                     ),
@@ -195,37 +205,51 @@ class CenteredText extends StatelessWidget {
           children: [
             const AppText(
               text: "You've successfully joined the ",
-              fontSize: 18,
+              fontSize: 20,
             ),
-            ShaderMask(
-              shaderCallback: (bounds) => const LinearGradient(
-                colors: [Color(0xFFB2DFDB), Color(0xFF00796B)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ).createShader(bounds),
-              child: Text(
-                "MARK",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: AppString.fontFamilyPacifico,
-                  foreground: Paint()
-                    ..shader = const LinearGradient(
-                      colors: [
-                        Color.fromRGBO(244, 0, 0, 1),
-                        Color.fromRGBO(245, 77, 0, 1),
-                        Color.fromRGBO(230, 130, 46, 1),
-                        Color.fromRGBO(106, 201, 206, 1),
-                      ],
-                    ).createShader(
-                      const Rect.fromLTWH(1000, 1000.0, 1000.0, 1000.0),
-                    ),
-                ),
+            GradientText(
+              'MARK',
+              gradient: LinearGradient(
+                colors: AppColors.textGlobalGradient,
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+              gradientWidthFactor: 0.8,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                fontFamily: AppString.tcccFontFamilyName,
               ),
             ),
+            // ShaderMask(
+            //   shaderCallback: (bounds) => const LinearGradient(
+            //     colors: [Color(0xFFB2DFDB), Color(0xFF00796B)],
+            //     begin: Alignment.topLeft,
+            //     end: Alignment.bottomRight,
+            //   ).createShader(bounds),
+            //   child: Text(
+            //     "MARK",
+            //     style: TextStyle(
+            //       fontSize: 20,
+            //       fontWeight: FontWeight.w600,
+            //       fontFamily: AppString.fontFamilyPacifico,
+            //       foreground: Paint()
+            //         ..shader = const LinearGradient(
+            //           colors: [
+            //             Color.fromRGBO(244, 0, 0, 1),
+            //             Color.fromRGBO(245, 77, 0, 1),
+            //             Color.fromRGBO(230, 130, 46, 1),
+            //             Color.fromRGBO(106, 201, 206, 1),
+            //           ],
+            //         ).createShader(
+            //           const Rect.fromLTWH(1000, 1000.0, 1000.0, 1000.0),
+            //         ),
+            //     ),
+            //   ),
+            // ),
             const AppText(
               text: ' Team.',
-              fontSize: 18,
+              fontSize: 20,
             ),
           ],
         ),

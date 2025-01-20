@@ -3,6 +3,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
+import 'package:mark_app/module/mit/screen/create_order_screen.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
@@ -46,7 +47,8 @@ class SummaryScreen extends StatefulWidget {
 class _SummaryScreenState extends State<SummaryScreen> {
   final MitController mitController = Get.put(MitController());
 
-  final MitController mitControllerView =Get.find();
+  final MitController mitControllerView = Get.find();
+
   apiCall() async {
     await mitController.getOrdersHistoryService();
   }
@@ -132,7 +134,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     thickness: 0.5,
                   ),
                   // Stats Section
-                   Padding(
+                  Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
                     child: Row(
@@ -155,7 +157,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontSize: 10,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.liveMits??'',
+                                        text: mitController.orderHistoryModel
+                                                .value.liveMits ??
+                                            '',
                                         fontSize: 18,
                                         fontWeight: FontWeight.w600,
                                         fontFamily:
@@ -179,7 +183,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontSize: 10,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.totalMits??'',
+                                        text: mitController.orderHistoryModel
+                                                .value.totalMits ??
+                                            '',
                                         fontSize: 18,
                                         fontWeight: FontWeight.w600,
                                         fontFamily:
@@ -211,7 +217,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontWeight: FontWeight.w600,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.totalExecutions??'',
+                                        text: mitController.orderHistoryModel
+                                                .value.totalExecutions ??
+                                            '',
                                         fontSize: 28,
                                         fontWeight: FontWeight.w600,
                                         fontFamily:
@@ -308,8 +316,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
           padding: EdgeInsets.only(bottom: 60.dp),
           child: ElevatedButton(
             onPressed: () {
-              Get.toNamed(
-                Routes.createOrderScreen,
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: AppColors.lightShadeGreyColor,
+
+                builder: (context) => const CreateOrderScreen(),
               );
             },
             style: ElevatedButton.styleFrom(
@@ -568,14 +580,13 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ? CongratulationsScreen()
-
+                              ?SummaryScreen()
                               ///TODO remove hardcoded logic
                               // showAlernatescreen
-                              //                 ? const SummaryScreen()
-                              //                 : checkTodayFormSubmitted
-                              //                     ? const SummaryScreen()
-                              //                     : const MitFirstScreen()
+                              //     ? const SummaryScreen()
+                              //     : checkTodayFormSubmitted
+                              //         ? const SummaryScreen()
+                              //         : const MitFirstScreen()
                               : selectedTab.value == 3
                                   ? const ExecutionsScreen()
                                   : const ConnectHubScreen(),
