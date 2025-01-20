@@ -45,8 +45,6 @@ class _HomeScreenState extends State<HomeScreen>
   final HomeController homeController = Get.put(HomeController());
   final ScrollController _scrollController = ScrollController();
   final GlobalKey appBarKey = GlobalKey();
-  OverlayEntry? _overlayEntry;
-  final MitController mitController = Get.put(MitController());
 
   @override
   void initState() {
@@ -90,43 +88,9 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
-  void _toggleMenu() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    } else {
-      _showOverlayMenu();
-    }
-  }
 
-  void _showOverlayMenu() {
-    if (appBarKey.currentContext == null) {
-      debugPrint("AppBar key context is null. Cannot show overlay menu.");
-      return;
-    }
 
-    RenderBox renderBox =
-        appBarKey.currentContext!.findRenderObject() as RenderBox;
-    Offset position = renderBox.localToGlobal(Offset.zero);
 
-    _overlayEntry = OverlayEntry(
-      builder: (context) {
-        return Positioned(
-            top: position.dy + 50, right: 15, child: MenuOption());
-      },
-    );
-
-    Overlay.of(context).insert(_overlayEntry!);
-  }
-
-  @override
-  void dispose() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    }
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {

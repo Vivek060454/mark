@@ -6,6 +6,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
+import '../../../helper/number_formatter.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/app_text.dart';
@@ -118,10 +119,10 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               // Center the row horizontally
               children: [
-                _buildIconWithData('Active Users', '${homeController.scoreCardModel.value.totalUsers??' '}', IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
+                _buildIconWithData('Active Users',NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
                 _buildIconWithData(
-                    'Total Execution',  '${homeController.scoreCardModel.value.noOfExecutions??' '}', IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
-                _buildIconWithData('Active Teams',  '${homeController.scoreCardModel.value.noOfTeams??' '}', IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
+                    'Total Execution', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions??0) , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
+                _buildIconWithData('Active Teams', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
               ],
             ),
           ),

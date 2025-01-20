@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -31,12 +32,20 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
   final GlobalKey appBarKey = GlobalKey();
-  OverlayEntry? _overlayEntry;
+  final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
+  late CrispConfig config;
 
   @override
   void initState() {
-    // TODO: implement initState
+
     super.initState();
+    config = CrispConfig(
+      websiteID: websiteID,
+      user: User(
+        email: AppSharedPreference.getEmail,
+        nickName: AppSharedPreference.getUserName,
+      ),
+    );
     apiCall();
   }
 
@@ -56,42 +65,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  void _toggleMenu() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    } else {
-      _showOverlayMenu();
-    }
-  }
-
-  void _showOverlayMenu() {
-    if (appBarKey.currentContext == null) {
-      debugPrint("AppBar key context is null. Cannot show overlay menu.");
-      return;
-    }
-
-    RenderBox renderBox =
-    appBarKey.currentContext!.findRenderObject() as RenderBox;
-    Offset position = renderBox.localToGlobal(Offset.zero);
-
-    _overlayEntry = OverlayEntry(
-      builder: (context) {
-        return Positioned(
-            top: position.dy + 50, right: 15, child: const MenuOption());
-      },
-    );
-
-    Overlay.of(context).insert(_overlayEntry!);
-  }
-  @override
-  void dispose() {
-    if (_overlayEntry != null) {
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-    }
-    super.dispose();
-  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -226,7 +199,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       SizedBox(height: 8.dp),
                       menuOption(
-                        onTap: () {},
+                        onTap: () async {
+                          await FlutterCrispChat.openCrispChat(config: config);
+
+                        },
                         title: AppString.support,
                         imagePath: IconsAsset.support,
                       ),
