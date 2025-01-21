@@ -51,8 +51,13 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
     super.initState();
     bottomNavController.pageController = PageController(initialPage: 1);
     mitController.getRole();
+    // WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
 
     log('show alternate screen getRole- ${mitController.roleId.value}');
+  }
+
+  apiCall() async {
+    await mitController.getChannelDataApi();
   }
 
   Color _getColorForTab(int index) {
@@ -119,13 +124,13 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                      // && mitController.roleId.value
-                      //         ? SummaryScreen()
-                      //         : selectedTab.value == 2
-                                  ? SummaryScreen()
-                                  : selectedTab.value == 3
-                                      ? const MitFormScreen()
-                                      : const ConnectHubScreen(),
+                              // && mitController.roleId.value
+                              //         ? SummaryScreen()
+                              //         : selectedTab.value == 2
+                              ? SummaryScreen()
+                              : selectedTab.value == 3
+                                  ? const MitFormScreen()
+                                  : const ConnectHubScreen(),
                   Stack(
                     alignment: Alignment.center,
                     children: [

@@ -349,10 +349,8 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                               mitController.answerList.any((item) => item.isNotEmpty);
                                           bool imageListValidation =
                                               mitController.argDataList.any((item) => item.isNotEmpty);
-                                          // Check if there are mismatched answers and images
                                           bool mismatchedAnswerImage = false;
 
-// Assuming both lists have the same length; otherwise, handle length mismatch
                                           int maxLength = mitController.answerList.length;
                                           if (mitController.argDataList.length > maxLength) {
                                             maxLength = mitController.argDataList.length;

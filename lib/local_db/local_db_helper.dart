@@ -93,13 +93,13 @@ class DatabaseHelper {
 
       final db = await instance.database;
       int data = await db.insert('outlets', outlet.toMap());
-      // if (networkController.isConnected.value == false) {
+      if (networkController.isConnected.value == false) {
         AppSnackBar.showSnackBar(
           title: 'Success',
           message: 'Form submitted successfully',
           backgroundColor: AppColors.successColour,
         );
-      // }
+      }
       return data;
     } catch (e, st) {
       AppSnackBar.showSnackBar(

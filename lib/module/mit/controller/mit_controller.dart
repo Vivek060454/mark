@@ -98,7 +98,6 @@ class MitController extends GetxController {
             fetchLocalChannelData();
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -111,7 +110,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -124,7 +122,6 @@ class MitController extends GetxController {
           fetchLocalChannelData();
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -135,7 +132,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isChannelLoading.value = false;
 
@@ -163,14 +159,13 @@ class MitController extends GetxController {
             AppSnackBar.showSnackBar(
               title: 'Success',
               message: json["message"],
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.successColour,
             );
             isConnectWithRlLoading.value = true;
             Get.off(const CongratulationsScreen());
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
             Get.back();
@@ -182,7 +177,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -191,7 +185,6 @@ class MitController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -200,7 +193,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isConnectWithRlLoading.value = true;
 
@@ -223,13 +215,12 @@ class MitController extends GetxController {
         // AppSnackBar.showSnackBar(
         //   title: 'Success',
         //   message: 'Channel data loaded from local storage.',
-        //   backgroundColor: AppColors.green,
+        //   backgroundColor: AppColors.successColour,
         // );
       } else {
         AppSnackBar.showSnackBar(
           title: 'No Data',
           message: 'No channel data found in local storage.',
-          backgroundColor: AppColors.red,
         );
       }
     } catch (e, st) {
@@ -237,7 +228,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
     }
   }
@@ -274,7 +264,7 @@ class MitController extends GetxController {
     } catch (e, st) {
       compressing.value = false;
       log("testCompressAndGetFile error--------->$e---------->$st");
-    } finally{
+    } finally {
       compressing.value = false;
     }
     return null;
@@ -283,47 +273,52 @@ class MitController extends GetxController {
   /// offline form data
   var outlets = <Outlet>[].obs;
 
-  Future<void> fetchOutlets() async {
+  Future<void> fetchOutlets({
+    bool? navigation,
+  }) async {
     outlets.clear();
     outlets.value = await DatabaseHelper.instance.fetchOutlets();
-    log('outlets.value --- ${outlets.first.toMap()}');
     isSubmitLoading.value = false;
-    // if (!await CheckInternetConnection().internetAvailable()) {
-    //   isSubmitLoading.value = false;
-    //   clearCons();
-    // } else {
-    //   var filteredData = outlets.where((element) => element.isSynced == false).toList();
-    //   if (filteredData.isNotEmpty) {
-    //     for (var a in filteredData) {
-    //       File? compressed1File = await testCompressAndGetFile(File(a.ml1Img ?? ''),
-    //           '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml1Img?.split('.').last}');
-    //       File? compressed2File = await testCompressAndGetFile(File(a.ml2Img ?? ''),
-    //           '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml2Img?.split('.').last}');
-    //       File? compressed3File = await testCompressAndGetFile(File(a.ml3Img ?? ''),
-    //           '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml3Img?.split('.').last}');
-    //
-    //       await submitFormDataApi(
-    //         offlineDataId: a.id,
-    //         outletName: a.outletName,
-    //         channelId: a.channelId,
-    //         userId: a.userId,
-    //         createdAt: a.createdAt,
-    //         milestoneId1: a.ml1Que,
-    //         milestoneId2: a.ml2Que,
-    //         milestoneId3: a.ml3Que,
-    //         milestoneAnswer1: a.ml1Ans,
-    //         milestoneAnswer2: a.ml2Ans,
-    //         milestoneAnswer3: a.ml3Ans,
-    //         isApproved1: a.isApproved1,
-    //         isApproved2: a.isApproved2,
-    //         isApproved3: a.isApproved3,
-    //         milestoneImage1: compressed1File,
-    //         milestoneImage2: compressed2File,
-    //         milestoneImage3: compressed3File,
-    //       );
-    //     }
-    //   }
-    // }
+    if (!await CheckInternetConnection().internetAvailable()) {
+      isSubmitLoading.value = false;
+      clearCons();
+      Navigator.pop(Get.context!);
+      Navigator.pop(Get.context!);
+    } else {
+      var filteredData = outlets.where((element) => element.isSynced == false).toList();
+      if (filteredData.isNotEmpty) {
+        for (var a in filteredData) {
+          await submitFormDataApi(
+            offlineDataId: a.id,
+            outletName: a.outletName,
+            channelId: a.channelId,
+            userId: a.userId,
+            createdAt: a.createdAt,
+            milestoneId1: a.ml1Que,
+            milestoneId2: a.ml2Que,
+            milestoneId3: a.ml3Que,
+            milestoneId4: a.ml4Que,
+            milestoneId5: a.ml5Que,
+            milestoneAnswer1: a.ml1Ans,
+            milestoneAnswer2: a.ml2Ans,
+            milestoneAnswer3: a.ml3Ans,
+            milestoneAnswer4: a.ml4Ans,
+            milestoneAnswer5: a.ml5Ans,
+            isApproved1: a.isApproved1,
+            isApproved2: a.isApproved2,
+            isApproved3: a.isApproved3,
+            isApproved4: a.isApproved4,
+            isApproved5: a.isApproved5,
+            milestoneImage1: a.ml1Img,
+            milestoneImage2: a.ml2Img,
+            milestoneImage3: a.ml3Img,
+            milestoneImage4: a.ml4Img,
+            milestoneImage5: a.ml5Img,
+            navigation: navigation,
+          );
+        }
+      }
+    }
   }
 
   Future<void> addOutlet(Outlet outlet) async {
@@ -350,15 +345,24 @@ class MitController extends GetxController {
     String? milestoneId1,
     String? milestoneId2,
     String? milestoneId3,
+    String? milestoneId4,
+    String? milestoneId5,
     String? milestoneAnswer1,
     String? milestoneAnswer2,
     String? milestoneAnswer3,
+    String? milestoneAnswer4,
+    String? milestoneAnswer5,
     String? isApproved1,
     String? isApproved2,
     String? isApproved3,
-    File? milestoneImage1,
-    File? milestoneImage2,
-    File? milestoneImage3,
+    String? isApproved4,
+    String? isApproved5,
+    List<String>? milestoneImage1,
+    List<String>? milestoneImage2,
+    List<String>? milestoneImage3,
+    List<String>? milestoneImage4,
+    List<String>? milestoneImage5,
+    bool? navigation,
   }) async {
     try {
       isSubmitLoading.value = true;
@@ -375,15 +379,23 @@ class MitController extends GetxController {
           milestoneId1: milestoneId1,
           milestoneId2: milestoneId2,
           milestoneId3: milestoneId3,
+          milestoneId4: milestoneId4,
+          milestoneId5: milestoneId5,
           milestoneAnswer1: milestoneAnswer1,
           milestoneAnswer2: milestoneAnswer2,
           milestoneAnswer3: milestoneAnswer3,
+          milestoneAnswer4: milestoneAnswer4,
+          milestoneAnswer5: milestoneAnswer5,
           isApproved1: isApproved1,
           isApproved2: isApproved2,
           isApproved3: isApproved3,
+          isApproved4: isApproved4,
+          isApproved5: isApproved5,
           milestoneImage1: milestoneImage1,
           milestoneImage2: milestoneImage2,
           milestoneImage3: milestoneImage3,
+          milestoneImage4: milestoneImage4,
+          milestoneImage5: milestoneImage5,
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -392,18 +404,22 @@ class MitController extends GetxController {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
               title: 'Success',
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.successColour,
               message: json["message"],
             );
+            clearCons();
             await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
             hasSubmittedData.value = true;
             lastSubmissionDate.value = DateTime.now(); // Local timezone
             await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
+            if (navigation != false) {
+              Navigator.pop(Get.context!);
+              Navigator.pop(Get.context!);
+            }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -413,7 +429,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -422,7 +437,6 @@ class MitController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -431,13 +445,11 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isSubmitLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
     } finally {
-      clearCons();
       isSubmitLoading.value = false;
     }
   }
@@ -460,7 +472,7 @@ class MitController extends GetxController {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
               title: 'Success',
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.successColour,
               message: json["message"],
             );
             // await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
@@ -472,7 +484,6 @@ class MitController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -482,7 +493,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -491,7 +501,6 @@ class MitController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -500,7 +509,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isSubmitLoading.value = false;
 
@@ -541,7 +549,6 @@ class MitController extends GetxController {
             errorInApiCall.value = true;
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -553,7 +560,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -563,7 +569,6 @@ class MitController extends GetxController {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -573,7 +578,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isChannelLoading.value = false;
 
@@ -615,7 +619,6 @@ class MitController extends GetxController {
             errorInApiCall.value = true;
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -627,7 +630,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -637,7 +639,6 @@ class MitController extends GetxController {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -647,7 +648,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isChannelLoading.value = false;
 
@@ -688,7 +688,6 @@ class MitController extends GetxController {
             errorInApiCall.value = true;
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -700,7 +699,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -710,7 +708,6 @@ class MitController extends GetxController {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -720,7 +717,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isChannelLoading.value = false;
 

@@ -55,6 +55,7 @@ Widget squareNetworkCacheImgWidget({
   BoxFit? fit,
   double? radius,
   double? height,
+  BorderRadiusGeometry? borderRadius,
   double? width,
   Widget Function(BuildContext, String)? placeholder,
   Widget Function(BuildContext, String, Object)? errorWidget,
@@ -64,10 +65,10 @@ Widget squareNetworkCacheImgWidget({
     width: width ?? 80,
     decoration: BoxDecoration(
       color: AppColors.white,
-      borderRadius: BorderRadius.circular(radius ?? 0),
+      borderRadius: borderRadius ?? BorderRadius.circular(radius ?? 0),
     ),
     child: ClipRRect(
-      borderRadius: BorderRadius.circular(radius ?? 0),
+      borderRadius: borderRadius ?? BorderRadius.circular(radius ?? 0),
       child: CachedNetworkImage(
         fit: fit ?? BoxFit.cover,
         height: height ?? 80,
@@ -101,6 +102,7 @@ Widget squareFileImage({
   required String imageUrl,
   BoxFit? fit,
   double? radius,
+  BorderRadiusGeometry? borderRadius,
   double? height,
   double? width,
   Widget Function(BuildContext, String)? placeholder,
@@ -111,10 +113,10 @@ Widget squareFileImage({
     width: width ?? 80,
     decoration: BoxDecoration(
       color: AppColors.black.withOpacity(0.3),
-      borderRadius: BorderRadius.circular(radius ?? 0),
+      borderRadius: borderRadius ?? BorderRadius.circular(radius ?? 0),
     ),
     child: ClipRRect(
-      borderRadius: BorderRadius.circular(radius ?? 0),
+      borderRadius: borderRadius ?? BorderRadius.circular(radius ?? 0),
       child: Image.file(
         File(imageUrl),
         fit: fit ?? BoxFit.cover,

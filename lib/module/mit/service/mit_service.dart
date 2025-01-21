@@ -21,13 +21,9 @@ class MitService {
         'rl_id': rlID.toString(),
         'user_id': userID.toString(),
       };
-      final headers = {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
-      };
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
-      final response = await _networkAPICall.post(AppConfig.connectWithRlUrl,
-          body: body, header: headers);
+      final response = await _networkAPICall.post(AppConfig.connectWithRlUrl, body: body, header: headers);
       log('response ${response.body}');
       return response;
     } catch (e, st) {
@@ -44,14 +40,10 @@ class MitService {
       if (kDebugMode) {
         print('countryId -- $countryId');
       }
-      final headers = {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
-      };
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
-      final response = await _networkAPICall.get(
-          '${AppConfig.getChannelsDataUrl}?country_id=$countryId',
-          header: headers);
+      final response =
+          await _networkAPICall.get('${AppConfig.getChannelsDataUrl}?country_id=$countryId', header: headers);
       return response;
     } catch (e, st) {
       log("getChannelDataService error :- $e $st");
@@ -68,17 +60,24 @@ class MitService {
     String? milestoneId1,
     String? milestoneId2,
     String? milestoneId3,
+    String? milestoneId4,
+    String? milestoneId5,
     String? milestoneAnswer1,
     String? milestoneAnswer2,
     String? milestoneAnswer3,
+    String? milestoneAnswer4,
+    String? milestoneAnswer5,
     String? isApproved1,
     String? isApproved2,
     String? isApproved3,
-    File? milestoneImage1,
-    File? milestoneImage2,
-    File? milestoneImage3,
-  })
-  async {
+    String? isApproved4,
+    String? isApproved5,
+    List<String>? milestoneImage1,
+    List<String>? milestoneImage2,
+    List<String>? milestoneImage3,
+    List<String>? milestoneImage4,
+    List<String>? milestoneImage5,
+  }) async {
     try {
       final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
       log("Headers: $headers");
@@ -90,38 +89,115 @@ class MitService {
 
       request.headers.addAll(headers);
 
-      // Adding milestone images with logging
-      if (milestoneImage1 != null) {
-        log("Adding milestone_image1: ${milestoneImage1.path}");
-        request.files.add(await http.MultipartFile.fromPath(
-          "milestone_image1[]",
-          milestoneImage1.path,
-          filename: milestoneImage1.path.split('/').last,
-        ));
+      /// task 1
+      if ((milestoneImage1 ?? []).isNotEmpty) {
+        log("Adding milestone_image1: $milestoneImage1");
+        final requestBody = {
+          'milestone_id1': milestoneId1 ?? '',
+          'milestone_answer1': milestoneAnswer1 ?? '',
+          'is_approved1': isApproved1 ?? '',
+        };
+        request.fields.addAll(requestBody);
+
+        for (var a in (milestoneImage1 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "milestone_image1[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
       } else {
-        log("milestoneImage1 is null");
+        log("milestoneImage1 is empty");
       }
 
-      if (milestoneImage2 != null) {
-        log("Adding milestone_image2: ${milestoneImage2.path}");
-        request.files.add(await http.MultipartFile.fromPath(
-          "milestone_image2[]",
-          milestoneImage2.path,
-          filename: milestoneImage2.path.split('/').last,
-        ));
+      /// task 2
+      if ((milestoneImage2 ?? []).isNotEmpty) {
+        log("Adding milestone_image2: $milestoneImage2");
+        final requestBody = {
+          'milestone_id2': milestoneId2 ?? '',
+          'milestone_answer2': milestoneAnswer2 ?? '',
+          'is_approved2': isApproved2 ?? '',
+        };
+        request.fields.addAll(requestBody);
+        for (var a in (milestoneImage2 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "milestone_image2[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
       } else {
-        log("milestoneImage2 is null");
+        log("milestoneImage2 is empty");
       }
 
-      if (milestoneImage3 != null) {
-        log("Adding milestone_image3: ${milestoneImage3.path}");
-        request.files.add(await http.MultipartFile.fromPath(
-          "milestone_image3[]",
-          milestoneImage3.path,
-          filename: milestoneImage3.path.split('/').last,
-        ));
+      /// task 3
+      if ((milestoneImage3 ?? []).isNotEmpty) {
+        log("Adding milestone_image3: $milestoneImage3");
+        final requestBody = {
+          'milestone_id3': milestoneId3 ?? '',
+          'milestone_answer3': milestoneAnswer3 ?? '',
+          'is_approved3': isApproved3 ?? '',
+        };
+        request.fields.addAll(requestBody);
+        for (var a in (milestoneImage3 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "milestone_image3[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
       } else {
-        log("milestoneImage3 is null");
+        log("milestoneImage3 is empty");
+      }
+
+      /// task 4
+      if ((milestoneImage4 ?? []).isNotEmpty) {
+        log("Adding milestone_image4: $milestoneImage4");
+        final requestBody = {
+          'milestone_id4': milestoneId4 ?? '',
+          'milestone_answer4': milestoneAnswer4 ?? '',
+          'is_approved4': isApproved4 ?? '',
+        };
+        request.fields.addAll(requestBody);
+        for (var a in (milestoneImage4 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "milestone_image4[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
+      } else {
+        log("milestoneImage4 is empty");
+      }
+
+      /// task 5
+      if ((milestoneImage5 ?? []).isNotEmpty) {
+        log("Adding milestone_image5: $milestoneImage5");
+        final requestBody = {
+          'milestone_id5': milestoneId5 ?? '',
+          'milestone_answer5': milestoneAnswer5 ?? '',
+          'is_approved5': isApproved5 ?? '',
+        };
+        request.fields.addAll(requestBody);
+        for (var a in (milestoneImage5 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "milestone_image5[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
+      } else {
+        log("milestoneImage5 is empty");
       }
 
       // Adding form fields with logging
@@ -129,15 +205,6 @@ class MitService {
         'outlet_name': outletName ?? '',
         'channel_id': channelId ?? '',
         'user_id': userId ?? '',
-        'milestone_id1': milestoneId1 ?? '',
-        'milestone_answer1': milestoneAnswer1 ?? '',
-        'is_approved1': isApproved1 ?? '',
-        'milestone_id2': milestoneId2 ?? '',
-        'milestone_answer2': milestoneAnswer2 ?? '',
-        'is_approved2': isApproved2 ?? '',
-        'milestone_id3': milestoneId3 ?? '',
-        'milestone_answer3': milestoneAnswer3 ?? '',
-        'is_approved3': isApproved3 ?? '',
         'offline_time': createdAt ?? '',
       };
 
@@ -155,20 +222,17 @@ class MitService {
       log("submitFormService body as string: ${utf8.decode(response.bodyBytes)}");
 
       return response;
-
     } catch (e, st) {
       log("submitFormService error :- $e $st");
       rethrow;
     }
   }
+
   static Future<http.Response> uploadImageAsPost({
     File? image,
-  })
-  async {
+  }) async {
     try {
-      final headers = {
-        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
-      };
+      final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
       final request = http.MultipartRequest(
         'POST',
         Uri.parse('${AppConfig.BASE_URL}${AppConfig.uploadImageAsPostURL}'),
@@ -176,16 +240,12 @@ class MitService {
 
       request.headers.addAll(headers);
       if (image != null) {
-        request.files.add(await http.MultipartFile.fromPath(
-            "media", image.path,
-            filename: image.path.split('/').last));
+        request.files.add(await http.MultipartFile.fromPath("media", image.path, filename: image.path.split('/').last));
       }
-
 
       const timeoutDuration = Duration(seconds: 40);
 
-      final response = await _networkAPICall.sendMultipartRequestWithTimeout(
-          request, timeoutDuration);
+      final response = await _networkAPICall.sendMultipartRequestWithTimeout(request, timeoutDuration);
 
       log("uploadImageAsPost type: ${response.runtimeType}");
       log("uploadImageAsPost status code: ${response.statusCode}");
@@ -196,16 +256,13 @@ class MitService {
       rethrow;
     }
   }
+
   /// getOrdersHistoryService
   static Future<http.Response> getOrdersHistoryService() async {
     try {
-      final headers = {
-        'Accept': 'application/json',
-        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
-      };
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
-      final response = await _networkAPICall.get(AppConfig.getOrdersHistoryUrl,
-          header: headers);
+      final response = await _networkAPICall.get(AppConfig.getOrdersHistoryUrl, header: headers);
       log("getOrdersHistoryService response :- ${response.body}");
 
       return response;
@@ -219,18 +276,14 @@ class MitService {
     required String rlId,
   }) async {
     log('endpoint teamMemberService called');
-    final headers = {
-      'Accept': 'application/json',
-      'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
-    };
+    final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
     try {
       var body = {
         "rl_id": rlId,
       };
 
-      final response = await _networkAPICall.post(AppConfig.teamMembersUrl,
-          body: body, header: headers);
+      final response = await _networkAPICall.post(AppConfig.teamMembersUrl, body: body, header: headers);
       log("teamMemberService response :- ${response.body}");
 
       return response;
@@ -248,8 +301,7 @@ class MitService {
         "channel_id": rlId,
       };
 
-      final response = await _networkAPICall
-          .post(AppConfig.getMilestonesByChannelUrl, body: body);
+      final response = await _networkAPICall.post(AppConfig.getMilestonesByChannelUrl, body: body);
       return response;
     } catch (e, st) {
       log("getMilestonesByChannelService error :- $e $st");

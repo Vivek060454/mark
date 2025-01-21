@@ -1,14 +1,12 @@
-import 'dart:io';
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/model/outlet_model.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
+import 'package:mark_app/module/mit/widget/select_cover_image_dialog.dart';
 import 'package:mark_app/utils/app_colors.dart';
-import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/widgets/app_text.dart';
 
 import '../../../model/channel_data_model.dart';
@@ -28,56 +26,14 @@ class TaskFormScreen extends StatefulWidget {
 class TaskFormScreenState extends State<TaskFormScreen> {
   final MitController mitController = Get.find();
 
-  // List<Task> tasks = [
-  //   Task(
-  //       id: 1,
-  //       description:
-  //           "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       color: AppColors.orangeColorLight),
-  //   Task(
-  //       id: 2,
-  //       description: "Lorem ipsum dolor sit amet, consectetur adipi",
-  //       color: AppColors.orangeColorDark),
-  //   Task(
-  //       id: 3,
-  //       description:
-  //           "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
-  //       color: AppColors.tealColor),
-  // ];
-
-  // bool isValid = false;
-
-  // void validateForm() {
-  //   setState(() {
-  //     isValid =
-  //         tasks.any((task) => task.isImageUploaded && task.answer != null);
-  //   });
-  // }
-
-  // void onSubmit() {
-  //   if (!isValid) {
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       const SnackBar(
-  //           content: Text(
-  //               "Please upload an image and select Yes/No for at least one task.")),
-  //     );
-  //     return;
-  //   }
-  //
-  //   // Proceed with submission logic
-  //   ScaffoldMessenger.of(context).showSnackBar(
-  //     const SnackBar(content: Text("Form submitted successfully!")),
-  //   );
-  // }
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      mitController.clearCons();
-      mitController.fetchOutlets();
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   mitController.clearCons();
+    //   mitController.fetchOutlets();
+    // });
   }
 
   @override
@@ -140,8 +96,13 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Image.asset(
-                  'assets/icons/edit.png',
+                MyRippleEffectWidget(
+                  onTap: () {
+                    Get.back();
+                  },
+                  child: Image.asset(
+                    'assets/icons/edit.png',
+                  ),
                 ),
               ],
             ),
@@ -165,37 +126,25 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                   color: AppColors.blackTextColor,
                 ),
                 Text(
-                  "total ${mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length} tasks",
-                  style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.redColor),
+                  "total ${mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0} tasks",
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600, color: AppColors.redColor),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            if (mitController.selectChannelId.value.isNotEmpty &&
-                mitController.channelIndex.value != -1)
+            if (mitController.selectChannelId.value.isNotEmpty && mitController.channelIndex.value != -1)
               Expanded(
                 child: ListView.builder(
-                  itemCount: mitController
-                          .channelDataModel
-                          .value
-                          .data?[mitController.channelIndex.value]
-                          .milestones
-                          ?.length ??
-                      0,
+                  itemCount:
+                      mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??
+                          0,
                   itemBuilder: (context, index) {
-                    var data = mitController
-                        .channelDataModel
-                        .value
-                        .data?[mitController.channelIndex.value]
-                        .milestones?[index];
+                    var data =
+                        mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
                     return Card(
                       margin: const EdgeInsets.symmetric(vertical: 8),
                       color: _getRandomColorForIndex(index),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       child: IntrinsicHeight(
                         // Add this to ensure proper height constraints
                         child: Row(
@@ -229,31 +178,17 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                         data?.milestoneoptions?.length ?? 0,
                                         (optionIndex) {
                                           return selectOptionRadio(
-                                            title: data
-                                                    ?.milestoneoptions?[
-                                                        optionIndex]
-                                                    .option ??
-                                                '-',
+                                            title: data?.milestoneoptions?[optionIndex].option ?? '-',
                                             onTap: () {
-                                              mitController.answerList[index]
-                                                  .value = (data
-                                                          ?.milestoneoptions?[
-                                                              optionIndex]
-                                                          .id ??
-                                                      0)
-                                                  .toString();
+                                              mitController.answerList[index].value =
+                                                  (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
                                               Get.forceAppUpdate();
                                               print(
                                                   ' mitController.answerList[index].value -- ${mitController.answerList[index].value}');
                                             },
                                             isSelected: RxBool(
-                                              mitController.answerList[index]
-                                                      .value ==
-                                                  data
-                                                      ?.milestoneoptions?[
-                                                          optionIndex]
-                                                      .id
-                                                      .toString(),
+                                              mitController.answerList[index].value ==
+                                                  data?.milestoneoptions?[optionIndex].id.toString(),
                                             ),
                                           );
                                         },
@@ -300,78 +235,109 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                 // );
                               },
                               argData: mitController.argDataList[index],
+                              clearFile: () {
+                                mitController.argDataList[index].clear();
+                                Get.forceAppUpdate();
+                              },
                               noFileChosenOnTap: () {
-                                if (mitController
-                                    .argDataList[index].isNotEmpty) {
+                                if (mitController.argDataList[index].isNotEmpty) {
                                   Get.dialog(
                                     FullScreenImageViewer(
-                                      imageUrl: mitController.argDataList[index]
-                                              [0] ??
-                                          '',
+                                      imageUrl: mitController.argDataList[index][0] ?? '',
                                     ),
                                   );
                                 }
                               },
                             ),
-                            // Expanded(
-                            //   flex: 1,
-                            //   child: GestureDetector(
-                            //     onTap: () => _takePhoto(context),
-                            //     child: Container(
-                            //       height: double.infinity, // Add this to fill available height
-                            //       decoration: BoxDecoration(
-                            //         borderRadius: const BorderRadius.only(
-                            //           topRight: Radius.circular(16),
-                            //           bottomRight: Radius.circular(16),
-                            //         ),
-                            //         image: task.imagePath != null
-                            //             ? DecorationImage(
-                            //           image: FileImage(File(task.imagePath!)),
-                            //           fit: BoxFit.cover,
-                            //         )
-                            //             : const DecorationImage(
-                            //           image: AssetImage(IconsAsset.imagePlaceholder),
-                            //           fit: BoxFit.cover,
-                            //         ),
-                            //         color: Colors.black.withOpacity(0.2),
-                            //       ),
-                            //     ),
-                            //   ),
-                            // ),
                           ],
                         ),
                       ),
                     );
-
-                    // final task = tasks[index];
-                    // return TaskCard(
-                    //   task: task,
-                    //   onAnswerChanged: (value) {
-                    //     setState(() {
-                    //       task.answer = value;
-                    //       validateForm();
-                    //     });
-                    //   },
-                    //   onImageUploaded: (imagePath) {
-                    //     setState(() {
-                    //       task.isImageUploaded = true;
-                    //       task.imagePath = imagePath;
-                    //       validateForm();
-                    //     });
-                    //   },
-                    // );
                   },
                 ),
               ),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () {},
+              onPressed: mitController.isSubmitLoading.value
+                  ? () {}
+                  : () async {
+                      if (mitController.outletNameCon.text.trim().isEmpty) {
+                        AppSnackBar.showSnackBar(
+                          title: 'Error',
+                          message: 'Please add outlet name',
+                        );
+                      } else if (
+                          // Check if value contains only alphanumeric characters and spaces
+                          !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
+                        AppSnackBar.showSnackBar(
+                          title: 'Error',
+                          message: 'Only letters, numbers, and spaces are allowed',
+                        );
+                      } else if (mitController.selectChannel.value.isEmpty ||
+                          mitController.selectChannelId.value.isEmpty) {
+                        AppSnackBar.showSnackBar(
+                          title: 'Error',
+                          message: 'Please select channel',
+                        );
+                      } else {
+                        bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
+                        bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
+                        bool mismatchedAnswerImage = false;
+
+                        int maxLength = mitController.answerList.length;
+                        if (mitController.argDataList.length > maxLength) {
+                          maxLength = mitController.argDataList.length;
+                        }
+
+                        for (int i = 0; i < maxLength; i++) {
+                          bool hasAnswer =
+                              i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                          bool hasImage =
+                              i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+
+                          // If there is an answer without an image or vice versa
+                          if ((hasAnswer && !hasImage) || (!hasAnswer && hasImage)) {
+                            mismatchedAnswerImage = true;
+                            break;
+                          }
+                        }
+                        if (!answerListValidation && !imageListValidation) {
+                          AppSnackBar.showSnackBar(
+                            title: 'Error',
+                            message: 'Please attempt at-least one task',
+                          );
+                        } else if (!answerListValidation) {
+                          AppSnackBar.showSnackBar(
+                            title: 'Error',
+                            message: 'Please fill answer of at-least one task',
+                          );
+                        } else if (!imageListValidation) {
+                          AppSnackBar.showSnackBar(
+                            title: 'Error',
+                            message: 'Please click at-least one image',
+                          );
+                        } else if (mismatchedAnswerImage) {
+                          AppSnackBar.showSnackBar(
+                            title: 'Error',
+                            message: 'You must click an image for the task you answered',
+                          );
+                        } else {
+                          mitController.imageSelected.value = '';
+                          selectCoverImage();
+                        }
+                      }
+                    },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red,
                 minimumSize: const Size(double.infinity, 50),
               ),
-              child: const Text("Mark as complete",
-                  style: TextStyle(color: Colors.white, fontSize: 18)),
+              child: Obx(
+                () => AppText(
+                  text: mitController.isSubmitLoading.value ? 'Loading' : "Mark as complete",
+                  color: Colors.white,
+                  fontSize: 18,
+                ),
+              ),
             ),
           ],
         ),
@@ -379,81 +345,192 @@ class TaskFormScreenState extends State<TaskFormScreen> {
     );
   }
 
-  Widget takeAPhotoRow(
-      {void Function()? takeAPhotoOnTap,
-      void Function()? noFileChosenOnTap,
-      required RxList<String> argData,
-      required Milestone? data}) {
+  Widget takeAPhotoRow({
+    void Function()? takeAPhotoOnTap,
+    void Function()? noFileChosenOnTap,
+    void Function()? clearFile,
+    required RxList<String> argData,
+    required Milestone? data,
+  }) {
     return Expanded(
       flex: 1,
-      child: GestureDetector(
-        onTap: takeAPhotoOnTap,
-        child: Container(
-          height: double.infinity, // Add this to fill available height
-
-          child: !mitController.errorInApiCall.value
-              ? squareNetworkCacheImgWidget(
-                  imageUrl: data?.image ?? '',
-                  radius: 8,
-                )
-              : squareFileImage(
-                  imageUrl: data?.image ?? '',
-                  radius: 8,
-                ),
-          color: Colors.black.withOpacity(0.2),
-        ),
-      ),
-    );
-
-    return Row(
-      children: [
-        MyRippleEffectWidget(
-          borderRadius: 4,
-          onTap: takeAPhotoOnTap,
-          child: Container(
+      child: Stack(
+        children: [
+          Container(
+            width: double.infinity,
+            height: double.infinity,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              border: Border.all(
-                color: AppColors.green,
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(16),
+                bottomRight: Radius.circular(16),
               ),
+              color: Colors.grey.shade200,
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: AppText(
-                text: 'Take a Photo',
-                fontWeight: FontWeight.w500,
-                fontSize: 14.dp,
-                letterSpacing: 0.2,
-                color: AppColors.green,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(16),
+                bottomRight: Radius.circular(16),
               ),
+              child: argData.isNotEmpty
+                  ? (argData.length == 1
+                      ? MyRippleEffectWidget(
+                          onTap: () {
+                            Get.dialog(
+                              FullScreenImageViewer(
+                                imageUrl: argData[0],
+                              ),
+                            );
+                          },
+                          child: squareFileImage(
+                            imageUrl: argData.first,
+                          ),
+                        )
+                      : Column(
+                          children: List.generate(
+                            2,
+                            (index) => Expanded(
+                              child: Stack(
+                                children: [
+                                  MyRippleEffectWidget(
+                                    onTap: () {
+                                      Get.dialog(
+                                        FullScreenImageViewer(
+                                          imageUrl: argData[index],
+                                        ),
+                                      );
+                                    },
+                                    child: SizedBox(
+                                      width: double.infinity,
+                                      child: squareFileImage(
+                                        imageUrl: argData[index],
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 4,
+                                    right: 4,
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        argData.removeAt(index);
+                                        Get.forceAppUpdate();
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: Colors.black.withOpacity(0.5),
+                                        ),
+                                        padding: const EdgeInsets.all(4),
+                                        child: const Icon(
+                                          Icons.close,
+                                          color: Colors.white,
+                                          size: 16,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ))
+                  : MyRippleEffectWidget(
+                      onTap: takeAPhotoOnTap,
+                      child: Stack(
+                        children: [
+                          SizedBox(
+                            width: double.infinity,
+                            height: double.infinity,
+                            child: squareNetworkCacheImgWidget(
+                              imageUrl: data?.image ?? '',
+                              fit: BoxFit.cover,
+                              errorWidget: (p0, p1, p2) => squareFileImage(
+                                imageUrl: data?.image ?? '',
+                                radius: 8,
+                              ),
+                            ),
+                          ),
+                          Center(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: AppColors.blackTF.withOpacity(0.5),
+                              ),
+                              width: double.infinity,
+                              height: double.infinity,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.camera_alt,
+                                      color: AppColors.white,
+                                    ),
+                                    AppText(
+                                      text: AppString.takeAPhoto,
+                                      color: AppColors.white,
+                                      textAlign: TextAlign.center,
+                                      fontSize: 13.dp,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
             ),
           ),
-        ),
-        SizedBox(width: 10.dp),
-        Obx(
-          () => MyRippleEffectWidget(
-            borderRadius: 4,
-            onTap: noFileChosenOnTap,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                color: AppColors.green.withOpacity(0.1),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: AppText(
-                  text:
-                      argData.isNotEmpty ? '   View File   ' : 'No File Chosen',
-                  fontWeight: FontWeight.w500,
-                  fontSize: 14.dp,
-                  letterSpacing: 0.2,
-                  color: AppColors.black.withOpacity(0.7),
+          if (argData.length == 1)
+            Positioned(
+              top: 4,
+              right: 8,
+              child: GestureDetector(
+                onTap: () {
+                  argData.removeAt(0);
+                  Get.forceAppUpdate();
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.black.withOpacity(0.5), // Background for contrast
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  child: const Icon(
+                    Icons.close,
+                    color: Colors.white,
+                    size: 16,
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
-      ],
+          if (argData.length == 1)
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 8.0),
+                child: MyRippleEffectWidget(
+                  onTap: takeAPhotoOnTap,
+                  child: Container(
+                    decoration: BoxDecoration(color: AppColors.blackTF.withOpacity(0.5)),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+                      child: AppText(
+                        text: AppString.takeAPhoto,
+                        color: AppColors.white,
+                        textAlign: TextAlign.center,
+                        fontSize: 13.dp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            )
+        ],
+      ),
     );
   }
 
@@ -474,9 +551,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 height: 12,
                 width: 12,
                 decoration: BoxDecoration(
-                  color: isSelected.value
-                      ? AppColors.primaryColor1
-                      : AppColors.transparent,
+                  color: isSelected.value ? AppColors.white.withOpacity(0.7) : AppColors.transparent,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: AppColors.white,
