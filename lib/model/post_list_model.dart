@@ -247,7 +247,7 @@ class PostListData {
         id: json["id"],
         userId: json["user_id"],
         caption: json["caption"],
-        media: json["media"]
+        media: json["media"] == null
             ? []
             : List<String?>.from(json["media"]!.map((x) => x)),
         linkPreview: json["link_preview"],

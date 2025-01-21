@@ -68,7 +68,7 @@ class ChannelData {
         isActive: json["is_active"],
         createdAt: json["created_at"],
         updatedAt: json["updated_at"],
-        milestones: json["milestones"]
+        milestones: json["milestones"] == null
             ? []
             : List<Milestone>.from(
                 json["milestones"]!.map((x) => Milestone.fromJson(x))),

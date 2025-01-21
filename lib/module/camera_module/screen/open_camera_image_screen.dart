@@ -68,37 +68,44 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                               size: 40,
                             ),
                           ),
-                          IconButton(
-                            onPressed: () {
-                              if (widget.index != null) {
-                                Map<String, dynamic> a = <String, dynamic>{
-                                  'file': File(widget.imagePath)
-                                };
-                                mitController
-                                    .argDataList[widget.index ?? 0].value = [a];
-                                Navigator.pop(context);
-                                Navigator.pop(context);
-                              } else {
-                                Navigator.pop(context);
+                          Obx(
+                            () => mitController.compressing.value
+                                ? loadingWidget()
+                                : IconButton(
+                                    onPressed: () async {
+                                      if (widget.index != null) {
+                                        File? compressed1File = await mitController.testCompressAndGetFile(
+                                            File(widget.imagePath),
+                                            '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
+                                        // Map<String, dynamic> a = <String, dynamic>{'file': File(widget.imagePath)};
+                                        mitController.argDataList[widget.index ?? 0].value
+                                            .add(compressed1File?.path ?? widget.imagePath);
+                                        print(
+                                            'mitController --- ${mitController.argDataList[widget.index ?? 0].value}');
+                                        Navigator.pop(context);
+                                        Navigator.pop(context);
+                                        Get.forceAppUpdate();
+                                      } else {
+                                        Navigator.pop(context);
 
-                                // homeController.mediaFiles
-                                //     .add(XFile(widget.imagePath));
-                                // homeController.postContentController();
-                                //
+                                        // homeController.mediaFiles
+                                        //     .add(XFile(widget.imagePath));
+                                        // homeController.postContentController();
+                                        //
 
-                                bottomNavController.pageController
-                                    .animateToPage(
-                                  1,
-                                  duration: const Duration(milliseconds: 400),
-                                  curve: Curves.easeInOut,
-                                );
-                              }
-                            },
-                            icon: Icon(
-                              Icons.done,
-                              color: AppColors.white,
-                              size: 40,
-                            ),
+                                        bottomNavController.pageController.animateToPage(
+                                          1,
+                                          duration: const Duration(milliseconds: 400),
+                                          curve: Curves.easeInOut,
+                                        );
+                                      }
+                                    },
+                                    icon: Icon(
+                                      Icons.done,
+                                      color: AppColors.white,
+                                      size: 40,
+                                    ),
+                                  ),
                           ),
                         ],
                       )

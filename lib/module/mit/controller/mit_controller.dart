@@ -23,7 +23,7 @@ import 'package:path_provider/path_provider.dart';
 
 class MitController extends GetxController {
   TextEditingController outletNameCon = TextEditingController();
-  RxList<RxList<Map<String, dynamic>>> argDataList = <RxList<Map<String, dynamic>>>[].obs;
+  RxList<RxList<String>> argDataList = <RxList<String>>[].obs;
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
@@ -254,8 +254,11 @@ class MitController extends GetxController {
     update();
   }
 
+  RxBool compressing = false.obs;
+
   Future<File?> testCompressAndGetFile(File file, String targetPath) async {
     try {
+      compressing.value = true;
       var result = await FlutterImageCompress.compressAndGetFile(
         file.absolute.path,
         targetPath,
@@ -268,7 +271,10 @@ class MitController extends GetxController {
         return null;
       }
     } catch (e, st) {
+      compressing.value = false;
       log("testCompressAndGetFile error--------->$e---------->$st");
+    } finally{
+      compressing.value = false;
     }
     return null;
   }
