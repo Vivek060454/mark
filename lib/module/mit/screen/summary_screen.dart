@@ -238,31 +238,54 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
                   // Team Members Section
                   Container(
-                    margin:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    padding: const EdgeInsets.all(8),
+                    clipBehavior: Clip.hardEdge,
+                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
                       color: AppColors.orangeColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Stack(
+                      alignment: Alignment.centerRight,
+                      clipBehavior: Clip.hardEdge,
                       children: [
-                        AppText(
-                          text: 'Team members',
-                          color: AppColors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                        // Main content of the container
+                        Padding(
+                          padding: const EdgeInsets.all(8.0), // Padding for inner content
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppText(
+                                text: 'Team members',
+                                color: AppColors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              const SizedBox(height: 20),
+                              const Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                children: [
+                                  TeamMemberAvatar(name: 'Arthur'),
+                                  TeamMemberAvatar(name: 'Colleen'),
+                                  TeamMemberAvatar(name: 'Esther'),
+                                  TeamMemberAvatar(name: 'Edffs'),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                        const SizedBox(height: 16),
-                        const Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            TeamMemberAvatar(name: 'Arthur'),
-                            TeamMemberAvatar(name: 'Colleen'),
-                            TeamMemberAvatar(name: 'Esther'),
-                            TeamMemberAvatar(name: 'Edffs'),
-                          ],
+                        // Top-right corner icon
+                        Positioned(
+                          top: -8, // Adjust as needed to align it to the top
+                          right: -8, // Adjust as needed to align it to the right
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.2), // Semi-transparent background
+                              shape: BoxShape.circle,
+                              // borderRadius: BorderRadius.only(topLeft: Radius.circular(30),bottomLeft: Radius.circular(30))
+                            ),
+                            padding: EdgeInsets.all(16),
+                            child: Image.asset('assets/icons/person_group.png'),
+                          ),
                         ),
                       ],
                     ),
