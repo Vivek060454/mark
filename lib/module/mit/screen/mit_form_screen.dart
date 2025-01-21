@@ -345,37 +345,174 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                         //   );
                                         // }
                                         else {
-                                          final newOutlet = Outlet(
-                                            outletName: mitController.outletNameCon.text,
-                                            channelName: mitController.selectChannel.value,
-                                            channelId: mitController.selectChannelId.value,
-                                            ml1Que: mitController.channelDataModel.value
-                                                    .data?[mitController.channelIndex.value].milestones?[0].id
-                                                    .toString() ??
-                                                '',
-                                            ml1Ans: mitController.answerList[0].value,
-                                            // ml1Img: mitController.argDataList[0][0]['file'].path ?? '',
-                                            ml2Que: mitController.channelDataModel.value
-                                                    .data?[mitController.channelIndex.value].milestones?[1].id
-                                                    .toString() ??
-                                                '',
-                                            ml2Ans: mitController.answerList[1].value,
-                                            // ml2Img: mitController.argDataList[1][0]['file'].path ?? '',
-                                            ml3Que: mitController.channelDataModel.value
-                                                    .data?[mitController.channelIndex.value].milestones?[2].id
-                                                    .toString() ??
-                                                '',
-                                            ml3Ans: mitController.answerList[2].value,
-                                            // ml3Img: mitController.argDataList[2][0]['file'].path ?? '',
-                                            isApproved1: mitController.imageSelected.value == '0' ? '1' : '0',
-                                            isApproved2: mitController.imageSelected.value == '1' ? '1' : '0',
-                                            isApproved3: mitController.imageSelected.value == '2' ? '1' : '0',
-                                            createdAt: DateTime.now().toString().split('.').first,
-                                            isSynced: false,
-                                            userId: AppSharedPreference.getUserId.toString(),
-                                          );
-                                          // log('newOutlet --- ${newOutlet.toMap()}');
-                                          await mitController.addOutlet(newOutlet);
+                                          bool answerListValidation =
+                                              mitController.answerList.any((item) => item.isNotEmpty);
+                                          bool imageListValidation =
+                                              mitController.argDataList.any((item) => item.isNotEmpty);
+                                          // Check if there are mismatched answers and images
+                                          bool mismatchedAnswerImage = false;
+
+// Assuming both lists have the same length; otherwise, handle length mismatch
+                                          int maxLength = mitController.answerList.length;
+                                          if (mitController.argDataList.length > maxLength) {
+                                            maxLength = mitController.argDataList.length;
+                                          }
+
+                                          for (int i = 0; i < maxLength; i++) {
+                                            bool hasAnswer = i < mitController.answerList.length &&
+                                                mitController.answerList[i].isNotEmpty;
+                                            bool hasImage = i < mitController.argDataList.length &&
+                                                mitController.argDataList[i].isNotEmpty;
+
+                                            // If there is an answer without an image or vice versa
+                                            if ((hasAnswer && !hasImage) || (!hasAnswer && hasImage)) {
+                                              mismatchedAnswerImage = true;
+                                              break;
+                                            }
+                                          }
+                                          if (!answerListValidation && !imageListValidation) {
+                                            AppSnackBar.showSnackBar(
+                                              title: 'Error',
+                                              message: 'Please attempt at-least one task',
+                                            );
+                                          } else if (!answerListValidation) {
+                                            AppSnackBar.showSnackBar(
+                                              title: 'Error',
+                                              message: 'Please fill answer of at-least one task',
+                                            );
+                                          } else if (!imageListValidation) {
+                                            AppSnackBar.showSnackBar(
+                                              title: 'Error',
+                                              message: 'Please click at-least one image',
+                                            );
+                                          } else if (mismatchedAnswerImage) {
+                                            AppSnackBar.showSnackBar(
+                                              title: 'Error',
+                                              message: 'You must click an image for the task you answered',
+                                            );
+                                          } else {
+                                            if (mitController.answerList.length == 3) {
+                                              final newOutlet = Outlet(
+                                                outletName: mitController.outletNameCon.text,
+                                                channelName: mitController.selectChannel.value,
+                                                channelId: mitController.selectChannelId.value,
+                                                ml1Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[0].id
+                                                        .toString() ??
+                                                    '',
+                                                ml1Ans: mitController.answerList[0].value,
+                                                ml1Img: mitController.argDataList[0],
+                                                ml2Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[1].id
+                                                        .toString() ??
+                                                    '',
+                                                ml2Ans: mitController.answerList[1].value,
+                                                ml2Img: mitController.argDataList[1],
+                                                ml3Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[2].id
+                                                        .toString() ??
+                                                    '',
+                                                ml3Ans: mitController.answerList[2].value,
+                                                ml3Img: mitController.argDataList[2],
+                                                isApproved1: mitController.imageSelected.value == '0' ? '1' : '0',
+                                                isApproved2: mitController.imageSelected.value == '1' ? '1' : '0',
+                                                isApproved3: mitController.imageSelected.value == '2' ? '1' : '0',
+                                                isApproved4: mitController.imageSelected.value == '3' ? '1' : '0',
+                                                isApproved5: mitController.imageSelected.value == '4' ? '1' : '0',
+                                                createdAt: DateTime.now().toString().split('.').first,
+                                                isSynced: false,
+                                                userId: AppSharedPreference.getUserId.toString(),
+                                              );
+                                              // log('newOutlet --- ${newOutlet.toMap()}');
+                                              await mitController.addOutlet(newOutlet);
+                                            } else if (mitController.answerList.length == 4) {
+                                              final newOutlet = Outlet(
+                                                outletName: mitController.outletNameCon.text,
+                                                channelName: mitController.selectChannel.value,
+                                                channelId: mitController.selectChannelId.value,
+                                                ml1Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[0].id
+                                                        .toString() ??
+                                                    '',
+                                                ml1Ans: mitController.answerList[0].value,
+                                                ml1Img: mitController.argDataList[0],
+                                                ml2Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[1].id
+                                                        .toString() ??
+                                                    '',
+                                                ml2Ans: mitController.answerList[1].value,
+                                                ml2Img: mitController.argDataList[1],
+                                                ml3Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[2].id
+                                                        .toString() ??
+                                                    '',
+                                                ml3Ans: mitController.answerList[2].value,
+                                                ml3Img: mitController.argDataList[2],
+                                                ml4Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[3].id
+                                                        .toString() ??
+                                                    '',
+                                                ml4Ans: mitController.answerList[3].value,
+                                                ml4Img: mitController.argDataList[3],
+                                                isApproved1: mitController.imageSelected.value == '0' ? '1' : '0',
+                                                isApproved2: mitController.imageSelected.value == '1' ? '1' : '0',
+                                                isApproved3: mitController.imageSelected.value == '2' ? '1' : '0',
+                                                isApproved4: mitController.imageSelected.value == '3' ? '1' : '0',
+                                                isApproved5: mitController.imageSelected.value == '4' ? '1' : '0',
+                                                createdAt: DateTime.now().toString().split('.').first,
+                                                isSynced: false,
+                                                userId: AppSharedPreference.getUserId.toString(),
+                                              );
+                                              // log('newOutlet --- ${newOutlet.toMap()}');
+                                              await mitController.addOutlet(newOutlet);
+                                            } else if (mitController.answerList.length == 5) {
+                                              final newOutlet = Outlet(
+                                                outletName: mitController.outletNameCon.text,
+                                                channelName: mitController.selectChannel.value,
+                                                channelId: mitController.selectChannelId.value,
+                                                ml1Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[0].id
+                                                        .toString() ??
+                                                    '',
+                                                ml1Ans: mitController.answerList[0].value,
+                                                ml1Img: mitController.argDataList[0],
+                                                ml2Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[1].id
+                                                        .toString() ??
+                                                    '',
+                                                ml2Ans: mitController.answerList[1].value,
+                                                ml2Img: mitController.argDataList[1],
+                                                ml3Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[2].id
+                                                        .toString() ??
+                                                    '',
+                                                ml3Ans: mitController.answerList[2].value,
+                                                ml3Img: mitController.argDataList[2],
+                                                ml4Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[3].id
+                                                        .toString() ??
+                                                    '',
+                                                ml4Ans: mitController.answerList[3].value,
+                                                ml4Img: mitController.argDataList[3],
+                                                ml5Que: mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones?[4].id
+                                                        .toString() ??
+                                                    '',
+                                                ml5Ans: mitController.answerList[4].value,
+                                                ml5Img: mitController.argDataList[4],
+                                                isApproved1: mitController.imageSelected.value == '0' ? '1' : '0',
+                                                isApproved2: mitController.imageSelected.value == '1' ? '1' : '0',
+                                                isApproved3: mitController.imageSelected.value == '2' ? '1' : '0',
+                                                isApproved4: mitController.imageSelected.value == '3' ? '1' : '0',
+                                                isApproved5: mitController.imageSelected.value == '4' ? '1' : '0',
+                                                createdAt: DateTime.now().toString().split('.').first,
+                                                isSynced: false,
+                                                userId: AppSharedPreference.getUserId.toString(),
+                                              );
+                                              // log('newOutlet --- ${newOutlet.toMap()}');
+                                              await mitController.addOutlet(newOutlet);
+                                            }
+                                          }
                                         }
                                       },
                                 text: mitController.isSubmitLoading.value ? 'Loading' : 'Submit',

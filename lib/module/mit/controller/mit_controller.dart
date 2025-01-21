@@ -285,7 +285,8 @@ class MitController extends GetxController {
   Future<void> fetchOutlets() async {
     outlets.clear();
     outlets.value = await DatabaseHelper.instance.fetchOutlets();
-    log('outlets.value --- ${outlets.toJson()}');
+    log('outlets.value --- ${outlets.first.toMap()}');
+    isSubmitLoading.value = false;
     // if (!await CheckInternetConnection().internetAvailable()) {
     //   isSubmitLoading.value = false;
     //   clearCons();
