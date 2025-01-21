@@ -13,7 +13,7 @@ import '../../../widgets/icon_widget.dart';
 import '../../../widgets/network_cache_image_widget.dart';
 
 class MenuOption extends StatefulWidget {
-  const MenuOption({Key? key}) : super(key: key);
+  const MenuOption({super.key});
 
   @override
   State<MenuOption> createState() => _MenuOptionState();

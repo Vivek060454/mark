@@ -29,7 +29,7 @@ class IconsAsset {
 
   /// payment screen
   static const String insertCard = '$icons/insertcard.jpg';
-  static const String check = '$icons/check.png';
+  static const String check1 = '$icons/check.png';
   static const String initial = '$icons/initial.png';
   static const String mediumWhite = '$icons/medium_white.png';
   static const String mediumPurple = '$icons/medium_purple.png';
@@ -62,6 +62,10 @@ class IconsAsset {
   static const String notification = '$icons/notification.svg';
   static const String profile = '$icons/profile.svg';
   static const String comment1 = '$icons/comment1.svg';
+  static const String cancel = '$icons/cancel.svg';
+  static const String check = '$icons/check.svg';
+  static const String camera = '$icons/camera.svg';
+  static const String write = '$icons/write.svg';
 
   ///mit screens
   static const String imagePlaceholder = '$icons/image_placeholder.png';

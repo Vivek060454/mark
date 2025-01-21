@@ -239,7 +239,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                   0,
                                                             );
                                                           },
-                                                          icon: Icon(
+                                                          icon: const Icon(
                                                               Icons.delete))
                                                       : Container(),
                                                   MyRippleEffectWidget(

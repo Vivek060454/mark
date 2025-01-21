@@ -35,7 +35,7 @@ class ConnectService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall.get('${AppConfig.connectHubUrl}?connect_hub_type_id=$type&size=10',
+      final response = await _networkAPICall.get('${AppConfig.connectHubUrl}?connect_hub_type_id=$type',
       header: headers);
       return response;
     } catch (e, st) {

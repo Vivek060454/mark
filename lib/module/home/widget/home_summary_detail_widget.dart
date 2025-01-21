@@ -4,7 +4,8 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
+import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../helper/number_formatter.dart';
 import '../../../utils/app_colors.dart';
@@ -33,8 +34,8 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail>
 
     _controller = AnimationController(
       vsync: this,
-      duration: Duration(seconds: 2),
-    )..repeat(); // Repeat the animation indefinitely
+      duration: const Duration(seconds: 2),
+    )..repeat();
 
     _gradientAnimation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: _controller, curve: Curves.linear),
@@ -92,38 +93,39 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
   @override
   Widget build(BuildContext context) {
     return Obx(()=>
-    widget.animatedContainer?Container(
+    widget.animatedContainer?Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
 
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-
-          AppText(
-            text:  'Total Execution',
-            fontSize: 10.dp,
-            fontWeight: FontWeight.w400,
-            color: AppColors.blackTextColor,
-          ),
-          homeController.isScoreCardLoading.value
-              ? WaveDots() // Show loading indicator when loading
-              : NumberAnimation(),
-        ],
-      ),
-
+        AppText(
+          text:  'Total Execution',
+          fontSize: 10.dp,
+          fontWeight: FontWeight.w400,
+          color: AppColors.blackTextColor,
+        ),
+        homeController.isScoreCardLoading.value
+            ? const WaveDots() // Show loading indicator when loading
+            : const NumberAnimation(),
+      ],
     ):
         Center(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              // Center the row horizontally
-              children: [
-                _buildIconWithData('Active Users',NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
-                _buildIconWithData(
-                    'Total Execution', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions??0) , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
-                _buildIconWithData('Active Teams', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
-              ],
+            child: MyRippleEffectWidget(
+              onTap: (){
+                selectedTab.value=1;
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // Center the row horizontally
+                children: [
+                  _buildIconWithData('Active Users',NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
+                  _buildIconWithData(
+                      'Total Execution', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions??0) , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
+                  _buildIconWithData('Active Teams', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
+                ],
+              ),
             ),
           ),
         )
@@ -145,8 +147,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             fontWeight: FontWeight.w400,
             color: AppColors.blackTextColor,
           ),
-          loading?Padding(
-            padding: const EdgeInsets.only(top: 2),
+          loading?const Padding(
+            padding: EdgeInsets.only(top: 2),
             child: WaveDots(),
           ):
           AppText(
@@ -183,7 +185,7 @@ class _NumberAnimationState extends State<NumberAnimation> {
 
   void _showRandomNumbers() {
     const duration = Duration(milliseconds: 600);
-    _timer = Timer.periodic(Duration(milliseconds: 100), (timer) {
+    _timer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
       if (timer.tick < duration.inMilliseconds / 100) {
         // Generate and show a random number
         setState(() {
@@ -207,29 +209,27 @@ class _NumberAnimationState extends State<NumberAnimation> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // AppText(
-          //   text: 'Total Execution',
-          //   fontSize: 10.dp,
-          //   fontWeight: FontWeight.w400,
-          //   color: AppColors.blackTextColor,
-          // ),
-          AnimatedSwitcher(
-            duration: Duration(milliseconds: 100),
-            child: AppText(
-              key: ValueKey<int>(_displayedNumber),
-              text: '$_displayedNumber',
-              fontSize: 14.dp,
-              fontWeight: FontWeight.w600,
-              color: AppColors.blackTextColor,
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        // AppText(
+        //   text: 'Total Execution',
+        //   fontSize: 10.dp,
+        //   fontWeight: FontWeight.w400,
+        //   color: AppColors.blackTextColor,
+        // ),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 100),
+          child: AppText(
+            key: ValueKey<int>(_displayedNumber),
+            text: '$_displayedNumber',
+            fontSize: 14.dp,
+            fontWeight: FontWeight.w600,
+            color: AppColors.primaryColor1,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -242,14 +242,14 @@ class BorderPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
       ..shader = SweepGradient(
-        colors: [
+        colors: const [
           AppColors.primaryColor1,
           AppColors.lightOrangeColor,
           AppColors.darkOrangeColor,
           AppColors.dashboardColor,
           AppColors.primaryColor1, // Loop back to the start for smoothness
         ],
-        stops: [
+        stops: const [
           0.0,
           0.25,
           0.5,
@@ -273,7 +273,7 @@ class BorderPainter extends CustomPainter {
 
     final RRect roundedRect = RRect.fromRectAndRadius(
       rect,
-      Radius.circular(20),
+      const Radius.circular(20),
     );
 
     canvas.drawRRect(roundedRect, paint);

@@ -239,7 +239,7 @@ class HomeService {
         'media_type': mediaType.toString(),
       });
 
-      log('Media: ${mediaFiles.isNotEmpty ? mediaFiles[0].path : 'No media'}, Media Type: $mediaType');
+      log('Media: ${mediaFiles.isNotEmpty ? mediaFiles[0].path : 'No media'}, Media Type:${mediaFiles.length} $mediaType');
 
       if (mediaFiles.isNotEmpty) {
         if (mediaFiles.length == 1) {

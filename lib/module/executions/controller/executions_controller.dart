@@ -237,11 +237,11 @@ class ExecutionsController extends GetxController {
       }
 
       if (!galleryHasMoreData.value) {
-        AppSnackBar.showSnackBar(
-          title: 'No more comments available',
-          backgroundColor: AppColors.red,
-          message: 'You have reached the last page.',
-        );
+        // AppSnackBar.showSnackBar(
+        //   title: 'No more comments available',
+        //   backgroundColor: AppColors.red,
+        //   message: 'You have reached the last page.',
+        // );
         isGalleryLoading.value = false;
         return;
       }
@@ -266,11 +266,11 @@ class ExecutionsController extends GetxController {
               galleryHasMoreData.value = false;
               if( ((newComments.total ?? 0) < 10)){
               }else{
-                AppSnackBar.showSnackBar(
-                  title: 'No more data available',
-                  backgroundColor: AppColors.red,
-                  message: 'You have reached the last page.',
-                );
+                // AppSnackBar.showSnackBar(
+                //   title: 'No more data available',
+                //   backgroundColor: AppColors.red,
+                //   message: 'You have reached the last page.',
+                // );
               }
 
 
