@@ -40,18 +40,21 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
+    return Padding(
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: ClipRRect(
-        borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+        borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(30), topRight: Radius.circular(30)),
         child: Obx(
           () => mitController.isChannelLoading.value
               ? SizedBox(
-                  height: MediaQuery.of(context).size.height / 2.4,
+                  height: MediaQuery.of(context).size.height / 1.2,
                   child: loadingWidget(),
                 )
               : (mitController.channelDataModel.value.data ?? []).isEmpty
                   ? SizedBox(
-                      height: MediaQuery.of(context).size.height / 2.4,
+                      height: MediaQuery.of(context).size.height / 1.2,
                       child: Center(
                         child: AppText(
                           text: 'No Data Found...',
@@ -95,14 +98,16 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                               const SizedBox(height: 8),
                               CustomTextField(
                                 controller: mitController.outletNameCon,
-                                // hintText: "Lorem ipsum dolor sit amet",
-                                textCapitalization: TextCapitalization.sentences,
+                                hintText: "Lorem ipsum dolor sit amet",
+                                textCapitalization:
+                                    TextCapitalization.characters,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return 'This field is required';
                                   }
                                   // Check if value contains only alphanumeric characters and spaces
-                                  if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(value)) {
+                                  if (!RegExp(r'^[a-zA-Z0-9\s]+$')
+                                      .hasMatch(value)) {
                                     return 'Only letters, numbers, and spaces are allowed';
                                   }
 
@@ -128,13 +133,15 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                               ),
                               const SizedBox(height: 8),
                               mitController.channelList.isEmpty
-                                  ? const Center(child: CircularProgressIndicator())
+                                  ? const Center(
+                                      child: CircularProgressIndicator())
                                   : Wrap(
                                       spacing: 8,
                                       runSpacing: 8,
                                       children: mitController.channelList
                                           .map(
-                                            (channel) => _buildChannelButton(channel),
+                                            (channel) =>
+                                                _buildChannelButton(channel),
                                           )
                                           .toList(),
                                     ),
@@ -142,29 +149,38 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                               SizedBox(
                                 width: double.infinity,
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 58.0),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 58.0),
                                   child: ElevatedButton(
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: AppColors.redColor,
-                                      padding: const EdgeInsets.symmetric(vertical: 16),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                     ),
                                     onPressed: () {
                                       if (_formKey.currentState!.validate()) {
-                                        if (mitController.selectChannelId.value.isNotEmpty &&
-                                            mitController.channelIndex.value != -1) {
+                                        if (mitController.selectChannelId.value
+                                                .isNotEmpty &&
+                                            mitController.channelIndex.value !=
+                                                -1) {
                                           //TODO add capital letter
-                                          String outletName = mitController.outletNameCon.text.toString().toUpperCase();
+                                          String outletName = mitController
+                                              .outletNameCon.text
+                                              .toString()
+                                              .toUpperCase();
                                           log('outletName${outletName}');
                                           Get.toNamed(
                                             Routes.mitTaskFormScreen,
                                           );
                                         } else {
-                                          ScaffoldMessenger.of(context).showSnackBar(
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
                                             const SnackBar(
-                                              content: Text("Please select a channel."),
+                                              content: Text(
+                                                  "Please select a channel."),
                                             ),
                                           );
                                         }

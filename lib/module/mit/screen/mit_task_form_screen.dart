@@ -7,6 +7,8 @@ import 'package:mark_app/model/outlet_model.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/widget/select_cover_image_dialog.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/launc_url.dart';
 import 'package:mark_app/widgets/app_text.dart';
 
 import '../../../model/channel_data_model.dart';
@@ -166,11 +168,27 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                       color: AppColors.white,
                                     ),
                                     const SizedBox(height: 8),
-                                    AppText(
-                                      text: data?.title ?? '',
-                                      fontSize: 14,
-                                      color: AppColors.white,
-                                      fontWeight: FontWeight.w600,
+                                    GestureDetector(
+                                      onTap: () async => await launchURL(data?.link??''),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,  // Ensure text is aligned properly
+                                        children: [
+                                          AppText(
+                                            text: '${data?.title} ',  // Title part
+                                            fontSize: 14,
+                                            color: AppColors.white,  // Title text color
+                                            fontWeight: FontWeight.w600,
+                                            softWrap: true,  // Allow text to wrap
+                                          ),
+                                          const AppText(
+                                            text: 'link',  // Link part
+                                            fontSize: 14,
+                                            color: Colors.blue,  // Link text color
+                                            fontWeight: FontWeight.w600,
+                                            decoration: TextDecoration.underline,  // Underline the link
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                     const SizedBox(height: 16),
                                     Wrap(

@@ -113,44 +113,62 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                     height: cardHeight,
                     width: cardWidth,
                     child: Card(
+                      clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
                       color: AppColors.redColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 8),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              'assets/icons/scan.png',
-                              fit: BoxFit.contain,
-                              height: 60,
-                              width: 60,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0, vertical: 8),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  'assets/icons/scan.png',
+                                  fit: BoxFit.contain,
+                                  height: 50,
+                                  width: 50,
+                                ),
+                                const SizedBox(height: 16),
+                                const AppText(
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  text: "Join a Team: To Participate",
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                const SizedBox(height: 4),
+                                AppText(
+                                  text:
+                                      'Ask your Route Leader to share QR code \n available in the "My Profile" section.',
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 16),
-                            const AppText(
-                              fontFamily: AppString.tcccFontFamilyName,
-                              text: "Join a Team: To Participate",
-                              textAlign: TextAlign.center,
-                              color: Colors.white,
-                              fontSize: 18,
-                              // Reduced by 2px
-                              fontWeight: FontWeight.w400,
-                            ),
-                            const SizedBox(height: 4),
-                            AppText(
-                              text:
-                                  "Ask your Route Leader to share QR code available in the 'My Profile' section.",
-                              textAlign: TextAlign.center,
-                              color: Colors.white,
-                              fontSize: 14,
-                              // Reduced by 2px
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
+                          ),
+                          Positioned(
+                            bottom: 0, // Adjust as needed to align it to the top
+                            left: 0, // Adjust as needed to align it to the right
+                            child:Image.asset(
+                              'assets/icons/scan_ellipse.png',
+                              fit: BoxFit.cover,
+                              height: 64,
+                              width: 64,
+                            ) ,
+                          ),
+
+                        ],
                       ),
                     ),
                   ),
@@ -178,44 +196,61 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                     height: cardHeight,
                     width: cardWidth,
                     child: Card(
+                      clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
                       color: AppColors.tealColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 8),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image.asset(
-                              'assets/icons/upload.png',
-                              fit: BoxFit.contain,
-                              height: 60,
-                              width: 60,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0, vertical: 8),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  'assets/icons/upload.png',
+                                  fit: BoxFit.contain,
+                                  height: 50,
+                                  width: 50,
+                                ),
+                                const SizedBox(height: 16),
+                                const AppText(
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  text: "Upload a Pic: On the GO",
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                const SizedBox(height: 4),
+                                const AppText(
+                                  text:
+                                      "Spotted a great execution? \n Share it with everyone!",
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 16),
-                            const AppText(
-                              fontFamily: AppString.tcccFontFamilyName,
-                              text: "Upload a Pic: On the GO",
-                              textAlign: TextAlign.center,
-                              color: Colors.white,
-                              fontSize: 18,
-                              // Reduced by 2px
-                              fontWeight: FontWeight.w400,
-                            ),
-                            const SizedBox(height: 4),
-                            const AppText(
-                              text:
-                                  "Spotted a great execution? Share it with everyone!",
-                              textAlign: TextAlign.center,
-                              color: Colors.white,
-                              fontSize: 14,
-                              // Reduced by 2px
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
+                          ),
+                          Positioned(
+                            top: 0, // Adjust as needed to align it to the top
+                            right: 0, // Adjust as needed to align it to the right
+                            child:Image.asset(
+                              'assets/icons/upload_ellipse.png',
+                              fit: BoxFit.cover,
+                              height: 64,
+                              width: 64,
+                            ) ,
+                          ),
+                        ],
                       ),
                     ),
                   ),
