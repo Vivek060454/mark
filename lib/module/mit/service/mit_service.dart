@@ -77,7 +77,8 @@ class MitService {
     File? milestoneImage1,
     File? milestoneImage2,
     File? milestoneImage3,
-  }) async {
+  })
+  async {
     try {
       final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
       log("Headers: $headers");
@@ -160,7 +161,41 @@ class MitService {
       rethrow;
     }
   }
+  static Future<http.Response> uploadImageAsPost({
+    File? image,
+  })
+  async {
+    try {
+      final headers = {
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+      final request = http.MultipartRequest(
+        'POST',
+        Uri.parse('${AppConfig.BASE_URL}${AppConfig.uploadImageAsPostURL}'),
+      );
 
+      request.headers.addAll(headers);
+      if (image != null) {
+        request.files.add(await http.MultipartFile.fromPath(
+            "media", image.path,
+            filename: image.path.split('/').last));
+      }
+
+
+      const timeoutDuration = Duration(seconds: 40);
+
+      final response = await _networkAPICall.sendMultipartRequestWithTimeout(
+          request, timeoutDuration);
+
+      log("uploadImageAsPost type: ${response.runtimeType}");
+      log("uploadImageAsPost status code: ${response.statusCode}");
+      log("uploadImageAsPost body as string: ${utf8.decode(response.bodyBytes)}");
+      return response;
+    } catch (e, st) {
+      log("uploadImageAsPost error :- $e $st");
+      rethrow;
+    }
+  }
   /// getOrdersHistoryService
   static Future<http.Response> getOrdersHistoryService() async {
     try {

@@ -84,14 +84,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ),
                 const AppText(
                   text: 'click to enlarge',
-                  fontSize: 6,
+                  fontSize: 4,
                   fontWeight: FontWeight.w400,
                   color: AppColors.lightTextColor,
                   fontFamily: AppString.tcccFontFamilyName,
                 ),
               ],
             ),
-            // Image.asset('assets/qr_code.png', width: 50, height: 50),
             const SizedBox(width: 12),
             const Expanded(
               child: Column(
@@ -99,13 +98,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 children: [
                   AppText(
                     text: 'Black Marvin',
-                    fontSize: 20,
+                    fontSize: 18,
                     fontWeight: FontWeight.w400,
                     color: AppColors.redColor,
                   ),
                   AppText(
                     text: 'Team : INSWA-UP-LKO-001356',
-                    fontSize: 12,
+                    fontSize: 10,
                     fontWeight: FontWeight.w400,
                     color: AppColors.lightTextColor,
                   ),
@@ -154,13 +153,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       AppText(
                                         text: 'Live MITS',
                                         color: AppColors.redColor,
-                                        fontSize: 10,
+                                        fontSize: 8,
                                       ),
                                       AppText(
                                         text: mitController.orderHistoryModel
                                                 .value.liveMits ??
                                             '',
-                                        fontSize: 18,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily:
                                             AppString.tcccFontFamilyName,
@@ -180,13 +179,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       AppText(
                                         text: 'Total MITS',
                                         color: AppColors.redColor,
-                                        fontSize: 10,
+                                        fontSize: 8,
                                       ),
                                       AppText(
                                         text: mitController.orderHistoryModel
                                                 .value.totalMits ??
                                             '',
-                                        fontSize: 18,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily:
                                             AppString.tcccFontFamilyName,
@@ -213,14 +212,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       AppText(
                                         text: 'Total Execution',
                                         color: AppColors.tealColor,
-                                        fontSize: 12,
+                                        fontSize: 10,
                                         fontWeight: FontWeight.w600,
                                       ),
                                       AppText(
                                         text: mitController.orderHistoryModel
                                                 .value.totalExecutions ??
                                             '',
-                                        fontSize: 28,
+                                        fontSize: 26,
                                         fontWeight: FontWeight.w600,
                                         fontFamily:
                                             AppString.tcccFontFamilyName,
@@ -252,7 +251,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         AppText(
                           text: 'Team members',
                           color: AppColors.white,
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                         const SizedBox(height: 16),
@@ -280,7 +279,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 16.0),
                     child: AppText(
                       text: 'Orders history',
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: FontWeight.w400,
                       fontFamily: AppString.tcccFontFamilyName,
                     ),
@@ -306,7 +305,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       ],
                     ),
                   ),
-                  // SizedBox(height: 80),
+                  SizedBox(height: 80),
                 ],
               ),
       ),
@@ -320,7 +319,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: AppColors.lightShadeGreyColor,
-
                 builder: (context) => const CreateOrderScreen(),
               );
             },
@@ -341,7 +339,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 const SizedBox(width: 4), // Space between icon and text
                 AppText(
                   text: 'Create order',
-                  fontSize: 18,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,
                   overflow: TextOverflow.ellipsis,
@@ -580,7 +578,8 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ?SummaryScreen()
+                              ? SummaryScreen()
+
                               ///TODO remove hardcoded logic
                               // showAlernatescreen
                               //     ? const SummaryScreen()
