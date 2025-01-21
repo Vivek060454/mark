@@ -92,6 +92,7 @@ class ChannelData {
 class Milestone {
   int? id;
   String? title;
+  String? link;
   dynamic image;
   int? countryId;
   int? channelId;
@@ -104,6 +105,7 @@ class Milestone {
   Milestone({
     this.id,
     this.title,
+    this.link,
     this.image,
     this.countryId,
     this.channelId,
@@ -117,6 +119,7 @@ class Milestone {
   factory Milestone.fromJson(Map<String, dynamic> json) => Milestone(
         id: json["id"],
         title: json["title"],
+        link: json["link"],
         image: json["image"],
         countryId: json["country_id"],
         channelId: json["channel_id"],
@@ -133,6 +136,7 @@ class Milestone {
   Map<String, dynamic> toJson() => {
         "id": id,
         "title": title,
+        "link": link,
         "image": image,
         "country_id": countryId,
         "channel_id": channelId,

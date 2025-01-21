@@ -219,7 +219,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                     ),
                                     const SizedBox(height: 8),
                                     GestureDetector(
-                                      onTap: () async => await launchURL('https://www.google.com/'),
+                                      onTap: () async => await launchURL(data?.link??''),
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,  // Ensure text is aligned properly
                                         children: [
