@@ -169,23 +169,27 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                     ),
                                     const SizedBox(height: 8),
                                     GestureDetector(
-                                      onTap: () async => await launchURL(data?.link??''),
+                                      onTap: () async => await launchURL(data?.link ?? ''),
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,  // Ensure text is aligned properly
+                                        crossAxisAlignment: CrossAxisAlignment.start, // Ensure text is aligned properly
                                         children: [
                                           AppText(
-                                            text: '${data?.title} ',  // Title part
+                                            text: '${data?.title} ',
+                                            // Title part
                                             fontSize: 14,
-                                            color: AppColors.white,  // Title text color
+                                            color: AppColors.white,
+                                            // Title text color
                                             fontWeight: FontWeight.w600,
-                                            softWrap: true,  // Allow text to wrap
+                                            softWrap: true, // Allow text to wrap
                                           ),
                                           const AppText(
-                                            text: 'link',  // Link part
+                                            text: 'link',
+                                            // Link part
                                             fontSize: 14,
-                                            color: Colors.blue,  // Link text color
+                                            color: Colors.blue,
+                                            // Link text color
                                             fontWeight: FontWeight.w600,
-                                            decoration: TextDecoration.underline,  // Underline the link
+                                            decoration: TextDecoration.underline, // Underline the link
                                           ),
                                         ],
                                       ),
@@ -201,8 +205,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                               mitController.answerList[index].value =
                                                   (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
                                               Get.forceAppUpdate();
-                                              print(
-                                                  ' mitController.answerList[index].value -- ${mitController.answerList[index].value}');
                                             },
                                             isSelected: RxBool(
                                               mitController.answerList[index].value ==
@@ -212,27 +214,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                         },
                                       ),
                                     ),
-
-                                    // Row(
-                                    //   children: [
-                                    //     Radio<bool>(
-                                    //       value: true,
-                                    //       groupValue: task.answer,
-                                    //       onChanged: onAnswerChanged,
-                                    //       activeColor: Colors.white,
-                                    //     ),
-                                    //     AppText(
-                                    //         text: "Yes", color: AppColors.white, fontSize: 16),
-                                    //     Radio<bool>(
-                                    //       value: false,
-                                    //       groupValue: task.answer,
-                                    //       onChanged: onAnswerChanged,
-                                    //       activeColor: Colors.white,
-                                    //     ),
-                                    //     AppText(
-                                    //         text: "No", color: AppColors.white, fontSize: 16),
-                                    //   ],
-                                    // ),
                                   ],
                                 ),
                               ),
@@ -346,12 +327,12 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                       }
                     },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
+                backgroundColor: AppColors.redGradient1,
                 minimumSize: const Size(double.infinity, 50),
               ),
               child: Obx(
                 () => AppText(
-                  text: mitController.isSubmitLoading.value ? 'Loading' : "Mark as complete",
+                  text: mitController.isSubmitLoading.value ? 'Loading...' : "Mark as complete",
                   color: Colors.white,
                   fontSize: 18,
                 ),

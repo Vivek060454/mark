@@ -50,7 +50,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
     super.initState();
     bottomNavController.pageController = PageController(initialPage: 1);
     mitController.getRole();
-    // WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
 
     log('show alternate screen getRole- ${mitController.roleId.value}');
   }
