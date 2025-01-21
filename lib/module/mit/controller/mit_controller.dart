@@ -173,6 +173,7 @@ class MitController extends GetxController {
               backgroundColor: AppColors.red,
               message: json["message"],
             );
+            Get.back();
             isConnectWithRlLoading.value = true;
           }
         } else if (response.statusCode == 500) {
@@ -398,6 +399,75 @@ class MitController extends GetxController {
             hasSubmittedData.value = true;
             lastSubmissionDate.value = DateTime.now(); // Local timezone
             await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isSubmitLoading.value = false;
+
+      log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      clearCons();
+      isSubmitLoading.value = false;
+    }
+  }
+
+  Future<void> uploadImageAsPost({
+    File? image,
+  }) async {
+    try {
+      isSubmitLoading.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isSubmitLoading.value = false;
+      } else {
+        final response = await MitService.uploadImageAsPost(image: image);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("uploadImageAsPost json:--> $json");
+          if (json['status'] == 'success') {
+            isSubmitLoading.value = false;
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              backgroundColor: AppColors.green,
+              message: json["message"],
+            );
+            // await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
+            // await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
+            // hasSubmittedData.value = true;
+            // lastSubmissionDate.value = DateTime.now(); // Local timezone
+            // await AppSharedPreference.setLastSubmissionDate(
+            //     lastSubmissionDate.value.toIso8601String());
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
