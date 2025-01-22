@@ -551,19 +551,19 @@ class OrderItem extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
             const SizedBox(height: 16),
-            Center(
-              child: GestureDetector(
-                onTap: onTap,
-                child: AppText(
-                  text: 'Edit now',
-                  color: isConnectedToInternet
-                      ? AppColors.redColor
-                      : Colors.grey,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 18,
-                ),
-              ),
-            ),
+            // Center(
+            //   child: GestureDetector(
+            //     onTap: onTap,
+            //     child: AppText(
+            //       text: 'Edit now',
+            //       color: isConnectedToInternet
+            //           ? AppColors.redColor
+            //           : Colors.grey,
+            //       fontWeight: FontWeight.w600,
+            //       fontSize: 18,
+            //     ),
+            //   ),
+            // ),
           ],
         ),
       ),
