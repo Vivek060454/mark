@@ -1,8 +1,13 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_common/get_reset.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+import '../controller/profile_controller.dart';
 
 class PrivacyPolicy extends StatefulWidget {
 
@@ -16,6 +21,8 @@ class PrivacyPolicy extends StatefulWidget {
 }
 
 class PrivacyPolicyState extends State<PrivacyPolicy> {
+  final ProfileController profileController = Get.put(ProfileController());
+
   late WebViewController controller;
   bool loading = true;
   @override
@@ -26,7 +33,7 @@ class PrivacyPolicyState extends State<PrivacyPolicy> {
 
   void _initializeWebView() async {
     controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted) // Enable JavaScript
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) {
@@ -35,7 +42,7 @@ class PrivacyPolicyState extends State<PrivacyPolicy> {
           onPageStarted: (String url) {
             log("Page started loading: $url");
             setState(() {
-              loading = true; // Show loading spinner
+              loading = true;
             });
           },
           onPageFinished: (url) async {
@@ -52,7 +59,7 @@ class PrivacyPolicyState extends State<PrivacyPolicy> {
         ),
       );
 
-    controller.loadRequest(Uri.parse('widget.url'));
+    controller.loadRequest(Uri.parse(profileController.policy.value));
   }
 
 
@@ -63,7 +70,7 @@ class PrivacyPolicyState extends State<PrivacyPolicy> {
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
-          title: AppText(text: 'Privacy Policy'),
+          title: AppText(text: profileController.policy.value),
         ),
         body: Stack(
           children: [

@@ -117,6 +117,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
       selectedIndexOfOu: 1,
       selectedHashtag: 1,
     page: 1);
+
+    print('kjhgfv');
     await executionsController.getOuApi();
   }
 
@@ -382,7 +384,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                     .value = hashtag.id ?? 0;
                                 executionsController.getGalleryApi(
                                     selectedHashtag:
-                                    hashtag.id ?? 1,page: 1);
+                                    hashtag.id ?? 0,
+
+                                    selectedIndexOfOu: executionsController.selectedIndexOu.value,
+                                    page: 1);
                               },
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
@@ -424,7 +429,18 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
               (executionsController.galleryModel.value.data?.data ?? [])
                   .isEmpty
-                  ? const CircularLoader():
+                  ?
+
+
+               Center(
+                child: AppText(
+                  text: 'No Data Found...',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 17.dp,
+                  textAlign: TextAlign.center,
+                  letterSpacing: 0.5,
+                ),
+              ):
               Expanded(
                 child: CustomGridView<GalleryList>(
                     listOfData:executionsController.galleryModel.value.data?.data ?? [],

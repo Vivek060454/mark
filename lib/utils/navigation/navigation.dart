@@ -116,18 +116,18 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: createPostBottomSheet,
-      page: () =>  CreatePostBottomSheet(),
+      page: () =>  const CreatePostBottomSheet(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: postGalleryScreen,
-      page: () =>  PostGalleryScreen(),
+      page: () =>  const PostGalleryScreen(),
       transition: defaultTransition,
     ),
 
     GetPage<dynamic>(
       name: privacyPolicyScreen,
-      page: () =>  PrivacyPolicy(),
+      page: () =>  const PrivacyPolicy(),
       transition: defaultTransition,
     ),
 

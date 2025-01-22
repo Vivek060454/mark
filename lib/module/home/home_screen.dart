@@ -1,6 +1,4 @@
-import 'dart:io';
 import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -20,7 +18,6 @@ import '../../helper/shared_preference.dart';
 import '../../model/home_banner_model.dart';
 import '../../model/ou_model.dart';
 import '../../utils/assets.dart';
-import '../../widgets/drop_down_with_search.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/image _view_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
@@ -52,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =
-          MediaQuery.of(context).size.height * 0.36;
+          MediaQuery.of(context).size.height * 0.38;
     });
     _scrollController.addListener(() {
       if (_scrollController.position.pixels ==
@@ -63,6 +60,12 @@ class _HomeScreenState extends State<HomeScreen>
             page: homeController.postCurrentPage.value,
           );
         }
+      }
+      if (_scrollController.position.pixels <=
+          _scrollController.position.minScrollExtent) {
+        setState(() {
+          homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.38;
+        });
       }
     });
 
@@ -81,8 +84,8 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final double _minHeight = MediaQuery.of(context).size.height * 0.36;
-    final double _maxHeight = MediaQuery.of(context).size.height * 0.88;
+    final double minHeight = MediaQuery.of(context).size.height * 0.38;
+    final double maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -97,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen>
             leadingWidth: homeController.currentHeight.value ==
                     MediaQuery.of(context).size.height * 0.88
                 ? MediaQuery.of(context).size.width * 0.15
-                : MediaQuery.of(context).size.width * 0.28,
+                : MediaQuery.of(context).size.width * 0.31,
             title: homeController.currentHeight.value ==
                     MediaQuery.of(context).size.height * 0.88
                 ? const Center(
@@ -125,8 +128,8 @@ class _HomeScreenState extends State<HomeScreen>
                     :
 
             Obx(() => homeController.isOuLoading.value?const SizedBox():Container(
-              width: MediaQuery.of(context).size.width * 0.15,
-              margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              width: MediaQuery.of(context).size.width * 0.31,
+              margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 border: Border.all(color: AppColors.markColor),
@@ -146,8 +149,8 @@ class _HomeScreenState extends State<HomeScreen>
                     fontWeight: FontWeight.w600,
                     fontSize: 12.dp,
                     color: AppColors.black,
-                  ), // Show hint if no OU is selected
-                  icon: SizedBox.shrink(),
+                  ),
+                  icon: const Icon(Icons.arrow_drop_down),
                   onChanged: (OuList? newValue) {
                     homeController.selectedOu.value = newValue?.acronyms ?? "";
                     if (newValue != null) {
@@ -185,47 +188,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
               ),
             ))
-            // Container(
-            //             margin: const EdgeInsets.symmetric(
-            //                 horizontal: 8, vertical: 8),
-            //             padding: const EdgeInsets.all(8),
-            //             decoration: BoxDecoration(
-            //                 border: Border.all(color: AppColors.markColor),
-            //                 borderRadius: BorderRadius.circular(6)),
-            //             child: Row(
-            //               mainAxisAlignment: MainAxisAlignment.center,
-            //               children: [
-            //                 Center(
-            //                   child: ClipRRect(
-            //                     borderRadius: BorderRadius.circular(130.dp),
-            //                     child: Image.file(
-            //                       File(AppSharedPreference.getOfflineOuImage ??
-            //                           ''),
-            //                       height: 19.dp,
-            //                       width: 19.dp,
-            //                       errorBuilder: (context, error, stackTrace) =>
-            //                           squareNetworkCacheImgWidget(
-            //                         imageUrl:
-            //                             AppSharedPreference.getOnlineOuImage ??
-            //                                 '',
-            //                         height: 22.dp,
-            //                         width: 22.dp,
-            //                       ),
-            //                     ),
-            //                   ),
-            //                 ),
-            //                 // SizedBox(
-            //                 //   width: 6.dp,
-            //                 // ),
-            //                 AppText(
-            //                   text: AppSharedPreference.getOuShortName ?? '',
-            //                   fontWeight: FontWeight.w600,
-            //                   fontSize: 12.dp,
-            //                   color: AppColors.black,
-            //                 )
-            //               ],
-            //             ),
-            //           ),
+
           ),
         ),
       ),
@@ -251,49 +214,7 @@ class _HomeScreenState extends State<HomeScreen>
             ScrollingContainerAnimation()
 
 
-            // Center(
-            //   child: Container(
-            //     margin: const EdgeInsets.all(8),
-            //     width: MediaQuery.of(context).size.width * 0.99,
-            //     height: MediaQuery.of(context).size.height * 0.1,
-            //     alignment: Alignment.center,
-            //     child: Row(
-            //       mainAxisAlignment: MainAxisAlignment.center,
-            //       // Center the content horizontally
-            //       crossAxisAlignment: CrossAxisAlignment.center,
-            //       // Center the content vertically
-            //       children: [
-            //         Padding(
-            //           padding: const EdgeInsets.only(top: 5),
-            //           child: AppText(
-            //             text: 'Take action now ',
-            //             fontWeight: FontWeight.w400,
-            //             fontSize: 22.dp,
-            //             fontFamily: 'AmbridgeDemoRegular',
-            //             color: AppColors.white,
-            //           ),
-            //         ),
-            //         Container(
-            //           padding: const EdgeInsets.symmetric(
-            //               horizontal: 13, vertical: 11),
-            //           margin: const EdgeInsets.symmetric(
-            //               horizontal: 13, vertical: 16),
-            //           decoration: BoxDecoration(
-            //               color: AppColors.white,
-            //               borderRadius: BorderRadius.circular(90)),
-            //           child: Center(
-            //             child: AppText(
-            //               text: 'Execution',
-            //               fontWeight: FontWeight.w600,
-            //               fontSize: 16.dp,
-            //               color: AppColors.primaryColor1,
-            //             ),
-            //           ),
-            //         )
-            //       ],
-            //     ),
-            //   ),
-            // ),
+
           ),
           Positioned(
               top: 0,
@@ -371,21 +292,21 @@ class _HomeScreenState extends State<HomeScreen>
               onVerticalDragUpdate: (details) {
                 setState(() {
                   homeController.currentHeight.value -= details.delta.dy;
-                  if (homeController.currentHeight.value < _minHeight) {
-                    homeController.currentHeight.value = _minHeight;
+                  if (homeController.currentHeight.value < minHeight) {
+                    homeController.currentHeight.value = minHeight;
                   }
-                  if (homeController.currentHeight.value > _maxHeight) {
-                    homeController.currentHeight.value = _maxHeight;
+                  if (homeController.currentHeight.value > maxHeight) {
+                    homeController.currentHeight.value = maxHeight;
                   }
                 });
               },
               onVerticalDragEnd: (details) {
                 setState(() {
                   if (homeController.currentHeight.value <
-                      (_maxHeight + _minHeight) / 2) {
-                    homeController.currentHeight.value = _minHeight;
+                      (maxHeight + minHeight) / 2) {
+                    homeController.currentHeight.value = minHeight;
                   } else {
-                    homeController.currentHeight.value = _maxHeight;
+                    homeController.currentHeight.value = maxHeight;
                   }
                 });
               },
@@ -412,6 +333,7 @@ class _HomeScreenState extends State<HomeScreen>
                           text: 'What’s new ?',
                           fontWeight: FontWeight.w600,
                           fontSize: 16.dp,
+                          fontFamily: 'TCCC-UnityText',
                           color: AppColors.blackTextColor,
                         ),
                         SizedBox(
@@ -478,7 +400,7 @@ class _HomeScreenState extends State<HomeScreen>
                                                   MediaQuery.of(context)
                                                           .size
                                                           .height *
-                                                      0.36
+                                                      0.38
                                               ? true
                                               : false,
                                           padding: const EdgeInsets.symmetric(
@@ -520,7 +442,13 @@ class _HomeScreenState extends State<HomeScreen>
                                                 _buildBottomCommentSheet(
                                                     postId);
                                               },
-                                              onShares: (postId) {},
+                                              onShares: (postId) {
+                                                homeController
+                                                    .getPostLikeListController(
+                                                    page: 1,
+                                                    postId: postId);
+
+                                              },
                                               onLikesList: (postId) {
                                                 homeController
                                                     .getPostLikeListController(
@@ -538,32 +466,7 @@ class _HomeScreenState extends State<HomeScreen>
             ),
           ),
 
-          // AnimationHomePage()
-          // Positioned(
-          //
-          //     // top:  MediaQuery.of(context).size.height * 0.4,
-          //     child:
-          //
-          //   // Container(
-          //   //   height:  MediaQuery.of(context).size.height * 0.1,
-          //   //   child: Column(
-          //   //     children: [
-          //   //       Container(
-          //   //         height:  MediaQuery.of(context).size.height * 0.1,
-          //   //         child: AppText(text: 'heloo'),
-          //   //       ),
-          //   //       Container(
-          //   //         height:  MediaQuery.of(context).size.height * 0.1,
-          //   //         child: AppText(text: 'heloo'),
-          //   //       ),
-          //   //       Container(
-          //   //         height:  MediaQuery.of(context).size.height * 0.1,
-          //   //         child: AppText(text: 'heloo'),
-          //   //       )
-          //   //     ],
-          //   //   ),
-          //   // )
-          // ),
+
         ],
       ),
     );

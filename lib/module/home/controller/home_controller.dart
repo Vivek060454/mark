@@ -97,6 +97,7 @@ RxString selectedOu =''.obs;
         }
       }
     });
+
   }
 
 
@@ -212,7 +213,7 @@ RxString selectedOu =''.obs;
 
 
 
-  Future<void> getScoreCardController() async {
+  Future<void> getScoreCardController(int id) async {
     try {
       isScoreCardLoading.value = true;
 
@@ -226,7 +227,7 @@ RxString selectedOu =''.obs;
         }
         isScoreCardLoading.value = false;
       } else {
-        final response = await HomeService.getScoreCardService();
+        final response = await HomeService.getScoreCardService(id);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getScoreCardController json:--> $json");
@@ -491,7 +492,6 @@ RxString selectedOu =''.obs;
       isCommentLoading.value = false;
     }
   }
-
 
 
 

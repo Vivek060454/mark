@@ -18,6 +18,8 @@ class IconsAsset {
   static const String setting = '$icons/setting.png';
   static const String user = '$icons/user.png';
   static const String lock = '$icons/lock.png';
+  static const String activation1 = '$icons/activation1.png';
+
   /// home screen
   static const String upi = '$icons/upi.png';
   static const String bill = '$icons/bill.png';

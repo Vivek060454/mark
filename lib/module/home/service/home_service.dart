@@ -298,15 +298,16 @@ class HomeService {
     }
   }
 
-  static Future<http.Response> getScoreCardService() async {
+  static Future<http.Response> getScoreCardService(int id) async {
     try {
       final headers = {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
+
       final response = await _networkAPICall
-          .get(AppConfig.scoreBoardUrl, header: headers);
+          .get('${AppConfig.scoreBoardUrl}${id==0?'':'?ou_id=$id'}', header: headers);
       return response;
     } catch (e, st) {
       log("getScoreCardService error :- $e $st");

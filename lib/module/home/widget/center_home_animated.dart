@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -9,7 +8,6 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../utils/app_colors.dart';
 import '../../../widgets/app_text.dart';
-
 
 class ScrollingContainerAnimation extends StatefulWidget {
   @override
@@ -24,7 +22,7 @@ class _ScrollingContainerAnimationState
   int _currentIndex = 0;
   bool _showItem4 = false;
   bool _moveItem3Left = false;
-  bool _hideItem3 = false;  // New flag to hide item 3
+  bool _hideItem3 = false; // New flag to hide item 3
   Timer? _timer;
 
   @override
@@ -51,7 +49,7 @@ class _ScrollingContainerAnimationState
           // Hide item 3 once it moves to the left and transition completes
           Future.delayed(Duration(milliseconds: 800), () {
             setState(() {
-              _hideItem3 = true;  // Hide item 3 after it completes movement
+              _hideItem3 = true; // Hide item 3 after it completes movement
               _verticalPosition = 0;
               _horizontalPosition = 0;
               _currentIndex = 0;
@@ -78,9 +76,9 @@ class _ScrollingContainerAnimationState
       Container(
         height: MediaQuery.of(context).size.height * 0.1,
         alignment: Alignment.center,
-        child:Container(
+        child: Container(
           margin: const EdgeInsets.all(8),
-          width: MediaQuery.of(context).size.width ,
+          width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height * 0.1,
           alignment: Alignment.center,
           child: Row(
@@ -90,7 +88,7 @@ class _ScrollingContainerAnimationState
             // Center the content vertically
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 9),
+                padding: const EdgeInsets.only(top: 13),
                 child: AppText(
                   text: 'Take action now ',
                   fontWeight: FontWeight.w400,
@@ -99,16 +97,19 @@ class _ScrollingContainerAnimationState
                   color: AppColors.white,
                 ),
               ),
-              IconWidget(image: IconsAsset.exclamation),
+              IconWidget(
+                image: IconsAsset.exclamation,
+                padding: EdgeInsets.only(bottom: 4),
+              ),
               MyRippleEffectWidget(
-                onTap: (){
-                  selectedTab.value=3;
+                onTap: () {
+                  selectedTab.value = 3;
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 8, vertical: 3),
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 13, vertical: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 22, vertical: 3),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
                   decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(90)),
@@ -127,11 +128,11 @@ class _ScrollingContainerAnimationState
         ),
       ),
       Container(
-        height:MediaQuery.of(context).size.height * 0.1,
+        height: MediaQuery.of(context).size.height * 0.1,
         alignment: Alignment.center,
         child: Container(
           margin: const EdgeInsets.all(8),
-          width: MediaQuery.of(context).size.width ,
+          width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height * 0.1,
           alignment: Alignment.center,
           child: Row(
@@ -141,7 +142,7 @@ class _ScrollingContainerAnimationState
             // Center the content vertically
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 9),
+                padding: const EdgeInsets.only(top: 13),
                 child: AppText(
                   text: 'Be part of the journey ',
                   fontWeight: FontWeight.w400,
@@ -150,17 +151,19 @@ class _ScrollingContainerAnimationState
                   color: AppColors.white,
                 ),
               ),
-              IconWidget(image: IconsAsset.exclamation),
+              IconWidget(
+                image: IconsAsset.exclamation,
+                padding: EdgeInsets.only(bottom: 4),
+              ),
               MyRippleEffectWidget(
-                onTap: (){
-
-                  selectedTab.value=2;
+                onTap: () {
+                  selectedTab.value = 2;
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 8, vertical: 3),
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 13, vertical: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 19, vertical: 3),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
                   decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(90)),
@@ -183,7 +186,7 @@ class _ScrollingContainerAnimationState
         alignment: Alignment.center,
         child: Container(
           margin: const EdgeInsets.all(8),
-          width: MediaQuery.of(context).size.width ,
+          width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height * 0.1,
           alignment: Alignment.center,
           child: Row(
@@ -193,7 +196,7 @@ class _ScrollingContainerAnimationState
             // Center the content vertically
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 9),
+                padding: const EdgeInsets.only(top: 13),
                 child: AppText(
                   text: 'Get Latest Updates ',
                   fontWeight: FontWeight.w400,
@@ -202,16 +205,19 @@ class _ScrollingContainerAnimationState
                   color: AppColors.white,
                 ),
               ),
-              IconWidget(image: IconsAsset.exclamation),
+              IconWidget(
+                image: IconsAsset.exclamation,
+                padding: EdgeInsets.only(bottom: 4),
+              ),
               MyRippleEffectWidget(
-                onTap: (){
-                  selectedTab.value=4;
+                onTap: () {
+                  selectedTab.value = 4;
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 8, vertical: 3),
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 13, vertical: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
                   decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(90)),
@@ -231,37 +237,42 @@ class _ScrollingContainerAnimationState
       ),
       _showItem4
           ? Container(
-        height:MediaQuery.of(context).size.height * 0.1,
-        alignment: Alignment.center,
-        child: Container(
-          margin: const EdgeInsets.all(8),
-          width: MediaQuery.of(context).size.width ,
-          height: MediaQuery.of(context).size.height * 0.1,
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            // Center the content horizontally
-            crossAxisAlignment: CrossAxisAlignment.center,
-            // Center the content vertically
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 9),
-                child: AppText(
-                  text: 'Market Activation Recruitment Week ',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 21.dp,
-                  fontFamily: 'AmbridgeDemoRegular',
-                  color: AppColors.white,
+              height: MediaQuery.of(context).size.height * 0.1,
+              alignment: Alignment.center,
+              child: Container(
+                margin: const EdgeInsets.all(8),
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height * 0.1,
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  // Center the content horizontally
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  // Center the content vertically
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 9),
+                      child: AppText(
+                        text: 'Market Activation Recruitment Week ',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 20.dp,
+                        fontFamily: 'AmbridgeDemoRegular',
+                        color: AppColors.white,
+                      ),
+                    ),
+                    Image.asset(
+                      IconsAsset.activation1,
+                      height: 26.dp,
+                      width: 26.dp,
+                    )
+                    // IconWidget(image: IconsAsset.activation),
+                  ],
                 ),
               ),
-              IconWidget(image: IconsAsset.activation),
-            ],
-          ),
-        ),
-      )
+            )
           : SizedBox(),
     ];
-    return  Center(
+    return Center(
       child: Container(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height * 0.1,
@@ -273,13 +284,20 @@ class _ScrollingContainerAnimationState
           children: items.asMap().entries.map((entry) {
             int index = entry.key;
             return AnimatedPositioned(
-              duration: Duration(milliseconds: 800), // Extended duration for smoothness
-              curve: Curves.easeInOut, // Smooth transition curve
+              duration: Duration(milliseconds: 800),
+              // Extended duration for smoothness
+              curve: Curves.easeInOut,
+              // Smooth transition curve
               top: (index < 3) ? _verticalPosition + (index * 100) : null,
               left: (index == 2 && _moveItem3Left)
-                  ? -MediaQuery.of(context).size.width // Move Item 3 out of screen to the left
+                  ? -MediaQuery.of(context)
+                      .size
+                      .width // Move Item 3 out of screen to the left
                   : 0,
-              right: (index == 2 && _moveItem3Left) ? MediaQuery.of(context).size.width : 0, // Off-screen after moving
+              right: (index == 2 && _moveItem3Left)
+                  ? MediaQuery.of(context).size.width
+                  : 0,
+              // Off-screen after moving
               child: entry.value,
             );
           }).toList(),

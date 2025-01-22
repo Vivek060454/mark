@@ -177,10 +177,6 @@ class ExecutionsController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
 
-        // final offlineData = await _databaseHelper.getPost();
-        // if (offlineData != null) {
-        //   postModel.value = PostModel.fromJson(jsonDecode(offlineData));
-        // }
         isGalleryLoading.value = false;
         return;
       }

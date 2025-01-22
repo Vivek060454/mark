@@ -88,7 +88,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
     super.initState();
   }
   apiCall() async {
-    await homeController.getScoreCardController();
+    await homeController.getScoreCardController(0);
   }
   @override
   Widget build(BuildContext context) {

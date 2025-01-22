@@ -1,3 +1,8 @@
+import 'dart:developer';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -10,11 +15,25 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'helper/notification_helper.dart';
+
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message)async {
+  await Firebase.initializeApp();
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
+
+
+
+
   await GetStorage.init();
   await _requestStoragePermission();
-  runApp(const MarkApp());
+  runApp( MarkApp());
 }
 Future<void> _requestStoragePermission() async {
   final status = await Permission.storage.request();
@@ -26,11 +45,26 @@ Future<void> _requestStoragePermission() async {
   }
 }
 class MarkApp extends StatelessWidget {
-  const MarkApp({super.key});
+   MarkApp({super.key});
+  final NotificationServices notificationServices = NotificationServices();
+
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      notificationServices.requestNotificationPermission();
+      notificationServices.forgroundMessage();
+      notificationServices.firebaseInit(Get.context!);
+      notificationServices.setupInteractMessage(Get.context!);
+      notificationServices.isTokenRefresh();
 
+      notificationServices.getDeviceToken().then((value){
+        if (kDebugMode) {
+          log('device token');
+          log(value);
+        }
+      });
+    });
     return FlutterSizer(builder: (context, orientation, deviceType) {
       hideKeyboard(context);
       SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(

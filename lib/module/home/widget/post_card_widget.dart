@@ -174,13 +174,13 @@ class PostCard extends StatelessWidget {
               image: IconsAsset.pin,
               height: 16.dp,
             ):Container(),
-            SizedBox(
-              width: 11.dp,
-            ),
-            IconWidget(
-              image: IconsAsset.more,
-              height: 16.dp,
-            ),
+            // SizedBox(
+            //   width: 11.dp,
+            // ),
+            // IconWidget(
+            //   image: IconsAsset.more,
+            //   height: 16.dp,
+            // ),
           ],
         ),
       ],
@@ -226,13 +226,15 @@ class PostCard extends StatelessWidget {
           onTapIcon: () => onComments(post.id ?? 0),
           onTapTotal: () => onComments(post.id ?? 0),
         ),
-        //  SizedBox(width: 13.dp),
-        // ActionIconInPost(
-        //   icon: IconsAsset.share,
-        //   total: '${post.shares ?? ''}',
-        //   onTapIcon: () => onShares(post.id ?? 0),
-        //   onTapTotal: () => onShares(post.id ?? 0),
-        // ),
+         SizedBox(width: 13.dp),
+        ActionIconInPost(
+          height: 19.dp,
+          width: 19.dp,
+          icon: IconsAsset.share,
+          total: '${post.shares ?? ''}',
+          onTapIcon: () => onShares(post.id ?? 0),
+          onTapTotal: () => onShares(post.id ?? 0),
+        ),
       ],
     );
   }
