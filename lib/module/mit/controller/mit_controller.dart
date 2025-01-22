@@ -341,6 +341,7 @@ class MitController extends GetxController {
 
   Future<void> fetchOutlets({
     bool? navigation,
+    String? orderID
   }) async {
     outlets.clear();
     outlets.value = await DatabaseHelper.instance.fetchOutlets();
@@ -356,6 +357,7 @@ class MitController extends GetxController {
       if (filteredData.isNotEmpty) {
         for (var a in filteredData) {
           await submitFormDataApi(
+
             offlineDataId: a.id,
             outletName: a.outletName,
             channelId: a.channelId,
@@ -388,12 +390,12 @@ class MitController extends GetxController {
     }
   }
 
-  Future<void> addOutlet(Outlet outlet) async {
+  Future<void> addOutlet(Outlet outlet,String? orderID) async {
     try {
       isSubmitLoading.value = true;
       await DatabaseHelper.instance.insertOutlet(outlet);
 
-      fetchOutlets();
+      fetchOutlets(orderID:orderID);
     } catch (e, st) {
       log('addOutlet error --- $e, $st');
       isSubmitLoading.value = false;
@@ -404,6 +406,7 @@ class MitController extends GetxController {
   RxBool isSubmitLoading = false.obs;
 
   Future<void> submitFormDataApi({
+    String? orderID,
     int? offlineDataId,
     String? outletName,
     String? channelId,
@@ -439,6 +442,7 @@ class MitController extends GetxController {
         isSubmitLoading.value = false;
       } else {
         final response = await MitService.submitFormService(
+          orderID:orderID,
           outletName: outletName,
           channelId: channelId,
           userId: userId,

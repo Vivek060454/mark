@@ -422,7 +422,7 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                                 userId: AppSharedPreference.getUserId.toString(),
                                               );
                                               // log('newOutlet --- ${newOutlet.toMap()}');
-                                              await mitController.addOutlet(newOutlet);
+                                              await mitController.addOutlet(newOutlet,'');
                                             } else if (mitController.answerList.length == 4) {
                                               final newOutlet = Outlet(
                                                 outletName: mitController.outletNameCon.text,
@@ -462,7 +462,7 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                                 userId: AppSharedPreference.getUserId.toString(),
                                               );
                                               // log('newOutlet --- ${newOutlet.toMap()}');
-                                              await mitController.addOutlet(newOutlet);
+                                              await mitController.addOutlet(newOutlet,'');
                                             } else if (mitController.answerList.length == 5) {
                                               final newOutlet = Outlet(
                                                 outletName: mitController.outletNameCon.text,
@@ -508,7 +508,7 @@ class _MitFormScreenState extends State<MitFormScreen> {
                                                 userId: AppSharedPreference.getUserId.toString(),
                                               );
                                               // log('newOutlet --- ${newOutlet.toMap()}');
-                                              await mitController.addOutlet(newOutlet);
+                                              await mitController.addOutlet(newOutlet,'');
                                             }
                                           }
                                         }

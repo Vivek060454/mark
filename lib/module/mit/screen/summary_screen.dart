@@ -52,9 +52,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
   final MitController mitController = Get.put(MitController());
 
   final MitController mitControllerView = Get.find();
+  bool isConnectedToInternet = false;
 
   apiCall() async {
     await mitController.getOrdersHistoryService();
+    isConnectedToInternet = await CheckInternetConnection().internetAvailable();
+    setState(() {
+
+    });
   }
 
   @override
@@ -347,6 +352,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         var data = mitController
                             .orderHistoryModel.value.data?.data?[index];
                         return OrderItem(
+                          isConnectedToInternet: isConnectedToInternet,
                           onTap: () async {
                             !await CheckInternetConnection().internetAvailable()
                                 ? AppSnackBar.showSnackBar(
@@ -386,7 +392,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: AppColors.lightShadeGreyColor,
-                builder: (context) =>  CreateOrderScreen(isEdit: false,),
+                builder: (context) => CreateOrderScreen(
+                  isEdit: false,
+                ),
               );
             },
             style: ElevatedButton.styleFrom(
@@ -476,6 +484,7 @@ class OrderItem extends StatelessWidget {
   final String status;
   final Color statusColor;
   final Color bgColor;
+  final bool isConnectedToInternet;
   final void Function()? onTap;
 
   const OrderItem({
@@ -487,6 +496,7 @@ class OrderItem extends StatelessWidget {
     required this.bgColor,
     required this.ouName,
     required this.onTap,
+    required this.isConnectedToInternet,
   });
 
   @override
@@ -546,7 +556,9 @@ class OrderItem extends StatelessWidget {
                 onTap: onTap,
                 child: AppText(
                   text: 'Edit now',
-                  color: AppColors.redColor,
+                  color: isConnectedToInternet
+                      ? AppColors.redColor
+                      : Colors.grey,
                   fontWeight: FontWeight.w600,
                   fontSize: 18,
                 ),

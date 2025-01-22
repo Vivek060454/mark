@@ -180,7 +180,10 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                       ),
                                     ),
                                     onPressed: () {
+                                      log('onPressed message');
                                       if (_formKey.currentState!.validate()) {
+                                        log('validate message');
+
                                         if (mitController.selectChannelId.value
                                                 .isNotEmpty &&
                                             mitController.channelIndex.value !=
@@ -191,9 +194,13 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                               .toString()
                                               .toUpperCase();
                                           log('outletName${outletName}');
-                                          Get.to(TaskFormScreen(
-                                            isEdit: false,
-                                          ));
+                                          if (widget.isEdit) {
+                                            Get.back();
+                                          } else {
+                                            Get.to(TaskFormScreen(
+                                              isEdit: widget.isEdit,
+                                            ));
+                                          }
                                         } else if (mitController
                                                 .selectChannel.value.isEmpty ||
                                             mitController.selectChannelId.value

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -54,8 +56,10 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               [];
           mitController.argDataList.value = data
                   .ordertask?.first.ordertaskimages
-                  ?.map((milestone) =>
-                      RxList<String>([milestone.image.toString() ?? '']))
+                  ?.map((milestone) {
+                    log('ordertaskimages image:: ${milestone.image}');
+                    return RxList<String>([milestone.image.toString() ?? '']);
+                  })
                   .toList() ??
               [];
           mitController
@@ -105,9 +109,9 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               count: 1,
               child: CircleAvatar(
                 backgroundColor: AppColors.orangeColor.withOpacity(0.5),
-                child: const Icon(Icons.person),
                 // Replace with actual image asset
                 radius: 20,
+                child: const Icon(Icons.person),
               ),
             ),
           ],
@@ -132,16 +136,14 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 const SizedBox(width: 8),
                 MyRippleEffectWidget(
                   onTap: () {
-                    if (widget.isEdit) {
+
                       showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
                         backgroundColor: AppColors.lightShadeGreyColor,
-                        builder: (context) => const CreateOrderScreen(isEdit: true,),
+                        builder: (context) =>  CreateOrderScreen(isEdit: widget.isEdit,),
                       );
-                    } else {
-                      Get.back();
-                    }
+
                   },
                   child: Image.asset(
                     'assets/icons/edit.png',
@@ -410,7 +412,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                           );
                         } else {
                           mitController.imageSelected.value = '';
-                          selectCoverImage();
+                          selectCoverImage(widget.isEdit);
                         }
                       }
                     },
