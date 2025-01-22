@@ -109,7 +109,7 @@ class PostCard extends StatelessWidget {
           SizedBox(height: 8.dp),
           if (post.caption != null)
             ReadMoreText(
-              post.caption!,
+              post.caption??'',
               trimMode: TrimMode.Line,
               trimLines: 2,
               postDataTextStyle: TextStyle(
@@ -167,20 +167,20 @@ class PostCard extends StatelessWidget {
         ),
         Row(
           children: [
-            IconWidget(
+            post.isTccc==1?   IconWidget(
               borderRadius:90,
               padding: const EdgeInsets.all(8),
               backgroundColor: AppColors.primaryColor1,
               image: IconsAsset.pin,
               height: 16.dp,
-            ),
-            SizedBox(
-              width: 11.dp,
-            ),
-            IconWidget(
-              image: IconsAsset.more,
-              height: 16.dp,
-            ),
+            ):Container(),
+            // SizedBox(
+            //   width: 11.dp,
+            // ),
+            // IconWidget(
+            //   image: IconsAsset.more,
+            //   height: 16.dp,
+            // ),
           ],
         ),
       ],
@@ -226,13 +226,15 @@ class PostCard extends StatelessWidget {
           onTapIcon: () => onComments(post.id ?? 0),
           onTapTotal: () => onComments(post.id ?? 0),
         ),
-        //  SizedBox(width: 13.dp),
-        // ActionIconInPost(
-        //   icon: IconsAsset.share,
-        //   total: '${post.shares ?? ''}',
-        //   onTapIcon: () => onShares(post.id ?? 0),
-        //   onTapTotal: () => onShares(post.id ?? 0),
-        // ),
+         SizedBox(width: 13.dp),
+        ActionIconInPost(
+          height: 19.dp,
+          width: 19.dp,
+          icon: IconsAsset.share,
+          total: '${post.shares ?? ''}',
+          onTapIcon: () => onShares(post.id ?? 0),
+          onTapTotal: () => onShares(post.id ?? 0),
+        ),
       ],
     );
   }

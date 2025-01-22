@@ -11,7 +11,6 @@ class IconsAsset {
   static const String selectLanguage = '$icons/selectLanguage.png';
   static const String success = '$icons/success.png';
   static const String inProcess = '$icons/in_process.png';
-
   /// profile
   static const String logout = '$icons/logout.png';
   static const String plus = '$icons/plus.png';
@@ -19,6 +18,7 @@ class IconsAsset {
   static const String setting = '$icons/setting.png';
   static const String user = '$icons/user.png';
   static const String lock = '$icons/lock.png';
+  static const String activation1 = '$icons/activation1.png';
 
   /// home screen
   static const String upi = '$icons/upi.png';
@@ -26,7 +26,6 @@ class IconsAsset {
   static const String debitCard = '$icons/debitcard.png';
   // static const String more = '$icons/more.png';
   static const String trash = '$icons/trash.png';
-
   /// payment screen
   static const String insertCard = '$icons/insertcard.jpg';
   static const String check1 = '$icons/check.png';
@@ -36,8 +35,6 @@ class IconsAsset {
   static const String lastWhite = '$icons/last_white.png';
   static const String lastPurple = '$icons/last_purple.png';
   static const String upiScanImg = '$icons/upiScanImg.png';
-
-
   /// homeScreen
   static const String moreHorizontal = '$icons/more_horiz.svg';
   static const String favorite = '$icons/favorite1.svg';
@@ -66,6 +63,10 @@ class IconsAsset {
   static const String check = '$icons/check.svg';
   static const String camera = '$icons/camera.svg';
   static const String write = '$icons/write.svg';
+  static const String activation = '$icons/activation.svg';
+  static const String exclamation = '$icons/exclamation.svg';
+  static const String quaterCircle = '$icons/quater_circle.svg';
+
 
   ///mit screens
   static const String imagePlaceholder = '$icons/image_placeholder.png';

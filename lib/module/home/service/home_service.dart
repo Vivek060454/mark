@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:http/http.dart' as http;
 import 'package:mark_app/helper/network_helper.dart';
 import 'package:mark_app/utils/app_config.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../helper/shared_preference.dart';
 
@@ -115,6 +118,27 @@ class HomeService {
       return response;
     } catch (e, st) {
       log("likePostService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> sharePost({
+    required int postId,
+  }) async {
+    try {
+      var body = {
+        "post_id": postId.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.post(AppConfig.sharePostUrl,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("sharePost error :- $e $st");
       rethrow;
     }
   }
@@ -298,15 +322,16 @@ class HomeService {
     }
   }
 
-  static Future<http.Response> getScoreCardService() async {
+  static Future<http.Response> getScoreCardService(int id) async {
     try {
       final headers = {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
+
       final response = await _networkAPICall
-          .get(AppConfig.scoreBoardUrl, header: headers);
+          .get('${AppConfig.scoreBoardUrl}${id==0?'':'?ou_id=$id'}', header: headers);
       return response;
     } catch (e, st) {
       log("getScoreCardService error :- $e $st");
@@ -329,4 +354,42 @@ class HomeService {
     }
   }
 
+  static Future<http.Response> getOuService() async {
+    try {
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.get(AppConfig.ouUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getOuService error :- $e $st");
+      rethrow;
+    }
+  }
+
+}
+Future<void> downloadAndShareImage(String? imageUrl, String? caption, String? postUrl) async {
+  if (imageUrl == null || imageUrl.isEmpty) {
+    print('Invalid image URL');
+    return;
+  }
+
+  try {
+    final response = await http.get(Uri.parse(imageUrl));
+
+    if (response.statusCode == 200) {
+      final directory = await getTemporaryDirectory();
+      final filePath = '${directory.path}/shared_image.jpg';
+
+      final file = File(filePath);
+      await file.writeAsBytes(response.bodyBytes);
+
+      final xFile = XFile(filePath);
+      await Share.shareXFiles(
+          [xFile], text: '${caption ?? ''}\n${postUrl ?? ''}');
+    } else {
+      // print('Failed to download image: ${response.statusCode}');
+    }
+  } catch (e) {
+    print('Error downloading or sharing the image: $e');
+  }
 }

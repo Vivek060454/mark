@@ -26,11 +26,16 @@ class ProfileController extends GetxController {
 
   /// get profile
   RxBool isProfileLoading = false.obs;
+  Rx<String> policy = ''.obs;
+  Rx<String> policyName = ''.obs;
 
   Rx<ProfileModel> profileModel = ProfileModel().obs;
 
   Future<void> getUserProfileApi(
-      {bool? saveProfileImage, bool? saveOuImage, bool? updateOtherData, bool? navigationOffAllHome}) async {
+      {bool? saveProfileImage,
+      bool? saveOuImage,
+      bool? updateOtherData,
+      bool? navigationOffAllHome}) async {
     try {
       isProfileLoading.value = true;
 
@@ -46,15 +51,24 @@ class ProfileController extends GetxController {
           if (json['status'] == 'success') {
             profileModel.value = ProfileModel.fromJson(json);
             if (updateOtherData == true) {
-              AppSharedPreference.setOuShortName(profileModel.value.user?.acronynms ?? '');
-              AppSharedPreference.setOuLongName(profileModel.value.user?.ouName ?? '');
-              AppSharedPreference.setOuColorCode(profileModel.value.user?.ouColorCode ?? '');
-              AppSharedPreference.setOnlineOuImage(profileModel.value.user?.ouImage ?? '');
-              AppSharedPreference.setOnlineProfileImage(profileModel.value.user?.profileImage ?? '');
-              AppSharedPreference.setLanguageCode(profileModel.value.user?.language ?? '');
-              AppSharedPreference.setMobileNumber(profileModel.value.user?.mobileNo ?? '');
-              AppSharedPreference.setEmail(profileModel.value.user?.email ?? '');
-              AppSharedPreference.setAvatarId(profileModel.value.user?.avatarId ?? 0);
+              AppSharedPreference.setOuShortName(
+                  profileModel.value.user?.acronynms ?? '');
+              AppSharedPreference.setOuLongName(
+                  profileModel.value.user?.ouName ?? '');
+              AppSharedPreference.setOuColorCode(
+                  profileModel.value.user?.ouColorCode ?? '');
+              AppSharedPreference.setOnlineOuImage(
+                  profileModel.value.user?.ouImage ?? '');
+              AppSharedPreference.setOnlineProfileImage(
+                  profileModel.value.user?.profileImage ?? '');
+              AppSharedPreference.setLanguageCode(
+                  profileModel.value.user?.language ?? '');
+              AppSharedPreference.setMobileNumber(
+                  profileModel.value.user?.mobileNo ?? '');
+              AppSharedPreference.setEmail(
+                  profileModel.value.user?.email ?? '');
+              AppSharedPreference.setAvatarId(
+                  profileModel.value.user?.avatarId ?? 0);
 
               AppSharedPreference.setAllTabPassed(true);
               AppSharedPreference.setLanguagePassed(true);
@@ -76,10 +90,7 @@ class ProfileController extends GetxController {
                   AppSharedPreference.setOfflineOuImage(ouImagePath);
                 }
               }
-            }
-            catch(e){
-
-            }
+            } catch (e) {}
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

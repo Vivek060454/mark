@@ -6,6 +6,7 @@ class AppString {
   static const tcccFontFamilyName = 'TCCC-UnityText';
   static const ambridgeRegular = 'AmbridgeDemoRegular';
 
+
   ///
   static const loading = 'Loading';
   static const pleaseWait = 'Please wait';

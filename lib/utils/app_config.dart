@@ -25,6 +25,7 @@ class AppConfig {
   static const String createPostUrl = "api/createPost";
   static const String deleteCommentUrl = "api/deleteComment";
   static const String scoreBoardUrl = "api/scoreboard";
+  static const String sharePostUrl = "api/sharepost";
 
   static const String getHomeImagesUrl = "api/getHomeImages";
   static const String ouUrl = "api/operational_units";

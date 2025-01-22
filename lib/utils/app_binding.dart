@@ -9,6 +9,7 @@ import 'package:mark_app/module/select_language_and_avatar/controller/select_lan
 import 'package:mark_app/module/splash/controller/splash_controller.dart';
 
 
+
 class AppBidding extends Bindings {
   @override
   void dependencies() {

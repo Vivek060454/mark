@@ -43,19 +43,19 @@ class NetworkController extends GetxController {
     } else {
       isConnected.value = true;
       if (isConnected.value != wasConnected && result[0] != ConnectivityResult.none) {
-        Get.snackbar(
-          isConnected.value ? "Internet Connected" : "Internet Disconnected",
-          isConnected.value ? "You are back online!" : "Please check your internet connection.",
-          snackPosition: SnackPosition.TOP,
-          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          borderRadius: 8,
-          duration: const Duration(seconds: 2),
-          animationDuration: const Duration(milliseconds: 500),
-          backgroundColor: isConnected.value ? AppColors.successColour : AppColors.error,
-          colorText: AppColors.white,
-          isDismissible: true,
-          barBlur: 10,
-        );
+        // Get.snackbar(
+        //   isConnected.value ? "Internet Connected" : "Internet Disconnected",
+        //   isConnected.value ? "You are back online!" : "Please check your internet connection.",
+        //   snackPosition: SnackPosition.TOP,
+        //   margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        //   borderRadius: 8,
+        //   duration: const Duration(seconds: 2),
+        //   animationDuration: const Duration(milliseconds: 500),
+        //   backgroundColor: isConnected.value ? AppColors.successColour : AppColors.error,
+        //   colorText: AppColors.white,
+        //   isDismissible: true,
+        //   barBlur: 10,
+        // );
       }
       if (AppSharedPreference.jwtToken != null) {
         await _mitController.fetchOutlets(navigation: false);

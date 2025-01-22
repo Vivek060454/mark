@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "157598729802",
+    "project_id": "ko-mark-1a69f",
+    "storage_bucket": "ko-mark-1a69f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:157598729802:android:9652d896789f40bab988b3",
+        "android_client_info": {
+          "package_name": "com.kspl.mark_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtfYpsdsjp8JzOUw4MtBJ1RK8BepY_zWs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

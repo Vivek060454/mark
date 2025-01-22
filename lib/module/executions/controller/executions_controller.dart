@@ -32,67 +32,6 @@ class ExecutionsController extends GetxController {
 
 
 
-  // Future<void> getGalleryApi1({bool? loading, int? selectedIndexOfOu , int? selectedHashtag ,String? query }) async {
-  //   try {
-  //     if (loading ?? false) {
-  //       isGalleryLoading.value = true;
-  //     }
-  //     if (!await CheckInternetConnection().internetAvailable()) {
-  //       AppSnackBar.noInterNetSnackBar();
-  //       isGalleryLoading.value = false;
-  //     } else {
-  //       final response = await ExecutionsService.getGalleryService(selectedIndexOfOu??1,selectedHashtag??1,query??'');
-  //       if (response.statusCode == 200) {
-  //         final json = jsonDecode(utf8.decode(response.bodyBytes));
-  //         log("getGalleryApi json:--> $json");
-  //         if (json['status'] == 'success') {
-  //           galleryModel.value = GalleryModel.fromJson(json);
-  //           // AppSnackBar.showSnackBar(
-  //           //   title: 'Success',
-  //           //   message: json["message"],
-  //           //   backgroundColor: AppColors.green,
-  //           // );
-  //         } else {
-  //           AppSnackBar.showSnackBar(
-  //             title: 'Error',
-  //             backgroundColor: AppColors.red,
-  //             message: json["message"],
-  //           );
-  //         }
-  //       } else if (response.statusCode == 500) {
-  //         AppSnackBar.serverErrorSnackBar();
-  //       } else if (response.statusCode == 401 || response.statusCode == 408) {
-  //         final json = jsonDecode(utf8.decode(response.bodyBytes));
-  //         AppSnackBar.showSnackBar(
-  //           title: 'Error',
-  //           backgroundColor: AppColors.red,
-  //           message: json["message"],
-  //         );
-  //         if (response.statusCode == 401) {
-  //           logoutHelper();
-  //         }
-  //       } else {
-  //         AppSnackBar.showSnackBar(
-  //           title: 'Error Status Code ${response.statusCode}',
-  //           backgroundColor: AppColors.red,
-  //           message: response.body,
-  //         );
-  //       }
-  //     }
-  //   } catch (e, st) {
-  //     AppSnackBar.showSnackBar(
-  //       title: 'Error',
-  //       message: e.toString(),
-  //       backgroundColor: AppColors.red,
-  //     );
-  //     isGalleryLoading.value = false;
-  //
-  //     log("getGalleryApi e:- $e st:- $st");
-  //   } finally {
-  //     isGalleryApiCalled.value = 1;
-  //     isGalleryLoading.value = false;
-  //   }
-  // }
 
   Future<void> getOuApi() async {
     try {
@@ -107,7 +46,17 @@ class ExecutionsController extends GetxController {
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouModel.value = OuModel.fromJson(json);
-            await getHashTagApi( ouModel.value.data?[0].id??0);
+            if (ouModel.value.data == null || (ouModel.value.data?.isEmpty ?? true)) {
+              selectedIndexOu.value = 0;
+              await getHashTagApi( ouModel.value.data?[0].id??0);
+
+            } else {
+              selectedIndexOu.value =ouModel.value.data?[0].id??0;
+              await getHashTagApi( ouModel.value.data?[0].id??0);
+
+
+
+            }
 
           } else {
             AppSnackBar.showSnackBar(
@@ -228,10 +177,6 @@ class ExecutionsController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
 
-        // final offlineData = await _databaseHelper.getPost();
-        // if (offlineData != null) {
-        //   postModel.value = PostModel.fromJson(jsonDecode(offlineData));
-        // }
         isGalleryLoading.value = false;
         return;
       }

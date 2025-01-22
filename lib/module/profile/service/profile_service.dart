@@ -20,6 +20,7 @@ class ProfileService {
       log("getUserProfileService error :- $e $st");
       rethrow;
     }
+
   }
   /// log out
   static Future<http.Response> logOutService() async {

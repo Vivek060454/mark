@@ -31,6 +31,7 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
+
   final GlobalKey appBarKey = GlobalKey();
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
   late CrispConfig config;
@@ -191,13 +192,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(height: 6.h),
                         menuOption(
-                          onTap: () {},
+                          onTap: () {
+                            profileController.policy.value='https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
+                            profileController.policyName.value='Terms and condition';
+                            Get.toNamed(Routes.privacyPolicyScreen);
+                          },
                           title: AppString.tnc,
                           imagePath: IconsAsset.setting,
                         ),
                         SizedBox(height: 8.dp),
                         menuOption(
-                          onTap: () {},
+                          onTap: () {
+                            profileController.policy.value='https://uat.ko-mark.com/mark-front/masters/privacy-policy';
+                            profileController.policyName.value='Privacy Policy';
+
+                            Get.toNamed(Routes.privacyPolicyScreen);
+
+                          },
                           title: AppString.privacyPolicyCaps,
                           imagePath: IconsAsset.privacy,
                         ),
