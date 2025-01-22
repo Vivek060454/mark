@@ -14,6 +14,7 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../helper/shared_preference.dart';
 import '../../model/home_banner_model.dart';
 import '../../model/ou_model.dart';
@@ -154,6 +155,7 @@ class _HomeScreenState extends State<HomeScreen>
                   onChanged: (OuList? newValue) {
                     homeController.selectedOu.value = newValue?.acronyms ?? "";
                     if (newValue != null) {
+                      homeController.getScoreCardController(newValue.id??0);
                       // homeController.getOuApi(); // Call the API with the selected OU if necessary
                     }
                   },
@@ -444,10 +446,11 @@ class _HomeScreenState extends State<HomeScreen>
                                               },
                                               onShares: (postId) {
                                                 homeController
-                                                    .getPostLikeListController(
-                                                    page: 1,
+                                                    .sharePostController(
                                                     postId: postId);
+                                                // Share.shareXFiles(post.media[0], text: text);
 
+                                                Share.share(post.media?[0]??'', subject: 'Look what I made!');
                                               },
                                               onLikesList: (postId) {
                                                 homeController
