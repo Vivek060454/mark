@@ -110,7 +110,7 @@ class HomeController extends GetxController {
       }
 
       if (!await CheckInternetConnection().internetAvailable()) {
-        AppSnackBar.noInterNetSnackBar();
+        // AppSnackBar.noInterNetSnackBar();
 
         final offlineData = await _databaseHelper.getPost();
         if (offlineData != null) {
@@ -214,7 +214,7 @@ class HomeController extends GetxController {
           final scoreCard = scoreCardModelFromJson(storedData);
           scoreCardModel.value = scoreCard;
         } else {
-          AppSnackBar.noInterNetSnackBar();
+          // AppSnackBar.noInterNetSnackBar();
         }
         isScoreCardLoading.value = false;
       } else {
@@ -264,9 +264,8 @@ class HomeController extends GetxController {
       isBannerLoading.value = true;
 
       if (!await CheckInternetConnection().internetAvailable()) {
-        AppSnackBar.noInterNetSnackBar();
+        // AppSnackBar.noInterNetSnackBar();
 
-        // Load data from the database
         final offlineData = await DatabaseHelperV2().getHomeBanner();
         if (offlineData != null) {
           final homeBanner = homeBannerModelFromJson(offlineData);
@@ -286,12 +285,10 @@ class HomeController extends GetxController {
           final newHomeBanner = HomeBannerModel.fromJson(json);
           homeBannerModel.value = newHomeBanner;
 
-          // Save the entire JSON (including image URL/base64) to the database
           await DatabaseHelperV2().clearHomeBanner();
           await DatabaseHelperV2()
-              .saveHomeBanner(jsonEncode(json)); // Store full JSON
+              .saveHomeBanner(jsonEncode(json));
 
-          // Now use the full JSON for rendering
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error',

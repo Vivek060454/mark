@@ -127,7 +127,7 @@ final NetworkController networkController=Get.put(NetworkController());
                       // && mitController.roleId.value
                       //         ? SummaryScreen()
                       //         : selectedTab.value == 2
-                                  ? SummaryScreen()
+                                  ? const SummaryScreen()
                                   : selectedTab.value == 3
                                       ? const ExecutionsScreen()
                                       : const ConnectHubScreen(),
@@ -220,7 +220,7 @@ final NetworkController networkController=Get.put(NetworkController());
                         networkController.isConnected.value?Container():    Container(
                         height: 15.dp,
                         width: MediaQuery.of(context).size.width,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                             color: AppColors.boxShadeGreyColor
                         ),
                         child: Center(child: AppText(text: 'No connection',fontSize: 11.dp,)),

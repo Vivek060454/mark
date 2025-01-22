@@ -451,9 +451,7 @@ class _HomeScreenState extends State<HomeScreen>
                                                     postId: postId);
                                                 downloadAndShareImage(post.media?[0] ?? '', post.caption ?? '', post.postUrl ?? '');
 
-                                                // Share.shareXFiles(post.media[0]??'', text: post.caption??'',subject: post.postUrl??'');
 
-                                                // Share.share(post.media?[0]??'', subject: 'Look what I made!');
                                               },
                                               onLikesList: (postId) {
                                                 homeController
