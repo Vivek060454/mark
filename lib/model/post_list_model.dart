@@ -153,7 +153,7 @@ class PostListData {
   int? isActive;
   int? fromMit;
   int? isTccc;
-
+String? postUrl;
   dynamic deletedAt;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -178,6 +178,7 @@ class PostListData {
     this.isActive,
     this.fromMit,
     this.isTccc,
+    this.postUrl,
     this.deletedAt,
     this.createdAt,
     this.updatedAt,
@@ -203,6 +204,7 @@ class PostListData {
     int? isActive,
     int? fromMit,
     int?   isTccc,
+    String? postUrl,
     dynamic deletedAt,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -227,6 +229,7 @@ class PostListData {
         isActive: isActive ?? this.isActive,
         fromMit: fromMit ?? this.fromMit,
         isTccc:  isTccc ?? this.isTccc,
+        postUrl: postUrl ?? this.postUrl,
         deletedAt: deletedAt ?? this.deletedAt,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
@@ -250,6 +253,7 @@ class PostListData {
     comments: json["comments"],
     shares: json["shares"],
     isActive: json["is_active"],
+    postUrl: json["post_url"],
     fromMit: json["from_mit"],
     isTccc:json["isTccc"],
     deletedAt: json["deleted_at"],
@@ -273,6 +277,7 @@ class PostListData {
     "media_type": mediaType,
     "likes": likes,
     "comments": comments,
+    "post_url":postUrl,
     "shares": shares,
     "is_active": isActive,
     "from_mit": fromMit,

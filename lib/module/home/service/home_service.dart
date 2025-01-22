@@ -367,3 +367,29 @@ class HomeService {
   }
 
 }
+Future<void> downloadAndShareImage(String? imageUrl, String? caption, String? postUrl) async {
+  if (imageUrl == null || imageUrl.isEmpty) {
+    print('Invalid image URL');
+    return;
+  }
+
+  try {
+    final response = await http.get(Uri.parse(imageUrl));
+
+    if (response.statusCode == 200) {
+      final directory = await getTemporaryDirectory();
+      final filePath = '${directory.path}/shared_image.jpg';
+
+      final file = File(filePath);
+      await file.writeAsBytes(response.bodyBytes);
+
+      final xFile = XFile(filePath);
+      await Share.shareXFiles(
+          [xFile], text: '${caption ?? ''}\n${postUrl ?? ''}');
+    } else {
+      // print('Failed to download image: ${response.statusCode}');
+    }
+  } catch (e) {
+    print('Error downloading or sharing the image: $e');
+  }
+}

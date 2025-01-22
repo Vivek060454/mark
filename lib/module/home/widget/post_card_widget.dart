@@ -109,7 +109,7 @@ class PostCard extends StatelessWidget {
           SizedBox(height: 8.dp),
           if (post.caption != null)
             ReadMoreText(
-              post.caption!,
+              post.caption??'',
               trimMode: TrimMode.Line,
               trimLines: 2,
               postDataTextStyle: TextStyle(

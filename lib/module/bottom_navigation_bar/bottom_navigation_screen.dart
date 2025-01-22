@@ -23,6 +23,7 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
+import '../../helper/internet_helper_realtime_controller.dart';
 import '../mit/screen/mit_form_screen.dart';
 
 RxInt selectedTab = 0.obs;
@@ -44,7 +45,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final ExecutionsController executionsController = Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
   final MitController mitController = Get.find();
-
+final NetworkController networkController=Get.put(NetworkController());
   @override
   void initState() {
     super.initState();
@@ -133,7 +134,9 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                   Stack(
                     alignment: Alignment.center,
                     children: [
+
                       Container(
+                        margin: EdgeInsets.only(bottom: 5),
                         height: 70.dp,
                         padding: EdgeInsets.symmetric(horizontal: 10.dp),
                         decoration: BoxDecoration(
@@ -211,6 +214,17 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                           ),
                         ),
                       ),
+                   Positioned(
+                        bottom: 0,
+                        child:   // networkController.isConnected?
+                        networkController.isConnected.value?Container():    Container(
+                        height: 15.dp,
+                        width: MediaQuery.of(context).size.width,
+                        decoration: BoxDecoration(
+                            color: AppColors.boxShadeGreyColor
+                        ),
+                        child: Center(child: AppText(text: 'No connection',fontSize: 11.dp,)),
+                      ),)
                     ],
                   ),
                 ],

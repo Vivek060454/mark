@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/model/post_list_model.dart';
+import 'package:mark_app/module/home/service/home_service.dart';
 import 'package:mark_app/module/home/widget/center_home_animated.dart';
 import 'package:mark_app/module/home/widget/comment_widget.dart';
 import 'package:mark_app/module/home/widget/home_summary_detail_widget.dart';
@@ -146,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen>
                   )
                       : null,
                   hint:  AppText(
-                    text:'Select Ou',
+                    text:AppSharedPreference.getOuShortName??'',
                     fontWeight: FontWeight.w600,
                     fontSize: 12.dp,
                     color: AppColors.black,
@@ -448,9 +449,11 @@ class _HomeScreenState extends State<HomeScreen>
                                                 homeController
                                                     .sharePostController(
                                                     postId: postId);
-                                                // Share.shareXFiles(post.media[0], text: text);
+                                                downloadAndShareImage(post.media?[0] ?? '', post.caption ?? '', post.postUrl ?? '');
 
-                                                Share.share(post.media?[0]??'', subject: 'Look what I made!');
+                                                // Share.shareXFiles(post.media[0]??'', text: post.caption??'',subject: post.postUrl??'');
+
+                                                // Share.share(post.media?[0]??'', subject: 'Look what I made!');
                                               },
                                               onLikesList: (postId) {
                                                 homeController
