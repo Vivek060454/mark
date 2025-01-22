@@ -271,6 +271,7 @@ class MitService {
   }) async {
     try {
       final headers = {
+        'Accept': 'application/json',
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
       final request = http.MultipartRequest(
@@ -291,7 +292,7 @@ class MitService {
 
       log("uploadImageAsPost type: ${response.runtimeType}");
       log("uploadImageAsPost status code: ${response.statusCode}");
-      log("uploadImageAsPost body as string: ${utf8.decode(response.bodyBytes)}");
+      log("uploadImageAsPost body as string: ${response.body.toString()}");
       return response;
     } catch (e, st) {
       log("uploadImageAsPost error :- $e $st");

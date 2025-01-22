@@ -37,6 +37,7 @@ class MitController extends GetxController {
 
   getRole() {
     roleId.value = AppSharedPreference.getRoleId == 2 ? true : false;
+    log('getRole id ${roleId.value} ${AppSharedPreference.getRoleId}');
   }
 
   clearCons() {
@@ -339,10 +340,7 @@ class MitController extends GetxController {
   /// offline form data
   var outlets = <Outlet>[].obs;
 
-  Future<void> fetchOutlets({
-    bool? navigation,
-    String? orderID
-  }) async {
+  Future<void> fetchOutlets({bool? navigation, String? orderID}) async {
     outlets.clear();
     outlets.value = await DatabaseHelper.instance.fetchOutlets();
     isSubmitLoading.value = false;
@@ -390,12 +388,12 @@ class MitController extends GetxController {
     }
   }
 
-  Future<void> addOutlet(Outlet outlet,String? orderID) async {
+  Future<void> addOutlet(Outlet outlet, String? orderID) async {
     try {
       isSubmitLoading.value = true;
       await DatabaseHelper.instance.insertOutlet(outlet);
 
-      fetchOutlets(orderID:orderID);
+      fetchOutlets(orderID: orderID);
     } catch (e, st) {
       log('addOutlet error --- $e, $st');
       isSubmitLoading.value = false;
@@ -442,7 +440,7 @@ class MitController extends GetxController {
         isSubmitLoading.value = false;
       } else {
         final response = await MitService.submitFormService(
-          orderID:orderID,
+          orderID: orderID,
           outletName: outletName,
           channelId: channelId,
           userId: userId,
@@ -526,7 +524,7 @@ class MitController extends GetxController {
     }
   }
 
-  Future<void> uploadImageAsPost({
+  Future<bool> uploadImageAsPost({
     File? image,
   }) async {
     try {
@@ -547,6 +545,7 @@ class MitController extends GetxController {
               backgroundColor: AppColors.successColour,
               message: json["message"],
             );
+            return true;
             // await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
             // await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
             // hasSubmittedData.value = true;
@@ -558,9 +557,11 @@ class MitController extends GetxController {
               title: 'Error',
               message: json["message"],
             );
+            return false;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
+          return false;
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
@@ -570,11 +571,13 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
+          return false;
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
           );
+          return false;
         }
       }
     } catch (e, st) {
@@ -582,13 +585,16 @@ class MitController extends GetxController {
         title: 'Error',
         message: e.toString(),
       );
+      log('$e,$st');
       isSubmitLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
+      return false;
     } finally {
       clearCons();
       isSubmitLoading.value = false;
     }
+    return false;
   }
 
   Rx<OrderHistoryModel> orderHistoryModel = OrderHistoryModel().obs;

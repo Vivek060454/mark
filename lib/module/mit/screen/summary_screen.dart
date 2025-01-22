@@ -15,7 +15,10 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../helper/check_internet_connection.dart';
 import '../../../helper/shared_preference.dart';
+import '../../../model/ou_model.dart';
+import '../../../utils/assets.dart';
 import '../../../utils/navigation/navigation.dart';
+import '../../../widgets/network_cache_image_widget.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'dart:developer';
 
@@ -41,6 +44,10 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
+import '../../home/controller/home_controller.dart';
+import '../../home/widget/home_summary_detail_widget.dart';
+import '../../home/widget/menu_option_widget.dart';
+
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key});
 
@@ -50,6 +57,7 @@ class SummaryScreen extends StatefulWidget {
 
 class _SummaryScreenState extends State<SummaryScreen> {
   final MitController mitController = Get.put(MitController());
+  final HomeController homeController = Get.put(HomeController());
 
   final MitController mitControllerView = Get.find();
   bool isConnectedToInternet = false;
@@ -57,9 +65,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
   apiCall() async {
     await mitController.getOrdersHistoryService();
     isConnectedToInternet = await CheckInternetConnection().internetAvailable();
-    setState(() {
-
-    });
+    setState(() {});
   }
 
   @override
@@ -73,65 +79,114 @@ class _SummaryScreenState extends State<SummaryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        toolbarHeight: 90,
-        titleSpacing: 12,
-        automaticallyImplyLeading: false,
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        title: Row(
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                QrImageView(
-                  padding: EdgeInsets.zero,
-                  foregroundColor: AppColors.primaryColor1,
-                  data: (AppSharedPreference.getUserId ?? 0).toString(),
-                  version: QrVersions.auto,
-                  size: 44,
+      // appBar: AppBar(
+      //   toolbarHeight: 90,
+      //   titleSpacing: 12,
+      //   automaticallyImplyLeading: false,
+      //   backgroundColor: AppColors.white,
+      //   elevation: 0,
+      //   title: Row(
+      //     children: [
+      //       Column(
+      //         crossAxisAlignment: CrossAxisAlignment.start,
+      //         children: [
+      //           QrImageView(
+      //             padding: EdgeInsets.zero,
+      //             foregroundColor: AppColors.primaryColor1,
+      //             data: (AppSharedPreference.getUserId ?? 0).toString(),
+      //             version: QrVersions.auto,
+      //             size: 44,
+      //           ),
+      //           const AppText(
+      //             text: 'click to enlarge',
+      //             fontSize: 4,
+      //             fontWeight: FontWeight.w400,
+      //             color: AppColors.lightTextColor,
+      //             fontFamily: AppString.tcccFontFamilyName,
+      //           ),
+      //         ],
+      //       ),
+      //       const SizedBox(width: 12),
+      //       const Expanded(
+      //         child: Column(
+      //           crossAxisAlignment: CrossAxisAlignment.start,
+      //           children: [
+      //             AppText(
+      //               text: 'Black Marvin',
+      //               fontSize: 18,
+      //               fontWeight: FontWeight.w400,
+      //               color: AppColors.redColor,
+      //             ),
+      //             AppText(
+      //               text: 'Team : INSWA-UP-LKO-001356',
+      //               fontSize: 10,
+      //               fontWeight: FontWeight.w400,
+      //               color: AppColors.lightTextColor,
+      //             ),
+      //           ],
+      //         ),
+      //       ),
+      //       Badge.count(
+      //         count: 1,
+      //         child: CircleAvatar(
+      //           backgroundColor: AppColors.orangeColor.withOpacity(0.5),
+      //           backgroundImage: const AssetImage('assets/icons/person.png'),
+      //           // Replace with actual image asset
+      //           radius: 20,
+      //         ),
+      //       ),
+      //     ],
+      //   ),
+      // ),
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(60.dp),
+        child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: AppBar(
+                elevation: 0,
+                actions: const [MenuOption()],
+                backgroundColor: AppColors.white,
+                title: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      text: 'Black Marvin',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.redColor,
+                    ),
+                    AppText(
+                      text: 'Team : INSWA-UP-LKO-001356',
+                      fontSize: 10,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.lightTextColor,
+                    ),
+                  ],
                 ),
-                const AppText(
-                  text: 'click to enlarge',
-                  fontSize: 4,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.lightTextColor,
-                  fontFamily: AppString.tcccFontFamilyName,
-                ),
-              ],
-            ),
-            const SizedBox(width: 12),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: 'Black Marvin',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.redColor,
+                leading: Row(children: [
+                  Column(
+                    children: [
+                      QrImageView(
+                        padding: EdgeInsets.zero,
+                        foregroundColor: AppColors.primaryColor1,
+                        data: (AppSharedPreference.getUserId ?? 0).toString(),
+                        version: QrVersions.auto,
+                        size: 44,
+                      ),
+                      const Center(
+                        child: AppText(
+                          text: 'click to enlarge',
+                          fontSize: 4,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.lightTextColor,
+                          fontFamily: AppString.tcccFontFamilyName,
+                        ),
+                      ),
+                    ],
                   ),
-                  AppText(
-                    text: 'Team : INSWA-UP-LKO-001356',
-                    fontSize: 10,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.lightTextColor,
-                  ),
-                ],
-              ),
-            ),
-            Badge.count(
-              count: 1,
-              child: CircleAvatar(
-                backgroundColor: AppColors.orangeColor.withOpacity(0.5),
-                backgroundImage: const AssetImage('assets/icons/person.png'),
-                // Replace with actual image asset
-                radius: 20,
-              ),
-            ),
-          ],
-        ),
+                ]))),
       ),
+
       body: Obx(
         () => mitController.isChannelLoading.value
             ? loadingWidget()
@@ -142,7 +197,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   // Stats Section
                   Padding(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
+                        const EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
                     child: Row(
                       children: [
                         // Live MITS
@@ -152,12 +207,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Icon(Icons.groups_outlined,
+                                  const Icon(Icons.groups_outlined,
                                       color: Colors.red, size: 30),
-                                  SizedBox(width: 8),
+                                  const SizedBox(width: 8),
                                   Column(
                                     children: [
-                                      AppText(
+                                      const AppText(
                                         text: 'Live MITS',
                                         color: AppColors.redColor,
                                         fontSize: 8,
@@ -175,15 +230,15 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   )
                                 ],
                               ),
-                              SizedBox(height: 16),
+                              const SizedBox(height: 16),
                               Row(
                                 children: [
-                                  Icon(Icons.group_outlined,
+                                  const Icon(Icons.group_outlined,
                                       color: Colors.red, size: 30),
-                                  SizedBox(width: 8),
+                                  const SizedBox(width: 8),
                                   Column(
                                     children: [
-                                      AppText(
+                                      const AppText(
                                         text: 'Total MITS',
                                         color: AppColors.redColor,
                                         fontSize: 8,
@@ -211,12 +266,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Icon(Icons.settings,
+                                  const Icon(Icons.settings,
                                       color: AppColors.tealColor, size: 35),
-                                  SizedBox(width: 8),
+                                  const SizedBox(width: 8),
                                   Column(
                                     children: [
-                                      AppText(
+                                      const AppText(
                                         text: 'Total Execution',
                                         color: AppColors.tealColor,
                                         fontSize: 10,
@@ -317,7 +372,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               shape: BoxShape.circle,
                               // borderRadius: BorderRadius.only(topLeft: Radius.circular(30),bottomLeft: Radius.circular(30))
                             ),
-                            padding: EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(16),
                             child: Image.asset('assets/icons/person_group.png'),
                           ),
                         ),
@@ -341,7 +396,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       fontFamily: AppString.tcccFontFamilyName,
                     ),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   // Order Items
                   Expanded(
                     child: ListView.builder(
@@ -378,7 +433,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       padding: const EdgeInsets.all(16),
                     ),
                   ),
-                  SizedBox(height: 80),
+                  const SizedBox(height: 80),
                 ],
               ),
       ),
@@ -392,7 +447,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: AppColors.lightShadeGreyColor,
-                builder: (context) => CreateOrderScreen(
+                builder: (context) => const CreateOrderScreen(
                   isEdit: false,
                 ),
               );
@@ -676,7 +731,7 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ? SummaryScreen()
+                              ? const SummaryScreen()
 
                               ///TODO remove hardcoded logic
                               // showAlernatescreen

@@ -83,6 +83,8 @@ final NetworkController networkController=Get.put(NetworkController());
 
   @override
   Widget build(BuildContext context) {
+    log('getRole id:: ${mitController.roleId.value} ${AppSharedPreference.getRoleId}');
+
     bottomNavController.isKeyboardOpen.value =
         MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
@@ -134,7 +136,7 @@ final NetworkController networkController=Get.put(NetworkController());
                               // && mitController.roleId.value
                               //         ? SummaryScreen()
                               //         : selectedTab.value == 2
-                              ? AppSharedPreference.getRoleId == 2
+                              ? mitController.roleId.value
                                   ? const SummaryScreen()
                                   : const MitFirstScreen()
                               : selectedTab.value == 3
