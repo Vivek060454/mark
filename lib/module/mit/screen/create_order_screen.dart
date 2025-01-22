@@ -15,9 +15,12 @@ import '../../../model/id_name_model.dart';
 import '../../../utils/navigation/navigation.dart';
 import '../../../widgets/loading_widget.dart';
 import '../controller/mit_controller.dart';
+import 'mit_task_form_screen.dart';
 
 class CreateOrderScreen extends StatefulWidget {
-  const CreateOrderScreen({super.key});
+  final bool isEdit;
+
+  const CreateOrderScreen({super.key, required this.isEdit});
 
   @override
   State<CreateOrderScreen> createState() => _CreateOrderScreenState();
@@ -29,7 +32,23 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+    if (widget.isEdit) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mitController.editChannelDataModel.value.data != null) {
+          final data = mitController.editChannelDataModel.value.orders!;
+          mitController.outletNameCon.text = data.outletName ?? '';
+          mitController.selectChannel.value = data.channelName ?? '';
+          mitController.selectChannelId.value = data.channelId.toString() ?? '';
+          mitController.channelIndex.value = mitController
+                  .channelDataModel.value.data
+                  ?.indexWhere((channel) => channel.id == data.channelId) ??
+              -1;
+        }
+        setState(() {});
+      });
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+    }
   }
 
   apiCall() async {
@@ -42,9 +61,11 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: ClipRRect(
-        borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+        borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(30), topRight: Radius.circular(30)),
         child: Obx(
           () => mitController.isChannelLoading.value
               ? SizedBox(
@@ -97,13 +118,15 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                               const SizedBox(height: 8),
                               CustomTextField(
                                 controller: mitController.outletNameCon,
-                                textCapitalization: TextCapitalization.sentences,
+                                textCapitalization:
+                                    TextCapitalization.sentences,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return 'This field is required';
                                   }
                                   // Check if value contains only alphanumeric characters and spaces
-                                  if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(value)) {
+                                  if (!RegExp(r'^[a-zA-Z0-9\s]+$')
+                                      .hasMatch(value)) {
                                     return 'Only letters, numbers, and spaces are allowed';
                                   }
 
@@ -129,13 +152,15 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                               ),
                               const SizedBox(height: 8),
                               mitController.channelList.isEmpty
-                                  ? const Center(child: CircularProgressIndicator())
+                                  ? const Center(
+                                      child: CircularProgressIndicator())
                                   : Wrap(
                                       spacing: 8,
                                       runSpacing: 8,
                                       children: mitController.channelList
                                           .map(
-                                            (channel) => _buildChannelButton(channel),
+                                            (channel) =>
+                                                _buildChannelButton(channel),
                                           )
                                           .toList(),
                                     ),
@@ -143,27 +168,36 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                               SizedBox(
                                 width: double.infinity,
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 58.0),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 58.0),
                                   child: ElevatedButton(
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: AppColors.redColor,
-                                      padding: const EdgeInsets.symmetric(vertical: 16),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                     ),
                                     onPressed: () {
                                       if (_formKey.currentState!.validate()) {
-                                        if (mitController.selectChannelId.value.isNotEmpty &&
-                                            mitController.channelIndex.value != -1) {
+                                        if (mitController.selectChannelId.value
+                                                .isNotEmpty &&
+                                            mitController.channelIndex.value !=
+                                                -1) {
                                           //TODO add capital letter
-                                          String outletName = mitController.outletNameCon.text.toString().toUpperCase();
+                                          String outletName = mitController
+                                              .outletNameCon.text
+                                              .toString()
+                                              .toUpperCase();
                                           log('outletName${outletName}');
-                                          Get.toNamed(
-                                            Routes.mitTaskFormScreen,
-                                          );
-                                        } else if (mitController.selectChannel.value.isEmpty ||
-                                            mitController.selectChannelId.value.isEmpty) {
+                                          Get.to(TaskFormScreen(
+                                            isEdit: false,
+                                          ));
+                                        } else if (mitController
+                                                .selectChannel.value.isEmpty ||
+                                            mitController.selectChannelId.value
+                                                .isEmpty) {
                                           AppSnackBar.showSnackBar(
                                             title: 'Error',
                                             message: 'Please select channel',
@@ -196,8 +230,10 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         elevation: 0,
-        foregroundColor: isSelected ? AppColors.white : AppColors.unselectedTextColor,
-        backgroundColor: isSelected ? AppColors.tealColor : AppColors.outlineColor,
+        foregroundColor:
+            isSelected ? AppColors.white : AppColors.unselectedTextColor,
+        backgroundColor:
+            isSelected ? AppColors.tealColor : AppColors.outlineColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),
@@ -209,11 +245,14 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
           mitController.argDataList.clear();
           mitController.selectChannel.value = val.name.toString();
           mitController.selectChannelId.value = val.id.toString();
-          mitController.channelIndex.value =
-              mitController.channelDataModel.value.data?.indexWhere((data) => data.id == val.id) ?? -1;
-          for (var a
-              in ((mitController.channelDataModel.value.data ?? [])[mitController.channelIndex.value].milestones ??
-                  [])) {
+          mitController.channelIndex.value = mitController
+                  .channelDataModel.value.data
+                  ?.indexWhere((data) => data.id == val.id) ??
+              -1;
+          for (var a in ((mitController.channelDataModel.value.data ??
+                      [])[mitController.channelIndex.value]
+                  .milestones ??
+              [])) {
             mitController.answerList.add(RxString(''));
             mitController.argDataList.add(<String>[].obs);
           }

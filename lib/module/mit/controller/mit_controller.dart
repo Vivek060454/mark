@@ -9,6 +9,7 @@ import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/model/channel_milestones_model.dart';
+import 'package:mark_app/model/edit_channel_data_model.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
@@ -17,6 +18,7 @@ import 'package:mark_app/model/order_history_model.dart';
 import 'package:mark_app/model/outlet_model.dart';
 import 'package:mark_app/model/team_member_model.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
+import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/module/mit/service/mit_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:path_provider/path_provider.dart';
@@ -30,7 +32,8 @@ class MitController extends GetxController {
   RxBool isConnectWithRlLoading = false.obs;
   RxBool roleId = false.obs;
   RxBool hasSubmittedData = false.obs; // Tracks submission status
-  Rx<DateTime> lastSubmissionDate = DateTime.now().obs; // Tracks last submission date
+  Rx<DateTime> lastSubmissionDate =
+      DateTime.now().obs; // Tracks last submission date
 
   getRole() {
     roleId.value = AppSharedPreference.getRoleId == 2 ? true : false;
@@ -68,6 +71,7 @@ class MitController extends GetxController {
   RxBool errorInApiCall = false.obs;
 
   Rx<ChannelDataModel> channelDataModel = ChannelDataModel().obs;
+  Rx<EditChannelDataModel> editChannelDataModel = EditChannelDataModel().obs;
 
   Future<void> getChannelDataApi({bool? loading}) async {
     try {
@@ -141,6 +145,67 @@ class MitController extends GetxController {
     }
   }
 
+  Future<void> getEditChannelDataApi(String orderId) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+
+      final response = await MitService.getEditChannelDataService(orderId);
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        log("getEditChannelDataService json:--> $json");
+        if (json['status'] == 'success') {
+          editChannelDataModel.value = EditChannelDataModel.fromJson(json);
+          storeSearchableData();
+          errorInApiCall.value = false;
+          isChannelLoading.value = false;
+          Get.to(const TaskFormScreen(
+            isEdit: true,
+          ));
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+        }
+      } else if (response.statusCode == 500) {
+        errorInApiCall.value = true;
+        AppSnackBar.serverErrorSnackBar();
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
+        errorInApiCall.value = true;
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: 'Error',
+          message: json["message"],
+        );
+        if (response.statusCode == 401) {
+          logoutHelper();
+        } else {}
+      } else {
+        errorInApiCall.value = true;
+        AppSnackBar.showSnackBar(
+          title: 'Error Status Code ${response.statusCode}',
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isChannelLoading.value = false;
+
+      log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
+    }
+  }
+
   Future<void> connectWithRlController({
     required int rlID,
     required int userID,
@@ -151,7 +216,8 @@ class MitController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isConnectWithRlLoading.value = true;
       } else {
-        final response = await MitService.connectWithRl(rlID: rlID, userID: userID);
+        final response =
+            await MitService.connectWithRl(rlID: rlID, userID: userID);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("connectWithRlController json:--> $json");
@@ -285,7 +351,8 @@ class MitController extends GetxController {
       Navigator.pop(Get.context!);
       Navigator.pop(Get.context!);
     } else {
-      var filteredData = outlets.where((element) => element.isSynced == false).toList();
+      var filteredData =
+          outlets.where((element) => element.isSynced == false).toList();
       if (filteredData.isNotEmpty) {
         for (var a in filteredData) {
           await submitFormDataApi(
@@ -412,7 +479,8 @@ class MitController extends GetxController {
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
             hasSubmittedData.value = true;
             lastSubmissionDate.value = DateTime.now(); // Local timezone
-            await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
+            await AppSharedPreference.setLastSubmissionDate(
+                lastSubmissionDate.value.toIso8601String());
             if (navigation != false) {
               Navigator.pop(Get.context!);
               Navigator.pop(Get.context!);
@@ -605,7 +673,8 @@ class MitController extends GetxController {
         errorInApiCall.value = true;
         fetchLocalChannelData();
       } else {
-        final response = await MitService.teamMemberService(rlId: rlID.toString());
+        final response =
+            await MitService.teamMemberService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
@@ -657,7 +726,8 @@ class MitController extends GetxController {
     }
   }
 
-  Rx<ChannelMilestonesModel> channelMilestonesModel = ChannelMilestonesModel().obs;
+  Rx<ChannelMilestonesModel> channelMilestonesModel =
+      ChannelMilestonesModel().obs;
 
   Future<void> getMilestonesByChannelService({
     bool? loading,
@@ -674,12 +744,14 @@ class MitController extends GetxController {
         isChannelLoading.value = false;
         errorInApiCall.value = true;
       } else {
-        final response = await MitService.getMilestonesByChannelService(rlId: rlID.toString());
+        final response = await MitService.getMilestonesByChannelService(
+            rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
           if (json['status'] == 'success') {
-            channelMilestonesModel.value = ChannelMilestonesModel.fromJson(json);
+            channelMilestonesModel.value =
+                ChannelMilestonesModel.fromJson(json);
             errorInApiCall.value = false;
             isChannelLoading.value = false;
 
@@ -731,7 +803,8 @@ class MitController extends GetxController {
     String? storedDate = AppSharedPreference.getLastSubmissionDate;
 
     if (storedDate != null) {
-      DateTime savedDate = DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
+      DateTime savedDate =
+          DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
 
       // Check if the saved date is not today
       if (!_isSameDay(DateTime.now(), savedDate)) {
@@ -743,7 +816,9 @@ class MitController extends GetxController {
 
   // Helper to compare if two dates are on the same calendar day
   bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
   }
 
   @override

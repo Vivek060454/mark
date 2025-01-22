@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
+import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/random_color.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../helper/check_internet_connection.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../utils/navigation/navigation.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
@@ -129,9 +133,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Divider(
-                    thickness: 0.5,
-                  ),
+                  const Divider(thickness: 0.5),
                   // Stats Section
                   Padding(
                     padding:
@@ -239,7 +241,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   // Team Members Section
                   Container(
                     clipBehavior: Clip.hardEdge,
-                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    margin:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
                       color: AppColors.orangeColor,
                       borderRadius: BorderRadius.circular(10),
@@ -250,7 +253,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       children: [
                         // Main content of the container
                         Padding(
-                          padding: const EdgeInsets.all(8.0), // Padding for inner content
+                          padding: const EdgeInsets.all(8.0),
+                          // Padding for inner content
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -261,25 +265,50 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 fontWeight: FontWeight.w600,
                               ),
                               const SizedBox(height: 20),
-                              const Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                children: [
-                                  TeamMemberAvatar(name: 'Arthur'),
-                                  TeamMemberAvatar(name: 'Colleen'),
-                                  TeamMemberAvatar(name: 'Esther'),
-                                  TeamMemberAvatar(name: 'Edffs'),
-                                ],
-                              ),
+                              Obx(() {
+                                final teamMembers = mitController
+                                    .teamMemberModel.value.teamMembers;
+                                if (teamMembers == null ||
+                                    teamMembers.isEmpty) {
+                                  return SizedBox(
+                                    width: MediaQuery.sizeOf(context).width,
+                                    child: Center(
+                                      child: AppText(
+                                        text: 'No Data Found',
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  );
+                                }
+
+                                return SizedBox(
+                                  height: 70, // Set height to fit the avatars
+                                  child: ListView.builder(
+                                    padding: EdgeInsets.zero,
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: teamMembers.length ?? 5,
+                                    itemBuilder: (context, index) {
+                                      final member = teamMembers[index];
+                                      return TeamMemberAvatar(
+                                        name: member.name ?? "",
+                                        imageUrl: member.profileImage,
+                                      );
+                                    },
+                                  ),
+                                );
+                              }),
                             ],
                           ),
                         ),
                         // Top-right corner icon
                         Positioned(
                           top: -8, // Adjust as needed to align it to the top
-                          right: -8, // Adjust as needed to align it to the right
+                          right:
+                              -8, // Adjust as needed to align it to the right
                           child: Container(
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2), // Semi-transparent background
+                              color: Colors.white.withOpacity(0.2),
+                              // Semi-transparent background
                               shape: BoxShape.circle,
                               // borderRadius: BorderRadius.only(topLeft: Radius.circular(30),bottomLeft: Radius.circular(30))
                             ),
@@ -307,25 +336,40 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       fontFamily: AppString.tcccFontFamilyName,
                     ),
                   ),
-
+                  SizedBox(height: 8),
                   // Order Items
                   Expanded(
-                    child: ListView(
-                      padding: const EdgeInsets.all(16),
-                      children: [
-                        const OrderItem(
-                          title: 'Sandeep supermarket grocery shop',
-                          channel: 'ABCD',
+                    child: ListView.builder(
+                      itemCount: mitController
+                              .orderHistoryModel.value.data?.data?.length ??
+                          0,
+                      itemBuilder: (context, index) {
+                        var data = mitController
+                            .orderHistoryModel.value.data?.data?[index];
+                        return OrderItem(
+                          onTap: () async {
+                            !await CheckInternetConnection().internetAvailable()
+                                ? AppSnackBar.showSnackBar(
+                                    message: 'Please Connect with Internet',
+                                    title: 'Internet Connection')
+                                : mitController.getEditChannelDataApi(
+                                    data?.id.toString() ?? '');
+                          },
+                          title: data?.userName ?? '',
+                          channel: data?.channelName ?? '',
+                          ouName: data?.ouName ?? '',
                           status: 'In progress',
-                          statusColor: AppColors.orangeColorLight,
-                        ),
-                        OrderItem(
-                          title: 'Manish super shop',
-                          channel: 'ABCD',
-                          status: 'Complete',
-                          statusColor: AppColors.greenDarkColor,
-                        ),
-                      ],
+                          bgColor: getRandomColorForIndex(index, [
+                            AppColors.orderCardColorF1,
+                            AppColors.orderCardColorF2,
+                          ]),
+                          statusColor: getRandomColorForIndex(index, [
+                            AppColors.orangeColorLight,
+                            AppColors.greenDarkColor,
+                          ]),
+                        );
+                      },
+                      padding: const EdgeInsets.all(16),
                     ),
                   ),
                   SizedBox(height: 80),
@@ -342,7 +386,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 context: context,
                 isScrollControlled: true,
                 backgroundColor: AppColors.lightShadeGreyColor,
-                builder: (context) => const CreateOrderScreen(),
+                builder: (context) =>  CreateOrderScreen(isEdit: false,),
               );
             },
             style: ElevatedButton.styleFrom(
@@ -382,42 +426,57 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
 class TeamMemberAvatar extends StatelessWidget {
   final String name;
+  final String? imageUrl;
 
   const TeamMemberAvatar({
     super.key,
     required this.name,
+    this.imageUrl,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const CircleAvatar(
-          radius: 20,
-          // backgroundColor: Colors.white,
-          child: CircleAvatar(
-            radius: 20,
-            backgroundImage: AssetImage('assets/icons/person.png'),
-            // child: Icon(Icons.person)
-          ),
+    return Padding(
+      padding: const EdgeInsets.only(right: 8.0),
+      child: SizedBox(
+        width: 57,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              radius: 20,
+              // backgroundColor: Colors.white,
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: imageUrl != null
+                    ? NetworkImage(imageUrl!)
+                    : const AssetImage('assets/icons/person.png'),
+                // child: Icon(Icons.person)
+              ),
+            ),
+            const SizedBox(height: 4),
+            AppText(
+              overflow: TextOverflow.ellipsis,
+              text: name,
+              color: AppColors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ],
         ),
-        const SizedBox(height: 4),
-        AppText(
-          text: name,
-          color: AppColors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
-      ],
+      ),
     );
   }
 }
 
 class OrderItem extends StatelessWidget {
   final String title;
+  final String ouName;
   final String channel;
   final String status;
   final Color statusColor;
+  final Color bgColor;
+  final void Function()? onTap;
 
   const OrderItem({
     super.key,
@@ -425,6 +484,9 @@ class OrderItem extends StatelessWidget {
     required this.channel,
     required this.status,
     required this.statusColor,
+    required this.bgColor,
+    required this.ouName,
+    required this.onTap,
   });
 
   @override
@@ -434,18 +496,16 @@ class OrderItem extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: status == 'Complete'
-              ? AppColors.orderCardColorF1
-              : AppColors.orderCardColorF2,
+          color: bgColor,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
                 AppText(
-                  text: 'AFR',
+                  text: ouName,
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
                 ),
@@ -481,12 +541,15 @@ class OrderItem extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
             const SizedBox(height: 16),
-            const Center(
-              child: AppText(
-                text: 'Edit now',
-                color: AppColors.redColor,
-                fontWeight: FontWeight.w600,
-                fontSize: 18,
+            Center(
+              child: GestureDetector(
+                onTap: onTap,
+                child: AppText(
+                  text: 'Edit now',
+                  color: AppColors.redColor,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18,
+                ),
               ),
             ),
           ],

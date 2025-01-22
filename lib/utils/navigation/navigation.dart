@@ -38,9 +38,6 @@ mixin Routes {
   static const String createPostBottomSheet = '/createPostBottomSheet';
   static const String postGalleryScreen = '/postGalleryScreen';
 
-
-
-
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
       name: splash,
@@ -94,7 +91,9 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: createOrderScreen,
-      page: () => const CreateOrderScreen(),
+      page: () => const CreateOrderScreen(
+        isEdit: false,
+      ),
       transition: Transition.downToUp,
     ),
     GetPage<dynamic>(
@@ -109,21 +108,20 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: mitTaskFormScreen,
-      page: () => const TaskFormScreen(),
+      page: () => TaskFormScreen(
+        isEdit: false,
+      ),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: createPostBottomSheet,
-      page: () =>  CreatePostBottomSheet(),
+      page: () => CreatePostBottomSheet(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: postGalleryScreen,
-      page: () =>  PostGalleryScreen(),
+      page: () => PostGalleryScreen(),
       transition: defaultTransition,
     ),
-
-
-
   ];
 }
