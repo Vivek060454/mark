@@ -65,7 +65,7 @@ class IconsAsset {
   static const String write = '$icons/write.svg';
   static const String activation = '$icons/activation.svg';
   static const String exclamation = '$icons/exclamation.svg';
-
+  static const String quaterCircle = '$icons/quater_circle.svg';
 
 
   ///mit screens

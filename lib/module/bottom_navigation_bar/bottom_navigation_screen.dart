@@ -223,7 +223,7 @@ final NetworkController networkController=Get.put(NetworkController());
                         decoration: const BoxDecoration(
                             color: AppColors.boxShadeGreyColor
                         ),
-                        child: Center(child: AppText(text: 'No connection',fontSize: 11.dp,)),
+                        child: Center(child: AppText(text: 'No connection',fontSize: 11.dp,color: AppColors.primaryColor1,)),
                       ),)
                     ],
                   ),
