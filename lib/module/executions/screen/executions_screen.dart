@@ -451,6 +451,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             child: Stack(
                               children: [
                                 // Background image
+
                                 squareNetworkCacheImgWidget(
                                   height: 200.dp,
                                   width: MediaQuery.of(context).size.width,

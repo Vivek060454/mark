@@ -19,8 +19,10 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../helper/shared_preference.dart';
 import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
+import '../../../model/ou_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
@@ -30,7 +32,9 @@ class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
   RxBool isScoreCardLoading = false.obs;
   RxBool isBannerLoading = false.obs;
-
+  RxBool isOuLoading = false.obs;
+  Rx<OuModel> ouModel = OuModel().obs;
+RxString selectedOu =''.obs;
   RxBool isCommentLoading = false.obs;
   RxInt commentCurrentPage = 1.obs;
   RxInt likeCurrentPage = 1.obs;
@@ -59,7 +63,7 @@ class HomeController extends GetxController {
 
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
   Rx<likeData.PostLikeListModel> postLikeListModel = likeData.PostLikeListModel().obs;
-  final DatabaseHelper _databaseHelper = DatabaseHelper();
+  final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
 
   RxDouble currentHeight = 0.0.obs;
 
@@ -72,6 +76,29 @@ class HomeController extends GetxController {
   RxSet<int> selectedMediaIndices = <int>{}.obs; // Track selected media indices
 
   final ImagePicker _picker = ImagePicker();
+
+
+  @override
+  void onInit() {
+    super.onInit();
+    getOuApi();
+
+    ever(ouModel, (_) {
+      if (AppSharedPreference.getOuShortName != null && ouModel.value.data != null) {
+        final matchingOu = ouModel.value.data!.firstWhere(
+              (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
+          orElse: () => OuList(),
+        );
+
+        if (matchingOu.acronyms != null) {
+          selectedOu.value = matchingOu.acronyms!;
+        } else {
+          selectedOu.value = "";
+        }
+      }
+    });
+  }
+
 
   Future<void> getPostController({ required int page})
   async {
@@ -190,7 +217,7 @@ class HomeController extends GetxController {
       isScoreCardLoading.value = true;
 
       if (!await CheckInternetConnection().internetAvailable()) {
-        String? storedData = await DatabaseHelper().getScoreCard();
+        String? storedData = await DatabaseHelperV2().getScoreCard();
         if (storedData != null) {
           final scoreCard = scoreCardModelFromJson(storedData);
           scoreCardModel.value = scoreCard;
@@ -208,7 +235,7 @@ class HomeController extends GetxController {
             final newScoreCard = ScoreCardModel.fromJson(json);
             scoreCardModel.value = newScoreCard;
 
-            await DatabaseHelper().saveScoreCard(scoreCardModelToJson(newScoreCard));
+            await DatabaseHelperV2().saveScoreCard(scoreCardModelToJson(newScoreCard));
 
           } else {
             AppSnackBar.showSnackBar(
@@ -246,7 +273,7 @@ class HomeController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
 
         // Load data from the database
-        final offlineData = await DatabaseHelper().getHomeBanner();
+        final offlineData = await DatabaseHelperV2().getHomeBanner();
         if (offlineData != null) {
           final homeBanner = homeBannerModelFromJson(offlineData);
           homeBannerModel.value = homeBanner;
@@ -267,8 +294,8 @@ class HomeController extends GetxController {
           homeBannerModel.value = newHomeBanner;
 
           // Save the entire JSON (including image URL/base64) to the database
-          await DatabaseHelper().clearHomeBanner();
-          await DatabaseHelper().saveHomeBanner(jsonEncode(json));  // Store full JSON
+          await DatabaseHelperV2().clearHomeBanner();
+          await DatabaseHelperV2().saveHomeBanner(jsonEncode(json));  // Store full JSON
 
           // Now use the full JSON for rendering
         } else {
@@ -1144,6 +1171,63 @@ class HomeController extends GetxController {
       Get.toNamed(Routes.createPostBottomSheet);
     }
   }
+
+  Future<void> getOuApi() async {
+    try {
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isOuLoading.value = false;
+      } else {
+        final response = await HomeService.getOuService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getOuApi json:--> $json");
+          if (json['status'] == 'success') {
+            ouModel.value = OuModel.fromJson(json);
+
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isOuLoading.value = false;
+
+      log("getOuApi e:- $e st:- $st");
+    } finally {
+      isOuLoading.value = false;
+    }
+  }
+
+
 }
 
 

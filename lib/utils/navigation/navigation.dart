@@ -16,6 +16,7 @@ import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 import '../../module/home/post_screen.dart';
 import '../../module/home/widget/crate_post_widget.dart';
+import '../../module/profile/service/privacy_policy.dart';
 
 mixin Routes {
   static const defaultTransition = Transition.rightToLeft;
@@ -37,6 +38,7 @@ mixin Routes {
   static const String mitTaskFormScreen = '/mitTaskFormScreen';
   static const String createPostBottomSheet = '/createPostBottomSheet';
   static const String postGalleryScreen = '/postGalleryScreen';
+  static const String privacyPolicyScreen = '/privacyPolicyScreen';
 
 
 
@@ -120,6 +122,12 @@ mixin Routes {
     GetPage<dynamic>(
       name: postGalleryScreen,
       page: () =>  PostGalleryScreen(),
+      transition: defaultTransition,
+    ),
+
+    GetPage<dynamic>(
+      name: privacyPolicyScreen,
+      page: () =>  PrivacyPolicy(),
       transition: defaultTransition,
     ),
 

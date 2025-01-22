@@ -1,13 +1,13 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
-class DatabaseHelper {
-  static final DatabaseHelper _instance = DatabaseHelper._internal();
+class DatabaseHelperV2 {
+  static final DatabaseHelperV2 _instance = DatabaseHelperV2._internal();
   static Database? _database;
 
-  factory DatabaseHelper() => _instance;
+  factory DatabaseHelperV2() => _instance;
 
-  DatabaseHelper._internal();
+  DatabaseHelperV2._internal();
 
   Future<Database> get database async {
     if (_database != null) return _database!;
@@ -18,7 +18,7 @@ class DatabaseHelper {
   Future<Database> _initDatabase() async {
     final path = await getDatabasesPath();
     return openDatabase(
-      join(path, 'app_data.db'), // Use a meaningful name like 'app_data.db'
+      join(path, 'app_data.db'),
       onCreate: (db, version) async {
         // Create the posts table
         await db.execute('''

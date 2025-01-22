@@ -5,6 +5,7 @@ class AppString {
   static const fontFamilyPacifico = 'Pacifico';
   static const tcccFontFamilyName = 'TCCC-UnityText';
 
+
   ///
   static const loading = 'Loading';
   static const pleaseWait = 'Please wait';

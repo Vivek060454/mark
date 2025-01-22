@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/model/post_list_model.dart';
+import 'package:mark_app/module/home/widget/center_home_animated.dart';
 import 'package:mark_app/module/home/widget/comment_widget.dart';
 import 'package:mark_app/module/home/widget/home_summary_detail_widget.dart';
 import 'package:mark_app/module/home/widget/menu_option_widget.dart';
@@ -17,7 +18,9 @@ import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../helper/shared_preference.dart';
 import '../../model/home_banner_model.dart';
+import '../../model/ou_model.dart';
 import '../../utils/assets.dart';
+import '../../widgets/drop_down_with_search.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/image _view_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
@@ -64,13 +67,13 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   apiCall() async {
+
+
+
     await homeController.getPostController(page: 1);
     await homeController.getHomeBannerController();
+    await homeController.getOuApi();
   }
-
-
-
-
 
 
   @override
@@ -86,9 +89,7 @@ class _HomeScreenState extends State<HomeScreen>
           padding: const EdgeInsets.all(8.0),
           child: AppBar(
             elevation: 0,
-            actions: const [
-              MenuOption()
-            ],
+            actions: const [MenuOption()],
             backgroundColor: AppColors.white,
             leadingWidth: homeController.currentHeight.value ==
                     MediaQuery.of(context).size.height * 0.88
@@ -105,7 +106,6 @@ class _HomeScreenState extends State<HomeScreen>
                     MediaQuery.of(context).size.height * 0.88
                 ? MyRippleEffectWidget(
                     onTap: () {
-
                       Get.toNamed(Routes.postGalleryScreen);
                       // _showCreatePostBottomSheet(context);
                     },
@@ -116,44 +116,113 @@ class _HomeScreenState extends State<HomeScreen>
                       width: 24.dp,
                     ),
                   )
-                :(AppSharedPreference.getOuShortName==null||AppSharedPreference.getOuShortName=="")?Container(): Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.markColor),
-                        borderRadius: BorderRadius.circular(6)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Center(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(130.dp),
-                            child: Image.file(
-                              File(AppSharedPreference.getOfflineOuImage ?? ''),
-                              height: 19.dp,
-                              width: 19.dp,
+                : (AppSharedPreference.getOuShortName == null ||
+                        AppSharedPreference.getOuShortName == "")
+                    ? Container()
+                    :
 
-                              errorBuilder: (context, error, stackTrace) =>
-                                  squareNetworkCacheImgWidget(
-                                    imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
-                                    height: 22.dp,
-                                    width: 22.dp,
-                                  ),
+            Obx(() => homeController.isOuLoading.value?const SizedBox():Container(
+              width: MediaQuery.of(context).size.width * 0.15,
+              margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.markColor),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<OuList>(
+                  isExpanded: true,
+                  value: homeController.selectedOu.value.isNotEmpty
+                      ? homeController.ouModel.value.data?.firstWhere(
+                        (ou) => ou.acronyms == homeController.selectedOu.value,
+                    orElse: () => OuList(),
+                  )
+                      : null,
+                  hint:  AppText(
+                    text:'Select Ou',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12.dp,
+                    color: AppColors.black,
+                  ), // Show hint if no OU is selected
+                  icon: SizedBox.shrink(),
+                  onChanged: (OuList? newValue) {
+                    homeController.selectedOu.value = newValue?.acronyms ?? "";
+                    if (newValue != null) {
+                      // homeController.getOuApi(); // Call the API with the selected OU if necessary
+                    }
+                  },
+                  items: homeController.ouModel.value.data?.map<DropdownMenuItem<OuList>>((OuList ou) {
+                    return DropdownMenuItem<OuList>(
+
+                      value: ou,
+                      child: Row(
+                        children: [
+                          Center(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(130.dp),
+                              child: squareNetworkCacheImgWidget(
+                                imageUrl:  ou.image ?? '',
+                                height: 16.dp,
+                                width: 16.dp,
+                              ),
                             ),
                           ),
-                        ),
-                        // SizedBox(
-                        //   width: 6.dp,
-                        // ),
-                        AppText(
-                          text: AppSharedPreference.getOuShortName??'',
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12.dp,
-                          color: AppColors.black,
-                        )
-                      ],
-                    ),
-                  ),
+                          SizedBox(width: 4.dp),
+                          AppText(
+                            text: ou.acronyms ?? '',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12.dp,
+                            color: AppColors.black,
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList() ??
+                      [], // Provide an empty list if data is null
+                ),
+              ),
+            ))
+            // Container(
+            //             margin: const EdgeInsets.symmetric(
+            //                 horizontal: 8, vertical: 8),
+            //             padding: const EdgeInsets.all(8),
+            //             decoration: BoxDecoration(
+            //                 border: Border.all(color: AppColors.markColor),
+            //                 borderRadius: BorderRadius.circular(6)),
+            //             child: Row(
+            //               mainAxisAlignment: MainAxisAlignment.center,
+            //               children: [
+            //                 Center(
+            //                   child: ClipRRect(
+            //                     borderRadius: BorderRadius.circular(130.dp),
+            //                     child: Image.file(
+            //                       File(AppSharedPreference.getOfflineOuImage ??
+            //                           ''),
+            //                       height: 19.dp,
+            //                       width: 19.dp,
+            //                       errorBuilder: (context, error, stackTrace) =>
+            //                           squareNetworkCacheImgWidget(
+            //                         imageUrl:
+            //                             AppSharedPreference.getOnlineOuImage ??
+            //                                 '',
+            //                         height: 22.dp,
+            //                         width: 22.dp,
+            //                       ),
+            //                     ),
+            //                   ),
+            //                 ),
+            //                 // SizedBox(
+            //                 //   width: 6.dp,
+            //                 // ),
+            //                 AppText(
+            //                   text: AppSharedPreference.getOuShortName ?? '',
+            //                   fontWeight: FontWeight.w600,
+            //                   fontSize: 12.dp,
+            //                   color: AppColors.black,
+            //                 )
+            //               ],
+            //             ),
+            //           ),
           ),
         ),
       ),
@@ -175,61 +244,53 @@ class _HomeScreenState extends State<HomeScreen>
           ),
           Positioned(
             top: MediaQuery.of(context).size.height * 0.4,
-            child: Center(
-              child: Container(
-                margin: const EdgeInsets.all(8),
-                width: MediaQuery.of(context).size.width * 0.99,
-                height: MediaQuery.of(context).size.height * 0.1,
-                alignment: Alignment.center,
-                // Center the content inside the container
-                // decoration: BoxDecoration(
-                //   color: Colors.white, // Background color of the container
-                //   borderRadius: BorderRadius.circular(12), // Optional: Rounded corners
-                //   boxShadow: [ // Optional: Shadow effect for the container
-                //     BoxShadow(
-                //       color: Colors.black26,
-                //       blurRadius: 5,
-                //       offset: Offset(0, 2),
-                //     ),
-                //   ],
-                // ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  // Center the content horizontally
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  // Center the content vertically
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 5),
-                      child: AppText(
-                        text: 'Take action now ',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 22.dp,
-                        fontFamily: 'AmbridgeDemoRegular',
-                        color: AppColors.white,
-                      ),
-                    ),
-                    Container(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
-                      margin:
-                          const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
-                      decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.circular(90)),
-                      child: Center(
-                        child: AppText(
-                          text: 'Execution',
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16.dp,
-                          color: AppColors.primaryColor1,
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            ),
+            child:
+            ScrollingContainerAnimation()
+
+
+            // Center(
+            //   child: Container(
+            //     margin: const EdgeInsets.all(8),
+            //     width: MediaQuery.of(context).size.width * 0.99,
+            //     height: MediaQuery.of(context).size.height * 0.1,
+            //     alignment: Alignment.center,
+            //     child: Row(
+            //       mainAxisAlignment: MainAxisAlignment.center,
+            //       // Center the content horizontally
+            //       crossAxisAlignment: CrossAxisAlignment.center,
+            //       // Center the content vertically
+            //       children: [
+            //         Padding(
+            //           padding: const EdgeInsets.only(top: 5),
+            //           child: AppText(
+            //             text: 'Take action now ',
+            //             fontWeight: FontWeight.w400,
+            //             fontSize: 22.dp,
+            //             fontFamily: 'AmbridgeDemoRegular',
+            //             color: AppColors.white,
+            //           ),
+            //         ),
+            //         Container(
+            //           padding: const EdgeInsets.symmetric(
+            //               horizontal: 13, vertical: 11),
+            //           margin: const EdgeInsets.symmetric(
+            //               horizontal: 13, vertical: 16),
+            //           decoration: BoxDecoration(
+            //               color: AppColors.white,
+            //               borderRadius: BorderRadius.circular(90)),
+            //           child: Center(
+            //             child: AppText(
+            //               text: 'Execution',
+            //               fontWeight: FontWeight.w600,
+            //               fontSize: 16.dp,
+            //               color: AppColors.primaryColor1,
+            //             ),
+            //           ),
+            //         )
+            //       ],
+            //     ),
+            //   ),
+            // ),
           ),
           Positioned(
               top: 0,
@@ -409,6 +470,14 @@ class _HomeScreenState extends State<HomeScreen>
                                       padding:
                                           const EdgeInsets.only(bottom: 55),
                                       child: CustomListView<PostListData>(
+                                          scrollController: homeController
+                                                      .currentHeight.value ==
+                                                  MediaQuery.of(context)
+                                                          .size
+                                                          .height *
+                                                      0.36
+                                              ? true
+                                              : false,
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 2),
                                           fetchMore: homeController
@@ -522,7 +591,8 @@ class CircularMenu extends StatelessWidget {
   final Animation<double> degThreeTranslationAnimation;
   final Animation<double> rotationAnimation;
 
-  const CircularMenu({super.key,
+  const CircularMenu({
+    super.key,
     required this.degOneTranslationAnimation,
     required this.degTwoTranslationAnimation,
     required this.degThreeTranslationAnimation,
@@ -569,7 +639,8 @@ class CircularMenuIcon extends StatelessWidget {
   final Color color;
   final IconData icon;
 
-  const CircularMenuIcon({super.key,
+  const CircularMenuIcon({
+    super.key,
     required this.degree,
     required this.animationValue,
     required this.rotationValue,

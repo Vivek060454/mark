@@ -19,6 +19,8 @@ class CustomListView<T> extends StatelessWidget {
   /// A controller for the scroll view.
   final ScrollController? controller;
 
+  final bool scrollController;
+
   /// Whether the list is reversed.
   final bool reverse;
 
@@ -39,6 +41,7 @@ class CustomListView<T> extends StatelessWidget {
     this.controller,
     this.reverse = false,
     this.padding,
+    this.scrollController= false,
     this.fetchMore = false,
     this.itemCount,
     this.loader,
@@ -53,7 +56,7 @@ class CustomListView<T> extends StatelessWidget {
       scrollDirection: scrollDirection,
       reverse: reverse,
       shrinkWrap: true,
-      physics: const ScrollPhysics(),
+      physics: scrollController?NeverScrollableScrollPhysics(): ScrollPhysics(),
       itemCount: totalItemCount,
       itemBuilder: (context, index) {
         if (fetchMore && index == listOfData.length) {

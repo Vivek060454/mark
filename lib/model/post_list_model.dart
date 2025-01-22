@@ -152,6 +152,8 @@ class PostListData {
   int? shares;
   int? isActive;
   int? fromMit;
+  int? isTccc;
+
   dynamic deletedAt;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -175,6 +177,7 @@ class PostListData {
     this.shares,
     this.isActive,
     this.fromMit,
+    this.isTccc,
     this.deletedAt,
     this.createdAt,
     this.updatedAt,
@@ -199,6 +202,7 @@ class PostListData {
     int? shares,
     int? isActive,
     int? fromMit,
+    int?   isTccc,
     dynamic deletedAt,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -222,6 +226,7 @@ class PostListData {
         shares: shares ?? this.shares,
         isActive: isActive ?? this.isActive,
         fromMit: fromMit ?? this.fromMit,
+        isTccc:  isTccc ?? this.isTccc,
         deletedAt: deletedAt ?? this.deletedAt,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
@@ -246,6 +251,7 @@ class PostListData {
     shares: json["shares"],
     isActive: json["is_active"],
     fromMit: json["from_mit"],
+    isTccc:json["isTccc"],
     deletedAt: json["deleted_at"],
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
@@ -270,6 +276,7 @@ class PostListData {
     "shares": shares,
     "is_active": isActive,
     "from_mit": fromMit,
+    "isTccc":  isTccc,
     "deleted_at": deletedAt,
     "created_at": createdAt?.toIso8601String(),
     "updated_at": updatedAt?.toIso8601String(),

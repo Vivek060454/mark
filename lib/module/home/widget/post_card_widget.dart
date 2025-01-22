@@ -167,13 +167,13 @@ class PostCard extends StatelessWidget {
         ),
         Row(
           children: [
-            IconWidget(
+            post.isTccc==1?   IconWidget(
               borderRadius:90,
               padding: const EdgeInsets.all(8),
               backgroundColor: AppColors.primaryColor1,
               image: IconsAsset.pin,
               height: 16.dp,
-            ),
+            ):Container(),
             SizedBox(
               width: 11.dp,
             ),

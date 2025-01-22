@@ -329,4 +329,16 @@ class HomeService {
     }
   }
 
+  static Future<http.Response> getOuService() async {
+    try {
+      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+      final response = await _networkAPICall.get(AppConfig.ouUrl, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getOuService error :- $e $st");
+      rethrow;
+    }
+  }
+
 }
