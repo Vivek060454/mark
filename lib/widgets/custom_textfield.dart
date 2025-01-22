@@ -196,7 +196,7 @@ class CustomTextField extends StatelessWidget {
                   borderSide: borderSide ?? BorderSide(color: enableColor ?? AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
                 ),
                 errorBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(radius ?? 20)),
+                  borderRadius: BorderRadius.all(Radius.circular(radius ?? 10)),
                   borderSide: borderSide ?? BorderSide(color: enableColor ?? AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
                 ),
               ),

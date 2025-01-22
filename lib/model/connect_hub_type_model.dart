@@ -4,9 +4,11 @@
 
 import 'dart:convert';
 
-ConnectHubTypeModel connectHubTypeModelFromJson(String str) => ConnectHubTypeModel.fromJson(json.decode(str));
+ConnectHubTypeModel connectHubTypeModelFromJson(String str) =>
+    ConnectHubTypeModel.fromJson(json.decode(str));
 
-String connectHubTypeModelToJson(ConnectHubTypeModel data) => json.encode(data.toJson());
+String connectHubTypeModelToJson(ConnectHubTypeModel data) =>
+    json.encode(data.toJson());
 
 class ConnectHubTypeModel {
   String? status;
@@ -26,15 +28,21 @@ class ConnectHubTypeModel {
         data: data ?? this.data,
       );
 
-  factory ConnectHubTypeModel.fromJson(Map<String, dynamic> json) => ConnectHubTypeModel(
-    status: json["status"],
-    data: json["data"] == null ? [] : List<ConnectTypeList>.from(json["data"]!.map((x) => ConnectTypeList.fromJson(x))),
-  );
+  factory ConnectHubTypeModel.fromJson(Map<String, dynamic> json) =>
+      ConnectHubTypeModel(
+        status: json["status"],
+        data: json["data"] == null
+            ? []
+            : List<ConnectTypeList>.from(
+                json["data"]!.map((x) => ConnectTypeList.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
 }
 
 class ConnectTypeList {
@@ -42,8 +50,8 @@ class ConnectTypeList {
   String? title;
   int? isActive;
   int? createdBy;
-  DateTime? createdAt;
-  DateTime? updatedAt;
+  String? createdAt;
+  String? updatedAt;
 
   ConnectTypeList({
     this.id,
@@ -59,8 +67,8 @@ class ConnectTypeList {
     String? title,
     int? isActive,
     int? createdBy,
-    DateTime? createdAt,
-    DateTime? updatedAt,
+    String? createdAt,
+    String? updatedAt,
   }) =>
       ConnectTypeList(
         id: id ?? this.id,
@@ -71,21 +79,22 @@ class ConnectTypeList {
         updatedAt: updatedAt ?? this.updatedAt,
       );
 
-  factory ConnectTypeList.fromJson(Map<String, dynamic> json) => ConnectTypeList(
-    id: json["id"],
-    title: json["title"],
-    isActive: json["is_active"],
-    createdBy: json["created_by"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-  );
+  factory ConnectTypeList.fromJson(Map<String, dynamic> json) =>
+      ConnectTypeList(
+        id: json["id"],
+        title: json["title"],
+        isActive: json["is_active"],
+        createdBy: json["created_by"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "title": title,
-    "is_active": isActive,
-    "created_by": createdBy,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
-  };
+        "id": id,
+        "title": title,
+        "is_active": isActive,
+        "created_by": createdBy,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+      };
 }

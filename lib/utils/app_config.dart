@@ -1,8 +1,6 @@
 class AppConfig {
-  static const String BASE_URL = "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
-
-
-
+  static const String BASE_URL =
+      "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
 
   ///
   static const String getOtpUrl = "api/get_otp";
@@ -34,9 +32,12 @@ class AppConfig {
 
   static const String connectTypeUrl = "api/connect_hub_types";
   static const String connectHubUrl = "api/connect_hubs";
+  static const String connectWithRlUrl = "api/connect_with_rl";
 
-
-
+  static const String getOrdersHistoryUrl = "api/getOrdersHistory";
+  static const String teamMembersUrl = "api/team_members";
+  static const String getMilestonesByChannelUrl = "api/getMilestonesByChannel";
+  static const String uploadImageAsPostURL = "api/uploadImageAsPost";
 }
 
 /// role information

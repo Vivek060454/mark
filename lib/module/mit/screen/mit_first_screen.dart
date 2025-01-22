@@ -1,6 +1,9 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/route_manager.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
@@ -11,13 +14,28 @@ import '../../../helper/shared_preference.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/navigation/navigation.dart';
 
-class MitFirstScreen extends StatelessWidget {
-  MitFirstScreen({super.key});
+class MitFirstScreen extends StatefulWidget {
+  const MitFirstScreen({super.key});
 
+  @override
+  State<MitFirstScreen> createState() => _MitFirstScreenState();
+}
+
+class _MitFirstScreenState extends State<MitFirstScreen> {
   final ImagePicker _picker = ImagePicker();
+  final MitController mitController = Get.put(MitController());
+
+  @override
+  void initState() {
+    super.initState();
+    mitController.getRole();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final double cardHeight = MediaQuery.of(context).size.height * 0.25;
+    final double cardWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -39,7 +57,7 @@ class MitFirstScreen extends StatelessWidget {
                   const SizedBox(width: 4),
                   const AppText(
                     text: "AFR",
-                    fontSize: 18,
+                    fontSize: 16, // Reduced by 2px
                     fontFamily: AppString.tcccFontFamilyName,
                   ),
                 ],
@@ -51,7 +69,6 @@ class MitFirstScreen extends StatelessWidget {
               child: CircleAvatar(
                 backgroundColor: AppColors.orangeColor.withOpacity(0.5),
                 child: const Icon(Icons.person),
-                // Replace with actual image asset
                 radius: 20,
               ),
             ),
@@ -60,78 +77,112 @@ class MitFirstScreen extends StatelessWidget {
       ),
       backgroundColor: Colors.white,
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.only(left: 16.0, right: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const Divider(thickness: 0.5),
             RichText(
               text: const TextSpan(
                 text: "Lorem ipsum dolor sit amet, ",
-                style: TextStyle(color: Colors.black, fontSize: 27),
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 25, // Reduced by 2px
+                    fontFamily: AppString.tcccFontFamilyName),
                 children: [
                   TextSpan(
                     text: "consectetur adipiscing",
-                    style: TextStyle(color: AppColors.redColor, fontSize: 27),
+                    style: TextStyle(
+                        color: AppColors.redColor,
+                        fontSize: 25, // Reduced by 2px
+                        fontFamily: AppString.tcccFontFamilyName),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 20),
-            Expanded(
-              child: Column(
-                children: [
-                  GestureDetector(
-                    onTap: () async {
-                      if (await _requestCameraPermission(context)) {
-                        Get.toNamed(Routes.qrScannerScreen);
-                      }
-                    },
-                    child: SizedBox(
-                      height: MediaQuery.sizeOf(context).height / 4,
-                      child: Card(
-                        color: AppColors.redColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                'assets/icons/scan.png',
-                                fit: BoxFit.contain,
-                              ),
-                              const SizedBox(height: 16),
-                              const Text(
-                                "Join a Team: To Participate",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 20),
-                              ),
-                              const SizedBox(height: 4),
-                              const Text(
-                                "Ask your Route Leader to share QR code available in the 'My Profile' section.",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 16),
-                              ),
-                            ],
+            const SizedBox(height: 24),
+            Column(
+              children: [
+                GestureDetector(
+                  onTap: () async {
+                    if (await _requestCameraPermission(context)) {
+                      Get.to(const QRScannerScreen());
+                    }
+                  },
+                  child: SizedBox(
+                    height: cardHeight,
+                    width: cardWidth,
+                    child: Card(
+                      clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
+                      color: AppColors.redColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0, vertical: 8),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  'assets/icons/scan.png',
+                                  fit: BoxFit.contain,
+                                  height: 50,
+                                  width: 50,
+                                ),
+                                const SizedBox(height: 16),
+                                const AppText(
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  text: "Join a Team: To Participate",
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                const SizedBox(height: 4),
+                                AppText(
+                                  text:
+                                      'Ask your Route Leader to share QR code \n available in the "My Profile" section.',
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          Positioned(
+                            bottom: 0, // Adjust as needed to align it to the top
+                            left: 0, // Adjust as needed to align it to the right
+                            child:Image.asset(
+                              'assets/icons/scan_ellipse.png',
+                              fit: BoxFit.cover,
+                              height: 64,
+                              width: 64,
+                            ) ,
+                          ),
+
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  GestureDetector(
-                    onTap: () async {
+                ),
+                const SizedBox(height: 16),
+                GestureDetector(
+                  onTap: () async {
+                    if (await _requestCameraPermission(context)) {
                       final XFile? image = await _picker.pickImage(
-                        source: ImageSource.gallery,
+                        source: ImageSource.camera,
                       );
                       if (image != null) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Image Selected'),
-                          ),
-                        );
+                        mitController.uploadImageAsPost(
+                            image: File(image.path));
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
@@ -139,43 +190,72 @@ class MitFirstScreen extends StatelessWidget {
                           ),
                         );
                       }
-                    },
-                    child: SizedBox(
-                      height: MediaQuery.sizeOf(context).height / 4,
-                      child: Card(
-                        color: AppColors.tealColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                'assets/icons/upload.png',
-                                fit: BoxFit.contain,
-                              ),
-                              const SizedBox(height: 16),
-                              const Text(
-                                "Upload a Pic: On the GO",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 20),
-                              ),
-                              const SizedBox(height: 4),
-                              const Text(
-                                "Spotted a great execution? Share it with everyone!",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontSize: 16),
-                              ),
-                            ],
+                    }
+                  },
+                  child: SizedBox(
+                    height: cardHeight,
+                    width: cardWidth,
+                    child: Card(
+                      clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
+                      color: AppColors.tealColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        clipBehavior: Clip.hardEdge, // Ensures the content stays within the card
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0, vertical: 8),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  'assets/icons/upload.png',
+                                  fit: BoxFit.contain,
+                                  height: 50,
+                                  width: 50,
+                                ),
+                                const SizedBox(height: 16),
+                                const AppText(
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  text: "Upload a Pic: On the GO",
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                const SizedBox(height: 4),
+                                const AppText(
+                                  text:
+                                      "Spotted a great execution? \n Share it with everyone!",
+                                  textAlign: TextAlign.center,
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  // Reduced by 2px
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          Positioned(
+                            top: 0, // Adjust as needed to align it to the top
+                            right: 0, // Adjust as needed to align it to the right
+                            child:Image.asset(
+                              'assets/icons/upload_ellipse.png',
+                              fit: BoxFit.cover,
+                              height: 64,
+                              width: 64,
+                            ) ,
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),
@@ -189,16 +269,6 @@ class MitFirstScreen extends StatelessWidget {
       return true;
     } else {
       _showPermissionDeniedDialog(context, "Camera");
-      return false;
-    }
-  }
-
-  Future<bool> _requestGalleryPermission(BuildContext context) async {
-    final status = await Permission.storage.request();
-    if (status.isGranted) {
-      return true;
-    } else {
-      _showPermissionDeniedDialog(context, "Gallery");
       return false;
     }
   }

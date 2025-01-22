@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/utils/app_binding.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
@@ -41,7 +42,7 @@ class MarkApp extends StatelessWidget {
         DeviceOrientation.portraitDown,
       ]);
       return GetMaterialApp(
-        title: 'Konverge',
+        title: 'KO MARK',
         debugShowCheckedModeBanner: false,
         initialBinding: AppBidding(),
         theme: ThemeData(

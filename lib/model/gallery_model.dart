@@ -4,7 +4,8 @@
 
 import 'dart:convert';
 
-GalleryModel galleryModelFromJson(String str) => GalleryModel.fromJson(json.decode(str));
+GalleryModel galleryModelFromJson(String str) =>
+    GalleryModel.fromJson(json.decode(str));
 
 String galleryModelToJson(GalleryModel data) => json.encode(data.toJson());
 

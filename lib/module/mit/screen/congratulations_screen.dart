@@ -1,8 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
+
+import '../../../helper/shared_preference.dart';
+import '../../../utils/app_colors.dart';
+import '../../../widgets/loading_widget.dart';
 
 class CongratulationsScreen extends StatefulWidget {
   const CongratulationsScreen({super.key});
@@ -12,142 +20,157 @@ class CongratulationsScreen extends StatefulWidget {
 }
 
 class _CongratulationsScreenState extends State<CongratulationsScreen> {
+  final MitController mitController = Get.put(MitController());
+
+  final MitController mitControllerView = Get.find();
+
+  apiCall() async {
+    await mitController.teamMemberService(
+        rlID: AppSharedPreference.getRoleId ?? -1);
+  }
+
   @override
   void initState() {
-    Future.delayed(Duration(seconds: 2),() => Get.to(SummaryScreen()),);
+    // TODO: implement initState
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+    Timer(const Duration(seconds: 3),
+        () => Get.offAll(const BottomNavigationScreenN()));
+    // Future.delayed(const Duration(seconds: 3),() => Get.offAll( const BottomNavigationScreenN()),);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            // Background bubbles
-            const Positioned(
-              top: -30,
-              left: -30,
-              child: CircleAvatar(
-                radius: 50,
-                backgroundColor: Colors.red,
-              ),
-            ),
-            const Positioned(
-              top: -20,
-              right: -30,
-              child: CircleAvatar(
-                radius: 40,
-                backgroundColor: Colors.amber,
-              ),
-            ),
-            const Positioned(
-              top: 100,
-              left: -40,
-              child: CircleAvatar(
-                radius: 40,
-                backgroundColor: Color.fromRGBO(106, 201, 206, 1),
-              ),
-            ),
-            const Positioned(
-              bottom: 550,
-              right: -40,
-              child: CircleAvatar(
-                radius: 50,
-                backgroundColor: Color.fromRGBO(106, 201, 206, 1),
-              ),
-            ),
-            // New CircleAvatar at the top center
-            const Positioned(
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: EdgeInsets.only(top: 38.0),
-                  child: CircleAvatar(
-                    radius: 30,
-                    backgroundColor: Color.fromRGBO(215, 184, 91, 1),
-                  ),
-                ),
-              ),
-            ),
-            // Content
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
+        body: Obx(
+      () => mitController.isChannelLoading.value
+          ? loadingWidget()
+          : SafeArea(
+              child: Stack(
                 children: [
-                  SizedBox(height: MediaQuery.sizeOf(context).height / 4),
-                  Text(
-                    "Congratulations",
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: AppString.fontFamilyPacifico,
-                      foreground: Paint()
-                        ..shader = const LinearGradient(
-                          colors: [
-                            Color.fromRGBO(244, 0, 0, 1),
-                            Color.fromRGBO(245, 77, 0, 1),
-                            Color.fromRGBO(230, 130, 46, 1),
-                            Color.fromRGBO(106, 201, 206, 1),
-                          ],
-                        ).createShader(
-                          const Rect.fromLTWH(0.0, 0.0, 300.0, 70.0),
-                        ),
+                  // Background bubbles
+                  const Positioned(
+                    top: -30,
+                    left: -30,
+                    child: CircleAvatar(
+                      radius: 50,
+                      backgroundColor: Colors.red,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  CenteredText(),
-                  const SizedBox(height: 40),
-                  const AppText(
-                    text: "Meet your teammates.",
+                  const Positioned(
+                    top: -20,
+                    right: -30,
+                    child: CircleAvatar(
+                      radius: 40,
+                      backgroundColor: Colors.amber,
+                    ),
                   ),
-                  const SizedBox(height: 16),
-                  Expanded(
-                    child: ListView(
-                      children: const [
-                        _TeammateTile(
-                          name: "Arthur",
-                          color: Colors.red,
+                  const Positioned(
+                    top: 100,
+                    left: -40,
+                    child: CircleAvatar(
+                      radius: 40,
+                      backgroundColor: Color.fromRGBO(106, 201, 206, 1),
+                    ),
+                  ),
+                  const Positioned(
+                    bottom: 550,
+                    right: -40,
+                    child: CircleAvatar(
+                      radius: 50,
+                      backgroundColor: Color.fromRGBO(106, 201, 206, 1),
+                    ),
+                  ),
+                  // New CircleAvatar at the top center
+                  const Positioned(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: Padding(
+                        padding: EdgeInsets.only(top: 38.0),
+                        child: CircleAvatar(
+                          radius: 30,
+                          backgroundColor: Color.fromRGBO(215, 184, 91, 1),
                         ),
-                        SizedBox(height: 8),
-                        _TeammateTile(
-                          name: "Colleen",
-                          color: Colors.green,
+                      ),
+                    ),
+                  ),
+                  // Content
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: MediaQuery.sizeOf(context).height / 4),
+                        GradientText(
+                          'Congratulations',
+                          gradient: LinearGradient(
+                            colors: AppColors.textGlobalGradient,
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                          ),
+                          // gradientWidthFactor: 0.9,
+                          style: const TextStyle(
+                            fontSize: 36,
+                            fontWeight: FontWeight.w400,
+                            fontFamily: AppString.ambridgeRegular,
+                          ),
                         ),
-                        SizedBox(height: 8),
-                        _TeammateTile(
-                          name: "Esther",
-                          color: Colors.pink,
+                        // AppText(
+                        // text:   "Congratulations",
+                        //     fontSize: 36,
+                        //     fontWeight: FontWeight.bold,
+                        //     fontFamily: AppString.ambridgeRegular,
+                        // ),
+                        const SizedBox(height: 16),
+                        const CenteredText(),
+                        const SizedBox(height: 40),
+                        const AppText(
+                          text: "Meet your teammates.",
+                          fontSize: 18,
                         ),
-                        SizedBox(height: 8),
-                        _TeammateTile(
-                          name: "Edffs",
-                          color: Colors.amber,
+                        const SizedBox(height: 16),
+                        Expanded(
+                          child: Obx(() {
+                            final teamMembers =
+                                mitController.teamMemberModel.value.teamMembers;
+                            if (teamMembers == null || teamMembers.isEmpty) {
+                              return const SizedBox();
+                            }
+                            return ListView.builder(
+                              itemCount: teamMembers.length,
+                              itemBuilder: (context, index) {
+                                final member = teamMembers[index];
+                                return _TeammateTile(
+                                  name: member.name ?? "Unknown",
+                                  imageUrl: member.profileImage ?? "",
+                                );
+                              },
+                            );
+                          }),
                         ),
-                        SizedBox(height: 8),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-          ],
-        ),
-      ),
-    );
+    ));
   }
 }
 
 class _TeammateTile extends StatelessWidget {
   final String name;
-  final Color color;
+
+  // final Color color;
+  final String imageUrl;
 
   const _TeammateTile({
-    Key? key,
+    super.key,
     required this.name,
-    required this.color,
-  }) : super(key: key);
+    // required this.color,
+    required this.imageUrl,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -156,29 +179,14 @@ class _TeammateTile extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         CircleAvatar(
-          backgroundColor: color,
-          child: Text(
-            name[0],
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.bold),
-          ),
+          // backgroundColor: color,
+          child: Image.network(imageUrl),
         ),
-        SizedBox(
+        const SizedBox(
           width: 8,
         ),
         Text(name),
       ],
-    );
-    ListTile(
-      leading: CircleAvatar(
-        backgroundColor: color,
-        child: Text(
-          name[0],
-          style:
-              const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-      ),
-      title: Text(name),
     );
   }
 }
@@ -195,38 +203,53 @@ class CenteredText extends StatelessWidget {
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            AppText(
+            const AppText(
               text: "You've successfully joined the ",
-              fontSize: 18,
+              fontSize: 20,
             ),
-            ShaderMask(
-              shaderCallback: (bounds) => const LinearGradient(
-                colors: [Color(0xFFB2DFDB), Color(0xFF00796B)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ).createShader(bounds),
-              child: Text(
-                "MARK",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: AppString.fontFamilyPacifico,
-                  foreground: Paint()
-                    ..shader = const LinearGradient(
-                      colors: [
-                        Color.fromRGBO(244, 0, 0, 1),
-                        Color.fromRGBO(245, 77, 0, 1),
-                        Color.fromRGBO(230, 130, 46, 1),
-                        Color.fromRGBO(106, 201, 206, 1),
-                      ],                    ).createShader(
-                      const Rect.fromLTWH(1000, 1000.0, 1000.0, 1000.0),
-                    ),
-                ),
+            GradientText(
+              'MARK',
+              gradient: LinearGradient(
+                colors: AppColors.textGlobalGradient,
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+              gradientWidthFactor: 0.8,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                fontFamily: AppString.tcccFontFamilyName,
               ),
             ),
-            AppText(
+            // ShaderMask(
+            //   shaderCallback: (bounds) => const LinearGradient(
+            //     colors: [Color(0xFFB2DFDB), Color(0xFF00796B)],
+            //     begin: Alignment.topLeft,
+            //     end: Alignment.bottomRight,
+            //   ).createShader(bounds),
+            //   child: Text(
+            //     "MARK",
+            //     style: TextStyle(
+            //       fontSize: 20,
+            //       fontWeight: FontWeight.w600,
+            //       fontFamily: AppString.fontFamilyPacifico,
+            //       foreground: Paint()
+            //         ..shader = const LinearGradient(
+            //           colors: [
+            //             Color.fromRGBO(244, 0, 0, 1),
+            //             Color.fromRGBO(245, 77, 0, 1),
+            //             Color.fromRGBO(230, 130, 46, 1),
+            //             Color.fromRGBO(106, 201, 206, 1),
+            //           ],
+            //         ).createShader(
+            //           const Rect.fromLTWH(1000, 1000.0, 1000.0, 1000.0),
+            //         ),
+            //     ),
+            //   ),
+            // ),
+            const AppText(
               text: ' Team.',
-              fontSize: 18,
+              fontSize: 20,
             ),
           ],
         ),

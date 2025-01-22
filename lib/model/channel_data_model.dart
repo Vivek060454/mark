@@ -4,31 +4,39 @@
 
 import 'dart:convert';
 
-ChannelDataModel channelDataModelFromJson(String str) => ChannelDataModel.fromJson(json.decode(str));
+ChannelDataModel channelDataModelFromJson(String str) =>
+    ChannelDataModel.fromJson(json.decode(str));
 
-String channelDataModelToJson(ChannelDataModel data) => json.encode(data.toJson());
+String channelDataModelToJson(ChannelDataModel data) =>
+    json.encode(data.toJson());
 
 class ChannelDataModel {
   String? status;
-  List<Datum>? data;
+  List<ChannelData>? data;
 
   ChannelDataModel({
     this.status,
     this.data,
   });
 
-  factory ChannelDataModel.fromJson(Map<String, dynamic> json) => ChannelDataModel(
-    status: json["status"],
-    data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
-  );
+  factory ChannelDataModel.fromJson(Map<String, dynamic> json) =>
+      ChannelDataModel(
+        status: json["status"],
+        data: json["data"] == null
+            ? []
+            : List<ChannelData>.from(
+                json["data"]!.map((x) => ChannelData.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
 }
 
-class Datum {
+class ChannelData {
   int? id;
   String? name;
   String? nickname;
@@ -39,7 +47,7 @@ class Datum {
   String? updatedAt;
   List<Milestone>? milestones;
 
-  Datum({
+  ChannelData({
     this.id,
     this.name,
     this.nickname,
@@ -51,34 +59,40 @@ class Datum {
     this.milestones,
   });
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-    id: json["id"],
-    name: json["name"],
-    nickname: json["nickname"],
-    countryId: json["country_id"],
-    createdBy: json["created_by"],
-    isActive: json["is_active"],
-    createdAt: json["created_at"],
-    updatedAt: json["updated_at"],
-    milestones: json["milestones"] == null ? [] : List<Milestone>.from(json["milestones"]!.map((x) => Milestone.fromJson(x))),
-  );
+  factory ChannelData.fromJson(Map<String, dynamic> json) => ChannelData(
+        id: json["id"],
+        name: json["name"],
+        nickname: json["nickname"],
+        countryId: json["country_id"],
+        createdBy: json["created_by"],
+        isActive: json["is_active"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+        milestones: json["milestones"] == null
+            ? []
+            : List<Milestone>.from(
+                json["milestones"]!.map((x) => Milestone.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "name": name,
-    "nickname": nickname,
-    "country_id": countryId,
-    "created_by": createdBy,
-    "is_active": isActive,
-    "created_at": createdAt,
-    "updated_at": updatedAt,
-    "milestones": milestones == null ? [] : List<dynamic>.from(milestones!.map((x) => x.toJson())),
-  };
+        "id": id,
+        "name": name,
+        "nickname": nickname,
+        "country_id": countryId,
+        "created_by": createdBy,
+        "is_active": isActive,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+        "milestones": milestones == null
+            ? []
+            : List<dynamic>.from(milestones!.map((x) => x.toJson())),
+      };
 }
 
 class Milestone {
   int? id;
   String? title;
+  String? link;
   dynamic image;
   int? countryId;
   int? channelId;
@@ -91,6 +105,7 @@ class Milestone {
   Milestone({
     this.id,
     this.title,
+    this.link,
     this.image,
     this.countryId,
     this.channelId,
@@ -102,30 +117,37 @@ class Milestone {
   });
 
   factory Milestone.fromJson(Map<String, dynamic> json) => Milestone(
-    id: json["id"],
-    title: json["title"],
-    image: json["image"],
-    countryId: json["country_id"],
-    channelId: json["channel_id"],
-    createdBy: json["created_by"],
-    isActive: json["is_active"],
-    createdAt: json["created_at"],
-    updatedAt: json["updated_at"],
-    milestoneoptions: json["milestoneoptions"] == null ? [] : List<Milestoneoption>.from(json["milestoneoptions"]!.map((x) => Milestoneoption.fromJson(x))),
-  );
+        id: json["id"],
+        title: json["title"],
+        link: json["link"],
+        image: json["image"],
+        countryId: json["country_id"],
+        channelId: json["channel_id"],
+        createdBy: json["created_by"],
+        isActive: json["is_active"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+        milestoneoptions: json["milestoneoptions"] == null
+            ? []
+            : List<Milestoneoption>.from(json["milestoneoptions"]!
+                .map((x) => Milestoneoption.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "title": title,
-    "image": image,
-    "country_id": countryId,
-    "channel_id": channelId,
-    "created_by": createdBy,
-    "is_active": isActive,
-    "created_at": createdAt,
-    "updated_at": updatedAt,
-    "milestoneoptions": milestoneoptions == null ? [] : List<dynamic>.from(milestoneoptions!.map((x) => x.toJson())),
-  };
+        "id": id,
+        "title": title,
+        "link": link,
+        "image": image,
+        "country_id": countryId,
+        "channel_id": channelId,
+        "created_by": createdBy,
+        "is_active": isActive,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+        "milestoneoptions": milestoneoptions == null
+            ? []
+            : List<dynamic>.from(milestoneoptions!.map((x) => x.toJson())),
+      };
 }
 
 class Milestoneoption {
@@ -145,21 +167,22 @@ class Milestoneoption {
     this.updatedAt,
   });
 
-  factory Milestoneoption.fromJson(Map<String, dynamic> json) => Milestoneoption(
-    id: json["id"],
-    milestoneId: json["milestone_id"],
-    option: json["option"],
-    isActive: json["is_active"],
-    createdAt: json["created_at"],
-    updatedAt: json["updated_at"],
-  );
+  factory Milestoneoption.fromJson(Map<String, dynamic> json) =>
+      Milestoneoption(
+        id: json["id"],
+        milestoneId: json["milestone_id"],
+        option: json["option"],
+        isActive: json["is_active"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "milestone_id": milestoneId,
-    "option": option,
-    "is_active": isActive,
-    "created_at": createdAt,
-    "updated_at": updatedAt,
-  };
+        "id": id,
+        "milestone_id": milestoneId,
+        "option": option,
+        "is_active": isActive,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+      };
 }

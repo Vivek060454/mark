@@ -4,6 +4,7 @@ class AppString {
   static const fontFamilyName = 'OpenSans';
   static const fontFamilyPacifico = 'Pacifico';
   static const tcccFontFamilyName = 'TCCC-UnityText';
+  static const ambridgeRegular = 'AmbridgeDemoRegular';
 
 
   ///
@@ -70,4 +71,10 @@ class AppString {
   static const mobileNumberCaps = 'Mobile number';
   static const enterEmail = 'Enter email';
   static const saveChanges = 'Save changes';
+
+  ///
+  static const takeAPhoto = 'Take a photo';
+  static const addAnotherImage = 'Add Another Image';
+  static const submit = 'Submit';
+  static const selectExecutionImage = 'Select Execution Image';
 }

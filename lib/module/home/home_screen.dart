@@ -27,6 +27,7 @@ import '../../widgets/network_cache_image_widget.dart';
 import '../../widgets/post_coursel.dart';
 import '../../widgets/tag_line_loader.dart';
 import '../bottom_navigation_bar/bottom_navigation_screen.dart';
+import '../mit/controller/mit_controller.dart';
 import 'controller/home_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -40,12 +41,14 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
   final HomeController homeController = Get.put(HomeController());
+  final MitController mitController = Get.find();
   final ScrollController _scrollController = ScrollController();
   final GlobalKey appBarKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
+    mitController.getRole();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =

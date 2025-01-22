@@ -58,7 +58,7 @@ class NetworkController extends GetxController {
         );
       }
       if (AppSharedPreference.jwtToken != null) {
-        await _mitController.fetchOutlets();
+        await _mitController.fetchOutlets(navigation: false);
       }
     }
   }

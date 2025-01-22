@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -9,8 +11,10 @@ import 'package:mark_app/module/executions/controller/executions_controller.dart
 import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
+import 'package:mark_app/module/mit/screen/mit_form_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
@@ -25,9 +29,9 @@ RxInt selectedTab = 0.obs;
 
 class BottomNavigationScreen extends StatefulWidget {
   final int initialTabIndex;
+  final bool showAlternateScreen;
 
-  const BottomNavigationScreen({super.key, this.initialTabIndex = 0});
-
+  const BottomNavigationScreen({super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
@@ -36,17 +40,25 @@ class BottomNavigationScreen extends StatefulWidget {
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
-  final ExecutionsController _executionsController =
-      Get.put(ExecutionsController());
+  final ExecutionsController _executionsController = Get.put(ExecutionsController());
   final ExecutionsController executionsController = Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
+  final MitController mitController = Get.find();
 
   @override
   void initState() {
     super.initState();
-    bottomNavController.pageController =
-        PageController(initialPage: 1);
+    bottomNavController.pageController = PageController(initialPage: 1);
+    mitController.getRole();
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+
+    log('show alternate screen getRole- ${mitController.roleId.value}');
   }
+
+  apiCall() async {
+    await mitController.getChannelDataApi();
+  }
+
   Color _getColorForTab(int index) {
     switch (index) {
       case 0:
@@ -63,17 +75,15 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
         return AppColors.white;
     }
   }
+
   @override
   Widget build(BuildContext context) {
-    bottomNavController.isKeyboardOpen.value =
-        MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0
-            ? const ClampingScrollPhysics()
-            : const NeverScrollableScrollPhysics(),
+        physics: selectedTab.value == 0 ? const ClampingScrollPhysics() : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
@@ -113,10 +123,13 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       : selectedTab.value == 1
                           ? const MitDashboardScreen()
                           : selectedTab.value == 2
-                              ?  MitFormScreen()
-                              : selectedTab.value == 3
-                                  ? const ExecutionsScreen()
-                                  : const ConnectHubScreen(),
+                      // && mitController.roleId.value
+                      //         ? SummaryScreen()
+                      //         : selectedTab.value == 2
+                                  ? SummaryScreen()
+                                  : selectedTab.value == 3
+                                      ? const ExecutionsScreen()
+                                      : const ConnectHubScreen(),
                   Stack(
                     alignment: Alignment.center,
                     children: [
@@ -136,22 +149,17 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                 child: Column(
                                   children: [
                                     Container(
-                                      height:3.dp,
+                                      height: 3.dp,
                                       decoration: BoxDecoration(
-                                          color:index == selectedTab.value? _getColorForTab(index):AppColors.white,
-                                          borderRadius: BorderRadius.only(bottomRight: Radius.circular(8),bottomLeft: Radius.circular(8))
-                                      ),
+                                          color: index == selectedTab.value ? _getColorForTab(index) : AppColors.white,
+                                          borderRadius: const BorderRadius.only(
+                                              bottomRight: Radius.circular(8), bottomLeft: Radius.circular(8))),
                                     ),
                                     Container(
                                       height: 60.dp,
                                       // width: 60.dp,
                                       margin: EdgeInsets.only(
-                                        right: index ==
-                                                bottomNavController
-                                                        .bottomTabName.length -
-                                                    1
-                                            ? 0
-                                            : 8.dp,
+                                        right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
                                       ),
 
                                       decoration: BoxDecoration(
@@ -170,38 +178,26 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                       ),
                                       child: MyRippleEffectWidget(
                                         borderRadius: 10,
-                                        splashColor: AppColors.hintTextColor
-                                            .withOpacity(0.2),
+                                        splashColor: AppColors.hintTextColor.withOpacity(0.2),
                                         onTap: () {
                                           selectedTab.value = index;
                                         },
                                         child: Column(
                                           mainAxisAlignment: MainAxisAlignment.end,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-
-
                                             IconWidget(
-                                              image: bottomNavController
-                                                  .bottomImage[index],
+                                              image: bottomNavController.bottomImage[index],
                                               // height: 11.dp,
                                             ),
-
                                             SizedBox(height: 5.dp),
                                             AppText(
-                                              text: bottomNavController
-                                                  .bottomTabName[index],
-                                              fontSize:   selectedTab.value == index
-                                                  ? 12.dp
-                                                  : 10.dp,
+                                              text: bottomNavController.bottomTabName[index],
+                                              fontSize: selectedTab.value == index ? 12.dp : 10.dp,
                                               maxLines: 1,
                                               decoration: TextDecoration.none,
                                               overflow: TextOverflow.ellipsis,
-                                              color:
-                                              AppColors.bottomTextColor
-
-                                            ,
+                                              color: AppColors.bottomTextColor,
                                             ),
                                             const SizedBox(height: 3),
                                           ],

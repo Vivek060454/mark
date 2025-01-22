@@ -1,207 +1,232 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:get/get.dart';
 import 'package:get/route_manager.dart';
+import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_textfield.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../../model/id_name_model.dart';
 import '../../../utils/navigation/navigation.dart';
+import '../../../widgets/loading_widget.dart';
+import '../controller/mit_controller.dart';
 
 class CreateOrderScreen extends StatefulWidget {
-  const CreateOrderScreen({Key? key}) : super(key: key);
+  const CreateOrderScreen({super.key});
 
   @override
   State<CreateOrderScreen> createState() => _CreateOrderScreenState();
 }
 
 class _CreateOrderScreenState extends State<CreateOrderScreen> {
-  List<String> channels = [];
-  String? selectedChannel;
-  final TextEditingController _outletNameController = TextEditingController();
+  final MitController mitController = Get.find();
 
   @override
   void initState() {
     super.initState();
-    _fetchChannels();
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
   }
 
-  Future<void> _fetchChannels() async {
-    // Simulate an API call with a delay
-    await Future.delayed(const Duration(seconds: 1));
-    setState(() {
-      channels = [
-        'Supermarket',
-        'Convenience',
-        'On Premise',
-        'E&D',
-        'Grocery',
-      ];
-    });
+  apiCall() async {
+    mitController.clearCons();
+    await mitController.getChannelDataApi();
   }
 
   final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: MediaQuery.of(context).size.height / 2),
-            Container(
-              decoration: const BoxDecoration(
-                  color: AppColors.lightShadeGreyColor,
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(30),
-                      topRight: Radius.circular(30))),
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const AppText(
-                            text: 'Enter outlet name',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.textHintColor,
-                          ),
-                          AppText(
-                            text: ' *',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.red,
-                          ),
-                        ],
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: ClipRRect(
+        borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+        child: Obx(
+          () => mitController.isChannelLoading.value
+              ? SizedBox(
+                  height: MediaQuery.of(context).size.height / 2.4,
+                  child: loadingWidget(),
+                )
+              : (mitController.channelDataModel.value.data ?? []).isEmpty
+                  ? SizedBox(
+                      height: MediaQuery.of(context).size.height / 2.4,
+                      child: Center(
+                        child: AppText(
+                          text: 'No Data Found...',
+                          fontWeight: FontWeight.w400,
+                          fontSize: 17.dp,
+                          textAlign: TextAlign.center,
+                          letterSpacing: 0.5,
+                        ),
                       ),
-                      const SizedBox(height: 8),
-                      CustomTextField(
-                        controller: _outletNameController,
-                        hintText: "Lorem ipsum dolor sit amet",
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'This field is required';
-                          }
-                          // Check if value contains only alphanumeric characters
-                          if (!RegExp(r'^[a-zA-Z0-9]+$').hasMatch(value)) {
-                            return 'Only letters and numbers are allowed';
-                          }
-                          return null;
-                        },
+                    )
+                  : Container(
+                      decoration: const BoxDecoration(
+                        color: AppColors.lightShadeGreyColor,
+                        // borderRadius: BorderRadius.only(
+                        //     topLeft: Radius.circular(30), topRight: Radius.circular(30))
                       ),
-                      const SizedBox(height: 20),
-                      Row(
-                        children: [
-                          const AppText(
-                            text: 'Select channel',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.textHintColor,
-                          ),
-                          AppText(
-                            text: ' *',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.red,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      channels.isEmpty
-                          ? const Center(child: CircularProgressIndicator())
-                          : Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: channels
-                                  .map(
-                                    (channel) => _buildChannelButton(channel),
-                                  )
-                                  .toList(),
-                            ),
-                      const SizedBox(height: 40),
-                      SizedBox(
-                        width: double.infinity,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 58.0),
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.redColor,
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Form(
+                          key: _formKey,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const AppText(
+                                    text: 'Enter outlet name',
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.textHintColor,
+                                  ),
+                                  AppText(
+                                    text: ' *',
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.red,
+                                  ),
+                                ],
                               ),
-                            ),
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                if (selectedChannel != null) {
-                                  //TODO add capital letter
-                                  String outletName = _outletNameController.text
-                                      .toString()
-                                      .toUpperCase();
-                                  log('outletName${outletName}');
-                                  Get.toNamed(
-                                    Routes.mitTaskFormScreen,
-                                  );
-                                } else {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text("Please select a channel."),
+                              const SizedBox(height: 8),
+                              CustomTextField(
+                                controller: mitController.outletNameCon,
+                                textCapitalization: TextCapitalization.sentences,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'This field is required';
+                                  }
+                                  // Check if value contains only alphanumeric characters and spaces
+                                  if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(value)) {
+                                    return 'Only letters, numbers, and spaces are allowed';
+                                  }
+
+                                  return null;
+                                },
+                              ),
+                              const SizedBox(height: 20),
+                              Row(
+                                children: [
+                                  const AppText(
+                                    text: 'Select channel',
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.textHintColor,
+                                  ),
+                                  AppText(
+                                    text: ' *',
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.red,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              mitController.channelList.isEmpty
+                                  ? const Center(child: CircularProgressIndicator())
+                                  : Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: mitController.channelList
+                                          .map(
+                                            (channel) => _buildChannelButton(channel),
+                                          )
+                                          .toList(),
                                     ),
-                                  );
-                                }
-                              }
-                            },
-                            child: const Text(
-                              "Move to tasks",
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                              const SizedBox(height: 40),
+                              SizedBox(
+                                width: double.infinity,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 58.0),
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppColors.redColor,
+                                      padding: const EdgeInsets.symmetric(vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    onPressed: () {
+                                      if (_formKey.currentState!.validate()) {
+                                        if (mitController.selectChannelId.value.isNotEmpty &&
+                                            mitController.channelIndex.value != -1) {
+                                          //TODO add capital letter
+                                          String outletName = mitController.outletNameCon.text.toString().toUpperCase();
+                                          log('outletName${outletName}');
+                                          Get.toNamed(
+                                            Routes.mitTaskFormScreen,
+                                          );
+                                        } else if (mitController.selectChannel.value.isEmpty ||
+                                            mitController.selectChannelId.value.isEmpty) {
+                                          AppSnackBar.showSnackBar(
+                                            title: 'Error',
+                                            message: 'Please select channel',
+                                          );
+                                        }
+                                      }
+                                    },
+                                    child: const Text(
+                                      "Move to tasks",
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
                         ),
                       ),
-                      const SizedBox(height: 40),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
+                    ),
         ),
       ),
     );
   }
 
-  Widget _buildChannelButton(String channel) {
-    final bool isSelected = channel == selectedChannel;
+  Widget _buildChannelButton(IdNamePair? val) {
+    final bool isSelected = val?.name == mitController.selectChannel.value;
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         elevation: 0,
-        foregroundColor:
-            isSelected ? AppColors.white : AppColors.unselectedTextColor,
-        backgroundColor:
-            isSelected ? AppColors.tealColor : AppColors.outlineColor,
+        foregroundColor: isSelected ? AppColors.white : AppColors.unselectedTextColor,
+        backgroundColor: isSelected ? AppColors.tealColor : AppColors.outlineColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
-      onPressed: () {
-        setState(() {
-          selectedChannel = channel;
-        });
+      onPressed: () async {
+        if (val != null) {
+          mitController.answerList.clear();
+          mitController.argDataList.clear();
+          mitController.selectChannel.value = val.name.toString();
+          mitController.selectChannelId.value = val.id.toString();
+          mitController.channelIndex.value =
+              mitController.channelDataModel.value.data?.indexWhere((data) => data.id == val.id) ?? -1;
+          for (var a
+              in ((mitController.channelDataModel.value.data ?? [])[mitController.channelIndex.value].milestones ??
+                  [])) {
+            mitController.answerList.add(RxString(''));
+            mitController.argDataList.add(<String>[].obs);
+          }
+        } else {
+          mitController.channelIndex.value = -1;
+          mitController.selectChannel.value = '';
+          mitController.selectChannelId.value = '';
+          mitController.answerList.clear();
+          mitController.argDataList.clear();
+        }
       },
       child: Text(
-        channel,
+        val?.name ?? '',
         style: TextStyle(
           fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
         ),

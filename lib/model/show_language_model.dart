@@ -4,9 +4,11 @@
 
 import 'dart:convert';
 
-ShowLanguageModel showLanguageModelFromJson(String str) => ShowLanguageModel.fromJson(json.decode(str));
+ShowLanguageModel showLanguageModelFromJson(String str) =>
+    ShowLanguageModel.fromJson(json.decode(str));
 
-String showLanguageModelToJson(ShowLanguageModel data) => json.encode(data.toJson());
+String showLanguageModelToJson(ShowLanguageModel data) =>
+    json.encode(data.toJson());
 
 class ShowLanguageModel {
   String? status;
@@ -17,15 +19,20 @@ class ShowLanguageModel {
     this.data,
   });
 
-  factory ShowLanguageModel.fromJson(Map<String, dynamic> json) => ShowLanguageModel(
-    status: json["status"],
-    data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
-  );
+  factory ShowLanguageModel.fromJson(Map<String, dynamic> json) =>
+      ShowLanguageModel(
+        status: json["status"],
+        data: json["data"] == null
+            ? []
+            : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
 }
 
 class Datum {
@@ -48,22 +55,22 @@ class Datum {
   });
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-    id: json["id"],
-    name: json["name"],
-    code: json["code"],
-    isActive: json["is_active"],
-    createdBy: json["created_by"],
-    createdAt: json["created_at"],
-    updatedAt: json["updated_at"],
-  );
+        id: json["id"],
+        name: json["name"],
+        code: json["code"],
+        isActive: json["is_active"],
+        createdBy: json["created_by"],
+        createdAt: json["created_at"],
+        updatedAt: json["updated_at"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "name": name,
-    "code": code,
-    "is_active": isActive,
-    "created_by": createdBy,
-    "created_at": createdAt,
-    "updated_at": updatedAt,
-  };
+        "id": id,
+        "name": name,
+        "code": code,
+        "is_active": isActive,
+        "created_by": createdBy,
+        "created_at": createdAt,
+        "updated_at": updatedAt,
+      };
 }

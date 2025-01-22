@@ -29,7 +29,7 @@ class DatabaseHelper {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, fileName);
 
-      return await openDatabase(path, version: 2, onCreate: _createDB);
+      return await openDatabase(path, version: 3, onCreate: _createDB);
     } catch (e, st) {
       log('Error initializing database: $e $st');
       AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
@@ -55,20 +55,28 @@ class DatabaseHelper {
           outletName $textType,
           channelName $textType,
           channelId $textType,
-          ml1Que $textType,
-          ml1Ans $textType,
-          ml1Img $textType,
-          ml2Que $textType,
-          ml2Ans $textType,
-          ml2Img $textType,
-          ml3Que $textType,
-          ml3Ans $textType,
-          ml3Img $textType,
-          isApproved1 $textType,
-          isApproved2 $textType,
-          isApproved3 $textType,
-          userId $textType,
           createdAt $textType,
+          ml1Que TEXT,
+          ml1Ans TEXT,
+          ml1Img TEXT,
+          ml2Que TEXT,
+          ml2Ans TEXT,
+          ml2Img TEXT,
+          ml3Que TEXT,
+          ml3Ans TEXT,
+          ml3Img TEXT,
+          ml4Que TEXT,
+          ml4Ans TEXT,
+          ml4Img TEXT,
+          ml5Que TEXT,
+          ml5Ans TEXT,
+          ml5Img TEXT,
+          isApproved1 TEXT,
+          isApproved2 TEXT,
+          isApproved3 TEXT,
+          isApproved4 TEXT,
+          isApproved5 TEXT,
+          userId TEXT,
           isSynced $boolType
         )
       ''');
@@ -89,7 +97,7 @@ class DatabaseHelper {
         AppSnackBar.showSnackBar(
           title: 'Success',
           message: 'Form submitted successfully',
-          backgroundColor: AppColors.green,
+          backgroundColor: AppColors.successColour,
         );
       }
       return data;
@@ -188,7 +196,7 @@ class DatabaseHelper {
       // AppSnackBar.showSnackBar(
       //   title: 'Success',
       //   message: 'JSON data inserted successfully',
-      //   backgroundColor: AppColors.green,
+      //   backgroundColor: AppColors.successColour,
       // );
     } catch (e, st) {
       log('Error inserting JSON data: $e $st');

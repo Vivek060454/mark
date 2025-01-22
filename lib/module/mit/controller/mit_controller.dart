@@ -7,21 +7,34 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
+import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/model/channel_milestones_model.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/channel_data_model.dart';
+import 'package:mark_app/model/order_history_model.dart';
 import 'package:mark_app/model/outlet_model.dart';
+import 'package:mark_app/model/team_member_model.dart';
+import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/service/mit_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:path_provider/path_provider.dart';
 
 class MitController extends GetxController {
   TextEditingController outletNameCon = TextEditingController();
-  RxList<RxList<Map<String, dynamic>>> argDataList = <RxList<Map<String, dynamic>>>[].obs;
+  RxList<RxList<String>> argDataList = <RxList<String>>[].obs;
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
+  RxBool isConnectWithRlLoading = false.obs;
+  RxBool roleId = false.obs;
+  RxBool hasSubmittedData = false.obs; // Tracks submission status
+  Rx<DateTime> lastSubmissionDate = DateTime.now().obs; // Tracks last submission date
+
+  getRole() {
+    roleId.value = AppSharedPreference.getRoleId == 2 ? true : false;
+  }
 
   clearCons() {
     imageSelected.value = '';
@@ -85,7 +98,6 @@ class MitController extends GetxController {
             fetchLocalChannelData();
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -98,7 +110,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -111,7 +122,6 @@ class MitController extends GetxController {
           fetchLocalChannelData();
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -122,13 +132,73 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isChannelLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
     } finally {
       isChannelLoading.value = false;
+    }
+  }
+
+  Future<void> connectWithRlController({
+    required int rlID,
+    required int userID,
+  }) async {
+    try {
+      isConnectWithRlLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isConnectWithRlLoading.value = true;
+      } else {
+        final response = await MitService.connectWithRl(rlID: rlID, userID: userID);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("connectWithRlController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.successColour,
+            );
+            isConnectWithRlLoading.value = true;
+            Get.off(const CongratulationsScreen());
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+            Get.back();
+            isConnectWithRlLoading.value = true;
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isConnectWithRlLoading.value = true;
+
+      log("writeCommentController e:- $e st:- $st");
+    } finally {
+      isConnectWithRlLoading.value = true;
     }
   }
 
@@ -145,13 +215,12 @@ class MitController extends GetxController {
         // AppSnackBar.showSnackBar(
         //   title: 'Success',
         //   message: 'Channel data loaded from local storage.',
-        //   backgroundColor: AppColors.green,
+        //   backgroundColor: AppColors.successColour,
         // );
       } else {
         AppSnackBar.showSnackBar(
           title: 'No Data',
           message: 'No channel data found in local storage.',
-          backgroundColor: AppColors.red,
         );
       }
     } catch (e, st) {
@@ -159,7 +228,6 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
     }
   }
@@ -177,8 +245,11 @@ class MitController extends GetxController {
     update();
   }
 
+  RxBool compressing = false.obs;
+
   Future<File?> testCompressAndGetFile(File file, String targetPath) async {
     try {
+      compressing.value = true;
       var result = await FlutterImageCompress.compressAndGetFile(
         file.absolute.path,
         targetPath,
@@ -191,7 +262,10 @@ class MitController extends GetxController {
         return null;
       }
     } catch (e, st) {
+      compressing.value = false;
       log("testCompressAndGetFile error--------->$e---------->$st");
+    } finally {
+      compressing.value = false;
     }
     return null;
   }
@@ -199,23 +273,21 @@ class MitController extends GetxController {
   /// offline form data
   var outlets = <Outlet>[].obs;
 
-  Future<void> fetchOutlets() async {
+  Future<void> fetchOutlets({
+    bool? navigation,
+  }) async {
     outlets.clear();
     outlets.value = await DatabaseHelper.instance.fetchOutlets();
+    isSubmitLoading.value = false;
     if (!await CheckInternetConnection().internetAvailable()) {
       isSubmitLoading.value = false;
       clearCons();
+      Navigator.pop(Get.context!);
+      Navigator.pop(Get.context!);
     } else {
       var filteredData = outlets.where((element) => element.isSynced == false).toList();
       if (filteredData.isNotEmpty) {
         for (var a in filteredData) {
-          File? compressed1File = await testCompressAndGetFile(File(a.ml1Img),
-              '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml1Img.split('.').last}');
-          File? compressed2File = await testCompressAndGetFile(File(a.ml2Img),
-              '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml2Img.split('.').last}');
-          File? compressed3File = await testCompressAndGetFile(File(a.ml3Img),
-              '${directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${a.ml3Img.split('.').last}');
-
           await submitFormDataApi(
             offlineDataId: a.id,
             outletName: a.outletName,
@@ -225,15 +297,24 @@ class MitController extends GetxController {
             milestoneId1: a.ml1Que,
             milestoneId2: a.ml2Que,
             milestoneId3: a.ml3Que,
+            milestoneId4: a.ml4Que,
+            milestoneId5: a.ml5Que,
             milestoneAnswer1: a.ml1Ans,
             milestoneAnswer2: a.ml2Ans,
             milestoneAnswer3: a.ml3Ans,
+            milestoneAnswer4: a.ml4Ans,
+            milestoneAnswer5: a.ml5Ans,
             isApproved1: a.isApproved1,
             isApproved2: a.isApproved2,
             isApproved3: a.isApproved3,
-            milestoneImage1: compressed1File,
-            milestoneImage2: compressed2File,
-            milestoneImage3: compressed3File,
+            isApproved4: a.isApproved4,
+            isApproved5: a.isApproved5,
+            milestoneImage1: a.ml1Img,
+            milestoneImage2: a.ml2Img,
+            milestoneImage3: a.ml3Img,
+            milestoneImage4: a.ml4Img,
+            milestoneImage5: a.ml5Img,
+            navigation: navigation,
           );
         }
       }
@@ -264,15 +345,24 @@ class MitController extends GetxController {
     String? milestoneId1,
     String? milestoneId2,
     String? milestoneId3,
+    String? milestoneId4,
+    String? milestoneId5,
     String? milestoneAnswer1,
     String? milestoneAnswer2,
     String? milestoneAnswer3,
+    String? milestoneAnswer4,
+    String? milestoneAnswer5,
     String? isApproved1,
     String? isApproved2,
     String? isApproved3,
-    File? milestoneImage1,
-    File? milestoneImage2,
-    File? milestoneImage3,
+    String? isApproved4,
+    String? isApproved5,
+    List<String>? milestoneImage1,
+    List<String>? milestoneImage2,
+    List<String>? milestoneImage3,
+    List<String>? milestoneImage4,
+    List<String>? milestoneImage5,
+    bool? navigation,
   }) async {
     try {
       isSubmitLoading.value = true;
@@ -289,15 +379,23 @@ class MitController extends GetxController {
           milestoneId1: milestoneId1,
           milestoneId2: milestoneId2,
           milestoneId3: milestoneId3,
+          milestoneId4: milestoneId4,
+          milestoneId5: milestoneId5,
           milestoneAnswer1: milestoneAnswer1,
           milestoneAnswer2: milestoneAnswer2,
           milestoneAnswer3: milestoneAnswer3,
+          milestoneAnswer4: milestoneAnswer4,
+          milestoneAnswer5: milestoneAnswer5,
           isApproved1: isApproved1,
           isApproved2: isApproved2,
           isApproved3: isApproved3,
+          isApproved4: isApproved4,
+          isApproved5: isApproved5,
           milestoneImage1: milestoneImage1,
           milestoneImage2: milestoneImage2,
           milestoneImage3: milestoneImage3,
+          milestoneImage4: milestoneImage4,
+          milestoneImage5: milestoneImage5,
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -306,15 +404,22 @@ class MitController extends GetxController {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
               title: 'Success',
-              backgroundColor: AppColors.green,
+              backgroundColor: AppColors.successColour,
               message: json["message"],
             );
+            clearCons();
             await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
+            hasSubmittedData.value = true;
+            lastSubmissionDate.value = DateTime.now(); // Local timezone
+            await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
+            if (navigation != false) {
+              Navigator.pop(Get.context!);
+              Navigator.pop(Get.context!);
+            }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -324,7 +429,6 @@ class MitController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -333,7 +437,6 @@ class MitController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -342,7 +445,70 @@ class MitController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
+      );
+      isSubmitLoading.value = false;
+
+      log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      isSubmitLoading.value = false;
+    }
+  }
+
+  Future<void> uploadImageAsPost({
+    File? image,
+  }) async {
+    try {
+      isSubmitLoading.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isSubmitLoading.value = false;
+      } else {
+        final response = await MitService.uploadImageAsPost(image: image);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("uploadImageAsPost json:--> $json");
+          if (json['status'] == 'success') {
+            isSubmitLoading.value = false;
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              backgroundColor: AppColors.successColour,
+              message: json["message"],
+            );
+            // await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
+            // await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
+            // hasSubmittedData.value = true;
+            // lastSubmissionDate.value = DateTime.now(); // Local timezone
+            // await AppSharedPreference.setLastSubmissionDate(
+            //     lastSubmissionDate.value.toIso8601String());
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
       );
       isSubmitLoading.value = false;
 
@@ -353,10 +519,239 @@ class MitController extends GetxController {
     }
   }
 
+  Rx<OrderHistoryModel> orderHistoryModel = OrderHistoryModel().obs;
+
+  Future<void> getOrdersHistoryService({bool? loading}) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChannelLoading.value = false;
+        errorInApiCall.value = true;
+        fetchLocalChannelData();
+      } else {
+        final response = await MitService.getOrdersHistoryService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getChannelDataApi json:--> $json");
+          if (json['status'] == 'success') {
+            orderHistoryModel.value = OrderHistoryModel.fromJson(json);
+            errorInApiCall.value = false;
+            isChannelLoading.value = false;
+
+            // TODO: LOCAL DB
+            // await DatabaseHelper.instance.insertJsonData(json);
+          } else {
+            errorInApiCall.value = true;
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          errorInApiCall.value = true;
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          errorInApiCall.value = true;
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {}
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isChannelLoading.value = false;
+
+      log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
+    }
+  }
+
+  Rx<TeamMemberModel> teamMemberModel = TeamMemberModel().obs;
+
+  Future<void> teamMemberService({
+    bool? loading,
+    required int rlID,
+  }) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChannelLoading.value = false;
+        errorInApiCall.value = true;
+        fetchLocalChannelData();
+      } else {
+        final response = await MitService.teamMemberService(rlId: rlID.toString());
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getChannelDataApi json:--> $json");
+          if (json['status'] == 'success') {
+            teamMemberModel.value = TeamMemberModel.fromJson(json);
+            errorInApiCall.value = false;
+            isChannelLoading.value = false;
+
+            // await DatabaseHelper.instance.insertJsonData(json);
+          } else {
+            errorInApiCall.value = true;
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          errorInApiCall.value = true;
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          errorInApiCall.value = true;
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {}
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isChannelLoading.value = false;
+
+      log("getOrdersHistoryService e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
+    }
+  }
+
+  Rx<ChannelMilestonesModel> channelMilestonesModel = ChannelMilestonesModel().obs;
+
+  Future<void> getMilestonesByChannelService({
+    bool? loading,
+    required int rlID,
+  }) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChannelLoading.value = false;
+        errorInApiCall.value = true;
+      } else {
+        final response = await MitService.getMilestonesByChannelService(rlId: rlID.toString());
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getChannelDataApi json:--> $json");
+          if (json['status'] == 'success') {
+            channelMilestonesModel.value = ChannelMilestonesModel.fromJson(json);
+            errorInApiCall.value = false;
+            isChannelLoading.value = false;
+
+            // await DatabaseHelper.instance.insertJsonData(json);
+          } else {
+            errorInApiCall.value = true;
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          errorInApiCall.value = true;
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          errorInApiCall.value = true;
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {}
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isChannelLoading.value = false;
+
+      log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
+    }
+  }
+
+  // Method to reset the submission status if the date changes
+  Future<void> _checkAndResetSubmissionStatus() async {
+    String? storedDate = AppSharedPreference.getLastSubmissionDate;
+
+    if (storedDate != null) {
+      DateTime savedDate = DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
+
+      // Check if the saved date is not today
+      if (!_isSameDay(DateTime.now(), savedDate)) {
+        hasSubmittedData.value = false;
+        AppSharedPreference.clearLastSubmissionDate(); // Clear the stored date
+      }
+    }
+  }
+
+  // Helper to compare if two dates are on the same calendar day
+  bool _isSameDay(DateTime date1, DateTime date2) {
+    return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
+  }
+
   @override
   void onInit() {
     // TODO: implement onInit
     super.onInit();
     getExternalPath();
+    getRole();
+    _checkAndResetSubmissionStatus(); // Check and reset submission status at startup
   }
 }
