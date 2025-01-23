@@ -225,11 +225,11 @@ class ExecutionsController extends GetxController {
 
           } else {
             galleryHasMoreData.value = false;
-            AppSnackBar.showSnackBar(
-              title: 'No data found',
-              backgroundColor: AppColors.red,
-              message: 'There are no data for this post.',
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'No data found',
+            //   backgroundColor: AppColors.red,
+            //   message: 'There are no data for this post.',
+            // );
           }
         } else {
           AppSnackBar.showSnackBar(

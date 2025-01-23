@@ -118,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen>
                           AppSnackBar.showSnackBar(
                             title: 'Error',
                             backgroundColor: AppColors.red,
-                            message: 'You dont have access',
+                            message: "You don't have an access",
                           );
                           return;
                         }
@@ -364,7 +364,7 @@ class _HomeScreenState extends State<HomeScreen>
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
                                       backgroundColor: AppColors.red,
-                                      message: 'You dont have access',
+                                      message:"You don't have an access",
                                     );
                                     return;
                                   }

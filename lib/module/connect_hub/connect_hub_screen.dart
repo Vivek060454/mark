@@ -75,7 +75,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
                   AppSnackBar.showSnackBar(
                     title: 'Error',
                     backgroundColor: AppColors.red,
-                    message: 'You dont have access',
+                    message: "You don't have an access",
                   );
                   return;
                 }

@@ -92,7 +92,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   AppSnackBar.showSnackBar(
                     title: 'Error',
                     backgroundColor: AppColors.red,
-                    message: 'You dont have access',
+                    message: "You don't have an access",
                   );
                   return;
                 }
