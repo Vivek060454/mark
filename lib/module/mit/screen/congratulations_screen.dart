@@ -40,7 +40,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
     await Future.delayed(
       const Duration(seconds: 2),
     );
-    // Get.offAllNamed(Routes.bottomNavigationScreen);
+    Get.offAllNamed(Routes.bottomNavigationScreen);
   }
 
   @override
