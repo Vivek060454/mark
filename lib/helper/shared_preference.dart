@@ -7,6 +7,7 @@ class AppSharedPreference {
   static const String _userId = 'user_id';
   static const String _userName = 'user_name';
   static const String _countryId = 'country_id';
+  static const String _phoneCode = 'phone_code';
   static const String _roleId = 'role_id';
   static const String _lastSubmissionDate = 'lastSubmissionDate';
   static const String _mobileNo = 'mobile_no';
@@ -66,6 +67,12 @@ class AppSharedPreference {
   static Future<void> setCountryId(String countryId) async => await _getStorage.write(_countryId, countryId);
 
   static String? get getCountryId => _getStorage.read(_countryId);
+
+  /// phone code
+  static Future<void> setPhoneCode(String phoneCode) async => await _getStorage.write(_phoneCode, phoneCode);
+
+  static String? get getPhoneCode => _getStorage.read(_phoneCode);
+
 
   /// mobile number
   static Future<void> setMobileNumber(String number) async => await _getStorage.write(_mobileNo, number);

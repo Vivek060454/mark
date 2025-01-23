@@ -17,6 +17,7 @@ import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
+import '../../../helper/snackbar_helper.dart';
 import '../../../widgets/icon_widget.dart';
 import '../../home/widget/crate_post_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
@@ -77,16 +78,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: AppBar(
             key: appBarKey,
             elevation: 0,
-            actions: [MenuOption()],
+            actions: const [MenuOption()],
             backgroundColor: AppColors.white,
             leadingWidth: MediaQuery.of(context).size.width * 0.15,
-            title: Center(
+            title: const Center(
               child: HomeScoreCardDetail(
                 animatedContainer: true,
               ),
             ),
             leading: MyRippleEffectWidget(
               onTap: () {
+                if(  AppSharedPreference.getRoleId==2){
+                  AppSnackBar.showSnackBar(
+                    title: 'Error',
+                    backgroundColor: AppColors.red,
+                    message: "You don't have an access",
+                  );
+                  return;
+                }
                 Get.toNamed(Routes.postGalleryScreen);
 
                 // _showCreatePostBottomSheet(context);
@@ -165,7 +174,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               width: 90.w,
                               child: Center(
                                 child: AppText(
-                                  text: AppSharedPreference.getMobileNumber ?? '',
+                                  text:"+${AppSharedPreference.getPhoneCode ?? ''} ${AppSharedPreference.getMobileNumber ?? ''}",
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14.dp,
                                   maxLines: 1,
@@ -212,7 +221,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(height: 8.dp),
                         menuOption(
-                          onTap: () {},
+                          onTap: () {
+                            profileController.policy.value =
+                            'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
+                            profileController.policyName.value = 'Disclaimer';
+
+                            Get.toNamed(Routes.privacyPolicyScreen);
+                          },
                           title: AppString.disclaimer,
                           imagePath: IconsAsset.user,
                         ),

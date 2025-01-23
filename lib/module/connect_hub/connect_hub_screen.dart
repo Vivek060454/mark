@@ -5,6 +5,8 @@ import 'package:get/get.dart';
 import 'package:mark_app/model/connect_hub_type_model.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
+import '../../helper/shared_preference.dart';
+import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
 import '../../utils/navigation/navigation.dart';
@@ -69,6 +71,14 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
             ),
             leading: MyRippleEffectWidget(
               onTap: () {
+                if(  AppSharedPreference.getRoleId==2){
+                  AppSnackBar.showSnackBar(
+                    title: 'Error',
+                    backgroundColor: AppColors.red,
+                    message: "You don't have an access",
+                  );
+                  return;
+                }
                 Get.toNamed(Routes.postGalleryScreen);
 
                 // _showCreatePostBottomSheet(context);

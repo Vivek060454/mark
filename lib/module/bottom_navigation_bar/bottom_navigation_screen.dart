@@ -13,9 +13,7 @@ import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
-import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_form_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
@@ -26,7 +24,6 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../helper/internet_helper_realtime_controller.dart';
 import '../home/controller/home_controller.dart';
-import '../mit/screen/mit_form_screen.dart';
 
 RxInt selectedTab = 0.obs;
 
@@ -90,7 +87,14 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0 ? const ClampingScrollPhysics() : const NeverScrollableScrollPhysics(),
+        physics: selectedTab.value == 0
+            ?
+        AppSharedPreference.getRoleId==2?
+        const NeverScrollableScrollPhysics():
+        const ClampingScrollPhysics()
+            : const
+
+        NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
@@ -143,7 +147,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                     alignment: Alignment.center,
                     children: [
                       Container(
-                        margin: EdgeInsets.only(bottom: 5),
+                        margin: const EdgeInsets.only(bottom: 5),
                         height: 70.dp,
                         padding: EdgeInsets.symmetric(horizontal: 10.dp),
                         decoration: BoxDecoration(
@@ -228,7 +232,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                             return Container(
                               height: 15.dp,
                               width: MediaQuery.of(context).size.width,
-                              decoration: BoxDecoration(color: AppColors.primaryColor1),
+                              decoration: const BoxDecoration(color: AppColors.primaryColor1),
                               child: Center(
                                 child: AppText(
                                   text: 'No connection',
@@ -239,13 +243,13 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                               ),
                             );
                           } else if (networkController.showBackOnline.value) {
-                            Future.delayed(Duration(seconds: 3), () {
+                            Future.delayed(const Duration(seconds: 3), () {
                               networkController.showBackOnline.value = false;
                             });
                             return Container(
                               height: 15.dp,
                               width: MediaQuery.of(context).size.width,
-                              decoration: BoxDecoration(color: Colors.green),
+                              decoration: const BoxDecoration(color: Colors.green),
                               child: Center(
                                 child: AppText(
                                   text: 'Back online',
@@ -256,7 +260,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                               ),
                             );
                           } else {
-                            return SizedBox.shrink(); // Hide the message
+                            return const SizedBox.shrink();
                           }
                         }),
                       )
