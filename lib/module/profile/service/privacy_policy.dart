@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
@@ -47,7 +48,7 @@ apiCall()async{
           backgroundColor: AppColors.white,
           elevation: 0,
           centerTitle: true,
-          title: AppText(text: profileController.policyName.value),
+          title: AppText(text: profileController.policyName.value,fontWeight: FontWeight.bold,fontSize: 16.dp,),
           leading: MyRippleEffectWidget(
             onTap: () {
               Get.back();
