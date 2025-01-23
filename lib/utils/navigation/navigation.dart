@@ -40,9 +40,6 @@ mixin Routes {
   static const String postGalleryScreen = '/postGalleryScreen';
   static const String privacyPolicyScreen = '/privacyPolicyScreen';
 
-
-
-
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
       name: splash,
@@ -96,7 +93,9 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: createOrderScreen,
-      page: () => const CreateOrderScreen(),
+      page: () => const CreateOrderScreen(
+        isEdit: false,
+      ),
       transition: Transition.downToUp,
     ),
     GetPage<dynamic>(
@@ -111,17 +110,21 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: mitTaskFormScreen,
-      page: () => const TaskFormScreen(),
+      page: () => TaskFormScreen(
+        isEdit: false,
+      ),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: createPostBottomSheet,
-      page: () =>  const CreatePostBottomSheet(),
+      page: () => CreatePostBottomSheet(),
+      // page: () =>  const CreatePostBottomSheet(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: postGalleryScreen,
-      page: () =>  const PostGalleryScreen(),
+      page: () => PostGalleryScreen(),
+      // page: () =>  const PostGalleryScreen(),
       transition: defaultTransition,
     ),
 
@@ -130,8 +133,5 @@ mixin Routes {
       page: () =>  const PrivacyPolicy(),
       transition: defaultTransition,
     ),
-
-
-
   ];
 }

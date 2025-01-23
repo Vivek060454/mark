@@ -142,7 +142,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                               itemBuilder: (context, index) {
                                 final member = teamMembers[index];
                                 return _TeammateTile(
-                                  name: member.name ?? "Unknown",
+                                  name: member.name ?? "",
                                   imageUrl: member.profileImage ?? "",
                                 );
                               },

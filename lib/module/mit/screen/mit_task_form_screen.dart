@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -12,14 +14,18 @@ import 'package:mark_app/utils/launc_url.dart';
 import 'package:mark_app/widgets/app_text.dart';
 
 import '../../../model/channel_data_model.dart';
+import '../../../utils/random_color.dart';
 import '../../../utils/strings_utils.dart';
 import '../../../widgets/full_screen_image_view.dart';
 import '../../../widgets/network_cache_image_widget.dart';
 import '../../../widgets/ripple_effect_widget.dart';
 import '../../camera_module/screen/face_detect_camera_screen.dart';
+import 'create_order_screen.dart';
 
 class TaskFormScreen extends StatefulWidget {
-  const TaskFormScreen({super.key});
+  final bool isEdit;
+
+  const TaskFormScreen({super.key, required this.isEdit});
 
   @override
   TaskFormScreenState createState() => TaskFormScreenState();
@@ -30,12 +36,42 @@ class TaskFormScreenState extends State<TaskFormScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   mitController.clearCons();
-    //   mitController.fetchOutlets();
-    // });
+
+    if (widget.isEdit) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mitController.editChannelDataModel.value.data != null) {
+          final data = mitController.editChannelDataModel.value.orders!;
+          mitController.outletNameCon.text = data.outletName ?? '';
+          mitController.selectChannel.value = data.channelName ?? '';
+          mitController.selectChannelId.value = data.channelId.toString() ?? '';
+          mitController.channelIndex.value = mitController
+                  .channelDataModel.value.data
+                  ?.indexWhere((channel) => channel.id == data.channelId) ??
+              -1;
+          mitController.answerList.value = data.ordertask
+                  ?.map((milestone) =>
+                      RxString(milestone.optionId.toString() ?? ''))
+                  .toList() ??
+              [];
+          mitController.argDataList.value = data
+                  .ordertask?.first.ordertaskimages
+                  ?.map((milestone) {
+                    log('ordertaskimages image:: ${milestone.image}');
+                    return RxList<String>([milestone.image.toString() ?? '']);
+                  })
+                  .toList() ??
+              [];
+          mitController
+              .channelDataModel
+              .value
+              .data?[mitController.channelIndex.value]
+              .milestones
+              ?.length = data.ordertask?.length ?? 0;
+        }
+        setState(() {});
+      });
+    }
   }
 
   @override
@@ -73,9 +109,9 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               count: 1,
               child: CircleAvatar(
                 backgroundColor: AppColors.orangeColor.withOpacity(0.5),
-                child: const Icon(Icons.person),
                 // Replace with actual image asset
                 radius: 20,
+                child: const Icon(Icons.person),
               ),
             ),
           ],
@@ -100,7 +136,14 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 const SizedBox(width: 8),
                 MyRippleEffectWidget(
                   onTap: () {
-                    Get.back();
+
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: AppColors.lightShadeGreyColor,
+                        builder: (context) =>  CreateOrderScreen(isEdit: widget.isEdit,),
+                      );
+
                   },
                   child: Image.asset(
                     'assets/icons/edit.png',
@@ -128,25 +171,42 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                   color: AppColors.blackTextColor,
                 ),
                 Text(
-                  "total ${mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0} tasks",
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600, color: AppColors.redColor),
+                  "total ${mitController.channelDataModel.value.data?.first.milestones?.length ?? 0} tasks",
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.redColor,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            if (mitController.selectChannelId.value.isNotEmpty && mitController.channelIndex.value != -1)
+            if (mitController.selectChannelId.value.isNotEmpty &&
+                mitController.channelIndex.value != -1)
               Expanded(
                 child: ListView.builder(
-                  itemCount:
-                      mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??
-                          0,
+                  itemCount: mitController
+                          .channelDataModel
+                          .value
+                          .data?[mitController.channelIndex.value]
+                          .milestones
+                          ?.length ??
+                      0,
                   itemBuilder: (context, index) {
-                    var data =
-                        mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                    var data = mitController
+                        .channelDataModel
+                        .value
+                        .data?[mitController.channelIndex.value]
+                        .milestones?[index];
                     return Card(
                       margin: const EdgeInsets.symmetric(vertical: 8),
-                      color: _getRandomColorForIndex(index),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      color: getRandomColorForIndex(index, [
+                        AppColors.orangeColorLight,
+                        AppColors.orangeColorDark,
+                        AppColors.tealColor,
+                      ]),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                       child: IntrinsicHeight(
                         // Add this to ensure proper height constraints
                         child: Row(
@@ -169,9 +229,12 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                     ),
                                     const SizedBox(height: 8),
                                     GestureDetector(
-                                      onTap: () async => await launchURL(data?.link ?? ''),
+                                      onTap: () async =>
+                                          await launchURL(data?.link ?? ''),
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start, // Ensure text is aligned properly
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        // Ensure text is aligned properly
                                         children: [
                                           AppText(
                                             text: '${data?.title} ',
@@ -180,7 +243,8 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                             color: AppColors.white,
                                             // Title text color
                                             fontWeight: FontWeight.w600,
-                                            softWrap: true, // Allow text to wrap
+                                            softWrap:
+                                                true, // Allow text to wrap
                                           ),
                                           const AppText(
                                             text: 'link',
@@ -189,7 +253,8 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                             color: Colors.blue,
                                             // Link text color
                                             fontWeight: FontWeight.w600,
-                                            decoration: TextDecoration.underline, // Underline the link
+                                            decoration: TextDecoration
+                                                .underline, // Underline the link
                                           ),
                                         ],
                                       ),
@@ -200,15 +265,29 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                         data?.milestoneoptions?.length ?? 0,
                                         (optionIndex) {
                                           return selectOptionRadio(
-                                            title: data?.milestoneoptions?[optionIndex].option ?? '-',
+                                            title: data
+                                                    ?.milestoneoptions?[
+                                                        optionIndex]
+                                                    .option ??
+                                                '-',
                                             onTap: () {
-                                              mitController.answerList[index].value =
-                                                  (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
+                                              mitController.answerList[index]
+                                                  .value = (data
+                                                          ?.milestoneoptions?[
+                                                              optionIndex]
+                                                          .id ??
+                                                      0)
+                                                  .toString();
                                               Get.forceAppUpdate();
                                             },
                                             isSelected: RxBool(
-                                              mitController.answerList[index].value ==
-                                                  data?.milestoneoptions?[optionIndex].id.toString(),
+                                              mitController.answerList[index]
+                                                      .value ==
+                                                  data
+                                                      ?.milestoneoptions?[
+                                                          optionIndex]
+                                                      .id
+                                                      .toString(),
                                             ),
                                           );
                                         },
@@ -239,10 +318,13 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                 Get.forceAppUpdate();
                               },
                               noFileChosenOnTap: () {
-                                if (mitController.argDataList[index].isNotEmpty) {
+                                if (mitController
+                                    .argDataList[index].isNotEmpty) {
                                   Get.dialog(
                                     FullScreenImageViewer(
-                                      imageUrl: mitController.argDataList[index][0] ?? '',
+                                      imageUrl: mitController.argDataList[index]
+                                              [0] ??
+                                          '',
                                     ),
                                   );
                                 }
@@ -267,10 +349,12 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                         );
                       } else if (
                           // Check if value contains only alphanumeric characters and spaces
-                          !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
+                          !RegExp(r'^[a-zA-Z0-9\s]+$')
+                              .hasMatch(mitController.outletNameCon.text)) {
                         AppSnackBar.showSnackBar(
                           title: 'Error',
-                          message: 'Only letters, numbers, and spaces are allowed',
+                          message:
+                              'Only letters, numbers, and spaces are allowed',
                         );
                       } else if (mitController.selectChannel.value.isEmpty ||
                           mitController.selectChannelId.value.isEmpty) {
@@ -279,8 +363,10 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                           message: 'Please select channel',
                         );
                       } else {
-                        bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
-                        bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
+                        bool answerListValidation = mitController.answerList
+                            .any((item) => item.isNotEmpty);
+                        bool imageListValidation = mitController.argDataList
+                            .any((item) => item.isNotEmpty);
                         bool mismatchedAnswerImage = false;
 
                         int maxLength = mitController.answerList.length;
@@ -290,12 +376,15 @@ class TaskFormScreenState extends State<TaskFormScreen> {
 
                         for (int i = 0; i < maxLength; i++) {
                           bool hasAnswer =
-                              i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                              i < mitController.answerList.length &&
+                                  mitController.answerList[i].isNotEmpty;
                           bool hasImage =
-                              i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                              i < mitController.argDataList.length &&
+                                  mitController.argDataList[i].isNotEmpty;
 
                           // If there is an answer without an image or vice versa
-                          if ((hasAnswer && !hasImage) || (!hasAnswer && hasImage)) {
+                          if ((hasAnswer && !hasImage) ||
+                              (!hasAnswer && hasImage)) {
                             mismatchedAnswerImage = true;
                             break;
                           }
@@ -318,11 +407,12 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                         } else if (mismatchedAnswerImage) {
                           AppSnackBar.showSnackBar(
                             title: 'Error',
-                            message: 'You must click an image for the task you answered',
+                            message:
+                                'You must click an image for the task you answered',
                           );
                         } else {
                           mitController.imageSelected.value = '';
-                          selectCoverImage();
+                          selectCoverImage(widget.isEdit);
                         }
                       }
                     },
@@ -332,7 +422,9 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               ),
               child: Obx(
                 () => AppText(
-                  text: mitController.isSubmitLoading.value ? 'Loading...' : "Mark as complete",
+                  text: mitController.isSubmitLoading.value
+                      ? 'Loading...'
+                      : "Mark as complete",
                   color: Colors.white,
                   fontSize: 18,
                 ),
@@ -456,7 +548,8 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                               width: double.infinity,
                               height: double.infinity,
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 5.0, vertical: 5),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -494,7 +587,8 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.black.withOpacity(0.5), // Background for contrast
+                    color: Colors.black
+                        .withOpacity(0.5), // Background for contrast
                   ),
                   padding: const EdgeInsets.all(4),
                   child: const Icon(
@@ -513,9 +607,11 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 child: MyRippleEffectWidget(
                   onTap: takeAPhotoOnTap,
                   child: Container(
-                    decoration: BoxDecoration(color: AppColors.blackTF.withOpacity(0.5)),
+                    decoration: BoxDecoration(
+                        color: AppColors.blackTF.withOpacity(0.5)),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5.0, vertical: 5),
                       child: AppText(
                         text: AppString.takeAPhoto,
                         color: AppColors.white,
@@ -550,7 +646,9 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 height: 12,
                 width: 12,
                 decoration: BoxDecoration(
-                  color: isSelected.value ? AppColors.white.withOpacity(0.7) : AppColors.transparent,
+                  color: isSelected.value
+                      ? AppColors.white.withOpacity(0.7)
+                      : AppColors.transparent,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: AppColors.white,
@@ -573,24 +671,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
   }
 }
 
-Color _getRandomColorForIndex(int index) {
-  // List of predefined colors
-  final List<Color> colors = [
-    AppColors.orangeColorLight,
-    AppColors.orangeColorDark,
-    AppColors.tealColor,
-  ];
-
-  // Fallback color if the list is empty
-  if (colors.isEmpty) {
-    return AppColors.grey; // Default fallback color
-  }
-
-  // Handle negative indices and ensure within bounds
-  final adjustedIndex = (index % colors.length + colors.length) % colors.length;
-
-  return colors[adjustedIndex];
-}
 //
 // class Task {
 //   final int id;

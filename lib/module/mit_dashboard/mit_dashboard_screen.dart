@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_appBar.dart';
 
 class MitDashboardScreen extends StatefulWidget {
@@ -15,7 +16,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
       appBar: CustomAppBar(
         title: "Mit Dashboard Screen",
       ),
-      body: Center(child: Text("WELCOME MIT DASHBOARD SCREEN")),
+      body: Center(child: AppText(text: "Coming Soon")),
     );
   }
 }
