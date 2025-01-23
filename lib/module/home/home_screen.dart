@@ -15,7 +15,6 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
-import 'package:share_plus/share_plus.dart';
 import '../../helper/shared_preference.dart';
 import '../../model/home_banner_model.dart';
 import '../../model/ou_model.dart';
@@ -66,7 +65,8 @@ class _HomeScreenState extends State<HomeScreen>
       if (_scrollController.position.pixels <=
           _scrollController.position.minScrollExtent) {
         setState(() {
-          homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.38;
+          homeController.currentHeight.value =
+              MediaQuery.of(context).size.height * 0.38;
         });
       }
     });
@@ -75,14 +75,10 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   apiCall() async {
-
-
-
     await homeController.getPostController(page: 1);
     await homeController.getHomeBannerController();
     await homeController.getOuApi();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -96,103 +92,113 @@ class _HomeScreenState extends State<HomeScreen>
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: AppBar(
-            elevation: 0,
-            actions: const [MenuOption()],
-            backgroundColor: AppColors.white,
-            leadingWidth: homeController.currentHeight.value ==
-                    MediaQuery.of(context).size.height * 0.88
-                ? MediaQuery.of(context).size.width * 0.15
-                : MediaQuery.of(context).size.width * 0.31,
-            title: homeController.currentHeight.value ==
-                    MediaQuery.of(context).size.height * 0.88
-                ? const Center(
-                    child: HomeScoreCardDetail(
-                    animatedContainer: true,
-                  ))
-                : Container(),
-            leading: homeController.currentHeight.value ==
-                    MediaQuery.of(context).size.height * 0.88
-                ? MyRippleEffectWidget(
-                    onTap: () {
-                      Get.toNamed(Routes.postGalleryScreen);
-                      // _showCreatePostBottomSheet(context);
-                    },
-                    child: IconWidget(
-                      padding: const EdgeInsets.all(4),
-                      image: IconsAsset.editCircle,
-                      height: 24.dp,
-                      width: 24.dp,
-                    ),
-                  )
-                : (AppSharedPreference.getOuShortName == null ||
-                        AppSharedPreference.getOuShortName == "")
-                    ? Container()
-                    :
-
-            Obx(() => homeController.isOuLoading.value?const SizedBox():Container(
-              width: MediaQuery.of(context).size.width * 0.31,
-              margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.markColor),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<OuList>(
-                  isExpanded: true,
-                  value: homeController.selectedOu.value.isNotEmpty
-                      ? homeController.ouModel.value.data?.firstWhere(
-                        (ou) => ou.acronyms == homeController.selectedOu.value,
-                    orElse: () => OuList(),
-                  )
-                      : null,
-                  hint:  AppText(
-                    text:AppSharedPreference.getOuShortName??'',
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12.dp,
-                    color: AppColors.black,
-                  ),
-                  icon: const Icon(Icons.arrow_drop_down),
-                  onChanged: (OuList? newValue) {
-                    homeController.selectedOu.value = newValue?.acronyms ?? "";
-                    if (newValue != null) {
-                      homeController.getScoreCardController(newValue.id??0);
-                      // homeController.getOuApi(); // Call the API with the selected OU if necessary
-                    }
-                  },
-                  items: homeController.ouModel.value.data?.map<DropdownMenuItem<OuList>>((OuList ou) {
-                    return DropdownMenuItem<OuList>(
-
-                      value: ou,
-                      child: Row(
-                        children: [
-                          Center(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(130.dp),
-                              child: squareNetworkCacheImgWidget(
-                                imageUrl:  ou.image ?? '',
-                                height: 16.dp,
-                                width: 16.dp,
-                              ),
-                            ),
-                          ),
-                          SizedBox(width: 4.dp),
-                          AppText(
-                            text: ou.acronyms ?? '',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12.dp,
-                            color: AppColors.black,
-                          ),
-                        ],
+              elevation: 0,
+              actions: const [MenuOption()],
+              backgroundColor: AppColors.white,
+              leadingWidth: homeController.currentHeight.value ==
+                      MediaQuery.of(context).size.height * 0.88
+                  ? MediaQuery.of(context).size.width * 0.15
+                  : MediaQuery.of(context).size.width * 0.31,
+              title: homeController.currentHeight.value ==
+                      MediaQuery.of(context).size.height * 0.88
+                  ? const Center(
+                      child: HomeScoreCardDetail(
+                      animatedContainer: true,
+                    ))
+                  : Container(),
+              leading: homeController.currentHeight.value ==
+                      MediaQuery.of(context).size.height * 0.88
+                  ? MyRippleEffectWidget(
+                      onTap: () {
+                        Get.toNamed(Routes.postGalleryScreen);
+                        // _showCreatePostBottomSheet(context);
+                      },
+                      child: IconWidget(
+                        padding: const EdgeInsets.all(4),
+                        image: IconsAsset.editCircle,
+                        height: 24.dp,
+                        width: 24.dp,
                       ),
-                    );
-                  }).toList() ??
-                      [], // Provide an empty list if data is null
-                ),
-              ),
-            ))
-
-          ),
+                    )
+                  : (AppSharedPreference.getOuShortName == null ||
+                          AppSharedPreference.getOuShortName == "")
+                      ? Container()
+                      : Obx(() => homeController.isOuLoading.value
+                          ? const SizedBox()
+                          : Container(
+                              width: MediaQuery.of(context).size.width * 0.31,
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 2, vertical: 4),
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.markColor),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: DropdownButtonHideUnderline(
+                                child: DropdownButton<OuList>(
+                                  isExpanded: true,
+                                  value: homeController
+                                          .selectedOu.value.isNotEmpty
+                                      ? homeController.ouModel.value.data
+                                          ?.firstWhere(
+                                          (ou) =>
+                                              ou.acronyms ==
+                                              homeController.selectedOu.value,
+                                          orElse: () => OuList(),
+                                        )
+                                      : null,
+                                  hint: AppText(
+                                    text: AppSharedPreference.getOuShortName ??
+                                        '',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12.dp,
+                                    color: AppColors.black,
+                                  ),
+                                  icon: const Icon(Icons.arrow_drop_down),
+                                  onChanged: (OuList? newValue) {
+                                    homeController.selectedOu.value =
+                                        newValue?.acronyms ?? "";
+                                    if (newValue != null) {
+                                      homeController.getScoreCardController(
+                                          newValue.id ?? 0);
+                                      // homeController.getOuApi(); // Call the API with the selected OU if necessary
+                                    }
+                                  },
+                                  items: homeController.ouModel.value.data
+                                          ?.map<DropdownMenuItem<OuList>>(
+                                              (OuList ou) {
+                                        return DropdownMenuItem<OuList>(
+                                          value: ou,
+                                          child: Row(
+                                            children: [
+                                              Center(
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          130.dp),
+                                                  child:
+                                                      squareNetworkCacheImgWidget(
+                                                    imageUrl: ou.image ?? '',
+                                                    height: 16.dp,
+                                                    width: 16.dp,
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(width: 4.dp),
+                                              AppText(
+                                                text: ou.acronyms ?? '',
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 12.dp,
+                                                color: AppColors.black,
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      }).toList() ??
+                                      [], // Provide an empty list if data is null
+                                ),
+                              ),
+                            ))),
         ),
       ),
       body: Stack(
@@ -212,13 +218,8 @@ class _HomeScreenState extends State<HomeScreen>
             ),
           ),
           Positioned(
-            top: MediaQuery.of(context).size.height * 0.4,
-            child:
-            ScrollingContainerAnimation()
-
-
-
-          ),
+              top: MediaQuery.of(context).size.height * 0.4,
+              child: ScrollingContainerAnimation()),
           Positioned(
               top: 0,
               left: 0,
@@ -448,10 +449,11 @@ class _HomeScreenState extends State<HomeScreen>
                                               onShares: (postId) {
                                                 homeController
                                                     .sharePostController(
-                                                    postId: postId);
-                                                downloadAndShareImage(post.media?[0] ?? '', post.caption ?? '', post.postUrl ?? '');
-
-
+                                                        postId: postId);
+                                                downloadAndShareImage(
+                                                    post.media?[0] ?? '',
+                                                    post.caption ?? '',
+                                                    post.postUrl ?? '');
                                               },
                                               onLikesList: (postId) {
                                                 homeController
@@ -469,8 +471,6 @@ class _HomeScreenState extends State<HomeScreen>
               ),
             ),
           ),
-
-
         ],
       ),
     );

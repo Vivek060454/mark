@@ -1108,13 +1108,12 @@ class HomeController extends GetxController {
     update();
   }
 
-  void removeMedia(int index, File selectedFile) {
-    if (selectedMediaIndices.contains(index)) {
-      selectedMediaIndices.remove(index);
+  void removeMedia(int galleryIndex, File selectedFile) {
+    if (selectedMediaIndices.contains(galleryIndex)) {
+      selectedMediaIndices.remove(galleryIndex);
     }
-
     mediaFiles.removeWhere((file) => file.path == selectedFile.path);
-    update(); // Notify UI to refresh
+    update();
   }
 
   Future<void> fetchGalleryMedia() async {
@@ -1139,9 +1138,11 @@ class HomeController extends GetxController {
 
   void handleGallerySelection(int index, File selectedFile) {
     if (selectedMediaIndices.contains(index)) {
+      // Remove media based on gallery index
       selectedMediaIndices.remove(index);
       mediaFiles.removeWhere((file) => file.path == selectedFile.path);
     } else {
+      // Add media to selected list
       selectedMediaIndices.add(index);
       mediaFiles.add(XFile(selectedFile.path));
     }

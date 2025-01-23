@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -79,11 +80,10 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       itemCount: homeController.mediaFiles.length,
-                      itemBuilder: (context, index) {
-                        final mediaFile = homeController.mediaFiles[index];
+                      itemBuilder: (context, listViewIndex) {
+                        final mediaFile = homeController.mediaFiles[listViewIndex];
                         final filePath = mediaFile.path;
-                        final fileExtension =
-                            filePath.split('.').last.toLowerCase();
+                        final fileExtension = filePath.split('.').last.toLowerCase();
 
                         return Stack(
                           children: [
@@ -108,34 +108,34 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                                 height: 100.dp,
                                 color: Colors.grey,
                                 child: const Center(
-                                  child: Icon(Icons.video_library,
-                                      color: Colors.white),
+                                  child: Icon(Icons.video_library, color: Colors.white),
                                 ),
                               )
                             else if (fileExtension == 'mp3' ||
-                                fileExtension == 'wav' ||
-                                fileExtension == 'aac')
-                              Container(
-                                width: 100.dp,
-                                height: 100.dp,
-                                color: Colors.grey,
-                                child: const Center(
-                                  child:
-                                      Icon(Icons.headset, color: Colors.white),
-                                ),
-                              )
-                            else
-                              Container(),
-                            // For other unknown file types
+                                  fileExtension == 'wav' ||
+                                  fileExtension == 'aac')
+                                Container(
+                                  width: 100.dp,
+                                  height: 100.dp,
+                                  color: Colors.grey,
+                                  child: const Center(
+                                    child: Icon(Icons.headset, color: Colors.white),
+                                  ),
+                                )
+                              else
+                                Container(),
+                            // Remove icon
                             Positioned(
                               top: 4,
                               right: 4,
                               child: InkWell(
                                 onTap: () {
-                                  final selectedFile = File(
-                                      homeController.mediaFiles[index].path);
-                                  homeController.removeMedia(
-                                      index, selectedFile);
+                                  final selectedFile = File(homeController.mediaFiles[listViewIndex].path);
+
+                                  final galleryIndex = homeController.selectedMediaIndices.toList()[listViewIndex];
+
+                                  homeController.removeMedia(galleryIndex, selectedFile); // Remove based on gallery index
+                                  log('Removed media at index: $galleryIndex');
                                 },
                                 child: const Icon(
                                   Icons.close,
@@ -148,6 +148,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                       },
                     ),
                   ),
+
 
                 //  AppText(text:
                 //   'Create Post',

@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -64,11 +65,25 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                         fontWeight: FontWeight.w400),
                     MyRippleEffectWidget(
                       onTap: () {
-                        if (controller.selectedMediaIndices.isNotEmpty) {
-                          Get.toNamed(Routes.createPostBottomSheet);
-                        } else {
-                          // Handle no selection case
-                        }
+                        Get.toNamed(Routes.createPostBottomSheet);
+                        // if (controller.selectedMediaIndices.isNotEmpty) {
+                        //   // Show loading effect during compression
+                        //   controller.isCompressing.value = true;
+                        //
+                        //   // Start compression
+                        //   controller.compressMedia().then((_) {
+                        //     // Compression done, navigate to the next screen
+                        //     controller.isCompressing.value = false;
+                        //     Get.toNamed(Routes.createPostBottomSheet);
+                        //   }).catchError((error) {
+                        //     // Handle any errors that occurred during compression
+                        //     controller.isCompressing.value = false;
+                        //     Get.snackbar('Error', 'Something went wrong during compression.');
+                        //   });
+                        // } else {
+                        //   // Handle case where no media is selected
+                        //   Get.snackbar("No Selection", "Please select media to continue.");
+                        // }
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -146,6 +161,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                   GestureDetector(
                                       onTap: () {
                                         controller.handleGallerySelection(index, snapshot.data!);
+                                        log('ihg///////////$index');
                                       },
                                       child: Container(
                                           color: AppColors.black,
