@@ -16,12 +16,14 @@ import 'package:mark_app/model/post_like_list_model.dart' as likeData;
 import 'package:mark_app/model/post_list_model.dart' as postData;
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:photo_manager/photo_manager.dart';
+import 'package:video_compress/video_compress.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
 import '../../../model/ou_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
+import '../../mit/controller/mit_controller.dart';
 import '../service/home_service.dart';
 
 enum MediaSource { Image, Video }
@@ -64,9 +66,11 @@ class HomeController extends GetxController {
   final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
 
   RxDouble currentHeight = 0.0.obs;
-
+final
   TextEditingController commentText = TextEditingController();
   TextEditingController caption = TextEditingController();
+  final MitController mitController = Get.find();
+
 
   var isLoadingPost = false.obs;
   RxList<XFile> mediaFiles = <XFile>[].obs;
@@ -1179,17 +1183,48 @@ class HomeController extends GetxController {
     final XFile? pickedFile =
         await picker.pickImage(source: ImageSource.camera);
     if (pickedFile != null) {
-      mediaFiles.add(XFile(pickedFile.path));
+      // mediaFiles.add(XFile(pickedFile.path));
+      File? compressed1File = await mitController.testCompressAndGetFile(
+          File(pickedFile.path),
+          '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${pickedFile.path.split('.').last}');
+
+      // Navigator.pop(context);
+
+   mediaFiles
+          .add(XFile(compressed1File?.path ?? ''));
+
       Get.toNamed(Routes.createPostBottomSheet);
     }
   }
 
   Future<void> pickVideoFromCamera() async {
-    final XFile? pickedFile =
-        await picker.pickVideo(source: ImageSource.camera);
+    final XFile? pickedFile = await picker.pickVideo(source: ImageSource.camera);
+
     if (pickedFile != null) {
-      mediaFiles.add(XFile(pickedFile.path));
-      Get.toNamed(Routes.createPostBottomSheet);
+
+      try {
+        final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
+          pickedFile.path,
+          quality: VideoQuality.MediumQuality, // Adjust quality as needed
+          deleteOrigin: false, // Keep original file
+        );
+
+        if (compressedVideo != null && compressedVideo.file != null) {
+          mediaFiles.add(XFile(compressedVideo.file!.path));
+          log("Video compression successful: ${compressedVideo.file!.path}");
+        } else {
+          log("Video compression failed");
+        }
+      } catch (e) {
+        log("Video compression error: $e");
+        AppSnackBar.showSnackBar(
+          title: "Error",
+          message: "Failed to compress video.",
+          backgroundColor: AppColors.red,
+        );
+      } finally {
+        Get.toNamed(Routes.createPostBottomSheet);
+      }
     }
   }
 

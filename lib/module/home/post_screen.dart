@@ -65,7 +65,12 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                         fontWeight: FontWeight.w400),
                     MyRippleEffectWidget(
                       onTap: () {
-                        Get.toNamed(Routes.createPostBottomSheet);
+                        if(controller.selectedMediaIndices.isNotEmpty){
+                          Get.toNamed(Routes.createPostBottomSheet);
+                        }
+                       else{
+                         return;
+                        }
                         // if (controller.selectedMediaIndices.isNotEmpty) {
                         //   // Show loading effect during compression
                         //   controller.isCompressing.value = true;

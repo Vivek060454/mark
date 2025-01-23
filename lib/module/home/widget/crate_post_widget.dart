@@ -6,6 +6,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/dot_wave.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../utils/assets.dart';
@@ -235,13 +236,14 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                     onTap: homeController.isLoadingPost.value
                         ? null
                         : () {
-                            if (homeController
-                                .selectedMediaIndices.isNotEmpty) {
-                              homeController.postContentController();
-                            } else {
-
-
-                            }
+                      homeController.postContentController();
+                            // if (homeController
+                            //     .selectedMediaIndices.isNotEmpty) {
+                            //   homeController.postContentController();
+                            // } else {
+                            //
+                            //
+                            // }
                           },
                     child: Container(
                       padding:
@@ -249,7 +251,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                       decoration: BoxDecoration(
                           color: AppColors.primaryColor1,
                           borderRadius: BorderRadius.circular(8)),
-                      child: AppText(
+                      child:  homeController.isLoadingPost.value?WaveDots(color: AppColors.white,):AppText(
                         text: 'Share',
                         color: AppColors.white,
                       ),

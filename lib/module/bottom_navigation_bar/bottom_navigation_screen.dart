@@ -95,8 +95,13 @@ final NetworkController networkController=Get.put(NetworkController());
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
         physics: selectedTab.value == 0
-            ? const ClampingScrollPhysics()
-            : const NeverScrollableScrollPhysics(),
+            ?
+        AppSharedPreference.getRoleId==2?
+        const NeverScrollableScrollPhysics():
+        const ClampingScrollPhysics()
+            : const
+
+        NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
