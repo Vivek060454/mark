@@ -20,7 +20,7 @@ class PostLikeWidget extends StatefulWidget {
 }
 
 class _PostLikeWidgetState extends State<PostLikeWidget> {
-  final HomeController homeController = Get.put(HomeController());
+  final HomeController homeController = Get.find();
   final ScrollController _scrollController = ScrollController();
 
   @override

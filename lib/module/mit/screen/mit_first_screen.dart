@@ -96,112 +96,50 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
               elevation: 0,
               actions: const [MenuOption()],
               backgroundColor: AppColors.white,
-              leadingWidth: homeController.currentHeight.value ==
-                      MediaQuery.of(context).size.height * 0.88
-                  ? MediaQuery.of(context).size.width * 0.15
-                  : MediaQuery.of(context).size.width * 0.31,
-              title: homeController.currentHeight.value ==
-                      MediaQuery.of(context).size.height * 0.88
-                  ? const Center(
-                      child: HomeScoreCardDetail(
-                      animatedContainer: true,
-                    ))
-                  : Container(),
-              leading: homeController.currentHeight.value ==
-                      MediaQuery.of(context).size.height * 0.88
-                  ? MyRippleEffectWidget(
-                      onTap: () {
-                        Get.toNamed(Routes.postGalleryScreen);
-                        // _showCreatePostBottomSheet(context);
-                      },
-                      child: IconWidget(
-                        padding: const EdgeInsets.all(4),
-                        image: IconsAsset.editCircle,
-                        height: 24.dp,
-                        width: 24.dp,
-                      ),
-                    )
-                  : (AppSharedPreference.getOuShortName == null ||
-                          AppSharedPreference.getOuShortName == "")
-                      ? Container()
-                      : Obx(() => homeController.isOuLoading.value
-                          ? const SizedBox()
-                          : Container(
-                              width: MediaQuery.of(context).size.width * 0.31,
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 2, vertical: 4),
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                border: Border.all(color: AppColors.markColor),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: DropdownButtonHideUnderline(
-                                child: DropdownButton<OuList>(
-                                  isExpanded: true,
-                                  value: homeController
-                                          .selectedOu.value.isNotEmpty
-                                      ? homeController.ouModel.value.data
-                                          ?.firstWhere(
-                                          (ou) =>
-                                              ou.acronyms ==
-                                              homeController.selectedOu.value,
-                                          orElse: () => OuList(),
-                                        )
-                                      : null,
-                                  hint: AppText(
-                                    text: AppSharedPreference.getOuShortName ??
-                                        '',
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 12.dp,
-                                    color: AppColors.black,
-                                  ),
-                                  icon: const Icon(Icons.arrow_drop_down),
-                                  onChanged: (OuList? newValue) {
-                                    homeController.selectedOu.value =
-                                        newValue?.acronyms ?? "";
-                                    if (newValue != null) {
-                                      homeController.getScoreCardController(
-                                          newValue.id ?? 0);
-                                      // homeController.getOuApi(); // Call the API with the selected OU if necessary
-                                    }
-                                  },
-                                  items: homeController.ouModel.value.data
-                                          ?.map<DropdownMenuItem<OuList>>(
-                                              (OuList ou) {
-                                        return DropdownMenuItem<OuList>(
-                                          value: ou,
-                                          child: Row(
-                                            children: [
-                                              Center(
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          130.dp),
-                                                  child:
-                                                      squareNetworkCacheImgWidget(
-                                                    imageUrl: ou.image ?? '',
-                                                    height: 16.dp,
-                                                    width: 16.dp,
-                                                  ),
-                                                ),
-                                              ),
-                                              SizedBox(width: 4.dp),
-                                              AppText(
-                                                text: ou.acronyms ?? '',
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 12.dp,
-                                                color: AppColors.black,
-                                              ),
-                                            ],
-                                          ),
-                                        );
-                                      }).toList() ??
-                                      [], // Provide an empty list if data is null
-                                ),
-                              ),
-                            ))),
+
+leadingWidth: MediaQuery.of(context).size.width * 0.3,
+              leading: (AppSharedPreference.getOuShortName==null||AppSharedPreference.getOuShortName=="")?Container(): Container(
+            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+                border: Border.all(color: AppColors.markColor),
+                borderRadius: BorderRadius.circular(6)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(130.dp),
+                    child: Image.file(
+                      File(AppSharedPreference.getOfflineOuImage ?? ''),
+                      height: 19.dp,
+                      width: 19.dp,
+
+                      errorBuilder: (context, error, stackTrace) =>
+                          squareNetworkCacheImgWidget(
+                            imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                            height: 22.dp,
+                            width: 22.dp,
+                          ),
+                    ),
+                  ),
+                ),
+                // SizedBox(
+                //   width: 6.dp,
+                // ),
+                AppText(
+                  text: AppSharedPreference.getOuShortName??'',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12.dp,
+                  color: AppColors.black,
+                )
+              ],
+            ),
+          ),
+          )
         ),
-      ),
+        ),
+
 
       backgroundColor: Colors.white,
       body: Padding(
