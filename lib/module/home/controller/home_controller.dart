@@ -1138,16 +1138,19 @@ class HomeController extends GetxController {
 
   void handleGallerySelection(int index, File selectedFile) {
     if (selectedMediaIndices.contains(index)) {
-      // Remove media based on gallery index
+      // Remove from selected media if already selected
       selectedMediaIndices.remove(index);
       mediaFiles.removeWhere((file) => file.path == selectedFile.path);
+      log('Removed media at index: $index');
     } else {
-      // Add media to selected list
+      // Add to selected media if not selected
       selectedMediaIndices.add(index);
       mediaFiles.add(XFile(selectedFile.path));
+      log('Added media at index: $index');
     }
     update(); // Notify UI to refresh
   }
+
 
   Future<void> chooseMediaSource(BuildContext context) async {
     final mediaSource = await showDialog<MediaSource>(

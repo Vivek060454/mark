@@ -21,7 +21,7 @@ class CreatePostBottomSheet extends StatefulWidget {
 }
 
 class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
-  final HomeController homeController = Get.put(HomeController());
+  final HomeController homeController = Get.find();
 
   @override
   Widget build(BuildContext context) {

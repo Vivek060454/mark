@@ -16,6 +16,9 @@ import 'package:mark_app/module/profile/service/profile_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 
+import '../../../helper/sql_post_data_helper.dart';
+import '../../../model/privacy_model.dart';
+
 class ProfileController extends GetxController {
   final BottomNavController _bottomNavController = Get.find();
 
@@ -28,7 +31,7 @@ class ProfileController extends GetxController {
   RxBool isProfileLoading = false.obs;
   Rx<String> policy = ''.obs;
   Rx<String> policyName = ''.obs;
-
+  Rx<PrivacyModel> privacyModel = PrivacyModel().obs;
   Rx<ProfileModel> profileModel = ProfileModel().obs;
 
   Future<void> getUserProfileApi(
@@ -135,6 +138,7 @@ class ProfileController extends GetxController {
 
   /// log out
   RxBool isLogOutLoading = false.obs;
+  RxBool privacyLoading = false.obs;
 
   Future<void> logOutApi() async {
     try {
@@ -192,6 +196,76 @@ class ProfileController extends GetxController {
       log("logOutApi e:- $e st:- $st");
     } finally {
       isLogOutLoading.value = false;
+    }
+  }
+
+  Future<void> privacyApi() async {
+    try {
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        // If there's no internet, fetch from local database
+        String? storedPrivacyPolicy = await DatabaseHelperV2().getPrivacyPolicy();
+        if (storedPrivacyPolicy != null) {
+          // Parse and set the stored data
+          privacyModel.value = PrivacyModel.fromJson(json.decode(storedPrivacyPolicy));
+        } else {
+          // Handle case where there's no data saved in the database
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: 'No internet and no saved privacy policy.',
+            backgroundColor: AppColors.red,
+          );
+        }
+        privacyLoading.value = false;
+      }  else {
+        final response = await ProfileService.policyService();
+        if (response.statusCode == 200) {
+          if (response.statusCode == 200) {
+            final json = jsonDecode(utf8.decode(response.bodyBytes));
+            log("privacyApi json:--> $json");
+            if (json['status'] == 'success') {
+              privacyModel.value = PrivacyModel.fromJson(json);
+
+              await DatabaseHelperV2().clearPrivacyPolicy();
+              await DatabaseHelperV2().savePrivacyPolicy(jsonEncode(json));
+            } else {
+              AppSnackBar.showSnackBar(
+                title: 'Error',
+                backgroundColor: AppColors.red,
+                message: json["message"],
+              );
+            }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }}
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      privacyLoading.value = false;
+
+      log("privacyApi e:- $e st:- $st");
+    } finally {
+      privacyLoading.value = false;
     }
   }
 }

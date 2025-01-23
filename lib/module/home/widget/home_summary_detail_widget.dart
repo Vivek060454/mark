@@ -79,7 +79,7 @@ class DataHomeWidget extends StatefulWidget {
 }
 
 class _DataHomeWidgetState extends State<DataHomeWidget> {
-  final homeController = Get.put(HomeController());
+  final HomeController homeController = Get.find();
 
   @override
   void initState() {

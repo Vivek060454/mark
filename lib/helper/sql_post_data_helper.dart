@@ -43,6 +43,13 @@ class DatabaseHelperV2 {
             json TEXT
           )
         ''');
+
+        await db.execute(''' 
+          CREATE TABLE privacy_policy (
+            id INTEGER PRIMARY KEY,
+            json TEXT
+          )
+        ''');
       },
       version: 2, // Incremented the version to trigger a schema update
     );
@@ -125,4 +132,30 @@ class DatabaseHelperV2 {
     final db = await database;
     await db.delete('score_card');
   }
+
+  Future<void> savePrivacyPolicy(String json) async {
+    final db = await database;
+    await db.insert(
+      'privacy_policy',
+      {'json': json},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  // Get Privacy Policy from database
+  Future<String?> getPrivacyPolicy() async {
+    final db = await database;
+    final result = await db.query('privacy_policy', limit: 1);
+    if (result.isNotEmpty) {
+      return result.first['json'] as String?;
+    }
+    return null;
+  }
+
+  // Clear Privacy Policy table
+  Future<void> clearPrivacyPolicy() async {
+    final db = await database;
+    await db.delete('privacy_policy');
+  }
+
 }

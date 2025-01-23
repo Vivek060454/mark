@@ -1,7 +1,6 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
@@ -29,67 +28,56 @@ class PrivacyPolicyState extends State<PrivacyPolicy> {
   @override
   void initState() {
     super.initState();
-    _initializeWebView();
-  }
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
 
-  void _initializeWebView() async {
-    controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onProgress: (int progress) {
-            log("Loading progress: $progress%");
-          },
-          onPageStarted: (String url) {
-            log("Page started loading: $url");
-            setState(() {
-              loading = true;
-            });
-          },
-          onPageFinished: (url) async {
-            log("Page finished loading: $url");
-            setState(() {
-              loading = false;
-            });
-          },
-          onHttpError: (HttpResponseError error) {
-          },
-          onWebResourceError: (WebResourceError error) {
-            log('WebResourceError: ${error.description}');
-          },
-        ),
-      );
-
-    controller.loadRequest(Uri.parse(profileController.policy.value));
   }
+apiCall()async{
+  await profileController.privacyApi();
+}
 
 
 
   @override
+  @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: AppColors.white,
         appBar: AppBar(
           backgroundColor: AppColors.white,
           elevation: 0,
           centerTitle: true,
           title: AppText(text: profileController.policyName.value),
           leading: MyRippleEffectWidget(
-              onTap: (){
-                Get.back();
-              },
-              child: Icon(Icons.arrow_back_ios,color: AppColors.black,)),
+            onTap: () {
+              Get.back();
+            },
+            child: Icon(Icons.arrow_back_ios, color: AppColors.black),
+          ),
         ),
-        body: Stack(
-          children: [
-            WebViewWidget(
-              controller: controller,
-            ),
-            if (loading)
-              const CircularLoader()
-          ],
-        ),
+        body: Obx(() {
+          if (profileController.privacyLoading.value) {
+            return const CircularLoader();
+          }
+
+          String? contentToShow;
+          if (profileController.policyName.value == 'Privacy Policy') {
+            contentToShow = profileController.privacyModel.value.policyAndPrivacy;
+          } else {
+            contentToShow = profileController.privacyModel.value.termsAndConditions;
+          }
+
+          if (contentToShow == null || contentToShow.isEmpty) {
+            contentToShow = '';
+          }
+
+          return Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Html(data: contentToShow),
+          );
+        }),
       ),
     );
   }
+
 }

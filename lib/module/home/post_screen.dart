@@ -22,7 +22,7 @@ class PostGalleryScreen extends StatefulWidget {
 }
 
 class _PostGalleryScreenState extends State<PostGalleryScreen> {
-  final HomeController controller = Get.put(HomeController());
+  final HomeController controller = Get.find();
 
   @override
   void initState() {
@@ -155,15 +155,13 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                               final media =
                               controller.galleryMedia[index - 1];
 
-                              return Stack(
-                                alignment: Alignment.bottomRight,
-                                children: [
-                                  GestureDetector(
-                                      onTap: () {
-                                        controller.handleGallerySelection(index, snapshot.data!);
-                                        log('ihg///////////$index');
-                                      },
-                                      child: Container(
+                              return GestureDetector(
+                                  onTap: () {
+                                    controller.handleGallerySelection(index, snapshot.data!);
+                                  },
+                                  child: Stack(
+                                    children: [
+                                      Container(
                                           color: AppColors.black,
                                           child: Center(
                                             child:
@@ -221,25 +219,25 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                               fit: BoxFit
                                                   .cover,
                                             ),
-                                          ))),
-                                  Obx(()=>
-                                  controller
-                                      .selectedMediaIndices
-                                      .contains(index)?
-                                  Positioned.fill(
-                                    child: Center(
-                                      child: IconWidget(
-                                        image: IconsAsset.check,
-                                        padding: const EdgeInsets.all(13),
-                                        backgroundColor:
-                                        AppColors.white,
-                                        borderRadius: 110,
-                                      ),
-                                    ),
-                                  ):Container(),
-                                  )
-                                ],
-                              );
+                                          )),
+                                      Obx(()=>
+                                      controller
+                                          .selectedMediaIndices
+                                          .contains(index)?
+                                      Positioned.fill(
+                                        child: Center(
+                                          child: IconWidget(
+                                            image: IconsAsset.check,
+                                            padding: const EdgeInsets.all(13),
+                                            backgroundColor:
+                                            AppColors.white,
+                                            borderRadius: 110,
+                                          ),
+                                        ),
+                                      ):Container(),
+                                      )
+                                    ],
+                                  ));
                             }
                             return Container(
                               color: Colors.grey[300],
