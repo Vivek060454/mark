@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
@@ -23,7 +24,7 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
   final MitController mitController = Get.find();
   final BottomNavController bottomNavController = Get.find();
   bool loading = false;
-  final homeController = Get.find();
+  final HomeController homeController = Get.find();
 
   @override
   void initState() {
@@ -99,7 +100,7 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                                         Navigator.pop(context);
 
                                         homeController.mediaFiles
-                                            .add(compressed1File);
+                                            .add(XFile(compressed1File?.path ?? ''));
                                         homeController.postContentController();
 
 
