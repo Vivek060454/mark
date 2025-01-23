@@ -92,55 +92,51 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: AppBar(
+            padding: const EdgeInsets.all(8.0),
+            child: AppBar(
               elevation: 0,
               actions: const [MenuOption()],
               backgroundColor: AppColors.white,
-
-leadingWidth: MediaQuery.of(context).size.width * 0.3,
-              leading: (AppSharedPreference.getOuShortName==null||AppSharedPreference.getOuShortName=="")?Container(): Container(
-            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-                border: Border.all(color: AppColors.markColor),
-                borderRadius: BorderRadius.circular(6)),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(130.dp),
-                    child: Image.file(
-                      File(AppSharedPreference.getOfflineOuImage ?? ''),
-                      height: 19.dp,
-                      width: 19.dp,
-
-                      errorBuilder: (context, error, stackTrace) =>
-                          squareNetworkCacheImgWidget(
-                            imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
-                            height: 22.dp,
-                            width: 22.dp,
+              leadingWidth: MediaQuery.of(context).size.width * 0.3,
+              leading: (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
+                  ? Container()
+                  : Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.markColor), borderRadius: BorderRadius.circular(6)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Center(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(130.dp),
+                              child: Image.file(
+                                File(AppSharedPreference.getOfflineOuImage ?? ''),
+                                height: 19.dp,
+                                width: 19.dp,
+                                errorBuilder: (context, error, stackTrace) => squareNetworkCacheImgWidget(
+                                  imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                                  height: 22.dp,
+                                  width: 22.dp,
+                                ),
+                              ),
+                            ),
                           ),
+                          // SizedBox(
+                          //   width: 6.dp,
+                          // ),
+                          AppText(
+                            text: AppSharedPreference.getOuShortName ?? '',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12.dp,
+                            color: AppColors.black,
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-                // SizedBox(
-                //   width: 6.dp,
-                // ),
-                AppText(
-                  text: AppSharedPreference.getOuShortName??'',
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12.dp,
-                  color: AppColors.black,
-                )
-              ],
-            ),
-          ),
-          )
-        ),
-        ),
-
+            )),
+      ),
 
       backgroundColor: Colors.white,
       body: Obx(
