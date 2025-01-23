@@ -73,77 +73,44 @@ class TaskFormScreenState extends State<TaskFormScreen> {
         automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
         elevation: 0,
-        title: Row(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.orangeColor),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Row(
-                children: [
-                  Image.asset(
-                    'assets/icons/map.png',
-                  ),
-                  const SizedBox(width: 4),
-                  const AppText(
-                    text: "AFR",
-                    fontSize: 18,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ),
-                ],
-              ),
-            ),
-            const Spacer(),
-            Badge.count(
-              count: 1,
-              child: CircleAvatar(
-                backgroundColor: AppColors.orangeColor.withOpacity(0.5),
-                // Replace with actual image asset
-                radius: 20,
-                child: const Icon(Icons.person),
-              ),
-            ),
-          ],
-        ),
+        leadingWidth: MediaQuery.of(context).size.width * 0.3,
         leading: (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
             ? Container()
             : Container(
-          margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-              border: Border.all(color: AppColors.markColor), borderRadius: BorderRadius.circular(6)),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Center(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(130.dp),
-                  child: Image.file(
-                    File(AppSharedPreference.getOfflineOuImage ?? ''),
-                    height: 19.dp,
-                    width: 19.dp,
-                    errorBuilder: (context, error, stackTrace) => squareNetworkCacheImgWidget(
-                      imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
-                      height: 22.dp,
-                      width: 22.dp,
+                margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.markColor), borderRadius: BorderRadius.circular(6)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Center(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(130.dp),
+                        child: Image.file(
+                          File(AppSharedPreference.getOfflineOuImage ?? ''),
+                          height: 19.dp,
+                          width: 19.dp,
+                          errorBuilder: (context, error, stackTrace) => squareNetworkCacheImgWidget(
+                            imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                            height: 22.dp,
+                            width: 22.dp,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    // SizedBox(
+                    //   width: 6.dp,
+                    // ),
+                    AppText(
+                      text: AppSharedPreference.getOuShortName ?? '',
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12.dp,
+                      color: AppColors.black,
+                    )
+                  ],
                 ),
               ),
-              // SizedBox(
-              //   width: 6.dp,
-              // ),
-              AppText(
-                text: AppSharedPreference.getOuShortName ?? '',
-                fontWeight: FontWeight.w600,
-                fontSize: 12.dp,
-                color: AppColors.black,
-              )
-            ],
-          ),
-        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
