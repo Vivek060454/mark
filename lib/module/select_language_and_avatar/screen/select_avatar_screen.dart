@@ -1,3 +1,4 @@
+import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -22,11 +23,20 @@ class SelectAvatarScreen extends StatefulWidget {
 class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
   final SelectLanguageAndAvatarController _avatarController = Get.find();
   String? argument;
+  late CrispConfig config;
+  final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    config = CrispConfig(
+      websiteID: websiteID,
+      user: User(
+          // email: AppSharedPreference.getEmail,
+          // nickName: AppSharedPreference.getUserName,
+          ),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     argument = Get.arguments;
   }
@@ -131,7 +141,9 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                         children: [
                           if ((argument ?? '') != 'profile')
                             MyRippleEffectWidget(
-                              onTap: () {},
+                              onTap: () async {
+                                await FlutterCrispChat.openCrispChat(config: config);
+                              },
                               borderRadius: 100,
                               child: Image.asset(
                                 IconsAsset.chatIcon,
@@ -154,7 +166,9 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                     },
                               text: _avatarController.isUploadLoading.value
                                   ? AppString.loading
-                                  : ((argument ?? '') == 'profile') ? AppString.saveChanges:AppString.saveAndContinue,
+                                  : ((argument ?? '') == 'profile')
+                                      ? AppString.saveChanges
+                                      : AppString.saveAndContinue,
                               height: 42.dp,
                             ),
                           ),

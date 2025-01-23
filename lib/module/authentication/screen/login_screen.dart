@@ -68,6 +68,13 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       // authController.isPhoneValid.value = 2;
     }
     _tabController = TabController(length: 2, vsync: this);
+    config = CrispConfig(
+      websiteID: websiteID,
+      user: User(
+        // email: AppSharedPreference.getEmail,
+        // nickName: AppSharedPreference.getUserName,
+      ),
+    );
     // _controller = AnimationController(
     //   duration: const Duration(seconds: 3),
     //   vsync: this,
