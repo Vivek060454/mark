@@ -42,6 +42,7 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Container(
+
       padding: const EdgeInsets.symmetric(horizontal: 11,vertical: 11),
       margin:const EdgeInsets.symmetric(vertical: 11),
       width: MediaQuery.of(context).size.width,
@@ -92,9 +93,11 @@ class PostCard extends StatelessWidget {
           (post.mediaType == 1 || (post.media?.isEmpty ?? true))
               ? Container()
               : ProductDetailCoursel<String?>(
+            aspectRatio: 9/9,
                   items: post.media ?? [],
                   itemBuilder: (context, image, index) {
                     return ImageView(
+                      // height: 400.dp,
                       size: size,
                       image: image??'',
                     );

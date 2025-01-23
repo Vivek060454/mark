@@ -1172,7 +1172,8 @@ final
 
     if (mediaSource != null) {
       if (mediaSource == MediaSource.Image) {
-        pickImageFromCamera();
+        Get.toNamed(Routes.faceDetectCameraScreen);
+        // pickImageFromCamera();
       } else if (mediaSource == MediaSource.Video) {
         pickVideoFromCamera();
       }

@@ -51,7 +51,7 @@ class DatabaseHelperV2 {
           )
         ''');
       },
-      version: 2, // Incremented the version to trigger a schema update
+      version: 3,
     );
   }
 

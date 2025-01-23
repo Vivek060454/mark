@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -31,6 +32,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   double screenHeight = 0;
   double screenWidth = 0;
   late TabController _tabController;
+  final GlobalKey appBarKey = GlobalKey();
+  final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
+  late CrispConfig config;
+
 
   Future<void> _validatePhoneNumber() async {
     try {
@@ -69,6 +74,13 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     );
     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
     _controller.forward();
+    config = CrispConfig(
+      websiteID: websiteID,
+      user: User(
+        // email: AppSharedPreference.getEmail,
+        // nickName: AppSharedPreference.getUserName,
+      ),
+    );
   }
 
   Image markLogo = Image.asset(
@@ -448,7 +460,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           child: Row(
                             children: [
                               MyRippleEffectWidget(
-                                onTap: () {},
+                                onTap: () async {
+                                  await FlutterCrispChat.openCrispChat(config: config);
+                                },
                                 borderRadius: 100,
                                 child: Image.asset(
                                   IconsAsset.chatIcon,

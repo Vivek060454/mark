@@ -221,7 +221,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(height: 8.dp),
                         menuOption(
-                          onTap: () {},
+                          onTap: () {
+                            profileController.policy.value =
+                            'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
+                            profileController.policyName.value = 'Disclaimer';
+
+                            Get.toNamed(Routes.privacyPolicyScreen);
+                          },
                           title: AppString.disclaimer,
                           imagePath: IconsAsset.user,
                         ),
