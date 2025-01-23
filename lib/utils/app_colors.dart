@@ -74,6 +74,10 @@ class AppColors {
   static Color orangeGradient2 = const Color(0xFFF54D00);
   static Color lightOrangeGradient3 = const Color(0xFFE6822E);
   static Color lightBlueGradient4 = const Color(0xFF6AC9CE);
+  static Color connectionBg = const Color(0xFFFEF3F2);
+
+
+
   // static Color transparent = Colors.transparent;
 
   /// border gradient

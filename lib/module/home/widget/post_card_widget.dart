@@ -214,7 +214,12 @@ class PostCard extends StatelessWidget {
                 onLike(post.id ?? 0);
               }
             },
-            onTapTotal: () => onLikesList(post.id ?? 0),
+            onTapTotal: () async {
+              if (!await CheckInternetConnection().internetAvailable()) {
+              AppSnackBar.noInterNetSnackBar();
+              return;
+              }
+              onLikesList(post.id ?? 0);},
           ),
         ),
          SizedBox(width: 13.dp),
@@ -223,8 +228,20 @@ class PostCard extends StatelessWidget {
           width: 19.dp,
           icon: IconsAsset.comments,
           total:NumberFormatter().formatNumber( post.comments ?? 0),
-          onTapIcon: () => onComments(post.id ?? 0),
-          onTapTotal: () => onComments(post.id ?? 0),
+          onTapIcon: () async {
+
+            if (!await CheckInternetConnection().internetAvailable()) {
+            AppSnackBar.noInterNetSnackBar();
+            return;
+            }
+            onComments(post.id ?? 0);},
+          onTapTotal: () async {
+
+            if (!await CheckInternetConnection().internetAvailable()) {
+            AppSnackBar.noInterNetSnackBar();
+            return;
+            }
+            onComments(post.id ?? 0);},
         ),
          SizedBox(width: 13.dp),
         ActionIconInPost(
@@ -232,8 +249,19 @@ class PostCard extends StatelessWidget {
           width: 19.dp,
           icon: IconsAsset.share,
           total: '${post.shares ?? ''}',
-          onTapIcon: () => onShares(post.id ?? 0),
-          onTapTotal: () => onShares(post.id ?? 0),
+          onTapIcon: () async {
+
+            if (!await CheckInternetConnection().internetAvailable()) {
+            AppSnackBar.noInterNetSnackBar();
+            return;
+            }
+            onShares(post.id ?? 0);},
+          onTapTotal: () async {
+            if (!await CheckInternetConnection().internetAvailable()) {
+            AppSnackBar.noInterNetSnackBar();
+            return;
+            }
+            onShares(post.id ?? 0);},
         ),
       ],
     );

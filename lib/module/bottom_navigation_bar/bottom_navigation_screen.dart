@@ -214,17 +214,46 @@ final NetworkController networkController=Get.put(NetworkController());
                           ),
                         ),
                       ),
-                   Positioned(
+                      Positioned(
                         bottom: 0,
-                        child:   // networkController.isConnected?
-                        networkController.isConnected.value?Container():    Container(
-                        height: 15.dp,
-                        width: MediaQuery.of(context).size.width,
-                        decoration: const BoxDecoration(
-                            color: AppColors.boxShadeGreyColor
-                        ),
-                        child: Center(child: AppText(text: 'No connection',fontSize: 11.dp,color: AppColors.primaryColor1,)),
-                      ),)
+                        child: Obx(() {
+                          if (!networkController.isConnected.value) {
+                            return Container(
+                              height: 15.dp,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: BoxDecoration(color: AppColors.primaryColor1),
+                              child: Center(
+                                child: AppText(
+                                  text: 'No connection',
+                                  fontSize: 11.dp,
+                                  color: AppColors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            );
+                          } else if (networkController.showBackOnline.value) {
+                            Future.delayed(Duration(seconds: 3), () {
+                              networkController.showBackOnline.value = false;
+                            });
+                            return Container(
+                              height: 15.dp,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: BoxDecoration(color: Colors.green),
+                              child: Center(
+                                child: AppText(
+                                  text: 'Back online',
+                                  fontSize: 11.dp,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            );
+                          } else {
+                            return SizedBox.shrink(); // Hide the message
+                          }
+                        }),
+                      )
+
                     ],
                   ),
                 ],
