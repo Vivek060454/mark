@@ -138,9 +138,11 @@ class AuthController extends GetxController {
             loginModel.value = LoginModel.fromJson(json);
             AppSharedPreference.setJwtToken(loginModel.value.accessToken ?? '');
             AppSharedPreference.setUserId(loginModel.value.user?.id ?? 0);
+            if ((loginModel.value.user?.roleId ?? 0) == 2) {
+              AppSharedPreference.setRlId((loginModel.value.user?.id ?? 0).toString());
+            }
             AppSharedPreference.setRoleId(loginModel.value.user?.roleId ?? 0);
             AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
-            AppSharedPreference.setUserName(loginModel.value.user?.name ?? '');
             Get.offAllNamed(Routes.progressStepScreen);
           } else {
             hasError.value = true;

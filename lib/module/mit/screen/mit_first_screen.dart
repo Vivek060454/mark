@@ -5,10 +5,12 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/route_manager.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
+import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:image_picker/image_picker.dart';
@@ -33,10 +35,9 @@ class MitFirstScreen extends StatefulWidget {
 
 class _MitFirstScreenState extends State<MitFirstScreen> {
   final ImagePicker _picker = ImagePicker();
-  final MitController mitController = Get.put(MitController());
-  final HomeController homeController = Get.put(HomeController());
-  final BottomNavController bottomNavController =
-      Get.put(BottomNavController());
+  final MitController mitController = Get.find();
+  final HomeController homeController = Get.find();
+  final BottomNavController bottomNavController = Get.find();
 
   @override
   void initState() {
@@ -96,19 +97,16 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
               elevation: 0,
               actions: const [MenuOption()],
               backgroundColor: AppColors.white,
-              leadingWidth: homeController.currentHeight.value ==
-                      MediaQuery.of(context).size.height * 0.88
+              leadingWidth: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                   ? MediaQuery.of(context).size.width * 0.15
                   : MediaQuery.of(context).size.width * 0.31,
-              title: homeController.currentHeight.value ==
-                      MediaQuery.of(context).size.height * 0.88
+              title: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                   ? const Center(
                       child: HomeScoreCardDetail(
                       animatedContainer: true,
                     ))
                   : Container(),
-              leading: homeController.currentHeight.value ==
-                      MediaQuery.of(context).size.height * 0.88
+              leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                   ? MyRippleEffectWidget(
                       onTap: () {
                         Get.toNamed(Routes.postGalleryScreen);
@@ -121,15 +119,13 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                         width: 24.dp,
                       ),
                     )
-                  : (AppSharedPreference.getOuShortName == null ||
-                          AppSharedPreference.getOuShortName == "")
+                  : (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
                       ? Container()
                       : Obx(() => homeController.isOuLoading.value
                           ? const SizedBox()
                           : Container(
                               width: MediaQuery.of(context).size.width * 0.31,
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 2, vertical: 4),
+                              margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
                                 border: Border.all(color: AppColors.markColor),
@@ -138,47 +134,35 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<OuList>(
                                   isExpanded: true,
-                                  value: homeController
-                                          .selectedOu.value.isNotEmpty
-                                      ? homeController.ouModel.value.data
-                                          ?.firstWhere(
-                                          (ou) =>
-                                              ou.acronyms ==
-                                              homeController.selectedOu.value,
+                                  value: homeController.selectedOu.value.isNotEmpty
+                                      ? homeController.ouModel.value.data?.firstWhere(
+                                          (ou) => ou.acronyms == homeController.selectedOu.value,
                                           orElse: () => OuList(),
                                         )
                                       : null,
                                   hint: AppText(
-                                    text: AppSharedPreference.getOuShortName ??
-                                        '',
+                                    text: AppSharedPreference.getOuShortName ?? '',
                                     fontWeight: FontWeight.w600,
                                     fontSize: 12.dp,
                                     color: AppColors.black,
                                   ),
                                   icon: const Icon(Icons.arrow_drop_down),
                                   onChanged: (OuList? newValue) {
-                                    homeController.selectedOu.value =
-                                        newValue?.acronyms ?? "";
+                                    homeController.selectedOu.value = newValue?.acronyms ?? "";
                                     if (newValue != null) {
-                                      homeController.getScoreCardController(
-                                          newValue.id ?? 0);
+                                      homeController.getScoreCardController(newValue.id ?? 0);
                                       // homeController.getOuApi(); // Call the API with the selected OU if necessary
                                     }
                                   },
-                                  items: homeController.ouModel.value.data
-                                          ?.map<DropdownMenuItem<OuList>>(
-                                              (OuList ou) {
+                                  items: homeController.ouModel.value.data?.map<DropdownMenuItem<OuList>>((OuList ou) {
                                         return DropdownMenuItem<OuList>(
                                           value: ou,
                                           child: Row(
                                             children: [
                                               Center(
                                                 child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          130.dp),
-                                                  child:
-                                                      squareNetworkCacheImgWidget(
+                                                  borderRadius: BorderRadius.circular(130.dp),
+                                                  child: squareNetworkCacheImgWidget(
                                                     imageUrl: ou.image ?? '',
                                                     height: 16.dp,
                                                     width: 16.dp,
@@ -204,204 +188,187 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
       ),
 
       backgroundColor: Colors.white,
-      body: Padding(
-        padding: const EdgeInsets.only(left: 16.0, right: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Divider(thickness: 0.5),
-            RichText(
-              text: const TextSpan(
-                text: "Lorem ipsum dolor sit amet, ",
-                style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 25, // Reduced by 2px
-                    fontFamily: AppString.tcccFontFamilyName),
-                children: [
-                  TextSpan(
-                    text: "consectetur adipiscing",
-                    style: TextStyle(
-                        color: AppColors.redColor,
-                        fontSize: 25, // Reduced by 2px
-                        fontFamily: AppString.tcccFontFamilyName),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            Column(
-              children: [
-                GestureDetector(
-                  onTap: () async {
-                    if (await _requestCameraPermission(context)) {
-                      Get.to(const QRScannerScreen());
-                    }
-                  },
-                  child: SizedBox(
-                    height: cardHeight,
-                    width: cardWidth,
-                    child: Card(
-                      clipBehavior: Clip.hardEdge,
-                      // Ensures the content stays within the card
-                      color: AppColors.redColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Stack(
-                        alignment: Alignment.center,
-                        clipBehavior: Clip.hardEdge,
-                        // Ensures the content stays within the card
+      body: Obx(
+        () => mitController.isSubmitLoading.value
+            ? loadingWidget()
+            : Padding(
+                padding: const EdgeInsets.only(left: 16.0, right: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Divider(thickness: 0.5),
+                    RichText(
+                      text: const TextSpan(
+                        text: "Lorem ipsum dolor sit amet, ",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 25, // Reduced by 2px
+                            fontFamily: AppString.tcccFontFamilyName),
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8.0, vertical: 8),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  'assets/icons/scan.png',
-                                  fit: BoxFit.contain,
-                                  height: 50,
-                                  width: 50,
-                                ),
-                                const SizedBox(height: 16),
-                                const AppText(
-                                  fontFamily: AppString.tcccFontFamilyName,
-                                  text: "Join a Team: To Participate",
-                                  textAlign: TextAlign.center,
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  // Reduced by 2px
-                                  fontWeight: FontWeight.w400,
-                                ),
-                                const SizedBox(height: 4),
-                                AppText(
-                                  text:
-                                      'Ask your Route Leader to share QR code \n available in the "My Profile" section.',
-                                  textAlign: TextAlign.center,
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  // Reduced by 2px
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ],
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            // Adjust as needed to align it to the top
-                            left: 0,
-                            // Adjust as needed to align it to the right
-                            child: Image.asset(
-                              'assets/icons/scan_ellipse.png',
-                              fit: BoxFit.cover,
-                              height: 64,
-                              width: 64,
-                            ),
+                          TextSpan(
+                            text: "consectetur adipiscing",
+                            style: TextStyle(
+                                color: AppColors.redColor,
+                                fontSize: 25, // Reduced by 2px
+                                fontFamily: AppString.tcccFontFamilyName),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                GestureDetector(
-                  onTap: () async {
-                    if (await _requestCameraPermission(context)) {
-                      final XFile? image = await _picker.pickImage(
-                        source: ImageSource.camera,
-                      );
-                      if (image != null) {
-                        mitController
-                            .uploadImageAsPost(image: File(image.path))
-                            .then(
-                          (value) {
-                            if (value) {
-                              bottomNavController.pageController =
-                                  PageController(initialPage: 2);
+                    const SizedBox(height: 24),
+                    Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () async {
+                            if (await _requestCameraPermission(context)) {
+                              Get.to(const QRScannerScreen());
                             }
                           },
-                        );
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('No Image Selected'),
-                          ),
-                        );
-                      }
-                    }
-                  },
-                  child: SizedBox(
-                    height: cardHeight,
-                    width: cardWidth,
-                    child: Card(
-                      clipBehavior: Clip.hardEdge,
-                      // Ensures the content stays within the card
-                      color: AppColors.tealColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Stack(
-                        alignment: Alignment.center,
-                        clipBehavior: Clip.hardEdge,
-                        // Ensures the content stays within the card
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8.0, vertical: 8),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  'assets/icons/upload.png',
-                                  fit: BoxFit.contain,
-                                  height: 50,
-                                  width: 50,
-                                ),
-                                const SizedBox(height: 16),
-                                const AppText(
-                                  fontFamily: AppString.tcccFontFamilyName,
-                                  text: "Upload a Pic: On the GO",
-                                  textAlign: TextAlign.center,
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  // Reduced by 2px
-                                  fontWeight: FontWeight.w400,
-                                ),
-                                const SizedBox(height: 4),
-                                const AppText(
-                                  text:
-                                      "Spotted a great execution? \n Share it with everyone!",
-                                  textAlign: TextAlign.center,
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  // Reduced by 2px
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ],
+                          child: SizedBox(
+                            height: cardHeight,
+                            width: cardWidth,
+                            child: Card(
+                              clipBehavior: Clip.hardEdge,
+                              // Ensures the content stays within the card
+                              color: AppColors.redColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Stack(
+                                alignment: Alignment.center,
+                                clipBehavior: Clip.hardEdge,
+                                // Ensures the content stays within the card
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Image.asset(
+                                          'assets/icons/scan.png',
+                                          fit: BoxFit.contain,
+                                          height: 50,
+                                          width: 50,
+                                        ),
+                                        const SizedBox(height: 16),
+                                        const AppText(
+                                          fontFamily: AppString.tcccFontFamilyName,
+                                          text: "Join a Team: To Participate",
+                                          textAlign: TextAlign.center,
+                                          color: Colors.white,
+                                          fontSize: 18,
+                                          // Reduced by 2px
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        const SizedBox(height: 4),
+                                        AppText(
+                                          text:
+                                              'Ask your Route Leader to share QR code \n available in the "My Profile" section.',
+                                          textAlign: TextAlign.center,
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          // Reduced by 2px
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 0,
+                                    // Adjust as needed to align it to the top
+                                    left: 0,
+                                    // Adjust as needed to align it to the right
+                                    child: Image.asset(
+                                      'assets/icons/scan_ellipse.png',
+                                      fit: BoxFit.cover,
+                                      height: 64,
+                                      width: 64,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          Positioned(
-                            top: 0,
-                            // Adjust as needed to align it to the top
-                            right: 0,
-                            // Adjust as needed to align it to the right
-                            child: Image.asset(
-                              'assets/icons/upload_ellipse.png',
-                              fit: BoxFit.cover,
-                              height: 64,
-                              width: 64,
+                        ),
+                        const SizedBox(height: 16),
+                        GestureDetector(
+                          onTap: () async {
+                            Get.to(
+                              () => const FaceDetectCameraScreen(
+                                uploadOnTheGo: true,
+                              ),
+                            );
+                          },
+                          child: SizedBox(
+                            height: cardHeight,
+                            width: cardWidth,
+                            child: Card(
+                              clipBehavior: Clip.hardEdge,
+                              // Ensures the content stays within the card
+                              color: AppColors.tealColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Stack(
+                                alignment: Alignment.center,
+                                clipBehavior: Clip.hardEdge,
+                                // Ensures the content stays within the card
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Image.asset(
+                                          'assets/icons/upload.png',
+                                          fit: BoxFit.contain,
+                                          height: 50,
+                                          width: 50,
+                                        ),
+                                        const SizedBox(height: 16),
+                                        const AppText(
+                                          fontFamily: AppString.tcccFontFamilyName,
+                                          text: "Upload a Pic: On the GO",
+                                          textAlign: TextAlign.center,
+                                          color: Colors.white,
+                                          fontSize: 18,
+                                          // Reduced by 2px
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        const SizedBox(height: 4),
+                                        const AppText(
+                                          text: "Spotted a great execution? \n Share it with everyone!",
+                                          textAlign: TextAlign.center,
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          // Reduced by 2px
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    // Adjust as needed to align it to the top
+                                    right: 0,
+                                    // Adjust as needed to align it to the right
+                                    child: Image.asset(
+                                      'assets/icons/upload_ellipse.png',
+                                      fit: BoxFit.cover,
+                                      height: 64,
+                                      width: 64,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
       ),
     );
   }

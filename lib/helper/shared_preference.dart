@@ -23,6 +23,7 @@ class AppSharedPreference {
   static const String _languageSelection = 'language_selection';
   static const String _avatarSelection = 'avatar_selection';
   static const String _avatarId = 'avatar_id';
+  static const String _rlId = 'rl_id';
 
   /// JWT
   static Future<void> setJwtToken(String jwtToken) async => await _getStorage.write(_jwtToken, jwtToken);
@@ -50,6 +51,11 @@ class AppSharedPreference {
   static Future<void> setUserId(int userId) async => await _getStorage.write(_userId, userId);
 
   static int? get getUserId => _getStorage.read(_userId);
+
+  /// RL ID
+  static Future<void> setRlId(String id) async => await _getStorage.write(_rlId, id);
+
+  static String? get getRlId => _getStorage.read(_rlId);
 
   /// Avatar ID
   static Future<void> setAvatarId(int avatarId) async => await _getStorage.write(_avatarId, avatarId);
@@ -86,8 +92,6 @@ class AppSharedPreference {
       await _getStorage.write(_lastSubmissionDate, lastDate);
 
   static String? get getLastSubmissionDate => _getStorage.read(_lastSubmissionDate);
-
-
 
   /// offline profile image
   static Future<void> setOfflineProfileImage(String imagePath) async =>
@@ -133,5 +137,6 @@ class AppSharedPreference {
 
   /// Clear all data
   static void clear() => _getStorage.erase();
-  static void clearLastSubmissionDate( ) => _getStorage.remove(_lastSubmissionDate);
+
+  static void clearLastSubmissionDate() => _getStorage.remove(_lastSubmissionDate);
 }

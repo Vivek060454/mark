@@ -13,7 +13,7 @@ class MitService {
   MitService();
 
   static Future<http.Response> connectWithRl({
-    required int rlID,
+    required String rlID,
     required int userID,
   }) async {
     try {

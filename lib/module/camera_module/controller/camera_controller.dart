@@ -265,7 +265,12 @@ class CameraControllerX extends GetxController {
 
       Size screenSize = MediaQuery.of(Get.context!).size;
       CameraViewSingleton.screenSize = screenSize;
-      CameraViewSingleton.ratio = cameraController.value.aspectRatio;
+      try {
+        CameraViewSingleton.ratio = cameraController.value.aspectRatio;
+      } catch (e) {
+        CameraViewSingleton.ratio = 1;
+      }
+      // print('CameraViewSingleton.ratio --- ${CameraViewSingleton.ratio}');
       if (results == null || results.isEmpty) {
         return const SizedBox();
       }

@@ -83,7 +83,7 @@ final NetworkController networkController=Get.put(NetworkController());
 
   @override
   Widget build(BuildContext context) {
-    log('getRole id:: ${mitController.roleId.value} ${AppSharedPreference.getRoleId}');
+    // log('getRole id:: ${mitController.roleId.value} ${AppSharedPreference.getRoleId}');
 
     bottomNavController.isKeyboardOpen.value =
         MediaQuery.of(context).viewInsets.bottom > 0;

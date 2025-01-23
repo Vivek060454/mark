@@ -69,6 +69,7 @@ class ProfileController extends GetxController {
                   profileModel.value.user?.email ?? '');
               AppSharedPreference.setAvatarId(
                   profileModel.value.user?.avatarId ?? 0);
+              AppSharedPreference.setUserName(profileModel.value.user?.name ?? '');
 
               AppSharedPreference.setAllTabPassed(true);
               AppSharedPreference.setLanguagePassed(true);

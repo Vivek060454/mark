@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
@@ -12,8 +11,9 @@ import 'package:mark_app/widgets/loading_widget.dart';
 class OpenCameraImageScreen extends StatefulWidget {
   final String imagePath;
   final int? index;
+  final bool? uploadOnTheGo;
 
-  const OpenCameraImageScreen({super.key, required this.imagePath, this.index});
+  const OpenCameraImageScreen({super.key, required this.imagePath, this.index, this.uploadOnTheGo});
 
   @override
   State<OpenCameraImageScreen> createState() => _OpenCameraImageScreenState();
@@ -80,11 +80,17 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                                         // Map<String, dynamic> a = <String, dynamic>{'file': File(widget.imagePath)};
                                         mitController.argDataList[widget.index ?? 0].value
                                             .add(compressed1File?.path ?? widget.imagePath);
-                                        print(
-                                            'mitController --- ${mitController.argDataList[widget.index ?? 0].value}');
                                         Navigator.pop(context);
                                         Navigator.pop(context);
                                         Get.forceAppUpdate();
+                                      } else if (widget.uploadOnTheGo == true) {
+                                        File? compressed1File = await mitController.testCompressAndGetFile(
+                                            File(widget.imagePath),
+                                            '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
+                                        Navigator.pop(context);
+                                        Navigator.pop(context);
+                                        Get.forceAppUpdate();
+                                        mitController.uploadImageAsPost(image: compressed1File);
                                       } else {
                                         Navigator.pop(context);
 

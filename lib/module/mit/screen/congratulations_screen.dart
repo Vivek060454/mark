@@ -20,9 +20,8 @@ class CongratulationsScreen extends StatefulWidget {
 }
 
 class _CongratulationsScreenState extends State<CongratulationsScreen> {
-  final MitController mitController = Get.put(MitController());
 
-  final MitController mitControllerView = Get.find();
+  final MitController mitController = Get.find();
 
   apiCall() async {
     await mitController.teamMemberService(

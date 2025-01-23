@@ -38,7 +38,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   void initState() {
-
     super.initState();
     config = CrispConfig(
       websiteID: websiteID,
@@ -47,12 +46,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
         nickName: AppSharedPreference.getUserName,
       ),
     );
-    apiCall();
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
   }
 
   apiCall() async {
     await profileController.getUserProfileApi();
   }
+
   void _showCreatePostBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -70,20 +70,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar:PreferredSize(
+      appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: AppBar(
-
             key: appBarKey,
             elevation: 0,
-            actions: [
-              MenuOption()
-            ],
+            actions: [MenuOption()],
             backgroundColor: AppColors.white,
             leadingWidth: MediaQuery.of(context).size.width * 0.15,
-            title:  Center(
+            title: Center(
               child: HomeScoreCardDetail(
                 animatedContainer: true,
               ),
@@ -94,7 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 // _showCreatePostBottomSheet(context);
               },
-              child:  IconWidget(
+              child: IconWidget(
                 padding: EdgeInsets.all(4),
                 image: IconsAsset.editCircle,
                 height: 24.dp,
@@ -193,8 +190,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 6.h),
                         menuOption(
                           onTap: () {
-                            profileController.policy.value='https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
-                            profileController.policyName.value='Terms and condition';
+                            profileController.policy.value =
+                                'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
+                            profileController.policyName.value = 'Terms and condition';
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
                           title: AppString.tnc,
@@ -203,11 +201,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () {
-                            profileController.policy.value='https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value='Privacy Policy';
+                            profileController.policy.value =
+                                'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
+                            profileController.policyName.value = 'Privacy Policy';
 
                             Get.toNamed(Routes.privacyPolicyScreen);
-
                           },
                           title: AppString.privacyPolicyCaps,
                           imagePath: IconsAsset.privacy,
@@ -222,7 +220,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         menuOption(
                           onTap: () async {
                             await FlutterCrispChat.openCrispChat(config: config);
-          
                           },
                           title: AppString.support,
                           imagePath: IconsAsset.support,

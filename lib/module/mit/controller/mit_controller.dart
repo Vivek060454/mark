@@ -208,7 +208,7 @@ class MitController extends GetxController {
   }
 
   Future<void> connectWithRlController({
-    required int rlID,
+    required String rlID,
     required int userID,
   }) async {
     try {
@@ -228,6 +228,7 @@ class MitController extends GetxController {
               message: json["message"],
               backgroundColor: AppColors.successColour,
             );
+           await AppSharedPreference.setRlId(rlID);
             isConnectWithRlLoading.value = true;
             Get.off(const CongratulationsScreen());
           } else {
@@ -483,6 +484,7 @@ class MitController extends GetxController {
             lastSubmissionDate.value = DateTime.now(); // Local timezone
             await AppSharedPreference.setLastSubmissionDate(
                 lastSubmissionDate.value.toIso8601String());
+            getOrdersHistoryService();
             if (navigation != false) {
               Navigator.pop(Get.context!);
               Navigator.pop(Get.context!);

@@ -218,7 +218,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                               : '0',
                           createdAt: DateTime.now().toString().split('.').first,
                           isSynced: false,
-                          userId: AppSharedPreference.getUserId.toString(),
+                          userId: AppSharedPreference.getRlId.toString(),
                         );
                         // log('newOutlet --- ${newOutlet.toMap()}');
                         // await mitController.addOutlet(
@@ -306,7 +306,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                               : '0',
                           createdAt: DateTime.now().toString().split('.').first,
                           isSynced: false,
-                          userId: AppSharedPreference.getUserId.toString(),
+                          userId: AppSharedPreference.getRlId.toString(),
                         );
                         // log('newOutlet --- ${newOutlet.toMap()}');
                         // await mitController.addOutlet(newOutlet,'');
@@ -403,7 +403,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                               : '0',
                           createdAt: DateTime.now().toString().split('.').first,
                           isSynced: false,
-                          userId: AppSharedPreference.getUserId.toString(),
+                          userId: AppSharedPreference.getRlId.toString(),
                         );
                         // log('newOutlet --- ${newOutlet.toMap()}');
                         isEdit

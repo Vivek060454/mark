@@ -6,6 +6,7 @@ import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
+import 'package:mark_app/module/mit/widget/large_qr_code.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/random_color.dart';
 import 'package:mark_app/utils/strings_utils.dart';
@@ -56,10 +57,9 @@ class SummaryScreen extends StatefulWidget {
 }
 
 class _SummaryScreenState extends State<SummaryScreen> {
-  final MitController mitController = Get.put(MitController());
-  final HomeController homeController = Get.put(HomeController());
+  final MitController mitController = Get.find();
+  final HomeController homeController =  Get.find();
 
-  final MitController mitControllerView = Get.find();
   bool isConnectedToInternet = false;
 
   apiCall() async {
@@ -166,12 +166,17 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 leading: Row(children: [
                   Column(
                     children: [
-                      QrImageView(
-                        padding: EdgeInsets.zero,
-                        foregroundColor: AppColors.primaryColor1,
-                        data: (AppSharedPreference.getUserId ?? 0).toString(),
-                        version: QrVersions.auto,
-                        size: 44,
+                      GestureDetector(
+                        onTap: (){
+                          enLargeQr();
+                        },
+                        child: QrImageView(
+                          padding: EdgeInsets.zero,
+                          foregroundColor: AppColors.primaryColor1,
+                          data: (AppSharedPreference.getUserId ?? 0).toString(),
+                          version: QrVersions.auto,
+                          size: 44,
+                        ),
                       ),
                       const Center(
                         child: AppText(
@@ -196,8 +201,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const Divider(thickness: 0.5),
                   // Stats Section
                   Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
+                    padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
                     child: Row(
                       children: [
                         // Live MITS
@@ -207,8 +211,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             children: [
                               Row(
                                 children: [
-                                  const Icon(Icons.groups_outlined,
-                                      color: Colors.red, size: 30),
+                                  const Icon(Icons.groups_outlined, color: Colors.red, size: 30),
                                   const SizedBox(width: 8),
                                   Column(
                                     children: [
@@ -218,13 +221,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontSize: 8,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel
-                                                .value.liveMits ??
-                                            '',
+                                        text: mitController.orderHistoryModel.value.liveMits ?? '',
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
-                                        fontFamily:
-                                            AppString.tcccFontFamilyName,
+                                        fontFamily: AppString.tcccFontFamilyName,
                                       ),
                                     ],
                                   )
@@ -233,8 +233,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               const SizedBox(height: 16),
                               Row(
                                 children: [
-                                  const Icon(Icons.group_outlined,
-                                      color: Colors.red, size: 30),
+                                  const Icon(Icons.group_outlined, color: Colors.red, size: 30),
                                   const SizedBox(width: 8),
                                   Column(
                                     children: [
@@ -244,13 +243,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontSize: 8,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel
-                                                .value.totalMits ??
-                                            '',
+                                        text: mitController.orderHistoryModel.value.totalMits ?? '',
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
-                                        fontFamily:
-                                            AppString.tcccFontFamilyName,
+                                        fontFamily: AppString.tcccFontFamilyName,
                                       ),
                                     ],
                                   )
@@ -266,8 +262,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             children: [
                               Row(
                                 children: [
-                                  const Icon(Icons.settings,
-                                      color: AppColors.tealColor, size: 35),
+                                  const Icon(Icons.settings, color: AppColors.tealColor, size: 35),
                                   const SizedBox(width: 8),
                                   Column(
                                     children: [
@@ -278,13 +273,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontWeight: FontWeight.w600,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel
-                                                .value.totalExecutions ??
-                                            '',
+                                        text: mitController.orderHistoryModel.value.totalExecutions ?? '',
                                         fontSize: 26,
                                         fontWeight: FontWeight.w600,
-                                        fontFamily:
-                                            AppString.tcccFontFamilyName,
+                                        fontFamily: AppString.tcccFontFamilyName,
                                       ),
                                     ],
                                   )
@@ -301,8 +293,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   // Team Members Section
                   Container(
                     clipBehavior: Clip.hardEdge,
-                    margin:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
                       color: AppColors.orangeColor,
                       borderRadius: BorderRadius.circular(10),
@@ -326,10 +317,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               ),
                               const SizedBox(height: 20),
                               Obx(() {
-                                final teamMembers = mitController
-                                    .teamMemberModel.value.teamMembers;
-                                if (teamMembers == null ||
-                                    teamMembers.isEmpty) {
+                                final teamMembers = mitController.teamMemberModel.value.teamMembers;
+                                if (teamMembers == null || teamMembers.isEmpty) {
                                   return SizedBox(
                                     width: MediaQuery.sizeOf(context).width,
                                     child: Center(
@@ -363,8 +352,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         // Top-right corner icon
                         Positioned(
                           top: -8, // Adjust as needed to align it to the top
-                          right:
-                              -8, // Adjust as needed to align it to the right
+                          right: -8, // Adjust as needed to align it to the right
                           child: Container(
                             decoration: BoxDecoration(
                               color: Colors.white.withOpacity(0.2),
@@ -400,21 +388,20 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   // Order Items
                   Expanded(
                     child: ListView.builder(
-                      itemCount: mitController
-                              .orderHistoryModel.value.data?.data?.length ??
-                          0,
+                      itemCount: mitController.orderHistoryModel.value.data?.data?.length ?? 0,
                       itemBuilder: (context, index) {
-                        var data = mitController
-                            .orderHistoryModel.value.data?.data?[index];
+                        var data = mitController.orderHistoryModel.value.data?.data?[index];
                         return OrderItem(
                           isConnectedToInternet: isConnectedToInternet,
                           onTap: () async {
                             !await CheckInternetConnection().internetAvailable()
                                 ? AppSnackBar.showSnackBar(
-                                    message: 'Please Connect with Internet',
-                                    title: 'Internet Connection')
-                                : mitController.getEditChannelDataApi(
-                                    data?.id.toString() ?? '');
+                                    message: 'Please Connect with Internet', title: 'Internet Connection')
+                                : AppSnackBar.showSnackBar(
+                                    message: 'This feature is under development',
+                                    title: 'Coming soon!!',
+                                    backgroundColor: AppColors.secondaryColor,
+                                  );
                           },
                           title: data?.userName ?? '',
                           channel: data?.channelName ?? '',
@@ -511,9 +498,8 @@ class TeamMemberAvatar extends StatelessWidget {
               // backgroundColor: Colors.white,
               child: CircleAvatar(
                 radius: 20,
-                backgroundImage: imageUrl != null
-                    ? NetworkImage(imageUrl!)
-                    : const AssetImage('assets/icons/person.png'),
+                backgroundImage:
+                    imageUrl != null ? NetworkImage(imageUrl!) : const AssetImage('assets/icons/person.png'),
                 // child: Icon(Icons.person)
               ),
             ),
@@ -606,19 +592,17 @@ class OrderItem extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
             const SizedBox(height: 16),
-            // Center(
-            //   child: GestureDetector(
-            //     onTap: onTap,
-            //     child: AppText(
-            //       text: 'Edit now',
-            //       color: isConnectedToInternet
-            //           ? AppColors.redColor
-            //           : Colors.grey,
-            //       fontWeight: FontWeight.w600,
-            //       fontSize: 18,
-            //     ),
-            //   ),
-            // ),
+            Center(
+              child: GestureDetector(
+                onTap: onTap,
+                child: AppText(
+                  text: 'Edit now',
+                  color: isConnectedToInternet ? AppColors.redColor : Colors.grey,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18,
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -632,23 +616,16 @@ class BottomNavigationScreenN extends StatefulWidget {
   final int initialTabIndex;
   final bool showAlternateScreen;
 
-  const BottomNavigationScreenN(
-      {super.key, this.initialTabIndex = 2, this.showAlternateScreen = false});
+  const BottomNavigationScreenN({super.key, this.initialTabIndex = 2, this.showAlternateScreen = false});
 
   @override
-  State<BottomNavigationScreenN> createState() =>
-      _BottomNavigationScreenNState();
+  State<BottomNavigationScreenN> createState() => _BottomNavigationScreenNState();
 }
 
 class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
   final BottomNavController bottomNavController = Get.find();
-  final ProfileController _profileController = Get.put(ProfileController());
-  final ExecutionsController _executionsController =
-      Get.put(ExecutionsController());
-  final ExecutionsController executionsController =
-      Get.put(ExecutionsController());
-  final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
-  final MitController mitController = Get.put(MitController());
+  final CameraControllerX _cameraControllerX = Get.find();
+  final MitController mitController = Get.find();
   bool showAlernatescreen = false;
   bool checkTodayFormSubmitted = false;
 
@@ -683,15 +660,12 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
 
   @override
   Widget build(BuildContext context) {
-    bottomNavController.isKeyboardOpen.value =
-        MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0
-            ? const ClampingScrollPhysics()
-            : const NeverScrollableScrollPhysics(),
+        physics: selectedTab.value == 0 ? const ClampingScrollPhysics() : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
@@ -763,23 +737,15 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                                     Container(
                                       height: 3.dp,
                                       decoration: BoxDecoration(
-                                          color: index == selectedTab.value
-                                              ? _getColorForTab(index)
-                                              : AppColors.white,
+                                          color: index == selectedTab.value ? _getColorForTab(index) : AppColors.white,
                                           borderRadius: const BorderRadius.only(
-                                              bottomRight: Radius.circular(8),
-                                              bottomLeft: Radius.circular(8))),
+                                              bottomRight: Radius.circular(8), bottomLeft: Radius.circular(8))),
                                     ),
                                     Container(
                                       height: 60.dp,
                                       // width: 60.dp,
                                       margin: EdgeInsets.only(
-                                        right: index ==
-                                                bottomNavController
-                                                        .bottomTabName.length -
-                                                    1
-                                            ? 0
-                                            : 8.dp,
+                                        right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
                                       ),
 
                                       decoration: BoxDecoration(
@@ -798,30 +764,22 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                                       ),
                                       child: MyRippleEffectWidget(
                                         borderRadius: 10,
-                                        splashColor: AppColors.hintTextColor
-                                            .withOpacity(0.2),
+                                        splashColor: AppColors.hintTextColor.withOpacity(0.2),
                                         onTap: () {
                                           selectedTab.value = index;
                                         },
                                         child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.end,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
                                             IconWidget(
-                                              image: bottomNavController
-                                                  .bottomImage[index],
+                                              image: bottomNavController.bottomImage[index],
                                               // height: 11.dp,
                                             ),
                                             SizedBox(height: 5.dp),
                                             AppText(
-                                              text: bottomNavController
-                                                  .bottomTabName[index],
-                                              fontSize:
-                                                  selectedTab.value == index
-                                                      ? 12.dp
-                                                      : 10.dp,
+                                              text: bottomNavController.bottomTabName[index],
+                                              fontSize: selectedTab.value == index ? 12.dp : 10.dp,
                                               maxLines: 1,
                                               decoration: TextDecoration.none,
                                               overflow: TextOverflow.ellipsis,
