@@ -78,10 +78,16 @@ class AppSharedPreference {
 
   /// Role ID
   static Future<void> setRoleId(int roleId) async => await _getStorage.write(_roleId, roleId);
-  static Future<void> setLastSubmissionDate(String lastDate) async => await _getStorage.write(_roleId, lastDate);
 
   static int? get getRoleId => _getStorage.read(_roleId);
+
+  /// last submission
+  static Future<void> setLastSubmissionDate(String lastDate) async =>
+      await _getStorage.write(_lastSubmissionDate, lastDate);
+
   static String? get getLastSubmissionDate => _getStorage.read(_lastSubmissionDate);
+
+
 
   /// offline profile image
   static Future<void> setOfflineProfileImage(String imagePath) async =>
