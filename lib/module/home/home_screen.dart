@@ -16,6 +16,7 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../helper/shared_preference.dart';
+import '../../helper/snackbar_helper.dart';
 import '../../model/home_banner_model.dart';
 import '../../model/ou_model.dart';
 import '../../utils/assets.dart';
@@ -108,8 +109,19 @@ class _HomeScreenState extends State<HomeScreen>
                   : Container(),
               leading: homeController.currentHeight.value ==
                       MediaQuery.of(context).size.height * 0.88
-                  ? MyRippleEffectWidget(
+                  ?
+
+
+              MyRippleEffectWidget(
                       onTap: () {
+                        if(  AppSharedPreference.getRoleId==2){
+                          AppSnackBar.showSnackBar(
+                            title: 'Error',
+                            backgroundColor: AppColors.red,
+                            message: 'You dont have access',
+                          );
+                          return;
+                        }
                         Get.toNamed(Routes.postGalleryScreen);
                         // _showCreatePostBottomSheet(context);
                       },
@@ -348,6 +360,14 @@ class _HomeScreenState extends State<HomeScreen>
                             ? Container()
                             : MyRippleEffectWidget(
                                 onTap: () {
+                                  if(  AppSharedPreference.getRoleId==2){
+                                    AppSnackBar.showSnackBar(
+                                      title: 'Error',
+                                      backgroundColor: AppColors.red,
+                                      message: 'You dont have access',
+                                    );
+                                    return;
+                                  }
                                   Get.toNamed(Routes.postGalleryScreen);
 
                                   // Get.toNamed(Routes.createPostBottomSheet);

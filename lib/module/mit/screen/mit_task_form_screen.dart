@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -6,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/outlet_model.dart';
+import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/widget/select_cover_image_dialog.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -79,6 +81,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
+        actions: const [MenuOption()],
         automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
         elevation: 0,
@@ -115,6 +118,43 @@ class TaskFormScreenState extends State<TaskFormScreen> {
               ),
             ),
           ],
+        ),
+        leading: (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
+            ? Container()
+            : Container(
+          margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+              border: Border.all(color: AppColors.markColor), borderRadius: BorderRadius.circular(6)),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(130.dp),
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineOuImage ?? ''),
+                    height: 19.dp,
+                    width: 19.dp,
+                    errorBuilder: (context, error, stackTrace) => squareNetworkCacheImgWidget(
+                      imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                      height: 22.dp,
+                      width: 22.dp,
+                    ),
+                  ),
+                ),
+              ),
+              // SizedBox(
+              //   width: 6.dp,
+              // ),
+              AppText(
+                text: AppSharedPreference.getOuShortName ?? '',
+                fontWeight: FontWeight.w600,
+                fontSize: 12.dp,
+                color: AppColors.black,
+              )
+            ],
+          ),
         ),
       ),
       body: Padding(

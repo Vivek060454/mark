@@ -238,7 +238,10 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                             if (homeController
                                 .selectedMediaIndices.isNotEmpty) {
                               homeController.postContentController();
-                            } else {}
+                            } else {
+
+
+                            }
                           },
                     child: Container(
                       padding:
