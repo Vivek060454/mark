@@ -5,7 +5,6 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/module/mit/widget/large_qr_code.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/random_color.dart';
@@ -58,142 +57,97 @@ class SummaryScreen extends StatefulWidget {
 
 class _SummaryScreenState extends State<SummaryScreen> {
   final MitController mitController = Get.find();
-  final HomeController homeController =  Get.find();
+  final HomeController homeController = Get.find();
 
   bool isConnectedToInternet = false;
 
   apiCall() async {
     await mitController.getOrdersHistoryService();
-    isConnectedToInternet = await CheckInternetConnection().internetAvailable();
-    setState(() {});
+    // isConnectedToInternet = await CheckInternetConnection().internetAvailable();
+    // setState(() {});
   }
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await apiCall();
+
+      if (mounted) {
+        setState(() {});
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      // appBar: AppBar(
-      //   toolbarHeight: 90,
-      //   titleSpacing: 12,
-      //   automaticallyImplyLeading: false,
-      //   backgroundColor: AppColors.white,
-      //   elevation: 0,
-      //   title: Row(
-      //     children: [
-      //       Column(
-      //         crossAxisAlignment: CrossAxisAlignment.start,
-      //         children: [
-      //           QrImageView(
-      //             padding: EdgeInsets.zero,
-      //             foregroundColor: AppColors.primaryColor1,
-      //             data: (AppSharedPreference.getUserId ?? 0).toString(),
-      //             version: QrVersions.auto,
-      //             size: 44,
-      //           ),
-      //           const AppText(
-      //             text: 'click to enlarge',
-      //             fontSize: 4,
-      //             fontWeight: FontWeight.w400,
-      //             color: AppColors.lightTextColor,
-      //             fontFamily: AppString.tcccFontFamilyName,
-      //           ),
-      //         ],
-      //       ),
-      //       const SizedBox(width: 12),
-      //       const Expanded(
-      //         child: Column(
-      //           crossAxisAlignment: CrossAxisAlignment.start,
-      //           children: [
-      //             AppText(
-      //               text: 'Black Marvin',
-      //               fontSize: 18,
-      //               fontWeight: FontWeight.w400,
-      //               color: AppColors.redColor,
-      //             ),
-      //             AppText(
-      //               text: 'Team : INSWA-UP-LKO-001356',
-      //               fontSize: 10,
-      //               fontWeight: FontWeight.w400,
-      //               color: AppColors.lightTextColor,
-      //             ),
-      //           ],
-      //         ),
-      //       ),
-      //       Badge.count(
-      //         count: 1,
-      //         child: CircleAvatar(
-      //           backgroundColor: AppColors.orangeColor.withOpacity(0.5),
-      //           backgroundImage: const AssetImage('assets/icons/person.png'),
-      //           // Replace with actual image asset
-      //           radius: 20,
-      //         ),
-      //       ),
-      //     ],
-      //   ),
-      // ),
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: AppBar(
-                elevation: 0,
-                actions: const [MenuOption()],
-                backgroundColor: AppColors.white,
-                title: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.all(8.0),
+          child: AppBar(
+            elevation: 0,
+            actions: const [MenuOption()],
+            backgroundColor: AppColors.white,
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: AppSharedPreference.getUserName ?? '',
+                  fontSize: 18,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.redColor,
+                ),
+                Obx(
+                  () => mitController.orderHistoryLoading.value
+                      ? const SizedBox()
+                      : AppText(
+                          text: 'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                          fontSize: 10,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.lightTextColor,
+                        ),
+                ),
+                // ),
+              ],
+            ),
+            leading: Row(
+              children: [
+                Column(
                   children: [
-                    AppText(
-                      text: 'Black Marvin',
-                      fontSize: 18,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.redColor,
+                    GestureDetector(
+                      onTap: () {
+                        enLargeQr();
+                      },
+                      child: QrImageView(
+                        padding: EdgeInsets.zero,
+                        foregroundColor: AppColors.primaryColor1,
+                        data: (AppSharedPreference.getUserId ?? 0).toString(),
+                        version: QrVersions.auto,
+                        size: 44,
+                      ),
                     ),
-                    AppText(
-                      text: 'Team : INSWA-UP-LKO-001356',
-                      fontSize: 10,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.lightTextColor,
+                    const Center(
+                      child: AppText(
+                        text: 'click to enlarge',
+                        fontSize: 4,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.lightTextColor,
+                        fontFamily: AppString.tcccFontFamilyName,
+                      ),
                     ),
                   ],
                 ),
-                leading: Row(children: [
-                  Column(
-                    children: [
-                      GestureDetector(
-                        onTap: (){
-                          enLargeQr();
-                        },
-                        child: QrImageView(
-                          padding: EdgeInsets.zero,
-                          foregroundColor: AppColors.primaryColor1,
-                          data: (AppSharedPreference.getUserId ?? 0).toString(),
-                          version: QrVersions.auto,
-                          size: 44,
-                        ),
-                      ),
-                      const Center(
-                        child: AppText(
-                          text: 'click to enlarge',
-                          fontSize: 4,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.lightTextColor,
-                          fontFamily: AppString.tcccFontFamilyName,
-                        ),
-                      ),
-                    ],
-                  ),
-                ]))),
+              ],
+            ),
+          ),
+        ),
       ),
 
       body: Obx(
-        () => mitController.isChannelLoading.value
+        () => mitController.orderHistoryLoading.value
             ? loadingWidget()
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,7 +175,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontSize: 8,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.liveMits ?? '',
+                                        text: mitController.orderHistoryModel.value.liveMits.toString() == 'null'
+                                            ? ''
+                                            : mitController.orderHistoryModel.value.liveMits.toString(),
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: AppString.tcccFontFamilyName,
@@ -243,7 +199,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontSize: 8,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.totalMits ?? '',
+                                        text: mitController.orderHistoryModel.value.totalMits.toString() == 'null'
+                                            ? ''
+                                            : mitController.orderHistoryModel.value.totalMits.toString(),
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: AppString.tcccFontFamilyName,
@@ -273,7 +231,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                         fontWeight: FontWeight.w600,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.totalExecutions ?? '',
+                                        text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
+                                            ? ''
+                                            : mitController.orderHistoryModel.value.totalExecutions.toString(),
                                         fontSize: 26,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: AppString.tcccFontFamilyName,
@@ -317,7 +277,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               ),
                               const SizedBox(height: 20),
                               Obx(() {
-                                final teamMembers = mitController.teamMemberModel.value.teamMembers;
+                                final teamMembers = mitController.orderHistoryModel.value.teamMembers;
                                 if (teamMembers == null || teamMembers.isEmpty) {
                                   return SizedBox(
                                     width: MediaQuery.sizeOf(context).width,
@@ -331,7 +291,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 }
 
                                 return SizedBox(
-                                  height: 70, // Set height to fit the avatars
+                                  height: 70, 
                                   child: ListView.builder(
                                     padding: EdgeInsets.zero,
                                     scrollDirection: Axis.horizontal,
@@ -387,38 +347,48 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const SizedBox(height: 8),
                   // Order Items
                   Expanded(
-                    child: ListView.builder(
-                      itemCount: mitController.orderHistoryModel.value.data?.data?.length ?? 0,
-                      itemBuilder: (context, index) {
-                        var data = mitController.orderHistoryModel.value.data?.data?[index];
-                        return OrderItem(
-                          isConnectedToInternet: isConnectedToInternet,
-                          onTap: () async {
-                            !await CheckInternetConnection().internetAvailable()
-                                ? AppSnackBar.showSnackBar(
-                                    message: 'Please Connect with Internet', title: 'Internet Connection')
-                                : AppSnackBar.showSnackBar(
-                                    message: 'This feature is under development',
-                                    title: 'Coming soon!!',
-                                    backgroundColor: AppColors.secondaryColor,
-                                  );
-                          },
-                          title: data?.userName ?? '',
-                          channel: data?.channelName ?? '',
-                          ouName: data?.ouName ?? '',
-                          status: 'In progress',
-                          bgColor: getRandomColorForIndex(index, [
-                            AppColors.orderCardColorF1,
-                            AppColors.orderCardColorF2,
-                          ]),
-                          statusColor: getRandomColorForIndex(index, [
-                            AppColors.orangeColorLight,
-                            AppColors.greenDarkColor,
-                          ]),
-                        );
-                      },
-                      padding: const EdgeInsets.all(16),
-                    ),
+                    child: (mitController.orderHistoryModel.value.data?.data ?? []).isEmpty
+                        ? const Center(
+                            child: AppText(
+                              text: 'No Order Found',
+                              fontSize: 15,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppString.tcccFontFamilyName,
+                            ),
+                          )
+                        : ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: mitController.orderHistoryModel.value.data?.data?.length ?? 0,
+                            itemBuilder: (context, index) {
+                              var data = mitController.orderHistoryModel.value.data?.data?[index];
+                              return OrderItem(
+                                isConnectedToInternet: isConnectedToInternet,
+                                onTap: () async {
+                                  !await CheckInternetConnection().internetAvailable()
+                                      ? AppSnackBar.showSnackBar(
+                                          message: 'Please Connect with Internet', title: 'Internet Connection')
+                                      : AppSnackBar.showSnackBar(
+                                          message: 'This feature is under development',
+                                          title: 'Coming soon!!',
+                                          backgroundColor: AppColors.secondaryColor,
+                                        );
+                                },
+                                title: data?.userName ?? '',
+                                channel: data?.channelName ?? '',
+                                ouName: data?.ouName ?? '',
+                                status: 'In progress',
+                                bgColor: getRandomColorForIndex(index, [
+                                  AppColors.orderCardColorF1,
+                                  AppColors.orderCardColorF2,
+                                ]),
+                                statusColor: getRandomColorForIndex(index, [
+                                  AppColors.orangeColorLight,
+                                  AppColors.greenDarkColor,
+                                ]),
+                              );
+                            },
+                            padding: const EdgeInsets.all(16),
+                          ),
                   ),
                   const SizedBox(height: 80),
                 ],
@@ -489,18 +459,18 @@ class TeamMemberAvatar extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8.0),
       child: SizedBox(
-        width: 57,
+        width: 80,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            CircleAvatar(
-              radius: 20,
-              // backgroundColor: Colors.white,
-              child: CircleAvatar(
-                radius: 20,
-                backgroundImage:
-                    imageUrl != null ? NetworkImage(imageUrl!) : const AssetImage('assets/icons/person.png'),
-                // child: Icon(Icons.person)
+            roundNetworkCacheImgWidget(
+              imageUrl: imageUrl ?? '',
+              height: 35.dp,
+              width: 35.dp,
+              errorWidget: (p0, p1, p2) => SizedBox(
+                height: 35.dp,
+                width: 35.dp,
+                child:Image.asset('assets/icons/person.png'),
               ),
             ),
             const SizedBox(height: 4),
@@ -626,19 +596,20 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
   final BottomNavController bottomNavController = Get.find();
   final CameraControllerX _cameraControllerX = Get.find();
   final MitController mitController = Get.find();
-  bool showAlernatescreen = false;
+
+  // bool showAlernatescreen = false;
   bool checkTodayFormSubmitted = false;
 
   @override
   void initState() {
     super.initState();
     bottomNavController.pageController = PageController(initialPage: 1);
-    mitController.getRole();
+    // mitController.getRole();
 
-    showAlernatescreen = mitController.roleId.value;
+    // showAlernatescreen = mitController.roleId.value;
     checkTodayFormSubmitted = mitController.hasSubmittedData.value;
-    log('show alternate screen getRole  ${showAlernatescreen}');
-    log('getRole ${showAlernatescreen}');
+    // log('show alternate screen getRole  ${showAlernatescreen}');
+    // log('getRole ${showAlernatescreen}');
   }
 
   Color _getColorForTab(int index) {

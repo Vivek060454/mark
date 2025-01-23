@@ -63,12 +63,12 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       // authController.isPhoneValid.value = 2;
     }
     _tabController = TabController(length: 2, vsync: this);
-    _controller = AnimationController(
-      duration: const Duration(seconds: 3),
-      vsync: this,
-    );
-    _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
-    _controller.forward();
+    // _controller = AnimationController(
+    //   duration: const Duration(seconds: 3),
+    //   vsync: this,
+    // );
+    // _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+    // _controller.forward();
   }
 
   Image markLogo = Image.asset(

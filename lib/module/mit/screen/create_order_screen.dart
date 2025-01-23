@@ -122,7 +122,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     TextCapitalization.sentences,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'This field is required';
+                                    return 'Please enter outlet name';
                                   }
                                   // Check if value contains only alphanumeric characters and spaces
                                   if (!RegExp(r'^[a-zA-Z0-9\s]+$')
@@ -274,7 +274,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       child: Text(
         val?.name ?? '',
         style: TextStyle(
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          fontWeight: isSelected ? FontWeight.normal : FontWeight.normal,
         ),
       ),
     );

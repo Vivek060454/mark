@@ -48,95 +48,106 @@ Future<void> selectCoverImage(bool isEdit) async {
                 ),
                 SizedBox(height: 2.h),
                 Expanded(
-                  child: ListView.builder(
-                    itemCount: mitController.argDataList.length,
-                    itemBuilder: (context, index) {
-                      if (mitController.argDataList[index].isEmpty) {
-                        return const SizedBox();
-                      }
+                  child: ScrollbarTheme(
+                    data: ScrollbarThemeData(
+                      thumbColor: WidgetStateProperty.all(AppColors.redGradient1.withOpacity(0.7)),
+                      thickness: WidgetStateProperty.all(8.0),
+                      radius: const Radius.circular(8.0), 
+                    ),
+                    child: Scrollbar(
+                      thumbVisibility: true,
+                      radius: const Radius.circular(8),
+                      child: ListView.builder(
+                        itemCount: mitController.argDataList.length,
+                        itemBuilder: (context, index) {
+                          if (mitController.argDataList[index].isEmpty) {
+                            return const SizedBox();
+                          }
 
-                      return Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: GridView.builder(
-                          physics: const NeverScrollableScrollPhysics(),
-                          shrinkWrap: true,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            mainAxisSpacing: 0.0,
-                            crossAxisSpacing: 8.0,
-                            childAspectRatio: 1.0,
-                          ),
-                          itemCount: mitController.argDataList[index].length,
-                          itemBuilder: (context, secondIndex) {
-                            return MyRippleEffectWidget(
-                              onTap: () {
-                                mitController.imageSelected.value =
-                                    '$index+$secondIndex';
-                              },
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: AppColors.dialogBorderGrey,
-                                    width: 0.5,
-                                  ),
-                                  borderRadius: BorderRadius.circular(4.0),
-                                ),
-                                child: Stack(
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(4.0),
-                                      child: SizedBox(
-                                        width: double.infinity,
-                                        height: double.infinity,
-                                        child: Image.file(
-                                          File(mitController.argDataList[index]
-                                              [secondIndex]),
-                                          fit: BoxFit.cover,
-                                        ),
+                          return Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: GridView.builder(
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                mainAxisSpacing: 0.0,
+                                crossAxisSpacing: 8.0,
+                                childAspectRatio: 1.0,
+                              ),
+                              itemCount: mitController.argDataList[index].length,
+                              itemBuilder: (context, secondIndex) {
+                                return MyRippleEffectWidget(
+                                  onTap: () {
+                                    mitController.imageSelected.value =
+                                        '$index+$secondIndex';
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: AppColors.dialogBorderGrey,
+                                        width: 0.5,
                                       ),
+                                      borderRadius: BorderRadius.circular(4.0),
                                     ),
-                                    Align(
-                                      alignment: Alignment.topRight,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                            top: 5.0, right: 5),
-                                        child: Obx(
-                                          () => Container(
-                                            height: 14,
-                                            width: 14,
-                                            decoration: BoxDecoration(
-                                              border: Border.all(
-                                                color: AppColors.white
-                                                    .withOpacity(0.6),
-                                              ),
-                                              shape: BoxShape.circle,
+                                    child: Stack(
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(4.0),
+                                          child: SizedBox(
+                                            width: double.infinity,
+                                            height: double.infinity,
+                                            child: Image.file(
+                                              File(mitController.argDataList[index]
+                                                  [secondIndex]),
+                                              fit: BoxFit.cover,
                                             ),
-                                            child: Container(
-                                              height: 14,
-                                              width: 14,
-                                              decoration: BoxDecoration(
-                                                color: mitController
-                                                            .imageSelected
-                                                            .value ==
-                                                        '$index+$secondIndex'
-                                                    ? AppColors.white
-                                                    : AppColors.transparent,
-                                                shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                        Align(
+                                          alignment: Alignment.topRight,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                                top: 5.0, right: 5),
+                                            child: Obx(
+                                              () => Container(
+                                                height: 14,
+                                                width: 14,
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                    color: AppColors.white
+                                                        .withOpacity(0.6),
+                                                  ),
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: Container(
+                                                  height: 14,
+                                                  width: 14,
+                                                  decoration: BoxDecoration(
+                                                    color: mitController
+                                                                .imageSelected
+                                                                .value ==
+                                                            '$index+$secondIndex'
+                                                        ? AppColors.white
+                                                        : AppColors.transparent,
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ),
-                                      ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      );
-                    },
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 ),
                 SizedBox(height: 2.h),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class MyRippleEffectWidget extends StatelessWidget {
   ///callback function when tap is received.
   final void Function()? onTap;
+  final void Function()? onDoubleTap;
 
   ///border radius of ripple effect
   final double borderRadius;
@@ -21,6 +22,7 @@ class MyRippleEffectWidget extends StatelessWidget {
   const MyRippleEffectWidget(
       {super.key,
       this.onTap,
+      this.onDoubleTap,
       this.borderRadius = 5,
       required this.child,
       this.chipBehavior = Clip.none,
@@ -35,6 +37,7 @@ class MyRippleEffectWidget extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(borderRadius),
         onTap: onTap,
+        onDoubleTap: onDoubleTap,
         splashColor: splashColor,
         highlightColor: Colors.transparent,
         child: Ink(

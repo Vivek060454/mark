@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/network_cache_image_widget.dart';
 
 import '../../../helper/shared_preference.dart';
 import '../../../utils/app_colors.dart';
@@ -20,12 +23,10 @@ class CongratulationsScreen extends StatefulWidget {
 }
 
 class _CongratulationsScreenState extends State<CongratulationsScreen> {
-
   final MitController mitController = Get.find();
 
   apiCall() async {
-    await mitController.teamMemberService(
-        rlID: AppSharedPreference.getRoleId ?? -1);
+    await mitController.teamMemberService(rlID: AppSharedPreference.getRlId.toString()).then((value) => navigateToBottom());
   }
 
   @override
@@ -33,9 +34,13 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
     // TODO: implement initState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
-    Timer(const Duration(seconds: 3),
-        () => Get.offAll(const BottomNavigationScreenN()));
-    // Future.delayed(const Duration(seconds: 3),() => Get.offAll( const BottomNavigationScreenN()),);
+   }
+
+  navigateToBottom() async {
+    await Future.delayed(
+      const Duration(seconds: 2),
+    );
+    // Get.offAllNamed(Routes.bottomNavigationScreen);
   }
 
   @override
@@ -131,13 +136,12 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                         const SizedBox(height: 16),
                         Expanded(
                           child: Obx(() {
-                            final teamMembers =
-                                mitController.teamMemberModel.value.teamMembers;
+                            final teamMembers = mitController.teamMemberModel.value.teamMembers;
                             if (teamMembers == null || teamMembers.isEmpty) {
                               return const SizedBox();
                             }
                             return ListView.builder(
-                              itemCount: teamMembers.length,
+                              itemCount: teamMembers?.length ?? 0,
                               itemBuilder: (context, index) {
                                 final member = teamMembers[index];
                                 return _TeammateTile(
@@ -177,9 +181,10 @@ class _TeammateTile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CircleAvatar(
-          // backgroundColor: color,
-          child: Image.network(imageUrl),
+        roundNetworkCacheImgWidget(
+          imageUrl: imageUrl,
+          height: 30.dp,
+          width: 30.dp,
         ),
         const SizedBox(
           width: 8,

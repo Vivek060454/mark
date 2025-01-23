@@ -32,11 +32,16 @@ class MitController extends GetxController {
   RxBool isConnectWithRlLoading = false.obs;
   RxBool roleId = false.obs;
   RxBool hasSubmittedData = false.obs; // Tracks submission status
-  Rx<DateTime> lastSubmissionDate =
-      DateTime.now().obs; // Tracks last submission date
+  Rx<DateTime> lastSubmissionDate = DateTime.now().obs; // Tracks last submission date
 
   getRole() {
-    roleId.value = AppSharedPreference.getRoleId == 2 ? true : false;
+    if (AppSharedPreference.getRoleId == 2) {
+      roleId.value = true;
+    } else if (AppSharedPreference.getRlId != null) {
+      roleId.value = true;
+    } else {
+      roleId.value = false;
+    }
     log('getRole id ${roleId.value} ${AppSharedPreference.getRoleId}');
   }
 
@@ -146,6 +151,7 @@ class MitController extends GetxController {
     }
   }
 
+
   Future<void> getEditChannelDataApi(String orderId) async {
     try {
       // channelDataModel.value = ChannelDataModel();
@@ -215,10 +221,9 @@ class MitController extends GetxController {
       isConnectWithRlLoading.value = true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
-        isConnectWithRlLoading.value = true;
+        isConnectWithRlLoading.value = false;
       } else {
-        final response =
-            await MitService.connectWithRl(rlID: rlID, userID: userID);
+        final response = await MitService.connectWithRl(rlID: rlID, userID: userID);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("connectWithRlController json:--> $json");
@@ -228,16 +233,16 @@ class MitController extends GetxController {
               message: json["message"],
               backgroundColor: AppColors.successColour,
             );
-           await AppSharedPreference.setRlId(rlID);
-            isConnectWithRlLoading.value = true;
-            Get.off(const CongratulationsScreen());
+            await AppSharedPreference.setRlId(rlID);
+            isConnectWithRlLoading.value = false;
+            Get.offAll(() => const CongratulationsScreen());
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: json["message"],
             );
             Get.back();
-            isConnectWithRlLoading.value = true;
+            isConnectWithRlLoading.value = false;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
@@ -262,11 +267,11 @@ class MitController extends GetxController {
         title: 'Error',
         message: e.toString(),
       );
-      isConnectWithRlLoading.value = true;
+      isConnectWithRlLoading.value = false;
 
       log("writeCommentController e:- $e st:- $st");
     } finally {
-      isConnectWithRlLoading.value = true;
+      isConnectWithRlLoading.value = false;
     }
   }
 
@@ -351,8 +356,7 @@ class MitController extends GetxController {
       Navigator.pop(Get.context!);
       Navigator.pop(Get.context!);
     } else {
-      var filteredData =
-          outlets.where((element) => element.isSynced == false).toList();
+      var filteredData = outlets.where((element) => element.isSynced == false).toList();
       if (filteredData.isNotEmpty) {
         for (var a in filteredData) {
           await submitFormDataApi(
@@ -482,8 +486,7 @@ class MitController extends GetxController {
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
             hasSubmittedData.value = true;
             lastSubmissionDate.value = DateTime.now(); // Local timezone
-            await AppSharedPreference.setLastSubmissionDate(
-                lastSubmissionDate.value.toIso8601String());
+            await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
             getOrdersHistoryService();
             if (navigation != false) {
               Navigator.pop(Get.context!);
@@ -600,19 +603,18 @@ class MitController extends GetxController {
   }
 
   Rx<OrderHistoryModel> orderHistoryModel = OrderHistoryModel().obs;
+  RxBool orderHistoryLoading = false.obs;
 
   Future<void> getOrdersHistoryService({bool? loading}) async {
     try {
       // channelDataModel.value = ChannelDataModel();
       // if (loading ?? false) {
-      isChannelLoading.value = true;
-      errorInApiCall.value = false;
+      orderHistoryLoading.value = true;
       // }
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
-        isChannelLoading.value = false;
-        errorInApiCall.value = true;
-        fetchLocalChannelData();
+        orderHistoryLoading.value = false;
+
       } else {
         final response = await MitService.getOrdersHistoryService();
         if (response.statusCode == 200) {
@@ -620,23 +622,20 @@ class MitController extends GetxController {
           log("getChannelDataApi json:--> $json");
           if (json['status'] == 'success') {
             orderHistoryModel.value = OrderHistoryModel.fromJson(json);
-            errorInApiCall.value = false;
-            isChannelLoading.value = false;
+            orderHistoryLoading.value = false;
 
             // TODO: LOCAL DB
             // await DatabaseHelper.instance.insertJsonData(json);
           } else {
-            errorInApiCall.value = true;
+
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
-          errorInApiCall.value = true;
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
-          errorInApiCall.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -646,7 +645,6 @@ class MitController extends GetxController {
             logoutHelper();
           } else {}
         } else {
-          errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -654,16 +652,15 @@ class MitController extends GetxController {
         }
       }
     } catch (e, st) {
-      errorInApiCall.value = true;
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
       );
-      isChannelLoading.value = false;
+      orderHistoryLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
     } finally {
-      isChannelLoading.value = false;
+      orderHistoryLoading.value = false;
     }
   }
 
@@ -671,7 +668,7 @@ class MitController extends GetxController {
 
   Future<void> teamMemberService({
     bool? loading,
-    required int rlID,
+    required String rlID,
   }) async {
     try {
       // channelDataModel.value = ChannelDataModel();
@@ -685,8 +682,7 @@ class MitController extends GetxController {
         errorInApiCall.value = true;
         fetchLocalChannelData();
       } else {
-        final response =
-            await MitService.teamMemberService(rlId: rlID.toString());
+        final response = await MitService.teamMemberService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
@@ -738,8 +734,7 @@ class MitController extends GetxController {
     }
   }
 
-  Rx<ChannelMilestonesModel> channelMilestonesModel =
-      ChannelMilestonesModel().obs;
+  Rx<ChannelMilestonesModel> channelMilestonesModel = ChannelMilestonesModel().obs;
 
   Future<void> getMilestonesByChannelService({
     bool? loading,
@@ -756,14 +751,12 @@ class MitController extends GetxController {
         isChannelLoading.value = false;
         errorInApiCall.value = true;
       } else {
-        final response = await MitService.getMilestonesByChannelService(
-            rlId: rlID.toString());
+        final response = await MitService.getMilestonesByChannelService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
           if (json['status'] == 'success') {
-            channelMilestonesModel.value =
-                ChannelMilestonesModel.fromJson(json);
+            channelMilestonesModel.value = ChannelMilestonesModel.fromJson(json);
             errorInApiCall.value = false;
             isChannelLoading.value = false;
 
@@ -815,8 +808,7 @@ class MitController extends GetxController {
     String? storedDate = AppSharedPreference.getLastSubmissionDate;
 
     if (storedDate != null) {
-      DateTime savedDate =
-          DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
+      DateTime savedDate = DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
 
       // Check if the saved date is not today
       if (!_isSameDay(DateTime.now(), savedDate)) {
@@ -828,9 +820,7 @@ class MitController extends GetxController {
 
   // Helper to compare if two dates are on the same calendar day
   bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year &&
-        date1.month == date2.month &&
-        date1.day == date2.day;
+    return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
   }
 
   @override

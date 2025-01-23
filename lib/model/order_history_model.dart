@@ -11,17 +11,21 @@ String orderHistoryModelToJson(OrderHistoryModel data) => json.encode(data.toJso
 class OrderHistoryModel {
   final String? status;
   final String? message;
-  final String? liveMits;
-  final String? totalMits;
-  final String? totalExecutions;
+  final String? teamCode;
+  final dynamic liveMits;
+  final dynamic totalMits;
+  final dynamic totalExecutions;
+  final List<TeamMember>? teamMembers;
   final Data? data;
 
   OrderHistoryModel({
     this.status,
     this.message,
+    this.teamCode,
     this.liveMits,
     this.totalMits,
     this.totalExecutions,
+    this.teamMembers,
     this.data,
   });
 
@@ -29,17 +33,21 @@ class OrderHistoryModel {
     status: json["status"],
     message: json["message"],
     liveMits: json["live_mits"],
+    teamCode: json["team_code"],
     totalMits: json["total_mits"],
     totalExecutions: json["total_executions"],
+    teamMembers: json["team_members"] == null ? [] : List<TeamMember>.from(json["team_members"]!.map((x) => TeamMember.fromJson(x))),
     data: json["data"] == null ? null : Data.fromJson(json["data"]),
   );
 
   Map<String, dynamic> toJson() => {
     "status": status,
     "message": message,
+    "team_code": teamCode,
     "live_mits": liveMits,
     "total_mits": totalMits,
     "total_executions": totalExecutions,
+    "team_members": teamMembers == null ? [] : List<dynamic>.from(teamMembers!.map((x) => x.toJson())),
     "data": data?.toJson(),
   };
 }
@@ -173,5 +181,28 @@ class Link {
     "url": url,
     "label": label,
     "active": active,
+  };
+}
+class TeamMember {
+  int? id;
+  String? name;
+  String? profileImage;
+
+  TeamMember({
+    this.id,
+    this.name,
+    this.profileImage,
+  });
+
+  factory TeamMember.fromJson(Map<String, dynamic> json) => TeamMember(
+    id: json["id"],
+    name: json["name"],
+    profileImage: json["profile_image"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "profile_image": profileImage,
   };
 }

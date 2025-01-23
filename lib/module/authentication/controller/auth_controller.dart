@@ -37,6 +37,12 @@ class AuthController extends GetxController {
     }
   }
 
+  clearLoginCons() {
+    loginIdEmail.clear();
+    loginIdPhone.clear();
+    otpCon.clear();
+  }
+
   Future<void> getOtpController({
     required String loginId,
     required bool emailOrNot,
@@ -143,6 +149,7 @@ class AuthController extends GetxController {
             }
             AppSharedPreference.setRoleId(loginModel.value.user?.roleId ?? 0);
             AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
+            clearLoginCons();
             Get.offAllNamed(Routes.progressStepScreen);
           } else {
             hasError.value = true;
