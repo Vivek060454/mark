@@ -29,7 +29,8 @@ class CommentWidget extends StatefulWidget {
 }
 
 class _CommentWidgetState extends State<CommentWidget> {
-  final HomeController homeController = Get.put(HomeController());
+  final HomeController homeController = Get.find();
+
   final ScrollController _scrollController = ScrollController();
 
   @override

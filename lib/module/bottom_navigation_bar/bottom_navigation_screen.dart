@@ -25,6 +25,7 @@ import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../helper/internet_helper_realtime_controller.dart';
+import '../home/controller/home_controller.dart';
 import '../mit/screen/mit_form_screen.dart';
 
 RxInt selectedTab = 0.obs;
@@ -47,6 +48,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
       Get.put(ExecutionsController());
   final ExecutionsController executionsController =
       Get.put(ExecutionsController());
+  final HomeController homeController = Get.put(HomeController());
+
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
   final MitController mitController = Get.find();
 final NetworkController networkController=Get.put(NetworkController());

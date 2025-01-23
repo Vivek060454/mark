@@ -38,7 +38,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
-  final HomeController homeController = Get.put(HomeController());
+  final HomeController homeController = Get.find();
   final MitController mitController = Get.find();
   final ScrollController _scrollController = ScrollController();
   final GlobalKey appBarKey = GlobalKey();

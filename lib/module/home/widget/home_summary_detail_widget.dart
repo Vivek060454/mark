@@ -170,7 +170,8 @@ class NumberAnimation extends StatefulWidget {
 }
 
 class _NumberAnimationState extends State<NumberAnimation> {
-  final homeController = Get.put(HomeController());
+  final HomeController homeController = Get.find();
+
 
   late Timer _timer;
   int _displayedNumber = 0; // The random number to display

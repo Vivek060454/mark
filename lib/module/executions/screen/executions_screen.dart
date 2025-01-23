@@ -37,7 +37,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   final ExecutionsController executionsController = Get.find();
   final GlobalKey appBarKey = GlobalKey();
   TextEditingController serach = TextEditingController();
-  final HomeController homeController = Get.put(HomeController());
+  final HomeController homeController = Get.find();
 
   Timer? _debounce;
   final stt.SpeechToText _speechToText = stt.SpeechToText();

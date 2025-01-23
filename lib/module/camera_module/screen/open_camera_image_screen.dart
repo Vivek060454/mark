@@ -23,7 +23,7 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
   final MitController mitController = Get.find();
   final BottomNavController bottomNavController = Get.find();
   bool loading = false;
-  final homeController = Get.put(HomeController());
+  final homeController = Get.find();
 
   @override
   void initState() {
@@ -92,12 +92,16 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                                         Get.forceAppUpdate();
                                         mitController.uploadImageAsPost(image: compressed1File);
                                       } else {
+                                        File? compressed1File = await mitController.testCompressAndGetFile(
+                                            File(widget.imagePath),
+                                            '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
+
                                         Navigator.pop(context);
 
-                                        // homeController.mediaFiles
-                                        //     .add(XFile(widget.imagePath));
-                                        // homeController.postContentController();
-                                        //
+                                        homeController.mediaFiles
+                                            .add(compressed1File);
+                                        homeController.postContentController();
+
 
                                         bottomNavController.pageController.animateToPage(
                                           1,
