@@ -69,7 +69,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
                 animatedContainer: true,
               ),
             ),
-            leading: MyRippleEffectWidget(
+            leading:    AppSharedPreference.getRoleId == 2?const SizedBox(): MyRippleEffectWidget(
               onTap: () {
                 if(  AppSharedPreference.getRoleId==2){
                   AppSnackBar.showSnackBar(

@@ -196,7 +196,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               controller: serach,
               onChanged: (val) => _performSearch(val),
               decoration: InputDecoration(
-                hintText: "Search for “your city",
+                hintText: "Search ",
+
+                // hintText: "Search for “your city",
                 fillColor: AppColors.lightShadeGreyColor,
                 filled: true,
                 prefixIcon: MyRippleEffectWidget(

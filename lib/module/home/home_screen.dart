@@ -109,7 +109,10 @@ class _HomeScreenState extends State<HomeScreen>
                   : Container(),
               leading: homeController.currentHeight.value ==
                       MediaQuery.of(context).size.height * 0.88
-                  ? MyRippleEffectWidget(
+                  ?
+              AppSharedPreference.getRoleId == 2?const SizedBox():
+
+              MyRippleEffectWidget(
                       onTap: () {
                         if (AppSharedPreference.getRoleId == 2) {
                           AppSnackBar.showSnackBar(
@@ -355,8 +358,10 @@ class _HomeScreenState extends State<HomeScreen>
                         ),
                         homeController.currentHeight.value ==
                                 MediaQuery.of(context).size.height * 0.88
-                            ? Container()
-                            : MyRippleEffectWidget(
+                            ? Container():
+
+                        AppSharedPreference.getRoleId == 2?SizedBox():
+                            MyRippleEffectWidget(
                                 onTap: () {
                                   if (AppSharedPreference.getRoleId == 2) {
                                     AppSnackBar.showSnackBar(

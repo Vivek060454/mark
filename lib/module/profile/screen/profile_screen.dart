@@ -86,7 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 animatedContainer: true,
               ),
             ),
-            leading: MyRippleEffectWidget(
+            leading:    AppSharedPreference.getRoleId == 2?SizedBox(): MyRippleEffectWidget(
               onTap: () {
                 if(  AppSharedPreference.getRoleId==2){
                   AppSnackBar.showSnackBar(
