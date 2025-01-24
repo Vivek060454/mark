@@ -18,7 +18,7 @@ class AppBidding extends Bindings {
     Get.put<SplashController>(SplashController());
     Get.put<MitController>(MitController());
 
-    Get.put<HomeController>(HomeController());
+    // Get.put<HomeController>(HomeController());
 
 
     Get.put<NetworkController>(NetworkController());

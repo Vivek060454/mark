@@ -50,7 +50,7 @@ class _ScrollingContainerAnimationState
           // Hide item 3 once it moves to the left and transition completes
           Future.delayed(Duration(milliseconds: 800), () {
             setState(() {
-              hideItem3.value = true; // Hide item 3 after it completes movement
+              hideItem3.value = true;
               verticalPosition.value = 0;
               horizontalPosition.value = 0;
               currentIndex.value = 0;

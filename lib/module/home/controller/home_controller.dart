@@ -81,22 +81,22 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     getOuApi();
-
-    ever(ouModel, (_) {
-      if (AppSharedPreference.getOuShortName != null &&
-          ouModel.value.data != null) {
-        final matchingOu = ouModel.value.data!.firstWhere(
-          (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
-          orElse: () => OuList(),
-        );
-
-        if (matchingOu.acronyms != null) {
-          selectedOu.value = matchingOu.acronyms!;
-        } else {
-          selectedOu.value = "";
-        }
-      }
-    });
+  //
+  //   // (ouModel, (_) {
+  //   //   if (AppSharedPreference.getOuShortName != null &&
+  //   //       ouModel.value.data != null) {
+  //   //     final matchingOu = ouModel.value.data!.firstWhere(
+  //   //       (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
+  //   //       orElse: () => OuList(),
+  //   //     );
+  //   //
+  //   //     if (matchingOu.acronyms != null) {
+  //   //       selectedOu.value = matchingOu.acronyms!;
+  //   //     } else {
+  //   //       selectedOu.value = "";
+  //   //     }
+  //   //   }
+  //   // });
   }
 
   Future<void> getPostController({required int page}) async {
@@ -1275,6 +1275,19 @@ class HomeController extends GetxController {
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouModel.value = OuModel.fromJson(json);
+            if (AppSharedPreference.getOuShortName != null &&
+                ouModel.value.data != null) {
+              final matchingOu = ouModel.value.data!.firstWhere(
+                    (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
+                orElse: () => OuList(),
+              );
+
+              if (matchingOu.acronyms != null) {
+                selectedOu.value = matchingOu.acronyms!;
+              } else {
+                selectedOu.value = "";
+              }
+            }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

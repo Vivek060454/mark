@@ -10,7 +10,7 @@ class NetworkController extends GetxController {
   final Connectivity _connectivity = Connectivity();
   StreamSubscription<List<ConnectivityResult>>? _subscription;
   final MitController _mitController = Get.find();
-  final HomeController _homeController = Get.find();
+  // final HomeController _homeController = Get.find();
 
   var showBackOnline = false.obs;
   var isConnected = true.obs;
@@ -57,7 +57,7 @@ class NetworkController extends GetxController {
 
     if (AppSharedPreference.jwtToken != null && newConnectionState) {
       await _mitController.fetchOutlets(navigation: false);
-      await _homeController.syncOfflinePosts();
+      // await _homeController.syncOfflinePosts();
     }
   }
 

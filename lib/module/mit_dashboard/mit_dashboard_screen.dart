@@ -95,73 +95,65 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                 [])
                 .isEmpty
                 ? const CircularLoader()
-                : Expanded(
-              child: Column(
+                : Column(
 
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.only(topLeft: Radius.circular(8),topRight: Radius.circular(8)),
-                        color: AppColors.boxShadeGreyColor
-                      ),
-                      child: Table(
-                        children: [
-                          TableRow(
-                            children: [
-                              AppText(text: 'OU'),
-                              AppText(text: 'User'),
-                              AppText(text: 'Excecution')
-                            ]
-                          )
-                        ],
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.only(topLeft: Radius.circular(8),topRight: Radius.circular(8)),
+                          color: AppColors.boxShadeGreyColor
+                        ),
+                        child: Table(
+                          children: [
+                            TableRow(
+                              children: [
+                                AppText(text: 'OU'),
+                                AppText(text: 'User'),
+                                AppText(text: 'Excecution')
+                              ]
+                            )
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding:
-                    const EdgeInsets.only(bottom: 55),
-                    child: CustomListView<OuDashboardList>(
-                        scrollController: mitDashboardController
-                            .currentHeight.value ==
-                            MediaQuery.of(context)
-                                .size
-                                .height *
-                                0.38
-                            ? true
-                            : false,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 2),
+                    Padding(
+                      padding:
+                      const EdgeInsets.only(bottom: 55),
+                      child: CustomListView<OuDashboardList>(
 
-                        listOfData: mitDashboardController.ouDashboardModel
-                            .value.data ??
-                            [],
-                        itemBuilder: (context, dashboard, index) {
+                        scrollDirection: Axis.vertical,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 2),
 
-                          return Column(
-                            children: [
-                              Table(
+                          listOfData: mitDashboardController.ouDashboardModel
+                              .value.data ??
+                              [],
+                          itemBuilder: (context, dashboard, index) {
 
-                                children: [
-                                  TableRow(
-                                      children: [
-                                        AppText(text: dashboard.name??'',fontSize: 16.dp,fontWeight: FontWeight.w600,color: AppColors.grey,),
-                                        AppText(text: '${dashboard.totalUsers??''}',fontSize: 16.dp,fontWeight: FontWeight.w400,color: AppColors.grey,),
-                                        AppText(text:  '${dashboard.totalExecutions??''}',fontSize: 16.dp,fontWeight: FontWeight.w400,color: AppColors.grey,)
-                                      ]
-                                  )
-                                ],
-                              ),
-                              Divider()
-                            ],
-                          );
-                        }),
-                  ),
-                ],
-              ),
-            )),
+                            return Column(
+                              children: [
+                                Table(
+
+                                  children: [
+                                    TableRow(
+                                        children: [
+                                          AppText(text: dashboard.name??'',fontSize: 16.dp,fontWeight: FontWeight.w600,color: AppColors.grey,),
+                                          AppText(text: '${dashboard.totalUsers??''}',fontSize: 16.dp,fontWeight: FontWeight.w400,color: AppColors.grey,),
+                                          AppText(text:  '${dashboard.totalExecutions??''}',fontSize: 16.dp,fontWeight: FontWeight.w400,color: AppColors.grey,)
+                                        ]
+                                    )
+                                  ],
+                                ),
+                                Divider()
+                              ],
+                            );
+                          }),
+                    ),
+                  ],
+                )),
           ),
         ),
     );

@@ -416,7 +416,15 @@ class _HomeScreenState extends State<HomeScreen>
                             (homeController.postModel.value.postData?.data ??
                                         [])
                                     .isEmpty
-                                ? const CircularLoader()
+                                ?  Center(
+                              child: AppText(
+                                text: 'No Data Found...',
+                                fontWeight: FontWeight.w400,
+                                fontSize: 16.dp,
+                                textAlign: TextAlign.center,
+                                letterSpacing: 0.5,
+                              ),
+                            )
                                 : Expanded(
                                     child: Padding(
                                       padding:
