@@ -81,7 +81,7 @@ apiCall()async{
 
           return Padding(
             padding: const EdgeInsets.all(16.0),
-            child: Html(data: contentToShow),
+            child: SingleChildScrollView(child: Html(data: contentToShow)),
           );
         }),
       ),
