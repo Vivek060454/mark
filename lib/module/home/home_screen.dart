@@ -109,12 +109,9 @@ class _HomeScreenState extends State<HomeScreen>
                   : Container(),
               leading: homeController.currentHeight.value ==
                       MediaQuery.of(context).size.height * 0.88
-                  ?
-
-
-              MyRippleEffectWidget(
+                  ? MyRippleEffectWidget(
                       onTap: () {
-                        if(  AppSharedPreference.getRoleId==2){
+                        if (AppSharedPreference.getRoleId == 2) {
                           AppSnackBar.showSnackBar(
                             title: 'Error',
                             backgroundColor: AppColors.red,
@@ -140,8 +137,9 @@ class _HomeScreenState extends State<HomeScreen>
                           : Container(
                               width: MediaQuery.of(context).size.width * 0.31,
                               margin: const EdgeInsets.symmetric(
-                                  horizontal: 2, vertical: 4),
-                              padding: const EdgeInsets.all(8),
+                                  horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 2, vertical: 8),
                               decoration: BoxDecoration(
                                 border: Border.all(color: AppColors.markColor),
                                 borderRadius: BorderRadius.circular(6),
@@ -360,11 +358,11 @@ class _HomeScreenState extends State<HomeScreen>
                             ? Container()
                             : MyRippleEffectWidget(
                                 onTap: () {
-                                  if(  AppSharedPreference.getRoleId==2){
+                                  if (AppSharedPreference.getRoleId == 2) {
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
                                       backgroundColor: AppColors.red,
-                                      message:"You don't have an access",
+                                      message: "You don't have an access",
                                     );
                                     return;
                                   }
