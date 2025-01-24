@@ -15,6 +15,8 @@ class OrderHistoryModel {
   final dynamic liveMits;
   final dynamic totalMits;
   final dynamic totalExecutions;
+  final dynamic activeUser;
+  final dynamic noOfTeams;
   final List<TeamMember>? teamMembers;
   final Data? data;
 
@@ -26,6 +28,8 @@ class OrderHistoryModel {
     this.totalMits,
     this.totalExecutions,
     this.teamMembers,
+    this.activeUser,
+    this.noOfTeams,
     this.data,
   });
 
@@ -34,6 +38,8 @@ class OrderHistoryModel {
     message: json["message"],
     liveMits: json["live_mits"],
     teamCode: json["team_code"],
+    activeUser: json["active_users"],
+    noOfTeams: json["no_of_teams"],
     totalMits: json["total_mits"],
     totalExecutions: json["total_executions"],
     teamMembers: json["team_members"] == null ? [] : List<TeamMember>.from(json["team_members"]!.map((x) => TeamMember.fromJson(x))),
@@ -45,6 +51,8 @@ class OrderHistoryModel {
     "message": message,
     "team_code": teamCode,
     "live_mits": liveMits,
+    "active_users": activeUser,
+    "no_of_teams": noOfTeams,
     "total_mits": totalMits,
     "total_executions": totalExecutions,
     "team_members": teamMembers == null ? [] : List<dynamic>.from(teamMembers!.map((x) => x.toJson())),

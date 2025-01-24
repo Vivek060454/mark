@@ -159,7 +159,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
                     child: Row(
                       children: [
-                        // Live MITS
+                        // Active users
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,14 +171,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   Column(
                                     children: [
                                       const AppText(
-                                        text: 'Live MITS',
+                                        text: 'Active users',
                                         color: AppColors.redColor,
                                         fontSize: 8,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.liveMits.toString() == 'null'
+                                        text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
                                             ? ''
-                                            : mitController.orderHistoryModel.value.liveMits.toString(),
+                                            : mitController.orderHistoryModel.value.activeUser.toString(),
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: AppString.tcccFontFamilyName,
@@ -195,14 +195,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   Column(
                                     children: [
                                       const AppText(
-                                        text: 'Total MITS',
+                                        text: 'Total teams',
                                         color: AppColors.redColor,
                                         fontSize: 8,
                                       ),
                                       AppText(
-                                        text: mitController.orderHistoryModel.value.totalMits.toString() == 'null'
+                                        text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
                                             ? ''
-                                            : mitController.orderHistoryModel.value.totalMits.toString(),
+                                            : mitController.orderHistoryModel.value.noOfTeams.toString(),
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: AppString.tcccFontFamilyName,
@@ -374,10 +374,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                           backgroundColor: AppColors.secondaryColor,
                                         );
                                 },
-                                title: data?.userName ?? '',
+                                title: data?.outletName ?? '',
                                 channel: data?.channelName ?? '',
                                 ouName: data?.ouName ?? '',
-                                status: 'In progress',
+                                status: 'Complete',
                                 bgColor: getRandomColorForIndex(index, [
                                   AppColors.orderCardColorF1,
                                   AppColors.orderCardColorF2,
@@ -543,6 +543,8 @@ class OrderItem extends StatelessWidget {
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textHintColor,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -557,7 +559,7 @@ class OrderItem extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             AppText(
-              text: 'Channel : $channel',
+              text: channel,
               color: AppColors.textHintColorLight,
               fontSize: 14,
               fontWeight: FontWeight.w400,
