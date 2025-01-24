@@ -982,9 +982,21 @@ final
       isLoadingPost.value = true;
 
       if (!await CheckInternetConnection().internetAvailable()) {
-        AppSnackBar.noInterNetSnackBar();
+        await _databaseHelper.savePendingPost({
+          'caption': caption.text,
+          'mediaFiles': mediaFiles.map((file) => file.path).toList(),
+        });
+        Get.toNamed(Routes.bottomNavigationScreen);
+
+        AppSnackBar.showSnackBar(
+          title: 'Offline Mode',
+          message: 'Post saved locally and will be uploaded when online.',
+          backgroundColor: AppColors.primaryColor1,
+        );
+
         isLoadingPost.value = false;
         return;
+
       }
 
       final response = await HomeService.createPost(
@@ -1039,6 +1051,32 @@ final
       isLoadingPost.value = false;
     }
   }
+
+  Future<void> syncOfflinePosts() async {
+    if (!await CheckInternetConnection().internetAvailable()) return;
+
+    List<Map<String, dynamic>> pendingPosts = await _databaseHelper.getPendingPosts();
+
+    for (var post in pendingPosts) {
+      final response = await HomeService.createPost(
+        caption: post['caption'],
+        mediaFiles: (post['mediaFiles'] as List<dynamic>).map((path) => XFile(path)).toList(),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        if (json['status'] == 'success') {
+          await _databaseHelper.removePendingPost(post['caption']);
+          AppSnackBar.showSnackBar(
+            title: 'Success',
+            message: 'Offline post uploaded successfully!',
+            backgroundColor: AppColors.green,
+          );
+        }
+      }
+    }
+  }
+
 
   Future<void> translateComment(int index) async {
     try {
@@ -1096,7 +1134,6 @@ final
     });
   }
 
-  // Toggle translation globally
   void toggleTranslation() {
     isTranslated.value = !isTranslated.value;
   }

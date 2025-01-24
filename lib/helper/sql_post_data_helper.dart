@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -50,8 +52,15 @@ class DatabaseHelperV2 {
             json TEXT
           )
         ''');
+        await db.execute('''
+          CREATE TABLE pending_posts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            caption TEXT NOT NULL,
+            mediaFiles TEXT NOT NULL
+          )
+        ''');
       },
-      version: 3,
+      version: 1,
     );
   }
 
@@ -158,4 +167,35 @@ class DatabaseHelperV2 {
     await db.delete('privacy_policy');
   }
 
+  Future<void> savePendingPost(Map<String, dynamic> post) async {
+    final db = await database;
+    await db.insert('pending_posts', {
+      'caption': post['caption'],
+      'mediaFiles': jsonEncode(post['mediaFiles']),
+    });
+  }
+
+  Future<List<Map<String, dynamic>>> getPendingPosts() async {
+    final db = await database;
+    final result = await db.query('pending_posts');
+
+    return result.map((post) => {
+      'caption': post['caption'] as String? ?? '',
+      'mediaFiles': post['mediaFiles'] != null
+          ? jsonDecode(post['mediaFiles'] as String)
+          : [],
+    }).toList();
+  }
+
+  // Remove pending post by caption
+  Future<void> removePendingPost(String caption) async {
+    final db = await database;
+    await db.delete('pending_posts', where: 'caption = ?', whereArgs: [caption]);
+  }
+
+  // Clear all pending posts
+  Future<void> clearPendingPosts() async {
+    final db = await database;
+    await db.delete('pending_posts');
+  }
 }

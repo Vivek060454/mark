@@ -8,6 +8,8 @@ import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 import 'package:mark_app/module/splash/controller/splash_controller.dart';
 
+import '../module/home/controller/home_controller.dart';
+
 
 
 class AppBidding extends Bindings {
@@ -15,6 +17,10 @@ class AppBidding extends Bindings {
   void dependencies() {
     Get.put<SplashController>(SplashController());
     Get.put<MitController>(MitController());
+
+    Get.put<HomeController>(HomeController());
+
+
     Get.put<NetworkController>(NetworkController());
     Get.put<AuthController>(AuthController());
     Get.put<BottomNavController>(BottomNavController());

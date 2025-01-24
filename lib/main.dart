@@ -54,8 +54,8 @@ class MarkApp extends StatelessWidget {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       notificationServices.requestNotificationPermission();
       notificationServices.forgroundMessage();
-      notificationServices.firebaseInit(Get.context!);
-      notificationServices.setupInteractMessage(Get.context!);
+      notificationServices.firebaseInit(context);
+      notificationServices.setupInteractMessage(context);
       notificationServices.isTokenRefresh();
 
       notificationServices.getDeviceToken().then((value){

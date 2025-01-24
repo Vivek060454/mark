@@ -41,7 +41,6 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final ProfileController _profileController = Get.put(ProfileController());
   final ExecutionsController _executionsController = Get.put(ExecutionsController());
   final ExecutionsController executionsController = Get.put(ExecutionsController());
-  final HomeController homeController = Get.put(HomeController());
 
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
   final MitController mitController = Get.find();
