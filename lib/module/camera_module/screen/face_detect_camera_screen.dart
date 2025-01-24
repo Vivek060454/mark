@@ -15,8 +15,9 @@ import 'package:sensors_plus/sensors_plus.dart';
 class FaceDetectCameraScreen extends StatefulWidget {
   final int? index;
   final bool? uploadOnTheGo;
+  final int checkRoutes;
 
-  const FaceDetectCameraScreen({super.key, this.index, this.uploadOnTheGo});
+  const FaceDetectCameraScreen({super.key, this.index, this.uploadOnTheGo,this.checkRoutes=1});
 
   @override
   State<FaceDetectCameraScreen> createState() => _FaceDetectCameraScreenState();
@@ -217,6 +218,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                                     imagePath: image.path,
                                     index: widget.index,
                                     uploadOnTheGo: widget.uploadOnTheGo,
+                                    checkRoutes: widget.checkRoutes,
                                   ),
                                 );
                               },

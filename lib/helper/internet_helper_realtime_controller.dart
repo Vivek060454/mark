@@ -4,10 +4,13 @@ import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 
+import '../module/home/controller/home_controller.dart';
+
 class NetworkController extends GetxController {
   final Connectivity _connectivity = Connectivity();
   StreamSubscription<List<ConnectivityResult>>? _subscription;
   final MitController _mitController = Get.find();
+  final HomeController _homeController = Get.find();
 
   var showBackOnline = false.obs;
   var isConnected = true.obs;
@@ -22,12 +25,14 @@ class NetworkController extends GetxController {
   /// Check the initial network connection state
   Future<void> checkInitialConnection() async {
     final result = await _connectivity.checkConnectivity();
-    _updateConnectionStatus(result.isNotEmpty ? result : [ConnectivityResult.none]);
+    _updateConnectionStatus(
+        result.isNotEmpty ? result : [ConnectivityResult.none]);
   }
 
   /// Listen for network connection changes
   void monitorNetworkChanges() {
-    _subscription = _connectivity.onConnectivityChanged.listen((List<ConnectivityResult> results) {
+    _subscription = _connectivity.onConnectivityChanged
+        .listen((List<ConnectivityResult> results) {
       final result = results.isNotEmpty ? results : [ConnectivityResult.none];
       _updateConnectionStatus(result);
     });
@@ -36,7 +41,8 @@ class NetworkController extends GetxController {
   /// Update connection status and handle UI-related tasks
   Future<void> _updateConnectionStatus(List<ConnectivityResult> result) async {
     final wasConnected = isConnected.value;
-    final newConnectionState = result.contains(ConnectivityResult.none) ? false : true;
+    final newConnectionState =
+        result.contains(ConnectivityResult.none) ? false : true;
 
     if (newConnectionState != wasConnected) {
       if (!newConnectionState) {
@@ -51,6 +57,7 @@ class NetworkController extends GetxController {
 
     if (AppSharedPreference.jwtToken != null && newConnectionState) {
       await _mitController.fetchOutlets(navigation: false);
+      await _homeController.syncOfflinePosts();
     }
   }
 

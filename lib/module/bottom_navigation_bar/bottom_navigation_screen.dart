@@ -13,7 +13,9 @@ import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
+import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
+import 'package:mark_app/module/mit/screen/mit_form_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
@@ -23,14 +25,16 @@ import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../helper/internet_helper_realtime_controller.dart';
-import '../home/controller/home_controller.dart';
+import '../mit/screen/mit_form_screen.dart';
 
 RxInt selectedTab = 0.obs;
 
 class BottomNavigationScreen extends StatefulWidget {
   final int initialTabIndex;
+  final bool showAlternateScreen;
 
-  const BottomNavigationScreen({super.key, this.initialTabIndex = 0});
+  const BottomNavigationScreen(
+      {super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
@@ -39,14 +43,13 @@ class BottomNavigationScreen extends StatefulWidget {
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
-  final ExecutionsController _executionsController = Get.put(ExecutionsController());
-  final ExecutionsController executionsController = Get.put(ExecutionsController());
-  final HomeController homeController = Get.put(HomeController());
-
+  final ExecutionsController _executionsController =
+      Get.put(ExecutionsController());
+  final ExecutionsController executionsController =
+      Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
   final MitController mitController = Get.find();
-  final NetworkController networkController = Get.put(NetworkController());
-
+final NetworkController networkController=Get.put(NetworkController());
   @override
   void initState() {
     super.initState();
@@ -80,21 +83,17 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // log('getRole id:: ${mitController.roleId.value} ${AppSharedPreference.getRoleId}');
+    log('getRole id:: ${mitController.roleId.value} ${AppSharedPreference.getRoleId}');
 
-    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value =
+        MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
         physics: selectedTab.value == 0
-            ?
-        AppSharedPreference.getRoleId==2?
-        const NeverScrollableScrollPhysics():
-        const ClampingScrollPhysics()
-            : const
-
-        NeverScrollableScrollPhysics(),
+            ? const ClampingScrollPhysics()
+            : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
@@ -146,8 +145,9 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                   Stack(
                     alignment: Alignment.center,
                     children: [
+
                       Container(
-                        margin: const EdgeInsets.only(bottom: 5),
+                        margin: EdgeInsets.only(bottom: 5),
                         height: 70.dp,
                         padding: EdgeInsets.symmetric(horizontal: 10.dp),
                         decoration: BoxDecoration(
@@ -165,15 +165,23 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                     Container(
                                       height: 3.dp,
                                       decoration: BoxDecoration(
-                                          color: index == selectedTab.value ? _getColorForTab(index) : AppColors.white,
+                                          color: index == selectedTab.value
+                                              ? _getColorForTab(index)
+                                              : AppColors.white,
                                           borderRadius: const BorderRadius.only(
-                                              bottomRight: Radius.circular(8), bottomLeft: Radius.circular(8))),
+                                              bottomRight: Radius.circular(8),
+                                              bottomLeft: Radius.circular(8))),
                                     ),
                                     Container(
                                       height: 60.dp,
                                       // width: 60.dp,
                                       margin: EdgeInsets.only(
-                                        right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
+                                        right: index ==
+                                                bottomNavController
+                                                        .bottomTabName.length -
+                                                    1
+                                            ? 0
+                                            : 8.dp,
                                       ),
 
                                       decoration: BoxDecoration(
@@ -192,22 +200,30 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                       ),
                                       child: MyRippleEffectWidget(
                                         borderRadius: 10,
-                                        splashColor: AppColors.hintTextColor.withOpacity(0.2),
+                                        splashColor: AppColors.hintTextColor
+                                            .withOpacity(0.2),
                                         onTap: () {
                                           selectedTab.value = index;
                                         },
                                         child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.end,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
                                           children: [
                                             IconWidget(
-                                              image: bottomNavController.bottomImage[index],
+                                              image: bottomNavController
+                                                  .bottomImage[index],
                                               // height: 11.dp,
                                             ),
                                             SizedBox(height: 5.dp),
                                             AppText(
-                                              text: bottomNavController.bottomTabName[index],
-                                              fontSize: selectedTab.value == index ? 12.dp : 10.dp,
+                                              text: bottomNavController
+                                                  .bottomTabName[index],
+                                              fontSize:
+                                                  selectedTab.value == index
+                                                      ? 12.dp
+                                                      : 10.dp,
                                               maxLines: 1,
                                               decoration: TextDecoration.none,
                                               overflow: TextOverflow.ellipsis,
@@ -232,7 +248,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                             return Container(
                               height: 15.dp,
                               width: MediaQuery.of(context).size.width,
-                              decoration: const BoxDecoration(color: AppColors.primaryColor1),
+                              decoration: BoxDecoration(color: AppColors.primaryColor1),
                               child: Center(
                                 child: AppText(
                                   text: 'No connection',
@@ -243,13 +259,13 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                               ),
                             );
                           } else if (networkController.showBackOnline.value) {
-                            Future.delayed(const Duration(seconds: 3), () {
+                            Future.delayed(Duration(seconds: 3), () {
                               networkController.showBackOnline.value = false;
                             });
                             return Container(
                               height: 15.dp,
                               width: MediaQuery.of(context).size.width,
-                              decoration: const BoxDecoration(color: Colors.green),
+                              decoration: BoxDecoration(color: Colors.green),
                               child: Center(
                                 child: AppText(
                                   text: 'Back online',
@@ -260,10 +276,11 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                               ),
                             );
                           } else {
-                            return const SizedBox.shrink();
+                            return SizedBox.shrink(); // Hide the message
                           }
                         }),
                       )
+
                     ],
                   ),
                 ],

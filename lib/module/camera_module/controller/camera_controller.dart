@@ -21,6 +21,7 @@ class CameraControllerX extends GetxController {
   var isFrontCamera = false.obs;
   Offset? focusPosition;
   RxBool showFocusIndicator = false.obs;
+  RxInt routeCheck = 0.obs;
 
   @override
   void onInit() async {
@@ -39,7 +40,9 @@ class CameraControllerX extends GetxController {
       cameraController = CameraController(
         backCamera,
         ResolutionPreset.veryHigh,
-        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888,
+        imageFormatGroup: Platform.isAndroid
+            ? ImageFormatGroup.yuv420
+            : ImageFormatGroup.bgra8888,
         enableAudio: false,
       );
       await cameraController.initialize().then((_) {
@@ -56,7 +59,9 @@ class CameraControllerX extends GetxController {
       cameraController = CameraController(
         cameras[cameraIndex],
         ResolutionPreset.veryHigh,
-        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888,
+        imageFormatGroup: Platform.isAndroid
+            ? ImageFormatGroup.yuv420
+            : ImageFormatGroup.bgra8888,
         enableAudio: false,
       );
       await cameraController.initialize();
@@ -146,7 +151,8 @@ class CameraControllerX extends GetxController {
   RxBool modelLoading = false.obs;
   RxBool predictingObjectDetection = false.obs;
   RxBool personDetect = false.obs;
-  RxList<ResultObjectDetection>? detectedObjects = <ResultObjectDetection>[].obs;
+  RxList<ResultObjectDetection>? detectedObjects =
+      <ResultObjectDetection>[].obs;
   ModelObjectDetection? objectModel;
 
   Future loadModel() async {
@@ -222,7 +228,8 @@ class CameraControllerX extends GetxController {
         // Start the stopwatch
         // Stopwatch stopwatch = Stopwatch()..start();
 
-        List<ResultObjectDetection> data = await objectModel!.getCameraImagePrediction(
+        List<ResultObjectDetection> data =
+            await objectModel!.getCameraImagePrediction(
           cameraImage,
           rotation: cameras.first.sensorOrientation,
           minimumScore: 0.3,

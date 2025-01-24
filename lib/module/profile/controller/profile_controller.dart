@@ -141,11 +141,11 @@ class ProfileController extends GetxController {
           log("logOutApi json:--> $json");
           if (json['status'] == 'success') {
             await DatabaseHelper.instance.deleteOutletDatabase();
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.successColour,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.successColour,
+            // );
             AppSharedPreference.clear();
             Get.offAllNamed(Routes.login);
             WidgetsBinding.instance.addPostFrameCallback((_) => selectedTab.value = 0);

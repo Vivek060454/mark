@@ -135,11 +135,11 @@ class AuthController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("verifyOtpController json:--> $json");
           if (json['status'] == 'success') {
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.successColour,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.successColour,
+            // );
             hasError.value = false;
             loginModel.value = LoginModel.fromJson(json);
             AppSharedPreference.setJwtToken(loginModel.value.accessToken ?? '');

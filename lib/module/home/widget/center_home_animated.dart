@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
@@ -17,12 +18,12 @@ class ScrollingContainerAnimation extends StatefulWidget {
 
 class _ScrollingContainerAnimationState
     extends State<ScrollingContainerAnimation> {
-  double _verticalPosition = 0.0;
-  double _horizontalPosition = 0.0;
-  int _currentIndex = 0;
-  bool _showItem4 = false;
-  bool _moveItem3Left = false;
-  bool _hideItem3 = false; // New flag to hide item 3
+  var verticalPosition = 0.0.obs;
+  var horizontalPosition = 0.0.obs;
+  var currentIndex = 0.obs;
+  var showItem4 = false.obs;
+  var moveItem3Left = false.obs;
+  var hideItem3 = false.obs;
   Timer? _timer;
 
   @override
@@ -34,31 +35,31 @@ class _ScrollingContainerAnimationState
   void _startAnimation() {
     _timer = Timer.periodic(Duration(seconds: 2), (timer) {
       setState(() {
-        if (_currentIndex < 2) {
-          _verticalPosition -= 100; // Scroll items up
-        } else if (_currentIndex == 2) {
-          _moveItem3Left = true; // Start moving item 3 to the left
+        if (currentIndex.value < 2) {
+          verticalPosition.value -= 100; // Scroll items up
+        } else if (currentIndex.value == 2) {
+          moveItem3Left.value = true; // Start moving item 3 to the left
           Future.delayed(Duration(milliseconds: 600), () {
             setState(() {
-              _showItem4 = true; // Show item 4 after item 3 scrolls left
+              showItem4.value = true; // Show item 4 after item 3 scrolls left
             });
           });
         }
 
-        if (_currentIndex == 3) {
+        if (currentIndex.value == 3) {
           // Hide item 3 once it moves to the left and transition completes
           Future.delayed(Duration(milliseconds: 800), () {
             setState(() {
-              _hideItem3 = true; // Hide item 3 after it completes movement
-              _verticalPosition = 0;
-              _horizontalPosition = 0;
-              _currentIndex = 0;
-              _showItem4 = false;
-              _moveItem3Left = false;
+              hideItem3.value = true; // Hide item 3 after it completes movement
+              verticalPosition.value = 0;
+              horizontalPosition.value = 0;
+              currentIndex.value = 0;
+              showItem4.value = false;
+              moveItem3Left.value = false;
             });
           });
         } else {
-          _currentIndex++;
+          currentIndex.value++;
         }
       });
     });
@@ -235,7 +236,7 @@ class _ScrollingContainerAnimationState
           ),
         ),
       ),
-      _showItem4
+      showItem4.value
           ? Container(
               height: MediaQuery.of(context).size.height * 0.1,
               alignment: Alignment.center,
@@ -288,13 +289,13 @@ class _ScrollingContainerAnimationState
               // Extended duration for smoothness
               curve: Curves.easeInOut,
               // Smooth transition curve
-              top: (index < 3) ? _verticalPosition + (index * 100) : null,
-              left: (index == 2 && _moveItem3Left)
+              top: (index < 3) ? verticalPosition.value + (index * 100) : null,
+              left: (index == 2 && moveItem3Left.value)
                   ? -MediaQuery.of(context)
                       .size
                       .width // Move Item 3 out of screen to the left
                   : 0,
-              right: (index == 2 && _moveItem3Left)
+              right: (index == 2 && moveItem3Left.value)
                   ? MediaQuery.of(context).size.width
                   : 0,
               // Off-screen after moving

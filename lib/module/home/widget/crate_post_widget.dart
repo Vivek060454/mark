@@ -63,12 +63,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
         ],
       ),
       body: Padding(
-        padding: EdgeInsets.only(
-          left: 16,
-          right: 16,
-          top: 16,
-          bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-        ),
+        padding: EdgeInsets.all(16),
         child: Obx(
           () => SingleChildScrollView(
             child: Column(

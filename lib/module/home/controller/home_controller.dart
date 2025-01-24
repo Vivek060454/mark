@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mark_app/model/home_banner_model.dart';
 import 'package:mark_app/model/score_card_model.dart';
+import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
@@ -66,11 +67,9 @@ class HomeController extends GetxController {
   final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
 
   RxDouble currentHeight = 0.0.obs;
-final
-  TextEditingController commentText = TextEditingController();
+  final TextEditingController commentText = TextEditingController();
   TextEditingController caption = TextEditingController();
   final MitController mitController = Get.find();
-
 
   var isLoadingPost = false.obs;
   RxList<XFile> mediaFiles = <XFile>[].obs;
@@ -286,9 +285,7 @@ final
           homeBannerModel.value = newHomeBanner;
 
           await DatabaseHelperV2().clearHomeBanner();
-          await DatabaseHelperV2()
-              .saveHomeBanner(jsonEncode(json));
-
+          await DatabaseHelperV2().saveHomeBanner(jsonEncode(json));
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -331,11 +328,11 @@ final
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("writeCommentController json:--> $json");
           if (json['status'] == 'success') {
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
             isWriteCommentLoading.value = false;
             getCommentController(postId: postId, page: 1);
             commentText.clear();
@@ -446,11 +443,11 @@ final
             }
           } else {
             commentHasMoreData.value = false;
-            AppSnackBar.showSnackBar(
-              title: 'No comments found',
-              backgroundColor: AppColors.red,
-              message: 'There are no comments for this post.',
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'No comments found',
+            //   backgroundColor: AppColors.red,
+            //   message: 'There are no comments for this post.',
+            // );
           }
         } else {
           AppSnackBar.showSnackBar(
@@ -846,11 +843,11 @@ final
           log("deleteCommentController json:--> $json");
           if (json['status'] == 'success') {
             // postLikeListModel.value = PostLikeListModel.fromJson(json);
-            AppSnackBar.showSnackBar(
-              title: 'Success',
-              message: json["message"],
-              backgroundColor: AppColors.green,
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
             getCommentController(postId: postId, page: 1);
           } else {
             AppSnackBar.showSnackBar(
@@ -982,7 +979,18 @@ final
       isLoadingPost.value = true;
 
       if (!await CheckInternetConnection().internetAvailable()) {
-        AppSnackBar.noInterNetSnackBar();
+        await _databaseHelper.savePendingPost({
+          'caption': caption.text,
+          'mediaFiles': mediaFiles.map((file) => file.path).toList(),
+        });
+        Get.toNamed(Routes.bottomNavigationScreen);
+
+        AppSnackBar.showSnackBar(
+          title: 'Offline Mode',
+          message: 'Post saved locally and will be uploaded when online.',
+          backgroundColor: AppColors.primaryColor1,
+        );
+
         isLoadingPost.value = false;
         return;
       }
@@ -1037,6 +1045,34 @@ final
       log("postContentController error: $e $st");
     } finally {
       isLoadingPost.value = false;
+    }
+  }
+
+  Future<void> syncOfflinePosts() async {
+    if (!await CheckInternetConnection().internetAvailable()) return;
+
+    List<Map<String, dynamic>> pendingPosts =
+        await _databaseHelper.getPendingPosts();
+
+    for (var post in pendingPosts) {
+      final response = await HomeService.createPost(
+        caption: post['caption'],
+        mediaFiles: (post['mediaFiles'] as List<dynamic>)
+            .map((path) => XFile(path))
+            .toList(),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        if (json['status'] == 'success') {
+          await _databaseHelper.removePendingPost(post['caption']);
+          AppSnackBar.showSnackBar(
+            title: 'Success',
+            message: 'Offline post uploaded successfully!',
+            backgroundColor: AppColors.green,
+          );
+        }
+      }
     }
   }
 
@@ -1096,7 +1132,6 @@ final
     });
   }
 
-  // Toggle translation globally
   void toggleTranslation() {
     isTranslated.value = !isTranslated.value;
   }
@@ -1151,7 +1186,6 @@ final
     update(); // Notify UI to refresh
   }
 
-
   Future<void> chooseMediaSource(BuildContext context) async {
     final mediaSource = await showDialog<MediaSource>(
       context: context,
@@ -1172,8 +1206,9 @@ final
 
     if (mediaSource != null) {
       if (mediaSource == MediaSource.Image) {
-        Get.toNamed(Routes.faceDetectCameraScreen);
+        Get.to(()=>FaceDetectCameraScreen(checkRoutes:2));
         // pickImageFromCamera();
+        
       } else if (mediaSource == MediaSource.Video) {
         pickVideoFromCamera();
       }
@@ -1191,18 +1226,17 @@ final
 
       // Navigator.pop(context);
 
-   mediaFiles
-          .add(XFile(compressed1File?.path ?? ''));
+      mediaFiles.add(XFile(compressed1File?.path ?? ''));
 
       Get.toNamed(Routes.createPostBottomSheet);
     }
   }
 
   Future<void> pickVideoFromCamera() async {
-    final XFile? pickedFile = await picker.pickVideo(source: ImageSource.camera);
+    final XFile? pickedFile =
+        await picker.pickVideo(source: ImageSource.camera);
 
     if (pickedFile != null) {
-
       try {
         final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
           pickedFile.path,
