@@ -1,6 +1,73 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
-class MitDashboardController extends GetxController{
+import '../../../helper/check_internet_connection.dart';
+import '../../../helper/logout_helper.dart';
+import '../../../helper/snackbar_helper.dart';
+import '../../../model/ou_dashboard_data_model.dart';
+import '../../../utils/app_colors.dart';
+import '../service/mit_dashboard_service.dart';
 
+class MitDashboardController extends GetxController{
+  RxDouble currentHeight = 0.0.obs;
+
+  Rx<OuDashboardModel> ouDashboardModel = OuDashboardModel().obs;
+  RxBool isOuLoading=false.obs;
+
+  Future<void> getOuApi() async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isOuLoading.value = false;
+      } else {
+        final response = await MitBoardService.getOuService();
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getOuApi json:--> $json");
+          if (json['status'] == 'success') {
+            ouDashboardModel.value = OuDashboardModel.fromJson(json);
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isOuLoading.value = false;
+
+      log("getOuApi e:- $e st:- $st");
+    } finally {
+      isOuLoading.value = false;
+    }
+  }
 
 }

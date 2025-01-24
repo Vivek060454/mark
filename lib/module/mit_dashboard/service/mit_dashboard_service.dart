@@ -13,26 +13,18 @@ class MitBoardService {
 
   MitBoardService();
 
-  static Future<http.Response> connectWithRl({
-    required String rlID,
-    required int userID,
-  }) async {
+  static Future<http.Response> getOuService() async {
     try {
-      var body = {
-        'rl_id': rlID.toString(),
-        'user_id': userID.toString(),
-      };
       final headers = {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
-
-      final response = await _networkAPICall.post(AppConfig.connectWithRlUrl,
-          body: body, header: headers);
+      final response = await _networkAPICall.get(AppConfig.ouDashboardUrl,
+      header: headers);
       log('response ${response.body}');
       return response;
     } catch (e, st) {
-      log("connectWithRl error :- $e $st");
+      log("getOuService error :- $e $st");
       rethrow;
     }
   }
