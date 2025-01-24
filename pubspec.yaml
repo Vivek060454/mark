@@ -108,17 +108,21 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 #
-#flutter_launcher_icons:
-#  android: "launcher_icon"
-#  ios: true
-#  image_path: "assets/icons/launcher_icon.png"
-#  remove_alpha_ios: true
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/icon.png"
+  remove_alpha_ios: true
+
+
+
 
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/icons/
     - assets/fonts/
     - assets/ml_model/
+    - assets/icons/icon.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
