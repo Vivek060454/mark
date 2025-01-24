@@ -56,16 +56,16 @@ class CircularLoader extends StatelessWidget {
 
   List<String> _getRandomText() {
     List<List<String>> lines = [
-      ["Founded in 1886", "Coca-Cola was created by Dr. John Pemberton in Atlanta, Georgia."],
+      // ["Founded in 1886", "Coca-Cola was created by Dr. John Pemberton in Atlanta, Georgia."],
       ["World's Most Popular Soda", "Sold in over 200 countries worldwide."],
-      ["Original Price", "Coca-Cola was first sold for just 5 cents per glass."],
-      ["First Bottled", "Coca-Cola was first bottled in 1894 in Vicksburg, Mississippi."],
+      // ["Original Price", "Coca-Cola was first sold for just 5 cents per glass."],
+      // ["First Bottled", "Coca-Cola was first bottled in 1894 in Vicksburg, Mississippi."],
       ["Coke Red", "Its iconic red label dates back to the late 19th century."],
-      ["Santa Claus Connection", "Coca-Cola ads popularized the modern image of Santa in red and white."],
-      ["70 Million Servings", "Over 1.9 billion servings of Coca-Cola are consumed daily."],
-      ["Secret Formula", "The recipe is kept in a vault at the World of Coca-Cola in Atlanta."],
+      // ["Santa Claus Connection", "Coca-Cola ads popularized the modern image of Santa in red and white."],
+      // ["70 Million Servings", "Over 1.9 billion servings of Coca-Cola are consumed daily."],
+      // ["Secret Formula", "The recipe is kept in a vault at the World of Coca-Cola in Atlanta."],
       ["Diet Coke", "Launched in 1982, it became the best-selling low-calorie soft drink."],
-      ["Space Explorer", "Coca-Cola was the first soft drink consumed in space in 1985."],
+      // ["Space Explorer", "Coca-Cola was the first soft drink consumed in space in 1985."],
     ];
     return lines[Random().nextInt(lines.length)];
   }
