@@ -366,8 +366,12 @@ class _CommentWidgetState extends State<CommentWidget> {
                       onTap: homeController.isWriteCommentLoading.value
                           ? null
                           : () {
+                        if(homeController.commentText.text==''){
+
+                        }
+                        else{
                         homeController.writeCommentController(
-                            postId: widget.postId);
+                            postId: widget.postId);}
                       },
                       child: homeController.isWriteCommentLoading.value
                           ? const Center(
