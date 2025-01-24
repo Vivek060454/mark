@@ -35,10 +35,7 @@ class ProfileController extends GetxController {
   Rx<ProfileModel> profileModel = ProfileModel().obs;
 
   Future<void> getUserProfileApi(
-      {bool? saveProfileImage,
-      bool? saveOuImage,
-      bool? updateOtherData,
-      bool? navigationOffAllHome}) async {
+      {bool? saveProfileImage, bool? saveOuImage, bool? updateOtherData, bool? navigationOffAllHome}) async {
     try {
       isProfileLoading.value = true;
 
@@ -54,24 +51,15 @@ class ProfileController extends GetxController {
           if (json['status'] == 'success') {
             profileModel.value = ProfileModel.fromJson(json);
             if (updateOtherData == true) {
-              AppSharedPreference.setOuShortName(
-                  profileModel.value.user?.acronynms ?? '');
-              AppSharedPreference.setOuLongName(
-                  profileModel.value.user?.ouName ?? '');
-              AppSharedPreference.setOuColorCode(
-                  profileModel.value.user?.ouColorCode ?? '');
-              AppSharedPreference.setOnlineOuImage(
-                  profileModel.value.user?.ouImage ?? '');
-              AppSharedPreference.setOnlineProfileImage(
-                  profileModel.value.user?.profileImage ?? '');
-              AppSharedPreference.setLanguageCode(
-                  profileModel.value.user?.language ?? '');
-              AppSharedPreference.setMobileNumber(
-                  profileModel.value.user?.mobileNo ?? '');
-              AppSharedPreference.setEmail(
-                  profileModel.value.user?.email ?? '');
-              AppSharedPreference.setAvatarId(
-                  profileModel.value.user?.avatarId ?? 0);
+              AppSharedPreference.setOuShortName(profileModel.value.user?.acronynms ?? '');
+              AppSharedPreference.setOuLongName(profileModel.value.user?.ouName ?? '');
+              AppSharedPreference.setOuColorCode(profileModel.value.user?.ouColorCode ?? '');
+              AppSharedPreference.setOnlineOuImage(profileModel.value.user?.ouImage ?? '');
+              AppSharedPreference.setOnlineProfileImage(profileModel.value.user?.profileImage ?? '');
+              AppSharedPreference.setLanguageCode(profileModel.value.user?.language ?? '');
+              AppSharedPreference.setMobileNumber(profileModel.value.user?.mobileNo ?? '');
+              AppSharedPreference.setEmail(profileModel.value.user?.email ?? '');
+              AppSharedPreference.setAvatarId(profileModel.value.user?.avatarId ?? 0);
               AppSharedPreference.setUserName(profileModel.value.user?.name ?? '');
               AppSharedPreference.setPhoneCode(profileModel.value.user?.phoneCode ?? '');
 
@@ -81,16 +69,14 @@ class ProfileController extends GetxController {
             }
             try {
               if (saveProfileImage == true) {
-                String profileImagePath = await saveImageLocally(
-                    profileModel.value.user?.profileImage ?? '');
+                String profileImagePath = await saveImageLocally(profileModel.value.user?.profileImage ?? '');
 
                 if (profileImagePath.isNotEmpty) {
                   AppSharedPreference.setOfflineProfileImage(profileImagePath);
                 }
               }
               if (saveOuImage == true) {
-                String ouImagePath = await saveImageLocally(
-                    profileModel.value.user?.ouImage ?? '');
+                String ouImagePath = await saveImageLocally(profileModel.value.user?.ouImage ?? '');
                 if (ouImagePath.isNotEmpty) {
                   AppSharedPreference.setOfflineOuImage(ouImagePath);
                 }
@@ -162,7 +148,7 @@ class ProfileController extends GetxController {
             );
             AppSharedPreference.clear();
             Get.offAllNamed(Routes.login);
-            selectedTab.value = 0;
+            WidgetsBinding.instance.addPostFrameCallback((_) => selectedTab.value = 0);
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -202,7 +188,6 @@ class ProfileController extends GetxController {
 
   Future<void> privacyApi() async {
     try {
-
       if (!await CheckInternetConnection().internetAvailable()) {
         // If there's no internet, fetch from local database
         String? storedPrivacyPolicy = await DatabaseHelperV2().getPrivacyPolicy();
@@ -218,7 +203,7 @@ class ProfileController extends GetxController {
           );
         }
         privacyLoading.value = false;
-      }  else {
+      } else {
         final response = await ProfileService.policyService();
         if (response.statusCode == 200) {
           if (response.statusCode == 200) {
@@ -236,26 +221,27 @@ class ProfileController extends GetxController {
                 message: json["message"],
               );
             }
-        } else if (response.statusCode == 500) {
-          AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
-          final json = jsonDecode(utf8.decode(response.bodyBytes));
-          AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
-            message: json["message"],
-          );
-          if (response.statusCode == 401) {
-            logoutHelper();
+          } else if (response.statusCode == 500) {
+            AppSnackBar.serverErrorSnackBar();
+          } else if (response.statusCode == 401 || response.statusCode == 408) {
+            final json = jsonDecode(utf8.decode(response.bodyBytes));
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+            if (response.statusCode == 401) {
+              logoutHelper();
+            }
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error Status Code ${response.statusCode}',
+              backgroundColor: AppColors.red,
+              message: response.body,
+            );
           }
-        } else {
-          AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
-            message: response.body,
-          );
         }
-      }}
+      }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
         title: 'Error',
