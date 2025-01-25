@@ -71,7 +71,6 @@ dependencies:
   pinput: ^5.0.1
   country_code_picker:
     path: ./CountryCodePicker
-
   flutter_libphonenumber: ^2.5.0
   phone_numbers_parser: ^9.0.3
   photo_manager: ^3.6.3
@@ -108,11 +107,11 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 #
-flutter_launcher_icons:
-  android: true
-  ios: true
-  image_path: "assets/icons/icon.png"
-  remove_alpha_ios: true
+#flutter_launcher_icons:
+#  android: true
+#  ios: true
+#  image_path: "assets/icons/icon.png"
+#  remove_alpha_ios: true
 
 
 
@@ -122,7 +121,7 @@ flutter_launcher_icons:
     - assets/icons/
     - assets/fonts/
     - assets/ml_model/
-    - assets/icons/icon.png
+#    - assets/icons/icon.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
