@@ -50,23 +50,26 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
               child: child,
             );
           },
-          child: SizedBox(
-            width: 40, // Slightly larger to accommodate the rotating border
-            height: 40,
-            child: Center(
-              child: ClipOval(
-                child: Image.file(
-                  File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                  height: 32,
-                  width: 32,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return roundNetworkCacheImgWidget(
-                      imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                      height: 32,
-                      width: 32,
-                    );
-                  },
+          child: Badge.count(
+            count: 1,
+            child: SizedBox(
+              width: 40, // Slightly larger to accommodate the rotating border
+              height: 40,
+              child: Center(
+                child: ClipOval(
+                  child: Image.file(
+                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                    height: 32,
+                    width: 32,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return roundNetworkCacheImgWidget(
+                        imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                        height: 32,
+                        width: 32,
+                      );
+                    },
+                  ),
                 ),
               ),
             ),

@@ -156,18 +156,18 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                   children: [
                     const Divider(thickness: 0.5),
                     RichText(
-                      text: const TextSpan(
+                      text:  TextSpan(
                         text: "Adventure, ",
                         style: TextStyle(
                             color: Colors.black,
-                            fontSize: 25, // Reduced by 2px
+                            fontSize: 22.dp, // Reduced by 2px
                             fontFamily: AppString.tcccFontFamilyName),
                         children: [
                           TextSpan(
                             text: "begins\nnow",
                             style: TextStyle(
                                 color: AppColors.redColor,
-                                fontSize: 25, // Reduced by 2px
+                                fontSize: 22.dp, // Reduced by 2px
                                 fontFamily: AppString.tcccFontFamilyName),
                           ),
                         ],
@@ -210,8 +210,8 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                                       child: Image.asset(
                                         'assets/icons/upload_ellipse.png',
                                         fit: BoxFit.contain,
-                                        height: 110,
-                                        width: 110,
+                                        height: 90,
+                                        width: 90,
                                       ),
                                     ),
                                     Padding(
@@ -295,8 +295,8 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                                       child: Image.asset(
                                         'assets/icons/scan_ellipse.png',
                                         fit: BoxFit.contain,
-                                        height: 110,
-                                        width: 110,
+                                        height: 90,
+                                        width: 90,
                                       ),
                                     ),
                                     Padding(
