@@ -23,6 +23,7 @@ import '../../../widgets/icon_widget.dart';
 import '../../home/widget/crate_post_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
+import '../../select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -33,6 +34,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
+  final SelectLanguageAndAvatarController selectLanguageAndAvatarController =
+      Get.put(SelectLanguageAndAvatarController());
 
   final GlobalKey appBarKey = GlobalKey();
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
@@ -78,6 +81,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       setState(() {
         _pickedImage = File(image.path);
       });
+      selectLanguageAndAvatarController.setUserProfileController(
+          image: _pickedImage);
     }
   }
 
@@ -117,7 +122,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
-
 
   @override
   Widget build(BuildContext context) {

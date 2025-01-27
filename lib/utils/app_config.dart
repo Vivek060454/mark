@@ -43,6 +43,7 @@ class AppConfig {
   static const String teamMembersUrl = "api/team_members";
   static const String getMilestonesByChannelUrl = "api/getMilestonesByChannel";
   static const String uploadImageAsPostURL = "api/uploadImageAsPost";
+  static const String updateUserprofileUrl = "api/update_user_profile";
   static const String getEditChannelsDataUrl = "api/editOrder";
 
 }
