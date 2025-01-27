@@ -65,7 +65,8 @@ class _MenuOptionState extends State<MenuOption> {
                 right: 90,
                 child: MyRippleEffectWidget(
                     onTap: ()async{
-                      await FlutterCrispChat.openCrispChat(config: config);
+                      Get.toNamed(Routes.chatRoomScreen);
+                      // await FlutterCrispChat.openCrispChat(config: config);
                       _removeOverlay();
                     },
                     child: IconWidget(image: IconsAsset.chat,height: 32.dp,width: 32.dp,))),

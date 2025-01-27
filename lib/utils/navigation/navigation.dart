@@ -15,6 +15,7 @@ import 'package:mark_app/module/splash/screen/splash_screen.dart';
 import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 import '../../module/camera_module/screen/face_detect_camera_screen.dart';
+import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/home/post_screen.dart';
 import '../../module/home/widget/crate_post_widget.dart';
 import '../../module/profile/service/privacy_policy.dart';
@@ -41,6 +42,7 @@ mixin Routes {
   static const String postGalleryScreen = '/postGalleryScreen';
   static const String privacyPolicyScreen = '/privacyPolicyScreen';
   static const String faceDetectCameraScreen = '/faceDetectCameraScreen';
+  static const String chatRoomScreen = '/chatRoomScreen';
 
 
 
@@ -141,6 +143,11 @@ mixin Routes {
     GetPage<dynamic>(
       name: faceDetectCameraScreen,
       page: () =>  const FaceDetectCameraScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: chatRoomScreen,
+      page: () =>  const ChatRoomScreen(),
       transition: defaultTransition,
     ),
 

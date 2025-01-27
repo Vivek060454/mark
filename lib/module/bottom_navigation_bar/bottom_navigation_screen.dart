@@ -99,8 +99,9 @@ final NetworkController networkController=Get.put(NetworkController());
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0
-            ? const ClampingScrollPhysics()
+        physics: selectedTab.value == 0?
+          AppSharedPreference.getRoleId == 2?const NeverScrollableScrollPhysics():
+             const ClampingScrollPhysics()
             : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
