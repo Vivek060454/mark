@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen>
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8),
           child: AppBar(
               elevation: 0,
               actions: const [MenuOption()],

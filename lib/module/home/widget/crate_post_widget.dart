@@ -121,24 +121,24 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                               else
                                 Container(),
                             // Remove icon
-                            Positioned(
-                              top: 4,
-                              right: 4,
-                              child: InkWell(
-                                onTap: () {
-                                  final selectedFile = File(homeController.mediaFiles[listViewIndex].path);
-
-                                  final galleryIndex = homeController.selectedMediaIndices.toList()[listViewIndex];
-
-                                  homeController.removeMedia(galleryIndex, selectedFile); // Remove based on gallery index
-                                  log('Removed media at index: $galleryIndex');
-                                },
-                                child: const Icon(
-                                  Icons.close,
-                                  color: Colors.red,
-                                ),
-                              ),
-                            ),
+                            // Positioned(
+                            //   top: 4,
+                            //   right: 4,
+                            //   child: InkWell(
+                            //     onTap: () {
+                            //       final selectedFile = File(homeController.mediaFiles[listViewIndex].path);
+                            //
+                            //       final galleryIndex = homeController.selectedMediaIndices.toList()[listViewIndex];
+                            //
+                            //       homeController.removeMedia(galleryIndex, selectedFile); // Remove based on gallery index
+                            //       log('Removed media at index: $galleryIndex');
+                            //     },
+                            //     child: const Icon(
+                            //       Icons.close,
+                            //       color: Colors.red,
+                            //     ),
+                            //   ),
+                            // ),
                           ],
                         );
                       },

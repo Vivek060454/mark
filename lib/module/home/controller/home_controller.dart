@@ -34,6 +34,7 @@ enum MediaSource { Image, Video }
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
   RxBool isScoreCardLoading = false.obs;
+  var compressionProgress = 0.0.obs;
   RxBool isBannerLoading = false.obs;
   RxBool isCompressing = false.obs;
   RxBool isOuLoading = false.obs;
@@ -1174,21 +1175,47 @@ class HomeController extends GetxController {
     }
   }
 
-  void handleGallerySelection(int index, File selectedFile) {
+  void handleGallerySelection(int index, File selectedFile) async {
+    const int maxFiles = 20;
+    const int maxVideoDuration = 600;
+
     if (selectedMediaIndices.contains(index)) {
-      // Remove from selected media if already selected
       selectedMediaIndices.remove(index);
       mediaFiles.removeWhere((file) => file.path == selectedFile.path);
       log('Removed media at index: $index');
     } else {
-      // Add to selected media if not selected
+      if (mediaFiles.length >= maxFiles) {
+        AppSnackBar.showSnackBar(
+          title: "Limit Reached",
+          message: "You can select up to $maxFiles files only.",
+          backgroundColor: AppColors.red,
+        );
+        return;
+      }
+
+      if (_isVideo(selectedFile.path)) {
+        final videoDuration = await _getVideoDuration(selectedFile.path);
+        if (videoDuration > maxVideoDuration) {
+          AppSnackBar.showSnackBar(
+            title: "Video Too Long",
+            message: "Videos should be less than 10 minutes.",
+            backgroundColor: AppColors.red,
+          );
+          return;
+        }
+      }
+
       selectedMediaIndices.add(index);
       mediaFiles.add(XFile(selectedFile.path));
       log('Added media at index: $index');
     }
+
     update(); // Notify UI to refresh
   }
-
+  Future<int> _getVideoDuration(String filePath) async {
+    final MediaInfo? mediaInfo = await VideoCompress.getMediaInfo(filePath);
+    return (mediaInfo?.duration ?? 0) ~/ 1000;
+  }
   Future<void> chooseMediaSource(BuildContext context) async {
     final mediaSource = await showDialog<MediaSource>(
       context: context,
@@ -1269,11 +1296,15 @@ class HomeController extends GetxController {
 
   Future<void> compressAndProceed() async {
     isCompressing.value = true;
+    compressionProgress.value = 0.0; // Reset progress
+
     try {
       List<File> compressedFiles = [];
+      int totalFiles = mediaFiles.length;
 
-      for (XFile media in mediaFiles) {
-        String filePath = media.path; // Get the actual file path
+      for (int i = 0; i < mediaFiles.length; i++) {
+        XFile media = mediaFiles[i];
+        String filePath = media.path;
 
         if (_isImage(filePath)) {
           File? compressedImage = await _compressImage(filePath);
@@ -1286,6 +1317,9 @@ class HomeController extends GetxController {
             compressedFiles.add(compressedVideo);
           }
         }
+
+        // Update progress based on completed files
+        compressionProgress.value = ((i + 1) / totalFiles) * 100;
       }
 
       log("Compression completed. Total compressed files: ${compressedFiles.length}");
@@ -1302,11 +1336,11 @@ class HomeController extends GetxController {
     }
   }
 
+  bool _isImage(String path) =>
+      path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
 
-  bool _isImage(String path) => path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
-
-  bool _isVideo(String path) => path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
-
+  bool _isVideo(String path) =>
+      path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
 
   Future<File?> _compressImage(String filePath) async {
     try {
@@ -1333,7 +1367,7 @@ class HomeController extends GetxController {
       final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
         filePath,
         quality: VideoQuality.MediumQuality,
-        deleteOrigin: false,  // Avoid deleting the original file
+        deleteOrigin: false,
       );
 
       return compressedVideo?.file;
@@ -1342,8 +1376,6 @@ class HomeController extends GetxController {
       return null;
     }
   }
-
-
   Future<void> getOuApi() async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
