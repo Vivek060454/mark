@@ -4,6 +4,7 @@ import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -67,6 +68,57 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  File? _pickedImage;
+
+  Future<void> _pickImage(ImageSource source) async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: source);
+
+    if (image != null) {
+      setState(() {
+        _pickedImage = File(image.path);
+      });
+    }
+  }
+
+  void _showImageSourceOptions() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Gallery'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImage(ImageSource.gallery);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Camera'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImage(ImageSource.camera);
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.cancel),
+              title: const Text('Cancel'),
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -86,27 +138,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 animatedContainer: true,
               ),
             ),
-            leading:    AppSharedPreference.getRoleId == 2?SizedBox(): MyRippleEffectWidget(
-              onTap: () {
-                if(  AppSharedPreference.getRoleId==2){
-                  AppSnackBar.showSnackBar(
-                    title: 'Error',
-                    backgroundColor: AppColors.red,
-                    message: "You don't have an access",
-                  );
-                  return;
-                }
-                Get.toNamed(Routes.postGalleryScreen);
+            leading: AppSharedPreference.getRoleId == 2
+                ? SizedBox()
+                : MyRippleEffectWidget(
+                    onTap: () {
+                      if (AppSharedPreference.getRoleId == 2) {
+                        AppSnackBar.showSnackBar(
+                          title: 'Error',
+                          backgroundColor: AppColors.red,
+                          message: "You don't have an access",
+                        );
+                        return;
+                      }
+                      Get.toNamed(Routes.postGalleryScreen);
 
-                // _showCreatePostBottomSheet(context);
-              },
-              child: IconWidget(
-                padding: EdgeInsets.all(4),
-                image: IconsAsset.editCircle,
-                height: 24.dp,
-                width: 24.dp,
-              ),
-            ),
+                      // _showCreatePostBottomSheet(context);
+                    },
+                    child: IconWidget(
+                      padding: EdgeInsets.all(4),
+                      image: IconsAsset.editCircle,
+                      height: 24.dp,
+                      width: 24.dp,
+                    ),
+                  ),
           ),
         ),
       ),
@@ -126,18 +180,58 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Center(
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(130.dp),
-                                child: Image.file(
-                                  File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                                  height: 130.dp,
-                                  width: 130.dp,
-                                  errorBuilder: (context, error, stackTrace) => roundNetworkCacheImgWidget(
-                                    imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                                    height: 130.dp,
-                                    width: 130.dp,
+                              child: Stack(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(130),
+                                    child: _pickedImage != null
+                                        ? Image.file(
+                                            _pickedImage!,
+                                            height: 130,
+                                            width: 130,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : Image.file(
+                                            File(AppSharedPreference
+                                                    .getOfflineProfileImage ??
+                                                ''),
+                                            height: 130,
+                                            width: 130,
+                                            fit: BoxFit.cover,
+                                            errorBuilder:
+                                                (context, error, stackTrace) =>
+                                                    roundNetworkCacheImgWidget(
+                                              imageUrl: AppSharedPreference
+                                                      .getOnlineProfileImage ??
+                                                  '',
+                                              height: 130,
+                                              width: 130,
+                                            ),
+                                          ),
                                   ),
-                                ),
+                                  Positioned(
+                                    bottom: 8,
+                                    right: 8,
+                                    child: GestureDetector(
+                                      onTap: _showImageSourceOptions,
+                                      child: Container(
+                                        height: 36,
+                                        width: 36,
+                                        decoration: BoxDecoration(
+                                          color: Colors.blue,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                              color: Colors.white, width: 2),
+                                        ),
+                                        child: const Icon(
+                                          Icons.edit,
+                                          color: Colors.white,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             SizedBox(height: 2.h),
@@ -174,7 +268,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               width: 90.w,
                               child: Center(
                                 child: AppText(
-                                  text:"+${AppSharedPreference.getPhoneCode ?? ''} ${AppSharedPreference.getMobileNumber ?? ''}",
+                                  text:
+                                      "+${AppSharedPreference.getPhoneCode ?? ''} ${AppSharedPreference.getMobileNumber ?? ''}",
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14.dp,
                                   maxLines: 1,
@@ -185,23 +280,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ],
                         ),
-                        SizedBox(height: 3.h),
-                        Center(
-                          child: CustomButton(
-                            onTap: () {
-                              Get.toNamed(Routes.editProfileScreen);
-                            },
-                            text: AppString.edit,
-                            width: 50.w,
-                            height: 42.dp,
-                          ),
-                        ),
+                        // SizedBox(height: 3.h),
+                        // Center(
+                        //   child: CustomButton(
+                        //     onTap: () {
+                        //       Get.toNamed(Routes.editProfileScreen);
+                        //     },
+                        //     text: AppString.edit,
+                        //     width: 50.w,
+                        //     height: 42.dp,
+                        //   ),
+                        // ),
                         SizedBox(height: 6.h),
                         menuOption(
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
-                            profileController.policyName.value = 'Terms and condition';
+                            profileController.policyName.value =
+                                'Terms and condition';
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
                           title: AppString.tnc,
@@ -212,7 +308,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value = 'Privacy Policy';
+                            profileController.policyName.value =
+                                'Privacy Policy';
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
@@ -223,7 +320,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         menuOption(
                           onTap: () {
                             profileController.policy.value =
-                            'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
+                                'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
                             profileController.policyName.value = 'Disclaimer';
 
                             Get.toNamed(Routes.privacyPolicyScreen);
@@ -234,7 +331,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () async {
-                            await FlutterCrispChat.openCrispChat(config: config);
+                            await FlutterCrispChat.openCrispChat(
+                                config: config);
                           },
                           title: AppString.support,
                           imagePath: IconsAsset.support,

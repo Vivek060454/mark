@@ -57,7 +57,27 @@ class SelectLanguageAndAvatarService {
   /// set user avatar
   static Future<http.Response> setUserAvatarService({
     required String avatarId,
-  }) async {
+  })
+  async {
+    final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+
+    try {
+      var body = {
+        "avatar_id": avatarId,
+      };
+
+      final response = await _networkAPICall.post(AppConfig.setUserAvatarsUrl, body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("setUserAvatarService error :- $e $st");
+      rethrow;
+    }
+  }
+  /// set user profile
+  static Future<http.Response> setUserProfileService({
+    required String avatarId,
+  })
+  async {
     final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
     try {
