@@ -619,7 +619,7 @@ class MitController extends GetxController {
         final response = await MitService.getOrdersHistoryService();
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("getChannelDataApi json:--> $json");
+          log("getOrdersHistoryService json:--> $json");
           if (json['status'] == 'success') {
             orderHistoryModel.value = OrderHistoryModel.fromJson(json);
             orderHistoryLoading.value = false;

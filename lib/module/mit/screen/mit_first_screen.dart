@@ -47,7 +47,7 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double cardHeight = MediaQuery.of(context).size.height * 0.25;
+    final double cardHeight = MediaQuery.of(context).size.height * 0.40;
     final double cardWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
@@ -98,13 +98,16 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
               actions: const [MenuOption()],
               backgroundColor: AppColors.white,
               leadingWidth: MediaQuery.of(context).size.width * 0.3,
-              leading: (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
+              leading: (AppSharedPreference.getOuShortName == null ||
+                      AppSharedPreference.getOuShortName == "")
                   ? Container()
                   : Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                          border: Border.all(color: AppColors.markColor), borderRadius: BorderRadius.circular(6)),
+                          border: Border.all(color: AppColors.markColor),
+                          borderRadius: BorderRadius.circular(6)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -112,11 +115,15 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(130.dp),
                               child: Image.file(
-                                File(AppSharedPreference.getOfflineOuImage ?? ''),
+                                File(AppSharedPreference.getOfflineOuImage ??
+                                    ''),
                                 height: 19.dp,
                                 width: 19.dp,
-                                errorBuilder: (context, error, stackTrace) => squareNetworkCacheImgWidget(
-                                  imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                                errorBuilder: (context, error, stackTrace) =>
+                                    squareNetworkCacheImgWidget(
+                                  imageUrl:
+                                      AppSharedPreference.getOnlineOuImage ??
+                                          '',
                                   height: 22.dp,
                                   width: 22.dp,
                                 ),
@@ -143,21 +150,21 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
         () => mitController.isSubmitLoading.value
             ? loadingWidget()
             : Padding(
-                padding: const EdgeInsets.only(left: 16.0, right: 16),
+                padding: const EdgeInsets.only(left: 8.0, right: 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Divider(thickness: 0.5),
                     RichText(
                       text: const TextSpan(
-                        text: "Lorem ipsum dolor sit amet, ",
+                        text: "Adventure, ",
                         style: TextStyle(
                             color: Colors.black,
                             fontSize: 25, // Reduced by 2px
                             fontFamily: AppString.tcccFontFamilyName),
                         children: [
                           TextSpan(
-                            text: "consectetur adipiscing",
+                            text: "begins\nnow",
                             style: TextStyle(
                                 color: AppColors.redColor,
                                 fontSize: 25, // Reduced by 2px
@@ -167,150 +174,179 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Column(
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        GestureDetector(
-                          onTap: () async {
-                            if (await _requestCameraPermission(context)) {
-                              Get.to(const QRScannerScreen());
-                            }
-                          },
-                          child: SizedBox(
-                            height: cardHeight,
-                            width: cardWidth,
-                            child: Card(
-                              clipBehavior: Clip.hardEdge,
-                              // Ensures the content stays within the card
-                              color: AppColors.redColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Stack(
-                                alignment: Alignment.center,
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () async {
+                              Get.to(
+                                () => const FaceDetectCameraScreen(
+                                  uploadOnTheGo: true,
+                                ),
+                              );
+                            },
+                            child: SizedBox(
+                              height: cardHeight,
+                              width: cardWidth,
+                              child: Card(
                                 clipBehavior: Clip.hardEdge,
                                 // Ensures the content stays within the card
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Image.asset(
-                                          'assets/icons/scan.png',
-                                          fit: BoxFit.contain,
-                                          height: 50,
-                                          width: 50,
-                                        ),
-                                        const SizedBox(height: 16),
-                                        const AppText(
-                                          fontFamily: AppString.tcccFontFamilyName,
-                                          text: "Join a Team: To Participate",
-                                          textAlign: TextAlign.center,
-                                          color: Colors.white,
-                                          fontSize: 18,
-                                          // Reduced by 2px
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        const SizedBox(height: 4),
-                                        AppText(
-                                          text:
-                                              'Ask your Route Leader to share QR code \n available in the "My Profile" section.',
-                                          textAlign: TextAlign.center,
-                                          color: Colors.white,
-                                          fontSize: 14,
-                                          // Reduced by 2px
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ],
+                                color: AppColors.secondaryColor,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  clipBehavior: Clip.hardEdge,
+                                  // Ensures the content stays within the card
+                                  children: [
+                                    Positioned(
+                                      bottom: -10,
+                                      // Adjust as needed to align it to the top
+                                      left: 0,
+                                      // Adjust as needed to align it to the right
+                                      child: Image.asset(
+                                        'assets/icons/upload_ellipse.png',
+                                        fit: BoxFit.contain,
+                                        height: 110,
+                                        width: 110,
+                                      ),
                                     ),
-                                  ),
-                                  Positioned(
-                                    bottom: 0,
-                                    // Adjust as needed to align it to the top
-                                    left: 0,
-                                    // Adjust as needed to align it to the right
-                                    child: Image.asset(
-                                      'assets/icons/scan_ellipse.png',
-                                      fit: BoxFit.cover,
-                                      height: 64,
-                                      width: 64,
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: 12.0, right: 8),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          SizedBox(
+                                            height: MediaQuery.sizeOf(context)
+                                                    .height *
+                                                0.1,
+                                          ),
+                                          Image.asset(
+                                            'assets/icons/upload.png',
+                                            fit: BoxFit.contain,
+                                            height: 50,
+                                            width: 50,
+                                          ),
+                                          const SizedBox(height: 16),
+                                          const AppText(
+                                            fontFamily:
+                                                AppString.tcccFontFamilyName,
+                                            text: "Upload a Pic: On the GO",
+                                            // textAlign: TextAlign.center,
+                                            color: Colors.white,
+                                            fontSize: 18,
+                                            // Reduced by 2px
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          const SizedBox(height: 16),
+                                          const AppText(
+                                            text:
+                                                "Spotted a great execution? Share it with everyone!",
+                                            // textAlign: TextAlign.center,
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                            // Reduced by 2px
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        GestureDetector(
-                          onTap: () async {
-                            Get.to(
-                              () => const FaceDetectCameraScreen(
-                                uploadOnTheGo: true,
-                              ),
-                            );
-                          },
-                          child: SizedBox(
-                            height: cardHeight,
-                            width: cardWidth,
-                            child: Card(
-                              clipBehavior: Clip.hardEdge,
-                              // Ensures the content stays within the card
-                              color: AppColors.tealColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Stack(
-                                alignment: Alignment.center,
+                        SizedBox(width: 8),
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () async {
+                              if (await _requestCameraPermission(context)) {
+                                Get.to(const QRScannerScreen());
+                              }
+                            },
+                            child: SizedBox(
+                              height: cardHeight,
+                              width: cardWidth,
+                              child: Card(
                                 clipBehavior: Clip.hardEdge,
                                 // Ensures the content stays within the card
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Image.asset(
-                                          'assets/icons/upload.png',
-                                          fit: BoxFit.contain,
-                                          height: 50,
-                                          width: 50,
-                                        ),
-                                        const SizedBox(height: 16),
-                                        const AppText(
-                                          fontFamily: AppString.tcccFontFamilyName,
-                                          text: "Upload a Pic: On the GO",
-                                          textAlign: TextAlign.center,
-                                          color: Colors.white,
-                                          fontSize: 18,
-                                          // Reduced by 2px
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        const SizedBox(height: 4),
-                                        const AppText(
-                                          text: "Spotted a great execution? \n Share it with everyone!",
-                                          textAlign: TextAlign.center,
-                                          color: Colors.white,
-                                          fontSize: 14,
-                                          // Reduced by 2px
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ],
+                                color: AppColors.redColor,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  clipBehavior: Clip.hardEdge,
+                                  // Ensures the content stays within the card
+                                  children: [
+                                    Positioned(
+                                      top: -10,
+                                      // Adjust as needed to align it to the top
+                                      right: 0,
+                                      // Adjust as needed to align it to the right
+                                      child: Image.asset(
+                                        'assets/icons/scan_ellipse.png',
+                                        fit: BoxFit.contain,
+                                        height: 110,
+                                        width: 110,
+                                      ),
                                     ),
-                                  ),
-                                  Positioned(
-                                    top: 0,
-                                    // Adjust as needed to align it to the top
-                                    right: 0,
-                                    // Adjust as needed to align it to the right
-                                    child: Image.asset(
-                                      'assets/icons/upload_ellipse.png',
-                                      fit: BoxFit.cover,
-                                      height: 64,
-                                      width: 64,
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: 12.0,
+                                        right: 8,
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          SizedBox(
+                                            height: MediaQuery.sizeOf(context)
+                                                    .height *
+                                                0.1,
+                                          ),
+                                          Image.asset(
+                                            'assets/icons/scan.png',
+                                            fit: BoxFit.contain,
+                                            height: 50,
+                                            width: 50,
+                                          ),
+                                          const SizedBox(height: 16),
+                                          const AppText(
+                                            fontFamily:
+                                                AppString.tcccFontFamilyName,
+                                            text: "Join a Team: To Participate",
+                                            // textAlign: TextAlign.center,
+                                            color: Colors.white,
+                                            fontSize: 18,
+                                            // Reduced by 2px
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          const SizedBox(height: 16),
+                                          AppText(
+                                            text:
+                                                'Ask your Route Leader to share QR code available in the "My Profile" section.',
+                                            // textAlign: TextAlign.center,
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                            // Reduced by 2px
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
