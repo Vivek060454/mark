@@ -32,7 +32,7 @@ Future<void> main() async {
 
 
   await GetStorage.init();
-  await _requestStoragePermission();
+  // await _requestStoragePermission();
   runApp( MarkApp());
 }
 Future<void> _requestStoragePermission() async {
