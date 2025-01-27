@@ -231,14 +231,14 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                     onTap: homeController.isLoadingPost.value
                         ? null
                         : () {
-                      homeController.postContentController();
-                            // if (homeController
-                            //     .selectedMediaIndices.isNotEmpty) {
-                            //   homeController.postContentController();
-                            // } else {
-                            //
-                            //
-                            // }
+                            if (homeController
+                                .mediaFiles.isNotEmpty) {
+                              homeController.postContentController();
+                            } else {
+
+                              log('khj');
+
+                            }
                           },
                     child: Container(
                       padding:
@@ -246,7 +246,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                       decoration: BoxDecoration(
                           color: AppColors.primaryColor1,
                           borderRadius: BorderRadius.circular(8)),
-                      child:  homeController.isLoadingPost.value?WaveDots(color: AppColors.white,):AppText(
+                      child:homeController.isLoadingPost.value?WaveDots(color: AppColors.white,): AppText(
                         text: 'Share',
                         color: AppColors.white,
                       ),

@@ -1,13 +1,15 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:path/path.dart' as path;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mark_app/model/home_banner_model.dart';
 import 'package:mark_app/model/score_card_model.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
@@ -33,6 +35,7 @@ class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
   RxBool isScoreCardLoading = false.obs;
   RxBool isBannerLoading = false.obs;
+  RxBool isCompressing = false.obs;
   RxBool isOuLoading = false.obs;
   Rx<OuModel> ouModel = OuModel().obs;
   RxString selectedOu = ''.obs;
@@ -883,65 +886,65 @@ class HomeController extends GetxController {
     } finally {}
   }
 
-  Future<void> pickMedia() async {
-    try {
-      final PermissionStatus storagePermission =
-          await Permission.storage.status;
-      final PermissionStatus cameraPermission = await Permission.camera.status;
-
-      // Check if permissions are granted
-      if (storagePermission.isDenied || cameraPermission.isDenied) {
-        final Map<Permission, PermissionStatus> statuses = await [
-          Permission.storage,
-          Permission.camera,
-        ].request();
-
-        if (statuses[Permission.storage] != PermissionStatus.granted ||
-            statuses[Permission.camera] != PermissionStatus.granted) {
-          Get.snackbar(
-            'Permission Denied',
-            'Storage and Camera permissions are required to pick media.',
-          );
-          return;
-        }
-      }
-
-      final MediaSource? selectedSource = await _showMediaSourceDialog();
-
-      if (selectedSource == null) return;
-
-      XFile? pickedFile;
-      if (selectedSource == MediaSource.Image) {
-        pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-      } else if (selectedSource == MediaSource.Video) {
-        pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
-      }
-
-      if (pickedFile != null) {
-        final file = File(pickedFile.path);
-        final fileSize = await file.length();
-
-        // For video files, check the size
-        if (pickedFile.path.endsWith('.mp4') ||
-            pickedFile.path.endsWith('.mkv') ||
-            pickedFile.path.endsWith('.webm')) {
-          if (fileSize > 20 * 1024 * 1024) {
-            Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
-            return;
-          }
-        }
-
-        loadingFiles.add(true);
-        mediaFiles.add(pickedFile);
-
-        // Update loading state immediately for new file
-        loadingFiles[mediaFiles.length - 1] = false;
-        update();
-      }
-    } catch (e) {
-      Get.snackbar('Error', 'Failed to pick media. Please try again.');
-    }
-  }
+  // Future<void> pickMedia() async {
+  //   try {
+  //     final PermissionStatus storagePermission =
+  //         await Permission.storage.status;
+  //     final PermissionStatus cameraPermission = await Permission.camera.status;
+  //
+  //     // Check if permissions are granted
+  //     if (storagePermission.isDenied || cameraPermission.isDenied) {
+  //       final Map<Permission, PermissionStatus> statuses = await [
+  //         Permission.storage,
+  //         Permission.camera,
+  //       ].request();
+  //
+  //       if (statuses[Permission.storage] != PermissionStatus.granted ||
+  //           statuses[Permission.camera] != PermissionStatus.granted) {
+  //         Get.snackbar(
+  //           'Permission Denied',
+  //           'Storage and Camera permissions are required to pick media.',
+  //         );
+  //         return;
+  //       }
+  //     }
+  //
+  //     final MediaSource? selectedSource = await _showMediaSourceDialog();
+  //
+  //     if (selectedSource == null) return;
+  //
+  //     XFile? pickedFile;
+  //     if (selectedSource == MediaSource.Image) {
+  //       pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+  //     } else if (selectedSource == MediaSource.Video) {
+  //       pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
+  //     }
+  //
+  //     if (pickedFile != null) {
+  //       final file = File(pickedFile.path);
+  //       final fileSize = await file.length();
+  //
+  //       // For video files, check the size
+  //       if (pickedFile.path.endsWith('.mp4') ||
+  //           pickedFile.path.endsWith('.mkv') ||
+  //           pickedFile.path.endsWith('.webm')) {
+  //         if (fileSize > 20 * 1024 * 1024) {
+  //           Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
+  //           return;
+  //         }
+  //       }
+  //
+  //       loadingFiles.add(true);
+  //       mediaFiles.add(pickedFile);
+  //
+  //       // Update loading state immediately for new file
+  //       loadingFiles[mediaFiles.length - 1] = false;
+  //       update();
+  //     }
+  //   } catch (e) {
+  //     Get.snackbar('Error', 'Failed to pick media. Please try again.');
+  //   }
+  // }
 
   Future<MediaSource?> _showMediaSourceDialog() async {
     return await showDialog<MediaSource>(
@@ -1262,6 +1265,84 @@ class HomeController extends GetxController {
       }
     }
   }
+
+
+  Future<void> compressAndProceed() async {
+    isCompressing.value = true;
+    try {
+      List<File> compressedFiles = [];
+
+      for (XFile media in mediaFiles) {
+        String filePath = media.path; // Get the actual file path
+
+        if (_isImage(filePath)) {
+          File? compressedImage = await _compressImage(filePath);
+          if (compressedImage != null) {
+            compressedFiles.add(compressedImage);
+          }
+        } else if (_isVideo(filePath)) {
+          File? compressedVideo = await _compressVideo(filePath);
+          if (compressedVideo != null) {
+            compressedFiles.add(compressedVideo);
+          }
+        }
+      }
+
+      log("Compression completed. Total compressed files: ${compressedFiles.length}");
+      Get.toNamed(Routes.createPostBottomSheet, arguments: compressedFiles);
+    } catch (e) {
+      log("Compression error: $e");
+      AppSnackBar.showSnackBar(
+        title: "Error",
+        message: "Failed to compress media.",
+        backgroundColor: AppColors.red,
+      );
+    } finally {
+      isCompressing.value = false;
+    }
+  }
+
+
+  bool _isImage(String path) => path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
+
+  bool _isVideo(String path) => path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
+
+
+  Future<File?> _compressImage(String filePath) async {
+    try {
+      final targetPath = path.join(
+        path.dirname(filePath),
+        '${path.basenameWithoutExtension(filePath)}_compressed${path.extension(filePath)}',
+      );
+
+      final compressedFile = await FlutterImageCompress.compressAndGetFile(
+        filePath,
+        targetPath,
+        quality: 70,
+      );
+
+      return compressedFile != null ? File(compressedFile.path) : null;
+    } catch (e) {
+      log("Image compression failed: $e");
+      return null;
+    }
+  }
+
+  Future<File?> _compressVideo(String filePath) async {
+    try {
+      final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
+        filePath,
+        quality: VideoQuality.MediumQuality,
+        deleteOrigin: false,  // Avoid deleting the original file
+      );
+
+      return compressedVideo?.file;
+    } catch (e) {
+      log("Video compression failed: $e");
+      return null;
+    }
+  }
+
 
   Future<void> getOuApi() async {
     try {

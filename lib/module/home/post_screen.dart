@@ -7,7 +7,9 @@ import 'package:get/get.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:mark_app/module/home/controller/home_controller.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
+import 'package:mark_app/widgets/dot_wave.dart';
 import 'package:photo_manager/photo_manager.dart';
+import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
 import '../../widgets/app_text.dart';
@@ -64,31 +66,16 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w400),
                     MyRippleEffectWidget(
-                      onTap: () {
-                        if(controller.selectedMediaIndices.isNotEmpty){
-                          Get.toNamed(Routes.createPostBottomSheet);
+                      onTap: controller.isCompressing.value?null: () async {
+                        if (controller.selectedMediaIndices.isNotEmpty) {
+                          await controller.compressAndProceed();
+                        } else {
+                          AppSnackBar.showSnackBar(
+                            title: "No media selected",
+                            message: "Please select media before sharing.",
+                            backgroundColor: AppColors.red,
+                          );
                         }
-                       else{
-                         return;
-                        }
-                        // if (controller.selectedMediaIndices.isNotEmpty) {
-                        //   // Show loading effect during compression
-                        //   controller.isCompressing.value = true;
-                        //
-                        //   // Start compression
-                        //   controller.compressMedia().then((_) {
-                        //     // Compression done, navigate to the next screen
-                        //     controller.isCompressing.value = false;
-                        //     Get.toNamed(Routes.createPostBottomSheet);
-                        //   }).catchError((error) {
-                        //     // Handle any errors that occurred during compression
-                        //     controller.isCompressing.value = false;
-                        //     Get.snackbar('Error', 'Something went wrong during compression.');
-                        //   });
-                        // } else {
-                        //   // Handle case where no media is selected
-                        //   Get.snackbar("No Selection", "Please select media to continue.");
-                        // }
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -108,6 +95,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                   : AppColors.black,
                             ),
                             SizedBox(width: 6.dp),
+                            controller.isCompressing.value?WaveDots(color: AppColors.white,):
                             IconWidget(
                               image: IconsAsset.check,
                               imageColor: controller.selectedMediaIndices.isNotEmpty
