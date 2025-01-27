@@ -8,29 +8,29 @@ class ScrollingAnimationController extends GetxController {
   var showItem4 = false.obs;
   var moveItem3Left = false.obs;
   var hideItem3 = false.obs;
-  Timer? _timer;
+  Timer? timer;
 
-  @override
-  void onInit() {
-    super.onInit();
-    startAnimation();
-  }
+
 
   void startAnimation() {
-    _timer = Timer.periodic(Duration(seconds: 2), (timer) {
+    timer = Timer.periodic(const Duration(seconds: 2), (timer) {
       if (currentIndex.value < 2) {
         verticalPosition.value -= 100;
       } else if (currentIndex.value == 2) {
         moveItem3Left.value = true;
-        Future.delayed(Duration(milliseconds: 600), () {
+        Future.delayed(const Duration(milliseconds: 600), () {
           showItem4.value = true;
         });
       }
 
       if (currentIndex.value == 3) {
-        Future.delayed(Duration(milliseconds: 800), () {
+        Future.delayed(const Duration(milliseconds: 800), () {
           hideItem3.value = true;
-          resetAnimation();
+          verticalPosition.value = 0;
+          horizontalPosition.value = 0;
+          currentIndex.value = 0;
+          showItem4.value = false;
+          moveItem3Left.value = false;
         });
       } else {
         currentIndex.value++;
@@ -49,7 +49,7 @@ class ScrollingAnimationController extends GetxController {
 
   @override
   void onClose() {
-    _timer?.cancel();
+    timer?.cancel();
     super.onClose();
   }
 }

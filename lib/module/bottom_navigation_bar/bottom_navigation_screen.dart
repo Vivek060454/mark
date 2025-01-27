@@ -25,6 +25,7 @@ import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../helper/internet_helper_realtime_controller.dart';
+import '../home/controller/animation_controller.dart';
 import '../home/controller/home_controller.dart';
 import '../mit/screen/mit_form_screen.dart';
 import '../mit_dashboard/controller/mit_dashboard_controller.dart';
@@ -47,6 +48,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final ProfileController _profileController = Get.put(ProfileController());
   final MitDashboardController mitDashboardController = Get.put(MitDashboardController());
   final HomeController homeController = Get.put(HomeController());
+  final ScrollingAnimationController scrollingAnimationController = Get.put(ScrollingAnimationController());
 
 
   final ExecutionsController _executionsController =

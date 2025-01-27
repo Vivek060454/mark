@@ -203,7 +203,7 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> getScoreCardController(int id) async {
+  Future<void> getScoreCardController(int id,String? ouShortName) async {
     try {
       isScoreCardLoading.value = true;
 
@@ -225,7 +225,7 @@ class HomeController extends GetxController {
           if (json['status'] == 'success') {
             final newScoreCard = ScoreCardModel.fromJson(json);
             scoreCardModel.value = newScoreCard;
-            if (id == 0) {
+            if (ouShortName != AppSharedPreference.getOuShortName) {
             } else {
               await DatabaseHelperV2()
                   .saveScoreCard(scoreCardModelToJson(newScoreCard));

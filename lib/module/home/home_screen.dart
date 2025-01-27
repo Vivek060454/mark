@@ -173,7 +173,7 @@ class _HomeScreenState extends State<HomeScreen>
                                         newValue?.acronyms ?? "";
                                     if (newValue != null) {
                                       homeController.getScoreCardController(
-                                          newValue.id ?? 0);
+                                          newValue.id ?? 0,newValue.acronyms);
                                       // homeController.getOuApi(); // Call the API with the selected OU if necessary
                                     }
                                   },
