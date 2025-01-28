@@ -10,8 +10,14 @@ class ExecutionsService {
   ExecutionsService();
 
   /// get gallery data
-  static Future<http.Response> getGalleryService(
-      {int? ou, int? hashtag, String? query, int page = 1}) async {
+  static Future<http.Response> getGalleryService({
+    int? ou,
+    int? hashtag,
+    String? query,
+    int page = 1,
+    String? type,
+  // Add a day parameter
+  }) async {
     try {
       var body = <String, dynamic>{};
 
@@ -19,19 +25,28 @@ class ExecutionsService {
         body["ou_id"] = ou.toString();
       }
 
-      if (hashtag != 0) {
-        body["hashtag_id"] = hashtag.toString();
-      }
+
 
       if (query!.isNotEmpty) {
         body["search"] = query;
       }
-
+      if (type == "hashtag" && hashtag != null) {
+        body["hashtag_id"] = hashtag.toString();
+      } else if (type == "days" && hashtag != null) {
+        body["day"] = hashtag.toString();
+      }
 
       log('$body');
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
-      final response = await _networkAPICall.post('${AppConfig.getGalleryDataUrl}?page=$page', header: headers,body: body);
+      final response = await _networkAPICall.post(
+          '${AppConfig.getGalleryDataUrl}?page=$page',
+          header: headers,
+          body: body
+      );
       log("getGalleryService response :- $response ");
 
       return response;

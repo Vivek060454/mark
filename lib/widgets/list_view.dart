@@ -164,3 +164,52 @@ class CustomListViewV2<T> extends StatelessWidget {
     );
   }
 }
+
+class CustomListViewV3<T> extends StatelessWidget {
+  final List<dynamic> listOfData; // Allow dynamic list types
+  final EdgeInsetsGeometry? padding;
+  final Widget Function(BuildContext, dynamic, int index) itemBuilder;
+  final Axis scrollDirection;
+  final ScrollController? controller;
+  final bool scrollController;
+  final bool reverse;
+  final bool fetchMore;
+  final int? itemCount;
+  final Widget? loader;
+
+  const CustomListViewV3({super.key, required this.listOfData,
+    required this.itemBuilder,
+    this.scrollDirection = Axis.vertical,
+    this.controller,
+    this.reverse = false,
+    this.padding,
+    this.scrollController = false,
+    this.fetchMore = false,
+    this.itemCount,
+    this.loader,});
+
+
+  @override
+  Widget build(BuildContext context) {
+    final totalItemCount = itemCount ?? listOfData.length + (fetchMore ? 1 : 0);
+
+    return ListView.builder(
+      controller: controller,
+      scrollDirection: scrollDirection,
+      reverse: reverse,
+      shrinkWrap: true,
+      physics: scrollController ? NeverScrollableScrollPhysics() : ScrollPhysics(),
+      itemCount: totalItemCount,
+      itemBuilder: (context, index) {
+        if (fetchMore && index == listOfData.length) {
+          return loader ?? CircularLoader();
+        }
+        if (index < listOfData.length) {
+          return itemBuilder(context, listOfData[index], index);
+        }
+        return const SizedBox.shrink();
+      },
+      padding: padding ?? const EdgeInsets.all(10.0),
+    );
+  }
+}

@@ -20,7 +20,8 @@ class ExecutionsController extends GetxController {
   RxBool isHashTagLoading = false.obs;
   RxInt isGalleryApiCalled = 0.obs;
   RxInt selectedIndexOu = 1.obs;
-  RxInt selectedHashtagIndexOu =1.obs;
+  Rxn<int> selectedHashtagIndexOu = Rxn<int>();
+
   RxBool galleryHasMoreData = true.obs;
   RxInt galleryCurrentPage = 1.obs;
 
@@ -113,14 +114,14 @@ class ExecutionsController extends GetxController {
           if (json['status'] == 'success') {
             hashtagModel.value = HashtagModel.fromJson(json);
 
-            if (hashtagModel.value.data == null || (hashtagModel.value.data?.isEmpty ?? true)) {
-              selectedHashtagIndexOu.value = 0;
-              getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: 0 ,page: 1);
-            } else {
-              selectedHashtagIndexOu.value = hashtagModel.value.data?[0].id ?? 0;
-              getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: selectedHashtagIndexOu.value??0,page: 1 );
-
-            }
+            // if (hashtagModel.value.data == null || (hashtagModel.value.data?.isEmpty ?? true)) {
+            //   selectedHashtagIndexOu.value = 0;
+              getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: selectedHashtagIndexOu.value ,page: 1);
+            // } else {
+            //   selectedHashtagIndexOu.value = hashtagModel.value.data?[0].id ?? 0;
+            //   getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: selectedHashtagIndexOu.value??0,page: 1 );
+            //
+            // }
           }
           else {
             AppSnackBar.showSnackBar(
@@ -164,7 +165,7 @@ class ExecutionsController extends GetxController {
   }
 
 
-  Future<void> getGalleryApi({bool? loading, int? selectedIndexOfOu , int? selectedHashtag ,String? query , required int page})
+  Future<void> getGalleryApi({bool? loading, int? selectedIndexOfOu , int? selectedHashtag ,String? query , required int page,String? type})
   async {
     try {
       isGalleryLoading.value = true;
@@ -190,7 +191,7 @@ class ExecutionsController extends GetxController {
         isGalleryLoading.value = false;
         return;
       }
-      final response = await ExecutionsService.getGalleryService( ou: selectedIndexOfOu??1,hashtag:selectedHashtag??1 ,query:query??'' ,   page: page);
+      final response = await ExecutionsService.getGalleryService( ou: selectedIndexOfOu??1,hashtag:selectedHashtag ,query:query??'' ,   page: page,type:type??'');
 
 
       if (response.statusCode == 200) {

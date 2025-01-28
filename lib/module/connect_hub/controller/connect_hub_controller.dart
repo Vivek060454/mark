@@ -89,6 +89,7 @@ class ConnectHubController extends GetxController {
   Future<void> geConnectHubApi({
     int? type,
     required int page,
+    String? query
   }) async {
     try {
       isConnectLoading.value = true;
@@ -118,7 +119,7 @@ class ConnectHubController extends GetxController {
       }
 
       final response =
-          await ConnectService.getConnectList(page: page, type: type ?? 0);
+          await ConnectService.getConnectList(page: page, type: type ?? 0,query:query??'');
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -145,11 +146,11 @@ class ConnectHubController extends GetxController {
             }
           } else {
             connectHasMoreData.value = false;
-            AppSnackBar.showSnackBar(
-              title: 'No data found',
-              backgroundColor: AppColors.red,
-              message: 'There are no data for this type.',
-            );
+            // AppSnackBar.showSnackBar(
+            //   title: 'No data found',
+            //   backgroundColor: AppColors.red,
+            //   message: 'There are no data for this type.',
+            // );
           }
         } else {
           AppSnackBar.showSnackBar(

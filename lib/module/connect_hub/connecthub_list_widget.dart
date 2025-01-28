@@ -80,17 +80,22 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                 listOfData: connectHubController
                     .connectHubModel.value.data?.data ??
                     [],
+                scrollDirection: Axis.vertical,
+                scrollController: false,
                 itemBuilder: (context, connectHub, index) {
-                  return      Stack(
-                    children: [
-                      squareNetworkCacheImgWidget(
-                          imageUrl: connectHub.file ?? '',
-                          height: 110.dp,
-                          fit: BoxFit.cover,
-                          width: MediaQuery.of(context).size.width *0.4,
-                          radius: 8),
-                      AppText(text: connectHub.headline??'')
-                    ],
+                  return      Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2,vertical: 8),
+                    child: Stack(
+                      children: [
+                        squareNetworkCacheImgWidget(
+                            imageUrl: connectHub.file ?? '',
+                            height: 110.dp,
+                            fit: BoxFit.cover,
+                            width: MediaQuery.of(context).size.width *0.4,
+                            radius: 8),
+                        AppText(text: connectHub.headline??'')
+                      ],
+                    ),
                   );
                 },
               )
