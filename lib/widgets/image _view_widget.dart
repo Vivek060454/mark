@@ -91,14 +91,15 @@ class _ImageViewState extends State<ImageView> {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onInverseSurface,
+              // color: Theme.of(context).colorScheme.onInverseSurface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Theme.of(context).colorScheme.outline),
+              // border: Border.all(color: Theme.of(context).colorScheme.outline),
             ),
             height: size.height,
             width: size.width,
             child: isImage
                 ? squareNetworkCacheImgWidget(
+
               radius:widget.borderRadius ,
               imageUrl: widget.image,
               height: widget.height??290.dp,

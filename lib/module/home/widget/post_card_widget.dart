@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';
@@ -92,17 +93,55 @@ class PostCard extends StatelessWidget {
            SizedBox(height: 5.dp),
           (post.mediaType == 1 || (post.media?.isEmpty ?? true))
               ? Container()
-              : ProductDetailCoursel<String?>(
-            aspectRatio: 9/9,
-                  items: post.media ?? [],
-                  itemBuilder: (context, image, index) {
-                    return ImageView(
-                      // height: 400.dp,
-                      size: size,
-                      image: image??'',
+              : MyRippleEffectWidget(
+            onTap: (){
+              showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                        backgroundColor: AppColors.black.withOpacity(0.8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                          BorderRadius.circular(16.0),
+                        ),
+                        title:Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Align(
+                              alignment:Alignment.topRight,
+                                child: IconWidget(image: IconsAsset.cancel)),
+                            SizedBox(
+                              height: 10.dp,
+                            ),
+                            ProductDetailCoursel<String?>(
+                              aspectRatio: 9/9,
+                              items: post.media ?? [],
+                              itemBuilder: (context, image, index) {
+                                return ImageView(
+                                  // height: 400.dp,
+                                  size: size,
+                                  image: image??'',
+                                );
+                              },
+                            ),
+                          ],
+                        )
+
                     );
-                  },
-                ),
+                  });
+            },
+                child: ProductDetailCoursel<String?>(
+                            aspectRatio: 9/9,
+                    items: post.media ?? [],
+                    itemBuilder: (context, image, index) {
+                      return ImageView(
+                        // height: 400.dp,
+                        size: size,
+                        image: image??'',
+                      );
+                    },
+                  ),
+              ),
 
           // squareNetworkCacheImgWidget(
           //   imageUrl: post.media ?? '',
@@ -177,13 +216,33 @@ class PostCard extends StatelessWidget {
               image: IconsAsset.pin,
               height: 16.dp,
             ):Container(),
-            // SizedBox(
-            //   width: 11.dp,
-            // ),
-            // IconWidget(
-            //   image: IconsAsset.more,
-            //   height: 16.dp,
-            // ),
+            SizedBox(
+              width: 11.dp,
+            ),
+            Tooltip(
+              message: "More options", // Tooltip message
+              child: PopupMenuButton<String>(
+                onSelected: (option) => _onMenuOptionSelected(option),
+                itemBuilder: (BuildContext context) {
+                  return [
+
+                    const PopupMenuItem<String>(
+                      value: 'Delete',
+                      child: Text('Delete'),
+                    ),
+                    const PopupMenuItem<String>(
+                      value: 'Report',
+                      child: Text('Report'),
+                    ),
+                  ];
+                },
+                icon: const Icon(Icons.more_vert), // Menu icon
+              ),
+            ),
+            IconWidget(
+              image: IconsAsset.more,
+              height: 16.dp,
+            ),
           ],
         ),
       ],
@@ -268,5 +327,10 @@ class PostCard extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  void _onMenuOptionSelected(String option) {
+
+
   }
 }
