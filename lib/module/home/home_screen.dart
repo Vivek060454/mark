@@ -268,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen>
             ),
             Positioned(
                 top: MediaQuery.of(context).size.height * 0.4,
-                child: const ScrollingContainerAnimation()),
+                child:  ScrollingContainerAnimation()),
             Positioned(
                 top: 0,
                 left: 0,
