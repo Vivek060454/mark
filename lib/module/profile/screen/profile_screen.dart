@@ -275,9 +275,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         height: 36,
                                         width: 36,
                                         decoration: BoxDecoration(
-                                          color: Colors.blue,
+                                          color: AppColors.red,
                                           shape: BoxShape.circle,
-                                          border: Border.all(color: Colors.white, width: 2),
+                                          border: Border.all(
+                                              color: AppColors.red, width: 2),
                                         ),
                                         child: const Icon(
                                           Icons.edit,
