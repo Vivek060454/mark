@@ -85,7 +85,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   () => mitController.orderHistoryLoading.value
                       ? const SizedBox()
                       : AppText(
-                          text: 'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                          text:
+                              'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
                           fontSize: 10,
                           fontWeight: FontWeight.w400,
                           color: AppColors.lightTextColor,
@@ -143,190 +144,380 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const Divider(thickness: 0.5),
                   // Stats Section
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18.0, vertical: 4),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Active users
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Icon(Icons.groups_outlined, color: Colors.red, size: 30),
-                                  const SizedBox(width: 8),
-                                  Column(
-                                    children: [
-                                      const AppText(
-                                        text: 'Active users',
-                                        color: AppColors.redColor,
-                                        fontSize: 8,
-                                      ),
-                                      AppText(
-                                        text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
-                                            ? ''
-                                            : mitController.orderHistoryModel.value.activeUser.toString(),
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: AppString.tcccFontFamilyName,
-                                      ),
-                                    ],
-                                  )
-                                ],
+                        // Column(
+                        //   children: [
+                        //     const AppText(
+                        //       text: 'Active users',
+                        //       color: AppColors.redColor,
+                        //       fontSize: 8,
+                        //     ),
+                        //     AppText(
+                        //       text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
+                        //           ? ''
+                        //           : mitController.orderHistoryModel.value.activeUser.toString(),
+                        //       fontSize: 16,
+                        //       fontWeight: FontWeight.w600,
+                        //       fontFamily: AppString.tcccFontFamilyName,
+                        //     ),
+                        //   ],
+                        // ),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            // Custom Paint for Open Circle
+                            CustomPaint(
+                              size: const Size(
+                                  90, 90), // Adjust the size as needed
+                              painter: OpenCirclePainter(
+                                borderColor:
+                                    AppColors.red, // Set the border color
+                                strokeWidth:
+                                    2.0, // Adjust the stroke width as needed
                               ),
-                              const SizedBox(height: 16),
-                              Row(
-                                children: [
-                                  const Icon(Icons.group_outlined, color: Colors.red, size: 30),
-                                  const SizedBox(width: 8),
-                                  Column(
-                                    children: [
-                                      const AppText(
-                                        text: 'Total teams',
-                                        color: AppColors.redColor,
-                                        fontSize: 8,
-                                      ),
-                                      AppText(
-                                        text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
-                                            ? ''
-                                            : mitController.orderHistoryModel.value.noOfTeams.toString(),
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: AppString.tcccFontFamilyName,
-                                      ),
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        // Total Execution
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Icon(Icons.settings, color: AppColors.tealColor, size: 35),
-                                  const SizedBox(width: 8),
-                                  Column(
-                                    children: [
-                                      const AppText(
-                                        text: 'Total Execution',
-                                        color: AppColors.tealColor,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                      AppText(
-                                        text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
-                                            ? ''
-                                            : mitController.orderHistoryModel.value.totalExecutions.toString(),
-                                        fontSize: 26,
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily: AppString.tcccFontFamilyName,
-                                      ),
-                                    ],
-                                  )
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Divider(thickness: 0.5),
-
-                  // Team Members Section
-                  Container(
-                    clipBehavior: Clip.hardEdge,
-                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: AppColors.orangeColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Stack(
-                      alignment: Alignment.centerRight,
-                      clipBehavior: Clip.hardEdge,
-                      children: [
-                        // Main content of the container
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          // Padding for inner content
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              AppText(
-                                text: 'Team members',
-                                color: AppColors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              const SizedBox(height: 20),
-                              Obx(() {
-                                final teamMembers = mitController.orderHistoryModel.value.teamMembers;
-                                if (teamMembers == null || teamMembers.isEmpty) {
-                                  return SizedBox(
-                                    width: MediaQuery.sizeOf(context).width,
-                                    child: Center(
-                                      child: AppText(
-                                        text: 'No Data Found',
-                                        color: AppColors.white,
-                                      ),
-                                    ),
-                                  );
-                                }
-
-                                return SizedBox(
-                                  height: 70,
-                                  child: ListView.builder(
-                                    padding: EdgeInsets.zero,
-                                    scrollDirection: Axis.horizontal,
-                                    itemCount: teamMembers.length ?? 5,
-                                    itemBuilder: (context, index) {
-                                      final member = teamMembers[index];
-                                      return TeamMemberAvatar(
-                                        name: member.name ?? "",
-                                        imageUrl: member.profileImage,
-                                      );
-                                    },
-                                  ),
-                                );
-                              }),
-                            ],
-                          ),
-                        ),
-                        // Top-right corner icon
-                        Positioned(
-                          top: -8, // Adjust as needed to align it to the top
-                          right: -8, // Adjust as needed to align it to the right
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
-                              // Semi-transparent background
-                              shape: BoxShape.circle,
-                              // borderRadius: BorderRadius.only(topLeft: Radius.circular(30),bottomLeft: Radius.circular(30))
                             ),
-                            padding: const EdgeInsets.all(16),
-                            child: Image.asset('assets/icons/person_group.png'),
-                          ),
+                            // Content inside the circle
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AppText(
+                                  text: mitController.orderHistoryModel.value
+                                              .activeUser
+                                              .toString() ==
+                                          'null'
+                                      ? ''
+                                      : mitController
+                                          .orderHistoryModel.value.activeUser
+                                          .toString(),
+                                  fontSize: 16.dp,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                AppText(
+                                  textAlign: TextAlign.center,
+                                  text: 'OUTLETS\nCovered',
+                                  fontSize: 9.dp,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  color: AppColors.redColor,
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            // Custom Paint for Open Circle
+                            CustomPaint(
+                              size: const Size(
+                                  90, 90), // Adjust the size as needed
+                              painter: OpenCirclePainter(
+                                borderColor: AppColors.dashboardColor,
+                                // Set the border color
+                                strokeWidth:
+                                    2.0, // Adjust the stroke width as needed
+                              ),
+                            ),
+                            // Content inside the circle
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AppText(
+                                  text: mitController
+                                              .orderHistoryModel.value.noOfTeams
+                                              .toString() ==
+                                          'null'
+                                      ? ''
+                                      : mitController
+                                          .orderHistoryModel.value.noOfTeams
+                                          .toString(),
+                                  fontSize: 16.dp,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                AppText(
+                                  textAlign: TextAlign.center,
+                                  text: 'TASKS\nCompleted',
+                                  fontSize: 9.dp,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  color: AppColors.dashboardColor,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            // Custom Paint for Open Circle
+                            CustomPaint(
+                              size: const Size(
+                                  90, 90), // Adjust the size as needed
+                              painter: OpenCirclePainter(
+                                borderColor: AppColors.orangeColor,
+                                // Set the border color
+                                strokeWidth:
+                                    2.0, // Adjust the stroke width as needed
+                              ),
+                            ),
+                            // Content inside the circle
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AppText(
+                                  text: mitController.orderHistoryModel.value
+                                              .totalExecutions
+                                              .toString() ==
+                                          'null'
+                                      ? ''
+                                      : mitController.orderHistoryModel.value
+                                          .totalExecutions
+                                          .toString(),
+                                  fontSize: 16.dp,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                AppText(
+                                  textAlign: TextAlign.center,
+                                  text: 'EXECUTIONS\nAchieved',
+                                  fontSize: 9.dp,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: AppString.tcccFontFamilyName,
+                                  color: AppColors.orangeColor,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+
+                        // Column(
+                        //   children: [
+                        //     const AppText(
+                        //       text: 'Active users',
+                        //       color: AppColors.redColor,
+                        //       fontSize: 8,
+                        //     ),
+                        //     AppText(
+                        //       text: mitController
+                        //                   .orderHistoryModel.value.activeUser
+                        //                   .toString() ==
+                        //               'null'
+                        //           ? ''
+                        //           : mitController
+                        //               .orderHistoryModel.value.activeUser
+                        //               .toString(),
+                        //       fontSize: 16,
+                        //       fontWeight: FontWeight.w600,
+                        //       fontFamily: AppString.tcccFontFamilyName,
+                        //     ),
+                        //   ],
+                        // ),
+                        // Column(
+                        //   children: [
+                        //     const AppText(
+                        //       text: 'Total teams',
+                        //       color: AppColors.redColor,
+                        //       fontSize: 8,
+                        //     ),
+                        //     AppText(
+                        //       text: mitController
+                        //                   .orderHistoryModel.value.noOfTeams
+                        //                   .toString() ==
+                        //               'null'
+                        //           ? ''
+                        //           : mitController
+                        //               .orderHistoryModel.value.noOfTeams
+                        //               .toString(),
+                        //       fontSize: 16,
+                        //       fontWeight: FontWeight.w600,
+                        //       fontFamily: AppString.tcccFontFamilyName,
+                        //     ),
+                        //   ],
+                        // ),
+                        // // Active users
+                        // Expanded(
+                        //   child: Column(
+                        //     crossAxisAlignment: CrossAxisAlignment.start,
+                        //     children: [
+                        //       Row(
+                        //         children: [
+                        //           const Icon(Icons.groups_outlined, color: Colors.red, size: 30),
+                        //           const SizedBox(width: 8),
+                        //           Column(
+                        //             children: [
+                        //               const AppText(
+                        //                 text: 'Active users',
+                        //                 color: AppColors.redColor,
+                        //                 fontSize: 8,
+                        //               ),
+                        //               AppText(
+                        //                 text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
+                        //                     ? ''
+                        //                     : mitController.orderHistoryModel.value.activeUser.toString(),
+                        //                 fontSize: 16,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 fontFamily: AppString.tcccFontFamilyName,
+                        //               ),
+                        //             ],
+                        //           )
+                        //         ],
+                        //       ),
+                        //       const SizedBox(height: 16),
+                        //       Row(
+                        //         children: [
+                        //           const Icon(Icons.group_outlined, color: Colors.red, size: 30),
+                        //           const SizedBox(width: 8),
+                        //           Column(
+                        //             children: [
+                        //               const AppText(
+                        //                 text: 'Total teams',
+                        //                 color: AppColors.redColor,
+                        //                 fontSize: 8,
+                        //               ),
+                        //               AppText(
+                        //                 text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
+                        //                     ? ''
+                        //                     : mitController.orderHistoryModel.value.noOfTeams.toString(),
+                        //                 fontSize: 16,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 fontFamily: AppString.tcccFontFamilyName,
+                        //               ),
+                        //             ],
+                        //           )
+                        //         ],
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
+                        // // Total Execution
+                        // Expanded(
+                        //   child: Column(
+                        //     crossAxisAlignment: CrossAxisAlignment.start,
+                        //     children: [
+                        //       Row(
+                        //         children: [
+                        //           const Icon(Icons.settings, color: AppColors.tealColor, size: 35),
+                        //           const SizedBox(width: 8),
+                        //           Column(
+                        //             children: [
+                        //               const AppText(
+                        //                 text: 'Total Execution',
+                        //                 color: AppColors.tealColor,
+                        //                 fontSize: 10,
+                        //                 fontWeight: FontWeight.w600,
+                        //               ),
+                        //               AppText(
+                        //                 text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
+                        //                     ? ''
+                        //                     : mitController.orderHistoryModel.value.totalExecutions.toString(),
+                        //                 fontSize: 26,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 fontFamily: AppString.tcccFontFamilyName,
+                        //               ),
+                        //             ],
+                        //           )
+                        //         ],
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
+                      ],
+                    ),
+                  ),
+                  const Divider(thickness: 0.5),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const AppText(
+                          text: 'Team members',
+                          // color: AppColors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        Row(
+                          children: [
+                            AppText(
+                              text: 'Exit Team',
+                              // color: AppColors.white,
+                              fontSize: 12.dp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.red,
+                            ),
+                            const SizedBox(width: 8),
+                            Icon(
+                              Icons.logout,
+                              color: AppColors.red,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Team Members Section
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    // Padding for inner content
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // const SizedBox(height: 20),
+                        Obx(() {
+                          final teamMembers =
+                              mitController.orderHistoryModel.value.teamMembers;
+                          if (teamMembers == null || teamMembers.isEmpty) {
+                            return SizedBox(
+                              width: MediaQuery.sizeOf(context).width,
+                              child: Center(
+                                child: AppText(
+                                  text: 'No Data Found',
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            );
+                          }
+
+                          return SizedBox(
+                            height: 100,
+                            child: ListView.builder(
+                              padding: EdgeInsets.zero,
+                              scrollDirection: Axis.horizontal,
+                              itemCount: teamMembers.length ?? 5,
+                              itemBuilder: (context, index) {
+                                final member = teamMembers[index];
+                                return TeamMemberAvatar(
+                                    name: member.name ?? "",
+                                    imageUrl: member.profileImage,
+                                    color: getRandomColorForIndex(index, [
+                                      AppColors.red,
+                                      AppColors.orangeColorLight,
+                                      AppColors.secondaryColor,
+                                      AppColors.dashboardColor,
+                                    ]));
+                              },
+                            ),
+                          );
+                        }),
                       ],
                     ),
                   ),
                   const Divider(thickness: 0.5),
 
-                  Center(
-                      child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Image.asset('assets/icons/vertical_lines.png'),
-                  )),
+                  // Center(
+                  //     child: Padding(
+                  //       padding: const EdgeInsets.all(8.0),
+                  //       child: Image.asset('assets/icons/vertical_lines.png'),
+                  //     )),
                   // Orders History Section
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.0),
                     child: AppText(
-                      text: 'Orders history',
+                      text: 'Summary',
                       fontSize: 18,
                       fontWeight: FontWeight.w400,
                       fontFamily: AppString.tcccFontFamilyName,
@@ -335,7 +526,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const SizedBox(height: 8),
                   // Order Items
                   Expanded(
-                    child: (mitController.orderHistoryModel.value.data?.data ?? []).isEmpty
+                    child: (mitController.orderHistoryModel.value.data?.data ??
+                                [])
+                            .isEmpty
                         ? const Center(
                             child: AppText(
                               text: 'No Order Found',
@@ -346,9 +539,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           )
                         : ListView.builder(
                             shrinkWrap: true,
-                            itemCount: mitController.orderHistoryModel.value.data?.data?.length ?? 0,
+                            itemCount: mitController.orderHistoryModel.value
+                                    .data?.data?.length ??
+                                0,
                             itemBuilder: (context, index) {
-                              var data = mitController.orderHistoryModel.value.data?.data?[index];
+                              var data = mitController
+                                  .orderHistoryModel.value.data?.data?[index];
                               return OrderItem(
                                 isConnectedToInternet: isConnectedToInternet,
                                 onTap: () async {
@@ -363,14 +559,17 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   Get.to(
                                     () => TaskFormScreen(
                                       isEdit: true,
-                                      id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ?? '',
+                                      id: mitController.orderHistoryModel.value
+                                              .data?.data?[index].id
+                                              .toString() ??
+                                          '',
                                     ),
                                   );
                                 },
                                 title: data?.outletName ?? '',
                                 channel: data?.channelName ?? '',
                                 ouName: data?.ouName ?? '',
-                                status: 'Complete',
+                                status: 'Completed',
                                 bgColor: getRandomColorForIndex(index, [
                                   AppColors.orderCardColorF1,
                                   AppColors.orderCardColorF2,
@@ -389,7 +588,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
               ),
       ),
       floatingActionButton: SizedBox(
-        width: MediaQuery.sizeOf(context).width / 2.3,
+        width: MediaQuery.sizeOf(context).width / 2.6,
         child: Padding(
           padding: EdgeInsets.only(bottom: 60.dp),
           child: ElevatedButton(
@@ -405,7 +604,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFFF0000),
-              // Bright red color
+              // Bright red colo
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -419,7 +618,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 const Icon(Icons.add, size: 20),
                 const SizedBox(width: 4), // Space between icon and text
                 AppText(
-                  text: 'Create order',
+                  text: 'Add new',
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,
@@ -441,19 +640,26 @@ class _SummaryScreenState extends State<SummaryScreen> {
 class TeamMemberAvatar extends StatelessWidget {
   final String name;
   final String? imageUrl;
+  final Color? color;
 
   const TeamMemberAvatar({
     super.key,
     required this.name,
     this.imageUrl,
+    required this.color,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 8.0),
-      child: SizedBox(
-        width: 80,
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      decoration: BoxDecoration(
+        color: color ?? AppColors.red,
+        // borderRadius: BorderRadius.circular(10),
+      ),
+      width: 100,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -517,15 +723,15 @@ class OrderItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                AppText(
-                  text: ouName,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 14,
-                ),
-              ],
-            ),
+            // Row(
+            //   children: [
+            //     AppText(
+            //       text: ouName,
+            //       fontWeight: FontWeight.w400,
+            //       fontSize: 14,
+            //     ),
+            //   ],
+            // ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -542,7 +748,7 @@ class OrderItem extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  status,
+                  status.toUpperCase(),
                   style: TextStyle(
                     color: statusColor,
                     fontWeight: FontWeight.bold,
@@ -551,23 +757,81 @@ class OrderItem extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            AppText(
-              text: channel,
-              color: AppColors.textHintColorLight,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-            ),
+            // AppText(
+            //   text: channel,
+            //   color: AppColors.textHintColorLight,
+            //   fontSize: 14,
+            //   fontWeight: FontWeight.w400,
+            // ),
             const SizedBox(height: 16),
-            Center(
-              child: GestureDetector(
-                onTap: onTap,
-                child: AppText(
-                  text: 'Edit now',
-                  color: isConnectedToInternet ? AppColors.redColor : Colors.grey,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 18,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    AppText(
+                      text: 'Tasks:',
+                      fontSize: 13.dp,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    SizedBox(
+                      width: MediaQuery.sizeOf(context).width / 2.3,
+                      height: MediaQuery.sizeOf(context).height * 0.03,
+                      child: ListView.builder(
+                        padding: EdgeInsets.only(left: 8),
+                        scrollDirection: Axis.horizontal,
+                        itemCount: 5,
+                        itemBuilder: (context, index) {
+                          bool? isCompleted;
+                          return Container(
+                            margin: EdgeInsets.symmetric(horizontal: 2),
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: isCompleted ?? false
+                                    ? AppColors.greenDarkColor
+                                    : AppColors.containerShadesColor),
+                            child: Padding(
+                              padding: const EdgeInsets.all(2.0),
+                              child: Icon(
+                                Icons.check_rounded,
+                                color: AppColors.white,
+                                size: 19,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 ),
-              ),
+                Center(
+                  child: GestureDetector(
+                    onTap: onTap,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.red),
+                          borderRadius: BorderRadius.circular(5)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4.0),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.edit,
+                              color: AppColors.redColor,
+                            ),
+                            AppText(
+                              text: ' Edit ',
+                              color: AppColors.redColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12.dp,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -582,10 +846,12 @@ class BottomNavigationScreenN extends StatefulWidget {
   final int initialTabIndex;
   final bool showAlternateScreen;
 
-  const BottomNavigationScreenN({super.key, this.initialTabIndex = 2, this.showAlternateScreen = false});
+  const BottomNavigationScreenN(
+      {super.key, this.initialTabIndex = 2, this.showAlternateScreen = false});
 
   @override
-  State<BottomNavigationScreenN> createState() => _BottomNavigationScreenNState();
+  State<BottomNavigationScreenN> createState() =>
+      _BottomNavigationScreenNState();
 }
 
 class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
@@ -627,12 +893,15 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
 
   @override
   Widget build(BuildContext context) {
-    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value =
+        MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0 ? const ClampingScrollPhysics() : const NeverScrollableScrollPhysics(),
+        physics: selectedTab.value == 0
+            ? const ClampingScrollPhysics()
+            : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
             canPop: false,
@@ -704,15 +973,23 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                                     Container(
                                       height: 3.dp,
                                       decoration: BoxDecoration(
-                                          color: index == selectedTab.value ? _getColorForTab(index) : AppColors.white,
+                                          color: index == selectedTab.value
+                                              ? _getColorForTab(index)
+                                              : AppColors.white,
                                           borderRadius: const BorderRadius.only(
-                                              bottomRight: Radius.circular(8), bottomLeft: Radius.circular(8))),
+                                              bottomRight: Radius.circular(8),
+                                              bottomLeft: Radius.circular(8))),
                                     ),
                                     Container(
                                       height: 60.dp,
                                       // width: 60.dp,
                                       margin: EdgeInsets.only(
-                                        right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
+                                        right: index ==
+                                                bottomNavController
+                                                        .bottomTabName.length -
+                                                    1
+                                            ? 0
+                                            : 8.dp,
                                       ),
 
                                       decoration: BoxDecoration(
@@ -731,22 +1008,30 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
                                       ),
                                       child: MyRippleEffectWidget(
                                         borderRadius: 10,
-                                        splashColor: AppColors.hintTextColor.withOpacity(0.2),
+                                        splashColor: AppColors.hintTextColor
+                                            .withOpacity(0.2),
                                         onTap: () {
                                           selectedTab.value = index;
                                         },
                                         child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.end,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
                                           children: [
                                             IconWidget(
-                                              image: bottomNavController.bottomImage[index],
+                                              image: bottomNavController
+                                                  .bottomImage[index],
                                               // height: 11.dp,
                                             ),
                                             SizedBox(height: 5.dp),
                                             AppText(
-                                              text: bottomNavController.bottomTabName[index],
-                                              fontSize: selectedTab.value == index ? 12.dp : 10.dp,
+                                              text: bottomNavController
+                                                  .bottomTabName[index],
+                                              fontSize:
+                                                  selectedTab.value == index
+                                                      ? 12.dp
+                                                      : 10.dp,
                                               maxLines: 1,
                                               decoration: TextDecoration.none,
                                               overflow: TextOverflow.ellipsis,
@@ -774,4 +1059,34 @@ class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
       ),
     );
   }
+}
+
+class OpenCirclePainter extends CustomPainter {
+  final Color borderColor;
+  final double strokeWidth;
+
+  OpenCirclePainter({required this.borderColor, required this.strokeWidth});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = borderColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+
+    // Define the circle's bounds
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
+
+    // Draw an arc (open circle)
+    canvas.drawArc(
+      rect,
+      2.4, // Start angle (in radians)
+      3 * 3.14 / 2, // Sweep angle (3/4th of a circle)
+      false, // Use center (false for an open arc)
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
