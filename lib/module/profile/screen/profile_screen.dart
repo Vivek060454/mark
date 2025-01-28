@@ -187,32 +187,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               child: Stack(
                                 children: [
                                   ClipRRect(
-                                    borderRadius: BorderRadius.circular(130),
-                                    child: _pickedImage != null
-                                        ? Image.file(
-                                            _pickedImage!,
-                                            height: 130,
-                                            width: 130,
-                                            fit: BoxFit.cover,
-                                          )
-                                        : Image.file(
-                                            File(AppSharedPreference
-                                                    .getOfflineProfileImage ??
-                                                ''),
-                                            height: 130,
-                                            width: 130,
-                                            fit: BoxFit.cover,
-                                            errorBuilder:
-                                                (context, error, stackTrace) =>
-                                                    roundNetworkCacheImgWidget(
+                                      borderRadius: BorderRadius.circular(130),
+                                      child: _pickedImage != null
+                                          ? Image.file(
+                                              _pickedImage!,
+                                              height: 130,
+                                              width: 130,
+                                              fit: BoxFit.cover,
+                                            )
+                                          : roundNetworkCacheImgWidget(
                                               imageUrl: AppSharedPreference
                                                       .getOnlineProfileImage ??
                                                   '',
-                                              height: 130,
-                                              width: 130,
-                                            ),
-                                          ),
-                                  ),
+                                              height: 130.dp,
+                                              width: 130.dp,
+                                              errorWidget: (p0, p1, p2) =>
+                                                  Image.file(
+                                                File(AppSharedPreference
+                                                        .getOfflineProfileImage ??
+                                                    ''),
+                                                height: 130.dp,
+                                                width: 130.dp,
+                                              ),
+                                            )
+                                      // Image.file(
+                                      //         File(AppSharedPreference
+                                      //                 .getOfflineProfileImage ??
+                                      //             ''),
+                                      //         height: 130,
+                                      //         width: 130,
+                                      //         fit: BoxFit.cover,
+                                      //         errorBuilder:
+                                      //             (context, error, stackTrace) =>
+                                      //                 roundNetworkCacheImgWidget(
+                                      //           imageUrl: AppSharedPreference
+                                      //                   .getOnlineProfileImage ??
+                                      //               '',
+                                      //           height: 130,
+                                      //           width: 130,
+                                      //         ),
+                                      //       ),
+                                      ),
                                   Positioned(
                                     bottom: 8,
                                     right: 8,

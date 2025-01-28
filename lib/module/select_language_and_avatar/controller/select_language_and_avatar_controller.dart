@@ -317,7 +317,7 @@ class SelectLanguageAndAvatarController extends GetxController {
               backgroundColor: AppColors.successColour,
             );
 
-            AppSharedPreference.setOnlineProfileImage(
+            await AppSharedPreference.setOnlineProfileImage(
                 profileModel.value.profileImage ?? '');
             try {
               String profileImagePath = await saveImageLocally(
