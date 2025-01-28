@@ -313,6 +313,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
+                        if(AppSharedPreference.getRoleId != 2)
                         Row(
                           children: [
                             AppText(
