@@ -31,15 +31,22 @@ Future<void> main() async {
 
 
   await GetStorage.init();
-  // await _requestStoragePermission();
+  await _requestStoragePermission();
   runApp( MarkApp());
 }
 Future<void> _requestStoragePermission() async {
   final status = await Permission.storage.request();
+  final status1 = await Permission.photos.request();
 
   if (status.isGranted) {
   } else if (status.isDenied) {
   } else if (status.isPermanentlyDenied) {
+    openAppSettings();
+  }
+
+  if (status1.isGranted) {
+  } else if (status1.isDenied) {
+  } else if (status1.isPermanentlyDenied) {
     openAppSettings();
   }
 }
