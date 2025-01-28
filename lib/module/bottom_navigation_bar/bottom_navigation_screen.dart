@@ -30,6 +30,7 @@ import '../home/controller/home_controller.dart';
 import '../mit/screen/mit_form_screen.dart';
 import '../mit_dashboard/controller/mit_dashboard_controller.dart';
 
+
 RxInt selectedTab = 0.obs;
 
 class BottomNavigationScreen extends StatefulWidget {
@@ -303,3 +304,597 @@ final NetworkController networkController=Get.put(NetworkController());
     );
   }
 }
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+//
+// RxInt selectedTab = 0.obs;
+//
+// class BottomNavigationScreen extends StatefulWidget {
+//   final int initialTabIndex;
+//   final bool showAlternateScreen;
+//
+//   const BottomNavigationScreen(
+//       {super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
+//
+//   @override
+//   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
+// }
+//
+// class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
+//   // Keeping all your existing controller definitions
+//   final BottomNavController bottomNavController = Get.find();
+//   final ProfileController _profileController = Get.put(ProfileController());
+//   final MitDashboardController mitDashboardController =
+//       Get.put(MitDashboardController());
+//   final HomeController homeController = Get.put(HomeController());
+//   final ExecutionsController _executionsController =
+//       Get.put(ExecutionsController());
+//   final ExecutionsController executionsController =
+//       Get.put(ExecutionsController());
+//   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
+//   final MitController mitController = Get.find();
+//   final NetworkController networkController = Get.put(NetworkController());
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     bottomNavController.pageController = PageController(initialPage: 1);
+//     mitController.getRole();
+//     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+//   }
+//
+//   apiCall() async {
+//     await mitController.getChannelDataApi();
+//   }
+//
+//   Color _getColorForTab(int index) {
+//     switch (index) {
+//       case 0:
+//         return AppColors.primaryColor1;
+//       case 1:
+//         return AppColors.secondaryColor;
+//       case 2:
+//         return AppColors.markColor;
+//       case 3:
+//         return AppColors.executionColor;
+//       case 4:
+//         return AppColors.connectColor;
+//       default:
+//         return AppColors.white;
+//     }
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(
+//       () => PageView(
+//         controller: bottomNavController.pageController,
+//         scrollDirection: Axis.horizontal,
+//         physics: selectedTab.value == 0
+//             ? const ClampingScrollPhysics()
+//             : const NeverScrollableScrollPhysics(),
+//         children: [
+//           PopScope(
+//             canPop: false,
+//             onPopInvokedWithResult: (didPop, result) {
+//               if (!didPop) {
+//                 bottomNavController.pageController.animateToPage(
+//                   1,
+//                   duration: const Duration(milliseconds: 400),
+//                   curve: Curves.easeInOut,
+//                 );
+//               }
+//             },
+//             child: const FaceDetectCameraScreen(),
+//           ),
+//           PopScope(
+//             canPop: false,
+//             onPopInvokedWithResult: (didPop, result) {
+//               if (!didPop) {
+//                 if (selectedTab.value != 0) {
+//                   selectedTab.value = 0;
+//                 } else {
+//                   SystemNavigator.pop();
+//                 }
+//               }
+//             },
+//             child: Scaffold(
+//               resizeToAvoidBottomInset: false,
+//               backgroundColor: AppColors.white,
+//               body: Obx(
+//                 () => Stack(
+//                   alignment: Alignment.bottomCenter,
+//                   children: [
+//                     _buildCurrentScreen(),
+//
+//                     // Updated Bottom Navigation Bar
+//                     Stack(
+//                       alignment: Alignment.topCenter,
+//                       children: [
+//                         Container(
+//                           height: 80,
+//                           // Increased height
+//                           margin: const EdgeInsets.only(bottom: 5),
+//                           padding: const EdgeInsets.symmetric(horizontal: 24),
+//                           // Added horizontal padding
+//                           decoration: BoxDecoration(
+//                             color: Colors.white,
+//                             boxShadow: [
+//                               BoxShadow(
+//                                 color: Colors.grey.withOpacity(0.2),
+//                                 spreadRadius: 1,
+//                                 blurRadius: 10,
+//                               ),
+//                             ],
+//                           ),
+//                           child: Row(
+//                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                             children: [
+//                               Expanded(
+//                                 child: Row(
+//                                   mainAxisAlignment:
+//                                       MainAxisAlignment.spaceBetween,
+//                                   children: [
+//                                     _buildNavItem(
+//                                         0, 'Home', Icons.article_outlined),
+//                                     _buildNavItem(
+//                                         1, 'My Mark', Icons.bookmark_outline),
+//                                   ],
+//                                 ),
+//                               ),
+//                               const SizedBox(width: 60),
+//                               // Space for center button
+//                               Expanded(
+//                                 child: Row(
+//                                   mainAxisAlignment:
+//                                       MainAxisAlignment.spaceBetween,
+//                                   children: [
+//                                     _buildNavItem(2, 'Photos',
+//                                         Icons.photo_library_outlined),
+//                                     _buildNavItem(
+//                                         3, 'Explore', Icons.explore_outlined),
+//                                   ],
+//                                 ),
+//                               ),
+//                             ],
+//                           ),
+//                         ),
+//
+//                         // Updated Center Globe Button
+//                         Transform.translate(
+//                           offset: const Offset(0, -30),
+//                           // Adjusted offset
+//                           child: GestureDetector(
+//                             onTap: () {
+//                               // Add your center button logic here
+//                             },
+//                             child: Container(
+//                               padding: const EdgeInsets.all(1),
+//                               decoration: BoxDecoration(
+//                                 color: Colors.white,
+//                                 shape: BoxShape.circle,
+//                                 boxShadow: [
+//                                   BoxShadow(
+//                                     color: Colors.grey.withOpacity(0.2),
+//                                     spreadRadius: 1,
+//                                     blurRadius: 10,
+//                                   ),
+//                                 ],
+//                               ),
+//                               child: Container(
+//                                 padding: const EdgeInsets.all(12),
+//                                 decoration: const BoxDecoration(
+//                                   color: Colors.orange,
+//                                   shape: BoxShape.circle,
+//                                 ),
+//                                 child: const Icon(
+//                                   Icons.public,
+//                                   color: Colors.white,
+//                                   size: 28,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//
+//                         // Network Status Bar
+//                         Positioned(
+//                           bottom: 0,
+//                           child: _buildNetworkStatus(context),
+//                         ),
+//                       ],
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+//
+//   Widget _buildNavItem(int index, String label, IconData icon) {
+//     final isSelected = selectedTab.value == index;
+//
+//     return Column(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//
+//         // Icon and Label
+//         InkWell(
+//           onTap: () => selectedTab.value = index,
+//           child: Column(
+//             mainAxisSize: MainAxisSize.min,
+//             children: [
+//               Icon(
+//                 icon,
+//                 color: isSelected ? Colors.blue : Colors.grey,
+//                 size: 24,
+//               ),
+//               const SizedBox(height: 4),
+//               Text(
+//                 label,
+//                 style: TextStyle(
+//                   color: isSelected ? Colors.blue : Colors.grey,
+//                   fontSize: 12,
+//                   fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//         // Selection Indicator
+//         const SizedBox(height: 2),
+//         Container(
+//           height: 3.dp,
+//           width: 50,
+//           decoration: BoxDecoration(
+//               color: index == selectedTab.value
+//                   ? _getColorForTab(index)
+//                   : AppColors.white,
+//               borderRadius: const BorderRadius.only(
+//                   bottomRight: Radius.circular(8),
+//                   bottomLeft: Radius.circular(8))),
+//         ),
+//       ],
+//     );
+//   }
+//
+//   Widget _buildCurrentScreen() {
+//     return selectedTab.value == 0
+//         ? const HomeScreen()
+//         : selectedTab.value == 1
+//             ? const MitDashboardScreen()
+//             : selectedTab.value == 2
+//                 ? mitController.roleId.value
+//                     ? const SummaryScreen()
+//                     : const MitFirstScreen()
+//                 : selectedTab.value == 3
+//                     ? const ExecutionsScreen()
+//                     : const ConnectHubScreen();
+//   }
+//
+//   Widget _buildNetworkStatus(BuildContext context) {
+//     return Obx(() {
+//       if (!networkController.isConnected.value) {
+//         return Container(
+//           height: 15,
+//           width: MediaQuery.of(context).size.width,
+//           color: AppColors.primaryColor1,
+//           child: const Center(
+//             child: Text(
+//               'No connection',
+//               style: TextStyle(
+//                 fontSize: 11,
+//                 color: Colors.white,
+//                 fontWeight: FontWeight.w600,
+//               ),
+//             ),
+//           ),
+//         );
+//       } else if (networkController.showBackOnline.value) {
+//         Future.delayed(const Duration(seconds: 3), () {
+//           networkController.showBackOnline.value = false;
+//         });
+//         return Container(
+//           height: 15,
+//           width: MediaQuery.of(context).size.width,
+//           color: Colors.green,
+//           child: const Center(
+//             child: Text(
+//               'Back online',
+//               style: TextStyle(
+//                 fontSize: 11,
+//                 color: Colors.white,
+//                 fontWeight: FontWeight.w600,
+//               ),
+//             ),
+//           ),
+//         );
+//       }
+//       return const SizedBox.shrink();
+//     });
+//   }
+// }
+// import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+
+// RxInt selectedTab = 0.obs;
+//
+// class BottomNavigationScreen extends StatefulWidget {
+//   final int initialTabIndex;
+//   final bool showAlternateScreen;
+//
+//   const BottomNavigationScreen(
+//       {super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
+//
+//   @override
+//   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
+// }
+//
+// class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
+//   // Keeping all your existing controller definitions
+//   final BottomNavController bottomNavController = Get.find();
+//   final ProfileController _profileController = Get.put(ProfileController());
+//   final MitDashboardController mitDashboardController =
+//       Get.put(MitDashboardController());
+//   final HomeController homeController = Get.put(HomeController());
+//   final ExecutionsController _executionsController =
+//       Get.put(ExecutionsController());
+//   final ExecutionsController executionsController =
+//       Get.put(ExecutionsController());
+//   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
+//   final MitController mitController = Get.find();
+//   final NetworkController networkController = Get.put(NetworkController());
+//
+//   // Define icons list
+//   final List<IconData> iconList = [
+//     Icons.article_outlined, // Home
+//     Icons.bookmark_outline, // My Mark
+//     Icons.photo_library_outlined, // Photos
+//     Icons.explore_outlined, // Explore
+//   ];
+//
+//   // Define labels list
+//   final List<String> labelList = ['Home', 'My Mark', 'Photos', 'Explore'];
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     bottomNavController.pageController = PageController(initialPage: 1);
+//     mitController.getRole();
+//     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+//   }
+//
+//   apiCall() async {
+//     await mitController.getChannelDataApi();
+//   }
+//
+//   Color _getColorForTab(int index) {
+//     switch (index) {
+//       case 0:
+//         return AppColors.primaryColor1;
+//       case 1:
+//         return AppColors.secondaryColor;
+//       case 2:
+//         return AppColors.markColor;
+//       case 3:
+//         return AppColors.executionColor;
+//       case 4:
+//         return AppColors.connectColor;
+//       default:
+//         return AppColors.white;
+//     }
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Obx(
+//       () => PageView(
+//         controller: bottomNavController.pageController,
+//         scrollDirection: Axis.horizontal,
+//         physics: selectedTab.value == 0
+//             ? const ClampingScrollPhysics()
+//             : const NeverScrollableScrollPhysics(),
+//         children: [
+//           PopScope(
+//             canPop: false,
+//             onPopInvokedWithResult: (didPop, result) {
+//               if (!didPop) {
+//                 bottomNavController.pageController.animateToPage(
+//                   1,
+//                   duration: const Duration(milliseconds: 400),
+//                   curve: Curves.easeInOut,
+//                 );
+//               }
+//             },
+//             child: const FaceDetectCameraScreen(),
+//           ),
+//           PopScope(
+//             canPop: false,
+//             onPopInvokedWithResult: (didPop, result) {
+//               if (!didPop) {
+//                 if (selectedTab.value != 0) {
+//                   selectedTab.value = 0;
+//                 } else {
+//                   SystemNavigator.pop();
+//                 }
+//               }
+//             },
+//             child: Scaffold(
+//               resizeToAvoidBottomInset: false,
+//               backgroundColor: AppColors.white,
+//
+//               // Add Floating Action Button
+//               floatingActionButton: FloatingActionButton(
+//                 elevation: 8,
+//                 backgroundColor: Colors.orange,
+//                 child: Container(
+//                   width: 60,
+//                   height: 60,
+//                   decoration: const BoxDecoration(
+//                     shape: BoxShape.circle,
+//                     color: Colors.orange,
+//                   ),
+//                   child: const Icon(
+//                     Icons.public,
+//                     color: Colors.white,
+//                     size: 28,
+//                   ),
+//                 ),
+//                 onPressed: () {
+//                   // Add your center button logic here
+//                 },
+//               ),
+//               floatingActionButtonLocation:
+//                   FloatingActionButtonLocation.centerDocked,
+//
+//               // Implement AnimatedBottomNavigationBar
+//               bottomNavigationBar: Stack(
+//                 alignment: Alignment.bottomCenter,
+//                 children: [
+//                   AnimatedBottomNavigationBar.builder(
+//                     itemCount: iconList.length,
+//                     tabBuilder: (int index, bool isActive) {
+//                       return Column(
+//                         mainAxisSize: MainAxisSize.min,
+//                         mainAxisAlignment: MainAxisAlignment.center,
+//                         children: [
+//                           // Selection Indicator
+//                           // Container(
+//                           //   height: 3,
+//                           //   width: 60,
+//                           //   margin: const EdgeInsets.only(bottom: 8),
+//                           //   decoration: BoxDecoration(
+//                           //     color:
+//                           //         isActive ? Colors.blue : Colors.transparent,
+//                           //     borderRadius: const BorderRadius.only(
+//                           //       bottomLeft: Radius.circular(3),
+//                           //       bottomRight: Radius.circular(3),
+//                           //     ),
+//                           //   ),
+//                           // ),
+//                           Icon(
+//                             iconList[index],
+//                             size: 24,
+//                             color: isActive ? Colors.blue : Colors.grey,
+//                           ),
+//                           const SizedBox(height: 4),
+//                           Text(
+//                             labelList[index],
+//                             style: TextStyle(
+//                               color: isActive ? Colors.blue : Colors.grey,
+//                               fontSize: 12,
+//                               fontWeight: isActive
+//                                   ? FontWeight.w500
+//                                   : FontWeight.normal,
+//                             ),
+//                           ),
+//                           const SizedBox(height: 2),
+//
+//                           Container(
+//                             height: 3.dp,
+//                             width: 50,
+//                             decoration: BoxDecoration(
+//                                 color: index == selectedTab.value
+//                                     ? _getColorForTab(index)
+//                                     : AppColors.white,
+//                                 borderRadius: const BorderRadius.only(
+//                                     bottomRight: Radius.circular(8),
+//                                     bottomLeft: Radius.circular(8))),
+//                           ),
+//                         ],
+//                       );
+//                     },
+//                     activeIndex: selectedTab.value,
+//                     gapLocation: GapLocation.center,
+//                     notchSmoothness: NotchSmoothness.smoothEdge,
+//                     // leftCornerRadius: 32,
+//                     // rightCornerRadius: 32,
+//                     height: 80,
+//                     backgroundColor: Colors.white,
+//                     shadow: BoxShadow(
+//                       offset: const Offset(0, -1),
+//                       blurRadius: 10,
+//                       spreadRadius: 1,
+//                       color: Colors.grey.withOpacity(0.2),
+//                     ),
+//                     onTap: (index) {
+//                       selectedTab.value = index;
+//                     },
+//                   ),
+//
+//                   // Network Status
+//                   Positioned(
+//                     bottom: 0,
+//                     child: _buildNetworkStatus(context),
+//                   ),
+//                 ],
+//               ),
+//
+//               body: Obx(() => _buildCurrentScreen()),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+//
+//   Widget _buildCurrentScreen() {
+//     return selectedTab.value == 0
+//         ? const HomeScreen()
+//         : selectedTab.value == 1
+//             ? const MitDashboardScreen()
+//             : selectedTab.value == 2
+//                 ? mitController.roleId.value
+//                     ? const SummaryScreen()
+//                     : const MitFirstScreen()
+//                 : selectedTab.value == 3
+//                     ? const ExecutionsScreen()
+//                     : const ConnectHubScreen();
+//   }
+//
+//   Widget _buildNetworkStatus(BuildContext context) {
+//     return Obx(() {
+//       if (!networkController.isConnected.value) {
+//         return Container(
+//           height: 15,
+//           width: MediaQuery.of(context).size.width,
+//           color: AppColors.primaryColor1,
+//           child: const Center(
+//             child: Text(
+//               'No connection',
+//               style: TextStyle(
+//                 fontSize: 11,
+//                 color: Colors.white,
+//                 fontWeight: FontWeight.w600,
+//               ),
+//             ),
+//           ),
+//         );
+//       } else if (networkController.showBackOnline.value) {
+//         Future.delayed(const Duration(seconds: 3), () {
+//           networkController.showBackOnline.value = false;
+//         });
+//         return Container(
+//           height: 15,
+//           width: MediaQuery.of(context).size.width,
+//           color: Colors.green,
+//           child: const Center(
+//             child: Text(
+//               'Back online',
+//               style: TextStyle(
+//                 fontSize: 11,
+//                 color: Colors.white,
+//                 fontWeight: FontWeight.w600,
+//               ),
+//             ),
+//           ),
+//         );
+//       }
+//       return const SizedBox.shrink();
+//     });
+//   }
+// }
