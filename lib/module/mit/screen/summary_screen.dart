@@ -394,6 +394,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
           padding: EdgeInsets.only(bottom: 60.dp),
           child: ElevatedButton(
             onPressed: () {
+              mitController.clearCons();
               showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,

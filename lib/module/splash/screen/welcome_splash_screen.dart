@@ -37,7 +37,7 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
   void initState() {
     // TODO: implement initState
     super.initState();
-
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     _controller = AnimationController(
       duration: const Duration(milliseconds: 700),
       vsync: this,
@@ -52,7 +52,6 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
       begin: AppColors.orangeGradient2,
       end: AppColors.lightBlueGradient4,
     ).animate(_controller);
-    // WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
   }
 
   apiCall() async {
@@ -62,6 +61,12 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
       saveOuImage: true,
       navigationOffAllHome: true,
     );
+  }
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _controller.dispose();
   }
 
   @override

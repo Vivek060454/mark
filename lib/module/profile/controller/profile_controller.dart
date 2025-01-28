@@ -47,10 +47,11 @@ class ProfileController extends GetxController {
         print('response -- ${response.statusCode}');
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("getUserProfileApi json:--> $json");
+          log("getUserProfileApi json:--> $json  ");
           if (json['status'] == 'success') {
             profileModel.value = ProfileModel.fromJson(json);
             if (updateOtherData == true) {
+
               AppSharedPreference.setOuShortName(profileModel.value.user?.acronynms ?? '');
               AppSharedPreference.setOuLongName(profileModel.value.user?.ouName ?? '');
               AppSharedPreference.setOuColorCode(profileModel.value.user?.ouColorCode ?? '');
@@ -59,7 +60,7 @@ class ProfileController extends GetxController {
               AppSharedPreference.setLanguageCode(profileModel.value.user?.language ?? '');
               AppSharedPreference.setMobileNumber(profileModel.value.user?.mobileNo ?? '');
               AppSharedPreference.setEmail(profileModel.value.user?.email ?? '');
-              AppSharedPreference.setAvatarId(profileModel.value.user?.avatarId ?? 0);
+              AppSharedPreference.setAvatarId(profileModel.value.user?.avatarId ?? -1);
               AppSharedPreference.setUserName(profileModel.value.user?.name ?? '');
               AppSharedPreference.setPhoneCode(profileModel.value.user?.phoneCode ?? '');
 
@@ -69,6 +70,7 @@ class ProfileController extends GetxController {
             }
             try {
               if (saveProfileImage == true) {
+                AppSharedPreference.setOnlineProfileImage(profileModel.value.user?.profileImage ?? '');
                 String profileImagePath = await saveImageLocally(profileModel.value.user?.profileImage ?? '');
 
                 if (profileImagePath.isNotEmpty) {
@@ -116,6 +118,7 @@ class ProfileController extends GetxController {
       log("getUserProfileApi e:- $e st:- $st");
     } finally {
       isProfileLoading.value = false;
+      log('finally block called ===');
       if (navigationOffAllHome == true) {
         await Future.delayed(const Duration(seconds: 2));
         Get.offAllNamed(Routes.bottomNavigationScreen);
