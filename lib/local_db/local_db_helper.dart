@@ -29,7 +29,7 @@ class DatabaseHelper {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, fileName);
 
-      return await openDatabase(path, version: 3, onCreate: _createDB);
+      return await openDatabase(path, version: 4, onCreate: _createDB);
     } catch (e, st) {
       log('Error initializing database: $e $st');
       AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
@@ -56,6 +56,7 @@ class DatabaseHelper {
           channelName $textType,
           channelId $textType,
           createdAt $textType,
+          orderId TEXT,
           ml1Que TEXT,
           ml1Ans TEXT,
           ml1Img TEXT,

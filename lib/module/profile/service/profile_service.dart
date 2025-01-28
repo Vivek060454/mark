@@ -37,9 +37,9 @@ class ProfileService {
 
   static Future<http.Response> policyService() async {
     try {
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      // final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
-      final response = await _networkAPICall.get(AppConfig.getTNCdataUrl, header: headers);
+      final response = await _networkAPICall.get(AppConfig.getTNCdataUrl);
       return response;
     } catch (e, st) {
       log("policyService error :- $e $st");

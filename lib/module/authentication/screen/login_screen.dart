@@ -4,13 +4,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/module/authentication/screen/otp_dialog.dart';
 import 'package:mark_app/module/authentication/widget/login_textfield.dart';
+import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
@@ -26,6 +29,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
   final AuthController authController = Get.find();
+  final ProfileController profileController = Get.find();
+
   late List<Offset> points;
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -35,7 +40,6 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   final GlobalKey appBarKey = GlobalKey();
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
   late CrispConfig config;
-
 
   Future<void> _validatePhoneNumber() async {
     try {
@@ -61,6 +65,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     authController.privacyAgree.value = true;
     authController.termsAgree.value = true;
     authController.ISOCode.value = 'IN';
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     if (kDebugMode) {
       authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
       // authController.loginIdPhone.text = '9757292663';
@@ -71,9 +76,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     config = CrispConfig(
       websiteID: websiteID,
       user: User(
-        // email: AppSharedPreference.getEmail,
-        // nickName: AppSharedPreference.getUserName,
-      ),
+          // email: AppSharedPreference.getEmail,
+          // nickName: AppSharedPreference.getUserName,
+          ),
     );
     // _controller = AnimationController(
     //   duration: const Duration(seconds: 3),
@@ -125,6 +130,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     _updatePoints();
   }
 
+  apiCall() async {
+    await profileController.privacyApi();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -156,7 +165,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                   child: AppText(
                     text: AppString.signInToYourAccount,
                     fontSize: 16.dp,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                     fontFamily: AppString.tcccFontFamilyName,
                     color: AppColors.blackHeading,
                   ),
@@ -394,11 +403,16 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
                               ),
-                              AppText(
-                                text: AppString.termsAndConditions,
-                                fontSize: 13.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.blackTF,
+                              MyRippleEffectWidget(
+                                onTap: () {
+                                  Get.toNamed(Routes.termsLoginScreen, arguments: 'terms');
+                                },
+                                child: AppText(
+                                  text: AppString.termsAndConditions,
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.blackTF,
+                                ),
                               ),
                             ],
                           ),
@@ -445,11 +459,16 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
                               ),
-                              AppText(
-                                text: AppString.privacyPolicy,
-                                fontSize: 13.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.blackTF,
+                              MyRippleEffectWidget(
+                                onTap: () {
+                                  Get.toNamed(Routes.termsLoginScreen, arguments: 'privacy');
+                                },
+                                child: AppText(
+                                  text: AppString.privacyPolicy,
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.blackTF,
+                                ),
                               ),
                             ],
                           ),
@@ -529,6 +548,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                 ),
               ],
             ),
+            MediaQuery.of(context).viewInsets.bottom > 0 ? const SizedBox() : SvgPicture.asset(LineAsset.login),
           ],
         ),
       ),

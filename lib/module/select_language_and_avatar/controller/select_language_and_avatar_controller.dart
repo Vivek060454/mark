@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/save_offline_image.dart';
@@ -11,6 +13,7 @@ import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/model/select_avatar_model.dart';
 import 'package:mark_app/model/show_language_model.dart';
+import 'package:mark_app/model/updated_profile_model.dart';
 import 'package:mark_app/module/select_language_and_avatar/service/select_language_and_avatar_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
@@ -23,6 +26,7 @@ class SelectLanguageAndAvatarController extends GetxController {
   RxString selectLanguage = ''.obs;
   RxString selectLanguageCode = ''.obs;
   RxList<IdNamePair> languageList = <IdNamePair>[].obs;
+  RxString updatedProfile = ''.obs;
 
   Future<void> getLanguageApi() async {
     try {
@@ -31,7 +35,8 @@ class SelectLanguageAndAvatarController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isLoading.value = false;
       } else {
-        final response = await SelectLanguageAndAvatarService.selectLanguageService();
+        final response =
+            await SelectLanguageAndAvatarService.selectLanguageService();
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getLanguageApi json:--> $json");
@@ -39,7 +44,8 @@ class SelectLanguageAndAvatarController extends GetxController {
             showLanguageModel.value = ShowLanguageModel.fromJson(json);
             languageList.clear();
             if ((showLanguageModel.value.data ?? []).isNotEmpty) {
-              languageList.value = (showLanguageModel.value.data ?? []).map((e) {
+              languageList.value =
+                  (showLanguageModel.value.data ?? []).map((e) {
                 return IdNamePair(
                   id: e.id ?? 0,
                   name: e.name ?? '',
@@ -94,7 +100,9 @@ class SelectLanguageAndAvatarController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isUploadLoading.value = false;
       } else {
-        final response = await SelectLanguageAndAvatarService.changeUserLanguageService(languageSlung: languageSlung);
+        final response =
+            await SelectLanguageAndAvatarService.changeUserLanguageService(
+                languageSlung: languageSlung);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("changeLanguageController json:--> $json");
@@ -141,6 +149,7 @@ class SelectLanguageAndAvatarController extends GetxController {
 
   /// select avatar
   Rx<SelectAvatarModel> avatarModel = SelectAvatarModel().obs;
+  Rx<UpdatedProfileModel> updateProfileModel = UpdatedProfileModel().obs;
   RxInt selectedAvatarIndex = 0.obs;
 
   Future<void> selectAvatarApi() async {
@@ -152,7 +161,8 @@ class SelectLanguageAndAvatarController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isLoading.value = false;
       } else {
-        final response = await SelectLanguageAndAvatarService.selectAvatarService();
+        final response =
+            await SelectLanguageAndAvatarService.selectAvatarService();
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("selectAvatarApi json:--> $json");
@@ -160,8 +170,8 @@ class SelectLanguageAndAvatarController extends GetxController {
             avatarModel.value = SelectAvatarModel.fromJson(json);
             if ((avatarModel.value.data ?? []).isNotEmpty) {
               if (AppSharedPreference.getAvatarId != null) {
-                int? index =
-                    (avatarModel.value.data ?? []).indexWhere((test) => test.id == AppSharedPreference.getAvatarId);
+                int? index = (avatarModel.value.data ?? []).indexWhere(
+                    (test) => test.id == AppSharedPreference.getAvatarId);
                 if (index != -1) {
                   selectedId.value = avatarModel.value.data?[index].id ?? 0;
                   selectedAvatarIndex.value = index;
@@ -220,7 +230,9 @@ class SelectLanguageAndAvatarController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isUploadLoading.value = false;
       } else {
-        final response = await SelectLanguageAndAvatarService.setUserAvatarService(avatarId: avatarId);
+        final response =
+            await SelectLanguageAndAvatarService.setUserAvatarService(
+                avatarId: avatarId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("setUserAvatarController json:--> $json");
@@ -233,23 +245,101 @@ class SelectLanguageAndAvatarController extends GetxController {
 
             await AppSharedPreference.setAvatarId(int.parse(avatarId));
             await AppSharedPreference.setAvatarPassed(true);
-            AppSharedPreference.setOnlineProfileImage(avatarModel.value.data?[selectedAvatarIndex.value].image ?? '');
-           try {
-              String profileImagePath =
-                  await saveImageLocally(avatarModel.value.data?[selectedAvatarIndex.value].image ?? '');
+            AppSharedPreference.setOnlineProfileImage(
+                avatarModel.value.data?[selectedAvatarIndex.value].image ?? '');
+            try {
+              String profileImagePath = await saveImageLocally(
+                  avatarModel.value.data?[selectedAvatarIndex.value].image ??
+                      '');
 
               if (profileImagePath.isNotEmpty) {
                 AppSharedPreference.setOfflineProfileImage(profileImagePath);
               }
-            } catch(e){
-             print(e);
-           }
+            } catch (e) {
+              print(e);
+            }
             if (fromWhere == 'profile') {
               Navigator.pop(Get.context!);
               Get.forceAppUpdate();
             } else {
               Get.offAllNamed(Routes.welcomeSplashScreen);
             }
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isUploadLoading.value = false;
+      log("setUserAvatarController e:- $e st:- $st");
+    } finally {
+      isUploadLoading.value = false;
+    }
+  }
+
+  Future<void> setUserProfileController({
+    File? image,
+  }) async {
+    try {
+      isUploadLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isUploadLoading.value = false;
+      } else {
+        final response =
+            await SelectLanguageAndAvatarService.setUserProfileService(
+                image: image);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("setUserAvatarController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.successColour,
+            );
+
+            await AppSharedPreference.setOnlineProfileImage(
+                updateProfileModel.value.profileImage ?? '');
+            updatedProfile.value =
+                AppSharedPreference.getOnlineProfileImage ?? '';
+            try {
+              String profileImagePath = await saveImageLocally(
+                  avatarModel.value.data?[selectedAvatarIndex.value].image ??
+                      '');
+
+              if (profileImagePath.isNotEmpty) {
+                AppSharedPreference.setOfflineProfileImage(profileImagePath);
+              }
+            } catch (e) {
+              print(e);
+            }
+            // if (fromWhere == 'profile') {
+            //   Navigator.pop(Get.context!);
+            //   Get.forceAppUpdate();
+            // } else {
+            //   Get.offAllNamed(Routes.welcomeSplashScreen);
+            // }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

@@ -1,0 +1,16 @@
+<svg width="440" height="249" viewBox="0 0 440 249" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_1231_2932" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-3" y="55" width="443" height="109">
+<path d="M-0.378418 121.738C39.6503 135.601 60.0404 152.372 102.122 157.238C179.559 166.191 242.122 123.238 293.122 99.2378C344.122 75.2378 374.622 57.7378 439.622 60.2378" stroke="white" stroke-width="10"/>
+</mask>
+<g mask="url(#mask0_1231_2932)">
+<rect y="-5" width="516" height="225" fill="url(#paint0_linear_1231_2932)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1231_2932" x1="0" y1="107.5" x2="516" y2="107.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F40000"/>
+<stop offset="0.320023" stop-color="#F64D00"/>
+<stop offset="0.672497" stop-color="#E6822E"/>
+<stop offset="1" stop-color="#6AC9CE"/>
+</linearGradient>
+</defs>
+</svg>

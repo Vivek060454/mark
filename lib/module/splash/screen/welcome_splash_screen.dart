@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -15,7 +16,10 @@ class WelcomeSplashScreen extends StatefulWidget {
   State<WelcomeSplashScreen> createState() => _WelcomeSplashScreenState();
 }
 
-class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> {
+class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<Color?> _colorAnimation1;
+  late Animation<Color?> _colorAnimation2;
   final ProfileController _profileController = Get.find();
 
   Image markLogo = Image.asset(
@@ -33,7 +37,22 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 700),
+      vsync: this,
+    )..repeat(reverse: true);
+
+    _colorAnimation1 = ColorTween(
+      begin: AppColors.redGradient1.withOpacity(0.7),
+      end: AppColors.lightOrangeGradient3,
+    ).animate(_controller);
+
+    _colorAnimation2 = ColorTween(
+      begin: AppColors.orangeGradient2,
+      end: AppColors.lightBlueGradient4,
+    ).animate(_controller);
+    // WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
   }
 
   apiCall() async {
@@ -50,28 +69,58 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            SizedBox(height: 25.h),
-            Center(child: markLogo),
-            SizedBox(height: 4.h),
-            AppText(
-              text: AppString.welcomeBack,
-              fontSize: 22.dp,
-              fontWeight: FontWeight.w600,
-              fontFamily: AppString.tcccFontFamilyName,
+            Column(
+              children: [
+                SizedBox(height: 25.h),
+                Center(child: markLogo),
+                SizedBox(height: 4.h),
+                AppText(
+                  text: AppString.awesome,
+                  fontSize: 20.dp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: AppString.aBeeZeeFont,
+                ),
+                const SizedBox(height: 30),
+                AppText(
+                  text: AppString.youAreAllSetFor,
+                  fontSize: 16.dp,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: AppString.aBeeZeeFont,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, child) {
+                    return ShaderMask(
+                      shaderCallback: (bounds) {
+                        return LinearGradient(
+                          colors: [
+                            _colorAnimation1.value ?? AppColors.redGradient1.withOpacity(0.7),
+                            _colorAnimation2.value ?? AppColors.orangeGradient2,
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ).createShader(bounds);
+                      },
+                      child: AppText(
+                       text: AppString.trueGlobalImpact,
+                        fontSize: 17.dp,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: AppString.tcccFontFamilyName,
+                        color: AppColors.white,
+                      ),
+                    );
+                  },
+                ),
+                const Spacer(),
+                loadingWidget(),
+                SizedBox(height: 10.h),
+              ],
             ),
-            const SizedBox(height: 12),
-            AppText(
-              text: AppString.readyToDiveIn,
-              fontSize: 16.dp,
-              fontWeight: FontWeight.w400,
-              fontFamily: AppString.tcccFontFamilyName,
-              textAlign: TextAlign.center,
-            ),
-            const Spacer(),
-            loadingWidget(),
-            SizedBox(height: 10.h),
+            SvgPicture.asset(LineAsset.welcome),
           ],
         ),
       ),

@@ -5,6 +5,7 @@ class AppString {
   static const fontFamilyPacifico = 'Pacifico';
   static const tcccFontFamilyName = 'TCCC-UnityText';
   static const ambridgeRegular = 'AmbridgeDemoRegular';
+  static const aBeeZeeFont = 'ABeeZee';
 
 
   ///
@@ -14,13 +15,19 @@ class AppString {
   static const continueText = 'Continue';
 
   /// splash screen
+  static const welcomeTo = ' Welcome To ';
   static const oneNetwork = 'ONE NETWORK, ONE WEEK,';
   static const trueText = 'TRUE ';
   static const global = 'GLOBAL';
   static const impact = ' IMPACT.';
 
-  ///
+  /// welcome splash
   static const welcomeBack = ' Welcome Back! ';
+  static const awesome = ' Awesome! ';
+  static const youAreAllSetFor = 'You are all set for';
+  static const trueGlobalImpact = 'TRUE GLOBAL IMPACT';
+
+
   static const readyToDiveIn = ' Ready to dive in and make\nthings happen?';
 
   /// authentication
@@ -55,6 +62,7 @@ class AppString {
   static const next = 'Next';
   static const selectYourFavoriteAvatar = 'Select your favorite avatar';
   static const randomize = 'Randomize';
+  static const upload = 'Upload';
   static const saveAndContinue = 'Save and continue';
 
   /// profile

@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/route_manager.dart';
+import 'package:mark_app/helper/save_offline_image.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/model/edit_channel_data_model.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_textfield.dart';
@@ -33,25 +35,75 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
   void initState() {
     super.initState();
     if (widget.isEdit) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mitController.editChannelDataModel.value.data != null) {
-          final data = mitController.editChannelDataModel.value.orders!;
-          mitController.outletNameCon.text = data.outletName ?? '';
-          mitController.selectChannel.value = data.channelName ?? '';
-          mitController.selectChannelId.value = data.channelId.toString() ?? '';
-          mitController.channelIndex.value =
-              mitController.channelDataModel.value.data?.indexWhere((channel) => channel.id == data.channelId) ?? -1;
-        }
-        setState(() {});
-      });
     } else {
       WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     }
   }
 
   apiCall() async {
+    if (mitController.isChannelApiCalled.value == false) {
+      mitController.clearCons();
+      await mitController.getChannelDataApi();
+      mitController.isChannelApiCalled.value = true;
+    }
+  }
+
+  getEditApiCall() async {
+    mitController.isLoadingImages.value = true;
     mitController.clearCons();
-    await mitController.getChannelDataApi();
+    // await mitController.getEditFormDataApi(widget.id ?? '');
+    mitController.answerList.clear();
+    mitController.argDataList.clear();
+
+    if (mitController.editFormDataModel.value.data != null) {
+      final data = mitController.editFormDataModel.value.orders!;
+      mitController.outletNameCon.text = data.outletName ?? '';
+      mitController.selectChannel.value = data.channelName ?? '';
+      mitController.selectChannelId.value = data.channelId.toString() ?? '';
+      mitController.channelIndex.value =
+          mitController.channelDataModel.value.data?.indexWhere((channel) => channel.id == data.channelId) ?? -1;
+      final milestones = mitController.editFormDataModel.value.data?.milestones ?? [];
+      final orderTasks = data.ordertask ?? [];
+
+      for (int i = 0; i < milestones.length; i++) {
+        if (mitController.argDataList.length <= i) {
+          mitController.argDataList.add(<String>[].obs);
+        }
+        if (mitController.answerList.length <= i) {
+          mitController.answerList.add(RxString(''));
+        }
+      }
+
+      for (var milestone in milestones) {
+        final matchedTask = orderTasks.firstWhere(
+          (task) => task.milestoneId == milestone.id,
+          orElse: () => Ordertask(),
+        );
+
+        if (matchedTask.toString() != 'null' && matchedTask.optionId != null) {
+          mitController.answerList[milestones.indexOf(milestone)].value = matchedTask.optionId.toString();
+        } else {
+          mitController.answerList[milestones.indexOf(milestone)].value = '';
+        }
+
+        if (matchedTask.ordertaskimages != null) {
+          final List<String> localImagePaths = [];
+          for (var image in matchedTask.ordertaskimages!) {
+            final localPath = await saveImageLocally(image.image ?? '');
+            localImagePaths.add(localPath);
+          }
+
+          mitController.argDataList[milestones.indexOf(milestone)].clear();
+          mitController.argDataList[milestones.indexOf(milestone)].addAll(localImagePaths);
+        }
+      }
+      mitController.isLoadingImages.value = false;
+
+      // setState(() {});
+      // print('mitController.argDataList -- ${mitController.argDataList}');
+      // print('mitController.selectChannelId.value -- ${mitController.channelIndex.value}');
+      // print('mitController.selectChannelId.value -- ${mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones}');
+    }
   }
 
   final _formKey = GlobalKey<FormState>();
@@ -83,8 +135,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                     )
                   : ConstrainedBox(
                       constraints: BoxConstraints(
-                        maxHeight:
-                            MediaQuery.of(context).size.height * 0.75, 
+                        maxHeight: MediaQuery.of(context).size.height * 0.75,
                       ),
                       child: IntrinsicHeight(
                         child: Container(
@@ -130,7 +181,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                         if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(value)) {
                                           return 'Only letters, numbers, and spaces are allowed';
                                         }
-                                
+
                                         return null;
                                       },
                                     ),
@@ -180,16 +231,20 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                             log('onPressed message');
                                             if (_formKey.currentState!.validate()) {
                                               log('validate message');
-                                
+
                                               if (mitController.selectChannelId.value.isNotEmpty &&
                                                   mitController.channelIndex.value != -1) {
                                                 //TODO add capital letter
-                                                String outletName =
-                                                    mitController.outletNameCon.text.toString().toUpperCase();
-                                                log('outletName${outletName}');
                                                 if (widget.isEdit) {
                                                   Get.back();
+                                                  if (mitController.editFormDataModel.value.orders!.channelId
+                                                          .toString() ==
+                                                      mitController.selectChannelId.value) {
+                                                    getEditApiCall();
+                                                  }
                                                 } else {
+                                                  Get.back();
+
                                                   Get.to(TaskFormScreen(
                                                     isEdit: widget.isEdit,
                                                   ));

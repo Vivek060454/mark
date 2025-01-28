@@ -4,6 +4,9 @@ class IconsAsset {
   static const String mark = '$icons/mark.png';
   static const String mLogo = '$icons/icon.png';
 
+  ///
+  static const String splash = '$icons/splash.png';
+
   /// login
   static const String chatIcon = '$icons/Chat icon.png';
   static const String nextIcon = '$icons/forward.png';
@@ -12,6 +15,7 @@ class IconsAsset {
   static const String selectLanguage = '$icons/selectLanguage.png';
   static const String success = '$icons/success.png';
   static const String inProcess = '$icons/in_process.png';
+
   /// profile
   static const String logout = '$icons/logout.png';
   static const String plus = '$icons/plus.png';
@@ -25,8 +29,10 @@ class IconsAsset {
   static const String upi = '$icons/upi.png';
   static const String bill = '$icons/bill.png';
   static const String debitCard = '$icons/debitcard.png';
+
   // static const String more = '$icons/more.png';
   static const String trash = '$icons/trash.png';
+
   /// payment screen
   static const String insertCard = '$icons/insertcard.jpg';
   static const String check1 = '$icons/check.png';
@@ -36,6 +42,7 @@ class IconsAsset {
   static const String lastWhite = '$icons/last_white.png';
   static const String lastPurple = '$icons/last_purple.png';
   static const String upiScanImg = '$icons/upiScanImg.png';
+
   /// homeScreen
   static const String moreHorizontal = '$icons/more_horiz.svg';
   static const String favorite = '$icons/favorite1.svg';
@@ -78,10 +85,21 @@ class IconsAsset {
   static const String edit1 = '$icons/edit1.svg';
   static const String report = '$icons/report.svg';
 
+
   ///mit screens
   static const String imagePlaceholder = '$icons/image_placeholder.png';
 
-
-
   static const String support = '$icons/support.png';
+}
+
+class LineAsset {
+  static const String lines = 'assets/lines';
+
+  /// lines
+  static const String splash = '$lines/splash.svg';
+  static const String login = '$lines/login.svg';
+  static const String step = '$lines/step.svg';
+  static const String language = '$lines/language.svg';
+  static const String avatar = '$lines/avatar.svg';
+  static const String welcome = '$lines/welcome.svg';
 }

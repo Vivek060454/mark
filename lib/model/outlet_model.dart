@@ -6,6 +6,7 @@ class Outlet {
   String channelName;
   String channelId;
   String createdAt;
+  String? orderId;
   String? ml1Que;
   String? ml1Ans;
   List<String>? ml1Img;
@@ -35,6 +36,7 @@ class Outlet {
     required this.channelName,
     required this.channelId,
     required this.createdAt,
+    this.orderId,
     this.ml1Que,
     this.ml1Ans,
     this.ml1Img,
@@ -66,9 +68,10 @@ class Outlet {
       'channelName': channelName,
       'channelId': channelId,
       'createdAt': createdAt,
+      'orderId': orderId,
       'ml1Que': ml1Que,
       'ml1Ans': ml1Ans,
-      'ml1Img': jsonEncode(ml1Img), // Encode list as JSON string
+      'ml1Img': jsonEncode(ml1Img),
       'ml2Que': ml2Que,
       'ml2Ans': ml2Ans,
       'ml2Img': jsonEncode(ml2Img),
@@ -98,6 +101,7 @@ class Outlet {
       channelName: map['channelName'],
       channelId: map['channelId'],
       createdAt: map['createdAt'],
+      orderId: map['orderId'],
       ml1Que: map['ml1Que'],
       ml1Ans: map['ml1Ans'],
       ml1Img: map['ml1Img'] != 'null' ? List<String>.from(jsonDecode(map['ml1Img'])) : [],

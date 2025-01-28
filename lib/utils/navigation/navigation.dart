@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
+import 'package:mark_app/module/authentication/screen/terms_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
@@ -47,6 +48,7 @@ mixin Routes {
   static const String singleChatRoomScreen = '/singleChatRoomScreen';
 
 
+  static const String termsLoginScreen = '/termsLoginScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -125,26 +127,24 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: createPostBottomSheet,
-      page: () => CreatePostBottomSheet(),
+      page: () => const CreatePostBottomSheet(),
       // page: () =>  const CreatePostBottomSheet(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: postGalleryScreen,
-      page: () => PostGalleryScreen(),
+      page: () => const PostGalleryScreen(),
       // page: () =>  const PostGalleryScreen(),
       transition: defaultTransition,
     ),
-
     GetPage<dynamic>(
       name: privacyPolicyScreen,
-      page: () =>  const PrivacyPolicy(),
+      page: () => const PrivacyPolicy(),
       transition: defaultTransition,
     ),
-
     GetPage<dynamic>(
       name: faceDetectCameraScreen,
-      page: () =>  const FaceDetectCameraScreen(),
+      page: () => const FaceDetectCameraScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
@@ -159,5 +159,10 @@ mixin Routes {
     ),
 
 
+    GetPage<dynamic>(
+      name: termsLoginScreen,
+      page: () => const TermsScreen(),
+      transition: defaultTransition,
+    ),
   ];
 }
