@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/module/authentication/screen/otp_dialog.dart';
+import 'package:mark_app/module/authentication/screen/terms_screen.dart';
 import 'package:mark_app/module/authentication/widget/login_textfield.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -68,6 +69,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     if (kDebugMode) {
       authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
+      authController.loginIdEmail.text = 'Vivekprajapati@gmail.com';
       // authController.loginIdPhone.text = '9757292663';
       authController.isEmailValid.value = 2;
       // authController.isPhoneValid.value = 2;
@@ -403,9 +405,40 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
                               ),
-                              MyRippleEffectWidget(
+                              InkWell(
                                 onTap: () {
-                                  Get.toNamed(Routes.termsLoginScreen, arguments: 'terms');
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    backgroundColor: AppColors.transparent,
+                                    builder: (context) => ClipRRect(
+                                      borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(30),
+                                        topRight: Radius.circular(30),
+                                      ),
+                                      child: Container(
+                                        height: MediaQuery.of(context).size.height * 0.7,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.lightShadeGreyColor,
+                                          borderRadius: const BorderRadius.only(
+                                            topLeft: Radius.circular(15),
+                                            topRight: Radius.circular(15),
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: AppColors.black.withOpacity(0.2),
+                                              spreadRadius: 1,
+                                              blurRadius: 8,
+                                              offset: const Offset(0, -1),
+                                            ),
+                                          ],
+                                        ),
+                                        child: const TermsScreen(
+                                          data: 'terms',
+                                        ),
+                                      ),
+                                    ),
+                                  );
                                 },
                                 child: AppText(
                                   text: AppString.termsAndConditions,
@@ -459,9 +492,40 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
                               ),
-                              MyRippleEffectWidget(
+                              InkWell(
                                 onTap: () {
-                                  Get.toNamed(Routes.termsLoginScreen, arguments: 'privacy');
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    backgroundColor: AppColors.transparent,
+                                    builder: (context) => ClipRRect(
+                                      borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(30),
+                                        topRight: Radius.circular(30),
+                                      ),
+                                      child: Container(
+                                        height: MediaQuery.of(context).size.height * 0.7,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.lightShadeGreyColor,
+                                          borderRadius: const BorderRadius.only(
+                                            topLeft: Radius.circular(15),
+                                            topRight: Radius.circular(15),
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: AppColors.black.withOpacity(0.2),
+                                              spreadRadius: 1,
+                                              blurRadius: 8,
+                                              offset: const Offset(0, -1),
+                                            ),
+                                          ],
+                                        ),
+                                        child: const TermsScreen(
+                                          data: 'privacy',
+                                        ),
+                                      ),
+                                    ),
+                                  );
                                 },
                                 child: AppText(
                                   text: AppString.privacyPolicy,

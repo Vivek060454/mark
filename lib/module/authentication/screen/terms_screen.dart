@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
+import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 
 class TermsScreen extends StatefulWidget {
-  const TermsScreen({super.key});
+  final String data;
+
+  const TermsScreen({super.key, required this.data});
 
   @override
   State<TermsScreen> createState() => _TermsScreenState();
@@ -14,67 +21,87 @@ class TermsScreen extends StatefulWidget {
 
 class _TermsScreenState extends State<TermsScreen> {
   final ProfileController profileController = Get.find();
-  String? args;
+  final AuthController authController = Get.find();
 
   @override
   void initState() {
     super.initState();
-    args = Get.arguments;
   }
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
-          child: Obx(
-            () => profileController.privacyLoading.value
-                ? SizedBox(
-                    height: MediaQuery.of(context).size.height / 2.4,
-                    child: loadingWidget(),
-                  )
-                // : (mitController.channelDataModel.value.data ?? []).isEmpty
-                //     ? SizedBox(
-                //         height: MediaQuery.of(context).size.height / 2.4,
-                //         child: Center(
-                //           child: AppText(
-                //             text: 'No Data Found...',
-                //             fontWeight: FontWeight.w400,
-                //             fontSize: 17.dp,
-                //             textAlign: TextAlign.center,
-                //             letterSpacing: 0.5,
-                //           ),
-                //         ),
-                //       )
-                : ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxHeight: MediaQuery.of(context).size.height * 0.75,
-                    ),
-                    child: IntrinsicHeight(
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          color: AppColors.lightShadeGreyColor,
-                          // borderRadius: BorderRadius.only(
-                          //     topLeft: Radius.circular(30), topRight: Radius.circular(30))
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: SingleChildScrollView(
+      child: Obx(
+        () => profileController.privacyLoading.value
+            ? SizedBox(
+                height: MediaQuery.of(context).size.height * 0.7,
+                child: loadingWidget(),
+              )
+            : SizedBox(
+                height: MediaQuery.of(context).size.height * 0.7,
+                child: Padding(
+                  padding: const EdgeInsets.all(6.0),
+                  child: Column(
+                    children: <Widget>[
+                      // Header Row
+                      Row(
+                        children: [
+                          const SizedBox(width: 14),
+                          CircleAvatar(
+                            backgroundColor: AppColors.redGradient1,
+                            radius: 3,
+                          ),
+                          const SizedBox(width: 10),
+                          AppText(
+                            text: widget.data == 'terms' ? AppString.termsAndConditions : AppString.privacyPolicy,
+                            color: AppColors.redGradient1,
+                          ),
+                          const Spacer(),
+                          IconButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            icon: Icon(
+                              Icons.close_rounded,
+                              color: AppColors.redGradient1,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
                             child: Html(
                               shrinkWrap: true,
-                              data: args == 'terms'
+                              data: widget.data == 'terms'
                                   ? profileController.privacyModel.value.termsAndConditions
                                   : profileController.privacyModel.value.policyAndPrivacy,
                             ),
                           ),
                         ),
                       ),
-                    ),
+                      const SizedBox(height: 20),
+                      CustomButton(
+                        onTap: () {
+                          if (widget.data == 'terms') {
+                            authController.termsAgree.value = true;
+                          } else {
+                            authController.privacyAgree.value = true;
+                          }
+                          Get.back();
+                        },
+                        text: AppString.agreeAndProceed,
+                        height: 42.dp,
+                        width: 200.dp,
+                        color: AppColors.redGradient1,
+                        textColor: AppColors.white,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                   ),
-          ),
-        ),
+                ),
+              ),
       ),
     );
   }

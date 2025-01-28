@@ -42,7 +42,6 @@ mixin Routes {
   static const String postGalleryScreen = '/postGalleryScreen';
   static const String privacyPolicyScreen = '/privacyPolicyScreen';
   static const String faceDetectCameraScreen = '/faceDetectCameraScreen';
-  static const String termsLoginScreen = '/termsLoginScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -141,10 +140,6 @@ mixin Routes {
       page: () => const FaceDetectCameraScreen(),
       transition: defaultTransition,
     ),
-    GetPage<dynamic>(
-      name: termsLoginScreen,
-      page: () => const TermsScreen(),
-      transition: defaultTransition,
-    ),
+
   ];
 }

@@ -57,18 +57,15 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
               height: 40,
               child: Center(
                 child: ClipOval(
-                  child: Image.file(
-                    File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                  child: roundNetworkCacheImgWidget(
+                    imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
                     height: 32,
                     width: 32,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return roundNetworkCacheImgWidget(
-                        imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                        height: 32,
-                        width: 32,
-                      );
-                    },
+                    errorWidget: (p0, p1, p2) => Image.file(
+                      File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                      height: 32,
+                      width: 32,
+                      fit: BoxFit.cover,),
                   ),
                 ),
               ),

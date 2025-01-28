@@ -61,14 +61,14 @@ class OrderHistoryModel {
 }
 
 class Data {
-  final int? currentPage;
+  int? currentPage;
   final List<Datum>? data;
   final String? firstPageUrl;
   final int? from;
   final int? lastPage;
   final String? lastPageUrl;
   final List<Link>? links;
-  final dynamic nextPageUrl;
+   dynamic nextPageUrl;
   final String? path;
   final int? perPage;
   final dynamic prevPageUrl;
