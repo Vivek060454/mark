@@ -171,23 +171,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Column(
-                        //   children: [
-                        //     const AppText(
-                        //       text: 'Active users',
-                        //       color: AppColors.redColor,
-                        //       fontSize: 8,
-                        //     ),
-                        //     AppText(
-                        //       text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
-                        //           ? ''
-                        //           : mitController.orderHistoryModel.value.activeUser.toString(),
-                        //       fontSize: 16,
-                        //       fontWeight: FontWeight.w600,
-                        //       fontFamily: AppString.tcccFontFamilyName,
-                        //     ),
-                        //   ],
-                        // ),
                         Stack(
                           alignment: Alignment.center,
                           children: [
@@ -315,137 +298,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           ],
                         ),
 
-                        // Column(
-                        //   children: [
-                        //     const AppText(
-                        //       text: 'Active users',
-                        //       color: AppColors.redColor,
-                        //       fontSize: 8,
-                        //     ),
-                        //     AppText(
-                        //       text: mitController
-                        //                   .orderHistoryModel.value.activeUser
-                        //                   .toString() ==
-                        //               'null'
-                        //           ? ''
-                        //           : mitController
-                        //               .orderHistoryModel.value.activeUser
-                        //               .toString(),
-                        //       fontSize: 16,
-                        //       fontWeight: FontWeight.w600,
-                        //       fontFamily: AppString.tcccFontFamilyName,
-                        //     ),
-                        //   ],
-                        // ),
-                        // Column(
-                        //   children: [
-                        //     const AppText(
-                        //       text: 'Total teams',
-                        //       color: AppColors.redColor,
-                        //       fontSize: 8,
-                        //     ),
-                        //     AppText(
-                        //       text: mitController
-                        //                   .orderHistoryModel.value.noOfTeams
-                        //                   .toString() ==
-                        //               'null'
-                        //           ? ''
-                        //           : mitController
-                        //               .orderHistoryModel.value.noOfTeams
-                        //               .toString(),
-                        //       fontSize: 16,
-                        //       fontWeight: FontWeight.w600,
-                        //       fontFamily: AppString.tcccFontFamilyName,
-                        //     ),
-                        //   ],
-                        // ),
-                        // // Active users
-                        // Expanded(
-                        //   child: Column(
-                        //     crossAxisAlignment: CrossAxisAlignment.start,
-                        //     children: [
-                        //       Row(
-                        //         children: [
-                        //           const Icon(Icons.groups_outlined, color: Colors.red, size: 30),
-                        //           const SizedBox(width: 8),
-                        //           Column(
-                        //             children: [
-                        //               const AppText(
-                        //                 text: 'Active users',
-                        //                 color: AppColors.redColor,
-                        //                 fontSize: 8,
-                        //               ),
-                        //               AppText(
-                        //                 text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
-                        //                     ? ''
-                        //                     : mitController.orderHistoryModel.value.activeUser.toString(),
-                        //                 fontSize: 16,
-                        //                 fontWeight: FontWeight.w600,
-                        //                 fontFamily: AppString.tcccFontFamilyName,
-                        //               ),
-                        //             ],
-                        //           )
-                        //         ],
-                        //       ),
-                        //       const SizedBox(height: 16),
-                        //       Row(
-                        //         children: [
-                        //           const Icon(Icons.group_outlined, color: Colors.red, size: 30),
-                        //           const SizedBox(width: 8),
-                        //           Column(
-                        //             children: [
-                        //               const AppText(
-                        //                 text: 'Total teams',
-                        //                 color: AppColors.redColor,
-                        //                 fontSize: 8,
-                        //               ),
-                        //               AppText(
-                        //                 text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
-                        //                     ? ''
-                        //                     : mitController.orderHistoryModel.value.noOfTeams.toString(),
-                        //                 fontSize: 16,
-                        //                 fontWeight: FontWeight.w600,
-                        //                 fontFamily: AppString.tcccFontFamilyName,
-                        //               ),
-                        //             ],
-                        //           )
-                        //         ],
-                        //       ),
-                        //     ],
-                        //   ),
-                        // ),
-                        // // Total Execution
-                        // Expanded(
-                        //   child: Column(
-                        //     crossAxisAlignment: CrossAxisAlignment.start,
-                        //     children: [
-                        //       Row(
-                        //         children: [
-                        //           const Icon(Icons.settings, color: AppColors.tealColor, size: 35),
-                        //           const SizedBox(width: 8),
-                        //           Column(
-                        //             children: [
-                        //               const AppText(
-                        //                 text: 'Total Execution',
-                        //                 color: AppColors.tealColor,
-                        //                 fontSize: 10,
-                        //                 fontWeight: FontWeight.w600,
-                        //               ),
-                        //               AppText(
-                        //                 text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
-                        //                     ? ''
-                        //                     : mitController.orderHistoryModel.value.totalExecutions.toString(),
-                        //                 fontSize: 26,
-                        //                 fontWeight: FontWeight.w600,
-                        //                 fontFamily: AppString.tcccFontFamilyName,
-                        //               ),
-                        //             ],
-                        //           )
-                        //         ],
-                        //       ),
-                        //     ],
-                        //   ),
-                        // ),
                       ],
                     ),
                   ),
@@ -870,4 +722,35 @@ class OrderItem extends StatelessWidget {
       ),
     );
   }
+}
+
+
+class OpenCirclePainter extends CustomPainter {
+  final Color borderColor;
+  final double strokeWidth;
+
+  OpenCirclePainter({required this.borderColor, required this.strokeWidth});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = borderColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+
+    // Define the circle's bounds
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
+
+    // Draw an arc (open circle)
+    canvas.drawArc(
+      rect,
+      2.4, // Start angle (in radians)
+      3 * 3.14 / 2, // Sweep angle (3/4th of a circle)
+      false, // Use center (false for an open arc)
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
