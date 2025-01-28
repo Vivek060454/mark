@@ -37,9 +37,9 @@ class AppString {
   static const enterYourMobileNumber = 'Enter your mobile number';
   static const wrongMobileNumber = 'Wrong mobile number';
   static const iAgreeToThe = 'I agree to the ';
-  static const termsAndConditions = 'terms and conditions';
+  static const termsAndConditions = 'Terms and Conditions';
   static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
-  static const privacyPolicy = 'privacy policy';
+  static const privacyPolicy = 'Privacy Policy';
   static const signIn = 'Sign in';
   static const emailAddress = 'email address';
   static const mobileNumber = 'mobile number';
@@ -47,6 +47,7 @@ class AppString {
   static const codeSentTO = 'The 6 digit code is send to your register';
   static const verifyOTP = 'Verify OTP';
   static const change = 'Change';
+  static const agreeAndProceed = 'Agree and proceed';
 
   ///  progress step
   static const twoClicksAway = "Hey, you're just 2\nclick away from\njoining us.";
@@ -66,6 +67,9 @@ class AppString {
   static const saveAndContinue = 'Save and continue';
 
   /// profile
+  static const gallery = 'Gallery';
+  static const camera = 'Camera';
+  static const cancel = 'Cancel';
   static const edit = 'Edit';
   static const tnc = 'TNC';
   static const privacyPolicyCaps = 'Privacy policy';

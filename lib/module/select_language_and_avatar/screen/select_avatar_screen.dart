@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -46,6 +48,49 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
     await _avatarController.selectAvatarApi();
   }
 
+  void _showImageSourceOptions() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: Icon(
+                Icons.photo_library,
+                color: AppColors.redGradient1,
+              ),
+              title: const AppText(text: AppString.gallery),
+              onTap: () {
+                Navigator.pop(context);
+                _avatarController.pickProfileImage(ImageSource.gallery, callApi: false);
+              },
+            ),
+            ListTile(
+              leading: Icon(
+                Icons.camera_alt,
+                color: AppColors.redGradient1,
+              ),
+              title: const AppText(text: AppString.camera),
+              onTap: () {
+                Navigator.pop(context);
+                _avatarController.pickProfileImage(ImageSource.camera, callApi: false);
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.cancel),
+              title: const AppText(text: AppString.cancel),
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,8 +100,8 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
           child: _avatarController.isLoading.value
               ? loadingWidget()
               : Stack(
-                children: [
-                  Padding(
+                  children: [
+                    Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,23 +124,35 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                 ),
                                 shape: BoxShape.circle,
                               ),
-                              child: roundNetworkCacheImgWidget(
-                                height: 100,
-                                width: 100,
-                                imageUrl: _avatarController
-                                        .avatarModel.value.data?[_avatarController.selectedAvatarIndex.value].image ??
-                                    '',
-                              ),
+                              child:  _avatarController.imagePath.value.isNotEmpty
+                                  ? squareFileImage(
+                                      imageUrl: _avatarController.imagePath.value,
+                                      height: 100,
+                                      width: 100,
+                                      borderRadius: BorderRadius.circular(100),
+                                    )
+                                  : roundNetworkCacheImgWidget(
+                                      height: 100,
+                                      width: 100,
+                                      imageUrl: _avatarController.avatarModel.value
+                                              .data?[_avatarController.selectedAvatarIndex.value].image ??
+                                          '',
+                                    ),
                             ),
                           ),
                           SizedBox(height: 2.h),
                           Align(
                             alignment: Alignment.center,
-                            child: AppText(
-                              text: AppString.upload,
-                              fontSize: 14.dp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.redGradient1,
+                            child: MyRippleEffectWidget(
+                              onTap: () {
+                                _showImageSourceOptions();
+                              },
+                              child: AppText(
+                                text: AppString.upload,
+                                fontSize: 14.dp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.redGradient1,
+                              ),
                             ),
                           ),
                           SizedBox(height: 14.h),
@@ -118,7 +175,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                     decoration: BoxDecoration(
                                       border: Border.all(
                                         width: 3,
-                                        color: _avatarController.selectedAvatarIndex.value == index
+                                        color: _avatarController.selectedId.value == _avatarController.avatarModel.value.data?[index].id
                                             ? AppColors.redGradient1
                                             : AppColors.transparent,
                                       ),
@@ -128,6 +185,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                       borderRadius: 1000,
                                       splashColor: AppColors.black,
                                       onTap: () {
+                                        _avatarController.imagePath.value = '';
                                         _avatarController.selectedId.value =
                                             _avatarController.avatarModel.value.data?[index].id ?? 0;
                                         _avatarController.selectedAvatarIndex.value = index;
@@ -158,16 +216,27 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                 ),
                               Expanded(
                                 child: CustomButtonWithNextIcon(
-                                  onTap: _avatarController.isUploadLoading.value
+                                  onTap: _avatarController.isUploadLoading.value ||
+                                          (_avatarController.imagePath.value.isEmpty &&
+                                              _avatarController.selectedAvatarIndex.value == -1 &&
+                                              _avatarController.selectedId.value == -1)
                                       ? () {}
                                       : () async {
-                                          if (_avatarController.selectedId.value == -1) {
+                                          if (_avatarController.selectedId.value == -1 &&
+                                              _avatarController.imagePath.value.isEmpty) {
                                             AppSnackBar.showSnackBar(message: 'Please select Avatar', title: 'Error');
                                           } else {
-                                            await _avatarController.setUserAvatarController(
-                                              avatarId: _avatarController.selectedId.value.toString(),
-                                              fromWhere: argument ?? '',
-                                            );
+                                            if (_avatarController.imagePath.value.isNotEmpty) {
+                                              await _avatarController.setUserProfileController(
+                                                imagePath: _avatarController.imagePath.value,
+                                                fromWhere: 'on-board',
+                                              );
+                                            } else {
+                                              await _avatarController.setUserAvatarController(
+                                                avatarId: _avatarController.selectedId.value.toString(),
+                                                fromWhere: 'on-board',
+                                              );
+                                            }
                                           }
                                         },
                                   text: _avatarController.isUploadLoading.value
@@ -176,6 +245,16 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                           ? AppString.saveChanges
                                           : AppString.saveAndContinue,
                                   height: 42.dp,
+                                  color: _avatarController.imagePath.value.isEmpty &&
+                                          _avatarController.selectedAvatarIndex.value == -1 &&
+                                          _avatarController.selectedId.value == -1
+                                      ? AppColors.disableButton
+                                      : AppColors.redGradient1,
+                                  textColor: _avatarController.imagePath.value.isEmpty &&
+                                          _avatarController.selectedAvatarIndex.value == -1 &&
+                                          _avatarController.selectedId.value == -1
+                                      ? AppColors.disableText
+                                      : AppColors.white,
                                 ),
                               ),
                             ],
@@ -184,10 +263,9 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                         ],
                       ),
                     ),
-                  SvgPicture.asset(LineAsset.avatar),
-
-                ],
-              ),
+                    SvgPicture.asset(LineAsset.avatar),
+                  ],
+                ),
         ),
       ),
     );

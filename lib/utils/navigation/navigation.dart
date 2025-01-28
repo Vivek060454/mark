@@ -159,10 +159,11 @@ mixin Routes {
     ),
 
 
-    GetPage<dynamic>(
-      name: termsLoginScreen,
-      page: () => const TermsScreen(),
-      transition: defaultTransition,
-    ),
+    // GetPage<dynamic>(
+    //   name: termsLoginScreen,
+    //   page: () => const TermsScreen(),
+    //   transition: defaultTransition,
+    // ),
+
   ];
 }

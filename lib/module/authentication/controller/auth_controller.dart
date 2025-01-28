@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/argument_helper_model.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
+import 'package:mark_app/helper/save_offline_image.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/login_model.dart';
@@ -149,6 +150,15 @@ class AuthController extends GetxController {
             }
             AppSharedPreference.setRoleId(loginModel.value.user?.roleId ?? 0);
             AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
+            AppSharedPreference.setOnlineProfileImage(loginModel.value.user?.profileImage ?? '');
+            String profileImage = await saveImageLocally(loginModel.value.user?.profileImage ?? '');
+            try {
+              AppSharedPreference.setOfflineProfileImage(profileImage);
+            }catch (e){}
+            AppSharedPreference.setOnlineOuImage(loginModel.value.userDetails?.ouImage ?? '');
+            AppSharedPreference.setAvatarId(loginModel.value.userDetails?.avatarId.toString() == 'null'
+                ? -1
+                : (loginModel.value.userDetails?.avatarId ?? 0));
             clearLoginCons();
             Get.offAllNamed(Routes.progressStepScreen);
           } else {

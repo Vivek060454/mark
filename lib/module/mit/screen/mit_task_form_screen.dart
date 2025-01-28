@@ -256,32 +256,43 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                               color: AppColors.white,
                                             ),
                                             const SizedBox(height: 8),
-                                            GestureDetector(
-                                              onTap: () async => await launchURL(data?.link ?? ''),
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                // Ensure text is aligned properly
-                                                children: [
-                                                  AppText(
-                                                    text: '${data?.title} ',
-                                                    // Title part
-                                                    fontSize: 14,
-                                                    color: AppColors.white,
-                                                    // Title text color
-                                                    fontWeight: FontWeight.w600,
-                                                    softWrap: true, // Allow text to wrap
-                                                  ),
-                                                  const AppText(
-                                                    text: 'link',
-                                                    // Link part
-                                                    fontSize: 14,
-                                                    color: Colors.blue,
-                                                    // Link text color
-                                                    fontWeight: FontWeight.w600,
-                                                    decoration: TextDecoration.underline, // Underline the link
-                                                  ),
-                                                ],
-                                              ),
+                                            Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              // Ensure text is aligned properly
+                                              children: [
+                                                AppText(
+                                                  text: '${data?.title} ',
+                                                  // Title part
+                                                  fontSize: 14,
+                                                  color: AppColors.white,
+                                                  // Title text color
+                                                  fontWeight: FontWeight.w600,
+                                                  softWrap: true, // Allow text to wrap
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    MyRippleEffectWidget(
+                                                      onTap: () async => await launchURL(data?.link ?? ''),
+                                                      child: const AppText(
+                                                        text: 'link',
+                                                        // Link part
+                                                        fontSize: 14,
+                                                        color: Colors.blue,
+                                                        // Link text color
+                                                        fontWeight: FontWeight.w600,
+                                                        decoration: TextDecoration.underline, // Underline the link
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 10),
+                                                    AppText(
+                                                      text: '#${data?.hashtag ?? ''}',
+                                                      fontSize: 12,
+                                                      fontWeight: FontWeight.w600,
+                                                      color: AppColors.white,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
                                             ),
                                             const SizedBox(height: 16),
                                             Wrap(

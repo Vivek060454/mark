@@ -14,15 +14,12 @@ import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
-import 'package:mark_app/widgets/custom_appBar.dart';
-import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../helper/snackbar_helper.dart';
 import '../../../widgets/icon_widget.dart';
-import '../../home/widget/crate_post_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
 import '../../select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
@@ -36,9 +33,7 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
-  final SelectLanguageAndAvatarController selectLanguageAndAvatarController =
-      Get.put(SelectLanguageAndAvatarController());
-  final MitController mitController = Get.put(MitController());
+  final SelectLanguageAndAvatarController selectLanguageAndAvatarController = Get.find();
 
   final GlobalKey appBarKey = GlobalKey();
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
@@ -58,25 +53,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   apiCall() async {
-    await profileController.getUserProfileApi();
-  }
-
-  void _showCreatePostBottomSheet(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (context) {
-        return const CreatePostBottomSheet();
-      },
-    );
+    await profileController.getUserProfileApi(updateOtherData: true);
   }
 
   void showLogoutBottomSheet(BuildContext context, VoidCallback onConfirm) {
     showModalBottomSheet(
-      backgroundColor: AppColors.outlineColor,
+      backgroundColor: AppColors.white,
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -90,8 +72,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Align(
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Image.asset('assets/icons/cancel.png'))),
+                      onTap: () => Navigator.pop(context), child: Image.asset('assets/icons/cancel.png'))),
               const SizedBox(height: 20),
               AppText(
                 text: "Are you sure you want to\nlog out?",
@@ -140,25 +121,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  File? _pickedImage;
-
-  Future<void> _pickImage(ImageSource source) async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: source);
-
-    if (image != null) {
-      setState(() {
-        _pickedImage = File(image.path);
-      });
-      File? compressed1File = await mitController.testCompressAndGetFile(
-          File(_pickedImage!.path),
-          '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${_pickedImage?.path.split('.').last}');
-
-      await selectLanguageAndAvatarController.setUserProfileController(
-          image: compressed1File);
-    }
-  }
-
   void _showImageSourceOptions() {
     showModalBottomSheet(
       context: context,
@@ -169,25 +131,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Wrap(
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_library),
-              title: const Text('Gallery'),
+              leading: Icon(
+                Icons.photo_library,
+                color: AppColors.redGradient1,
+              ),
+              title: const AppText(text: AppString.gallery),
               onTap: () {
                 Navigator.pop(context);
-                _pickImage(ImageSource.gallery);
+                selectLanguageAndAvatarController.pickProfileImage(ImageSource.gallery, callApi: true);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.camera_alt),
-              title: const Text('Camera'),
+              leading: Icon(
+                Icons.camera_alt,
+                color: AppColors.redGradient1,
+              ),
+              title: const AppText(text: AppString.camera),
               onTap: () {
                 Navigator.pop(context);
-                _pickImage(ImageSource.camera);
+                selectLanguageAndAvatarController.pickProfileImage(ImageSource.camera, callApi: true);
               },
             ),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.cancel),
-              title: const Text('Cancel'),
+              title: const AppText(text: AppString.cancel),
               onTap: () => Navigator.pop(context),
             ),
           ],
@@ -245,7 +213,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         () => SingleChildScrollView(
           child: SafeArea(
             child: profileController.isProfileLoading.value
-                ? loadingWidget()
+                ? SizedBox(
+                    height: 80.h,
+                    child: loadingWidget(),
+                  )
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
@@ -260,47 +231,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               child: Stack(
                                 children: [
                                   ClipRRect(
-                                      borderRadius: BorderRadius.circular(130),
-                                      child: _pickedImage != null
-                                          ? Image.file(
-                                              _pickedImage!,
-                                              height: 130,
-                                              width: 130,
-                                              fit: BoxFit.cover,
-                                            )
-                                          : roundNetworkCacheImgWidget(
-                                              imageUrl: AppSharedPreference
-                                                      .getOnlineProfileImage ??
-                                                  '',
+                                    borderRadius: BorderRadius.circular(130),
+                                    child: selectLanguageAndAvatarController.imagePath.value.isNotEmpty
+                                        ? Image.file(
+                                            File(selectLanguageAndAvatarController.imagePath.value),
+                                            height: 130.dp,
+                                            width: 130.dp,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : roundNetworkCacheImgWidget(
+                                            imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                                            height: 130.dp,
+                                            width: 130.dp,
+                                            errorWidget: (p0, p1, p2) => Image.file(
+                                              File(AppSharedPreference.getOfflineProfileImage ?? ''),
                                               height: 130.dp,
                                               width: 130.dp,
-                                              errorWidget: (p0, p1, p2) =>
-                                                  Image.file(
-                                                File(AppSharedPreference
-                                                        .getOfflineProfileImage ??
-                                                    ''),
-                                                height: 130.dp,
-                                                width: 130.dp,
-                                              ),
-                                            )
-                                      // Image.file(
-                                      //         File(AppSharedPreference
-                                      //                 .getOfflineProfileImage ??
-                                      //             ''),
-                                      //         height: 130,
-                                      //         width: 130,
-                                      //         fit: BoxFit.cover,
-                                      //         errorBuilder:
-                                      //             (context, error, stackTrace) =>
-                                      //                 roundNetworkCacheImgWidget(
-                                      //           imageUrl: AppSharedPreference
-                                      //                   .getOnlineProfileImage ??
-                                      //               '',
-                                      //           height: 130,
-                                      //           width: 130,
-                                      //         ),
-                                      //       ),
-                                      ),
+                                            ),
+                                          ),
+                                  ),
                                   Positioned(
                                     bottom: 8,
                                     right: 8,
@@ -312,8 +261,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         decoration: BoxDecoration(
                                           color: Colors.blue,
                                           shape: BoxShape.circle,
-                                          border: Border.all(
-                                              color: Colors.white, width: 2),
+                                          border: Border.all(color: Colors.white, width: 2),
                                         ),
                                         child: const Icon(
                                           Icons.edit,
@@ -388,8 +336,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
-                            profileController.policyName.value =
-                                'Terms and condition';
+                            profileController.policyName.value = 'Terms and condition';
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
                           title: AppString.tnc,
@@ -400,8 +347,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value =
-                                'Privacy Policy';
+                            profileController.policyName.value = 'Privacy Policy';
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
@@ -423,8 +369,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () async {
-                            await FlutterCrispChat.openCrispChat(
-                                config: config);
+                            await FlutterCrispChat.openCrispChat(config: config);
                           },
                           title: AppString.support,
                           imagePath: IconsAsset.support,
