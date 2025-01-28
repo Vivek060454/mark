@@ -12,6 +12,7 @@ import '../../utils/assets.dart';
 import '../../utils/navigation/navigation.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/ripple_effect_widget.dart';
+import '../home/widget/crate_post_widget.dart';
 import '../home/widget/home_summary_detail_widget.dart';
 import '../home/widget/menu_option_widget.dart';
 import 'connecthub_list_widget.dart';
@@ -79,7 +80,19 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
                   );
                   return;
                 }
-                Get.toNamed(Routes.postGalleryScreen);
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                          shape: RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(16.0),
+                          ),
+                          title:const DialogPost()
+
+                      );
+                    });
+                // Get.toNamed(Routes.postGalleryScreen);
 
                 // _showCreatePostBottomSheet(context);
               },

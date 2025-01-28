@@ -50,6 +50,7 @@ class AppColors {
   static const Color greyTextColor = Color.fromRGBO(181, 181, 181, 1);
 
   static const Color containerShadesColor = Color.fromRGBO(158, 158, 158, 1);
+  static const Color containerGreyColor = Color.fromRGBO(221, 221, 221, 1);
 
 
 

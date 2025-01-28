@@ -67,7 +67,13 @@ class IconsAsset {
   static const String activation = '$icons/activation.svg';
   static const String exclamation = '$icons/exclamation.svg';
   static const String quaterCircle = '$icons/quater_circle.svg';
-
+  static const String group = '$icons/group.svg';
+  static const String chat1 = '$icons/chat1.svg';
+  static const String pin1 = '$icons/pin1.svg';
+  static const String back = '$icons/back.svg';
+  static const String share1 = '$icons/share1.svg';
+  static const String media = '$icons/media.svg';
+  static const String camera1 = '$icons/camera1.svg';
 
   ///mit screens
   static const String imagePlaceholder = '$icons/image_placeholder.png';

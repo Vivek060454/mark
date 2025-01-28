@@ -187,10 +187,10 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
 
                                             return GestureDetector(
                                                 onTap: () {
-                                                  controller
-                                                      .handleGallerySelection(
-                                                          index,
-                                                          snapshot.data!);
+                                                  // controller
+                                                  //     .handleGallerySelection(
+                                                  //         index,
+                                                  //         snapshot.data!);
                                                 },
                                                 child: Stack(
                                                   children: [

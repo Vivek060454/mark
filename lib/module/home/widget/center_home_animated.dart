@@ -74,6 +74,11 @@ class _ScrollingContainerAnimationState
   //   _timer?.cancel();
   //   super.dispose();
   // }
+  @override
+  void dispose() {
+    scrollingAnimationController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

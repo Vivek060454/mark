@@ -96,7 +96,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   );
                   return;
                 }
-                Get.toNamed(Routes.postGalleryScreen);
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                          shape: RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(16.0),
+                          ),
+                          title:const DialogPost()
+
+                      );
+                    });
+                // Get.toNamed(Routes.postGalleryScreen);
 
                 // _showCreatePostBottomSheet(context);
               },

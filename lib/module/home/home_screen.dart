@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -6,6 +7,7 @@ import 'package:mark_app/model/post_list_model.dart';
 import 'package:mark_app/module/home/service/home_service.dart';
 import 'package:mark_app/module/home/widget/center_home_animated.dart';
 import 'package:mark_app/module/home/widget/comment_widget.dart';
+import 'package:mark_app/module/home/widget/crate_post_widget.dart';
 import 'package:mark_app/module/home/widget/home_summary_detail_widget.dart';
 import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
@@ -20,6 +22,8 @@ import '../../helper/snackbar_helper.dart';
 import '../../model/home_banner_model.dart';
 import '../../model/ou_model.dart';
 import '../../utils/assets.dart';
+import '../../utils/strings_utils.dart';
+import '../../widgets/dot_wave.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/image _view_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
@@ -91,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen>
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: AppBar(
               elevation: 0,
               actions: const [MenuOption()],
@@ -109,29 +113,39 @@ class _HomeScreenState extends State<HomeScreen>
                   : Container(),
               leading: homeController.currentHeight.value ==
                       MediaQuery.of(context).size.height * 0.88
-                  ?
-              AppSharedPreference.getRoleId == 2?const SizedBox():
+                  ? AppSharedPreference.getRoleId == 2
+                      ? const SizedBox()
+                      : MyRippleEffectWidget(
+                          onTap: () {
+                            if (AppSharedPreference.getRoleId == 2) {
+                              AppSnackBar.showSnackBar(
+                                title: 'Error',
+                                backgroundColor: AppColors.red,
+                                message: "You don't have an access",
+                              );
+                              return;
+                            }
+                            showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                        BorderRadius.circular(16.0),
+                                      ),
+                                      title:const DialogPost()
 
-              MyRippleEffectWidget(
-                      onTap: () {
-                        if (AppSharedPreference.getRoleId == 2) {
-                          AppSnackBar.showSnackBar(
-                            title: 'Error',
-                            backgroundColor: AppColors.red,
-                            message: "You don't have an access",
-                          );
-                          return;
-                        }
-                        Get.toNamed(Routes.postGalleryScreen);
-                        // _showCreatePostBottomSheet(context);
-                      },
-                      child: IconWidget(
-                        padding: const EdgeInsets.all(4),
-                        image: IconsAsset.editCircle,
-                        height: 24.dp,
-                        width: 24.dp,
-                      ),
-                    )
+                                  );
+                                });
+                            // _showCreatePostBottomSheet(context);
+                          },
+                          child: IconWidget(
+                            padding: const EdgeInsets.all(4),
+                            image: IconsAsset.editCircle,
+                            height: 24.dp,
+                            width: 24.dp,
+                          ),
+                        )
                   : (AppSharedPreference.getOuShortName == null ||
                           AppSharedPreference.getOuShortName == "")
                       ? Container()
@@ -173,7 +187,7 @@ class _HomeScreenState extends State<HomeScreen>
                                         newValue?.acronyms ?? "";
                                     if (newValue != null) {
                                       homeController.getScoreCardController(
-                                          newValue.id ?? 0,newValue.acronyms);
+                                          newValue.id ?? 0, newValue.acronyms);
                                       // homeController.getOuApi(); // Call the API with the selected OU if necessary
                                     }
                                   },
@@ -358,57 +372,73 @@ class _HomeScreenState extends State<HomeScreen>
                         ),
                         homeController.currentHeight.value ==
                                 MediaQuery.of(context).size.height * 0.88
-                            ? Container():
+                            ? Container()
+                            : AppSharedPreference.getRoleId == 2
+                                ? SizedBox()
+                                : MyRippleEffectWidget(
+                                    onTap: () {
+                                      if (AppSharedPreference.getRoleId == 2) {
+                                        AppSnackBar.showSnackBar(
+                                          title: 'Error',
+                                          backgroundColor: AppColors.red,
+                                          message: "You don't have an access",
+                                        );
+                                        return;
+                                      }
+                                      showDialog(
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return AlertDialog(
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(16.0),
+                                              ),
+                                              title:const DialogPost()
 
-                        AppSharedPreference.getRoleId == 2?SizedBox():
-                            MyRippleEffectWidget(
-                                onTap: () {
-                                  if (AppSharedPreference.getRoleId == 2) {
-                                    AppSnackBar.showSnackBar(
-                                      title: 'Error',
-                                      backgroundColor: AppColors.red,
-                                      message: "You don't have an access",
-                                    );
-                                    return;
-                                  }
-                                  Get.toNamed(Routes.postGalleryScreen);
+                                            );
+                                          });
+                                      // Get.toNamed(Routes.postGalleryScreen);
 
-                                  // Get.toNamed(Routes.createPostBottomSheet);
+                                      // Get.toNamed(Routes.createPostBottomSheet);
 
-                                  // _showCreatePostBottomSheet(context);
-                                },
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      width: MediaQuery.of(context).size.width,
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: const BoxDecoration(
-                                          color: AppColors.lightShadeGreyColor),
-                                      child: Row(
-                                        children: [
-                                          IconWidget(
-                                            image: IconsAsset.editCircle,
-                                            height: 29.dp,
-                                            width: 29.dp,
+                                      // _showCreatePostBottomSheet(context);
+                                    },
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          width:
+                                              MediaQuery.of(context).size.width,
+                                          padding: const EdgeInsets.all(8),
+                                          decoration: const BoxDecoration(
+                                              color: AppColors
+                                                  .lightShadeGreyColor),
+                                          child: Row(
+                                            children: [
+                                              IconWidget(
+                                                image: IconsAsset.editCircle,
+                                                height: 29.dp,
+                                                width: 29.dp,
+                                              ),
+                                              SizedBox(
+                                                width: 8.dp,
+                                              ),
+                                              AppText(
+                                                  text: '| what’s in your mind',
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14.dp,
+                                                  color:
+                                                      AppColors.black1TextColor)
+                                            ],
                                           ),
-                                          SizedBox(
-                                            width: 8.dp,
-                                          ),
-                                          AppText(
-                                              text: '| what’s in your mind',
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 14.dp,
-                                              color: AppColors.black1TextColor)
-                                        ],
-                                      ),
+                                        ),
+                                        SizedBox(
+                                          height: 8.dp,
+                                        ),
+                                      ],
                                     ),
-                                    SizedBox(
-                                      height: 8.dp,
-                                    ),
-                                  ],
-                                ),
-                              ),
+                                  ),
                         Obx(() =>
                             // homeController.isPostLoading.value
                             //     ? loadingWidget()
@@ -416,15 +446,15 @@ class _HomeScreenState extends State<HomeScreen>
                             (homeController.postModel.value.postData?.data ??
                                         [])
                                     .isEmpty
-                                ?  Center(
-                              child: AppText(
-                                text: 'No Data Found...',
-                                fontWeight: FontWeight.w400,
-                                fontSize: 16.dp,
-                                textAlign: TextAlign.center,
-                                letterSpacing: 0.5,
-                              ),
-                            )
+                                ? Center(
+                                    child: AppText(
+                                      text: 'No Data Found...',
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 16.dp,
+                                      textAlign: TextAlign.center,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  )
                                 : Expanded(
                                     child: Padding(
                                       padding:

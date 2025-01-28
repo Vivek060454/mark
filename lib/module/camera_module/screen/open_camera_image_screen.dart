@@ -106,8 +106,10 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                                           log('message//1');
                                           homeController.mediaFiles.add(XFile(
                                               compressed1File?.path ?? ''));
-                                          Get.toNamed(
-                                              Routes.createPostBottomSheet);
+                                          Navigator.pop(context);
+                                          Navigator.pop(context);
+
+
                                         } else {
                                           log('message//2');
                                           mitController.uploadImageAsPost(

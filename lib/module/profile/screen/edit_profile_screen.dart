@@ -17,6 +17,7 @@ import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../widgets/icon_widget.dart';
+import '../../home/widget/crate_post_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
 
@@ -62,7 +63,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             leading: MyRippleEffectWidget(
               onTap: () {
-                Get.toNamed(Routes.postGalleryScreen);
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                          shape: RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(16.0),
+                          ),
+                          title:const DialogPost()
+
+                      );
+                    });
+                // Get.toNamed(Routes.postGalleryScreen);
 
                 // _showCreatePostBottomSheet(context);
               },

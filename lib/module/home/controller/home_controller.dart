@@ -18,8 +18,10 @@ import 'package:mark_app/model/comment_list_model.dart' as data;
 import 'package:mark_app/model/post_like_list_model.dart' as likeData;
 import 'package:mark_app/model/post_list_model.dart' as postData;
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:video_compress/video_compress.dart';
+import 'package:video_player/video_player.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
@@ -887,65 +889,126 @@ class HomeController extends GetxController {
     } finally {}
   }
 
-  // Future<void> pickMedia() async {
-  //   try {
-  //     final PermissionStatus storagePermission =
-  //         await Permission.storage.status;
-  //     final PermissionStatus cameraPermission = await Permission.camera.status;
-  //
-  //     // Check if permissions are granted
-  //     if (storagePermission.isDenied || cameraPermission.isDenied) {
-  //       final Map<Permission, PermissionStatus> statuses = await [
-  //         Permission.storage,
-  //         Permission.camera,
-  //       ].request();
-  //
-  //       if (statuses[Permission.storage] != PermissionStatus.granted ||
-  //           statuses[Permission.camera] != PermissionStatus.granted) {
-  //         Get.snackbar(
-  //           'Permission Denied',
-  //           'Storage and Camera permissions are required to pick media.',
-  //         );
-  //         return;
-  //       }
-  //     }
-  //
-  //     final MediaSource? selectedSource = await _showMediaSourceDialog();
-  //
-  //     if (selectedSource == null) return;
-  //
-  //     XFile? pickedFile;
-  //     if (selectedSource == MediaSource.Image) {
-  //       pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-  //     } else if (selectedSource == MediaSource.Video) {
-  //       pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
-  //     }
-  //
-  //     if (pickedFile != null) {
-  //       final file = File(pickedFile.path);
-  //       final fileSize = await file.length();
-  //
-  //       // For video files, check the size
-  //       if (pickedFile.path.endsWith('.mp4') ||
-  //           pickedFile.path.endsWith('.mkv') ||
-  //           pickedFile.path.endsWith('.webm')) {
-  //         if (fileSize > 20 * 1024 * 1024) {
-  //           Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
-  //           return;
-  //         }
-  //       }
-  //
-  //       loadingFiles.add(true);
-  //       mediaFiles.add(pickedFile);
-  //
-  //       // Update loading state immediately for new file
-  //       loadingFiles[mediaFiles.length - 1] = false;
-  //       update();
-  //     }
-  //   } catch (e) {
-  //     Get.snackbar('Error', 'Failed to pick media. Please try again.');
-  //   }
-  // }
+  Future<void> pickMedia() async {
+    try {
+      // Check and request permissions
+      final bool permissionsGranted = await _checkAndRequestPermissions();
+      if (!permissionsGranted) {
+        Get.snackbar(
+          'Permission Denied',
+          'Storage and Camera permissions are required to pick media.',
+        );
+        return;
+      }
+
+      // Check media file limit
+      if (mediaFiles.length >= 20) {
+        Get.snackbar(
+          'Limit Reached',
+          'You can only pick up to 20 media files.',
+        );
+        return;
+      }
+
+      // Show media source dialog
+      final MediaSource? selectedSource = await _showMediaSourceDialog();
+      if (selectedSource == null) return; // User canceled
+
+      XFile? pickedFile;
+
+      // Handle image or video selection
+      if (selectedSource == MediaSource.Image) {
+        pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+      } else if (selectedSource == MediaSource.Video) {
+        pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
+      }
+
+      // Validate the picked file
+      if (pickedFile != null) {
+        final bool isValid = await _validateMediaFile(pickedFile);
+        if (!isValid) return;
+
+        // Add the picked file to the list
+        loadingFiles.add(true);
+        mediaFiles.add(pickedFile);
+
+        // Update UI state
+        loadingFiles[mediaFiles.length - 1] = false;
+        update();
+
+        // Get.snackbar(
+        //   'Success',
+        //   'Media picked successfully!',
+        // );
+      } else {
+        // Get.snackbar(
+        //   'No Media Selected',
+        //   'You did not select any media.',
+        // );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to pick media. Please try again.',
+      );
+    }
+  }
+
+// Helper to check and request permissions
+  Future<bool> _checkAndRequestPermissions() async {
+    final PermissionStatus storagePermission = await Permission.storage.status;
+    final PermissionStatus cameraPermission = await Permission.camera.status;
+
+    if (storagePermission.isGranted && cameraPermission.isGranted) {
+      return true;
+    }
+
+    final Map<Permission, PermissionStatus> statuses = await [
+      Permission.storage,
+      Permission.camera,
+    ].request();
+
+    return statuses[Permission.storage] == PermissionStatus.granted &&
+        statuses[Permission.camera] == PermissionStatus.granted;
+  }
+
+// Helper to validate picked media files
+  Future<bool> _validateMediaFile(XFile pickedFile) async {
+    final file = File(pickedFile.path);
+    final fileSize = await file.length();
+
+    // Check if the file is a video
+    if (pickedFile.path.endsWith('.mp4') ||
+        pickedFile.path.endsWith('.mkv') ||
+        pickedFile.path.endsWith('.webm')) {
+      // Validate file size
+      if (fileSize > 20 * 1024 * 1024) {
+        Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
+        return false;
+      }
+
+      // Validate video duration
+      final videoDuration = await _getVideoDuration(file.path);
+      if (videoDuration.inMinutes > 10) {
+        Get.snackbar(
+          'Video Too Long',
+          'Videos must be less than 10 minutes long.',
+        );
+        return false;
+      }
+    }
+
+    return true; // Valid media file
+  }
+
+// Helper to get video duration
+  Future<Duration> _getVideoDuration(String path) async {
+    final videoPlayerController = VideoPlayerController.file(File(path));
+    await videoPlayerController.initialize();
+    final duration = videoPlayerController.value.duration;
+    videoPlayerController.dispose();
+    return duration;
+  }
 
   Future<MediaSource?> _showMediaSourceDialog() async {
     return await showDialog<MediaSource>(
@@ -1147,10 +1210,10 @@ class HomeController extends GetxController {
     update();
   }
 
-  void removeMedia(int galleryIndex, File selectedFile) {
-    if (selectedMediaIndices.contains(galleryIndex)) {
-      selectedMediaIndices.remove(galleryIndex);
-    }
+  void removeMedia(File selectedFile) {
+    // if (selectedMediaIndices.contains(galleryIndex)) {
+    //   selectedMediaIndices.remove(galleryIndex);
+    // }
     mediaFiles.removeWhere((file) => file.path == selectedFile.path);
     update();
   }
@@ -1175,47 +1238,47 @@ class HomeController extends GetxController {
     }
   }
 
-  void handleGallerySelection(int index, File selectedFile) async {
-    const int maxFiles = 20;
-    const int maxVideoDuration = 600;
-
-    if (selectedMediaIndices.contains(index)) {
-      selectedMediaIndices.remove(index);
-      mediaFiles.removeWhere((file) => file.path == selectedFile.path);
-      log('Removed media at index: $index');
-    } else {
-      if (mediaFiles.length >= maxFiles) {
-        AppSnackBar.showSnackBar(
-          title: "Limit Reached",
-          message: "You can select up to $maxFiles files only.",
-          backgroundColor: AppColors.red,
-        );
-        return;
-      }
-
-      if (_isVideo(selectedFile.path)) {
-        final videoDuration = await _getVideoDuration(selectedFile.path);
-        if (videoDuration > maxVideoDuration) {
-          AppSnackBar.showSnackBar(
-            title: "Video Too Long",
-            message: "Videos should be less than 10 minutes.",
-            backgroundColor: AppColors.red,
-          );
-          return;
-        }
-      }
-
-      selectedMediaIndices.add(index);
-      mediaFiles.add(XFile(selectedFile.path));
-      log('Added media at index: $index');
-    }
-
-    update(); // Notify UI to refresh
-  }
-  Future<int> _getVideoDuration(String filePath) async {
-    final MediaInfo? mediaInfo = await VideoCompress.getMediaInfo(filePath);
-    return (mediaInfo?.duration ?? 0) ~/ 1000;
-  }
+  // void handleGallerySelection(int index, File selectedFile) async {
+  //   const int maxFiles = 20;
+  //   const int maxVideoDuration = 600;
+  //
+  //   if (selectedMediaIndices.contains(index)) {
+  //     selectedMediaIndices.remove(index);
+  //     mediaFiles.removeWhere((file) => file.path == selectedFile.path);
+  //     log('Removed media at index: $index');
+  //   } else {
+  //     if (mediaFiles.length >= maxFiles) {
+  //       AppSnackBar.showSnackBar(
+  //         title: "Limit Reached",
+  //         message: "You can select up to $maxFiles files only.",
+  //         backgroundColor: AppColors.red,
+  //       );
+  //       return;
+  //     }
+  //
+  //     if (_isVideo(selectedFile.path)) {
+  //       final videoDuration = await _getVideoDuration(selectedFile.path);
+  //       if (videoDuration > maxVideoDuration) {
+  //         AppSnackBar.showSnackBar(
+  //           title: "Video Too Long",
+  //           message: "Videos should be less than 10 minutes.",
+  //           backgroundColor: AppColors.red,
+  //         );
+  //         return;
+  //       }
+  //     }
+  //
+  //     selectedMediaIndices.add(index);
+  //     mediaFiles.add(XFile(selectedFile.path));
+  //     log('Added media at index: $index');
+  //   }
+  //
+  //   update(); // Notify UI to refresh
+  // }
+  // Future<int> _getVideoDuration(String filePath) async {
+  //   final MediaInfo? mediaInfo = await VideoCompress.getMediaInfo(filePath);
+  //   return (mediaInfo?.duration ?? 0) ~/ 1000;
+  // }
   Future<void> chooseMediaSource(BuildContext context) async {
     final mediaSource = await showDialog<MediaSource>(
       context: context,
@@ -1238,7 +1301,6 @@ class HomeController extends GetxController {
       if (mediaSource == MediaSource.Image) {
         Get.to(()=>FaceDetectCameraScreen(checkRoutes:2));
         // pickImageFromCamera();
-        
       } else if (mediaSource == MediaSource.Video) {
         pickVideoFromCamera();
       }
@@ -1268,18 +1330,21 @@ class HomeController extends GetxController {
 
     if (pickedFile != null) {
       try {
-        final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
-          pickedFile.path,
-          quality: VideoQuality.MediumQuality, // Adjust quality as needed
-          deleteOrigin: false, // Keep original file
-        );
+        // final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
+        //   pickedFile.path,
+        //   quality: VideoQuality.MediumQuality, // Adjust quality as needed
+        //   deleteOrigin: false, // Keep original file
+        // );
 
-        if (compressedVideo != null && compressedVideo.file != null) {
-          mediaFiles.add(XFile(compressedVideo.file!.path));
-          log("Video compression successful: ${compressedVideo.file!.path}");
-        } else {
-          log("Video compression failed");
-        }
+        // if (compressedVideo != null && compressedVideo.file != null) {
+        //   mediaFiles.add(XFile(compressedVideo.file!.path));
+        //   log("Video compression successful: ${compressedVideo.file!.path}");
+        // } else {
+        //   log("Video compression failed");
+        // }
+
+        mediaFiles.add(XFile(pickedFile.path));
+
       } catch (e) {
         log("Video compression error: $e");
         AppSnackBar.showSnackBar(
@@ -1288,7 +1353,8 @@ class HomeController extends GetxController {
           backgroundColor: AppColors.red,
         );
       } finally {
-        Get.toNamed(Routes.createPostBottomSheet);
+        // Get.back();
+        // Get.toNamed(Routes.createPostBottomSheet);
       }
     }
   }
@@ -1323,7 +1389,8 @@ class HomeController extends GetxController {
       }
 
       log("Compression completed. Total compressed files: ${compressedFiles.length}");
-      Get.toNamed(Routes.createPostBottomSheet, arguments: compressedFiles);
+      postContentController();
+      // Get.toNamed(Routes.createPostBottomSheet, arguments: compressedFiles);
     } catch (e) {
       log("Compression error: $e");
       AppSnackBar.showSnackBar(
