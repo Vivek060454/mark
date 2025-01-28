@@ -13,6 +13,7 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:photo_manager/photo_manager.dart';
 
 import 'helper/notification_helper.dart';
 
@@ -34,22 +35,75 @@ Future<void> main() async {
   await _requestStoragePermission();
   runApp( MarkApp());
 }
-Future<void> _requestStoragePermission() async {
-  final status = await Permission.storage.request();
-  final status1 = await Permission.photos.request();
 
-  if (status.isGranted) {
-  } else if (status.isDenied) {
-  } else if (status.isPermanentlyDenied) {
+
+Future<void> _requestStoragePermission() async {
+  // Request storage, photos, and camera permissions
+  final statusStorage = await Permission.storage.request();
+  final statusPhotos = await Permission.photos.request();
+  final statusCamera = await Permission.camera.request();
+  final PermissionStatus storagePermission = await Permission.storage.status;
+  final PermissionStatus cameraPermission = await Permission.camera.status;
+  final PermissionStatus photoPermission = await Permission.photos.status;
+
+  // Check the status for each permission and handle accordingly
+  if (statusStorage.isGranted) {
+    print("Storage permission granted");
+  } else if (statusStorage.isDenied) {
+    print("Storage permission denied");
+  } else if (statusStorage.isPermanentlyDenied) {
+    print("Storage permission permanently denied");
     openAppSettings();
   }
 
-  if (status1.isGranted) {
-  } else if (status1.isDenied) {
-  } else if (status1.isPermanentlyDenied) {
+  if (statusPhotos.isGranted) {
+    print("Photos permission granted");
+  } else if (statusPhotos.isDenied) {
+    print("Photos permission denied");
+  } else if (statusPhotos.isPermanentlyDenied) {
+    print("Photos permission permanently denied");
     openAppSettings();
+  }
+
+  if (statusCamera.isGranted) {
+    print("Camera permission granted");
+  } else if (statusCamera.isDenied) {
+    print("Camera permission denied");
+  } else if (statusCamera.isPermanentlyDenied) {
+    print("Camera permission permanently denied");
+    openAppSettings();
+  }
+
+  // Request permission for photo manager (for accessing media storage)
+  final PermissionState permission = await PhotoManager.requestPermissionExtend();
+
+  if (permission == PermissionState.authorized) {
+    print("PhotoManager permission granted");
+  } else {
+    print("PhotoManager permission denied");
   }
 }
+
+// Future<void> _requestStoragePermission() async {
+//   final status = await Permission.storage.request();
+//   final status1 = await Permission.photos.request();
+//   final PermissionStatus storagePermission = await Permission.storage.status;
+//   final PermissionStatus cameraPermission = await Permission.camera.status;
+//   final PermissionStatus photoPermission = await Permission.photos.status;
+//   final PermissionState permission =
+//   await PhotoManager.requestPermissionExtend();
+//   if (status.isGranted) {
+//   } else if (status.isDenied) {
+//   } else if (status.isPermanentlyDenied) {
+//     openAppSettings();
+//   }
+//
+//   if (status1.isGranted) {
+//   } else if (status1.isDenied) {
+//   } else if (status1.isPermanentlyDenied) {
+//     openAppSettings();
+//   }
+// }
 class MarkApp extends StatelessWidget {
    MarkApp({super.key});
   final NotificationServices notificationServices = NotificationServices();

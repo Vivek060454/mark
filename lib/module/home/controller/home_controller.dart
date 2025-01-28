@@ -1050,13 +1050,15 @@ class HomeController extends GetxController {
     try {
       // Check and request permissions
       final bool permissionsGranted = await _checkAndRequestPermissions();
-      if (!permissionsGranted) {
-        Get.snackbar(
-          'Permission Denied',
-          'Storage and Camera permissions are required to pick media.',
-        );
-        return;
-      }
+      final PermissionState permission =
+      await PhotoManager.requestPermissionExtend();
+      // if (!permissionsGranted) {
+      //   Get.snackbar(
+      //     'Permission Denied',
+      //     'Storage and Camera permissions are required to pick media.',
+      //   );
+      //   return;
+      // }
 
       // Check media file limit
       if (mediaFiles.length >= 20) {
@@ -1115,7 +1117,9 @@ class HomeController extends GetxController {
   Future<bool> _checkAndRequestPermissions() async {
     final PermissionStatus storagePermission = await Permission.storage.status;
     final PermissionStatus cameraPermission = await Permission.camera.status;
-
+    final PermissionStatus photoPermission = await Permission.photos.status;
+    final PermissionState permission =
+    await PhotoManager.requestPermissionExtend();
     if (storagePermission.isGranted && cameraPermission.isGranted) {
       return true;
     }
