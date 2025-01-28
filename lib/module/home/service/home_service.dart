@@ -405,6 +405,26 @@ class HomeService {
       rethrow;
     }
   }
+  static Future<http.Response> ouChangeApi({
+    required int id,
+  }) async {
+    try {
+      var body = {
+        "ou_id": id.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.post(AppConfig.getChangeDefaultOUUrl,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("OuChange error :- $e $st");
+      rethrow;
+    }
+  }
 }
 Future<void> downloadAndShareImage(String? imageUrl, String? caption, String? postUrl) async {
   if (imageUrl == null || imageUrl.isEmpty) {

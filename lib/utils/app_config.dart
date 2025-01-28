@@ -51,6 +51,10 @@ class AppConfig {
   static const String getDataByCountryUrl = "api/getDataByCountry";
   static const String getDataByThirdLevelUrl = "api/getDataByThirdLevel";
   static const String getDataByUnitUrl = "api/getDataByUnit";
+  static const String getChangeDefaultOUUrl = "api/changeDefaultOU";
+
+
+
 }
 
 /// role information

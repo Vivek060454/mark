@@ -386,6 +386,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 if (newValue != null) {
                                   homeController.getScoreCardController(
                                       newValue.id ?? 0, newValue.acronyms);
+
+                                  homeController.ouChangeController(id:  newValue.id ?? 0);
                                   // homeController.getOuApi(); // Call the API with the selected OU if necessary
                                 }
                               },

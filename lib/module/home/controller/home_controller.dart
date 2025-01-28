@@ -25,6 +25,7 @@ import 'package:video_player/video_player.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
+import '../../../model/ou_change_model.dart';
 import '../../../model/ou_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
@@ -64,6 +65,9 @@ class HomeController extends GetxController {
   RxInt postCurrentPage = 1.obs;
   Rx<postData.PostModel> postModel = postData.PostModel().obs;
   Rx<CommonModel> createPostCommonModel = CommonModel().obs;
+
+  Rx<OuChangesModel> ouChangesModel = OuChangesModel().obs;
+
   Rx<ScoreCardModel> scoreCardModel = ScoreCardModel().obs;
   Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
 
@@ -739,6 +743,62 @@ class HomeController extends GetxController {
               message: json["message"],
               backgroundColor: AppColors.green,
             );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("reportPostController e:- $e st:- $st");
+    } finally {}
+  }
+  Future<void> ouChangeController({
+    required int id,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.ouChangeApi(id: id);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("reportPostController json:--> $json");
+          if (json['status'] == 'success') {
+            ouChangesModel.value = OuChangesModel.fromJson(json);
+            AppSharedPreference.setOuShortName(ouChangesModel.value.ouData?.acronynms ?? '');
+            AppSharedPreference.setOuLongName(ouChangesModel.value.ouData?.name ?? '');
+            AppSharedPreference.setOuColorCode(ouChangesModel.value.ouData?.colorCode ?? '');
+            AppSharedPreference.setOnlineOuImage(ouChangesModel.value.ouData?.image ?? '');
+
+            // AppSnackBar.showSnackBar(
+            //   title: 'Success',
+            //   message: json["message"],
+            //   backgroundColor: AppColors.green,
+            // );
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
