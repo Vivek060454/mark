@@ -10,60 +10,66 @@ String ouDashboardModelToJson(OuDashboardModel data) => json.encode(data.toJson(
 
 class OuDashboardModel {
   String? status;
-  List<OuDashboardList>? data;
+  List<Datum>? data;
+  int? totalExecution;
 
   OuDashboardModel({
     this.status,
     this.data,
+    this.totalExecution,
   });
 
   OuDashboardModel copyWith({
     String? status,
-    List<OuDashboardList>? data,
+    List<Datum>? data,
+    int? totalExecution,
   }) =>
       OuDashboardModel(
         status: status ?? this.status,
         data: data ?? this.data,
+        totalExecution: totalExecution ?? this.totalExecution,
       );
 
   factory OuDashboardModel.fromJson(Map<String, dynamic> json) => OuDashboardModel(
     status: json["status"],
-    data: json["data"] == null ? [] : List<OuDashboardList>.from(json["data"]!.map((x) => OuDashboardList.fromJson(x))),
+    data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+    totalExecution: json["total_execution"],
   );
 
   Map<String, dynamic> toJson() => {
     "status": status,
     "data": data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
+    "total_execution": totalExecution,
   };
 }
 
-class OuDashboardList {
+class Datum {
   String? name;
   int? id;
   int? totalExecutions;
   int? totalUsers;
 
-  OuDashboardList({
+  Datum({
     this.name,
     this.id,
     this.totalExecutions,
     this.totalUsers,
   });
 
-  OuDashboardList copyWith({
+  Datum copyWith({
     String? name,
     int? id,
     int? totalExecutions,
     int? totalUsers,
   }) =>
-      OuDashboardList(
+      Datum(
         name: name ?? this.name,
         id: id ?? this.id,
         totalExecutions: totalExecutions ?? this.totalExecutions,
         totalUsers: totalUsers ?? this.totalUsers,
       );
 
-  factory OuDashboardList.fromJson(Map<String, dynamic> json) => OuDashboardList(
+  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
     name: json["name"],
     id: json["id"],
     totalExecutions: json["total_executions"],

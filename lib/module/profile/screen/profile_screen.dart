@@ -19,7 +19,10 @@ import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../helper/snackbar_helper.dart';
+import '../../../model/ou_model.dart';
 import '../../../widgets/icon_widget.dart';
+import '../../home/controller/home_controller.dart';
+import '../../home/widget/crate_post_widget.dart';
 import '../../home/widget/home_summary_detail_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
 import '../../select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
@@ -34,6 +37,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
   final SelectLanguageAndAvatarController selectLanguageAndAvatarController = Get.find();
+  final HomeController homeController = Get.find();
 
   final GlobalKey appBarKey = GlobalKey();
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
@@ -195,7 +199,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         );
                         return;
                       }
-                      Get.toNamed(Routes.postGalleryScreen);
+                      showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                  BorderRadius.circular(16.0),
+                                ),
+                                title:const DialogPost()
+
+                            );
+                          });
+                      // Get.toNamed(Routes.postGalleryScreen);
 
                       // _showCreatePostBottomSheet(context);
                     },
@@ -331,7 +347,84 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         //     height: 42.dp,
                         //   ),
                         // ),
-                        SizedBox(height: 6.h),
+                        SizedBox(height: 2.h),
+                        Container(
+                          height: 36.dp,
+                          width: MediaQuery.of(context).size.width * 0.4,
+                          margin: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 0),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 0),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: AppColors.primaryColor1,width: 2),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<OuList>(
+                              isExpanded: true,
+                              value: homeController
+                                  .selectedOu.value.isNotEmpty
+                                  ? homeController.ouModel.value.data
+                                  ?.firstWhere(
+                                    (ou) =>
+                                ou.acronyms ==
+                                    homeController.selectedOu.value,
+                                orElse: () => OuList(),
+                              )
+                                  : null,
+                              hint: AppText(
+                                text: AppSharedPreference.getOuShortName ??
+                                    '',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12.dp,
+                                color: AppColors.black,
+                              ),
+                              icon: const Icon(Icons.arrow_drop_down),
+                              onChanged: (OuList? newValue) {
+                                homeController.selectedOu.value =
+                                    newValue?.acronyms ?? "";
+                                if (newValue != null) {
+                                  homeController.getScoreCardController(
+                                      newValue.id ?? 0, newValue.acronyms);
+                                  // homeController.getOuApi(); // Call the API with the selected OU if necessary
+                                }
+                              },
+                              items: homeController.ouModel.value.data
+                                  ?.map<DropdownMenuItem<OuList>>(
+                                      (OuList ou) {
+                                    return DropdownMenuItem<OuList>(
+                                      value: ou,
+                                      child: Row(
+                                        children: [
+                                          Center(
+                                            child: ClipRRect(
+                                              borderRadius:
+                                              BorderRadius.circular(
+                                                  130.dp),
+                                              child:
+                                              squareNetworkCacheImgWidget(
+                                                imageUrl: ou.image ?? '',
+                                                height: 16.dp,
+                                                width: 16.dp,
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: 4.dp),
+                                          AppText(
+                                            text: ou.acronyms ?? '',
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 12.dp,
+                                            color: AppColors.black,
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }).toList() ??
+                                  [], // Provide an empty list if data is null
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 4.h),
                         menuOption(
                           onTap: () {
                             profileController.policy.value =

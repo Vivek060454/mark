@@ -13,7 +13,7 @@ import '../service/mit_dashboard_service.dart';
 
 class MitDashboardController extends GetxController{
   RxDouble currentHeight = 0.0.obs;
-
+RxInt totalExecution=0.obs;
   Rx<OuDashboardModel> ouDashboardModel = OuDashboardModel().obs;
   RxBool isOuLoading=false.obs;
 
@@ -29,6 +29,7 @@ class MitDashboardController extends GetxController{
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -81,6 +82,7 @@ class MitDashboardController extends GetxController{
           log("getCountryApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -134,6 +136,7 @@ class MitDashboardController extends GetxController{
           log("getThirdApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -187,6 +190,7 @@ class MitDashboardController extends GetxController{
           log("getFourthApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

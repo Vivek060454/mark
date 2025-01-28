@@ -1,9 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
+import '../../helper/number_formatter.dart';
 import '../../helper/shared_preference.dart';
 import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
@@ -28,7 +31,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
   final MitDashboardController mitDashboardController = Get.find();
   late ScrollController _scrollController;
   int _currentIndex = 0; // Track the current index
-  int _currentStep = 1; // Track the current step (1 to 4)
+  int _currentStep = 0; // Track the current step (1 to 4)
 String header='Global';
   @override
   void initState() {
@@ -66,6 +69,7 @@ String header='Global';
     final double maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
+      backgroundColor: AppColors.white,
 
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
@@ -111,15 +115,17 @@ String header='Global';
                 right: 0,
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Column(
+                  child: Obx(()=>Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
+                    children: [
 
-                  AppText(text: '$header executions',fontWeight: FontWeight.w400,fontSize: 12.dp,),
-                                  AppText(text: '1,064k',fontWeight: FontWeight.w600,fontSize: 26.dp,fontFamily: 'TCCC-UnityText',color: AppColors.primaryColor1,)
+                      AppText(text: '$header executions',fontWeight: FontWeight.w400,fontSize: 12.dp,),
+                      AppText(text: NumberFormatter().formatNumber(mitDashboardController.totalExecution.value??0),fontWeight: FontWeight.w600,fontSize: 26.dp,fontFamily: 'TCCC-UnityText',color: AppColors.primaryColor1,),
 
-                                ],
-                              ),
+                      const IconWidget(image: IconsAsset.worldMap)
+
+                    ],
+                  ),)
                 )),
             
             Positioned(
@@ -127,110 +133,133 @@ String header='Global';
               left: 0,
               right: 0,
               child: Obx(
-                () => AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  height: mitDashboardController.currentHeight.value,
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2), // Shadow color
-                        offset: Offset(0, -1), // The offset of the shadow (move it upwards)
-                        blurRadius: 2, // The blur radius of the shadow
-                        spreadRadius: 0, // How much the shadow spreads
+                () => GestureDetector(
+                  onVerticalDragUpdate: (details) {
+                    setState(() {
+                      mitDashboardController.currentHeight.value -= details.delta.dy;
+                      if (mitDashboardController.currentHeight.value < minHeight) {
+                        mitDashboardController.currentHeight.value = minHeight;
+                      }
+                      if (mitDashboardController.currentHeight.value > maxHeight) {
+                        mitDashboardController.currentHeight.value = maxHeight;
+                      }
+                    });
+                  },
+                  onVerticalDragEnd: (details) {
+                    setState(() {
+                      if (mitDashboardController.currentHeight.value <
+                          (maxHeight + minHeight) / 2) {
+                        mitDashboardController.currentHeight.value = minHeight;
+                      } else {
+                        mitDashboardController.currentHeight.value = maxHeight;
+                      }
+                    });
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    height: mitDashboardController.currentHeight.value,
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2), // Shadow color
+                          offset: Offset(0, -1), // The offset of the shadow (move it upwards)
+                          blurRadius: 2, // The blur radius of the shadow
+                          spreadRadius: 0, // How much the shadow spreads
+                        ),
+                      ],
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(32),
                       ),
-                    ],
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(32),
                     ),
-                  ),
-                  child: (mitDashboardController.ouDashboardModel.value.data ??
-                              [])
-                          .isEmpty
-                      ? const CircularLoader()
-                      : Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            children: [
-                              Container(
-                                margin: EdgeInsets.symmetric(vertical: 8),
-                                height: 36.dp,
-                                width: MediaQuery.of(context).size.width,
-                                decoration: BoxDecoration(
-                                    color: AppColors.containerBgColor,
-                                    borderRadius: BorderRadius.circular(10)),
-                                child: Center(
-                                  child: AppText(
-                                    text: header,
-                                    fontFamily: 'ABeeZee',
-                                    fontSize: 18.dp,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.black1TextColor,
+                    child:mitDashboardController.isOuLoading.value?CircularLoader(): (mitDashboardController.ouDashboardModel.value.data ??
+                                [])
+                            .isEmpty
+                        ? Center(child:  AppText(text: 'No Data Found',fontSize: 16.dp,fontWeight: FontWeight.w400,))
+                        : Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Column(
+                              children: [
+                                Container(
+                                  margin: EdgeInsets.symmetric(vertical: 8),
+                                  height: 36.dp,
+                                  width: MediaQuery.of(context).size.width,
+                                  decoration: BoxDecoration(
+                                      color: AppColors.containerBgColor,
+                                      borderRadius: BorderRadius.circular(10)),
+                                  child: Center(
+                                    child: AppText(
+                                      text: header,
+                                      fontFamily: 'ABeeZee',
+                                      fontSize: 18.dp,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.black1TextColor,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(bottom: 55),
-                                  child: ListView.builder(
-                                    scrollDirection: Axis.vertical,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 2),
-                                    itemCount: (mitDashboardController
-                                            .ouDashboardModel
-                                            .value
-                                            .data
-                                            ?.length ??
-                                        0),
-                                    itemBuilder: (context, index) {
-                                      bool isSelected = index == _currentIndex;
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(bottom: 55),
+                                    child: ListView.builder(
+                                      scrollDirection: Axis.vertical,
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 2),
+                                      itemCount: (mitDashboardController
+                                              .ouDashboardModel
+                                              .value
+                                              .data
+                                              ?.length ??
+                                          0),
+                                      itemBuilder: (context, index) {
+                                        bool isSelected = index == _currentIndex;
 
-                                      return MyRippleEffectWidget(
-                                        onTap: () {
+                                        return MyRippleEffectWidget(
+                                          onTap: () {
 
-                                          onItemTapped(
-                                              index,
-                                              mitDashboardController
-                                                      .ouDashboardModel
-                                                      .value
-                                                      .data?[index]
-                                                      .id ??
-                                                  0);
+                                            onItemTapped(
+                                                index,
+                                                mitDashboardController
+                                                        .ouDashboardModel
+                                                        .value
+                                                        .data?[index]
+                                                        .id ??
+                                                    0);
 
-                                          if(_currentStep<=4){
-                                            header= mitDashboardController
-                                                .ouDashboardModel
-                                                .value
-                                                .data?[index]
-                                                .name ??
-                                                '0';
-                                          }
-                                        },
-                                        child: Container(
-                                          margin: const EdgeInsets.symmetric(vertical: 8),
-                                          child: Center(
-                                            child: AppText(
-                                              text: mitDashboardController
-                                                      .ouDashboardModel
-                                                      .value
-                                                      .data?[index]
-                                                      .name ??
-                                                  '',
-                                              fontFamily: 'ABeeZee',
-                                              fontSize: 18.dp,
-                                              fontWeight: FontWeight.w400,
-                                              color: AppColors.black1TextColor,
+                                            if(_currentStep<=4){
+                                              header= mitDashboardController
+                                                  .ouDashboardModel
+                                                  .value
+                                                  .data?[index]
+                                                  .name ??
+                                                  '0';
+                                            }
+                                          },
+                                          child: Container(
+                                            margin: const EdgeInsets.symmetric(vertical: 8),
+                                            child: Center(
+                                              child: AppText(
+                                                text: mitDashboardController
+                                                        .ouDashboardModel
+                                                        .value
+                                                        .data?[index]
+                                                        .name ??
+                                                    '',
+                                                fontFamily: 'ABeeZee',
+                                                fontSize: 18.dp,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppColors.black1TextColor,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      );
-                                    },
+                                        );
+                                      },
+                                    ),
                                   ),
-                                ),
-                              )
-                            ],
+                                )
+                              ],
+                            ),
                           ),
-                        ),
+                  ),
                 ),
               ),
             ),
@@ -256,10 +285,10 @@ String header='Global';
     }
   }
 
-  // Helper function to handle item selection and API calls
   void onItemTapped(int index, int id) {
     setState(() {
       _currentIndex = index;
+      log('gh//${index}');
       // Change the header text based on the selected index
       _currentStep++; // Increment to next step
       fetchDataForStep(index, id); // Trigger appropriate API based on the step

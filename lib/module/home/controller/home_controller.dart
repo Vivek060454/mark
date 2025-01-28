@@ -231,11 +231,11 @@ class HomeController extends GetxController {
           if (json['status'] == 'success') {
             final newScoreCard = ScoreCardModel.fromJson(json);
             scoreCardModel.value = newScoreCard;
-            if (ouShortName != AppSharedPreference.getOuShortName) {
-            } else {
+            // if (ouShortName != AppSharedPreference.getOuShortName) {
+            // } else {
               await DatabaseHelperV2()
                   .saveScoreCard(scoreCardModelToJson(newScoreCard));
-            }
+            // }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
