@@ -15,6 +15,7 @@ import '../../../widgets/icon_widget.dart';
 import '../../../widgets/image _view_widget.dart';
 import '../../../widgets/network_cache_image_widget.dart';
 import '../../../widgets/post_coursel.dart';
+import '../controller/home_controller.dart';
 import 'action_icon_post_widget.dart';
 
 class PostCard extends StatelessWidget {
@@ -41,6 +42,7 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     final size = MediaQuery.of(context).size;
     return Container(
 
@@ -225,24 +227,43 @@ class PostCard extends StatelessWidget {
                 onSelected: (option) => _onMenuOptionSelected(option),
                 itemBuilder: (BuildContext context) {
                   return [
-
-                    const PopupMenuItem<String>(
+post.isUserPost==1?
+                     PopupMenuItem<String>(
                       value: 'Delete',
-                      child: Text('Delete'),
-                    ),
-                    const PopupMenuItem<String>(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+IconWidget(image: IconsAsset.delete),
+                          SizedBox(
+                            width: 5.dp,
+                          ),
+                          AppText(text: 'Delete',fontSize: 12.dp,fontWeight: FontWeight.w400,color: AppColors.bottomTextColor,),
+                        ],
+                      ),
+                    ):
+                     PopupMenuItem<String>(
                       value: 'Report',
-                      child: Text('Report'),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+
+                        children: [
+                          IconWidget(image: IconsAsset.report),
+                          SizedBox(
+                            width: 5.dp,
+                          ),
+                          AppText(text: 'Report',fontSize: 12.dp,fontWeight: FontWeight.w400,color: AppColors.bottomTextColor),
+                        ],
+                      ),
                     ),
                   ];
                 },
                 icon: const Icon(Icons.more_vert), // Menu icon
               ),
             ),
-            IconWidget(
-              image: IconsAsset.more,
-              height: 16.dp,
-            ),
+            // IconWidget(
+            //   image: IconsAsset.more,
+            //   height: 16.dp,
+            // ),
           ],
         ),
       ],
@@ -330,7 +351,17 @@ class PostCard extends StatelessWidget {
   }
 
   void _onMenuOptionSelected(String option) {
+    final HomeController homeController = Get.find();
 
+if(option=='Delete'){
+  homeController.deletePostController(postId: post.id??0);
+}
+else if(option=='Report'){
+  homeController.reportPostController(postId: post.id??0);
+}
+else{
+
+}
 
   }
 }

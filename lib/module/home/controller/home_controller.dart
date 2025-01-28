@@ -87,22 +87,22 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     getOuApi();
-  //
-  //   // (ouModel, (_) {
-  //   //   if (AppSharedPreference.getOuShortName != null &&
-  //   //       ouModel.value.data != null) {
-  //   //     final matchingOu = ouModel.value.data!.firstWhere(
-  //   //       (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
-  //   //       orElse: () => OuList(),
-  //   //     );
-  //   //
-  //   //     if (matchingOu.acronyms != null) {
-  //   //       selectedOu.value = matchingOu.acronyms!;
-  //   //     } else {
-  //   //       selectedOu.value = "";
-  //   //     }
-  //   //   }
-  //   // });
+    //
+    //   // (ouModel, (_) {
+    //   //   if (AppSharedPreference.getOuShortName != null &&
+    //   //       ouModel.value.data != null) {
+    //   //     final matchingOu = ouModel.value.data!.firstWhere(
+    //   //       (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
+    //   //       orElse: () => OuList(),
+    //   //     );
+    //   //
+    //   //     if (matchingOu.acronyms != null) {
+    //   //       selectedOu.value = matchingOu.acronyms!;
+    //   //     } else {
+    //   //       selectedOu.value = "";
+    //   //     }
+    //   //   }
+    //   // });
   }
 
   Future<void> getPostController({required int page}) async {
@@ -209,7 +209,7 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> getScoreCardController(int id,String? ouShortName) async {
+  Future<void> getScoreCardController(int id, String? ouShortName) async {
     try {
       isScoreCardLoading.value = true;
 
@@ -636,12 +636,6 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("sharePostController json:--> $json");
           if (json['status'] == 'success') {
-            // postLikeListModel.value = PostLikeListModel.fromJson(json);
-            // AppSnackBar.showSnackBar(
-            //   title: 'Success',
-            //   message: json["message"],
-            //   backgroundColor: AppColors.green,
-            // );
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -673,6 +667,109 @@ class HomeController extends GetxController {
         backgroundColor: AppColors.red,
       );
       log("sharePostController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> deletePostController({
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.deletePost(postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("deletePostController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+            getPostController(page: 1);
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("deletePostController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> reportPostController({
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.reportPost(postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("reportPostController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("reportPostController e:- $e st:- $st");
     } finally {}
   }
 
@@ -1299,7 +1396,7 @@ class HomeController extends GetxController {
 
     if (mediaSource != null) {
       if (mediaSource == MediaSource.Image) {
-        Get.to(()=>FaceDetectCameraScreen(checkRoutes:2));
+        Get.to(() => FaceDetectCameraScreen(checkRoutes: 2));
         // pickImageFromCamera();
       } else if (mediaSource == MediaSource.Video) {
         pickVideoFromCamera();
@@ -1344,7 +1441,6 @@ class HomeController extends GetxController {
         // }
 
         mediaFiles.add(XFile(pickedFile.path));
-
       } catch (e) {
         log("Video compression error: $e");
         AppSnackBar.showSnackBar(
@@ -1358,7 +1454,6 @@ class HomeController extends GetxController {
       }
     }
   }
-
 
   Future<void> compressAndProceed() async {
     isCompressing.value = true;
@@ -1443,6 +1538,7 @@ class HomeController extends GetxController {
       return null;
     }
   }
+
   Future<void> getOuApi() async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -1458,7 +1554,7 @@ class HomeController extends GetxController {
             if (AppSharedPreference.getOuShortName != null &&
                 ouModel.value.data != null) {
               final matchingOu = ouModel.value.data!.firstWhere(
-                    (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
+                (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
                 orElse: () => OuList(),
               );
 
