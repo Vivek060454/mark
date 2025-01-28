@@ -298,7 +298,12 @@ class _DialogPostState extends State<DialogPost> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             AppText(text: 'New post',fontWeight: FontWeight.w400,fontSize: 18.dp,),
-            IconWidget(image: IconsAsset.cancel)
+
+            MyRippleEffectWidget(
+                onTap: (){
+                  Get.back();
+                },
+                child: IconWidget(image: IconsAsset.cancel))
           ],
         ),
 
