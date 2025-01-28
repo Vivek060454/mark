@@ -203,7 +203,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 ),
                                 AppText(
                                   textAlign: TextAlign.center,
-                                  text: 'OUTLETS\nCovered',
+                                  text: 'Active\nUsers',
                                   fontSize: 9.dp,
                                   fontWeight: FontWeight.w600,
                                   fontFamily: AppString.tcccFontFamilyName,
@@ -245,7 +245,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 ),
                                 AppText(
                                   textAlign: TextAlign.center,
-                                  text: 'TASKS\nCompleted',
+                                  text: 'Total\nTeams',
                                   fontSize: 9.dp,
                                   fontWeight: FontWeight.w600,
                                   fontFamily: AppString.tcccFontFamilyName,
@@ -287,7 +287,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 ),
                                 AppText(
                                   textAlign: TextAlign.center,
-                                  text: 'EXECUTIONS\nAchieved',
+                                  text: 'Total\nExecutions',
                                   fontSize: 9.dp,
                                   fontWeight: FontWeight.w600,
                                   fontFamily: AppString.tcccFontFamilyName,
