@@ -86,11 +86,6 @@ class MitService {
     String? milestoneAnswer3,
     String? milestoneAnswer4,
     String? milestoneAnswer5,
-    String? isApproved1,
-    String? isApproved2,
-    String? isApproved3,
-    String? isApproved4,
-    String? isApproved5,
     List<String>? milestoneImage1,
     List<String>? milestoneImage2,
     List<String>? milestoneImage3,
@@ -114,7 +109,7 @@ class MitService {
         final requestBody = {
           'milestone_id1': milestoneId1 ?? '',
           'milestone_answer1': milestoneAnswer1 ?? '',
-          'is_approved1': isApproved1 ?? '',
+          'is_approved1': '1',
         };
         request.fields.addAll(requestBody);
 
@@ -137,7 +132,7 @@ class MitService {
         final requestBody = {
           'milestone_id2': milestoneId2 ?? '',
           'milestone_answer2': milestoneAnswer2 ?? '',
-          'is_approved2': isApproved2 ?? '',
+          'is_approved2': '1',
         };
         request.fields.addAll(requestBody);
         for (var a in (milestoneImage2 ?? [])) {
@@ -159,7 +154,7 @@ class MitService {
         final requestBody = {
           'milestone_id3': milestoneId3 ?? '',
           'milestone_answer3': milestoneAnswer3 ?? '',
-          'is_approved3': isApproved3 ?? '',
+          'is_approved3': '1',
         };
         request.fields.addAll(requestBody);
         for (var a in (milestoneImage3 ?? [])) {
@@ -181,7 +176,7 @@ class MitService {
         final requestBody = {
           'milestone_id4': milestoneId4 ?? '',
           'milestone_answer4': milestoneAnswer4 ?? '',
-          'is_approved4': isApproved4 ?? '',
+          'is_approved4': '1',
         };
         request.fields.addAll(requestBody);
         for (var a in (milestoneImage4 ?? [])) {
@@ -203,7 +198,7 @@ class MitService {
         final requestBody = {
           'milestone_id5': milestoneId5 ?? '',
           'milestone_answer5': milestoneAnswer5 ?? '',
-          'is_approved5': isApproved5 ?? '',
+          'is_approved5': '1',
         };
         request.fields.addAll(requestBody);
         for (var a in (milestoneImage5 ?? [])) {

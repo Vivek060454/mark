@@ -378,11 +378,6 @@ class MitController extends GetxController {
             milestoneAnswer3: a.ml3Ans,
             milestoneAnswer4: a.ml4Ans,
             milestoneAnswer5: a.ml5Ans,
-            isApproved1: a.isApproved1,
-            isApproved2: a.isApproved2,
-            isApproved3: a.isApproved3,
-            isApproved4: a.isApproved4,
-            isApproved5: a.isApproved5,
             milestoneImage1: a.ml1Img,
             milestoneImage2: a.ml2Img,
             milestoneImage3: a.ml3Img,
@@ -427,11 +422,6 @@ class MitController extends GetxController {
     String? milestoneAnswer3,
     String? milestoneAnswer4,
     String? milestoneAnswer5,
-    String? isApproved1,
-    String? isApproved2,
-    String? isApproved3,
-    String? isApproved4,
-    String? isApproved5,
     List<String>? milestoneImage1,
     List<String>? milestoneImage2,
     List<String>? milestoneImage3,
@@ -462,11 +452,6 @@ class MitController extends GetxController {
           milestoneAnswer3: milestoneAnswer3,
           milestoneAnswer4: milestoneAnswer4,
           milestoneAnswer5: milestoneAnswer5,
-          isApproved1: isApproved1,
-          isApproved2: isApproved2,
-          isApproved3: isApproved3,
-          isApproved4: isApproved4,
-          isApproved5: isApproved5,
           milestoneImage1: milestoneImage1,
           milestoneImage2: milestoneImage2,
           milestoneImage3: milestoneImage3,
@@ -491,8 +476,8 @@ class MitController extends GetxController {
             currentPage.value = 1;
             getOrdersHistoryService(pageNo: 1);
             if (navigation != false) {
-              Navigator.pop(Get.context!);
               // Navigator.pop(Get.context!);
+              Navigator.pop(Get.context!);
             }
           } else {
             AppSnackBar.showSnackBar(
