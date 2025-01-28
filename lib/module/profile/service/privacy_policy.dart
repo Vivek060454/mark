@@ -22,7 +22,7 @@ class PrivacyPolicy extends StatefulWidget {
 }
 
 class PrivacyPolicyState extends State<PrivacyPolicy> {
-  final ProfileController profileController = Get.put(ProfileController());
+  final ProfileController profileController = Get.find();
 
   late WebViewController controller;
   bool loading = true;

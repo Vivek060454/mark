@@ -10,8 +10,10 @@ import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/module/authentication/screen/otp_dialog.dart';
 import 'package:mark_app/module/authentication/widget/login_textfield.dart';
+import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
@@ -27,6 +29,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
   final AuthController authController = Get.find();
+  final ProfileController profileController = Get.find();
+
   late List<Offset> points;
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -61,6 +65,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     authController.privacyAgree.value = true;
     authController.termsAgree.value = true;
     authController.ISOCode.value = 'IN';
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     if (kDebugMode) {
       authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
       // authController.loginIdPhone.text = '9757292663';
@@ -123,6 +128,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     screenHeight = MediaQuery.of(context).size.height;
     screenWidth = MediaQuery.of(context).size.width;
     _updatePoints();
+  }
+
+  apiCall() async {
+    await profileController.privacyApi();
   }
 
   @override
@@ -394,11 +403,16 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
                               ),
-                              AppText(
-                                text: AppString.termsAndConditions,
-                                fontSize: 13.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.blackTF,
+                              MyRippleEffectWidget(
+                                onTap: () {
+                                  Get.toNamed(Routes.termsLoginScreen, arguments: 'terms');
+                                },
+                                child: AppText(
+                                  text: AppString.termsAndConditions,
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.blackTF,
+                                ),
                               ),
                             ],
                           ),
@@ -445,11 +459,16 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
                               ),
-                              AppText(
-                                text: AppString.privacyPolicy,
-                                fontSize: 13.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.blackTF,
+                              MyRippleEffectWidget(
+                                onTap: () {
+                                  Get.toNamed(Routes.termsLoginScreen, arguments: 'privacy');
+                                },
+                                child: AppText(
+                                  text: AppString.privacyPolicy,
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.blackTF,
+                                ),
                               ),
                             ],
                           ),

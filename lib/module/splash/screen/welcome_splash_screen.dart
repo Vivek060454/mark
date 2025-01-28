@@ -60,7 +60,7 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
       updateOtherData: true,
       saveProfileImage: true,
       saveOuImage: true,
-      navigationOffAllHome: false,
+      navigationOffAllHome: true,
     );
   }
 
