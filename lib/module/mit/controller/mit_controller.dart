@@ -483,7 +483,6 @@ class MitController extends GetxController {
               backgroundColor: AppColors.successColour,
               message: json["message"],
             );
-            clearCons();
             await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
             hasSubmittedData.value = true;
