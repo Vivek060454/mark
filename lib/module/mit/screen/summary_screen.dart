@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
 import 'package:mark_app/module/mit/widget/large_qr_code.dart';
@@ -13,40 +11,22 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../../helper/check_internet_connection.dart';
 import '../../../helper/shared_preference.dart';
-import '../../../model/ou_model.dart';
-import '../../../utils/assets.dart';
-import '../../../utils/navigation/navigation.dart';
 import '../../../widgets/network_cache_image_widget.dart';
-import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_sizer/flutter_sizer.dart';
-import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
 import 'package:mark_app/module/connect_hub/connect_hub_screen.dart';
-import 'package:mark_app/module/executions/controller/executions_controller.dart';
 import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
-import 'package:mark_app/module/mit/controller/mit_controller.dart';
-import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
-import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
-import 'package:mark_app/module/profile/controller/profile_controller.dart';
-import 'package:mark_app/utils/app_colors.dart';
-import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../home/controller/home_controller.dart';
-import '../../home/widget/home_summary_detail_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
+import 'mit_task_form_screen.dart';
 
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key});
@@ -124,7 +104,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       },
                       child: QrImageView(
                         padding: EdgeInsets.zero,
-                        foregroundColor: AppColors.primaryColor1,
+                        dataModuleStyle: const QrDataModuleStyle(
+                          dataModuleShape: QrDataModuleShape.square,
+                          color: AppColors.primaryColor1,
+                        ),
+                        eyeStyle: const QrEyeStyle(
+                          eyeShape: QrEyeShape.square,
+                          color: AppColors.primaryColor1,
+                        ),
                         data: (AppSharedPreference.getUserId ?? 0).toString(),
                         version: QrVersions.auto,
                         size: 44,
@@ -292,7 +279,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 }
 
                                 return SizedBox(
-                                  height: 70, 
+                                  height: 70,
                                   child: ListView.builder(
                                     padding: EdgeInsets.zero,
                                     scrollDirection: Axis.horizontal,
@@ -365,14 +352,20 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               return OrderItem(
                                 isConnectedToInternet: isConnectedToInternet,
                                 onTap: () async {
-                                  !await CheckInternetConnection().internetAvailable()
-                                      ? AppSnackBar.showSnackBar(
-                                          message: 'Please Connect with Internet', title: 'Internet Connection')
-                                      : AppSnackBar.showSnackBar(
-                                          message: 'This feature is under development',
-                                          title: 'Coming soon!!',
-                                          backgroundColor: AppColors.secondaryColor,
-                                        );
+                                  // !await CheckInternetConnection().internetAvailable()
+                                  //     ? AppSnackBar.showSnackBar(
+                                  //         message: 'Please Connect with Internet', title: 'Internet Connection')
+                                  //     : AppSnackBar.showSnackBar(
+                                  //         message: 'This feature is under development',
+                                  //         title: 'Coming soon!!',
+                                  //         backgroundColor: AppColors.secondaryColor,
+                                  //       );
+                                  Get.to(
+                                    () => TaskFormScreen(
+                                      isEdit: true,
+                                      id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ?? '',
+                                    ),
+                                  );
                                 },
                                 title: data?.outletName ?? '',
                                 channel: data?.channelName ?? '',
@@ -471,7 +464,7 @@ class TeamMemberAvatar extends StatelessWidget {
               errorWidget: (p0, p1, p2) => SizedBox(
                 height: 35.dp,
                 width: 35.dp,
-                child:Image.asset('assets/icons/person.png'),
+                child: Image.asset('assets/icons/person.png'),
               ),
             ),
             const SizedBox(height: 4),

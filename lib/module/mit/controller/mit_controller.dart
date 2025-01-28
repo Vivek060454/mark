@@ -31,6 +31,8 @@ class MitController extends GetxController {
   RxInt channelIndex = (-1).obs;
   RxBool isConnectWithRlLoading = false.obs;
   RxBool roleId = false.obs;
+  RxBool isLoadingImages = false.obs;
+  RxBool isChannelApiCalled = false.obs;
   RxBool hasSubmittedData = false.obs; // Tracks submission status
   Rx<DateTime> lastSubmissionDate = DateTime.now().obs; // Tracks last submission date
 
@@ -77,12 +79,13 @@ class MitController extends GetxController {
   RxBool errorInApiCall = false.obs;
 
   Rx<ChannelDataModel> channelDataModel = ChannelDataModel().obs;
-  Rx<EditChannelDataModel> editChannelDataModel = EditChannelDataModel().obs;
 
   Future<void> getChannelDataApi({bool? loading}) async {
     try {
       // channelDataModel.value = ChannelDataModel();
-      // if (loading ?? false) {
+      if (loading ?? false) {
+        isEditDataLoading.value = true;
+      }
       isChannelLoading.value = true;
       errorInApiCall.value = false;
       // }
@@ -151,27 +154,29 @@ class MitController extends GetxController {
     }
   }
 
+  RxBool isEditDataLoading = false.obs;
+  Rx<EditChannelDataModel> editFormDataModel = EditChannelDataModel().obs;
 
-  Future<void> getEditChannelDataApi(String orderId) async {
+  Future<void> getEditFormDataApi(String orderId) async {
     try {
       // channelDataModel.value = ChannelDataModel();
       // if (loading ?? false) {
+      isEditDataLoading.value = true;
       isChannelLoading.value = true;
-      errorInApiCall.value = false;
       // }
 
-      final response = await MitService.getEditChannelDataService(orderId);
+      final response = await MitService.getEditFormDataService(orderId);
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         log("getEditChannelDataService json:--> $json");
         if (json['status'] == 'success') {
-          editChannelDataModel.value = EditChannelDataModel.fromJson(json);
-          storeSearchableData();
-          errorInApiCall.value = false;
+          editFormDataModel.value = EditChannelDataModel.fromJson(json);
+          isEditDataLoading.value = false;
           isChannelLoading.value = false;
-          Get.to(const TaskFormScreen(
-            isEdit: true,
-          ));
+
+          // Get.to(const TaskFormScreen(
+          //   isEdit: true,
+          // ));
         } else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
@@ -180,10 +185,8 @@ class MitController extends GetxController {
           );
         }
       } else if (response.statusCode == 500) {
-        errorInApiCall.value = true;
         AppSnackBar.serverErrorSnackBar();
       } else if (response.statusCode == 401 || response.statusCode == 408) {
-        errorInApiCall.value = true;
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: 'Error',
@@ -193,22 +196,22 @@ class MitController extends GetxController {
           logoutHelper();
         } else {}
       } else {
-        errorInApiCall.value = true;
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           message: response.body,
         );
       }
     } catch (e, st) {
-      errorInApiCall.value = true;
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
       );
+      isEditDataLoading.value = false;
       isChannelLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
     } finally {
+      isEditDataLoading.value = false;
       isChannelLoading.value = false;
     }
   }
@@ -346,7 +349,7 @@ class MitController extends GetxController {
   /// offline form data
   var outlets = <Outlet>[].obs;
 
-  Future<void> fetchOutlets({bool? navigation, String? orderID}) async {
+  Future<void> fetchOutlets({bool? navigation}) async {
     outlets.clear();
     outlets.value = await DatabaseHelper.instance.fetchOutlets();
     isSubmitLoading.value = false;
@@ -360,7 +363,7 @@ class MitController extends GetxController {
       if (filteredData.isNotEmpty) {
         for (var a in filteredData) {
           await submitFormDataApi(
-            orderID: orderID,
+            orderID: a.orderId,
             offlineDataId: a.id,
             outletName: a.outletName,
             channelId: a.channelId,
@@ -393,12 +396,12 @@ class MitController extends GetxController {
     }
   }
 
-  Future<void> addOutlet(Outlet outlet, String? orderID) async {
+  Future<void> addOutlet(Outlet outlet) async {
     try {
       isSubmitLoading.value = true;
       await DatabaseHelper.instance.insertOutlet(outlet);
 
-      fetchOutlets(orderID: orderID);
+      fetchOutlets();
     } catch (e, st) {
       log('addOutlet error --- $e, $st');
       isSubmitLoading.value = false;
@@ -490,7 +493,7 @@ class MitController extends GetxController {
             getOrdersHistoryService();
             if (navigation != false) {
               Navigator.pop(Get.context!);
-              Navigator.pop(Get.context!);
+              // Navigator.pop(Get.context!);
             }
           } else {
             AppSnackBar.showSnackBar(
@@ -526,6 +529,7 @@ class MitController extends GetxController {
       log("getChannelDataApi e:- $e st:- $st");
     } finally {
       isSubmitLoading.value = false;
+      isChannelApiCalled.value = false;
     }
   }
 

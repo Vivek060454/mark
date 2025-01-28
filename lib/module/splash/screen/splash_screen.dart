@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/splash/controller/splash_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -27,17 +28,19 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   void initState() {
     // TODO: implement initState
     super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 3),
-      vsync: this,
-    );
-    _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
-    _controller.addStatusListener((status) {
-      if (status == AnimationStatus.completed) {
-        splashController.openScreen();
-      }
-    });
-    _controller.forward();
+    // _controller = AnimationController(
+    //   duration: const Duration(seconds: 3),
+    //   vsync: this,
+    // );
+    // _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+    // _controller.addStatusListener((status) {
+    //   if (status == AnimationStatus.completed) {
+    //     splashController.openScreen();
+    //   }
+    // });
+    // _controller.forward();
+    /// remove this when use animation
+    splashController.openScreen();
   }
 
   void _updatePoints() {
@@ -66,8 +69,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   }
 
   Image markLogo = Image.asset(
-    IconsAsset.mark,
-    scale: 4.5,
+    IconsAsset.splash,
+    scale: 3,
   );
 
   @override
@@ -75,57 +78,67 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            SizedBox(height: 10.h),
-            Center(child: markLogo),
-            SizedBox(height: 1.5.h),
-            AppText(
-              text: AppString.oneNetwork,
-              fontSize: 16.dp,
-              fontWeight: FontWeight.w600,
-              fontFamily: AppString.tcccFontFamilyName,
-            ),
-            const SizedBox(height: 4),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Column(
               children: [
+              const Spacer(),
                 AppText(
-                  text: AppString.trueText,
-                  fontSize: 16.dp,
+                  text: AppString.welcomeTo,
+                  fontSize: 18.dp,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppString.tcccFontFamilyName,
                 ),
-                GradientText(
-                  AppString.global,
-                  gradient: LinearGradient(
-                    colors: AppColors.textGlobalGradient,
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
-                  gradientWidthFactor: 0.8,
-                  style: TextStyle(
-                    fontSize: 16.dp,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ),
-                ),
-                AppText(
-                  text: AppString.impact,
-                  fontSize: 16.dp,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: AppString.tcccFontFamilyName,
-                ),
+                const SizedBox(height: 4),
+                Center(child: markLogo),
+                const SizedBox(height: 40),
+                const Spacer(),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.center,
+                //   children: [
+                //     AppText(
+                //       text: AppString.trueText,
+                //       fontSize: 16.dp,
+                //       fontWeight: FontWeight.w600,
+                //       fontFamily: AppString.tcccFontFamilyName,
+                //     ),
+                //     GradientText(
+                //       AppString.global,
+                //       gradient: LinearGradient(
+                //         colors: AppColors.textGlobalGradient,
+                //         begin: Alignment.centerLeft,
+                //         end: Alignment.centerRight,
+                //       ),
+                //       gradientWidthFactor: 0.8,
+                //       style: TextStyle(
+                //         fontSize: 16.dp,
+                //         fontWeight: FontWeight.w600,
+                //         fontFamily: AppString.tcccFontFamilyName,
+                //       ),
+                //     ),
+                //     AppText(
+                //       text: AppString.impact,
+                //       fontSize: 16.dp,
+                //       fontWeight: FontWeight.w600,
+                //       fontFamily: AppString.tcccFontFamilyName,
+                //     ),
+                //   ],
+                // ),
+                /// animation
+                // Expanded(
+                //   child: LineAnimation(
+                //     points: points,
+                //     animation: _animation,
+                //     color1: AppColors.redGradient1,
+                //     color2: AppColors.orangeGradient2,
+                //     color3: AppColors.lightBlueGradient4,
+                //   ),
+                // ),
               ],
             ),
-            Expanded(
-              child: LineAnimation(
-                points: points,
-                animation: _animation,
-                color1: AppColors.redGradient1,
-                color2: AppColors.orangeGradient2,
-                color3: AppColors.lightBlueGradient4,
-              ),
+            Positioned(
+              top: MediaQuery.of(context).size.height * 0.05,
+              child: SvgPicture.asset(LineAsset.splash),
             ),
           ],
         ),

@@ -1,13 +1,13 @@
 import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
-import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
@@ -52,91 +52,97 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 4.h),
-              Center(
-                child: Image.asset(
-                  IconsAsset.selectLanguage,
-                  scale: 4,
-                ),
-              ),
-              SizedBox(height: 4.h),
-              AppText(
-                text: AppString.languageSelection,
-                fontSize: 17.dp,
-                fontWeight: FontWeight.w400,
-                fontFamily: AppString.tcccFontFamilyName,
-                color: AppColors.blackTabHeading,
-              ),
-              SizedBox(height: 3.h),
-              Obx(
-                () => _languageController.isLoading.value
-                    ? loadingWidget()
-                    : searchDropDown(
-                        hintText: 'Select Language',
-                        dropDownList: _languageController.languageList,
-                        selectedValue: _languageController.selectLanguage,
-                        onChanged: (IdNamePair? val) async {
-                          if (val == null) {
-                            _languageController.selectLanguage.value = '';
-                            _languageController.selectLanguageCode.value = '';
-                          } else {
-                            _languageController.selectLanguage.value = val.name ?? '';
-                            _languageController.selectLanguageCode.value = val.slung ?? '';
-                          }
-                        },
-                      ),
-              ),
-              const Spacer(),
-              Obx(
-                () => Row(
-                  children: [
-                    MyRippleEffectWidget(
-                      onTap: () async {
-                        await FlutterCrispChat.openCrispChat(config: config);
-                      },
-                      borderRadius: 100,
-                      child: Image.asset(
-                        IconsAsset.chatIcon,
-                        scale: 5,
-                      ),
+        child: Stack(
+          children: [
+            SvgPicture.asset(LineAsset.step),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 4.h),
+                  Center(
+                    child: Image.asset(
+                      IconsAsset.selectLanguage,
+                      scale: 4.5,
                     ),
-                    Expanded(
-                      child: CustomButtonWithNextIcon(
-                        onTap: _languageController.isUploadLoading.value
-                            ? () {}
-                            : () async {
-                                if (_languageController.selectLanguageCode.value == '') {
-                                  AppSnackBar.showSnackBar(message: 'Please select Language', title: 'Error');
-                                } else {
-                                  await _languageController.changeLanguageController(
-                                    languageSlung: _languageController.selectLanguageCode.value,
-                                  );
-                                }
-                              },
-                        text: _languageController.isUploadLoading.value ? AppString.loading : AppString.next,
-                        color: _languageController.selectLanguageCode.value.isNotEmpty
-                            ? AppColors.redGradient1
-                            : AppColors.disableButton,
-                        textColor: _languageController.selectLanguageCode.value.isNotEmpty
-                            ? AppColors.white
-                            : AppColors.disableText,
-                        iconColor: _languageController.selectLanguageCode.value.isNotEmpty
-                            ? AppColors.white
-                            : AppColors.disableText,
-                        height: 42.dp,
-                      ),
+                  ),
+                  SizedBox(height: 4.h),
+                  AppText(
+                    text: AppString.languageSelection,
+                    fontSize: 17.dp,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: AppString.tcccFontFamilyName,
+                    color: AppColors.blackTabHeading,
+                  ),
+                  SizedBox(height: 3.h),
+                  Obx(
+                    () => _languageController.isLoading.value
+                        ? loadingWidget()
+                        : searchDropDown(
+                            hintText: 'Select Language',
+                            dropDownList: _languageController.languageList,
+                            selectedValue: _languageController.selectLanguage,
+                            onChanged: (IdNamePair? val) async {
+                              if (val == null) {
+                                _languageController.selectLanguage.value = '';
+                                _languageController.selectLanguageCode.value = '';
+                              } else {
+                                _languageController.selectLanguage.value = val.name ?? '';
+                                _languageController.selectLanguageCode.value = val.slung ?? '';
+                              }
+                            },
+                          ),
+                  ),
+                  const Spacer(),
+                  Obx(
+                    () => Row(
+                      children: [
+                        MyRippleEffectWidget(
+                          onTap: () async {
+                            await FlutterCrispChat.openCrispChat(config: config);
+                          },
+                          borderRadius: 100,
+                          child: Image.asset(
+                            IconsAsset.chatIcon,
+                            scale: 5,
+                          ),
+                        ),
+                        Expanded(
+                          child: CustomButtonWithNextIcon(
+                            onTap: _languageController.isUploadLoading.value
+                                ? () {}
+                                : () async {
+                                    if (_languageController.selectLanguageCode.value == '') {
+                                      AppSnackBar.showSnackBar(message: 'Please select Language', title: 'Error');
+                                    } else {
+                                      await _languageController.changeLanguageController(
+                                        languageSlung: _languageController.selectLanguageCode.value,
+                                      );
+                                    }
+                                  },
+                            text: _languageController.isUploadLoading.value ? AppString.loading : AppString.next,
+                            color: _languageController.selectLanguageCode.value.isNotEmpty
+                                ? AppColors.redGradient1
+                                : AppColors.disableButton,
+                            textColor: _languageController.selectLanguageCode.value.isNotEmpty
+                                ? AppColors.white
+                                : AppColors.disableText,
+                            iconColor: _languageController.selectLanguageCode.value.isNotEmpty
+                                ? AppColors.white
+                                : AppColors.disableText,
+                            height: 42.dp,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 5),
+                ],
               ),
-              const SizedBox(height: 5),
-            ],
-          ),
+            ),
+
+          ],
         ),
       ),
     );

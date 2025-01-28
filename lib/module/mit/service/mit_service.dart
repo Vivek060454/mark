@@ -59,7 +59,7 @@ class MitService {
     }
   }
 
-  static Future<http.Response> getEditChannelDataService(String orderId) async {
+  static Future<http.Response> getEditFormDataService(String orderId) async {
     try {
       if (kDebugMode) {
         print('orderId -- $orderId');
@@ -71,7 +71,7 @@ class MitService {
 
       var body = {"order_id": orderId};
       final response = await _networkAPICall.post(
-          '${AppConfig.getEditChannelsDataUrl}',
+          AppConfig.getEditChannelsDataUrl,
           header: headers,
           body: body);
       log("getEditChannelDataService response :- ${response.body}");
@@ -236,14 +236,25 @@ class MitService {
       }
 
       // Adding form fields with logging
+      final requestBody;
       log('order_id ::::: $orderID');
-      final requestBody = {
-        'outlet_name': outletName ?? '',
-        'order_id': orderID ?? '',
-        'channel_id': channelId ?? '',
-        'user_id': userId ?? '',
-        'offline_time': createdAt ?? '',
-      };
+      if((orderID ?? '').isEmpty){
+         requestBody = {
+          'outlet_name': outletName ?? '',
+          'channel_id': channelId ?? '',
+          'user_id': userId ?? '',
+          'offline_time': createdAt ?? '',
+        };
+      } else {
+         requestBody = {
+          'outlet_name': outletName ?? '',
+          'order_id': orderID ?? '',
+          'channel_id': channelId ?? '',
+          'user_id': userId ?? '',
+          'offline_time': createdAt ?? '',
+        };
+      }
+
 
       request.fields.addAll(requestBody);
 

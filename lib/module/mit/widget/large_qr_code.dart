@@ -25,10 +25,17 @@ Future<void> enLargeQr() async {
         width: MediaQuery.of(context).size.width - 30,
         child: Center(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal:  0),
+            padding: const EdgeInsets.symmetric(horizontal: 0),
             child: QrImageView(
               padding: EdgeInsets.zero,
-              foregroundColor: AppColors.primaryColor1,
+              dataModuleStyle: const QrDataModuleStyle(
+                dataModuleShape: QrDataModuleShape.square,
+                color: AppColors.primaryColor1,
+              ),
+              eyeStyle: const QrEyeStyle(
+                eyeShape: QrEyeShape.square,
+                color: AppColors.primaryColor1,
+              ),
               data: (AppSharedPreference.getUserId ?? 0).toString(),
               version: QrVersions.auto,
               size: 300.dp,

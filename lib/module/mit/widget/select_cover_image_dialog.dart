@@ -13,7 +13,7 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
-Future<void> selectCoverImage(bool isEdit) async {
+Future<void> selectCoverImage({required bool isEdit, String? orderId}) async {
   MitController mitController = Get.find();
   return showDialog(
     barrierColor: AppColors.white.withOpacity(0.93),
@@ -52,7 +52,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                     data: ScrollbarThemeData(
                       thumbColor: WidgetStateProperty.all(AppColors.redGradient1.withOpacity(0.7)),
                       thickness: WidgetStateProperty.all(8.0),
-                      radius: const Radius.circular(8.0), 
+                      radius: const Radius.circular(8.0),
                     ),
                     child: Scrollbar(
                       thumbVisibility: true,
@@ -69,8 +69,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                             child: GridView.builder(
                               physics: const NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 3,
                                 mainAxisSpacing: 0.0,
                                 crossAxisSpacing: 8.0,
@@ -80,8 +79,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                               itemBuilder: (context, secondIndex) {
                                 return MyRippleEffectWidget(
                                   onTap: () {
-                                    mitController.imageSelected.value =
-                                        '$index+$secondIndex';
+                                    mitController.imageSelected.value = '$index+$secondIndex';
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(
@@ -99,8 +97,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                                             width: double.infinity,
                                             height: double.infinity,
                                             child: Image.file(
-                                              File(mitController.argDataList[index]
-                                                  [secondIndex]),
+                                              File(mitController.argDataList[index][secondIndex]),
                                               fit: BoxFit.cover,
                                             ),
                                           ),
@@ -108,16 +105,14 @@ Future<void> selectCoverImage(bool isEdit) async {
                                         Align(
                                           alignment: Alignment.topRight,
                                           child: Padding(
-                                            padding: const EdgeInsets.only(
-                                                top: 5.0, right: 5),
+                                            padding: const EdgeInsets.only(top: 5.0, right: 5),
                                             child: Obx(
                                               () => Container(
                                                 height: 14,
                                                 width: 14,
                                                 decoration: BoxDecoration(
                                                   border: Border.all(
-                                                    color: AppColors.white
-                                                        .withOpacity(0.6),
+                                                    color: AppColors.white.withOpacity(0.6),
                                                   ),
                                                   shape: BoxShape.circle,
                                                 ),
@@ -125,10 +120,7 @@ Future<void> selectCoverImage(bool isEdit) async {
                                                   height: 14,
                                                   width: 14,
                                                   decoration: BoxDecoration(
-                                                    color: mitController
-                                                                .imageSelected
-                                                                .value ==
-                                                            '$index+$secondIndex'
+                                                    color: mitController.imageSelected.value == '$index+$secondIndex'
                                                         ? AppColors.white
                                                         : AppColors.transparent,
                                                     shape: BoxShape.circle,
@@ -156,273 +148,133 @@ Future<void> selectCoverImage(bool isEdit) async {
                     if (mitController.imageSelected.value.isEmpty) {
                       AppSnackBar.showSnackBar(
                         title: 'Error',
-                        message:
-                            'Please make sure you select one image as cover image',
+                        message: 'Please make sure you select one image as cover image',
                       );
                     } else {
                       Get.back();
+
                       ///
                       if (mitController.answerList.length == 3) {
                         final newOutlet = Outlet(
+                          orderId: orderId,
                           outletName: mitController.outletNameCon.text,
                           channelName: mitController.selectChannel.value,
                           channelId: mitController.selectChannelId.value,
                           ml1Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[0]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
                                   .toString() ??
                               '',
                           ml1Ans: mitController.answerList[0].value,
                           ml1Img: mitController.argDataList[0],
                           ml2Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[1]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
                                   .toString() ??
                               '',
                           ml2Ans: mitController.answerList[1].value,
                           ml2Img: mitController.argDataList[1],
                           ml3Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[2]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
                                   .toString() ??
                               '',
                           ml3Ans: mitController.answerList[2].value,
                           ml3Img: mitController.argDataList[2],
-                          isApproved1: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '0'
-                              ? '1'
-                              : '0',
-                          isApproved2: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '1'
-                              ? '1'
-                              : '0',
-                          isApproved3: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '2'
-                              ? '1'
-                              : '0',
-                          isApproved4: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '3'
-                              ? '1'
-                              : '0',
-                          isApproved5: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '4'
-                              ? '1'
-                              : '0',
+                          isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                          isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                          isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                          isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                          isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                           createdAt: DateTime.now().toString().split('.').first,
                           isSynced: false,
                           userId: AppSharedPreference.getRlId.toString(),
                         );
-                        // log('newOutlet --- ${newOutlet.toMap()}');
-                        // await mitController.addOutlet(
-                        //     newOutlet,'');
-                        isEdit
-                            ? await mitController.addOutlet(
-                            newOutlet, mitController.editChannelDataModel.value.orders?.id
-                            .toString()
-                        )
-                            : await mitController.addOutlet(newOutlet,'');
+
+                        await mitController.addOutlet(newOutlet);
                       } else if (mitController.answerList.length == 4) {
                         final newOutlet = Outlet(
+                          orderId: orderId,
                           outletName: mitController.outletNameCon.text,
                           channelName: mitController.selectChannel.value,
                           channelId: mitController.selectChannelId.value,
                           ml1Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[0]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
                                   .toString() ??
                               '',
                           ml1Ans: mitController.answerList[0].value,
                           ml1Img: mitController.argDataList[0],
                           ml2Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[1]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
                                   .toString() ??
                               '',
                           ml2Ans: mitController.answerList[1].value,
                           ml2Img: mitController.argDataList[1],
                           ml3Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[2]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
                                   .toString() ??
                               '',
                           ml3Ans: mitController.answerList[2].value,
                           ml3Img: mitController.argDataList[2],
                           ml4Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[3]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
                                   .toString() ??
                               '',
                           ml4Ans: mitController.answerList[3].value,
                           ml4Img: mitController.argDataList[3],
-                          isApproved1: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '0'
-                              ? '1'
-                              : '0',
-                          isApproved2: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '1'
-                              ? '1'
-                              : '0',
-                          isApproved3: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '2'
-                              ? '1'
-                              : '0',
-                          isApproved4: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '3'
-                              ? '1'
-                              : '0',
-                          isApproved5: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '4'
-                              ? '1'
-                              : '0',
+                          isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                          isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                          isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                          isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                          isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                           createdAt: DateTime.now().toString().split('.').first,
                           isSynced: false,
                           userId: AppSharedPreference.getRlId.toString(),
                         );
-                        // log('newOutlet --- ${newOutlet.toMap()}');
-                        // await mitController.addOutlet(newOutlet,'');
-                        isEdit
-                            ? await mitController.addOutlet(
-                            newOutlet, mitController.editChannelDataModel.value.orders?.id
-                            .toString()
-                        )
-                            : await mitController.addOutlet(newOutlet,'');
+                        await mitController.addOutlet(newOutlet);
                       } else if (mitController.answerList.length == 5) {
                         final newOutlet = Outlet(
+                          orderId: orderId,
                           outletName: mitController.outletNameCon.text,
                           channelName: mitController.selectChannel.value,
                           channelId: mitController.selectChannelId.value,
                           ml1Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[0]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
                                   .toString() ??
                               '',
                           ml1Ans: mitController.answerList[0].value,
                           ml1Img: mitController.argDataList[0],
                           ml2Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[1]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
                                   .toString() ??
                               '',
                           ml2Ans: mitController.answerList[1].value,
                           ml2Img: mitController.argDataList[1],
                           ml3Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[2]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
                                   .toString() ??
                               '',
                           ml3Ans: mitController.answerList[2].value,
                           ml3Img: mitController.argDataList[2],
                           ml4Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[3]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
                                   .toString() ??
                               '',
                           ml4Ans: mitController.answerList[3].value,
                           ml4Img: mitController.argDataList[3],
                           ml5Que: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[4]
-                                  .id
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id
                                   .toString() ??
                               '',
                           ml5Ans: mitController.answerList[4].value,
                           ml5Img: mitController.argDataList[4],
-                          isApproved1: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '0'
-                              ? '1'
-                              : '0',
-                          isApproved2: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '1'
-                              ? '1'
-                              : '0',
-                          isApproved3: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '2'
-                              ? '1'
-                              : '0',
-                          isApproved4: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '3'
-                              ? '1'
-                              : '0',
-                          isApproved5: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '4'
-                              ? '1'
-                              : '0',
+                          isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                          isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                          isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                          isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                          isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                           createdAt: DateTime.now().toString().split('.').first,
                           isSynced: false,
                           userId: AppSharedPreference.getRlId.toString(),
                         );
-                        // log('newOutlet --- ${newOutlet.toMap()}');
-                        isEdit
-                            ? await mitController.addOutlet(
-                                newOutlet, mitController.editChannelDataModel.value.orders?.id
-                            .toString()
-                              )
-                            : await mitController.addOutlet(newOutlet,'');
+                        await mitController.addOutlet(newOutlet);
                       }
                     }
                   },

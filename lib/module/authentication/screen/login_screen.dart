@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
@@ -35,7 +36,6 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   final GlobalKey appBarKey = GlobalKey();
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
   late CrispConfig config;
-
 
   Future<void> _validatePhoneNumber() async {
     try {
@@ -71,9 +71,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     config = CrispConfig(
       websiteID: websiteID,
       user: User(
-        // email: AppSharedPreference.getEmail,
-        // nickName: AppSharedPreference.getUserName,
-      ),
+          // email: AppSharedPreference.getEmail,
+          // nickName: AppSharedPreference.getUserName,
+          ),
     );
     // _controller = AnimationController(
     //   duration: const Duration(seconds: 3),
@@ -156,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                   child: AppText(
                     text: AppString.signInToYourAccount,
                     fontSize: 16.dp,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                     fontFamily: AppString.tcccFontFamilyName,
                     color: AppColors.blackHeading,
                   ),
@@ -529,6 +529,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                 ),
               ],
             ),
+            MediaQuery.of(context).viewInsets.bottom > 0 ? const SizedBox() : SvgPicture.asset(LineAsset.login),
           ],
         ),
       ),

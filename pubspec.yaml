@@ -120,6 +120,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/fonts/
+    - assets/lines/
     - assets/ml_model/
 #    - assets/icons/icon.png
   #   - images/a_dot_ham.jpeg
@@ -157,6 +158,11 @@ flutter:
      - family: AmbridgeDemoRegular
        fonts:
          - asset: assets/fonts/AmbridgeDemoRegular.ttf
+           weight: 400
+
+     - family: ABeeZee
+       fonts:
+         - asset: assets/fonts/abeezee/ABeeZee-Regular.ttf
            weight: 400
   #
   # For details regarding fonts from package dependencies,
