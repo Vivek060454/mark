@@ -18,7 +18,6 @@ import 'package:mark_app/model/order_history_model.dart';
 import 'package:mark_app/model/outlet_model.dart';
 import 'package:mark_app/model/team_member_model.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/module/mit/service/mit_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:path_provider/path_provider.dart';
@@ -490,7 +489,8 @@ class MitController extends GetxController {
             hasSubmittedData.value = true;
             lastSubmissionDate.value = DateTime.now(); // Local timezone
             await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
-            getOrdersHistoryService();
+            currentPage.value = 1;
+            getOrdersHistoryService(pageNo: 1);
             if (navigation != false) {
               Navigator.pop(Get.context!);
               // Navigator.pop(Get.context!);
@@ -609,29 +609,41 @@ class MitController extends GetxController {
   Rx<OrderHistoryModel> orderHistoryModel = OrderHistoryModel().obs;
   RxBool orderHistoryLoading = false.obs;
 
-  Future<void> getOrdersHistoryService({bool? loading}) async {
+  // Pagination variables
+  RxInt currentPage = 1.obs;
+  RxBool isLoadingMore = false.obs;
+
+  Future<void> getOrdersHistoryService({bool? loading, int? pageNo}) async {
     try {
-      // channelDataModel.value = ChannelDataModel();
-      // if (loading ?? false) {
-      orderHistoryLoading.value = true;
-      // }
+
+      if (pageNo == 1) {
+        orderHistoryLoading.value = true;
+      } else {
+        isLoadingMore.value = true;
+      }
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         orderHistoryLoading.value = false;
-
       } else {
-        final response = await MitService.getOrdersHistoryService();
+        final response = await MitService.getOrdersHistoryService(pageNo: pageNo);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getOrdersHistoryService json:--> $json");
           if (json['status'] == 'success') {
-            orderHistoryModel.value = OrderHistoryModel.fromJson(json);
+            final newOrderHistory = OrderHistoryModel.fromJson(json);
+            // orderHistoryModel.value = OrderHistoryModel.fromJson(json);
+            if (pageNo == 1) {
+              orderHistoryModel.value = newOrderHistory;
+            } else {
+              orderHistoryModel.value.data?.data?.addAll(newOrderHistory.data?.data ?? []);
+              orderHistoryModel.value.data?.currentPage = newOrderHistory.data?.currentPage;
+              orderHistoryModel.value.data?.nextPageUrl = newOrderHistory.data?.nextPageUrl;
+            }
             orderHistoryLoading.value = false;
-
+            // Get.forceAppUpdate();
             // TODO: LOCAL DB
             // await DatabaseHelper.instance.insertJsonData(json);
           } else {
-
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: json["message"],

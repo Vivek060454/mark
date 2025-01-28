@@ -40,9 +40,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
   final HomeController homeController = Get.find();
 
   bool isConnectedToInternet = false;
+  final ScrollController _scrollController = ScrollController();
 
   apiCall() async {
-    await mitController.getOrdersHistoryService();
+    mitController.currentPage.value = 1;
+    await mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value);
     // isConnectedToInternet = await CheckInternetConnection().internetAvailable();
     // setState(() {});
   }
@@ -50,6 +52,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
+
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await apiCall();
 
@@ -57,6 +61,23 @@ class _SummaryScreenState extends State<SummaryScreen> {
         setState(() {});
       }
     });
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
+        mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
+        !mitController.isLoadingMore.value) {
+      mitController.isLoadingMore.value = true;
+
+      mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value + 1).then((_) {
+        if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
+          mitController.currentPage.value += 1;
+        }
+        mitController.isLoadingMore.value = false;
+      }).catchError((_) {
+        mitController.isLoadingMore.value = false;
+      });
+    }
   }
 
   @override
@@ -334,56 +355,64 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   ),
                   const SizedBox(height: 8),
                   // Order Items
-                  Expanded(
-                    child: (mitController.orderHistoryModel.value.data?.data ?? []).isEmpty
-                        ? const Center(
-                            child: AppText(
-                              text: 'No Order Found',
-                              fontSize: 15,
-                              fontWeight: FontWeight.w400,
-                              fontFamily: AppString.tcccFontFamilyName,
-                            ),
-                          )
-                        : ListView.builder(
-                            shrinkWrap: true,
-                            itemCount: mitController.orderHistoryModel.value.data?.data?.length ?? 0,
-                            itemBuilder: (context, index) {
-                              var data = mitController.orderHistoryModel.value.data?.data?[index];
-                              return OrderItem(
-                                isConnectedToInternet: isConnectedToInternet,
-                                onTap: () async {
-                                  // !await CheckInternetConnection().internetAvailable()
-                                  //     ? AppSnackBar.showSnackBar(
-                                  //         message: 'Please Connect with Internet', title: 'Internet Connection')
-                                  //     : AppSnackBar.showSnackBar(
-                                  //         message: 'This feature is under development',
-                                  //         title: 'Coming soon!!',
-                                  //         backgroundColor: AppColors.secondaryColor,
-                                  //       );
-                                  Get.to(
-                                    () => TaskFormScreen(
-                                      isEdit: true,
-                                      id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ?? '',
+                  Obx(
+                    () => Expanded(
+                      child: (mitController.orderHistoryModel.value.data?.data ?? []).isEmpty
+                          ? const Center(
+                              child: AppText(
+                                text: 'No Order Found',
+                                fontSize: 15,
+                                fontWeight: FontWeight.w400,
+                                fontFamily: AppString.tcccFontFamilyName,
+                              ),
+                            )
+                          : ListView.builder(
+                              controller: _scrollController,
+                              // Attach the scroll controller
+                              shrinkWrap: true,
+                              itemCount: (mitController.orderHistoryModel.value.data?.data?.length ?? 0) +
+                                  (mitController.isLoadingMore.value ? 1 : 0),
+                              itemBuilder: (context, index) {
+                                if (index == mitController.orderHistoryModel.value.data?.data?.length) {
+                                  return Padding(
+                                    padding: EdgeInsets.only(bottom: 200.dp),
+                                    child: Center(
+                                      child: loadingWidget(),
                                     ),
                                   );
-                                },
-                                title: data?.outletName ?? '',
-                                channel: data?.channelName ?? '',
-                                ouName: data?.ouName ?? '',
-                                status: 'Complete',
-                                bgColor: getRandomColorForIndex(index, [
-                                  AppColors.orderCardColorF1,
-                                  AppColors.orderCardColorF2,
-                                ]),
-                                statusColor: getRandomColorForIndex(index, [
-                                  AppColors.orangeColorLight,
-                                  AppColors.greenDarkColor,
-                                ]),
-                              );
-                            },
-                            padding: const EdgeInsets.all(16),
-                          ),
+                                }
+
+                                // Regular list items
+                                var data = mitController.orderHistoryModel.value.data?.data?[index];
+                                return OrderItem(
+                                  isConnectedToInternet: isConnectedToInternet,
+                                  onTap: () async {
+                                    Get.to(
+                                      () => TaskFormScreen(
+                                        isEdit: true,
+                                        id: data?.id.toString() ?? '',
+                                      ),
+                                    );
+                                  },
+                                  title: data?.outletName ?? '',
+                                  channel: data?.channelName ?? '',
+                                  ouName: data?.ouName ?? '',
+                                  status: 'Complete',
+                                  bgColor: getRandomColorForIndex(index, [
+                                    AppColors.orderCardColorF1,
+                                    AppColors.orderCardColorF2,
+                                  ]),
+                                  statusColor: getRandomColorForIndex(index, [
+                                    AppColors.orangeColorLight,
+                                    AppColors.greenDarkColor,
+                                  ]),
+                                );
+                              },
+                              padding: const EdgeInsets.all(16),
+                            ),
+                    ),
                   ),
+
                   const SizedBox(height: 80),
                 ],
               ),
@@ -572,206 +601,6 @@ class OrderItem extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-RxInt selectedTab = 2.obs;
-
-class BottomNavigationScreenN extends StatefulWidget {
-  final int initialTabIndex;
-  final bool showAlternateScreen;
-
-  const BottomNavigationScreenN({super.key, this.initialTabIndex = 2, this.showAlternateScreen = false});
-
-  @override
-  State<BottomNavigationScreenN> createState() => _BottomNavigationScreenNState();
-}
-
-class _BottomNavigationScreenNState extends State<BottomNavigationScreenN> {
-  final BottomNavController bottomNavController = Get.find();
-  final CameraControllerX _cameraControllerX = Get.find();
-  final MitController mitController = Get.find();
-
-  // bool showAlernatescreen = false;
-  bool checkTodayFormSubmitted = false;
-
-  @override
-  void initState() {
-    super.initState();
-    bottomNavController.pageController = PageController(initialPage: 1);
-    // mitController.getRole();
-
-    // showAlernatescreen = mitController.roleId.value;
-    checkTodayFormSubmitted = mitController.hasSubmittedData.value;
-    // log('show alternate screen getRole  ${showAlernatescreen}');
-    // log('getRole ${showAlernatescreen}');
-  }
-
-  Color _getColorForTab(int index) {
-    switch (index) {
-      case 0:
-        return AppColors.primaryColor1;
-      case 1:
-        return AppColors.secondaryColor;
-      case 2:
-        return AppColors.markColor;
-      case 3:
-        return AppColors.executionColor;
-      case 4:
-        return AppColors.connectColor;
-      default:
-        return AppColors.white;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
-    return Obx(
-      () => PageView(
-        controller: bottomNavController.pageController,
-        scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0 ? const ClampingScrollPhysics() : const NeverScrollableScrollPhysics(),
-        children: [
-          PopScope(
-            canPop: false,
-            onPopInvokedWithResult: (didPop, result) {
-              if (!didPop) {
-                bottomNavController.pageController.animateToPage(
-                  1,
-                  duration: const Duration(milliseconds: 400),
-                  curve: Curves.easeInOut,
-                );
-              }
-            },
-            child: const FaceDetectCameraScreen(),
-            // child: const FaceDetectCameraScreen(
-            //   fromMitForm: false,
-            // ),
-          ),
-          PopScope(
-            canPop: false,
-            onPopInvokedWithResult: (didPop, result) {
-              if (!didPop) {
-                if (selectedTab.value != 0) {
-                  selectedTab.value = 0;
-                } else {
-                  SystemNavigator.pop();
-                }
-              }
-            },
-            child: Scaffold(
-              resizeToAvoidBottomInset: false,
-              backgroundColor: AppColors.white,
-              body: Stack(
-                alignment: Alignment.bottomCenter,
-                children: [
-                  selectedTab.value == 0
-                      ? const HomeScreen()
-                      : selectedTab.value == 1
-                          ? const MitDashboardScreen()
-                          : selectedTab.value == 2
-                              ? const SummaryScreen()
-
-                              ///TODO remove hardcoded logic
-                              // showAlernatescreen
-                              //     ? const SummaryScreen()
-                              //     : checkTodayFormSubmitted
-                              //         ? const SummaryScreen()
-                              //         : const MitFirstScreen()
-                              : selectedTab.value == 3
-                                  ? const ExecutionsScreen()
-                                  : const ConnectHubScreen(),
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Container(
-                        height: 70.dp,
-                        padding: EdgeInsets.symmetric(horizontal: 10.dp),
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          // borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: List.generate(
-                            bottomNavController.bottomTabName.length,
-                            (index) {
-                              return Expanded(
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      height: 3.dp,
-                                      decoration: BoxDecoration(
-                                          color: index == selectedTab.value ? _getColorForTab(index) : AppColors.white,
-                                          borderRadius: const BorderRadius.only(
-                                              bottomRight: Radius.circular(8), bottomLeft: Radius.circular(8))),
-                                    ),
-                                    Container(
-                                      height: 60.dp,
-                                      // width: 60.dp,
-                                      margin: EdgeInsets.only(
-                                        right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
-                                      ),
-
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        // border: Border(
-                                        //     top: BorderSide(
-                                        //       color: index == selectedTab.value
-                                        //           ? Colors.blue
-                                        //           : AppColors.white,
-                                        //       width: 2.0,
-                                        //     ),
-                                        //     bottom: BorderSide.none,
-                                        //     left: BorderSide.none,
-                                        //     right: BorderSide.none),
-                                        // color: index == selectedTab.value ? AppColors.primaryColor : AppColors.white,
-                                      ),
-                                      child: MyRippleEffectWidget(
-                                        borderRadius: 10,
-                                        splashColor: AppColors.hintTextColor.withOpacity(0.2),
-                                        onTap: () {
-                                          selectedTab.value = index;
-                                        },
-                                        child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.end,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          children: [
-                                            IconWidget(
-                                              image: bottomNavController.bottomImage[index],
-                                              // height: 11.dp,
-                                            ),
-                                            SizedBox(height: 5.dp),
-                                            AppText(
-                                              text: bottomNavController.bottomTabName[index],
-                                              fontSize: selectedTab.value == index ? 12.dp : 10.dp,
-                                              maxLines: 1,
-                                              decoration: TextDecoration.none,
-                                              overflow: TextOverflow.ellipsis,
-                                              color: AppColors.bottomTextColor,
-                                            ),
-                                            const SizedBox(height: 3),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
