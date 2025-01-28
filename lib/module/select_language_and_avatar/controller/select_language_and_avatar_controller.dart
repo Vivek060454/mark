@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/save_offline_image.dart';
@@ -25,6 +26,7 @@ class SelectLanguageAndAvatarController extends GetxController {
   RxString selectLanguage = ''.obs;
   RxString selectLanguageCode = ''.obs;
   RxList<IdNamePair> languageList = <IdNamePair>[].obs;
+  RxString updatedProfile = ''.obs;
 
   Future<void> getLanguageApi() async {
     try {
@@ -147,7 +149,7 @@ class SelectLanguageAndAvatarController extends GetxController {
 
   /// select avatar
   Rx<SelectAvatarModel> avatarModel = SelectAvatarModel().obs;
-  Rx<UpdatedProfileModel> profileModel = UpdatedProfileModel().obs;
+  Rx<UpdatedProfileModel> updateProfileModel = UpdatedProfileModel().obs;
   RxInt selectedAvatarIndex = 0.obs;
 
   Future<void> selectAvatarApi() async {
@@ -318,7 +320,9 @@ class SelectLanguageAndAvatarController extends GetxController {
             );
 
             await AppSharedPreference.setOnlineProfileImage(
-                profileModel.value.profileImage ?? '');
+                updateProfileModel.value.profileImage ?? '');
+            updatedProfile.value =
+                AppSharedPreference.getOnlineProfileImage ?? '';
             try {
               String profileImagePath = await saveImageLocally(
                   avatarModel.value.data?[selectedAvatarIndex.value].image ??

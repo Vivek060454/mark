@@ -6,6 +6,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -36,6 +37,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
   final SelectLanguageAndAvatarController selectLanguageAndAvatarController =
       Get.put(SelectLanguageAndAvatarController());
+  final MitController mitController = Get.put(MitController());
 
   final GlobalKey appBarKey = GlobalKey();
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
@@ -81,8 +83,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       setState(() {
         _pickedImage = File(image.path);
       });
-      selectLanguageAndAvatarController.setUserProfileController(
-          image: _pickedImage);
+      File? compressed1File = await mitController.testCompressAndGetFile(
+          File(_pickedImage!.path),
+          '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${_pickedImage?.path.split('.').last}');
+
+     await selectLanguageAndAvatarController.setUserProfileController(
+          image: compressed1File);
     }
   }
 
