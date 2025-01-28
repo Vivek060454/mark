@@ -25,6 +25,7 @@ import '../../home/controller/home_controller.dart';
 import '../../home/widget/comment_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
 import '../../home/widget/post_like_widget.dart';
+import '../../home/widget/rotated_dotted_circular_image.dart';
 
 class ExecutionsScreen extends StatefulWidget {
   const ExecutionsScreen({super.key});
@@ -464,27 +465,32 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           right: 8,
                                           top: 4,
                                           bottom: 4),
-                                      child: Container(
-                                        padding: const EdgeInsets
-                                            .all(8),
-                                        decoration: BoxDecoration(
+                                      child:
+                                   Obx(()=>   AnimatedDays(name:  item.name ?? ' ', fontSize:executionsController
+                                       .selectedHashtagIndexOu.value ==index?13.dp: 11.dp,))
 
-                                         shape: BoxShape.circle,
-                                          border: Border.all(
-                                              color: AppColors
-                                                  .outlineColor),
-                                        ),
-                                        child: Center(
-                                          child: AppText(
-                                            text:
-                                            item.name ?? ' ',
-                                            fontSize: 11.dp,
-                                            fontWeight:
-                                            FontWeight.w600,
-                                            color:AppColors.black,
-                                          ),
-                                        ),
-                                      ),
+
+                                      // Container(
+                                      //   padding: const EdgeInsets
+                                      //       .all(8),
+                                      //   decoration: BoxDecoration(
+                                      //
+                                      //    shape: BoxShape.circle,
+                                      //     border: Border.all(
+                                      //         color: AppColors
+                                      //             .outlineColor),
+                                      //   ),
+                                      //   child: Center(
+                                      //     child: AppText(
+                                      //       text:
+                                      //       item.name ?? ' ',
+                                      //       fontSize: 11.dp,
+                                      //       fontWeight:
+                                      //       FontWeight.w600,
+                                      //       color:AppColors.black,
+                                      //     ),
+                                      //   ),
+                                      // ),
                                     ):
                                     Padding(
                                       padding: const EdgeInsets.only(
@@ -751,6 +757,75 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         postId: postId,
       ),
       isScrollControlled: true,
+    );
+  }
+}
+class AnimatedDays extends StatefulWidget {
+  final String name;
+  final double fontSize;
+  const AnimatedDays({super.key, required this.name, required this.fontSize});
+
+  @override
+  State<AnimatedDays> createState() => _AnimatedDaysState();
+}
+
+class _AnimatedDaysState extends State<AnimatedDays>   with SingleTickerProviderStateMixin{
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 3),
+      vsync: this,
+    )
+      ..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Center(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            return CustomPaint(
+              painter: LineBorderPainter(
+                rotationAngle: _controller.value * 2 * 3.14159,
+              ),
+              child: child,
+            );
+          },
+          child: Container(
+            padding: const EdgeInsets
+                .all(8),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+
+              border: Border.all(
+                  color: AppColors
+                      .outlineColor),
+            ),
+            child: Center(
+              child: AppText(
+                  text:
+                  widget.name,
+                  fontSize:widget.fontSize,
+                  fontWeight:
+                  FontWeight.w700,
+                  color: AppColors.primaryColor1
+              ),
+            ),
+          )
+        )
+      ),
     );
   }
 }
