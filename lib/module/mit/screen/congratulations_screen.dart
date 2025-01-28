@@ -107,15 +107,16 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                       children: [
                         SizedBox(height: MediaQuery.sizeOf(context).height / 4),
                         GradientText(
-                          'Congratulations',
+                          gradientWidthFactor: 0.8,
+                          'Perfect',
                           gradient: LinearGradient(
                             colors: AppColors.textGlobalGradient,
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,
                           ),
                           // gradientWidthFactor: 0.9,
-                          style: const TextStyle(
-                            fontSize: 36,
+                          style: TextStyle(
+                            fontSize: 30.dp,
                             fontWeight: FontWeight.w400,
                             fontFamily: AppString.ambridgeRegular,
                           ),

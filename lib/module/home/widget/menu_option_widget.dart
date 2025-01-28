@@ -4,6 +4,7 @@ import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/home/widget/rotated_dotted_circular_image.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
@@ -48,7 +49,8 @@ class _MenuOptionState extends State<MenuOption> {
 
   /// Show overlay menu
   void _showOverlay() {
-    final RenderBox renderBox = _menuKey.currentContext!.findRenderObject() as RenderBox;
+    final RenderBox renderBox =
+        _menuKey.currentContext!.findRenderObject() as RenderBox;
     final Offset position = renderBox.localToGlobal(Offset.zero);
 
     _overlayEntry = OverlayEntry(
@@ -61,28 +63,39 @@ class _MenuOptionState extends State<MenuOption> {
 //     child: IconWidget(image: IconsAsset.quaterCircle)),
 //
             Positioned(
-                top:  position.dy+10 ,
+                top: position.dy + 10,
                 right: 90,
                 child: MyRippleEffectWidget(
-                    onTap: ()async{
+                    onTap: () async {
                       await FlutterCrispChat.openCrispChat(config: config);
                       _removeOverlay();
                     },
-                    child: IconWidget(image: IconsAsset.chat,height: 32.dp,width: 32.dp,))),
+                    child: IconWidget(
+                      image: IconsAsset.chat,
+                      height: 32.dp,
+                      width: 32.dp,
+                    ))),
             Positioned(
-                top:  position.dy + 60,
+                top: position.dy + 60,
                 right: 65,
-                child: IconWidget(image: IconsAsset.notification,height: 32.dp,width: 32.dp,)),
+                child: IconWidget(
+                  image: IconsAsset.notification,
+                  height: 32.dp,
+                  width: 32.dp,
+                )),
             Positioned(
-                top:  position.dy + 90,
+                top: position.dy + 90,
                 right: 15,
                 child: MyRippleEffectWidget(
-                    onTap: (){
+                    onTap: () {
                       Get.toNamed(Routes.profile);
                       _removeOverlay();
                     },
-                    child: IconWidget(image: IconsAsset.profile,height: 32.dp,width: 32.dp,)))
-
+                    child: IconWidget(
+                      image: IconsAsset.profile,
+                      height: 32.dp,
+                      width: 32.dp,
+                    )))
           ],
         );
       },
@@ -108,26 +121,7 @@ class _MenuOptionState extends State<MenuOption> {
     return GestureDetector(
       key: _menuKey,
       onTap: _toggleMenu,
-      child: Padding(
-        padding: const EdgeInsets.only(right: 8),
-        child: Center(
-          child: ClipOval(
-            child: Image.file(
-              File(AppSharedPreference.getOfflineProfileImage ?? ''),
-              height: 32,
-              width: 32,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return roundNetworkCacheImgWidget(
-                  imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                  height: 32,
-                  width: 32,
-                );
-              },
-            ),
-          ),
-        ),
-      ),
+      child: const ProfilePictureWidget(),
     );
   }
 }

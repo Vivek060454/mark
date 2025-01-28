@@ -279,7 +279,8 @@ class MitService {
 
   static Future<http.Response> uploadImageAsPost({
     File? image,
-  }) async {
+  })
+  async {
     try {
       final headers = {
         'Accept': 'application/json',
