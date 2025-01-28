@@ -48,7 +48,9 @@ class AppConfig {
   static const String getDeletePost = "api/deletepost";
   static const String getReportPost = "api/reportpost";
 
-
+  static const String getDataByCountryUrl = "api/getDataByCountry";
+  static const String getDataByThirdLevelUrl = "api/getDataByThirdLevel";
+  static const String getDataByUnitUrl = "api/getDataByUnit";
 }
 
 /// role information

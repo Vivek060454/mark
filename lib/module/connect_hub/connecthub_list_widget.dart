@@ -84,16 +84,19 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                 scrollController: false,
                 itemBuilder: (context, connectHub, index) {
                   return      Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2,vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8),
                     child: Stack(
                       children: [
                         squareNetworkCacheImgWidget(
                             imageUrl: connectHub.file ?? '',
                             height: 110.dp,
                             fit: BoxFit.cover,
-                            width: MediaQuery.of(context).size.width *0.4,
+                            width: MediaQuery.of(context).size.width *0.36,
                             radius: 8),
-                        AppText(text: connectHub.headline??'')
+                        Positioned(
+                            bottom: 5,
+                            left: 5,
+                            child: AppText(text: connectHub.headline??'',color: AppColors.white,))
                       ],
                     ),
                   );

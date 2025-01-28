@@ -28,6 +28,52 @@ class MitBoardService {
       rethrow;
     }
   }
+  static Future<http.Response> getCountryService(int?id) async {
+    try {
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+      final response = await _networkAPICall.get(
+          '${AppConfig.getDataByCountryUrl}?ou_id=$id',
+          header: headers);
+      log('response ${response.body}');
+      return response;
+    } catch (e, st) {
+      log("getCountryService error :- $e $st");
+      rethrow;
+    }
+  }
+    static Future<http.Response> getThirdLevelService(int?id) async {
+      try {
+        final headers = {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+        };
+        final response = await _networkAPICall.get('${AppConfig.getDataByThirdLevelUrl}?ou_id=$id',
+            header: headers);
+        log('response ${response.body}');
+        return response;
+      } catch (e, st) {
+        log("getThirdLevelService error :- $e $st");
+        rethrow;
+      }
+  }
+  static Future<http.Response> getFourthLevelService(int?id) async {
+    try {
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+      final response = await _networkAPICall.get('${AppConfig.getDataByUnitUrl}?ou_id=$id',
+          header: headers);
+      log('response ${response.body}');
+      return response;
+    } catch (e, st) {
+      log("getFourthLevelService error :- $e $st");
+      rethrow;
+    }
+  }
 
 
 }
