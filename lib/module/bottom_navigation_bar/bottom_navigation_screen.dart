@@ -30,15 +30,13 @@ import '../home/controller/home_controller.dart';
 import '../mit/screen/mit_form_screen.dart';
 import '../mit_dashboard/controller/mit_dashboard_controller.dart';
 
-
 RxInt selectedTab = 0.obs;
 
 class BottomNavigationScreen extends StatefulWidget {
   final int initialTabIndex;
   final bool showAlternateScreen;
 
-  const BottomNavigationScreen(
-      {super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
+  const BottomNavigationScreen({super.key, this.initialTabIndex = 0, this.showAlternateScreen = false});
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
@@ -51,14 +49,12 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final HomeController homeController = Get.put(HomeController());
   final ScrollingAnimationController scrollingAnimationController = Get.put(ScrollingAnimationController());
 
-
-  final ExecutionsController _executionsController =
-      Get.put(ExecutionsController());
-  final ExecutionsController executionsController =
-      Get.put(ExecutionsController());
+  final ExecutionsController _executionsController = Get.put(ExecutionsController());
+  final ExecutionsController executionsController = Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
   final MitController mitController = Get.find();
-final NetworkController networkController=Get.put(NetworkController());
+  final NetworkController networkController = Get.put(NetworkController());
+
   @override
   void initState() {
     super.initState();
@@ -94,15 +90,15 @@ final NetworkController networkController=Get.put(NetworkController());
   Widget build(BuildContext context) {
     log('getRole id:: ${mitController.roleId.value} ${AppSharedPreference.getRoleId}');
 
-    bottomNavController.isKeyboardOpen.value =
-        MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value = MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
       () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
-        physics: selectedTab.value == 0?
-          AppSharedPreference.getRoleId == 2?const NeverScrollableScrollPhysics():
-             const ClampingScrollPhysics()
+        physics: selectedTab.value == 0
+            ? AppSharedPreference.getRoleId == 2
+                ? const NeverScrollableScrollPhysics()
+                : const ClampingScrollPhysics()
             : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
@@ -133,31 +129,29 @@ final NetworkController networkController=Get.put(NetworkController());
               }
             },
             child: Scaffold(
-              resizeToAvoidBottomInset: false,
-              backgroundColor: AppColors.white,
-              body: Obx(()=>
-
-                  Stack(
+                resizeToAvoidBottomInset: false,
+                backgroundColor: AppColors.white,
+                body: Obx(
+                  () => Stack(
                     alignment: Alignment.bottomCenter,
                     children: [
                       selectedTab.value == 0
                           ? const HomeScreen()
                           : selectedTab.value == 1
-                          ? const MitDashboardScreen()
-                          : selectedTab.value == 2
-                      // && mitController.roleId.value
-                      //         ? SummaryScreen()
-                      //         : selectedTab.value == 2
-                          ? mitController.roleId.value
-                          ? const SummaryScreen()
-                          : const MitFirstScreen()
-                          : selectedTab.value == 3
-                          ? const ExecutionsScreen()
-                          : const ConnectHubScreen(),
+                              // && mitController.roleId.value
+                              //         ? SummaryScreen()
+                              //         : selectedTab.value == 2
+                              ? mitController.roleId.value
+                                  ? const SummaryScreen()
+                                  : const MitFirstScreen()
+                              : selectedTab.value == 2
+                                  ? const MitDashboardScreen()
+                                  : selectedTab.value == 3
+                                      ? const ExecutionsScreen()
+                                      : const ConnectHubScreen(),
                       Stack(
                         alignment: Alignment.center,
                         children: [
-
                           Container(
                             margin: EdgeInsets.only(bottom: 5),
                             height: 70.dp,
@@ -170,30 +164,23 @@ final NetworkController networkController=Get.put(NetworkController());
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: List.generate(
                                 bottomNavController.bottomTabName.length,
-                                    (index) {
+                                (index) {
                                   return Expanded(
                                     child: Column(
                                       children: [
                                         Container(
                                           height: 3.dp,
                                           decoration: BoxDecoration(
-                                              color: index == selectedTab.value
-                                                  ? _getColorForTab(index)
-                                                  : AppColors.white,
+                                              color:
+                                                  index == selectedTab.value ? _getColorForTab(index) : AppColors.white,
                                               borderRadius: const BorderRadius.only(
-                                                  bottomRight: Radius.circular(8),
-                                                  bottomLeft: Radius.circular(8))),
+                                                  bottomRight: Radius.circular(8), bottomLeft: Radius.circular(8))),
                                         ),
                                         Container(
                                           height: 60.dp,
                                           // width: 60.dp,
                                           margin: EdgeInsets.only(
-                                            right: index ==
-                                                bottomNavController
-                                                    .bottomTabName.length -
-                                                    1
-                                                ? 0
-                                                : 8.dp,
+                                            right: index == bottomNavController.bottomTabName.length - 1 ? 0 : 8.dp,
                                           ),
 
                                           decoration: BoxDecoration(
@@ -212,30 +199,22 @@ final NetworkController networkController=Get.put(NetworkController());
                                           ),
                                           child: MyRippleEffectWidget(
                                             borderRadius: 10,
-                                            splashColor: AppColors.hintTextColor
-                                                .withOpacity(0.2),
+                                            splashColor: AppColors.hintTextColor.withOpacity(0.2),
                                             onTap: () {
                                               selectedTab.value = index;
                                             },
                                             child: Column(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                              mainAxisAlignment: MainAxisAlignment.end,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
                                               children: [
                                                 IconWidget(
-                                                  image: bottomNavController
-                                                      .bottomImage[index],
+                                                  image: bottomNavController.bottomImage[index],
                                                   // height: 11.dp,
                                                 ),
                                                 SizedBox(height: 5.dp),
                                                 AppText(
-                                                  text: bottomNavController
-                                                      .bottomTabName[index],
-                                                  fontSize:
-                                                  selectedTab.value == index
-                                                      ? 12.dp
-                                                      : 10.dp,
+                                                  text: bottomNavController.bottomTabName[index],
+                                                  fontSize: selectedTab.value == index ? 12.dp : 10.dp,
                                                   maxLines: 1,
                                                   decoration: TextDecoration.none,
                                                   overflow: TextOverflow.ellipsis,
@@ -292,13 +271,11 @@ final NetworkController networkController=Get.put(NetworkController());
                               }
                             }),
                           )
-
                         ],
                       ),
                     ],
                   ),
-              )
-            ),
+                )),
           ),
         ],
       ),
