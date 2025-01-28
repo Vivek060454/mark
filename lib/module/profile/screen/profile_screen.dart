@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:crisp_chat/crisp_chat.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -68,7 +69,73 @@ class _ProfileScreenState extends State<ProfileScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       builder: (context) {
-        return CreatePostBottomSheet();
+        return const CreatePostBottomSheet();
+      },
+    );
+  }
+
+  void showLogoutBottomSheet(BuildContext context, VoidCallback onConfirm) {
+    showModalBottomSheet(
+      backgroundColor: AppColors.outlineColor,
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Align(
+                  alignment: Alignment.centerRight,
+                  child: GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Image.asset('assets/icons/cancel.png'))),
+              const SizedBox(height: 20),
+              AppText(
+                text: "Are you sure you want to\nlog out?",
+                fontSize: 18.dp,
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 40),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(context); // Close the bottom sheet
+                      onConfirm();
+                    },
+                    child: AppText(
+                      text: "Confirm Logout",
+                      fontSize: 16.dp,
+                      color: AppColors.red,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(
+                    height: MediaQuery.sizeOf(context).height * 0.056,
+                    width: MediaQuery.sizeOf(context).width / 2.7,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.red,
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                      child: AppText(
+                        text: "Cancel",
+                        fontSize: 16.dp,
+                        color: AppColors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
       },
     );
   }
@@ -87,7 +154,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           File(_pickedImage!.path),
           '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${_pickedImage?.path.split('.').last}');
 
-     await selectLanguageAndAvatarController.setUserProfileController(
+      await selectLanguageAndAvatarController.setUserProfileController(
           image: compressed1File);
     }
   }
@@ -149,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             leading: AppSharedPreference.getRoleId == 2
-                ? SizedBox()
+                ? const SizedBox()
                 : MyRippleEffectWidget(
                     onTap: () {
                       if (AppSharedPreference.getRoleId == 2) {
@@ -165,7 +232,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       // _showCreatePostBottomSheet(context);
                     },
                     child: IconWidget(
-                      padding: EdgeInsets.all(4),
+                      padding: const EdgeInsets.all(4),
                       image: IconsAsset.editCircle,
                       height: 24.dp,
                       width: 24.dp,
@@ -366,12 +433,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         menuOption(
                           onTap: profileController.isLogOutLoading.value
                               ? () {}
-                              : () async {
-                                  await profileController.logOutApi();
+                              : () {
+                                  showLogoutBottomSheet(context, () async {
+                                    await profileController.logOutApi();
+                                  });
                                 },
                           title: AppString.logout,
                           imagePath: IconsAsset.logout,
                         ),
+
                         SizedBox(height: 30.dp),
                       ],
                     ),
