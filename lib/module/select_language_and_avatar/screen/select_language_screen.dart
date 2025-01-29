@@ -80,7 +80,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                     () => _languageController.isLoading.value
                         ? loadingWidget()
                         : searchDropDown(
-                            hintText: 'Select Language',
+                            hintText: 'Select language',
                             dropDownList: _languageController.languageList,
                             selectedValue: _languageController.selectLanguage,
                             onChanged: (IdNamePair? val) async {

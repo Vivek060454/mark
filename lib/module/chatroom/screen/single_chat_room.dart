@@ -18,7 +18,8 @@ class SingleChatRoomScreen extends StatefulWidget {
 }
 
 class _SingleChatRoomScreenState extends State<SingleChatRoomScreen> {
-  bool isMe=false;
+  bool isMe = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,13 +31,14 @@ class _SingleChatRoomScreenState extends State<SingleChatRoomScreen> {
           child: AppBar(
             backgroundColor: AppColors.white,
             elevation: 0,
-            leading: Align(
-                alignment: Alignment.topLeft,
-                child: IconWidget(
-                  image: IconsAsset.back,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
-                )),
+            leading: const Align(
+              alignment: Alignment.topLeft,
+              child: IconWidget(
+                image: IconsAsset.back,
+                padding:
+                    EdgeInsets.symmetric(vertical: 11, horizontal: 8),
+              ),
+            ),
             title: Align(
               alignment: Alignment.topLeft,
               child: Row(
@@ -79,60 +81,62 @@ class _SingleChatRoomScreenState extends State<SingleChatRoomScreen> {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
-
             Expanded(
-              child: CustomListView(listOfData: ['1','2'],
-                reverse:true,itemBuilder: (context,chat ,  index) {
-
-                return Align(
-                  alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
-                  child: Container(
-                    margin: EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-                    padding: EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: isMe ? AppColors.primaryColor1: AppColors.white,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        topRight: Radius.circular(12),
-                        bottomLeft: isMe ? Radius.circular(12) : Radius.zero,
-                        bottomRight: isMe ? Radius.zero : Radius.circular(12),
+              child: CustomListView(
+                listOfData: ['1', '2'],
+                reverse: true,
+                itemBuilder: (context, chat, index) {
+                  return Align(
+                    alignment:
+                        isMe ? Alignment.centerRight : Alignment.centerLeft,
+                    child: Container(
+                      margin: EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+                      padding: EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: isMe ? AppColors.primaryColor1 : AppColors.white,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(12),
+                          topRight: Radius.circular(12),
+                          bottomLeft: isMe ? Radius.circular(12) : Radius.zero,
+                          bottomRight: isMe ? Radius.zero : Radius.circular(12),
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          AppText(
+                            text: 'Great! ',
+                            color: isMe ? AppColors.white : Colors.black87,
+                            fontSize: 13.dp,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          AppText(
+                            text: '10:12',
+                            color: isMe ? AppColors.white : Colors.black87,
+                            fontSize: 13.dp,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ],
                       ),
                     ),
-                    child: Column(
-                      children: [
-                        AppText(text:
-                          'Great! ',
-                         color: isMe ? AppColors.white : Colors.black87,
-                          fontSize: 13.dp,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        AppText(text:
-                        '10:12',
-                          color: isMe ? AppColors.white : Colors.black87,
-                          fontSize: 13.dp,
-                          fontWeight: FontWeight.w400,
-                        ),
-
-                      ],
-                    ),
-                  ),
-                );
-              },),
+                  );
+                },
+              ),
             ),
-
             Container(
               // height: MediaQuery.of(context).size.height * 0.09,
               child: Column(
                 children: [
-                  Divider(color: AppColors.outlineColor,height: 20.dp,),
-
+                  Divider(
+                    color: AppColors.outlineColor,
+                    height: 20.dp,
+                  ),
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
                     child: Table(
                       columnWidths: const {
-                        0:FlexColumnWidth(1.5),
-                        1:FlexColumnWidth(7),
-                        2:FlexColumnWidth(1.5)
+                        0: FlexColumnWidth(1.5),
+                        1: FlexColumnWidth(7),
+                        2: FlexColumnWidth(1.5)
                       },
                       children: [
                         TableRow(children: [
@@ -158,7 +162,8 @@ class _SingleChatRoomScreenState extends State<SingleChatRoomScreen> {
                                     fontWeight: FontWeight.w400,
                                     fontFamily: AppString.fontFamilyName,
                                   ),
-                                  contentPadding: const EdgeInsets.only(top: 2,left: 8),
+                                  contentPadding:
+                                      const EdgeInsets.only(top: 2, left: 8),
 
                                   border: InputBorder.none,
                                   enabledBorder: OutlineInputBorder(
@@ -174,7 +179,6 @@ class _SingleChatRoomScreenState extends State<SingleChatRoomScreen> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 6),
                             child: IconWidget(
-
                               padding: const EdgeInsets.all(8),
                               borderRadius: 90,
                               image: IconsAsset.share1,

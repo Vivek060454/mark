@@ -63,7 +63,7 @@ class AppString {
 
   /// select language and avatar
   static const next = 'Next';
-  static const selectYourFavoriteAvatar = 'Select your favorite avatar';
+  static const selectYourFavoriteAvatar = 'Select your favorite profile icons';
   static const randomize = 'Randomize';
   static const upload = 'Upload';
   static const saveAndContinue = 'Save and continue';
