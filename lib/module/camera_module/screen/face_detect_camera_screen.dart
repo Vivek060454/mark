@@ -5,11 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
 import 'package:mark_app/module/camera_module/screen/open_camera_image_screen.dart';
-import 'package:mark_app/module/camera_module/widgets/box_widget.dart';
-import 'package:mark_app/module/camera_module/widgets/camera_view_singleton.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
-import 'package:pytorch_lite/pytorch_lite.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 class FaceDetectCameraScreen extends StatefulWidget {

@@ -125,6 +125,8 @@ class _HomeScreenState extends State<HomeScreen>
                               );
                               return;
                             }
+                            homeController.caption.clear();
+                            homeController.mediaFiles.clear();
                             showDialog(
                                 context: context,
                                 builder: (BuildContext context) {
@@ -375,6 +377,9 @@ class _HomeScreenState extends State<HomeScreen>
                                             );
                                             return;
                                           }
+                                          homeController.caption.clear();
+                                          homeController.mediaFiles.clear();
+
                                           showDialog(
                                               context: context,
                                               builder: (BuildContext context) {

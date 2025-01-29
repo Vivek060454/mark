@@ -15,7 +15,6 @@ import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.d
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_form_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
@@ -27,7 +26,6 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../helper/internet_helper_realtime_controller.dart';
 import '../home/controller/animation_controller.dart';
 import '../home/controller/home_controller.dart';
-import '../mit/screen/mit_form_screen.dart';
 import '../mit_dashboard/controller/mit_dashboard_controller.dart';
 
 RxInt selectedTab = 0.obs;

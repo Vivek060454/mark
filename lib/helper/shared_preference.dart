@@ -142,6 +142,12 @@ class AppSharedPreference {
 
   static String? get getOuColorCode => _getStorage.read(_ouColorCode);
 
+
+  /// clear one data
+  static void clearRlIdKey() {
+    _getStorage.remove(_rlId);
+  }
+
   /// Clear all data
   static void clear() => _getStorage.erase();
 

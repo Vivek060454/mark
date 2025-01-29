@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:flutter/material.dart';
@@ -1128,33 +1129,48 @@ class HomeController extends GetxController {
       final MediaSource? selectedSource = await _showMediaSourceDialog();
       if (selectedSource == null) return; // User canceled
 
-      List<XFile>? pickedFiles;
-      XFile? pickedFile;
+      List<File>? pickedFiles;
+      FilePickerResult? result;
 
       // Pick images or video based on selection
       if (selectedSource == MediaSource.Image) {
-        pickedFiles = await _picker.pickMultiImage();
+        result = await FilePicker.platform.pickFiles(
+          type: FileType.image,
+          allowMultiple: true,
+        );
+        if (result != null || result!.files.isNotEmpty) {
+          pickedFiles = result.paths.map((path) => File(path!)).toList();
+        }
+
       } else if (selectedSource == MediaSource.Video) {
-        pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
+        // pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
+        result = await FilePicker.platform.pickFiles(
+          type: FileType.video,
+          allowMultiple: true,
+        );
+
+        if (result != null || result!.files.isNotEmpty) {
+          pickedFiles = result.paths.map((path) => File(path!)).toList();
+        }
       }
 
       // Validate & Add Images
       if (pickedFiles != null && pickedFiles.isNotEmpty) {
-        for (XFile file in pickedFiles) {
-          final bool isValid = await _validateMediaFile(file);
+        for (File file in pickedFiles) {
+          final bool isValid = await _validateMediaFile(XFile(file.path));
           if (isValid) {
-            mediaFiles.add(file); // Add only valid images
+            mediaFiles.add(XFile(file.path)); // Add only valid images
           }
         }
       }
 
       // Validate & Add Video
-      if (pickedFile != null) {
-        final bool isValid = await _validateMediaFile(pickedFile);
-        if (isValid) {
-          mediaFiles.add(pickedFile);
-        }
-      }
+      // if (pickedFile != null) {
+      //   final bool isValid = await _validateMediaFile(pickedFile);
+      //   if (isValid) {
+      //     mediaFiles.add(pickedFile);
+      //   }
+      // }
 
       update(); // Update UI
     } catch (e) {

@@ -3,6 +3,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
+import 'package:mark_app/module/mit/widget/exit_team_bottom_sheet.dart';
 import 'package:mark_app/module/mit/widget/large_qr_code.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/random_color.dart';
@@ -134,7 +135,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           eyeShape: QrEyeShape.square,
                           color: AppColors.primaryColor1,
                         ),
-                        data: (AppSharedPreference.getUserId ?? 0).toString(),
+                        data: AppSharedPreference.getRlId ?? '',
                         version: QrVersions.auto,
                         size: 44,
                       ),
@@ -314,21 +315,31 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           fontWeight: FontWeight.w600,
                         ),
                         if(AppSharedPreference.getRoleId != 2)
-                        Row(
-                          children: [
-                            AppText(
-                              text: 'Exit Team',
-                              // color: AppColors.white,
-                              fontSize: 12.dp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.red,
-                            ),
-                            const SizedBox(width: 8),
-                            Icon(
-                              Icons.logout,
-                              color: AppColors.red,
-                            ),
-                          ],
+                        MyRippleEffectWidget(
+                          onTap: (){
+                            showExitTeamBottomSheet(context, () async {
+                              AppSharedPreference.clearRlIdKey();
+                              mitController.getRole();
+                              Get.forceAppUpdate();
+                            });
+
+                          },
+                          child: Row(
+                            children: [
+                              AppText(
+                                text: 'Exit Team',
+                                // color: AppColors.white,
+                                fontSize: 12.dp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.red,
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                Icons.logout,
+                                color: AppColors.red,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -723,6 +734,7 @@ class OrderItem extends StatelessWidget {
       ),
     );
   }
+
 }
 
 

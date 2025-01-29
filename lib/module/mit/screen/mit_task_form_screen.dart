@@ -331,11 +331,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                         Get.to(() => FaceDetectCameraScreen(
                                               index: index,
                                             ));
-                                        // mitController.argDataList[index].value = await Get.to(
-                                        //   () => const FaceDetectCameraScreen(
-                                        //     fromMitForm: true,
-                                        //   ),
-                                        // );
                                       },
                                       argData: mitController.argDataList[index],
                                       clearFile: () {
@@ -385,36 +380,37 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                               } else {
                                 bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
                                 bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
-                                bool mismatchedAnswerImage = false;
-                                bool validPairFound = false;
+                                // bool mismatchedAnswerImage = false;
+                                // bool validPairFound = false;
 
-                                int maxLength = mitController.answerList.length;
-                                if (mitController.argDataList.length > maxLength) {
-                                  maxLength = mitController.argDataList.length;
-                                }
+                                // int maxLength = mitController.answerList.length;
+                                // if (mitController.argDataList.length > maxLength) {
+                                //   maxLength = mitController.argDataList.length;
+                                // }
+                                //
+                                // for (int i = 0; i < maxLength; i++) {
+                                //   bool hasAnswer =
+                                //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                                //   bool hasImage =
+                                //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                                //
+                                //   if (hasImage && !hasAnswer) {
+                                //     mismatchedAnswerImage = true;
+                                //     break;
+                                //   }
+                                //
+                                //   if (hasAnswer && hasImage) {
+                                //     validPairFound = true;
+                                //   }
+                                // }
 
-                                for (int i = 0; i < maxLength; i++) {
-                                  bool hasAnswer =
-                                      i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
-                                  bool hasImage =
-                                      i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
-
-                                  if (hasImage && !hasAnswer) {
-                                    mismatchedAnswerImage = true;
-                                    break;
-                                  }
-
-                                  if (hasAnswer && hasImage) {
-                                    validPairFound = true;
-                                  }
-                                }
-
-                                if (!validPairFound) {
-                                  AppSnackBar.showSnackBar(
-                                    title: 'Error',
-                                    message: 'Please answer at least one question and upload an image for it',
-                                  );
-                                } else if (!answerListValidation) {
+                                // if (!validPairFound) {
+                                //   AppSnackBar.showSnackBar(
+                                //     title: 'Error',
+                                //     message: 'Please answer at least one question and upload an image for it',
+                                //   );
+                                // } else
+                                  if (!answerListValidation) {
                                   AppSnackBar.showSnackBar(
                                     title: 'Error',
                                     message: 'Please answer at least one question',
@@ -422,14 +418,16 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                 } else if (!imageListValidation) {
                                   AppSnackBar.showSnackBar(
                                     title: 'Error',
-                                    message: 'Please upload an image for at least one answered question',
+                                    message: 'Please upload at least one image',
                                   );
-                                } else if (mismatchedAnswerImage) {
-                                  AppSnackBar.showSnackBar(
-                                    title: 'Error',
-                                    message: 'For each image clicked, you must answer that question',
-                                  );
-                                } else {
+                                }
+                                //   else if (mismatchedAnswerImage) {
+                                //   AppSnackBar.showSnackBar(
+                                //     title: 'Error',
+                                //     message: 'For each image clicked, you must answer that question',
+                                //   );
+                                // }
+                                  else {
                                   ///
                                   if (mitController.answerList.length == 3) {
                                     final newOutlet = Outlet(
@@ -736,29 +734,30 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                 ),
               ),
             ),
-          if (argData.length == 1)
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 8.0),
-                child: MyRippleEffectWidget(
-                  onTap: takeAPhotoOnTap,
-                  child: Container(
-                    decoration: BoxDecoration(color: AppColors.blackTF.withOpacity(0.5)),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
-                      child: AppText(
-                        text: AppString.takeAPhoto,
-                        color: AppColors.white,
-                        textAlign: TextAlign.center,
-                        fontSize: 13.dp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            )
+          /// un comment this for two image selection
+          // if (argData.length == 1)
+          //   Align(
+          //     alignment: Alignment.bottomCenter,
+          //     child: Padding(
+          //       padding: const EdgeInsets.only(bottom: 8.0),
+          //       child: MyRippleEffectWidget(
+          //         onTap: takeAPhotoOnTap,
+          //         child: Container(
+          //           decoration: BoxDecoration(color: AppColors.blackTF.withOpacity(0.5)),
+          //           child: Padding(
+          //             padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+          //             child: AppText(
+          //               text: AppString.takeAPhoto,
+          //               color: AppColors.white,
+          //               textAlign: TextAlign.center,
+          //               fontSize: 13.dp,
+          //               fontWeight: FontWeight.w600,
+          //             ),
+          //           ),
+          //         ),
+          //       ),
+          //     ),
+          //   )
         ],
       ),
     );

@@ -6,6 +6,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/module/authentication/widget/login_textfield.dart';
+import 'package:mark_app/module/home/controller/home_controller.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -30,6 +31,7 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final ProfileController profileController = Get.find();
+  final HomeController homeController = Get.find();
 
   @override
   void initState() {
@@ -63,6 +65,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             leading: MyRippleEffectWidget(
               onTap: () {
+                homeController.caption.clear();
+                homeController.mediaFiles.clear();
                 showDialog(
                     context: context,
                     builder: (BuildContext context) {
