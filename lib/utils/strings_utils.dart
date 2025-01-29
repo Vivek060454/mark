@@ -49,7 +49,7 @@ class AppString {
   static const codeSentTO = 'The 6 digit code is send to your register';
   static const verifyOTP = 'Verify OTP';
   static const change = 'Change';
-  static const agreeAndProceed = 'Agree and proceed';
+  static const agreeAndProceed = 'Agree and Proceed';
 
   ///  progress step
   static const twoClicksAway = "Hey, you're just 2\nclick away from\njoining us.";

@@ -40,6 +40,8 @@ class ProfileService {
       // final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
 
       final response = await _networkAPICall.get(AppConfig.getTNCdataUrl);
+      log("policyService response::::: ${response.body.toString()}");
+
       return response;
     } catch (e, st) {
       log("policyService error :- $e $st");
