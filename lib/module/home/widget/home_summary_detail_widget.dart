@@ -110,12 +110,33 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AppText(
-                text: 'Total Execution',
-                fontSize: 10.dp,
-                fontWeight: FontWeight.w400,
-                color: AppColors.blackTextColor,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Image.asset(IconsAsset.dot),
+                  AppText(
+                    text: ' LIVE  ',
+                    fontSize: 14.dp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.red,
+                  ),
+                  AppText(
+                    text: 'Execution',
+                    fontSize: 13.dp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackTextColor,
+                  ),
+
+                ],
               ),
+
+              // AppText(
+              //   text: 'Total Execution',
+              //   fontSize: 10.dp,
+              //   fontWeight: FontWeight.w400,
+              //   color: AppColors.blackTextColor,
+              // ),
               homeController.isScoreCardLoading.value
                   ? const WaveDots() // Show loading indicator when loading
                   : const NumberAnimation(),
@@ -226,7 +247,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                       color: AppColors.red,
                     ),
                     AppText(
-                      text: 'Executions',
+                      text: 'Execution',
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.blackTextColor,
