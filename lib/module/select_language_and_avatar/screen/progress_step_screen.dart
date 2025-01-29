@@ -39,8 +39,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                     fontFamily: AppString.tcccFontFamilyName,
                     color: AppColors.redGradient1,
                   ),
-                  SizedBox(height: 12.h),
-
+                  SizedBox(height: 13.h),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
