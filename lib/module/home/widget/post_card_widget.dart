@@ -281,6 +281,7 @@ class PostCard extends StatelessWidget {
       children: [
         Obx(
           () => ActionIconInPost(
+            iconColor: AppColors.unselectedLikeColor,
             height: 19.dp,
             width: 19.dp,
             favoriteIcon: isLiked.value ? true : false,
@@ -319,7 +320,7 @@ class PostCard extends StatelessWidget {
         ActionIconInPost(
           height: 19.dp,
           width: 19.dp,
-          icon: IconsAsset.comments,
+          icon: IconsAsset.commentsNew,
           total: (post.comments ?? 0) > 0
               ? NumberFormatter().formatNumber(post.comments ?? 0)
               : '',
@@ -342,7 +343,7 @@ class PostCard extends StatelessWidget {
         ActionIconInPost(
           height: 19.dp,
           width: 19.dp,
-          icon: IconsAsset.share,
+          icon: IconsAsset.shareNew,
           total: (post.shares ?? 0) > 0
               ? NumberFormatter().formatNumber(post.shares ?? 0)
               : '',

@@ -47,7 +47,9 @@ class IconsAsset {
   static const String moreHorizontal = '$icons/more_horiz.svg';
   static const String favorite = '$icons/favorite1.svg';
   static const String comments = '$icons/comments.svg';
+  static const String commentsNew = '$icons/comments_new.svg';
   static const String share = '$icons/share.svg';
+  static const String shareNew = '$icons/share_new.svg';
   static const String favoriteIcon = '$icons/favorite_icon.svg';
   static const String house = '$icons/house.svg';
   static const String dashboard = '$icons/dashboard.svg';

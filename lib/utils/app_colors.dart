@@ -100,4 +100,5 @@ class AppColors {
     AppColors.lightBlueGradient4,
   ];
   static const Color unselectedTextColor = Color.fromRGBO(71, 71, 71, 1);
+  static const Color unselectedLikeColor = Color.fromRGBO(50,50,50, 1);
 }

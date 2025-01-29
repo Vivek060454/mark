@@ -14,13 +14,14 @@ class ActionIconInPost extends StatelessWidget {
   final Function onTapTotal;
   final double height;
   final double width;
-
+final Color? iconColor;
   const ActionIconInPost({
     super.key,
     required this.icon,
     required this.total,
     required this.onTapIcon,
     required this.onTapTotal, required this.height, required this.width,  this.favoriteIcon=false,
+     this.iconColor,
   });
 
   @override
@@ -28,6 +29,7 @@ class ActionIconInPost extends StatelessWidget {
     return Column(
       children: [
         IconWidget(
+          imageColor: iconColor,
           image: icon,
           onTap: () {
             onTapIcon();
