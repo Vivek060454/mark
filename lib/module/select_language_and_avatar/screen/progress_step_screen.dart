@@ -34,12 +34,13 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                   SizedBox(height: 13.h),
                   AppText(
                     text: AppString.twoClicksAway,
-                    fontSize: 24.dp,
+                    fontSize: 23.dp,
                     fontWeight: FontWeight.w600,
                     fontFamily: AppString.tcccFontFamilyName,
                     color: AppColors.redGradient1,
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 12.h),
+
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
