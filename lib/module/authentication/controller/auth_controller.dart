@@ -31,7 +31,7 @@ class AuthController extends GetxController {
 
   void isValidEmail(String value) {
     if (value.length > 5) {
-      final emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,}$');
+      final emailRegex = RegExp(r'^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)+$');
       isEmailValid.value = emailRegex.hasMatch(value) == true ? 2 : 1;
     } else {
       isEmailValid.value = 0;

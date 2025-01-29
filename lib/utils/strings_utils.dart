@@ -34,8 +34,10 @@ class AppString {
   static const signInToYourAccount = 'Sign in to your Account';
   static const enterYourEmail = 'Enter your email';
   static const wrongEmail = 'Wrong email address';
+  static const validEmail = 'Email address verified ';
   static const enterYourMobileNumber = 'Enter your mobile number';
   static const wrongMobileNumber = 'Wrong mobile number';
+  static const validMobileNumber = 'Mobile number verified';
   static const iAgreeToThe = 'I agree to the ';
   static const termsAndConditions = 'Terms and Conditions';
   static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
