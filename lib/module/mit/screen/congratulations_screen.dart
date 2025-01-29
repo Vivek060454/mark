@@ -23,24 +23,36 @@ class CongratulationsScreen extends StatefulWidget {
 }
 
 class _CongratulationsScreenState extends State<CongratulationsScreen> {
+  bool _isMounted = false;
   final MitController mitController = Get.find();
 
   apiCall() async {
-    await mitController.teamMemberService(rlID: AppSharedPreference.getRlId.toString()).then((value) => navigateToBottom());
+    await mitController.teamMemberService(rlID: AppSharedPreference.getRlId.toString()).then((value) {
+      if (_isMounted) {
+        navigateToBottom();
+      }
+    });
   }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    _isMounted = true;
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
-   }
+  }
+
+  @override
+  void dispose() {
+    _isMounted = false;
+    super.dispose();
+  }
 
   navigateToBottom() async {
-    await Future.delayed(
-      const Duration(seconds: 2),
-    );
-    Get.offAllNamed(Routes.bottomNavigationScreen);
+    await Future.delayed(const Duration(seconds: 4));
+    if (_isMounted) {
+      Get.offNamed(Routes.bottomNavigationScreen);
+    }
   }
 
   @override
@@ -180,8 +192,9 @@ class _TeammateTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
+        const Spacer(),
         roundNetworkCacheImgWidget(
           imageUrl: imageUrl,
           height: 30.dp,
@@ -191,6 +204,7 @@ class _TeammateTile extends StatelessWidget {
           width: 8,
         ),
         Text(name),
+        const Spacer(),
       ],
     );
   }

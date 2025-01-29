@@ -36,7 +36,7 @@ Future<void> enLargeQr() async {
                 eyeShape: QrEyeShape.square,
                 color: AppColors.primaryColor1,
               ),
-              data: (AppSharedPreference.getUserId ?? 0).toString(),
+              data: AppSharedPreference.getRlId ?? '',
               version: QrVersions.auto,
               size: 300.dp,
             ),

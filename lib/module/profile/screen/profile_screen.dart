@@ -199,6 +199,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         );
                         return;
                       }
+                      homeController.caption.clear();
+                      homeController.mediaFiles.clear();
                       showDialog(
                           context: context,
                           builder: (BuildContext context) {

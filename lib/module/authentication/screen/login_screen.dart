@@ -71,6 +71,8 @@ class _LoginScreenState extends State<LoginScreen>
     if (kDebugMode) {
       authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
       authController.loginIdEmail.text = 'Vivekprajapati@gmail.com';
+      authController.loginIdEmail.text = 'yogeshsavarkar@gmail.com';
+      authController.loginIdEmail.text = 'shri322@gmail.com';
       // authController.loginIdPhone.text = '9757292663';
       authController.isEmailValid.value = 2;
       // authController.isPhoneValid.value = 2;
