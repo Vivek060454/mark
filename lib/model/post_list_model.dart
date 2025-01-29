@@ -158,6 +158,7 @@ String? postUrl;
   DateTime? createdAt;
   DateTime? updatedAt;
   String? mediaDecoded;
+  int? isUserPost;
   int? isLikesByAuthUser;
   int? isCommentByAuthUser;
   List<Comment>? comment;
@@ -179,6 +180,7 @@ String? postUrl;
     this.fromMit,
     this.isTccc,
     this.postUrl,
+    this.isUserPost,
     this.deletedAt,
     this.createdAt,
     this.updatedAt,
@@ -204,6 +206,7 @@ String? postUrl;
     int? isActive,
     int? fromMit,
     int?   isTccc,
+    int? isUserPost,
     String? postUrl,
     dynamic deletedAt,
     DateTime? createdAt,
@@ -230,6 +233,7 @@ String? postUrl;
         fromMit: fromMit ?? this.fromMit,
         isTccc:  isTccc ?? this.isTccc,
         postUrl: postUrl ?? this.postUrl,
+        isUserPost: isUserPost ?? this.isUserPost,
         deletedAt: deletedAt ?? this.deletedAt,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
@@ -256,6 +260,9 @@ String? postUrl;
     postUrl: json["post_url"],
     fromMit: json["from_mit"],
     isTccc:json["is_tccc"],
+    isUserPost:json["is_user_post"],
+
+
     deletedAt: json["deleted_at"],
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
@@ -282,6 +289,9 @@ String? postUrl;
     "is_active": isActive,
     "from_mit": fromMit,
     "is_tccc":  isTccc,
+    "is_user_post":  isUserPost,
+
+
     "deleted_at": deletedAt,
     "created_at": createdAt?.toIso8601String(),
     "updated_at": updatedAt?.toIso8601String(),

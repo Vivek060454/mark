@@ -45,6 +45,15 @@ class AppConfig {
   static const String uploadImageAsPostURL = "api/uploadImageAsPost";
   static const String updateUserprofileUrl = "api/update_user_profile";
   static const String getEditChannelsDataUrl = "api/editOrder";
+  static const String getDeletePost = "api/deletepost";
+  static const String getReportPost = "api/reportpost";
+
+  static const String getDataByCountryUrl = "api/getDataByCountry";
+  static const String getDataByThirdLevelUrl = "api/getDataByThirdLevel";
+  static const String getDataByUnitUrl = "api/getDataByUnit";
+  static const String getChangeDefaultOUUrl = "api/changeDefaultOU";
+
+
 
 }
 

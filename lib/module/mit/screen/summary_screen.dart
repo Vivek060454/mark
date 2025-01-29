@@ -313,6 +313,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
+                        if(AppSharedPreference.getRoleId != 2)
                         Row(
                           children: [
                             AppText(
@@ -664,7 +665,7 @@ class OrderItem extends StatelessWidget {
                       child: ListView.builder(
                         padding: EdgeInsets.only(left: 8),
                         scrollDirection: Axis.horizontal,
-                        itemCount: 5,
+                        itemCount: 3,
                         itemBuilder: (context, index) {
                           bool? isCompleted;
                           return Container(

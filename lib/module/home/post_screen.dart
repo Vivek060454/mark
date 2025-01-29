@@ -1,13 +1,12 @@
-import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:mark_app/module/home/controller/home_controller.dart';
-import 'package:mark_app/utils/navigation/navigation.dart';
+import 'package:mark_app/widgets/dot_wave.dart';
 import 'package:photo_manager/photo_manager.dart';
+import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
 import '../../widgets/app_text.dart';
@@ -33,229 +32,263 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: AppBar(
-        elevation: 0,
-        centerTitle: true,
         backgroundColor: AppColors.white,
-        title: AppText(
-            text: 'New post', fontSize: 18.dp, fontWeight: FontWeight.w400),
-        leading: MyRippleEffectWidget(
-          onTap: () => Get.back(),
-          child: IconWidget(
-            padding: const EdgeInsets.all(19),
-            image: IconsAsset.cancel,
-            height: 14.dp,
-            width: 14.dp,
+        appBar: AppBar(
+          elevation: 0,
+          centerTitle: true,
+          backgroundColor: AppColors.white,
+          title: AppText(
+              text: 'New post', fontSize: 18.dp, fontWeight: FontWeight.w400),
+          leading: MyRippleEffectWidget(
+            onTap: () => Get.back(),
+            child: IconWidget(
+              padding: const EdgeInsets.all(19),
+              image: IconsAsset.cancel,
+              height: 14.dp,
+              width: 14.dp,
+            ),
           ),
         ),
-      ),
-      body: Obx(()=>
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    AppText(
-                        text: 'Gallery',
-                        fontSize: 14.dp,
-                        fontWeight: FontWeight.w400),
-                    MyRippleEffectWidget(
-                      onTap: () {
-                        if(controller.selectedMediaIndices.isNotEmpty){
-                          Get.toNamed(Routes.createPostBottomSheet);
-                        }
-                       else{
-                         return;
-                        }
-                        // if (controller.selectedMediaIndices.isNotEmpty) {
-                        //   // Show loading effect during compression
-                        //   controller.isCompressing.value = true;
-                        //
-                        //   // Start compression
-                        //   controller.compressMedia().then((_) {
-                        //     // Compression done, navigate to the next screen
-                        //     controller.isCompressing.value = false;
-                        //     Get.toNamed(Routes.createPostBottomSheet);
-                        //   }).catchError((error) {
-                        //     // Handle any errors that occurred during compression
-                        //     controller.isCompressing.value = false;
-                        //     Get.snackbar('Error', 'Something went wrong during compression.');
-                        //   });
-                        // } else {
-                        //   // Handle case where no media is selected
-                        //   Get.snackbar("No Selection", "Please select media to continue.");
-                        // }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                            color: controller.selectedMediaIndices.isNotEmpty
-                                ? AppColors.primaryColor1
-                                : AppColors.boxShadeGreyColor,
-                            borderRadius: BorderRadius.circular(10)),
-                        child: Row(
+        body: Obx(() => Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppText(
+                          text: 'Gallery',
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w400),
+                      MyRippleEffectWidget(
+                        onTap: controller.isCompressing.value
+                            ? null
+                            : () async {
+                                if (controller
+                                    .selectedMediaIndices.isNotEmpty) {
+                                  await controller.compressAndProceed();
+                                } else {
+                                  AppSnackBar.showSnackBar(
+                                    title: "No media selected",
+                                    message:
+                                        "Please select media before sharing.",
+                                    backgroundColor: AppColors.red,
+                                  );
+                                }
+                              },
+                        child: Column(
                           children: [
-                            AppText(
-                              text: 'Select',
-                              fontSize: 14.dp,
-                              fontWeight: FontWeight.w400,
-                              color: controller.selectedMediaIndices.isNotEmpty
-                                  ? AppColors.white
-                                  : AppColors.black,
-                            ),
-                            SizedBox(width: 6.dp),
-                            IconWidget(
-                              image: IconsAsset.check,
-                              imageColor: controller.selectedMediaIndices.isNotEmpty
-                                  ? AppColors.white
-                                  : AppColors.primaryColor1,
+                            if (controller.isCompressing.value)
+                              Row(
+                                children: [
+                                  AppText(
+                                      text:
+                                          " ${controller.compressionProgress.value.toStringAsFixed(0)}%",
+                                      color: Colors.black,
+                                      fontSize: 14.dp),
+                                  const WaveDots(
+                                    color: AppColors.primaryColor1,
+                                  )
+                                ],
+                              ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                  color:
+                                      controller.selectedMediaIndices.isNotEmpty
+                                          ? AppColors.primaryColor1
+                                          : AppColors.boxShadeGreyColor,
+                                  borderRadius: BorderRadius.circular(10)),
+                              child: Row(
+                                children: [
+                                  AppText(
+                                    text: 'Select',
+                                    fontSize: 14.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: controller
+                                            .selectedMediaIndices.isNotEmpty
+                                        ? AppColors.white
+                                        : AppColors.black,
+                                  ),
+                                  SizedBox(width: 6.dp),
+                                  controller.isCompressing.value
+                                      ? SizedBox(
+                                          height: 12.dp,
+                                          width: 12.dp,
+                                          child: CircularProgressIndicator(
+                                            value: controller
+                                                    .compressionProgress.value /
+                                                100,
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : IconWidget(
+                                          image: IconsAsset.check,
+                                          imageColor: controller
+                                                  .selectedMediaIndices
+                                                  .isNotEmpty
+                                              ? AppColors.white
+                                              : AppColors.primaryColor1,
+                                        ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 16.dp),
-                Obx(
-                      () => controller.isLoading.value
-                      ? const Expanded(child: Center(child: CircularProgressIndicator()))
-                      : Expanded(
-                    child: controller.galleryMedia.isEmpty
-                        ? Center(
-                        child: AppText(
-                            text: 'No media found', fontSize: 16.dp))
-                        : GridView.builder(
-                      gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 8,
-                        mainAxisSpacing: 8,
-                      ),
-                      itemCount: controller.galleryMedia.length + 1,
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          return GestureDetector(
-                            onTap: () =>
-                                controller.chooseMediaSource(context),
-                            child: Container(
-                              color: AppColors.black,
-                              padding: const EdgeInsets.all(19),
-                              child:
-                              const IconWidget(image: IconsAsset.camera),
-                            ),
-                          );
-                        }
-                        return FutureBuilder<File?>(
-                          future:
-                          controller.galleryMedia[index - 1].file,
-                          builder: (context, snapshot) {
-                            if (snapshot.connectionState ==
-                                ConnectionState.done &&
-                                snapshot.hasData) {
-                              final media =
-                              controller.galleryMedia[index - 1];
-
-                              return GestureDetector(
-                                  onTap: () {
-                                    controller.handleGallerySelection(index, snapshot.data!);
-                                  },
-                                  child: Stack(
-                                    children: [
-                                      Container(
-                                          color: AppColors.black,
-                                          child: Center(
-                                            child:
-                                            media.type ==
-                                                AssetType.video
-                                                ? FutureBuilder<
-                                                Uint8List?>(
-                                              future: media
-                                                  .thumbnailDataWithSize(
-                                                const ThumbnailSize(
-                                                    200, 200),
-                                              ),
-                                              builder: (context,
-                                                  thumbnailSnapshot) {
-                                                if (thumbnailSnapshot
-                                                    .connectionState ==
-                                                    ConnectionState
-                                                        .done &&
-                                                    thumbnailSnapshot
-                                                        .hasData) {
-                                                  return Stack(
-                                                    children: [
-                                                      Image
-                                                          .memory(
-                                                        thumbnailSnapshot
-                                                            .data!,
-                                                        fit: BoxFit
-                                                            .cover,
-                                                      ),
-                                                      const Positioned
-                                                          .fill(
-                                                        child:
-                                                        Center(
-                                                          child: Icon(Icons.play_circle_fill,
-                                                              color: Colors.white,
-                                                              size: 40),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  );
-                                                } else {
-                                                  return Container(
-                                                    color: Colors
-                                                        .grey[
-                                                    300],
-                                                    child: const Center(
-                                                        child:
-                                                        CircularProgressIndicator()),
-                                                  );
-                                                }
-                                              },
-                                            )
-                                                : Image.file(
-                                              snapshot.data!,
-                                              fit: BoxFit
-                                                  .cover,
-                                            ),
-                                          )),
-                                      Obx(()=>
-                                      controller
-                                          .selectedMediaIndices
-                                          .contains(index)?
-                                      Positioned.fill(
-                                        child: Center(
-                                          child: IconWidget(
-                                            image: IconsAsset.check,
-                                            padding: const EdgeInsets.all(13),
-                                            backgroundColor:
-                                            AppColors.white,
-                                            borderRadius: 110,
-                                          ),
-                                        ),
-                                      ):Container(),
-                                      )
-                                    ],
-                                  ));
-                            }
-                            return Container(
-                              color: Colors.grey[300],
-                            );
-                          },
-                        );
-                      },
-                    ),
+                    ],
                   ),
-                ),
-              ],
-            ),
-          ))
-    );
+                  SizedBox(height: 16.dp),
+                  Obx(
+                    () => controller.isLoading.value
+                        ? const Expanded(
+                            child: Center(child: CircularProgressIndicator()))
+                        : Expanded(
+                            child: controller.galleryMedia.isEmpty
+                                ? Center(
+                                    child: AppText(
+                                        text: 'No media found',
+                                        fontSize: 16.dp))
+                                : GridView.builder(
+                                    key: ValueKey(
+                                        controller.galleryMedia.length),
+                                    gridDelegate:
+                                        const SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 3,
+                                      crossAxisSpacing: 8,
+                                      mainAxisSpacing: 8,
+                                    ),
+                                    itemCount:
+                                        controller.galleryMedia.length + 1,
+                                    itemBuilder: (context, index) {
+                                      if (index == 0) {
+                                        return GestureDetector(
+                                          onTap: () => controller
+                                              .chooseMediaSource(context),
+                                          child: Container(
+                                            color: AppColors.black,
+                                            padding: const EdgeInsets.all(19),
+                                            child: const IconWidget(
+                                                image: IconsAsset.camera),
+                                          ),
+                                        );
+                                      }
+                                      return FutureBuilder<File?>(
+                                        future: controller
+                                            .galleryMedia[index - 1].file,
+                                        builder: (context, snapshot) {
+                                          if (snapshot.connectionState ==
+                                                  ConnectionState.done &&
+                                              snapshot.hasData) {
+                                            final media = controller
+                                                .galleryMedia[index - 1];
+
+                                            return GestureDetector(
+                                                onTap: () {
+                                                  // controller
+                                                  //     .handleGallerySelection(
+                                                  //         index,
+                                                  //         snapshot.data!);
+                                                },
+                                                child: Stack(
+                                                  children: [
+                                                    Container(
+                                                        color: AppColors.black,
+                                                        child: Center(
+                                                          child: media.type ==
+                                                                  AssetType
+                                                                      .video
+                                                              ? FutureBuilder<
+                                                                  Uint8List?>(
+                                                                  future: media
+                                                                      .thumbnailDataWithSize(
+                                                                    const ThumbnailSize(
+                                                                        200,
+                                                                        200),
+                                                                  ),
+                                                                  builder: (context,
+                                                                      thumbnailSnapshot) {
+                                                                    if (thumbnailSnapshot.connectionState ==
+                                                                            ConnectionState
+                                                                                .done &&
+                                                                        thumbnailSnapshot
+                                                                            .hasData) {
+                                                                      return Stack(
+                                                                        children: [
+                                                                          Image
+                                                                              .memory(
+                                                                            thumbnailSnapshot.data!,
+                                                                            fit:
+                                                                                BoxFit.cover,
+                                                                          ),
+                                                                          const Positioned
+                                                                              .fill(
+                                                                            child:
+                                                                                Center(
+                                                                              child: Icon(Icons.play_circle_fill, color: Colors.white, size: 40),
+                                                                            ),
+                                                                          ),
+                                                                        ],
+                                                                      );
+                                                                    } else {
+                                                                      return Container(
+                                                                        color: Colors
+                                                                            .grey[300],
+                                                                        child: const Center(
+                                                                            child:
+                                                                                CircularProgressIndicator()),
+                                                                      );
+                                                                    }
+                                                                  },
+                                                                )
+                                                              : Image.file(
+                                                                  snapshot
+                                                                      .data!,
+                                                                  fit: BoxFit
+                                                                      .cover,
+                                                                ),
+                                                        )),
+                                                    Obx(
+                                                      () => controller
+                                                              .selectedMediaIndices
+                                                              .contains(index)
+                                                          ? Positioned.fill(
+                                                              child: Center(
+                                                                child:
+                                                                    IconWidget(
+                                                                  image:
+                                                                      IconsAsset
+                                                                          .check,
+                                                                  padding:
+                                                                      const EdgeInsets
+                                                                          .all(
+                                                                          13),
+                                                                  backgroundColor:
+                                                                      AppColors
+                                                                          .white,
+                                                                  borderRadius:
+                                                                      110,
+                                                                ),
+                                                              ),
+                                                            )
+                                                          : Container(),
+                                                    )
+                                                  ],
+                                                ));
+                                          }
+                                          return Container(
+                                            color: Colors.grey[300],
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
+                          ),
+                  ),
+                ],
+              ),
+            )));
   }
 }

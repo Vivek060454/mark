@@ -1,13 +1,15 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:path/path.dart' as path;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mark_app/model/home_banner_model.dart';
 import 'package:mark_app/model/score_card_model.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
@@ -16,11 +18,14 @@ import 'package:mark_app/model/comment_list_model.dart' as data;
 import 'package:mark_app/model/post_like_list_model.dart' as likeData;
 import 'package:mark_app/model/post_list_model.dart' as postData;
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:video_compress/video_compress.dart';
+import 'package:video_player/video_player.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
+import '../../../model/ou_change_model.dart';
 import '../../../model/ou_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
@@ -32,7 +37,9 @@ enum MediaSource { Image, Video }
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
   RxBool isScoreCardLoading = false.obs;
+  var compressionProgress = 0.0.obs;
   RxBool isBannerLoading = false.obs;
+  RxBool isCompressing = false.obs;
   RxBool isOuLoading = false.obs;
   Rx<OuModel> ouModel = OuModel().obs;
   RxString selectedOu = ''.obs;
@@ -58,6 +65,9 @@ class HomeController extends GetxController {
   RxInt postCurrentPage = 1.obs;
   Rx<postData.PostModel> postModel = postData.PostModel().obs;
   Rx<CommonModel> createPostCommonModel = CommonModel().obs;
+
+  Rx<OuChangesModel> ouChangesModel = OuChangesModel().obs;
+
   Rx<ScoreCardModel> scoreCardModel = ScoreCardModel().obs;
   Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
 
@@ -81,22 +91,22 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     getOuApi();
-  //
-  //   // (ouModel, (_) {
-  //   //   if (AppSharedPreference.getOuShortName != null &&
-  //   //       ouModel.value.data != null) {
-  //   //     final matchingOu = ouModel.value.data!.firstWhere(
-  //   //       (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
-  //   //       orElse: () => OuList(),
-  //   //     );
-  //   //
-  //   //     if (matchingOu.acronyms != null) {
-  //   //       selectedOu.value = matchingOu.acronyms!;
-  //   //     } else {
-  //   //       selectedOu.value = "";
-  //   //     }
-  //   //   }
-  //   // });
+    //
+    //   // (ouModel, (_) {
+    //   //   if (AppSharedPreference.getOuShortName != null &&
+    //   //       ouModel.value.data != null) {
+    //   //     final matchingOu = ouModel.value.data!.firstWhere(
+    //   //       (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
+    //   //       orElse: () => OuList(),
+    //   //     );
+    //   //
+    //   //     if (matchingOu.acronyms != null) {
+    //   //       selectedOu.value = matchingOu.acronyms!;
+    //   //     } else {
+    //   //       selectedOu.value = "";
+    //   //     }
+    //   //   }
+    //   // });
   }
 
   Future<void> getPostController({required int page}) async {
@@ -203,7 +213,7 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> getScoreCardController(int id,String? ouShortName) async {
+  Future<void> getScoreCardController(int id, String? ouShortName) async {
     try {
       isScoreCardLoading.value = true;
 
@@ -225,11 +235,11 @@ class HomeController extends GetxController {
           if (json['status'] == 'success') {
             final newScoreCard = ScoreCardModel.fromJson(json);
             scoreCardModel.value = newScoreCard;
-            if (ouShortName != AppSharedPreference.getOuShortName) {
-            } else {
+            // if (ouShortName != AppSharedPreference.getOuShortName) {
+            // } else {
               await DatabaseHelperV2()
                   .saveScoreCard(scoreCardModelToJson(newScoreCard));
-            }
+            // }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -630,7 +640,160 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("sharePostController json:--> $json");
           if (json['status'] == 'success') {
-            // postLikeListModel.value = PostLikeListModel.fromJson(json);
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("sharePostController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> deletePostController({
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.deletePost(postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("deletePostController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+            getPostController(page: 1);
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("deletePostController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> reportPostController({
+    required int postId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.reportPost(postId: postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("reportPostController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: 'Success',
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      log("reportPostController e:- $e st:- $st");
+    } finally {}
+  }
+  Future<void> ouChangeController({
+    required int id,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.ouChangeApi(id: id);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("reportPostController json:--> $json");
+          if (json['status'] == 'success') {
+            ouChangesModel.value = OuChangesModel.fromJson(json);
+            AppSharedPreference.setOuShortName(ouChangesModel.value.ouData?.acronynms ?? '');
+            AppSharedPreference.setOuLongName(ouChangesModel.value.ouData?.name ?? '');
+            AppSharedPreference.setOuColorCode(ouChangesModel.value.ouData?.colorCode ?? '');
+            AppSharedPreference.setOnlineOuImage(ouChangesModel.value.ouData?.image ?? '');
+
             // AppSnackBar.showSnackBar(
             //   title: 'Success',
             //   message: json["message"],
@@ -666,7 +829,7 @@ class HomeController extends GetxController {
         message: e.toString(),
         backgroundColor: AppColors.red,
       );
-      log("sharePostController e:- $e st:- $st");
+      log("reportPostController e:- $e st:- $st");
     } finally {}
   }
 
@@ -885,62 +1048,127 @@ class HomeController extends GetxController {
 
   Future<void> pickMedia() async {
     try {
-      final PermissionStatus storagePermission =
-          await Permission.storage.status;
-      final PermissionStatus cameraPermission = await Permission.camera.status;
+      // Check and request permissions
+      final bool permissionsGranted = await _checkAndRequestPermissions();
+      final PermissionState permission =
+      await PhotoManager.requestPermissionExtend();
+      // if (!permissionsGranted) {
+      //   Get.snackbar(
+      //     'Permission Denied',
+      //     'Storage and Camera permissions are required to pick media.',
+      //   );
+      //   return;
+      // }
 
-      // Check if permissions are granted
-      if (storagePermission.isDenied || cameraPermission.isDenied) {
-        final Map<Permission, PermissionStatus> statuses = await [
-          Permission.storage,
-          Permission.camera,
-        ].request();
-
-        if (statuses[Permission.storage] != PermissionStatus.granted ||
-            statuses[Permission.camera] != PermissionStatus.granted) {
-          Get.snackbar(
-            'Permission Denied',
-            'Storage and Camera permissions are required to pick media.',
-          );
-          return;
-        }
+      // Check media file limit
+      if (mediaFiles.length >= 20) {
+        Get.snackbar(
+          'Limit Reached',
+          'You can only pick up to 20 media files.',
+        );
+        return;
       }
 
+      // Show media source dialog
       final MediaSource? selectedSource = await _showMediaSourceDialog();
-
-      if (selectedSource == null) return;
+      if (selectedSource == null) return; // User canceled
 
       XFile? pickedFile;
+
+      // Handle image or video selection
       if (selectedSource == MediaSource.Image) {
         pickedFile = await _picker.pickImage(source: ImageSource.gallery);
       } else if (selectedSource == MediaSource.Video) {
         pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
       }
 
+      // Validate the picked file
       if (pickedFile != null) {
-        final file = File(pickedFile.path);
-        final fileSize = await file.length();
+        final bool isValid = await _validateMediaFile(pickedFile);
+        if (!isValid) return;
 
-        // For video files, check the size
-        if (pickedFile.path.endsWith('.mp4') ||
-            pickedFile.path.endsWith('.mkv') ||
-            pickedFile.path.endsWith('.webm')) {
-          if (fileSize > 20 * 1024 * 1024) {
-            Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
-            return;
-          }
-        }
-
+        // Add the picked file to the list
         loadingFiles.add(true);
         mediaFiles.add(pickedFile);
 
-        // Update loading state immediately for new file
+        // Update UI state
         loadingFiles[mediaFiles.length - 1] = false;
         update();
+
+        // Get.snackbar(
+        //   'Success',
+        //   'Media picked successfully!',
+        // );
+      } else {
+        // Get.snackbar(
+        //   'No Media Selected',
+        //   'You did not select any media.',
+        // );
       }
     } catch (e) {
-      Get.snackbar('Error', 'Failed to pick media. Please try again.');
+      Get.snackbar(
+        'Error',
+        'Failed to pick media. Please try again.',
+      );
     }
+  }
+
+// Helper to check and request permissions
+  Future<bool> _checkAndRequestPermissions() async {
+    final PermissionStatus storagePermission = await Permission.storage.status;
+    final PermissionStatus cameraPermission = await Permission.camera.status;
+    final PermissionStatus photoPermission = await Permission.photos.status;
+    final PermissionState permission =
+    await PhotoManager.requestPermissionExtend();
+    if (storagePermission.isGranted && cameraPermission.isGranted) {
+      return true;
+    }
+
+    final Map<Permission, PermissionStatus> statuses = await [
+      Permission.storage,
+      Permission.camera,
+    ].request();
+
+    return statuses[Permission.storage] == PermissionStatus.granted &&
+        statuses[Permission.camera] == PermissionStatus.granted;
+  }
+
+// Helper to validate picked media files
+  Future<bool> _validateMediaFile(XFile pickedFile) async {
+    final file = File(pickedFile.path);
+    final fileSize = await file.length();
+
+    // Check if the file is a video
+    if (pickedFile.path.endsWith('.mp4') ||
+        pickedFile.path.endsWith('.mkv') ||
+        pickedFile.path.endsWith('.webm')) {
+      // Validate file size
+      if (fileSize > 20 * 1024 * 1024) {
+        Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
+        return false;
+      }
+
+      // Validate video duration
+      final videoDuration = await _getVideoDuration(file.path);
+      if (videoDuration.inMinutes > 10) {
+        Get.snackbar(
+          'Video Too Long',
+          'Videos must be less than 10 minutes long.',
+        );
+        return false;
+      }
+    }
+
+    return true; // Valid media file
+  }
+
+// Helper to get video duration
+  Future<Duration> _getVideoDuration(String path) async {
+    final videoPlayerController = VideoPlayerController.file(File(path));
+    await videoPlayerController.initialize();
+    final duration = videoPlayerController.value.duration;
+    videoPlayerController.dispose();
+    return duration;
   }
 
   Future<MediaSource?> _showMediaSourceDialog() async {
@@ -1143,10 +1371,10 @@ class HomeController extends GetxController {
     update();
   }
 
-  void removeMedia(int galleryIndex, File selectedFile) {
-    if (selectedMediaIndices.contains(galleryIndex)) {
-      selectedMediaIndices.remove(galleryIndex);
-    }
+  void removeMedia(File selectedFile) {
+    // if (selectedMediaIndices.contains(galleryIndex)) {
+    //   selectedMediaIndices.remove(galleryIndex);
+    // }
     mediaFiles.removeWhere((file) => file.path == selectedFile.path);
     update();
   }
@@ -1171,21 +1399,47 @@ class HomeController extends GetxController {
     }
   }
 
-  void handleGallerySelection(int index, File selectedFile) {
-    if (selectedMediaIndices.contains(index)) {
-      // Remove from selected media if already selected
-      selectedMediaIndices.remove(index);
-      mediaFiles.removeWhere((file) => file.path == selectedFile.path);
-      log('Removed media at index: $index');
-    } else {
-      // Add to selected media if not selected
-      selectedMediaIndices.add(index);
-      mediaFiles.add(XFile(selectedFile.path));
-      log('Added media at index: $index');
-    }
-    update(); // Notify UI to refresh
-  }
-
+  // void handleGallerySelection(int index, File selectedFile) async {
+  //   const int maxFiles = 20;
+  //   const int maxVideoDuration = 600;
+  //
+  //   if (selectedMediaIndices.contains(index)) {
+  //     selectedMediaIndices.remove(index);
+  //     mediaFiles.removeWhere((file) => file.path == selectedFile.path);
+  //     log('Removed media at index: $index');
+  //   } else {
+  //     if (mediaFiles.length >= maxFiles) {
+  //       AppSnackBar.showSnackBar(
+  //         title: "Limit Reached",
+  //         message: "You can select up to $maxFiles files only.",
+  //         backgroundColor: AppColors.red,
+  //       );
+  //       return;
+  //     }
+  //
+  //     if (_isVideo(selectedFile.path)) {
+  //       final videoDuration = await _getVideoDuration(selectedFile.path);
+  //       if (videoDuration > maxVideoDuration) {
+  //         AppSnackBar.showSnackBar(
+  //           title: "Video Too Long",
+  //           message: "Videos should be less than 10 minutes.",
+  //           backgroundColor: AppColors.red,
+  //         );
+  //         return;
+  //       }
+  //     }
+  //
+  //     selectedMediaIndices.add(index);
+  //     mediaFiles.add(XFile(selectedFile.path));
+  //     log('Added media at index: $index');
+  //   }
+  //
+  //   update(); // Notify UI to refresh
+  // }
+  // Future<int> _getVideoDuration(String filePath) async {
+  //   final MediaInfo? mediaInfo = await VideoCompress.getMediaInfo(filePath);
+  //   return (mediaInfo?.duration ?? 0) ~/ 1000;
+  // }
   Future<void> chooseMediaSource(BuildContext context) async {
     final mediaSource = await showDialog<MediaSource>(
       context: context,
@@ -1206,9 +1460,8 @@ class HomeController extends GetxController {
 
     if (mediaSource != null) {
       if (mediaSource == MediaSource.Image) {
-        Get.to(()=>FaceDetectCameraScreen(checkRoutes:2));
+        Get.to(() => FaceDetectCameraScreen(checkRoutes: 2));
         // pickImageFromCamera();
-        
       } else if (mediaSource == MediaSource.Video) {
         pickVideoFromCamera();
       }
@@ -1238,18 +1491,20 @@ class HomeController extends GetxController {
 
     if (pickedFile != null) {
       try {
-        final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
-          pickedFile.path,
-          quality: VideoQuality.MediumQuality, // Adjust quality as needed
-          deleteOrigin: false, // Keep original file
-        );
+        // final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
+        //   pickedFile.path,
+        //   quality: VideoQuality.MediumQuality, // Adjust quality as needed
+        //   deleteOrigin: false, // Keep original file
+        // );
 
-        if (compressedVideo != null && compressedVideo.file != null) {
-          mediaFiles.add(XFile(compressedVideo.file!.path));
-          log("Video compression successful: ${compressedVideo.file!.path}");
-        } else {
-          log("Video compression failed");
-        }
+        // if (compressedVideo != null && compressedVideo.file != null) {
+        //   mediaFiles.add(XFile(compressedVideo.file!.path));
+        //   log("Video compression successful: ${compressedVideo.file!.path}");
+        // } else {
+        //   log("Video compression failed");
+        // }
+
+        mediaFiles.add(XFile(pickedFile.path));
       } catch (e) {
         log("Video compression error: $e");
         AppSnackBar.showSnackBar(
@@ -1258,8 +1513,93 @@ class HomeController extends GetxController {
           backgroundColor: AppColors.red,
         );
       } finally {
-        Get.toNamed(Routes.createPostBottomSheet);
+        // Get.back();
+        // Get.toNamed(Routes.createPostBottomSheet);
       }
+    }
+  }
+
+  Future<void> compressAndProceed() async {
+    isCompressing.value = true;
+    compressionProgress.value = 0.0; // Reset progress
+
+    try {
+      List<File> compressedFiles = [];
+      int totalFiles = mediaFiles.length;
+
+      for (int i = 0; i < mediaFiles.length; i++) {
+        XFile media = mediaFiles[i];
+        String filePath = media.path;
+
+        if (_isImage(filePath)) {
+          File? compressedImage = await _compressImage(filePath);
+          if (compressedImage != null) {
+            compressedFiles.add(compressedImage);
+          }
+        } else if (_isVideo(filePath)) {
+          File? compressedVideo = await _compressVideo(filePath);
+          if (compressedVideo != null) {
+            compressedFiles.add(compressedVideo);
+          }
+        }
+
+        // Update progress based on completed files
+        compressionProgress.value = ((i + 1) / totalFiles) * 100;
+      }
+
+      log("Compression completed. Total compressed files: ${compressedFiles.length}");
+      postContentController();
+      // Get.toNamed(Routes.createPostBottomSheet, arguments: compressedFiles);
+    } catch (e) {
+      log("Compression error: $e");
+      AppSnackBar.showSnackBar(
+        title: "Error",
+        message: "Failed to compress media.",
+        backgroundColor: AppColors.red,
+      );
+    } finally {
+      isCompressing.value = false;
+    }
+  }
+
+  bool _isImage(String path) =>
+      path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
+
+  bool _isVideo(String path) =>
+      path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
+
+  Future<File?> _compressImage(String filePath) async {
+    try {
+      final targetPath = path.join(
+        path.dirname(filePath),
+        '${path.basenameWithoutExtension(filePath)}_compressed${path.extension(filePath)}',
+      );
+
+      final compressedFile = await FlutterImageCompress.compressAndGetFile(
+        filePath,
+        targetPath,
+        quality: 70,
+      );
+
+      return compressedFile != null ? File(compressedFile.path) : null;
+    } catch (e) {
+      log("Image compression failed: $e");
+      return null;
+    }
+  }
+
+  Future<File?> _compressVideo(String filePath) async {
+    try {
+      final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
+        filePath,
+        quality: VideoQuality.MediumQuality,
+        deleteOrigin: false,
+      );
+
+      return compressedVideo?.file;
+    } catch (e) {
+      log("Video compression failed: $e");
+      return null;
     }
   }
 
@@ -1278,7 +1618,7 @@ class HomeController extends GetxController {
             if (AppSharedPreference.getOuShortName != null &&
                 ouModel.value.data != null) {
               final matchingOu = ouModel.value.data!.firstWhere(
-                    (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
+                (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
                 orElse: () => OuList(),
               );
 

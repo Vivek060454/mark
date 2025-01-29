@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';
@@ -14,6 +15,7 @@ import '../../../widgets/icon_widget.dart';
 import '../../../widgets/image _view_widget.dart';
 import '../../../widgets/network_cache_image_widget.dart';
 import '../../../widgets/post_coursel.dart';
+import '../controller/home_controller.dart';
 import 'action_icon_post_widget.dart';
 
 class PostCard extends StatelessWidget {
@@ -40,6 +42,7 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     final size = MediaQuery.of(context).size;
     return Container(
 
@@ -92,17 +95,55 @@ class PostCard extends StatelessWidget {
            SizedBox(height: 5.dp),
           (post.mediaType == 1 || (post.media?.isEmpty ?? true))
               ? Container()
-              : ProductDetailCoursel<String?>(
-            aspectRatio: 9/9,
-                  items: post.media ?? [],
-                  itemBuilder: (context, image, index) {
-                    return ImageView(
-                      // height: 400.dp,
-                      size: size,
-                      image: image??'',
+              : MyRippleEffectWidget(
+            onTap: (){
+              showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                        backgroundColor: AppColors.black.withOpacity(0.8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                          BorderRadius.circular(16.0),
+                        ),
+                        title:Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Align(
+                              alignment:Alignment.topRight,
+                                child: IconWidget(image: IconsAsset.cancel)),
+                            SizedBox(
+                              height: 10.dp,
+                            ),
+                            ProductDetailCoursel<String?>(
+                              aspectRatio: 9/9,
+                              items: post.media ?? [],
+                              itemBuilder: (context, image, index) {
+                                return ImageView(
+                                  // height: 400.dp,
+                                  size: size,
+                                  image: image??'',
+                                );
+                              },
+                            ),
+                          ],
+                        )
+
                     );
-                  },
-                ),
+                  });
+            },
+                child: ProductDetailCoursel<String?>(
+                            aspectRatio: 9/9,
+                    items: post.media ?? [],
+                    itemBuilder: (context, image, index) {
+                      return ImageView(
+                        // height: 400.dp,
+                        size: size,
+                        image: image??'',
+                      );
+                    },
+                  ),
+              ),
 
           // squareNetworkCacheImgWidget(
           //   imageUrl: post.media ?? '',
@@ -177,9 +218,48 @@ class PostCard extends StatelessWidget {
               image: IconsAsset.pin,
               height: 16.dp,
             ):Container(),
-            // SizedBox(
-            //   width: 11.dp,
-            // ),
+            SizedBox(
+              width: 11.dp,
+            ),
+            Tooltip(
+              message: "More options", // Tooltip message
+              child: PopupMenuButton<String>(
+                onSelected: (option) => _onMenuOptionSelected(option),
+                itemBuilder: (BuildContext context) {
+                  return [
+post.isUserPost==1?
+                     PopupMenuItem<String>(
+                      value: 'Delete',
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+IconWidget(image: IconsAsset.delete),
+                          SizedBox(
+                            width: 5.dp,
+                          ),
+                          AppText(text: 'Delete',fontSize: 12.dp,fontWeight: FontWeight.w400,color: AppColors.bottomTextColor,),
+                        ],
+                      ),
+                    ):
+                     PopupMenuItem<String>(
+                      value: 'Report',
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+
+                        children: [
+                          IconWidget(image: IconsAsset.report),
+                          SizedBox(
+                            width: 5.dp,
+                          ),
+                          AppText(text: 'Report',fontSize: 12.dp,fontWeight: FontWeight.w400,color: AppColors.bottomTextColor),
+                        ],
+                      ),
+                    ),
+                  ];
+                },
+                icon: const Icon(Icons.more_vert), // Menu icon
+              ),
+            ),
             // IconWidget(
             //   image: IconsAsset.more,
             //   height: 16.dp,
@@ -268,5 +348,20 @@ class PostCard extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  void _onMenuOptionSelected(String option) {
+    final HomeController homeController = Get.find();
+
+if(option=='Delete'){
+  homeController.deletePostController(postId: post.id??0);
+}
+else if(option=='Report'){
+  homeController.reportPostController(postId: post.id??0);
+}
+else{
+
+}
+
   }
 }

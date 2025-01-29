@@ -365,7 +365,66 @@ class HomeService {
       rethrow;
     }
   }
+  static Future<http.Response> deletePost({
+    required int postId,
+  }) async {
+    try {
+      var body = {
+        "post_id": postId.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
+      final response = await _networkAPICall.post(AppConfig.getDeletePost,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("deletePost error :- $e $st");
+      rethrow;
+    }
+  }
+  static Future<http.Response> reportPost({
+    required int postId,
+  }) async {
+    try {
+      var body = {
+        "post_id": postId.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.post(AppConfig.getReportPost,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("reportPost error :- $e $st");
+      rethrow;
+    }
+  }
+  static Future<http.Response> ouChangeApi({
+    required int id,
+  }) async {
+    try {
+      var body = {
+        "ou_id": id.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.post(AppConfig.getChangeDefaultOUUrl,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("OuChange error :- $e $st");
+      rethrow;
+    }
+  }
 }
 Future<void> downloadAndShareImage(String? imageUrl, String? caption, String? postUrl) async {
   if (imageUrl == null || imageUrl.isEmpty) {
@@ -392,4 +451,6 @@ Future<void> downloadAndShareImage(String? imageUrl, String? caption, String? po
   } catch (e) {
     print('Error downloading or sharing the image: $e');
   }
+
+
 }

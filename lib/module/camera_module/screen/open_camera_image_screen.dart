@@ -1,5 +1,5 @@
+import 'dart:developer';
 import 'dart:io';
-
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,7 +8,6 @@ import 'package:mark_app/module/home/controller/home_controller.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
-
 import '../../../utils/navigation/navigation.dart';
 
 class OpenCameraImageScreen extends StatefulWidget {
@@ -82,43 +81,40 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                                 ? loadingWidget()
                                 : IconButton(
                                     onPressed: () async {
+                                      File? compressed1File = await mitController
+                                          .testCompressAndGetFile(
+                                              File(widget.imagePath),
+                                              '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
+
                                       if (widget.index != null) {
-                                        File? compressed1File = await mitController
-                                            .testCompressAndGetFile(
-                                                File(widget.imagePath),
-                                                '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
                                         // Map<String, dynamic> a = <String, dynamic>{'file': File(widget.imagePath)};
                                         mitController
-                                            .argDataList[widget.index ?? 0]
-                                            .value
+                                            .argDataList[widget.index ?? 0].value
                                             .add(compressed1File?.path ??
                                                 widget.imagePath);
                                         Navigator.pop(context);
                                         Navigator.pop(context);
                                         Get.forceAppUpdate();
                                       } else if (widget.uploadOnTheGo == true) {
-                                        File? compressed1File = await mitController
-                                            .testCompressAndGetFile(
-                                                File(widget.imagePath),
-                                                '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
                                         Navigator.pop(context);
                                         Navigator.pop(context);
                                         Get.forceAppUpdate();
                                         mitController.uploadImageAsPost(
                                             image: compressed1File);
                                       } else {
-                                        File? compressed1File = await mitController
-                                            .testCompressAndGetFile(
-                                                File(widget.imagePath),
-                                                '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
-
-                                        homeController.mediaFiles.add(
-                                            XFile(compressed1File?.path ?? ''));
-
                                         if (widget.checkRoutes == 2) {
-                                          Get.toNamed(
-                                              Routes.createPostBottomSheet);
+                                          log('message//1');
+                                          homeController.mediaFiles.add(XFile(
+                                              compressed1File?.path ?? ''));
+                                          Navigator.pop(context);
+                                          Navigator.pop(context);
+
+
                                         } else {
+                                          log('message//2');
+                                          mitController.uploadImageAsPost(
+                                              image: compressed1File);
+                                          Navigator.pop(context);
                                           bottomNavController.pageController
                                               .animateToPage(
                                             1,

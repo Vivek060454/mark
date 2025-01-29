@@ -13,7 +13,7 @@ import '../service/mit_dashboard_service.dart';
 
 class MitDashboardController extends GetxController{
   RxDouble currentHeight = 0.0.obs;
-
+RxInt totalExecution=0.obs;
   Rx<OuDashboardModel> ouDashboardModel = OuDashboardModel().obs;
   RxBool isOuLoading=false.obs;
 
@@ -29,6 +29,7 @@ class MitDashboardController extends GetxController{
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -65,6 +66,167 @@ class MitDashboardController extends GetxController{
       isOuLoading.value = false;
 
       log("getOuApi e:- $e st:- $st");
+    } finally {
+      isOuLoading.value = false;
+    }
+  }
+  Future<void> getCountryApi(int?id) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isOuLoading.value = false;
+      } else {
+        final response = await MitBoardService.getCountryService(id);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getCountryApi json:--> $json");
+          if (json['status'] == 'success') {
+            ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isOuLoading.value = false;
+
+      log("getCountryApi e:- $e st:- $st");
+    } finally {
+      isOuLoading.value = false;
+    }
+  }
+
+  Future<void> getThirdApi(int?id) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isOuLoading.value = false;
+      } else {
+        final response = await MitBoardService.getThirdLevelService(id);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getThirdApi json:--> $json");
+          if (json['status'] == 'success') {
+            ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isOuLoading.value = false;
+
+      log("getThirdApi e:- $e st:- $st");
+    } finally {
+      isOuLoading.value = false;
+    }
+  }
+
+  Future<void> getFourthApi(int?id) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isOuLoading.value = false;
+      } else {
+        final response = await MitBoardService.getFourthLevelService(id);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getFourthApi json:--> $json");
+          if (json['status'] == 'success') {
+            ouDashboardModel.value = OuDashboardModel.fromJson(json);
+            totalExecution.value=ouDashboardModel.value.totalExecution??0;
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              backgroundColor: AppColors.red,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: 'Error',
+            backgroundColor: AppColors.red,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          }
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            backgroundColor: AppColors.red,
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+        backgroundColor: AppColors.red,
+      );
+      isOuLoading.value = false;
+
+      log("getFourthApi e:- $e st:- $st");
     } finally {
       isOuLoading.value = false;
     }
