@@ -96,7 +96,7 @@ Future<void> enterOTP() async {
                             child: Center(
                               child: AppText(
                                 text: authController.tabIndex.value == 0
-                                    ? authController.loginIdPhone.text
+                                    ? '${authController.dialCode}-${authController.loginIdPhone.text}'
                                     : authController.loginIdEmail.text,
                                 fontSize: 13.dp,
                                 fontWeight: FontWeight.w400,
@@ -109,7 +109,8 @@ Future<void> enterOTP() async {
                           SizedBox(height: 4.h),
                           Pinput(
                             length: 6,
-                            onCompleted: (pin) => authController.isOTPFilled.value = true,
+                            onCompleted: (pin) =>
+                                authController.isOTPFilled.value = true,
                             onChanged: (pin) {
                               if (pin.length == 6) {
                                 authController.isOTPFilled.value = true;
@@ -142,13 +143,17 @@ Future<void> enterOTP() async {
                                     authController.hasError.value = false;
                                     if (authController.tabIndex.value == 0) {
                                       await authController.verifyOtpController(
-                                        loginId: authController.loginIdPhone.text.trim(),
+                                        loginId: authController
+                                            .loginIdPhone.text
+                                            .trim(),
                                         emailOrNot: false,
                                         otp: authController.otpCon.text.trim(),
                                       );
                                     } else {
                                       await authController.verifyOtpController(
-                                        loginId: authController.loginIdEmail.text.trim(),
+                                        loginId: authController
+                                            .loginIdEmail.text
+                                            .trim(),
                                         emailOrNot: true,
                                         otp: authController.otpCon.text.trim(),
                                       );
@@ -158,8 +163,12 @@ Future<void> enterOTP() async {
                             text: AppString.verifyOTP,
                             height: 42.dp,
                             width: 160.dp,
-                            color: authController.isOTPFilled.value ? AppColors.redGradient1 : AppColors.disableButton,
-                            textColor: authController.isOTPFilled.value ? AppColors.white : AppColors.disableText,
+                            color: authController.isOTPFilled.value
+                                ? AppColors.redGradient1
+                                : AppColors.disableButton,
+                            textColor: authController.isOTPFilled.value
+                                ? AppColors.white
+                                : AppColors.disableText,
                           ),
                           SizedBox(height: 2.h),
                           Row(

@@ -21,6 +21,7 @@ class AuthController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isOTPFilled = false.obs;
   RxString ISOCode = 'IN'.obs;
+  RxString dialCode = '+91'.obs;
   RxBool termsAgree = true.obs;
   RxBool privacyAgree = true.obs;
   RxBool hasError = false.obs;

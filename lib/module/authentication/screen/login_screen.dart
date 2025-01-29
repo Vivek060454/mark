@@ -290,6 +290,8 @@ class _LoginScreenState extends State<LoginScreen>
                                         if (data.toString() != 'null') {
                                           authController.ISOCode.value =
                                               data.code ?? '';
+                                          authController.dialCode.value =
+                                              data.dialCode ?? '';
                                         }
                                         if (authController.loginIdPhone.text
                                                 .trim()
