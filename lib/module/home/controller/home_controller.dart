@@ -72,8 +72,7 @@ class HomeController extends GetxController {
   Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
 
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
-  Rx<likeData.PostLikeListModel> postLikeListModel =
-      likeData.PostLikeListModel().obs;
+  Rx<likeData.PostLikeListModel> postLikeListModel = likeData.PostLikeListModel().obs;
   final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
 
   RxDouble currentHeight = 0.0.obs;
@@ -113,8 +112,7 @@ class HomeController extends GetxController {
     try {
       isPostLoading.value = true;
       if (page == 1) {
-        postModel.value = postData.PostModel(
-            postData: postData.PostData(data: <postData.PostListData>[]));
+        postModel.value = postData.PostModel(postData: postData.PostData(data: <postData.PostListData>[]));
         postHasMoreData.value = true;
       }
 
@@ -153,8 +151,7 @@ class HomeController extends GetxController {
               model?.postData?.data?.addAll(newComments.data!);
             });
 
-            if (newComments.nextPageUrl == null ||
-                newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
               postHasMoreData.value = false;
               if (((newComments.total ?? 0) < 10)) {
               } else {
@@ -237,8 +234,7 @@ class HomeController extends GetxController {
             scoreCardModel.value = newScoreCard;
             // if (ouShortName != AppSharedPreference.getOuShortName) {
             // } else {
-              await DatabaseHelperV2()
-                  .saveScoreCard(scoreCardModelToJson(newScoreCard));
+            await DatabaseHelperV2().saveScoreCard(scoreCardModelToJson(newScoreCard));
             // }
           } else {
             AppSnackBar.showSnackBar(
@@ -332,8 +328,7 @@ class HomeController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isWriteCommentLoading.value = false;
       } else {
-        final response = await HomeService.writeComment(
-            text: commentText.value.text, postId: postId);
+        final response = await HomeService.writeComment(text: commentText.value.text, postId: postId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("writeCommentController json:--> $json");
@@ -422,8 +417,7 @@ class HomeController extends GetxController {
       }
 
       // Fetch comments from API
-      final response =
-          await HomeService.getCommentList(postId: postId, page: page);
+      final response = await HomeService.getCommentList(postId: postId, page: page);
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -437,8 +431,7 @@ class HomeController extends GetxController {
             });
 
             // Update pagination state
-            if (newComments.nextPageUrl == null ||
-                newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
               commentHasMoreData.value = false;
               if (((newComments.total ?? 0) < 10)) {
               } else {
@@ -526,8 +519,7 @@ class HomeController extends GetxController {
               model?.data?.data?.addAll(newComments.data!);
             });
 
-            if (newComments.nextPageUrl == null ||
-                newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
               isPostLikeHasMoreData.value = false;
 
               if (((newComments.total ?? 0) < 10)) {
@@ -776,6 +768,7 @@ class HomeController extends GetxController {
       log("reportPostController e:- $e st:- $st");
     } finally {}
   }
+
   Future<void> ouChangeController({
     required int id,
   }) async {
@@ -892,8 +885,7 @@ class HomeController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response =
-            await HomeService.commentLikePost(commentId: commentId);
+        final response = await HomeService.commentLikePost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("likeCommentController json:--> $json");
@@ -945,8 +937,7 @@ class HomeController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response =
-            await HomeService.commentDisLikePost(commentId: commentId);
+        final response = await HomeService.commentDisLikePost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("disLikeCommentController json:--> $json");
@@ -999,8 +990,7 @@ class HomeController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response =
-            await HomeService.deleteCommentPost(commentId: commentId);
+        final response = await HomeService.deleteCommentPost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("deleteCommentController json:--> $json");
@@ -1046,70 +1036,129 @@ class HomeController extends GetxController {
     } finally {}
   }
 
+  // Future<void> pickMedia() async {
+  //   try {
+  //     // Check and request permissions
+  //     final bool permissionsGranted = await _checkAndRequestPermissions();
+  //     final PermissionState permission = await PhotoManager.requestPermissionExtend();
+  //     // if (!permissionsGranted) {
+  //     //   Get.snackbar(
+  //     //     'Permission Denied',
+  //     //     'Storage and Camera permissions are required to pick media.',
+  //     //   );
+  //     //   return;
+  //     // }
+  //
+  //     // Check media file limit
+  //     if (mediaFiles.length >= 20) {
+  //       Get.snackbar(
+  //         'Limit Reached',
+  //         'You can only pick up to 20 media files.',
+  //       );
+  //       return;
+  //     }
+  //
+  //     // Show media source dialog
+  //     final MediaSource? selectedSource = await _showMediaSourceDialog();
+  //     if (selectedSource == null) return; // User canceled
+  //
+  //     List<XFile>? pickedFiles;
+  //     XFile? pickedFile;
+  //
+  //     // Handle image or video selection
+  //     if (selectedSource == MediaSource.Image) {
+  //       pickedFiles = await _picker.pickMultiImage();
+  //     } else if (selectedSource == MediaSource.Video) {
+  //       pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
+  //     }
+  //
+  //     // Validate the picked file
+  //     if (pickedFiles != null && pickedFiles.isNotEmpty) {
+  //       for (XFile file in pickedFiles) {
+  //         final bool isValid = await _validateMediaFile(file);
+  //         if (isValid) {
+  //           mediaFiles.add(file); // Add only valid files
+  //         }
+  //       }
+  //       // if (!isValid) return;
+  //
+  //       // Add the picked file to the list
+  //       loadingFiles.add(true);
+  //       mediaFiles.addAll(pickedFiles ?? []);
+  //       // Update UI state
+  //       loadingFiles[mediaFiles.length - 1] = false;
+  //       update();
+  //
+  //       // Get.snackbar(
+  //       //   'Success',
+  //       //   'Media picked successfully!',
+  //       // );
+  //     } else {
+  //       // Get.snackbar(
+  //       //   'No Media Selected',
+  //       //   'You did not select any media.',
+  //       // );
+  //     }
+  //   } catch (e) {
+  //     Get.snackbar(
+  //       'Error',
+  //       'Failed to pick media. Please try again.',
+  //     );
+  //   }
+  // }
+  /// Pick media (Images or Video)
   Future<void> pickMedia() async {
     try {
-      // Check and request permissions
       final bool permissionsGranted = await _checkAndRequestPermissions();
-      final PermissionState permission =
-      await PhotoManager.requestPermissionExtend();
-      // if (!permissionsGranted) {
-      //   Get.snackbar(
-      //     'Permission Denied',
-      //     'Storage and Camera permissions are required to pick media.',
-      //   );
-      //   return;
-      // }
-
-      // Check media file limit
+      final PermissionState permission = await PhotoManager.requestPermissionExtend();
+          // if (!permissionsGranted) {
+          //   Get.snackbar(
+          //     'Permission Denied',
+          //     'Storage and Camera permissions are required to pick media.',
+          //   );
+          //   return;
+          // }
+      // Prevent selecting more than 20 files
       if (mediaFiles.length >= 20) {
-        Get.snackbar(
-          'Limit Reached',
-          'You can only pick up to 20 media files.',
-        );
+        Get.snackbar("Limit Reached", "You can only pick up to 20 media files.");
         return;
       }
 
-      // Show media source dialog
+      // Ask user to select Image or Video
       final MediaSource? selectedSource = await _showMediaSourceDialog();
       if (selectedSource == null) return; // User canceled
 
+      List<XFile>? pickedFiles;
       XFile? pickedFile;
 
-      // Handle image or video selection
+      // Pick images or video based on selection
       if (selectedSource == MediaSource.Image) {
-        pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+        pickedFiles = await _picker.pickMultiImage();
       } else if (selectedSource == MediaSource.Video) {
         pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
       }
 
-      // Validate the picked file
+      // Validate & Add Images
+      if (pickedFiles != null && pickedFiles.isNotEmpty) {
+        for (XFile file in pickedFiles) {
+          final bool isValid = await _validateMediaFile(file);
+          if (isValid) {
+            mediaFiles.add(file); // Add only valid images
+          }
+        }
+      }
+
+      // Validate & Add Video
       if (pickedFile != null) {
         final bool isValid = await _validateMediaFile(pickedFile);
-        if (!isValid) return;
-
-        // Add the picked file to the list
-        loadingFiles.add(true);
-        mediaFiles.add(pickedFile);
-
-        // Update UI state
-        loadingFiles[mediaFiles.length - 1] = false;
-        update();
-
-        // Get.snackbar(
-        //   'Success',
-        //   'Media picked successfully!',
-        // );
-      } else {
-        // Get.snackbar(
-        //   'No Media Selected',
-        //   'You did not select any media.',
-        // );
+        if (isValid) {
+          mediaFiles.add(pickedFile);
+        }
       }
+
+      update(); // Update UI
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to pick media. Please try again.',
-      );
+      Get.snackbar("Error", "Failed to pick media. Please try again.");
     }
   }
 
@@ -1118,8 +1167,7 @@ class HomeController extends GetxController {
     final PermissionStatus storagePermission = await Permission.storage.status;
     final PermissionStatus cameraPermission = await Permission.camera.status;
     final PermissionStatus photoPermission = await Permission.photos.status;
-    final PermissionState permission =
-    await PhotoManager.requestPermissionExtend();
+    final PermissionState permission = await PhotoManager.requestPermissionExtend();
     if (storagePermission.isGranted && cameraPermission.isGranted) {
       return true;
     }
@@ -1139,9 +1187,7 @@ class HomeController extends GetxController {
     final fileSize = await file.length();
 
     // Check if the file is a video
-    if (pickedFile.path.endsWith('.mp4') ||
-        pickedFile.path.endsWith('.mkv') ||
-        pickedFile.path.endsWith('.webm')) {
+    if (pickedFile.path.endsWith('.mp4') || pickedFile.path.endsWith('.mkv') || pickedFile.path.endsWith('.webm')) {
       // Validate file size
       if (fileSize > 20 * 1024 * 1024) {
         Get.snackbar('File Too Large', 'Videos must be less than 20MB.');
@@ -1279,15 +1325,12 @@ class HomeController extends GetxController {
   Future<void> syncOfflinePosts() async {
     if (!await CheckInternetConnection().internetAvailable()) return;
 
-    List<Map<String, dynamic>> pendingPosts =
-        await _databaseHelper.getPendingPosts();
+    List<Map<String, dynamic>> pendingPosts = await _databaseHelper.getPendingPosts();
 
     for (var post in pendingPosts) {
       final response = await HomeService.createPost(
         caption: post['caption'],
-        mediaFiles: (post['mediaFiles'] as List<dynamic>)
-            .map((path) => XFile(path))
-            .toList(),
+        mediaFiles: (post['mediaFiles'] as List<dynamic>).map((path) => XFile(path)).toList(),
       );
 
       if (response.statusCode == 200) {
@@ -1315,8 +1358,7 @@ class HomeController extends GetxController {
 
       if (comment != null) {
         if (!(comment.isTranslated ?? false)) {
-          final translatedText =
-              await HomeService.translateText(comment.text ?? '', 'en');
+          final translatedText = await HomeService.translateText(comment.text ?? '', 'en');
 
           if (translatedText != null) {
             comment.translatedText = translatedText;
@@ -1380,8 +1422,7 @@ class HomeController extends GetxController {
   }
 
   Future<void> fetchGalleryMedia() async {
-    final PermissionState permission =
-        await PhotoManager.requestPermissionExtend();
+    final PermissionState permission = await PhotoManager.requestPermissionExtend();
     if (permission.isAuth) {
       List<AssetPathEntity> albums = await PhotoManager.getAssetPathList(
         onlyAll: true,
@@ -1389,8 +1430,7 @@ class HomeController extends GetxController {
       );
 
       if (albums.isNotEmpty) {
-        final List<AssetEntity> media =
-            await albums.first.getAssetListPaged(page: 0, size: 100);
+        final List<AssetEntity> media = await albums.first.getAssetListPaged(page: 0, size: 100);
         galleryMedia.assignAll(media);
         isLoading.value = false;
       }
@@ -1469,12 +1509,10 @@ class HomeController extends GetxController {
   }
 
   Future<void> pickImageFromCamera() async {
-    final XFile? pickedFile =
-        await picker.pickImage(source: ImageSource.camera);
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.camera);
     if (pickedFile != null) {
       // mediaFiles.add(XFile(pickedFile.path));
-      File? compressed1File = await mitController.testCompressAndGetFile(
-          File(pickedFile.path),
+      File? compressed1File = await mitController.testCompressAndGetFile(File(pickedFile.path),
           '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${pickedFile.path.split('.').last}');
 
       // Navigator.pop(context);
@@ -1486,8 +1524,7 @@ class HomeController extends GetxController {
   }
 
   Future<void> pickVideoFromCamera() async {
-    final XFile? pickedFile =
-        await picker.pickVideo(source: ImageSource.camera);
+    final XFile? pickedFile = await picker.pickVideo(source: ImageSource.camera);
 
     if (pickedFile != null) {
       try {
@@ -1562,11 +1599,9 @@ class HomeController extends GetxController {
     }
   }
 
-  bool _isImage(String path) =>
-      path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
+  bool _isImage(String path) => path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
 
-  bool _isVideo(String path) =>
-      path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
+  bool _isVideo(String path) => path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
 
   Future<File?> _compressImage(String filePath) async {
     try {
@@ -1615,8 +1650,7 @@ class HomeController extends GetxController {
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouModel.value = OuModel.fromJson(json);
-            if (AppSharedPreference.getOuShortName != null &&
-                ouModel.value.data != null) {
+            if (AppSharedPreference.getOuShortName != null && ouModel.value.data != null) {
               final matchingOu = ouModel.value.data!.firstWhere(
                 (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
                 orElse: () => OuList(),
