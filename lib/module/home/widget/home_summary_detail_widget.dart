@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../helper/number_formatter.dart';
@@ -17,7 +18,8 @@ import '../controller/home_controller.dart';
 
 class HomeScoreCardDetail extends StatefulWidget {
   final bool animatedContainer;
-  const HomeScoreCardDetail({super.key,  this.animatedContainer=false});
+
+  const HomeScoreCardDetail({super.key, this.animatedContainer = false});
 
   @override
   _HomeScoreCardDetailState createState() => _HomeScoreCardDetailState();
@@ -48,14 +50,21 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail>
       animation: _controller,
       builder: (context, child) {
         return Container(
-          height:widget.animatedContainer?MediaQuery.of(context).size.height * 0.06: MediaQuery.of(context).size.height * 0.09,
-          width: widget.animatedContainer?MediaQuery.of(context).size.width * 0.6:MediaQuery.of(context).size.width,
+          height: widget.animatedContainer
+              ? MediaQuery.of(context).size.height * 0.06
+              : MediaQuery.of(context).size.height * 0.09,
+          width: widget.animatedContainer
+              ? MediaQuery.of(context).size.width * 0.6
+              : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            borderRadius: widget.animatedContainer?BorderRadius.circular(90):BorderRadius.circular(20),
+            borderRadius: widget.animatedContainer
+                ? BorderRadius.circular(90)
+                : BorderRadius.circular(20),
           ),
           child: CustomPaint(
               painter: BorderPainter(_gradientAnimation.value),
-              child: DataHomeWidget(animatedContainer: widget.animatedContainer)),
+              child:
+                  DataHomeWidget(animatedContainer: widget.animatedContainer)),
         );
       },
     );
@@ -70,8 +79,10 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail>
 
 class DataHomeWidget extends StatefulWidget {
   final bool animatedContainer;
+
   const DataHomeWidget({
-    super.key,  this.animatedContainer=false,
+    super.key,
+    this.animatedContainer = false,
   });
 
   @override
@@ -87,52 +98,69 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
 
     super.initState();
   }
+
   apiCall() async {
-    await homeController.getScoreCardController(0,'');
+    await homeController.getScoreCardController(0, '');
   }
+
   @override
   Widget build(BuildContext context) {
-    return Obx(()=>
-    widget.animatedContainer?Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-
-        AppText(
-          text:  'Total Execution',
-          fontSize: 10.dp,
-          fontWeight: FontWeight.w400,
-          color: AppColors.blackTextColor,
-        ),
-        homeController.isScoreCardLoading.value
-            ? const WaveDots() // Show loading indicator when loading
-            : const NumberAnimation(),
-      ],
-    ):
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: MyRippleEffectWidget(
-              onTap: (){
-                selectedTab.value=1;
-              },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                // Center the row horizontally
-                children: [
-                  _buildIconWithData('Active Users',NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers??0) , IconsAsset.usersTeam,homeController.isScoreCardLoading.value),
-                  _buildIconWithData(
-                      'Total Execution', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions??0) , IconsAsset.totalExecution,homeController.isScoreCardLoading.value),
-                  _buildIconWithData('Active Teams', NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams??0) , IconsAsset.activeTeam,homeController.isScoreCardLoading.value),
-                ],
+    return Obx(() => widget.animatedContainer
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AppText(
+                text: 'Total Execution',
+                fontSize: 10.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.blackTextColor,
+              ),
+              homeController.isScoreCardLoading.value
+                  ? const WaveDots() // Show loading indicator when loading
+                  : const NumberAnimation(),
+            ],
+          )
+        : Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: MyRippleEffectWidget(
+                onTap: () {
+                  selectedTab.value = 1;
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  // Center the row horizontally
+                  children: [
+                    _buildIconWithData(
+                        'Active Users',
+                        NumberFormatter().formatNumber(
+                            homeController.scoreCardModel.value.totalUsers ??
+                                0),
+                        IconsAsset.usersTeam,
+                        homeController.isScoreCardLoading.value),
+                    _buildIconWithLiveExecutionData(
+                        '',
+                        NumberFormatter().formatNumber(homeController
+                                .scoreCardModel.value.noOfExecutions ??
+                            0),
+                        IconsAsset.totalExecution,
+                        homeController.isScoreCardLoading.value),
+                    _buildIconWithData(
+                        'Active Teams',
+                        NumberFormatter().formatNumber(
+                            homeController.scoreCardModel.value.noOfTeams ?? 0),
+                        IconsAsset.activeTeam,
+                        homeController.isScoreCardLoading.value),
+                  ],
+                ),
               ),
             ),
-          ),
-        )
-    );
+          ));
   }
 
-  Padding _buildIconWithData(String title, String data, String icon,bool loading) {
+  Padding _buildIconWithData(
+      String title, String data, String icon, bool loading) {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(
@@ -144,24 +172,90 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
           AppText(
             text: title,
             fontSize: 10.dp,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w600,
             color: AppColors.blackTextColor,
           ),
-          loading?const Padding(
-            padding: EdgeInsets.only(top: 2),
-            child: WaveDots(),
-          ):
-          AppText(
-            text: data,
-            fontSize: 18.dp,
-            fontWeight: FontWeight.w400,
-            color: AppColors.blackTextColor,
-          ),
+          loading
+              ? const Padding(
+                  padding: EdgeInsets.only(top: 2),
+                  child: WaveDots(),
+                )
+              : AppText(
+                  text: data,
+                  fontSize: 18.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.blackTextColor,
+                  fontFamily: AppString.tcccFontFamilyName,
+                ),
         ],
       ),
     );
   }
+
+  Widget _buildIconWithLiveExecutionData(
+      String title, String data, String icon, bool loading) {
+    return Container(
+        height: widget.animatedContainer
+            ? MediaQuery.of(context).size.height * 0.06
+            : MediaQuery.of(context).size.height * 0.09,
+        width: 140,
+        decoration: BoxDecoration(
+          borderRadius: widget.animatedContainer
+              ? BorderRadius.circular(90)
+              : BorderRadius.circular(20),
+        ),
+        child: CustomPaint(
+          painter: BorderPainter(2),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Column(
+              children: [
+                Opacity(opacity: 0, child: IconWidget(image: icon)),
+                // SizedBox(
+                //   height: 2.dp,
+                // ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(IconsAsset.dot),
+                    AppText(
+                      text: ' LIVE  ',
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.red,
+                    ),
+                    AppText(
+                      text: 'Executions',
+                      fontSize: 13.dp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.blackTextColor,
+                    ),
+
+                  ],
+                ),
+                SizedBox(
+                  height: 4.dp,
+                ),
+                loading
+                    ? const Padding(
+                        padding: EdgeInsets.only(top: 2),
+                        child: WaveDots(),
+                      )
+                    : AppText(
+                        text: data,
+                        fontSize: 18.dp,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.blackTextColor,
+                        fontFamily: AppString.tcccFontFamilyName,
+                      ),
+              ],
+            ),
+          ),
+        ));
+  }
 }
+
 class NumberAnimation extends StatefulWidget {
   const NumberAnimation({super.key});
 
@@ -171,7 +265,6 @@ class NumberAnimation extends StatefulWidget {
 
 class _NumberAnimationState extends State<NumberAnimation> {
   final HomeController homeController = Get.find();
-
 
   late Timer _timer;
   int _displayedNumber = 0; // The random number to display
@@ -234,6 +327,7 @@ class _NumberAnimationState extends State<NumberAnimation> {
     );
   }
 }
+
 class BorderPainter extends CustomPainter {
   final double progress;
 

@@ -95,6 +95,7 @@ class IconsAsset {
   static const String imagePlaceholder = '$icons/image_placeholder.png';
 
   static const String support = '$icons/support.png';
+  static const String dot = '$icons/dot.png';
 }
 
 class LineAsset {
