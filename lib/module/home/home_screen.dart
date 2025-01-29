@@ -353,8 +353,8 @@ class _HomeScreenState extends State<HomeScreen>
                             AppText(
                               text: 'What’s new ?',
                               fontWeight: FontWeight.w600,
-                              fontSize: 16.dp,
-                              fontFamily: 'TCCC-UnityText',
+                              fontSize: 18.dp,
+                              // fontFamily: AppString,
                               color: AppColors.blackTextColor,
                             ),
                             SizedBox(
@@ -408,8 +408,8 @@ class _HomeScreenState extends State<HomeScreen>
                                                 children: [
                                                   IconWidget(
                                                     image: IconsAsset.editCircle,
-                                                    height: 29.dp,
-                                                    width: 29.dp,
+                                                    height: 34.dp,
+                                                    width: 34.dp,
                                                   ),
                                                   SizedBox(
                                                     width: 8.dp,
