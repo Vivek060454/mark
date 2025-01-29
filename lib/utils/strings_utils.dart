@@ -40,7 +40,7 @@ class AppString {
   static const termsAndConditions = 'Terms and Conditions';
   static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
   static const privacyPolicy = 'Privacy Policy';
-  static const signIn = 'Sign in';
+  static const signIn = 'Sign In';
   static const emailAddress = 'email address';
   static const mobileNumber = 'mobile number';
   static const enterVerificationCode = 'Enter verification code';

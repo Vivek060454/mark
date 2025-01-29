@@ -195,9 +195,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                       children: [
                         SizedBox(height: 2.h),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           child: Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             decoration: BoxDecoration(
                               color: AppColors.lightGrey,
                               borderRadius: BorderRadius.circular(6),
@@ -222,13 +222,13 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 ],
                               ),
                               labelStyle: TextStyle(
-                                fontSize: 14.5.dp,
+                                fontSize: 14.dp,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppString.fontFamilyName,
                                 color: AppColors.blackTabHeading,
                               ),
                               unselectedLabelStyle: TextStyle(
-                                fontSize: 14.5.dp,
+                                fontSize: 14.dp,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppString.fontFamilyName,
                                 color: AppColors.grey,
@@ -612,7 +612,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                 ),
               ],
             ),
-            MediaQuery.of(context).viewInsets.bottom > 0 ? const SizedBox() : SvgPicture.asset(LineAsset.login),
+            MediaQuery.of(context).viewInsets.bottom > 0 ? const SizedBox() : Positioned(
+              top: -60,
+                child: SvgPicture.asset(LineAsset.login)),
           ],
         ),
       ),

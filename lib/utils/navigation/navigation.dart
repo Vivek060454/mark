@@ -64,7 +64,7 @@ mixin Routes {
     GetPage<dynamic>(
       name: login,
       page: () => const LoginScreen(),
-      transition: defaultTransition,
+      transition: Transition.noTransition,
     ),
     GetPage<dynamic>(
       name: bottomNavigationScreen,
