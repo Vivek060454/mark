@@ -52,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen>
   void initState() {
     super.initState();
     mitController.getRole();
+    mitController.checkAndClearRlData();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =

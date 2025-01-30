@@ -51,7 +51,6 @@ class ProfileController extends GetxController {
           if (json['status'] == 'success') {
             profileModel.value = ProfileModel.fromJson(json);
             if (updateOtherData == true) {
-
               AppSharedPreference.setOuShortName(profileModel.value.user?.acronynms ?? '');
               AppSharedPreference.setOuLongName(profileModel.value.user?.ouName ?? '');
               AppSharedPreference.setOuColorCode(profileModel.value.user?.ouColorCode ?? '');
@@ -149,8 +148,8 @@ class ProfileController extends GetxController {
             //   message: json["message"],
             //   backgroundColor: AppColors.successColour,
             // );
-            AppSharedPreference.clear();
-            Get.offAllNamed(Routes.login);
+            // AppSharedPreference.clear();
+            await AppSharedPreference.clearAllExceptRlId().then((_) => Get.offAllNamed(Routes.login));
             WidgetsBinding.instance.addPostFrameCallback((_) => selectedTab.value = 0);
           } else {
             AppSnackBar.showSnackBar(

@@ -32,8 +32,6 @@ class MitController extends GetxController {
   RxBool roleId = false.obs;
   RxBool isLoadingImages = false.obs;
   RxBool isChannelApiCalled = false.obs;
-  RxBool hasSubmittedData = false.obs; // Tracks submission status
-  Rx<DateTime> lastSubmissionDate = DateTime.now().obs; // Tracks last submission date
 
   getRole() {
     if (AppSharedPreference.getRoleId == 2) {
@@ -239,25 +237,30 @@ class MitController extends GetxController {
             isConnectWithRlLoading.value = false;
             Get.offAll(() => const CongratulationsScreen());
           } else {
+            Get.back();
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: json["message"],
             );
-            Get.back();
             isConnectWithRlLoading.value = false;
           }
         } else if (response.statusCode == 500) {
+          Get.back();
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
+
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {
+            Get.back();
+          }
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-          if (response.statusCode == 401) {
-            logoutHelper();
-          }
         } else {
+          Get.back();
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -265,6 +268,7 @@ class MitController extends GetxController {
         }
       }
     } catch (e, st) {
+      Get.back();
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
@@ -470,9 +474,6 @@ class MitController extends GetxController {
             );
             await DatabaseHelper.instance.updateOutlet(offlineDataId ?? 0, 1);
             await DatabaseHelper.instance.deleteOutlet(offlineDataId ?? 0);
-            hasSubmittedData.value = true;
-            lastSubmissionDate.value = DateTime.now(); // Local timezone
-            await AppSharedPreference.setLastSubmissionDate(lastSubmissionDate.value.toIso8601String());
             currentPage.value = 1;
             getOrdersHistoryService(pageNo: 1);
             if (navigation != false) {
@@ -599,7 +600,6 @@ class MitController extends GetxController {
 
   Future<void> getOrdersHistoryService({bool? loading, int? pageNo}) async {
     try {
-
       if (pageNo == 1) {
         orderHistoryLoading.value = true;
       } else {
@@ -803,24 +803,17 @@ class MitController extends GetxController {
     }
   }
 
-  // Method to reset the submission status if the date changes
-  Future<void> _checkAndResetSubmissionStatus() async {
-    String? storedDate = AppSharedPreference.getLastSubmissionDate;
-
-    if (storedDate != null) {
-      DateTime savedDate = DateTime.parse(storedDate).toLocal(); // Convert stored UTC to local
-
-      // Check if the saved date is not today
-      if (!_isSameDay(DateTime.now(), savedDate)) {
-        hasSubmittedData.value = false;
-        AppSharedPreference.clearLastSubmissionDate(); // Clear the stored date
+  Future<void> checkAndClearRlData() async {
+    if (AppSharedPreference.getRoleId != 2) {
+      String currentDate = DateTime.now().toLocal().toString().substring(0, 10);
+      String? lastOpenedDate = AppSharedPreference.getLastSubmissionDate ?? '';
+      if (lastOpenedDate != currentDate) {
+        AppSharedPreference.clearRlIdKey();
+        getRole();
+        Get.forceAppUpdate();
+        await AppSharedPreference.setLastSubmissionDate(currentDate);
       }
     }
-  }
-
-  // Helper to compare if two dates are on the same calendar day
-  bool _isSameDay(DateTime date1, DateTime date2) {
-    return date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
   }
 
   @override
@@ -828,7 +821,5 @@ class MitController extends GetxController {
     // TODO: implement onInit
     super.onInit();
     getExternalPath();
-    getRole();
-    _checkAndResetSubmissionStatus(); // Check and reset submission status at startup
   }
 }

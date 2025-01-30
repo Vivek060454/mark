@@ -73,7 +73,6 @@ class AppSharedPreference {
 
   static String? get getPhoneCode => _getStorage.read(_phoneCode);
 
-
   /// mobile number
   static Future<void> setMobileNumber(String number) async => await _getStorage.write(_mobileNo, number);
 
@@ -142,7 +141,6 @@ class AppSharedPreference {
 
   static String? get getOuColorCode => _getStorage.read(_ouColorCode);
 
-
   /// clear one data
   static void clearRlIdKey() {
     _getStorage.remove(_rlId);
@@ -152,4 +150,20 @@ class AppSharedPreference {
   static void clear() => _getStorage.erase();
 
   static void clearLastSubmissionDate() => _getStorage.remove(_lastSubmissionDate);
+
+  /// Method to clear all keys except _rlId
+  static Future<void> clearAllExceptRlId() async {
+    final allKeys = _getStorage.getKeys();
+    List<String> keysToRemove = [];
+
+    // Collect all keys to remove (except _rlId)
+    for (String key in allKeys) {
+      if (key != _rlId) {
+        keysToRemove.add(key);
+      }
+    }
+    for (String key in keysToRemove) {
+      await _getStorage.remove(key);
+    }
+  }
 }

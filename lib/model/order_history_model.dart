@@ -133,6 +133,8 @@ class Datum {
   final String? outletName;
   final String? ouName;
   final String? acronynms;
+  List<int>? submittedAnswerFlag;
+
 
   Datum({
     this.userName,
@@ -143,6 +145,7 @@ class Datum {
     this.outletName,
     this.ouName,
     this.acronynms,
+    this.submittedAnswerFlag,
   });
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
@@ -153,6 +156,7 @@ class Datum {
     id: json["id"],
     outletName: json["outlet_name"],
     ouName: json["ou_name"],
+    submittedAnswerFlag: json["submitted_answer_flag"] == null ? [] : List<int>.from(json["submitted_answer_flag"]!.map((x) => x)),
     acronynms: json["acronynms"],
   );
 
@@ -164,6 +168,7 @@ class Datum {
     "id": id,
     "outlet_name": outletName,
     "ou_name": ouName,
+    "submitted_answer_flag": submittedAnswerFlag == null ? [] : List<dynamic>.from(submittedAnswerFlag!.map((x) => x)),
     "acronynms": acronynms,
   };
 }

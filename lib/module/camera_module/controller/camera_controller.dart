@@ -53,7 +53,7 @@ class CameraControllerX extends GetxController {
       maxZoom.value = await cameraController.getMinZoomLevel();
       isZooming.value = 1.0;
       zoom(1);
-      print('maxZoom --- $maxZoom');
+      // print('maxZoom --- $maxZoom');
     }
   }
 
