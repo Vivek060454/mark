@@ -8,11 +8,11 @@ class BottomNavController extends GetxController {
   late PageController pageController;
 
   RxList<String> bottomImage = <String>[
-    IconsAsset.house,
-    IconsAsset.mark1,
-    IconsAsset.dashboard,
-    IconsAsset.execution,
-    IconsAsset.connect,
+    IconsAsset.home,
+    IconsAsset.myMarkNew,
+    IconsAsset.dashboardNew,
+    IconsAsset.photos,
+    IconsAsset.profileNew,
 
   ].obs;
   RxList<String> bottomTabName = <String>[

@@ -207,7 +207,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                               children: [
                                                 IconWidget(
                                                   image: bottomNavController.bottomImage[index],
-                                                  // height: 11.dp,
+                                                  height: 24.dp,
+                                                  width: 24.dp,
                                                 ),
                                                 SizedBox(height: 5.dp),
                                                 AppText(
