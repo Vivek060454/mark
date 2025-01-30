@@ -48,7 +48,7 @@ class _CustomCourselState<T> extends State<CustomCoursel<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    return Column(
       children: [
         CarouselSlider(
           options: CarouselOptions(
@@ -71,27 +71,23 @@ class _CustomCourselState<T> extends State<CustomCoursel<T>> {
                 : Container(); // Fallback if no itemBuilder provided
           }).toList(),
         ),
-        widget.hideIndicator==1? Container(): Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(widget.items.length, (index) {
-              return Container(
-                width: 7.0,
-                height: 7.0,
-                margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 4.0),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _currentSlider == index
-                      ? AppColors.black
-                      : Theme.of(context).colorScheme.onPrimaryContainer,
-                ),
-              );
-            }),
-          ),
+        widget.hideIndicator==1? Container(): Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(widget.items.length, (index) {
+            return Container(
+              width: 7.0,
+              height: 7.0,
+              margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 4.0),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: _currentSlider == index
+                    ? AppColors.red
+                    :AppColors.containerGreyColor,
+              ),
+            );
+          }),
         ),
+
       ],
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/home/post_detail.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:readmore/readmore.dart';
 
@@ -94,40 +95,46 @@ class PostCard extends StatelessWidget {
               ? Container()
               : MyRippleEffectWidget(
                   onTap: () {
-                    showDialog(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return AlertDialog(
-                              backgroundColor: AppColors.black.withOpacity(0.8),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16.0),
-                              ),
-                              title: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Align(
-                                      alignment: Alignment.topRight,
-                                      child: GestureDetector(
-                                          onTap: () => Navigator.pop(context),
-                                          child: IconWidget(
-                                              image: IconsAsset.cancel))),
-                                  SizedBox(
-                                    height: 10.dp,
-                                  ),
-                                  ProductDetailCoursel<String?>(
-                                    aspectRatio: 9 / 9,
-                                    items: post.media ?? [],
-                                    itemBuilder: (context, image, index) {
-                                      return ImageView(
-                                        // height: 400.dp,
-                                        size: size,
-                                        image: image ?? '',
-                                      );
-                                    },
-                                  ),
-                                ],
-                              ));
-                        });
+                    Get.to(
+                      PostDetailScreen(
+                        items: post.media ?? [],
+                        postId: post.id ?? 0,
+                      ),
+                    );
+                    // showDialog(
+                    //     context: context,
+                    //     builder: (BuildContext context) {
+                    //       return AlertDialog(
+                    //           backgroundColor: AppColors.black.withOpacity(0.8),
+                    //           shape: RoundedRectangleBorder(
+                    //             borderRadius: BorderRadius.circular(16.0),
+                    //           ),
+                    //           title: Column(
+                    //             mainAxisAlignment: MainAxisAlignment.center,
+                    //             children: [
+                    //               Align(
+                    //                   alignment: Alignment.topRight,
+                    //                   child: GestureDetector(
+                    //                       onTap: () => Navigator.pop(context),
+                    //                       child: IconWidget(
+                    //                           image: IconsAsset.cancel))),
+                    //               SizedBox(
+                    //                 height: 10.dp,
+                    //               ),
+                    //               ProductDetailCoursel<String?>(
+                    //                 aspectRatio: 9 / 9,
+                    //                 items: post.media ?? [],
+                    //                 itemBuilder: (context, image, index) {
+                    //                   return ImageView(
+                    //                     // height: 400.dp,
+                    //                     size: size,
+                    //                     image: image ?? '',
+                    //                   );
+                    //                 },
+                    //               ),
+                    //             ],
+                    //           ));
+                    //     });
                   },
                   child: MediaGrid(mediaUrls: post.media ?? []),
 

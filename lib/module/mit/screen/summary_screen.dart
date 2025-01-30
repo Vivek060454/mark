@@ -11,6 +11,7 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 import '../../../helper/shared_preference.dart';
 import '../../../widgets/network_cache_image_widget.dart';
@@ -33,10 +34,15 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
   bool isConnectedToInternet = false;
   final ScrollController _scrollController = ScrollController();
+  late TutorialCoachMark tutorialCoachMark;
+  final GlobalKey _buttonKey = GlobalKey();
+  final GlobalKey _textFieldKey = GlobalKey();
+  final GlobalKey _fabKey = GlobalKey();
 
   apiCall() async {
     mitController.currentPage.value = 1;
-    await mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value);
+    await mitController.getOrdersHistoryService(
+        pageNo: mitController.currentPage.value);
     // isConnectedToInternet = await CheckInternetConnection().internetAvailable();
     // setState(() {});
   }
@@ -52,16 +58,77 @@ class _SummaryScreenState extends State<SummaryScreen> {
       if (mounted) {
         setState(() {});
       }
+      showTutorial();
     });
   }
 
+  void showTutorial() {
+    tutorialCoachMark = TutorialCoachMark(
+      targets: _createTargets(),
+      colorShadow: Colors.black.withOpacity(0.7),
+      textSkip: "SKIP",
+      paddingFocus: 10,
+      onFinish: () {
+        print("Tutorial finished");
+      },
+    )..show(context: context);
+  }
+
+  List<TargetFocus> _createTargets() {
+    return [
+      TargetFocus(
+        identify: "Button",
+        keyTarget: _buttonKey,
+        contents: [
+          TargetContent(
+            align: ContentAlign.bottom,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("This is the main action button.",
+                    style: TextStyle(color: Colors.white, fontSize: 18)),
+                Text("Tap here to proceed.",
+                    style: TextStyle(color: Colors.white70)),
+              ],
+            ),
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "TextField",
+        keyTarget: _textFieldKey,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: Text("Enter your details here.",
+                style: TextStyle(color: Colors.white, fontSize: 18)),
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "FAB",
+        keyTarget: _fabKey,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: Text("This floating action button lets you add new items.",
+                style: TextStyle(color: Colors.white, fontSize: 18)),
+          ),
+        ],
+      ),
+    ];
+  }
+
   void _onScroll() {
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
+    if (_scrollController.position.pixels >=
+            _scrollController.position.maxScrollExtent &&
         mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
         !mitController.isLoadingMore.value) {
       mitController.isLoadingMore.value = true;
 
-      mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value + 1).then((_) {
+      mitController
+          .getOrdersHistoryService(pageNo: mitController.currentPage.value + 1)
+          .then((_) {
         if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
           mitController.currentPage.value += 1;
         }
@@ -110,6 +177,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
             leading: Row(
               children: [
                 Column(
+                  key: _buttonKey,
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -219,6 +287,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   fontWeight: FontWeight.w600,
                                 ),
                                 AppText(
+                                  key: _textFieldKey,
                                   textAlign: TextAlign.center,
                                   text: 'Total\nTeams',
                                   fontSize: 9.dp,
@@ -390,7 +459,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             itemCount: (mitController.orderHistoryModel.value.data?.data?.length ?? 0) +
                                 (mitController.isLoadingMore.value ? 1 : 0),
                             itemBuilder: (context, index) {
-                              if (index == mitController.orderHistoryModel.value.data?.data?.length) {
+                              if (index ==
+                                  mitController.orderHistoryModel.value.data
+                                      ?.data?.length) {
                                 return Padding(
                                   padding: EdgeInsets.only(bottom: 200.dp),
                                   child: Center(
@@ -443,6 +514,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
               ),
       ),
       floatingActionButton: SizedBox(
+        key: _fabKey,
         width: MediaQuery.sizeOf(context).width / 2.6,
         child: Padding(
           padding: EdgeInsets.only(bottom: 60.dp),
