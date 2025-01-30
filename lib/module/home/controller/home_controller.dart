@@ -131,7 +131,6 @@ class HomeController extends GetxController {
       if (!postHasMoreData.value) {
         // AppSnackBar.showSnackBar(
         //   title: 'No more comments available',
-        //   backgroundColor: AppColors.red,
         //   message: 'You have reached the last page.',
         // );
         isPostLoading.value = false;
@@ -158,7 +157,6 @@ class HomeController extends GetxController {
               } else {
                 // AppSnackBar.showSnackBar(
                 //   title: 'No more data available',
-                //   backgroundColor: AppColors.red,
                 //   message: 'You have reached the last page.',
                 // );
               }
@@ -171,14 +169,12 @@ class HomeController extends GetxController {
             postHasMoreData.value = false;
             // AppSnackBar.showSnackBar(
             //   title: 'No data found',
-            //   backgroundColor: AppColors.red,
             //   message: 'There are no data for this post.',
             // );
           }
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         }
@@ -188,13 +184,11 @@ class HomeController extends GetxController {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: 'Error',
-          backgroundColor: AppColors.red,
           message: json["message"],
         );
       } else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
           message: response.body,
         );
       }
@@ -202,7 +196,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isPostLoading.value = false;
       log("getPostController e:- $e st:- $st");
@@ -240,14 +233,12 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -256,7 +247,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isScoreCardLoading.value = false;
       log("getScoreCardController e:- $e st:- $st");
@@ -296,14 +286,12 @@ class HomeController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         }
       } else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
           message: response.body,
         );
       }
@@ -311,7 +299,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isBannerLoading.value = false;
       log("getHomeBannerController e:- $e st:- $st");
@@ -345,7 +332,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
             isWriteCommentLoading.value = false;
@@ -356,7 +342,6 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -365,7 +350,6 @@ class HomeController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -374,7 +358,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isWriteCommentLoading.value = false;
 
@@ -410,7 +393,6 @@ class HomeController extends GetxController {
       if (!commentHasMoreData.value) {
         // AppSnackBar.showSnackBar(
         //   title: 'No more comments available',
-        //   backgroundColor: AppColors.red,
         //   message: 'You have reached the last page.',
         // );
         isCommentLoading.value = false;
@@ -438,7 +420,6 @@ class HomeController extends GetxController {
               } else {
                 // AppSnackBar.showSnackBar(
                 //   title: 'No more comments available',
-                //   backgroundColor: AppColors.red,
                 //   message: 'You have reached the last page.',
                 // );
               }
@@ -449,21 +430,18 @@ class HomeController extends GetxController {
             commentHasMoreData.value = false;
             // AppSnackBar.showSnackBar(
             //   title: 'No comments found',
-            //   backgroundColor: AppColors.red,
             //   message: 'There are no comments for this post.',
             // );
           }
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         }
       } else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
           message: response.body,
         );
       }
@@ -471,7 +449,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
     } finally {
       isCommentLoading.value = false;
@@ -500,7 +477,6 @@ class HomeController extends GetxController {
       if (!isPostLikeHasMoreData.value) {
         // AppSnackBar.showSnackBar(
         //   title: 'No more like available',
-        //   backgroundColor: AppColors.red,
         //   message: 'You have reached the last page.',
         // );
         isPostLikeLoading.value = false;
@@ -527,7 +503,6 @@ class HomeController extends GetxController {
               } else {
                 // AppSnackBar.showSnackBar(
                 //   title: 'No more like available',
-                //   backgroundColor: AppColors.red,
                 //   message: 'You have reached the last page.',
                 // );
               }
@@ -538,21 +513,18 @@ class HomeController extends GetxController {
             isPostLikeHasMoreData.value = false;
             // AppSnackBar.showSnackBar(
             //   title: 'No like found',
-            //   backgroundColor: AppColors.red,
             //   message: 'There are no like for this post.',
             // );
           }
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         }
       } else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
           message: response.body,
         );
       }
@@ -560,7 +532,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isPostLikeLoading.value = false;
       log("getPostListController e:- $e st:- $st");
@@ -588,11 +559,12 @@ class HomeController extends GetxController {
             //   backgroundColor: AppColors.green,
             // );
           } else {
-            AppSnackBar.showSnackBar(
+            if(json['message'] != 'Post already liked.') {
+              AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
+            }
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
@@ -600,13 +572,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -615,7 +585,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("getPostListController e:- $e st:- $st");
     } finally {}
@@ -636,7 +605,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -646,13 +614,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -661,8 +627,7 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
-      );
+     );
       log("sharePostController e:- $e st:- $st");
     } finally {}
   }
@@ -688,7 +653,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -698,13 +662,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -713,7 +675,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("deletePostController e:- $e st:- $st");
     } finally {}
@@ -739,7 +700,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -749,13 +709,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -764,7 +722,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("reportPostController e:- $e st:- $st");
     } finally {}
@@ -796,7 +753,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -806,13 +762,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -821,7 +775,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("reportPostController e:- $e st:- $st");
     } finally {}
@@ -848,7 +801,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -858,13 +810,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -873,7 +823,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("disLikePostController e:- $e st:- $st");
     } finally {}
@@ -900,7 +849,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -910,13 +858,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -925,7 +871,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("likeCommentController e:- $e st:- $st");
     } finally {}
@@ -952,7 +897,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -962,13 +906,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -977,7 +919,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("disLikeCommentController e:- $e st:- $st");
     } finally {}
@@ -1006,7 +947,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -1016,13 +956,11 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -1031,7 +969,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       log("deleteCommentController e:- $e st:- $st");
     } finally {}
@@ -1260,7 +1197,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: 'Please add a caption or media to post.',
-        backgroundColor: AppColors.red,
       );
       return;
     }
@@ -1307,7 +1243,6 @@ class HomeController extends GetxController {
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
-            backgroundColor: AppColors.red,
           );
         }
       } else if (response.statusCode == 500) {
@@ -1316,13 +1251,11 @@ class HomeController extends GetxController {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: 'Error',
-          backgroundColor: AppColors.red,
           message: json["message"],
         );
       } else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
           message: response.body,
         );
       }
@@ -1330,7 +1263,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: 'Something went wrong. Please try again.',
-        backgroundColor: AppColors.red,
       );
       log("postContentController error: $e $st");
     } finally {
@@ -1395,7 +1327,6 @@ class HomeController extends GetxController {
         AppSnackBar.showSnackBar(
           title: 'Error',
           message: 'Unable to find comment at this index.',
-          backgroundColor: AppColors.red,
         );
       }
     } on SocketException {
@@ -1404,7 +1335,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: 'An unexpected error occurred. Please try again.',
-        backgroundColor: AppColors.red,
       );
     }
   }
@@ -1468,7 +1398,6 @@ class HomeController extends GetxController {
   //       AppSnackBar.showSnackBar(
   //         title: "Limit Reached",
   //         message: "You can select up to $maxFiles files only.",
-  //         backgroundColor: AppColors.red,
   //       );
   //       return;
   //     }
@@ -1479,7 +1408,6 @@ class HomeController extends GetxController {
   //         AppSnackBar.showSnackBar(
   //           title: "Video Too Long",
   //           message: "Videos should be less than 10 minutes.",
-  //           backgroundColor: AppColors.red,
   //         );
   //         return;
   //       }
@@ -1563,7 +1491,6 @@ class HomeController extends GetxController {
         AppSnackBar.showSnackBar(
           title: "Error",
           message: "Failed to compress video.",
-          backgroundColor: AppColors.red,
         );
       } finally {
         // Get.back();
@@ -1608,7 +1535,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: "Error",
         message: "Failed to compress media.",
-        backgroundColor: AppColors.red,
       );
     } finally {
       isCompressing.value = false;
@@ -1681,7 +1607,6 @@ class HomeController extends GetxController {
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
-              backgroundColor: AppColors.red,
               message: json["message"],
             );
           }
@@ -1691,7 +1616,6 @@ class HomeController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
-            backgroundColor: AppColors.red,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -1700,7 +1624,6 @@ class HomeController extends GetxController {
         } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
             message: response.body,
           );
         }
@@ -1709,7 +1632,6 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 

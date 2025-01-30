@@ -104,14 +104,22 @@ class MitService {
       request.headers.addAll(headers);
 
       /// task 1
-      if ((milestoneImage1 ?? []).isNotEmpty) {
-        log("Adding milestone_image1: $milestoneImage1");
+      if ((milestoneAnswer1 ?? '').isNotEmpty) {
         final requestBody = {
-          'milestone_id1': milestoneId1 ?? '',
           'milestone_answer1': milestoneAnswer1 ?? '',
-          'is_approved1': '1',
         };
         request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneId1 ?? '').isNotEmpty) {
+        final requestBody = {
+          'milestone_id1': milestoneId1 ?? '',
+        };
+        request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneImage1 ?? []).isNotEmpty) {
+        log("Adding milestone_image1: $milestoneImage1");
 
         for (var a in (milestoneImage1 ?? [])) {
           request.files.add(
@@ -127,14 +135,23 @@ class MitService {
       }
 
       /// task 2
-      if ((milestoneImage2 ?? []).isNotEmpty) {
-        log("Adding milestone_image2: $milestoneImage2");
+      if ((milestoneAnswer2 ?? '').isNotEmpty) {
         final requestBody = {
-          'milestone_id2': milestoneId2 ?? '',
           'milestone_answer2': milestoneAnswer2 ?? '',
-          'is_approved2': '1',
         };
         request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneId2 ?? '').isNotEmpty) {
+        final requestBody = {
+          'milestone_id2': milestoneId2 ?? '',
+        };
+        request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneImage2 ?? []).isNotEmpty) {
+        log("Adding milestone_image2: $milestoneImage2");
+
         for (var a in (milestoneImage2 ?? [])) {
           request.files.add(
             await http.MultipartFile.fromPath(
@@ -149,14 +166,23 @@ class MitService {
       }
 
       /// task 3
-      if ((milestoneImage3 ?? []).isNotEmpty) {
-        log("Adding milestone_image3: $milestoneImage3");
+      if ((milestoneAnswer3 ?? '').isNotEmpty) {
         final requestBody = {
-          'milestone_id3': milestoneId3 ?? '',
           'milestone_answer3': milestoneAnswer3 ?? '',
-          'is_approved3': '1',
         };
         request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneId3 ?? '').isNotEmpty) {
+        final requestBody = {
+          'milestone_id3': milestoneId3 ?? '',
+        };
+        request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneImage3 ?? []).isNotEmpty) {
+        log("Adding milestone_image3: $milestoneImage3");
+
         for (var a in (milestoneImage3 ?? [])) {
           request.files.add(
             await http.MultipartFile.fromPath(
@@ -171,14 +197,23 @@ class MitService {
       }
 
       /// task 4
-      if ((milestoneImage4 ?? []).isNotEmpty) {
-        log("Adding milestone_image4: $milestoneImage4");
+      if ((milestoneAnswer4 ?? '').isNotEmpty) {
         final requestBody = {
-          'milestone_id4': milestoneId4 ?? '',
           'milestone_answer4': milestoneAnswer4 ?? '',
-          'is_approved4': '1',
         };
         request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneId4 ?? '').isNotEmpty) {
+        final requestBody = {
+          'milestone_id4': milestoneId4 ?? '',
+        };
+        request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneImage4 ?? []).isNotEmpty) {
+        log("Adding milestone_image4: $milestoneImage4");
+
         for (var a in (milestoneImage4 ?? [])) {
           request.files.add(
             await http.MultipartFile.fromPath(
@@ -193,14 +228,23 @@ class MitService {
       }
 
       /// task 5
-      if ((milestoneImage5 ?? []).isNotEmpty) {
-        log("Adding milestone_image5: $milestoneImage5");
+      if ((milestoneAnswer5 ?? '').isNotEmpty) {
         final requestBody = {
-          'milestone_id5': milestoneId5 ?? '',
           'milestone_answer5': milestoneAnswer5 ?? '',
-          'is_approved5': '1',
         };
         request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneId5 ?? '').isNotEmpty) {
+        final requestBody = {
+          'milestone_id5': milestoneId5 ?? '',
+        };
+        request.fields.addAll(requestBody);
+      }
+
+      if ((milestoneImage5 ?? []).isNotEmpty) {
+        log("Adding milestone_image5: $milestoneImage5");
+
         for (var a in (milestoneImage5 ?? [])) {
           request.files.add(
             await http.MultipartFile.fromPath(
@@ -223,6 +267,11 @@ class MitService {
           'channel_id': channelId ?? '',
           'user_id': userId ?? '',
           'offline_time': createdAt ?? '',
+          'is_approved1': '1',
+          'is_approved2': '1',
+          'is_approved3': '1',
+          'is_approved4': '1',
+          'is_approved5': '1',
         };
       } else {
         requestBody = {
@@ -231,6 +280,11 @@ class MitService {
           'channel_id': channelId ?? '',
           'user_id': userId ?? '',
           'offline_time': createdAt ?? '',
+          'is_approved1': '1',
+          'is_approved2': '1',
+          'is_approved3': '1',
+          'is_approved4': '1',
+          'is_approved5': '1',
         };
       }
 

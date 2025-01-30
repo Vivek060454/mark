@@ -6,7 +6,8 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 
 Future logoutHelper() async {
   await DatabaseHelper.instance.deleteOutletDatabase();
-  AppSharedPreference.clear();
+  // AppSharedPreference.clear();
+  AppSharedPreference.clearAllExceptRlId();
   Get.offAllNamed(Routes.login);
   selectedTab.value = 0;
 }

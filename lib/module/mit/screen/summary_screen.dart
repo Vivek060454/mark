@@ -14,15 +14,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../helper/shared_preference.dart';
 import '../../../widgets/network_cache_image_widget.dart';
-import 'package:flutter/services.dart';
-import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
-import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
-import 'package:mark_app/module/connect_hub/connect_hub_screen.dart';
-import 'package:mark_app/module/executions/screen/executions_screen.dart';
-import 'package:mark_app/module/home/home_screen.dart';
-import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
-import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
-import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../home/controller/home_controller.dart';
@@ -107,8 +98,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   () => mitController.orderHistoryLoading.value
                       ? const SizedBox()
                       : AppText(
-                          text:
-                              'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                          text: 'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
                           fontSize: 10,
                           fontWeight: FontWeight.w400,
                           color: AppColors.lightTextColor,
@@ -166,8 +156,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const Divider(thickness: 0.5),
                   // Stats Section
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18.0, vertical: 4),
+                    padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 4),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,13 +166,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           children: [
                             // Custom Paint for Open Circle
                             CustomPaint(
-                              size: const Size(
-                                  90, 90), // Adjust the size as needed
+                              size: const Size(90, 90), // Adjust the size as needed
                               painter: OpenCirclePainter(
-                                borderColor:
-                                    AppColors.red, // Set the border color
-                                strokeWidth:
-                                    2.0, // Adjust the stroke width as needed
+                                borderColor: AppColors.red, // Set the border color
+                                strokeWidth: 2.0, // Adjust the stroke width as needed
                               ),
                             ),
                             // Content inside the circle
@@ -191,14 +177,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: mitController.orderHistoryModel.value
-                                              .activeUser
-                                              .toString() ==
-                                          'null'
+                                  text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
                                       ? ''
-                                      : mitController
-                                          .orderHistoryModel.value.activeUser
-                                          .toString(),
+                                      : mitController.orderHistoryModel.value.activeUser.toString(),
                                   fontSize: 16.dp,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -219,13 +200,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           children: [
                             // Custom Paint for Open Circle
                             CustomPaint(
-                              size: const Size(
-                                  90, 90), // Adjust the size as needed
+                              size: const Size(90, 90), // Adjust the size as needed
                               painter: OpenCirclePainter(
                                 borderColor: AppColors.dashboardColor,
                                 // Set the border color
-                                strokeWidth:
-                                    2.0, // Adjust the stroke width as needed
+                                strokeWidth: 2.0, // Adjust the stroke width as needed
                               ),
                             ),
                             // Content inside the circle
@@ -233,14 +212,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: mitController
-                                              .orderHistoryModel.value.noOfTeams
-                                              .toString() ==
-                                          'null'
+                                  text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
                                       ? ''
-                                      : mitController
-                                          .orderHistoryModel.value.noOfTeams
-                                          .toString(),
+                                      : mitController.orderHistoryModel.value.noOfTeams.toString(),
                                   fontSize: 16.dp,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -261,13 +235,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           children: [
                             // Custom Paint for Open Circle
                             CustomPaint(
-                              size: const Size(
-                                  90, 90), // Adjust the size as needed
+                              size: const Size(90, 90), // Adjust the size as needed
                               painter: OpenCirclePainter(
                                 borderColor: AppColors.orangeColor,
                                 // Set the border color
-                                strokeWidth:
-                                    2.0, // Adjust the stroke width as needed
+                                strokeWidth: 2.0, // Adjust the stroke width as needed
                               ),
                             ),
                             // Content inside the circle
@@ -275,14 +247,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: mitController.orderHistoryModel.value
-                                              .totalExecutions
-                                              .toString() ==
-                                          'null'
+                                  text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
                                       ? ''
-                                      : mitController.orderHistoryModel.value
-                                          .totalExecutions
-                                          .toString(),
+                                      : mitController.orderHistoryModel.value.totalExecutions.toString(),
                                   fontSize: 16.dp,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -298,7 +265,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             ),
                           ],
                         ),
-
                       ],
                     ),
                   ),
@@ -314,33 +280,32 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
-                        if(AppSharedPreference.getRoleId != 2)
-                        MyRippleEffectWidget(
-                          onTap: (){
-                            showExitTeamBottomSheet(context, () async {
-                              AppSharedPreference.clearRlIdKey();
-                              mitController.getRole();
-                              Get.forceAppUpdate();
-                            });
-
-                          },
-                          child: Row(
-                            children: [
-                              AppText(
-                                text: 'Exit Team',
-                                // color: AppColors.white,
-                                fontSize: 12.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.red,
-                              ),
-                              const SizedBox(width: 8),
-                              Icon(
-                                Icons.logout,
-                                color: AppColors.red,
-                              ),
-                            ],
+                        if (AppSharedPreference.getRoleId != 2)
+                          MyRippleEffectWidget(
+                            onTap: () {
+                              showExitTeamBottomSheet(context, () async {
+                                AppSharedPreference.clearRlIdKey();
+                                mitController.getRole();
+                                Get.forceAppUpdate();
+                              });
+                            },
+                            child: Row(
+                              children: [
+                                AppText(
+                                  text: 'Exit Team',
+                                  // color: AppColors.white,
+                                  fontSize: 12.dp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.red,
+                                ),
+                                const SizedBox(width: 8),
+                                Icon(
+                                  Icons.logout,
+                                  color: AppColors.red,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -353,8 +318,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       children: [
                         // const SizedBox(height: 20),
                         Obx(() {
-                          final teamMembers =
-                              mitController.orderHistoryModel.value.teamMembers;
+                          final teamMembers = mitController.orderHistoryModel.value.teamMembers;
                           if (teamMembers == null || teamMembers.isEmpty) {
                             return SizedBox(
                               width: MediaQuery.sizeOf(context).width,
@@ -372,7 +336,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             child: ListView.builder(
                               padding: EdgeInsets.zero,
                               scrollDirection: Axis.horizontal,
-                              itemCount: teamMembers.length ?? 5,
+                              itemCount: teamMembers.length ?? 0,
                               itemBuilder: (context, index) {
                                 final member = teamMembers[index];
                                 return TeamMemberAvatar(
@@ -411,9 +375,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const SizedBox(height: 8),
                   // Order Items
                   Expanded(
-                    child: (mitController.orderHistoryModel.value.data?.data ??
-                                [])
-                            .isEmpty
+                    child: (mitController.orderHistoryModel.value.data?.data ?? []).isEmpty
                         ? const Center(
                             child: AppText(
                               text: 'No Order Found',
@@ -423,11 +385,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             ),
                           )
                         : ListView.builder(
-                      controller: _scrollController,
-
-                      shrinkWrap: true,
-                      itemCount: (mitController.orderHistoryModel.value.data?.data?.length ?? 0) +
-                          (mitController.isLoadingMore.value ? 1 : 0),
+                            controller: _scrollController,
+                            shrinkWrap: true,
+                            itemCount: (mitController.orderHistoryModel.value.data?.data?.length ?? 0) +
+                                (mitController.isLoadingMore.value ? 1 : 0),
                             itemBuilder: (context, index) {
                               if (index == mitController.orderHistoryModel.value.data?.data?.length) {
                                 return Padding(
@@ -437,8 +398,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                 );
                               }
-                              var data = mitController
-                                  .orderHistoryModel.value.data?.data?[index];
+                              var data = mitController.orderHistoryModel.value.data?.data?[index];
                               return OrderItem(
                                 isConnectedToInternet: isConnectedToInternet,
                                 onTap: () async {
@@ -453,17 +413,16 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   Get.to(
                                     () => TaskFormScreen(
                                       isEdit: true,
-                                      id: mitController.orderHistoryModel.value
-                                              .data?.data?[index].id
-                                              .toString() ??
-                                          '',
+                                      id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ?? '',
                                     ),
                                   );
                                 },
                                 title: data?.outletName ?? '',
                                 channel: data?.channelName ?? '',
                                 ouName: data?.ouName ?? '',
-                                status: 'Completed',
+                                status: (data?.submittedAnswerFlag.toString() ?? '').contains('0')
+                                    ? 'In-Progress'
+                                    : 'Completed',
                                 bgColor: getRandomColorForIndex(index, [
                                   AppColors.orderCardColorF1,
                                   AppColors.orderCardColorF2,
@@ -472,6 +431,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   AppColors.orangeColorLight,
                                   AppColors.greenDarkColor,
                                 ]),
+                                submittedAnswerFlag: data?.submittedAnswerFlag ?? <int>[],
                               );
                             },
                             padding: const EdgeInsets.all(16),
@@ -593,6 +553,7 @@ class OrderItem extends StatelessWidget {
   final Color bgColor;
   final bool isConnectedToInternet;
   final void Function()? onTap;
+  final List<int>? submittedAnswerFlag;
 
   const OrderItem({
     super.key,
@@ -604,6 +565,7 @@ class OrderItem extends StatelessWidget {
     required this.ouName,
     required this.onTap,
     required this.isConnectedToInternet,
+    this.submittedAnswerFlag,
   });
 
   @override
@@ -676,14 +638,13 @@ class OrderItem extends StatelessWidget {
                       child: ListView.builder(
                         padding: EdgeInsets.only(left: 8),
                         scrollDirection: Axis.horizontal,
-                        itemCount: 3,
+                        itemCount: submittedAnswerFlag?.length ?? 0,
                         itemBuilder: (context, index) {
-                          bool? isCompleted;
                           return Container(
-                            margin: EdgeInsets.symmetric(horizontal: 2),
+                            margin: const EdgeInsets.symmetric(horizontal: 2),
                             decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: isCompleted ?? false
+                                color: submittedAnswerFlag?[index] == 1
                                     ? AppColors.greenDarkColor
                                     : AppColors.containerShadesColor),
                             child: Padding(
@@ -700,13 +661,13 @@ class OrderItem extends StatelessWidget {
                     ),
                   ],
                 ),
+                if(status.toUpperCase() != 'COMPLETED')
                 Center(
                   child: GestureDetector(
                     onTap: onTap,
                     child: Container(
                       decoration: BoxDecoration(
-                          border: Border.all(color: AppColors.red),
-                          borderRadius: BorderRadius.circular(5)),
+                          border: Border.all(color: AppColors.red), borderRadius: BorderRadius.circular(5)),
                       child: Padding(
                         padding: const EdgeInsets.all(4.0),
                         child: Row(
@@ -734,9 +695,7 @@ class OrderItem extends StatelessWidget {
       ),
     );
   }
-
 }
-
 
 class OpenCirclePainter extends CustomPainter {
   final Color borderColor;
