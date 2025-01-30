@@ -91,7 +91,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         ],
       ),
       bottomSheet: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Row(
           children: [
             Expanded(
@@ -175,25 +175,6 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
           // ),
           Row(
             children: [
-              AppText(
-                text: 'Comments',
-                fontSize: 16.dp,
-                color: Colors.black,
-                fontWeight: FontWeight.w700,
-              ),
-              SizedBox(width: 6),
-              AppText(
-                text: '546',
-                fontSize: 14.dp,
-                color: AppColors.red,
-                fontWeight: FontWeight.w400,
-              ),
-            ],
-          ),
-          SizedBox(height: 8),
-
-          Row(
-            children: [
               roundNetworkCacheImgWidget(
                 imageUrl: '',
                 height: 29.dp,
@@ -213,21 +194,56 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
               ),
             ],
           ),
+          SizedBox(height: 8),
+
+          Wrap(
+            children: [
+              AppText(
+                maxLines: 4,
+                text:
+                'Happiness Bottled for You! Open the Adventures of Coca-Cola ❤️ #TasteTheFeeling',
+                fontWeight: FontWeight.w400,
+                fontSize: 14.dp,
+                // textAlign: TextAlign.center,
+                // letterSpacing: 0.5,
+              ),
+            ],
+          ),
+          SizedBox(height: 8),
+
+          Row(
+            children: [
+              AppText(
+                text: 'Comments',
+                fontSize: 16.dp,
+                color: Colors.black,
+                fontWeight: FontWeight.w700,
+              ),
+              SizedBox(width: 6),
+              AppText(
+                text: '546',
+                fontSize: 14.dp,
+                color: AppColors.red,
+                fontWeight: FontWeight.w400,
+              ),
+            ],
+          ),
           Obx(
             () =>
                 // homeController.isCommentLoading.value
                 //     ? loadingWidget()
                 //     :
                 (homeController.commentListModel.value.data?.data ?? []).isEmpty
-                    ? Center(
-                        child: AppText(
-                          text: 'No Data Found...',
-                          fontWeight: FontWeight.w400,
-                          fontSize: 17.dp,
-                          textAlign: TextAlign.center,
-                          letterSpacing: 0.5,
-                        ),
-                      )
+                    ? const SizedBox()
+                    // Center(
+                    //         child: AppText(
+                    //           text: 'No Data Found...',
+                    //           fontWeight: FontWeight.w400,
+                    //           fontSize: 17.dp,
+                    //           textAlign: TextAlign.center,
+                    //           letterSpacing: 0.5,
+                    //         ),
+                    //       )
                     : Expanded(
                         child: CustomListView<CommentListData>(
                             fetchMore: homeController.commentHasMoreData.value,
