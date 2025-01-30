@@ -35,13 +35,15 @@ class _SummaryScreenState extends State<SummaryScreen> {
   bool isConnectedToInternet = false;
   final ScrollController _scrollController = ScrollController();
   late TutorialCoachMark tutorialCoachMark;
-  final GlobalKey _buttonKey = GlobalKey();
-  final GlobalKey _textFieldKey = GlobalKey();
-  final GlobalKey _fabKey = GlobalKey();
+  final GlobalKey _qrButtonKey = GlobalKey();
+  final GlobalKey _teamMembersKey = GlobalKey();
+  final GlobalKey _ordersKey = GlobalKey();
+  final GlobalKey _addNewKey = GlobalKey();
 
   apiCall() async {
     mitController.currentPage.value = 1;
-    await mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value);
+    await mitController.getOrdersHistoryService(
+        pageNo: mitController.currentPage.value);
     // isConnectedToInternet = await CheckInternetConnection().internetAvailable();
     // setState(() {});
   }
@@ -49,8 +51,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
   @override
   void initState() {
     super.initState();
-    _scrollController.addListener(_onScroll);
-
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await apiCall();
 
@@ -62,75 +62,96 @@ class _SummaryScreenState extends State<SummaryScreen> {
   }
 
   void showTutorial() {
-    tutorialCoachMark = TutorialCoachMark(
-      targets: _createTargets(),
-      colorShadow: Colors.black.withOpacity(0.7),
-      textSkip: "SKIP",
-      paddingFocus: 10,
-      onFinish: () {
-        print("Tutorial finished");
-      },
-    )..show(context: context);
-  }
+    final steps = [
+      TourStep(
+        targetKey: _qrButtonKey,
+        title: 'Join now',
+        content: 'Bar code to join new team members',
+        alignment: Alignment.bottomLeft,
 
-  List<TargetFocus> _createTargets() {
-    return [
-      TargetFocus(
-        identify: "Button",
-        keyTarget: _buttonKey,
-        contents: [
-          TargetContent(
-            align: ContentAlign.bottom,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("This is the main action button.", style: TextStyle(color: Colors.white, fontSize: 18)),
-                Text("Tap here to proceed.", style: TextStyle(color: Colors.white70)),
-              ],
+        customContent: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('1/4'),
+            const Text('Join now'),
+            QrImageView(
+              padding: EdgeInsets.zero,
+              dataModuleStyle: const QrDataModuleStyle(
+                dataModuleShape: QrDataModuleShape.square,
+                color: AppColors.primaryColor1,
+              ),
+              eyeStyle: const QrEyeStyle(
+                eyeShape: QrEyeShape.square,
+                color: AppColors.primaryColor1,
+              ),
+              data: AppSharedPreference.getRlId ?? '',
+              version: QrVersions.auto,
+              size: 44,
             ),
-          ),
-        ],
+            const Text('Bar code to join new team members'),
+          ],
+        ),
       ),
-      TargetFocus(
-        identify: "TextField",
-        keyTarget: _textFieldKey,
-        contents: [
-          TargetContent(
-            align: ContentAlign.top,
-            child: Text("Enter your details here.", style: TextStyle(color: Colors.white, fontSize: 18)),
-          ),
-        ],
+      TourStep(
+        targetKey: _teamMembersKey,
+        title: 'Team Members',
+        content: 'View and manage your team members here.',
+        alignment: Alignment.topLeft,
+
       ),
-      TargetFocus(
-        identify: "FAB",
-        keyTarget: _fabKey,
-        contents: [
-          TargetContent(
-            align: ContentAlign.top,
-            child: Text("This floating action button lets you add new items.",
-                style: TextStyle(color: Colors.white, fontSize: 18)),
-          ),
-        ],
+      TourStep(
+        targetKey: _ordersKey,
+        title: 'Orders',
+        content: 'Track and manage your orders in this section.',
+        alignment: Alignment.topRight,
+
+      ),
+      TourStep(
+        targetKey: _addNewKey,
+        title: 'Add New',
+        content: 'Create new orders or add items here.',
+        alignment: Alignment.topLeft,
+
       ),
     ];
+
+    // Show the guided tour
+    OverlayEntry overlayEntry = OverlayEntry(
+      builder: (context) => GuidedTour(
+        steps: steps,
+        onComplete: () {
+          print("Tutorial finished");
+        },
+        onSkip: () {
+          print("Tutorial skipped");
+        },
+      ),
+    );
+
+    Overlay.of(context).insert(overlayEntry);
   }
 
-  void _onScroll() {
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
-        mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
-        !mitController.isLoadingMore.value) {
-      mitController.isLoadingMore.value = true;
+// Call showTutorial in initState or wherever appropriate
 
-      mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value + 1).then((_) {
-        if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
-          mitController.currentPage.value += 1;
-        }
-        mitController.isLoadingMore.value = false;
-      }).catchError((_) {
-        mitController.isLoadingMore.value = false;
-      });
-    }
-  }
+  // void _onScroll() {
+  //   if (_scrollController.position.pixels >=
+  //           _scrollController.position.maxScrollExtent &&
+  //       mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
+  //       !mitController.isLoadingMore.value) {
+  //     mitController.isLoadingMore.value = true;
+  //
+  //     mitController
+  //         .getOrdersHistoryService(pageNo: mitController.currentPage.value + 1)
+  //         .then((_) {
+  //       if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
+  //         mitController.currentPage.value += 1;
+  //       }
+  //       mitController.isLoadingMore.value = false;
+  //     }).catchError((_) {
+  //       mitController.isLoadingMore.value = false;
+  //     });
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -158,7 +179,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   () => mitController.orderHistoryLoading.value
                       ? const SizedBox()
                       : AppText(
-                          text: 'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                          text:
+                              'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
                           fontSize: 10,
                           fontWeight: FontWeight.w400,
                           color: AppColors.lightTextColor,
@@ -170,7 +192,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
             leading: Row(
               children: [
                 Column(
-                  key: _buttonKey,
+                  key: _qrButtonKey,
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -217,7 +239,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const Divider(thickness: 0.5),
                   // Stats Section
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18.0, vertical: 4),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -227,10 +250,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           children: [
                             // Custom Paint for Open Circle
                             CustomPaint(
-                              size: const Size(90, 90), // Adjust the size as needed
+                              size: const Size(
+                                  90, 90), // Adjust the size as needed
                               painter: OpenCirclePainter(
-                                borderColor: AppColors.red, // Set the border color
-                                strokeWidth: 2.0, // Adjust the stroke width as needed
+                                borderColor:
+                                    AppColors.red, // Set the border color
+                                strokeWidth:
+                                    2.0, // Adjust the stroke width as needed
                               ),
                             ),
                             // Content inside the circle
@@ -238,9 +264,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
+                                  text: mitController.orderHistoryModel.value
+                                              .activeUser
+                                              .toString() ==
+                                          'null'
                                       ? ''
-                                      : mitController.orderHistoryModel.value.activeUser.toString(),
+                                      : mitController
+                                          .orderHistoryModel.value.activeUser
+                                          .toString(),
                                   fontSize: 16.dp,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -261,11 +292,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           children: [
                             // Custom Paint for Open Circle
                             CustomPaint(
-                              size: const Size(90, 90), // Adjust the size as needed
+                              size: const Size(
+                                  90, 90), // Adjust the size as needed
                               painter: OpenCirclePainter(
                                 borderColor: AppColors.dashboardColor,
                                 // Set the border color
-                                strokeWidth: 2.0, // Adjust the stroke width as needed
+                                strokeWidth:
+                                    2.0, // Adjust the stroke width as needed
                               ),
                             ),
                             // Content inside the circle
@@ -273,14 +306,18 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
+                                  text: mitController
+                                              .orderHistoryModel.value.noOfTeams
+                                              .toString() ==
+                                          'null'
                                       ? ''
-                                      : mitController.orderHistoryModel.value.noOfTeams.toString(),
+                                      : mitController
+                                          .orderHistoryModel.value.noOfTeams
+                                          .toString(),
                                   fontSize: 16.dp,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 AppText(
-                                  key: _textFieldKey,
                                   textAlign: TextAlign.center,
                                   text: 'Total\nTeams',
                                   fontSize: 9.dp,
@@ -297,11 +334,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           children: [
                             // Custom Paint for Open Circle
                             CustomPaint(
-                              size: const Size(90, 90), // Adjust the size as needed
+                              size: const Size(
+                                  90, 90), // Adjust the size as needed
                               painter: OpenCirclePainter(
                                 borderColor: AppColors.orangeColor,
                                 // Set the border color
-                                strokeWidth: 2.0, // Adjust the stroke width as needed
+                                strokeWidth:
+                                    2.0, // Adjust the stroke width as needed
                               ),
                             ),
                             // Content inside the circle
@@ -309,9 +348,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
+                                  text: mitController.orderHistoryModel.value
+                                              .totalExecutions
+                                              .toString() ==
+                                          'null'
                                       ? ''
-                                      : mitController.orderHistoryModel.value.totalExecutions.toString(),
+                                      : mitController.orderHistoryModel.value
+                                          .totalExecutions
+                                          .toString(),
                                   fontSize: 16.dp,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -332,6 +376,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   ),
                   const Divider(thickness: 0.5),
                   Padding(
+                    key: _teamMembersKey,
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -380,7 +425,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       children: [
                         // const SizedBox(height: 20),
                         Obx(() {
-                          final teamMembers = mitController.orderHistoryModel.value.teamMembers;
+                          final teamMembers =
+                              mitController.orderHistoryModel.value.teamMembers;
                           if (teamMembers == null || teamMembers.isEmpty) {
                             return SizedBox(
                               width: MediaQuery.sizeOf(context).width,
@@ -437,7 +483,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const SizedBox(height: 8),
                   // Order Items
                   Expanded(
-                    child: (mitController.orderHistoryModel.value.data?.data ?? []).isEmpty
+                    key: _ordersKey,
+                    child: (mitController.orderHistoryModel.value.data?.data ??
+                                [])
+                            .isEmpty
                         ? const Center(
                             child: AppText(
                               text: 'No Order Found',
@@ -449,10 +498,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         : ListView.builder(
                             controller: _scrollController,
                             shrinkWrap: true,
-                            itemCount: (mitController.orderHistoryModel.value.data?.data?.length ?? 0) +
+                            itemCount: (mitController.orderHistoryModel.value
+                                        .data?.data?.length ??
+                                    0) +
                                 (mitController.isLoadingMore.value ? 1 : 0),
                             itemBuilder: (context, index) {
-                              if (index == mitController.orderHistoryModel.value.data?.data?.length) {
+                              if (index ==
+                                  mitController.orderHistoryModel.value.data
+                                      ?.data?.length) {
                                 return Padding(
                                   padding: EdgeInsets.only(bottom: 200.dp),
                                   child: Center(
@@ -460,16 +513,20 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                 );
                               }
-                              var data = mitController.orderHistoryModel.value.data?.data?[index];
+                              var data = mitController
+                                  .orderHistoryModel.value.data?.data?[index];
                               return OrderItem(
                                 isConnectedToInternet: isConnectedToInternet,
                                 onTap: () async {
                                   mitController.checkAndClearRlData();
-                                  if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
+                                  if ((AppSharedPreference.getRlId ?? '')
+                                      .isNotEmpty) {
                                     Get.to(
                                       () => TaskFormScreen(
                                         isEdit: true,
-                                        id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ??
+                                        id: mitController.orderHistoryModel
+                                                .value.data?.data?[index].id
+                                                .toString() ??
                                             '',
                                       ),
                                     );
@@ -478,9 +535,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 title: data?.outletName ?? '',
                                 channel: data?.channelName ?? '',
                                 ouName: data?.ouName ?? '',
-                                status: (data?.submittedAnswerFlag.toString() ?? '').contains('0')
-                                    ? 'In-Progress'
-                                    : 'Completed',
+                                status:
+                                    (data?.submittedAnswerFlag.toString() ?? '')
+                                            .contains('0')
+                                        ? 'In-Progress'
+                                        : 'Completed',
                                 bgColor: getRandomColorForIndex(index, [
                                   AppColors.orderCardColorF1,
                                   AppColors.orderCardColorF2,
@@ -489,7 +548,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   AppColors.orangeColorLight,
                                   AppColors.greenDarkColor,
                                 ]),
-                                submittedAnswerFlag: data?.submittedAnswerFlag ?? <int>[],
+                                submittedAnswerFlag:
+                                    data?.submittedAnswerFlag ?? <int>[],
                               );
                             },
                             padding: const EdgeInsets.all(16),
@@ -501,7 +561,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
               ),
       ),
       floatingActionButton: SizedBox(
-        key: _fabKey,
+        key: _addNewKey,
         width: MediaQuery.sizeOf(context).width / 2.6,
         child: Padding(
           padding: EdgeInsets.only(bottom: 60.dp),
@@ -729,7 +789,8 @@ class OrderItem extends StatelessWidget {
                       onTap: onTap,
                       child: Container(
                         decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.red), borderRadius: BorderRadius.circular(5)),
+                            border: Border.all(color: AppColors.red),
+                            borderRadius: BorderRadius.circular(5)),
                         child: Padding(
                           padding: const EdgeInsets.all(4.0),
                           child: Row(
@@ -788,3 +849,222 @@ class OpenCirclePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
+
+class TourStep {
+  final String title;
+  final String content;
+  final GlobalKey targetKey;
+  final Widget? customContent;
+  final AlignmentGeometry alignment;
+
+  TourStep({
+    required this.title,
+    required this.content,
+    required this.targetKey,
+    this.customContent,
+    this.alignment = Alignment.bottomLeft,
+  });
+}
+
+class GuidedTour extends StatefulWidget {
+  final List<TourStep> steps;
+  final VoidCallback? onComplete;
+  final VoidCallback? onSkip;
+
+  const GuidedTour({
+    Key? key,
+    required this.steps,
+    this.onComplete,
+    this.onSkip,
+  }) : super(key: key);
+
+  @override
+  State<GuidedTour> createState() => _GuidedTourState();
+}
+
+class _GuidedTourState extends State<GuidedTour> {
+  int currentStep = 0;
+  OverlayEntry? _overlayEntry;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _showOverlay();
+    });
+  }
+
+  void _showOverlay() {
+    _overlayEntry?.remove();
+    _overlayEntry = _createOverlayEntry();
+    Overlay.of(context).insert(_overlayEntry!);
+  }
+
+  OverlayEntry _createOverlayEntry() {
+    return OverlayEntry(
+      builder: (context) => _buildOverlay(),
+    );
+  }
+
+  Widget _buildOverlay() {
+    final step = widget.steps[currentStep];
+    final RenderBox? renderBox = step.targetKey.currentContext?.findRenderObject() as RenderBox?;
+    final targetPosition = renderBox?.localToGlobal(Offset.zero);
+    final targetSize = renderBox?.size;
+
+    if (targetPosition == null || targetSize == null) {
+      return const SizedBox.shrink();
+    }
+
+    final screenSize = MediaQuery.of(context).size;
+
+    // Calculate the position for the tooltip
+    double top = targetPosition.dy;
+    double left = targetPosition.dx;
+
+    switch (step.alignment) {
+      case Alignment.bottomLeft:
+        top += targetSize.height + 10;
+        break;
+      case Alignment.bottomRight:
+        top += targetSize.height + 10;
+        left += targetSize.width - 300;
+        break;
+      case Alignment.topLeft:
+        top -= 10;
+        break;
+      case Alignment.topRight:
+        top -= 10;
+        left += targetSize.width - 300;
+        break;
+      default:
+        top += targetSize.height + 10;
+    }
+
+    // Adjust if the tooltip would go off-screen
+    if (left + 300 > screenSize.width) {
+      left = screenSize.width - 310;
+    }
+    if (left < 10) {
+      left = 10;
+    }
+    if (top + 200 > screenSize.height) {
+      top = screenSize.height - 210;
+    }
+    if (top < 10) {
+      top = 10;
+    }
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: GestureDetector(
+            onTap: () {}, // Prevent taps from passing through
+            child: Container(color: Colors.black54),
+          ),
+        ),
+        Positioned(
+          top: top,
+          left: left,
+          child: Material(
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              width: 300,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${currentStep + 1}/${widget.steps.length}',
+                          style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          step.title,
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        ),
+                        const SizedBox(height: 8),
+                        step.customContent ?? Text(
+                          step.content,
+                          style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(16.0),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(color: Colors.grey[200]!, width: 1),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        TextButton(
+                          onPressed: () {
+                            _overlayEntry?.remove();
+                            widget.onSkip?.call();
+                          },
+                          child: const Text('Skip', style: TextStyle(color: Colors.grey)),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            if (currentStep < widget.steps.length - 1) {
+                              setState(() {
+                                currentStep++;
+                                _showOverlay();
+                              });
+                            } else {
+                              _overlayEntry?.remove();
+                              widget.onComplete?.call();
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                          ),
+                          child: Text(currentStep == widget.steps.length - 1 ? 'Finish' : 'Next'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  void dispose() {
+    _overlayEntry?.remove();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox.shrink();
+  }
+}
+
+

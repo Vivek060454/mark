@@ -95,6 +95,7 @@ class PostCard extends StatelessWidget {
               ? Container()
               : MyRippleEffectWidget(
                   onTap: () {
+                    onComments(post.id ?? 0);
                     Get.to(
                       PostDetailScreen(
                         items: post.media ?? [],

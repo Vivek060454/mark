@@ -38,6 +38,8 @@ class PostDetailScreen extends StatefulWidget {
 }
 
 class _PostDetailScreenState extends State<PostDetailScreen> {
+  final HomeController homeController = Get.find();
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -71,7 +73,6 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       body: Column(
         children: [
           ProductDetailCoursel<String?>(
-
             // aspectRatio: 15/15,
             items: widget.items,
             itemBuilder: (context, image, index) {
@@ -88,6 +89,34 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             ),
           ),
         ],
+      ),
+      bottomSheet: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: CustomTextField(
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                hintText: "Comment",
+                controller: homeController.commentText,
+              ),
+            ),
+            IconButton(
+              onPressed: homeController.isWriteCommentLoading.value
+                  ? null
+                  : () {
+                      if (homeController.commentText.text.isNotEmpty) {
+                        homeController.writeCommentController(
+                            postId: widget.postId);
+                      }
+                    },
+              icon: homeController.isWriteCommentLoading.value
+                  ? const CircularProgressIndicator()
+                  : const IconWidget(image: IconsAsset.share),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -144,11 +173,60 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
           //     size: 46.dp,
           //   ),
           // ),
-          AppText(
-            text: 'Comments',
-            fontSize: 16.dp,
-            color: Colors.black,
-            fontWeight: FontWeight.w700,
+          Row(
+            children: [
+              roundNetworkCacheImgWidget(
+                imageUrl: '',
+                height: 29.dp,
+                width: 29.dp,
+                fit: BoxFit.contain,
+                errorWidget: (p0, p1, p2) =>
+                    SvgPicture.asset(IconsAsset.profileNew),
+              ),
+              SizedBox(width: 8),
+              AppText(
+                text: 'Jitesh Jain',
+                fontWeight: FontWeight.w400,
+                fontSize: 17.dp,
+                // textAlign: TextAlign.center,
+                // letterSpacing: 0.5,
+                fontFamily: AppString.tcccFontFamilyName,
+              ),
+            ],
+          ),
+          SizedBox(height: 8),
+
+          Wrap(
+            children: [
+              AppText(
+                maxLines: 4,
+                text:
+                'Happiness Bottled for You! Open the Adventures of Coca-Cola ❤️ #TasteTheFeeling',
+                fontWeight: FontWeight.w400,
+                fontSize: 14.dp,
+                // textAlign: TextAlign.center,
+                // letterSpacing: 0.5,
+              ),
+            ],
+          ),
+          SizedBox(height: 8),
+
+          Row(
+            children: [
+              AppText(
+                text: 'Comments',
+                fontSize: 16.dp,
+                color: Colors.black,
+                fontWeight: FontWeight.w700,
+              ),
+              SizedBox(width: 6),
+              AppText(
+                text: '546',
+                fontSize: 14.dp,
+                color: AppColors.red,
+                fontWeight: FontWeight.w400,
+              ),
+            ],
           ),
           Obx(
             () =>
@@ -156,15 +234,16 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                 //     ? loadingWidget()
                 //     :
                 (homeController.commentListModel.value.data?.data ?? []).isEmpty
-                    ? Center(
-                        child: AppText(
-                          text: 'No Data Found...',
-                          fontWeight: FontWeight.w400,
-                          fontSize: 17.dp,
-                          textAlign: TextAlign.center,
-                          letterSpacing: 0.5,
-                        ),
-                      )
+                    ? const SizedBox()
+                    // Center(
+                    //         child: AppText(
+                    //           text: 'No Data Found...',
+                    //           fontWeight: FontWeight.w400,
+                    //           fontSize: 17.dp,
+                    //           textAlign: TextAlign.center,
+                    //           letterSpacing: 0.5,
+                    //         ),
+                    //       )
                     : Expanded(
                         child: CustomListView<CommentListData>(
                             fetchMore: homeController.commentHasMoreData.value,
@@ -264,102 +343,108 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                               SizedBox(
                                                 height: 5.dp,
                                               ),
-                                              comment.isTccc == 0
-                                                  ? MyRippleEffectWidget(
-                                                      onTap: () async {
-                                                        await homeController
-                                                            .translateComment(
-                                                                index);
-                                                      },
-                                                      child: Center(
-                                                        child: AppText(
-                                                          text: (homeController
-                                                                      .commentListModel
-                                                                      .value
-                                                                      .data
-                                                                      ?.data?[
-                                                                          index]
-                                                                      .isTranslated ??
-                                                                  false)
-                                                              ? 'Show Original'
-                                                              : 'Translate',
-                                                          fontWeight:
-                                                              FontWeight.w400,
-                                                          fontSize: 11.dp,
-                                                          color: Colors.blue,
-                                                        ),
-                                                      ),
-                                                    )
-                                                  : Container(),
+                                              Row(
+                                                children: [
+                                                  MyRippleEffectWidget(
+                                                    onTap: () async {
+                                                      if (!await CheckInternetConnection()
+                                                          .internetAvailable()) {
+                                                        AppSnackBar
+                                                            .noInterNetSnackBar();
+                                                        return;
+                                                      }
+                                                      if (isLiked.value) {
+                                                        isLiked.value = false;
+                                                        likesCount.value--;
+                                                        comment.isLikesByAuthUser =
+                                                            0;
+                                                        homeController
+                                                            .disLikeCommentController(
+                                                                commentId:
+                                                                    comment.id ??
+                                                                        0);
+                                                      } else {
+                                                        isLiked.value = true;
+                                                        likesCount.value++;
+                                                        comment.isLikesByAuthUser =
+                                                            1;
+                                                        homeController
+                                                            .likeCommentController(
+                                                                commentId:
+                                                                    comment.id ??
+                                                                        0);
+                                                      }
+                                                    },
+                                                    child: IconWidget(
+                                                      image: isLiked.value
+                                                          ? IconsAsset.favorite
+                                                          : IconsAsset
+                                                              .favoriteIcon,
+                                                      height: 16.dp,
+                                                      width: 16.dp,
+                                                    ),
+                                                  ),
+                                                  SizedBox(width: 4.dp),
+                                                  AppText(
+                                                    text: 'Like',
+                                                    // '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 12.dp,
+                                                    color: AppColors.red,
+                                                  ),
+                                                  SizedBox(width: 70.dp),
+                                                  comment.isTccc == 0
+                                                      ? MyRippleEffectWidget(
+                                                          onTap: () async {
+                                                            await homeController
+                                                                .translateComment(
+                                                                    index);
+                                                          },
+                                                          child: Center(
+                                                            child: AppText(
+                                                              text: (homeController
+                                                                          .commentListModel
+                                                                          .value
+                                                                          .data
+                                                                          ?.data?[
+                                                                              index]
+                                                                          .isTranslated ??
+                                                                      false)
+                                                                  ? 'Show Original'
+                                                                  : 'Translate',
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w400,
+                                                              fontSize: 11.dp,
+                                                              color:
+                                                                  Colors.blue,
+                                                            ),
+                                                          ),
+                                                        )
+                                                      : Container(),
+                                                ],
+                                              ),
                                             ],
                                           ),
                                         ),
-                                        Obx(
-                                          () => Column(
-                                            children: [
-                                              comment.isCommentByAuthUser == 1
-                                                  ? IconButton(
-                                                      onPressed: () {
-                                                        homeController
-                                                            .deleteCommentController(
-                                                          commentId:
-                                                              comment.id ?? 0,
-                                                          postId:
-                                                              comment.postId ??
-                                                                  0,
-                                                        );
-                                                      },
-                                                      icon: const Icon(
-                                                          Icons.delete))
-                                                  : Container(),
-                                              MyRippleEffectWidget(
-                                                onTap: () async {
-                                                  if (!await CheckInternetConnection()
-                                                      .internetAvailable()) {
-                                                    AppSnackBar
-                                                        .noInterNetSnackBar();
-                                                    return;
-                                                  }
-                                                  if (isLiked.value) {
-                                                    isLiked.value = false;
-                                                    likesCount.value--;
-                                                    comment.isLikesByAuthUser =
-                                                        0;
-                                                    homeController
-                                                        .disLikeCommentController(
-                                                            commentId:
-                                                                comment.id ??
-                                                                    0);
-                                                  } else {
-                                                    isLiked.value = true;
-                                                    likesCount.value++;
-                                                    comment.isLikesByAuthUser =
-                                                        1;
-                                                    homeController
-                                                        .likeCommentController(
-                                                            commentId:
-                                                                comment.id ??
-                                                                    0);
-                                                  }
-                                                },
-                                                child: IconWidget(
-                                                  image: isLiked.value
-                                                      ? IconsAsset.favorite
-                                                      : IconsAsset.favoriteIcon,
-                                                  height: 16.dp,
-                                                  width: 16.dp,
-                                                ),
-                                              ),
-                                              AppText(
-                                                text:
-                                                    '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 16.dp,
-                                                color: Colors.grey,
-                                              )
-                                            ],
-                                          ),
-                                        )
+                                        Column(
+                                          children: [
+                                            comment.isCommentByAuthUser == 1
+                                                ? IconButton(
+                                                    onPressed: () {
+                                                      homeController
+                                                          .deleteCommentController(
+                                                        commentId:
+                                                            comment.id ?? 0,
+                                                        postId:
+                                                            comment.postId ?? 0,
+                                                      );
+                                                    },
+                                                    icon: const Icon(
+                                                        Icons.delete))
+                                                : Container(),
+                                          ],
+                                        ),
                                       ])
                                     ],
                                   ),
@@ -371,34 +456,6 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                             }),
                       ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: CustomTextField(
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 14, horizontal: 16),
-                    hintText: "Comment",
-                    controller: homeController.commentText,
-                  ),
-                ),
-                IconButton(
-                  onPressed: homeController.isWriteCommentLoading.value
-                      ? null
-                      : () {
-                          if (homeController.commentText.text.isNotEmpty) {
-                            homeController.writeCommentController(
-                                postId: widget.postId);
-                          }
-                        },
-                  icon: homeController.isWriteCommentLoading.value
-                      ? const CircularProgressIndicator()
-                      : const IconWidget(image: IconsAsset.share),
-                ),
-              ],
-            ),
-          )
         ],
       ),
     );
