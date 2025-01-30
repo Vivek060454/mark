@@ -14,7 +14,7 @@ class FaceDetectCameraScreen extends StatefulWidget {
   final bool? uploadOnTheGo;
   final int checkRoutes;
 
-  const FaceDetectCameraScreen({super.key, this.index, this.uploadOnTheGo,this.checkRoutes=1});
+  const FaceDetectCameraScreen({super.key, this.index, this.uploadOnTheGo, this.checkRoutes = 1});
 
   @override
   State<FaceDetectCameraScreen> createState() => _FaceDetectCameraScreenState();
@@ -117,6 +117,21 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                                   controller.onTapFocus(details);
                                   controller.showFocus(details.localPosition);
                                 },
+                                onScaleStart: (details) {
+                                  controller.previousZoom.value = controller.isZooming.value;
+                                },
+                                onScaleUpdate: (ScaleUpdateDetails details) {
+                                  const sensitivityFactor = 0.05;
+                                  double scaleChange = details.scale - 1.0;
+
+                                  double newZoom = controller.previousZoom.value + scaleChange * sensitivityFactor;
+
+                                  newZoom = newZoom.clamp(0.6, 10);
+
+                                  controller.zoom(newZoom);
+
+                                  controller.previousZoom.value = newZoom;
+                                },
                                 child: CameraPreview(controller.cameraController),
                               ),
                             ),
@@ -139,30 +154,30 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                   (controller.detectedObjects ?? []).isNotEmpty)
                 controller.boundingBoxes2(controller.detectedObjects ?? []),
 
-              /// zoom slider
-              if (controller.cameraController.value.isInitialized)
-                Positioned(
-                  right: 5,
-                  top: MediaQuery.of(context).size.height / 3.7,
-                  child: Align(
-                    alignment: Alignment.topRight,
-                    child: SizedBox(
-                      height: 250,
-                      child: RotatedBox(
-                        quarterTurns: 3,
-                        child: Slider(
-                          value: controller.isZooming.value,
-                          min: 1.0,
-                          max: 8.0,
-                          onChanged: (value) => controller.zoom(value),
-                          activeColor: AppColors.primaryColor1,
-                          inactiveColor: AppColors.white,
-                          thumbColor: AppColors.primaryColor1,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+              // /// zoom slider
+              // if (controller.cameraController.value.isInitialized)
+              //   Positioned(
+              //     right: 5,
+              //     top: MediaQuery.of(context).size.height / 3.7,
+              //     child: Align(
+              //       alignment: Alignment.topRight,
+              //       child: SizedBox(
+              //         height: 250,
+              //         child: RotatedBox(
+              //           quarterTurns: 3,
+              //           child: Slider(
+              //             value: controller.isZooming.value,
+              //             min: 1.0,
+              //             max: controller.maxZoom.value,
+              //             onChanged: (value) => controller.zoom(value),
+              //             activeColor: AppColors.primaryColor1,
+              //             inactiveColor: AppColors.white,
+              //             thumbColor: AppColors.primaryColor1,
+              //           ),
+              //         ),
+              //       ),
+              //     ),
+              //   ),
 
               /// bottom buttons
               if (controller.cameraController.value.isInitialized)
@@ -252,7 +267,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
               if (controller.isLowLight.value)
                 Positioned(
                   right: MediaQuery.of(context).size.width / 2.35,
-                  bottom: MediaQuery.of(context).size.height / 7,
+                  bottom: MediaQuery.of(context).size.height / 5,
                   child: Container(
                     color: Colors.black54,
                     padding: const EdgeInsets.all(8.0),
@@ -262,6 +277,54 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+
+              /// ultra wide
+              if (controller.minZoom.value < 0.9)
+                Positioned(
+                  right: MediaQuery.of(context).size.width / 2.2,
+                  bottom: MediaQuery.of(context).size.height / 7,
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.zoom(controller.minZoom.value);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(8.0),
+                      decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                      child: const Text(
+                        '0.5x',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+              /// reset zoom to 1x
+              if (controller.isZooming.value != 1.0)
+                Positioned(
+                  right: MediaQuery.of(context).size.width / 20,
+                  bottom: MediaQuery.of(context).size.height / 7,
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.zoom(1);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(8.0),
+                      decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                      child: const Text(
+                        '1x',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
