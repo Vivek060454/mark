@@ -14,7 +14,10 @@ class CameraControllerX extends GetxController {
   RxBool showHint = false.obs;
   late CameraController cameraController;
   var isFlashOn = false.obs;
+  var previousZoom = 1.0.obs;
   var isZooming = 1.0.obs;
+  var minZoom = 1.0.obs;
+  var maxZoom = 1.0.obs;
   late List<CameraDescription> cameras;
   var isActive = true.obs;
   var isLowLight = false.obs;
@@ -40,14 +43,17 @@ class CameraControllerX extends GetxController {
       cameraController = CameraController(
         backCamera,
         ResolutionPreset.veryHigh,
-        imageFormatGroup: Platform.isAndroid
-            ? ImageFormatGroup.yuv420
-            : ImageFormatGroup.bgra8888,
+        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888,
         enableAudio: false,
       );
       await cameraController.initialize().then((_) {
         update();
       });
+      minZoom.value = await cameraController.getMinZoomLevel();
+      maxZoom.value = await cameraController.getMinZoomLevel();
+      isZooming.value = 1.0;
+      zoom(1);
+      print('maxZoom --- $maxZoom');
     }
   }
 
@@ -59,12 +65,16 @@ class CameraControllerX extends GetxController {
       cameraController = CameraController(
         cameras[cameraIndex],
         ResolutionPreset.veryHigh,
-        imageFormatGroup: Platform.isAndroid
-            ? ImageFormatGroup.yuv420
-            : ImageFormatGroup.bgra8888,
+        imageFormatGroup: Platform.isAndroid ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888,
         enableAudio: false,
       );
       await cameraController.initialize();
+      if (isFrontCamera.value) {
+        minZoom.value = 1.0;
+      } else {
+        minZoom.value = await cameraController.getMinZoomLevel();
+      }
+      maxZoom.value = await cameraController.getMinZoomLevel();
       cameraController.startImageStream(onLatestImageAvailable);
     } catch (e) {
       showHint.value = false;
@@ -151,8 +161,7 @@ class CameraControllerX extends GetxController {
   RxBool modelLoading = false.obs;
   RxBool predictingObjectDetection = false.obs;
   RxBool personDetect = false.obs;
-  RxList<ResultObjectDetection>? detectedObjects =
-      <ResultObjectDetection>[].obs;
+  RxList<ResultObjectDetection>? detectedObjects = <ResultObjectDetection>[].obs;
   ModelObjectDetection? objectModel;
 
   Future loadModel() async {
@@ -228,8 +237,7 @@ class CameraControllerX extends GetxController {
         // Start the stopwatch
         // Stopwatch stopwatch = Stopwatch()..start();
 
-        List<ResultObjectDetection> data =
-            await objectModel!.getCameraImagePrediction(
+        List<ResultObjectDetection> data = await objectModel!.getCameraImagePrediction(
           cameraImage,
           rotation: cameras.first.sensorOrientation,
           minimumScore: 0.3,
