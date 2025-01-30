@@ -11,7 +11,9 @@ class ImageView extends StatefulWidget {
   const ImageView({
     super.key,
     required this.size,
-    required this.image,  this.height, this.borderRadius,
+    required this.image,
+    this.height,
+    this.borderRadius,
   });
 
   final Size size;
@@ -86,7 +88,7 @@ class _ImageViewState extends State<ImageView> {
         widget.image.trim().toLowerCase().endsWith('.svg');
 
     return SizedBox(
-      height: widget.height?? 320.dp,
+      height: widget.height ?? 320.dp,
       child: Stack(
         children: [
           Container(
@@ -99,69 +101,71 @@ class _ImageViewState extends State<ImageView> {
             width: size.width,
             child: isImage
                 ? squareNetworkCacheImgWidget(
-
-              radius:widget.borderRadius ,
-              imageUrl: widget.image,
-              height: widget.height??290.dp,
-              width: MediaQuery.of(context).size.width,
-              fit: BoxFit.fill
-            )
+                    radius: widget.borderRadius,
+                    imageUrl: widget.image,
+                    height: widget.height ?? 290.dp,
+                    width: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                  )
                 : (isVideoInitialized && _videoController != null
-                ? Stack(
-              children: [
-                AspectRatio(
-                  aspectRatio: _videoController!.value.aspectRatio,
-                  child: VideoPlayer(_videoController!),
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: VideoProgressIndicator(
-                    _videoController!,
-                    allowScrubbing: true,
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.center,
-                  child: IconButton(
-                    iconSize: 64,
-                    icon: Icon(
-                      _videoController!.value.isPlaying
-                          ? Icons.pause_circle_filled
-                          : Icons.play_circle_filled,
-                      color: Colors.white,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        _videoController!.value.isPlaying
-                            ? _videoController!.pause()
-                            : _videoController!.play();
-                      });
-                    },
-                  ),
-                ),
-              ],
-            )
-                : Center(
-              child: Container(
-                height:widget.height?? 290.dp,
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                    color: Colors.grey[200],
-
-                  borderRadius: BorderRadius.circular(widget.borderRadius??0)
-                ),
-                child: Center(
-                  child: Text(
-                    "Invalid or unsupported format",
-                    style: TextStyle(
-                      fontSize: 14.dp,
-                      color: Colors.black,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            )),
+                    ? Stack(
+                        children: [
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width,
+                            child: AspectRatio(
+                              aspectRatio: _videoController!.value.aspectRatio,
+                              child: Align(
+                                alignment: Alignment.center,
+                                child: VideoPlayer(_videoController!),
+                              ),
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: VideoProgressIndicator(
+                              _videoController!,
+                              allowScrubbing: true,
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.center,
+                            child: IconButton(
+                              iconSize: 64,
+                              icon: Icon(
+                                _videoController!.value.isPlaying
+                                    ? Icons.pause_circle_filled
+                                    : Icons.play_circle_filled,
+                                color: Colors.white,
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  _videoController!.value.isPlaying
+                                      ? _videoController!.pause()
+                                      : _videoController!.play();
+                                });
+                              },
+                            ),
+                          ),
+                        ],
+                      )
+                    : Center(
+                        child: Container(
+                          height: widget.height ?? 290.dp,
+                          width: MediaQuery.of(context).size.width,
+                          decoration: BoxDecoration(
+                              color: Colors.grey[200], borderRadius: BorderRadius.circular(widget.borderRadius ?? 0)),
+                          child: Center(
+                            child: Text(
+                              "Invalid or unsupported format",
+                              style: TextStyle(
+                                fontSize: 14.dp,
+                                color: Colors.black,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      )),
           ),
         ],
       ),

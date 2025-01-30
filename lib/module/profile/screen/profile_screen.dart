@@ -474,9 +474,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(height: 8.dp),
                         menuOption(
-                          onTap: profileController.isLogOutLoading.value
-                              ? () {}
-                              : () {
+                          onTap: () {
                                   showLogoutBottomSheet(context, () async {
                                     await profileController.logOutApi();
                                   });

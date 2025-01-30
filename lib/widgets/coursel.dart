@@ -35,7 +35,8 @@ class CustomCoursel<T> extends StatefulWidget {
     this.autoPlayInterval = const Duration(seconds: 5),
     this.autoPlayAnimationDuration = const Duration(milliseconds: 1000),
     this.autoPlayCurve = Curves.easeInOut,
-    this.itemBuilder, this.hideIndicator,
+    this.itemBuilder,
+    this.hideIndicator,
   });
 
   @override
@@ -44,7 +45,6 @@ class CustomCoursel<T> extends StatefulWidget {
 
 class _CustomCourselState<T> extends State<CustomCoursel<T>> {
   int _currentSlider = 0;
-
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +55,8 @@ class _CustomCourselState<T> extends State<CustomCoursel<T>> {
             aspectRatio: widget.aspectRatio,
             viewportFraction: 1.0,
             autoPlay: widget.autoPlay,
+            scrollPhysics:
+                widget.items.length == 1 ? const NeverScrollableScrollPhysics() : const AlwaysScrollableScrollPhysics(),
             autoPlayInterval: widget.autoPlayInterval,
             autoPlayAnimationDuration: widget.autoPlayAnimationDuration,
             autoPlayCurve: widget.autoPlayCurve,
@@ -71,23 +73,22 @@ class _CustomCourselState<T> extends State<CustomCoursel<T>> {
                 : Container(); // Fallback if no itemBuilder provided
           }).toList(),
         ),
-        widget.hideIndicator==1? Container(): Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(widget.items.length, (index) {
-            return Container(
-              width: 7.0,
-              height: 7.0,
-              margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 4.0),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _currentSlider == index
-                    ? AppColors.red
-                    :AppColors.containerGreyColor,
+        widget.hideIndicator == 1
+            ? Container()
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(widget.items.length, (index) {
+                  return Container(
+                    width: 7.0,
+                    height: 7.0,
+                    margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 4.0),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _currentSlider == index ? AppColors.red : AppColors.containerGreyColor,
+                    ),
+                  );
+                }),
               ),
-            );
-          }),
-        ),
-
       ],
     );
   }
@@ -126,26 +127,21 @@ class CustomCourselCard extends StatelessWidget {
     return Padding(
       padding: padding ?? EdgeInsets.zero,
       child: MyRippleEffectWidget(
-        onTap: (){
+        onTap: () {
           onTab();
         },
         child: Container(
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.onInverseSurface,
-
             borderRadius: borderRadius ?? BorderRadius.zero,
           ),
           height: height ?? size.height * 0.15,
           width: width ?? size.width,
-          child:
-          squareNetworkCacheImgWidget(
+          child: squareNetworkCacheImgWidget(
             imageUrl: image,
             height: 290.dp,
-
             width: MediaQuery.of(context).size.width,
           ),
-
-
         ),
       ),
     );

@@ -25,6 +25,7 @@ class AppSharedPreference {
   static const String _avatarSelection = 'avatar_selection';
   static const String _avatarId = 'avatar_id';
   static const String _rlId = 'rl_id';
+  static const String _idCanNotClear = 'idCanNotClear';
 
   /// JWT
   static Future<void> setJwtToken(String jwtToken) async => await _getStorage.write(_jwtToken, jwtToken);
@@ -140,6 +141,10 @@ class AppSharedPreference {
   static Future<void> setOuColorCode(String color) async => await _getStorage.write(_ouColorCode, color);
 
   static String? get getOuColorCode => _getStorage.read(_ouColorCode);
+/// Ou color code
+  static Future<void> setIdNotToClear(String id) async => await _getStorage.write(_idCanNotClear, id);
+
+  static String? get getIdNotToClear => _getStorage.read(_idCanNotClear);
 
   /// clear one data
   static void clearRlIdKey() {
@@ -155,13 +160,14 @@ class AppSharedPreference {
   static Future<void> clearAllExceptRlId() async {
     final allKeys = _getStorage.getKeys();
     List<String> keysToRemove = [];
-
+    keysToRemove.clear();
     // Collect all keys to remove (except _rlId)
     for (String key in allKeys) {
-      if (key != _rlId) {
+      if (key != _rlId && key != _lastSubmissionDate && key != _idCanNotClear ) {
         keysToRemove.add(key);
       }
     }
+    print('keys --- $keysToRemove');
     for (String key in keysToRemove) {
       await _getStorage.remove(key);
     }

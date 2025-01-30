@@ -41,7 +41,7 @@ class MitController extends GetxController {
     } else {
       roleId.value = false;
     }
-    log('getRole id ${roleId.value} ${AppSharedPreference.getRoleId}');
+    log('getRole id ${roleId.value} ${AppSharedPreference.getRlId}');
   }
 
   clearCons() {
@@ -807,10 +807,16 @@ class MitController extends GetxController {
     if (AppSharedPreference.getRoleId != 2) {
       String currentDate = DateTime.now().toLocal().toString().substring(0, 10);
       String? lastOpenedDate = AppSharedPreference.getLastSubmissionDate ?? '';
+      print('currentDate --- $currentDate ---- $lastOpenedDate');
       if (lastOpenedDate != currentDate) {
         AppSharedPreference.clearRlIdKey();
+        print('clall -- ');
         getRole();
         Get.forceAppUpdate();
+        await AppSharedPreference.setLastSubmissionDate(currentDate);
+      } else if((lastOpenedDate ?? '').isEmpty) {
+        print('clall -- 22');
+
         await AppSharedPreference.setLastSubmissionDate(currentDate);
       }
     }

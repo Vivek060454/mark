@@ -51,6 +51,7 @@ class ProfileController extends GetxController {
           if (json['status'] == 'success') {
             profileModel.value = ProfileModel.fromJson(json);
             if (updateOtherData == true) {
+              AppSharedPreference.setIdNotToClear(profileModel.value.user?.id.toString() ?? '');
               AppSharedPreference.setOuShortName(profileModel.value.user?.acronynms ?? '');
               AppSharedPreference.setOuLongName(profileModel.value.user?.ouName ?? '');
               AppSharedPreference.setOuColorCode(profileModel.value.user?.ouColorCode ?? '');

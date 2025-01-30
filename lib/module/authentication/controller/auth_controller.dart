@@ -144,6 +144,9 @@ class AuthController extends GetxController {
             // );
             hasError.value = false;
             loginModel.value = LoginModel.fromJson(json);
+            if (AppSharedPreference.getIdNotToClear != (loginModel.value.user?.id ?? 0).toString()) {
+              AppSharedPreference.clearRlIdKey();
+            }
             AppSharedPreference.setJwtToken(loginModel.value.accessToken ?? '');
             AppSharedPreference.setUserId(loginModel.value.user?.id ?? 0);
             if ((loginModel.value.user?.roleId ?? 0) == 2) {
@@ -155,7 +158,7 @@ class AuthController extends GetxController {
             String profileImage = await saveImageLocally(loginModel.value.user?.profileImage ?? '');
             try {
               AppSharedPreference.setOfflineProfileImage(profileImage);
-            }catch (e){}
+            } catch (e) {}
             AppSharedPreference.setOnlineOuImage(loginModel.value.userDetails?.ouImage ?? '');
             AppSharedPreference.setAvatarId(loginModel.value.userDetails?.avatarId.toString() == 'null'
                 ? -1
