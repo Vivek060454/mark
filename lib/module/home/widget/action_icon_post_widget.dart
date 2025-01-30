@@ -29,7 +29,6 @@ final Color? iconColor;
     return Column(
       children: [
         IconWidget(
-          imageColor: iconColor,
           image: icon,
           onTap: () {
             onTapIcon();
