@@ -9,7 +9,7 @@ class ProductDetailCoursel<T> extends StatefulWidget {
   final Color borderColor;
   final double borderRadius;
   final double aspectRatio;
-
+  final int? hideIndicator;
   // Constructor with required and optional parameters
   const ProductDetailCoursel({
     super.key,
@@ -18,7 +18,7 @@ class ProductDetailCoursel<T> extends StatefulWidget {
     this.aspectRatio = 16 / 9,
     this.borderColor = Colors.grey,
     this.borderRadius = 16.0,
-
+    this.hideIndicator,
   });
 
   @override
@@ -33,6 +33,7 @@ class _ProductDetailCourselState<T> extends State<ProductDetailCoursel<T>> {
   @override
   Widget build(BuildContext context) {
     return CustomCoursel<T>(
+      hideIndicator:widget.hideIndicator,
       aspectRatio:widget.aspectRatio ,
       items: widget.items,
       itemBuilder: widget.itemBuilder,
