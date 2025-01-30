@@ -41,8 +41,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
   apiCall() async {
     mitController.currentPage.value = 1;
-    await mitController.getOrdersHistoryService(
-        pageNo: mitController.currentPage.value);
+    await mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value);
     // isConnectedToInternet = await CheckInternetConnection().internetAvailable();
     // setState(() {});
   }
@@ -85,10 +84,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("This is the main action button.",
-                    style: TextStyle(color: Colors.white, fontSize: 18)),
-                Text("Tap here to proceed.",
-                    style: TextStyle(color: Colors.white70)),
+                Text("This is the main action button.", style: TextStyle(color: Colors.white, fontSize: 18)),
+                Text("Tap here to proceed.", style: TextStyle(color: Colors.white70)),
               ],
             ),
           ),
@@ -100,8 +97,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
         contents: [
           TargetContent(
             align: ContentAlign.top,
-            child: Text("Enter your details here.",
-                style: TextStyle(color: Colors.white, fontSize: 18)),
+            child: Text("Enter your details here.", style: TextStyle(color: Colors.white, fontSize: 18)),
           ),
         ],
       ),
@@ -120,15 +116,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >=
-            _scrollController.position.maxScrollExtent &&
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
         mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
         !mitController.isLoadingMore.value) {
       mitController.isLoadingMore.value = true;
 
-      mitController
-          .getOrdersHistoryService(pageNo: mitController.currentPage.value + 1)
-          .then((_) {
+      mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value + 1).then((_) {
         if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
           mitController.currentPage.value += 1;
         }
@@ -459,9 +452,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             itemCount: (mitController.orderHistoryModel.value.data?.data?.length ?? 0) +
                                 (mitController.isLoadingMore.value ? 1 : 0),
                             itemBuilder: (context, index) {
-                              if (index ==
-                                  mitController.orderHistoryModel.value.data
-                                      ?.data?.length) {
+                              if (index == mitController.orderHistoryModel.value.data?.data?.length) {
                                 return Padding(
                                   padding: EdgeInsets.only(bottom: 200.dp),
                                   child: Center(
@@ -473,20 +464,16 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               return OrderItem(
                                 isConnectedToInternet: isConnectedToInternet,
                                 onTap: () async {
-                                  // !await CheckInternetConnection().internetAvailable()
-                                  //     ? AppSnackBar.showSnackBar(
-                                  //         message: 'Please Connect with Internet', title: 'Internet Connection')
-                                  //     : AppSnackBar.showSnackBar(
-                                  //         message: 'This feature is under development',
-                                  //         title: 'Coming soon!!',
-                                  //         backgroundColor: AppColors.secondaryColor,
-                                  //       );
-                                  Get.to(
-                                    () => TaskFormScreen(
-                                      isEdit: true,
-                                      id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ?? '',
-                                    ),
-                                  );
+                                  mitController.checkAndClearRlData();
+                                  if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
+                                    Get.to(
+                                      () => TaskFormScreen(
+                                        isEdit: true,
+                                        id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ??
+                                            '',
+                                      ),
+                                    );
+                                  }
                                 },
                                 title: data?.outletName ?? '',
                                 channel: data?.channelName ?? '',
@@ -521,14 +508,17 @@ class _SummaryScreenState extends State<SummaryScreen> {
           child: ElevatedButton(
             onPressed: () {
               mitController.clearCons();
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                backgroundColor: AppColors.lightShadeGreyColor,
-                builder: (context) => const CreateOrderScreen(
-                  isEdit: false,
-                ),
-              );
+              mitController.checkAndClearRlData();
+              if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: AppColors.lightShadeGreyColor,
+                  builder: (context) => const CreateOrderScreen(
+                    isEdit: false,
+                  ),
+                );
+              }
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFFF0000),
@@ -733,33 +723,33 @@ class OrderItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                if(status.toUpperCase() != 'COMPLETED')
-                Center(
-                  child: GestureDetector(
-                    onTap: onTap,
-                    child: Container(
-                      decoration: BoxDecoration(
-                          border: Border.all(color: AppColors.red), borderRadius: BorderRadius.circular(5)),
-                      child: Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.edit,
-                              color: AppColors.redColor,
-                            ),
-                            AppText(
-                              text: ' Edit ',
-                              color: AppColors.redColor,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 12.dp,
-                            ),
-                          ],
+                if (status.toUpperCase() != 'COMPLETED')
+                  Center(
+                    child: GestureDetector(
+                      onTap: onTap,
+                      child: Container(
+                        decoration: BoxDecoration(
+                            border: Border.all(color: AppColors.red), borderRadius: BorderRadius.circular(5)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.edit,
+                                color: AppColors.redColor,
+                              ),
+                              AppText(
+                                text: ' Edit ',
+                                color: AppColors.redColor,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12.dp,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
               ],
             ),
           ],
