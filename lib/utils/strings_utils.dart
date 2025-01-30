@@ -7,7 +7,6 @@ class AppString {
   static const ambridgeRegular = 'AmbridgeDemoRegular';
   static const aBeeZeeFont = 'ABeeZee';
 
-
   ///
   static const loading = 'Loading';
   static const pleaseWait = 'Please wait';
@@ -26,7 +25,6 @@ class AppString {
   static const awesome = ' Awesome! ';
   static const youAreAllSetFor = 'You are all set for';
   static const trueGlobalImpact = 'TRUE GLOBAL IMPACT';
-
 
   static const readyToDiveIn = ' Ready to dive in and make\nthings happen?';
 
@@ -52,7 +50,8 @@ class AppString {
   static const agreeAndProceed = 'Agree and Proceed';
 
   ///  progress step
-  static const twoClicksAway = "Hey, you're just 2\nclick away from\njoining us.";
+  static const twoClicksAway =
+      "Hey, you're just 2\nclick away from\njoining us.";
   static const loginCompletedSuccessfully = 'Login completed successfully';
   static const step = 'Step';
   static const languageSelection = 'Language selection';
@@ -91,4 +90,7 @@ class AppString {
   static const addAnotherImage = 'Add Another Image';
   static const submit = 'Submit';
   static const selectExecutionImage = 'Select Execution Image';
+
+  ///post
+  static const post = 'Post';
 }

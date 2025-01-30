@@ -281,7 +281,6 @@ class PostCard extends StatelessWidget {
       children: [
         Obx(
           () => ActionIconInPost(
-            iconColor: AppColors.unselectedLikeColor,
             height: 19.dp,
             width: 19.dp,
             favoriteIcon: isLiked.value ? true : false,
