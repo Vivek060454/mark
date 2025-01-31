@@ -367,44 +367,48 @@ class MitController extends GetxController {
   var outlets = <Outlet>[].obs;
 
   Future<void> fetchOutlets({bool? navigation}) async {
-    outlets.clear();
-    outlets.value = await DatabaseHelper.instance.fetchOutlets();
-    isSubmitLoading.value = false;
-    if (!await CheckInternetConnection().internetAvailable()) {
-      isSubmitLoading.value = false;
-      clearCons();
-      Navigator.pop(Get.context!);
-      Navigator.pop(Get.context!);
-    } else {
-      var filteredData = outlets.where((element) => element.isSynced == false).toList();
-      if (filteredData.isNotEmpty) {
-        for (var a in filteredData) {
-          await submitFormDataApi(
-            orderID: a.orderId,
-            offlineDataId: a.id,
-            outletName: a.outletName,
-            channelId: a.channelId,
-            userId: a.userId,
-            createdAt: a.createdAt,
-            milestoneId1: a.ml1Que,
-            milestoneId2: a.ml2Que,
-            milestoneId3: a.ml3Que,
-            milestoneId4: a.ml4Que,
-            milestoneId5: a.ml5Que,
-            milestoneAnswer1: a.ml1Ans,
-            milestoneAnswer2: a.ml2Ans,
-            milestoneAnswer3: a.ml3Ans,
-            milestoneAnswer4: a.ml4Ans,
-            milestoneAnswer5: a.ml5Ans,
-            milestoneImage1: a.ml1Img,
-            milestoneImage2: a.ml2Img,
-            milestoneImage3: a.ml3Img,
-            milestoneImage4: a.ml4Img,
-            milestoneImage5: a.ml5Img,
-            navigation: navigation,
-          );
+    try {
+      outlets.clear();
+      outlets.value = await DatabaseHelper.instance.fetchOutlets();
+      // isSubmitLoading.value = false;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        isSubmitLoading.value = false;
+        clearCons();
+        Navigator.pop(Get.context!);
+        Navigator.pop(Get.context!);
+      } else {
+        var filteredData = outlets.where((element) => element.isSynced == false).toList();
+        if (filteredData.isNotEmpty) {
+          for (var a in filteredData) {
+            await submitFormDataApi(
+              orderID: a.orderId,
+              offlineDataId: a.id,
+              outletName: a.outletName,
+              channelId: a.channelId,
+              userId: a.userId,
+              createdAt: a.createdAt,
+              milestoneId1: a.ml1Que,
+              milestoneId2: a.ml2Que,
+              milestoneId3: a.ml3Que,
+              milestoneId4: a.ml4Que,
+              milestoneId5: a.ml5Que,
+              milestoneAnswer1: a.ml1Ans,
+              milestoneAnswer2: a.ml2Ans,
+              milestoneAnswer3: a.ml3Ans,
+              milestoneAnswer4: a.ml4Ans,
+              milestoneAnswer5: a.ml5Ans,
+              milestoneImage1: a.ml1Img,
+              milestoneImage2: a.ml2Img,
+              milestoneImage3: a.ml3Img,
+              milestoneImage4: a.ml4Img,
+              milestoneImage5: a.ml5Img,
+              navigation: navigation,
+            );
+          }
         }
       }
+    }catch(e){
+      isSubmitLoading.value = false;
     }
   }
 
