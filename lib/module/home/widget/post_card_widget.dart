@@ -117,7 +117,7 @@ class PostCard extends StatelessWidget {
                                       alignment: Alignment.topRight,
                                       child: GestureDetector(
                                           onTap: () => Navigator.pop(context),
-                                          child: IconWidget(
+                                          child: const IconWidget(
                                               image: IconsAsset.cancel))),
                                   SizedBox(
                                     height: 10.dp,
@@ -239,7 +239,7 @@ class PostCard extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                IconWidget(image: IconsAsset.delete),
+                                const IconWidget(image: IconsAsset.delete),
                                 SizedBox(
                                   width: 5.dp,
                                 ),
@@ -257,7 +257,7 @@ class PostCard extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                IconWidget(image: IconsAsset.report),
+                                const IconWidget(image: IconsAsset.report),
                                 SizedBox(
                                   width: 5.dp,
                                 ),
@@ -391,7 +391,7 @@ class MediaGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (mediaUrls.isEmpty) return SizedBox.shrink();
+    if (mediaUrls.isEmpty) return const SizedBox.shrink();
 
     return Column(
       children: [

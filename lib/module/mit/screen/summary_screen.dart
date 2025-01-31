@@ -59,10 +59,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
       if (mounted) {
         setState(() {});
       }
-      // isNewUser ?
-      showTutorial()
-          // : () {}
-          ;
+      isNewUser ? showTutorial() : () {};
     });
     _scrollController.addListener(_onScroll);
   }
@@ -424,7 +421,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         ],
                       ),
                     ),
-                    Divider(
+                    const Divider(
                       thickness: 0.5,
                     ),
 
@@ -435,9 +432,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     //     )),
                     // Orders History Section
                     Padding(
-                      key: _ordersKey,
-                      padding: EdgeInsets.symmetric(horizontal: 16.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: AppText(
+                        key: _ordersKey,
                         text: 'Summary',
                         fontSize: 18,
                         fontWeight: FontWeight.w400,
@@ -526,7 +523,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ),
         ),
         floatingActionButton: SizedBox(
-          key: _addNewKey,
           width: MediaQuery.sizeOf(context).width / 2.6,
           child: Padding(
             padding: EdgeInsets.only(bottom: 60.dp),
@@ -561,6 +557,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const Icon(Icons.add, size: 20),
                   const SizedBox(width: 4), // Space between icon and text
                   AppText(
+                    key: _addNewKey,
                     text: 'Add new',
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -626,6 +623,32 @@ class TeamMemberAvatar extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class TeamMemberAvatarForTutorial extends StatelessWidget {
+  final String? imageUrl;
+
+  const TeamMemberAvatarForTutorial({
+    super.key,
+    this.imageUrl,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: roundNetworkCacheImgWidget(
+        imageUrl: imageUrl ?? '',
+        height: 35.dp,
+        width: 35.dp,
+        errorWidget: (p0, p1, p2) => SizedBox(
+          height: 35.dp,
+          width: 35.dp,
+          child: Image.asset('assets/icons/person.png'),
         ),
       ),
     );
@@ -724,7 +747,7 @@ class OrderItem extends StatelessWidget {
                       width: MediaQuery.sizeOf(context).width / 2.3,
                       height: MediaQuery.sizeOf(context).height * 0.03,
                       child: ListView.builder(
-                        padding: EdgeInsets.only(left: 8),
+                        padding: const EdgeInsets.only(left: 8),
                         scrollDirection: Axis.horizontal,
                         itemCount: submittedAnswerFlag?.length ?? 0,
                         itemBuilder: (context, index) {
@@ -761,7 +784,7 @@ class OrderItem extends StatelessWidget {
                           padding: const EdgeInsets.all(4.0),
                           child: Row(
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.edit,
                                 color: AppColors.redColor,
                               ),
@@ -916,15 +939,25 @@ class TutorialHelper {
                     ),
                     const SizedBox(height: 12),
                     QrImageView(
-                      data: qrData,
+                      padding: EdgeInsets.zero,
+                      dataModuleStyle: const QrDataModuleStyle(
+                        dataModuleShape: QrDataModuleShape.square,
+                        color: AppColors.primaryColor1,
+                      ),
+                      eyeStyle: const QrEyeStyle(
+                        eyeShape: QrEyeShape.square,
+                        color: AppColors.primaryColor1,
+                      ),
+                      data: '',
                       version: QrVersions.auto,
-                      size: 120,
-                      backgroundColor: Colors.white,
+                      size: 60,
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      "Bar code to join new team members",
-                      style: TextStyle(
+                    Text(
+                      AppSharedPreference.getRoleId == 2
+                          ? 'Share this Bar code for participants to join your team '
+                          : 'Bar code to join new team members',
+                      style: const TextStyle(
                         color: Colors.grey,
                         fontSize: 14,
                       ),
@@ -972,11 +1005,94 @@ class TutorialHelper {
           TargetContent(
             align: ContentAlign.bottom,
             builder: (context, controller) {
-              return _buildStandardTooltip(
-                stepNumber: "2/4",
-                title: "Team Members",
-                description: "View and manage your team members here",
-                controller: controller,
+              // return _buildStandardTooltip(
+              //   stepNumber: "2/4",
+              //   title: "Team Members",
+              //   description: "Your team members....",
+              //   controller: controller,
+              // );
+              return Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "2/4",
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      "Team Members",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 90,
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        scrollDirection: Axis.horizontal,
+                        itemCount: 4,
+                        itemBuilder: (context, index) {
+                          return const TeamMemberAvatarForTutorial(
+                              imageUrl: '');
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      "Your team members....",
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        TextButton(
+                          onPressed: () {
+                            controller.skip();
+                          },
+                          child: const Text(
+                            'Skip',
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            controller.next();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: const Text('Next'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               );
             },
           ),
@@ -994,8 +1110,9 @@ class TutorialHelper {
                 padding: const EdgeInsets.only(top: 50),
                 child: _buildStandardTooltip(
                   stepNumber: "3/4",
-                  title: "Orders",
-                  description: "Track and manage your orders in this section",
+                  title: "Your activity summary",
+                  description:
+                      "Check your in-progress and completed executions here....",
                   controller: controller,
                 ),
               );
@@ -1012,11 +1129,11 @@ class TutorialHelper {
             align: ContentAlign.top,
             builder: (context, controller) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 18.0),
+                padding: const EdgeInsets.only(bottom: 48.0),
                 child: _buildStandardTooltip(
                   stepNumber: "4/4",
                   title: "Add New",
-                  description: "Create new orders or add items here",
+                  description: "Add new Outlet from here",
                   controller: controller,
                   isLast: true,
                 ),
