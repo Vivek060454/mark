@@ -237,7 +237,8 @@ class HomeService {
 
       var request = http.MultipartRequest(
         'POST',
-        Uri.parse('http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/api/createPost'),
+
+        Uri.parse('${AppConfig.BASE_URL}${AppConfig.createPostUrl}'),
       );
 
       int mediaType = 1;

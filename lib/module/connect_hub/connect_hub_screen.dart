@@ -266,7 +266,10 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
                )
            ),
 
-            Expanded(child: ConnectHubListWidget(type: connectHubController.selectedIndexType.value,))
+            Expanded(child: ConnectHubListWidget(type: connectHubController.selectedIndexType.value,)),
+            SizedBox(
+              height: 8.dp,
+            ),
           ],
         ),
       )
