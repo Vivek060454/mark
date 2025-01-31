@@ -34,6 +34,7 @@ class LoginTextField extends StatelessWidget {
   final String? suffixImage;
   final Color? fillColor;
   final VoidCallback? onTap;
+  final Function(PointerDownEvent)? onTapOutSide;
   final Color? enableColor;
   final Color? disabledColor;
   final Color? focusedColor;
@@ -97,7 +98,7 @@ class LoginTextField extends StatelessWidget {
     this.labelText,
     this.labelFontSize,
     this.labelTextColor,
-    this.labelTextWeight,
+    this.labelTextWeight, this.onTapOutSide,
   });
 
   final ValueNotifier<bool> _isObscure = ValueNotifier(true);
@@ -113,6 +114,7 @@ class LoginTextField extends StatelessWidget {
         return Stack(
           children: [
             TextFormField(
+              onTapOutside:onTapOutSide ,
               scrollController: scrollController,
               onFieldSubmitted: onFieldSubmitted,
               showCursor: showCursor ?? true,

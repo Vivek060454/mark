@@ -88,7 +88,11 @@ class SelectLanguageAndAvatarController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('erorr/////${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -144,7 +148,11 @@ class SelectLanguageAndAvatarController extends GetxController {
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('erorr/////${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -214,7 +222,10 @@ class SelectLanguageAndAvatarController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('erorr${response.statusCode}');
+        }else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -291,7 +302,12 @@ class SelectLanguageAndAvatarController extends GetxController {
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('erorr${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -366,7 +382,12 @@ class SelectLanguageAndAvatarController extends GetxController {
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('erorr${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,

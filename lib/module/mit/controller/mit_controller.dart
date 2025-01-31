@@ -127,7 +127,11 @@ class MitController extends GetxController {
           } else {
             fetchLocalChannelData();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           errorInApiCall.value = true;
           fetchLocalChannelData();
           AppSnackBar.showSnackBar(
@@ -192,7 +196,12 @@ class MitController extends GetxController {
         if (response.statusCode == 401) {
           logoutHelper();
         } else {}
-      } else {
+      }
+
+      else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           message: response.body,
@@ -259,7 +268,12 @@ class MitController extends GetxController {
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           Get.back();
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
@@ -497,7 +511,11 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -644,7 +662,11 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           } else {}
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -712,7 +734,11 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           } else {}
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
@@ -781,7 +807,12 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           } else {}
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
