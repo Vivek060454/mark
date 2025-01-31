@@ -338,7 +338,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const AppText(
+                          AppText(
+                            key: _teamMembersKey,
+
                             text: 'Team members',
                             // color: AppColors.white,
                             fontSize: 16,
@@ -397,7 +399,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             }
 
                             return SizedBox(
-                              key: _teamMembersKey,
                               height: 100,
                               child: ListView.builder(
                                 padding: EdgeInsets.zero,
