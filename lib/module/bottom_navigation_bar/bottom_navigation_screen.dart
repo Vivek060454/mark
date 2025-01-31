@@ -129,6 +129,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
             child: Scaffold(
                 resizeToAvoidBottomInset: false,
                 backgroundColor: AppColors.white,
+
                 body: Obx(
                   () => Stack(
                     alignment: Alignment.bottomCenter,

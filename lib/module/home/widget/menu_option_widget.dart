@@ -62,28 +62,28 @@ class _MenuOptionState extends State<MenuOption> {
 //     right: 1,
 //     child: IconWidget(image: IconsAsset.quaterCircle)),
 //
-            Positioned(
-                top: position.dy + 10,
-                right: 90,
-                child: MyRippleEffectWidget(
-                    onTap: ()async{
-                      Get.toNamed(Routes.chatRoomScreen);
-                      // await FlutterCrispChat.openCrispChat(config: config);
-                      _removeOverlay();
-                    },
-                    child: IconWidget(
-                      image: IconsAsset.chat,
-                      height: 32.dp,
-                      width: 32.dp,
-                    ))),
-            Positioned(
-                top: position.dy + 60,
-                right: 65,
-                child: IconWidget(
-                  image: IconsAsset.notification,
-                  height: 32.dp,
-                  width: 32.dp,
-                )),
+//             Positioned(
+//                 top: position.dy + 10,
+//                 right: 90,
+//                 child: MyRippleEffectWidget(
+//                     onTap: ()async{
+//                       Get.toNamed(Routes.chatRoomScreen);
+//                       // await FlutterCrispChat.openCrispChat(config: config);
+//                       _removeOverlay();
+//                     },
+//                     child: IconWidget(
+//                       image: IconsAsset.chat,
+//                       height: 32.dp,
+//                       width: 32.dp,
+//                     ))),
+//             Positioned(
+//                 top: position.dy + 60,
+//                 right: 65,
+//                 child: IconWidget(
+//                   image: IconsAsset.notification,
+//                   height: 32.dp,
+//                   width: 32.dp,
+//                 )),
             Positioned(
                 top: position.dy + 90,
                 right: 15,

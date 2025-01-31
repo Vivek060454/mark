@@ -11,12 +11,13 @@ import '../../../model/ou_dashboard_data_model.dart';
 import '../../../utils/app_colors.dart';
 import '../service/mit_dashboard_service.dart';
 
-class MitDashboardController extends GetxController{
+class MitDashboardController extends GetxController {
   RxDouble currentHeight = 0.0.obs;
-RxInt totalExecution=0.obs;
+  RxInt totalExecution = 0.obs;
   Rx<OuDashboardModel> ouDashboardModel = OuDashboardModel().obs;
-  RxBool isOuLoading=false.obs;
-
+  RxBool isOuLoading = false.obs;
+  RxInt currentIndex = 0.obs; // Track the current index
+  RxInt currentStep = 0.obs; // Track the current step (1 to 4)
   Future<void> getOuApi() async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -29,7 +30,7 @@ RxInt totalExecution=0.obs;
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
-            totalExecution.value=ouDashboardModel.value.totalExecution??0;
+            totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -70,7 +71,8 @@ RxInt totalExecution=0.obs;
       isOuLoading.value = false;
     }
   }
-  Future<void> getCountryApi(int?id) async {
+
+  Future<void> getCountryApi(int? id) async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
@@ -82,7 +84,7 @@ RxInt totalExecution=0.obs;
           log("getCountryApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
-            totalExecution.value=ouDashboardModel.value.totalExecution??0;
+            totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -124,7 +126,7 @@ RxInt totalExecution=0.obs;
     }
   }
 
-  Future<void> getThirdApi(int?id) async {
+  Future<void> getThirdApi(int? id) async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
@@ -136,7 +138,7 @@ RxInt totalExecution=0.obs;
           log("getThirdApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
-            totalExecution.value=ouDashboardModel.value.totalExecution??0;
+            totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -178,7 +180,7 @@ RxInt totalExecution=0.obs;
     }
   }
 
-  Future<void> getFourthApi(int?id) async {
+  Future<void> getFourthApi(int? id) async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
@@ -190,7 +192,7 @@ RxInt totalExecution=0.obs;
           log("getFourthApi json:--> $json");
           if (json['status'] == 'success') {
             ouDashboardModel.value = OuDashboardModel.fromJson(json);
-            totalExecution.value=ouDashboardModel.value.totalExecution??0;
+            totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -232,4 +234,29 @@ RxInt totalExecution=0.obs;
     }
   }
 
+  void fetchDataForStep(int index, int id) {
+    switch (currentStep.value) {
+      case 1:
+        getCountryApi(id);
+        break;
+      case 2:
+        getThirdApi(id);
+        break;
+      case 3:
+        getFourthApi(id);
+        break;
+      default:
+        break;
+    }
+  }
+
+  void onItemTapped(int index, int id) {
+    // setState(() {
+      currentIndex.value = index;
+      log('gh//${index}');
+      // Change the header text based on the selected index
+      currentStep++; // Increment to next step
+      fetchDataForStep(index, id); // Trigger appropriate API based on the step
+    // });
+  }
 }

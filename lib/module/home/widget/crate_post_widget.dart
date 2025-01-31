@@ -351,7 +351,7 @@ class _DialogPostState extends State<DialogPost> {
                 ),
               ),
               SizedBox(height: 16.dp),
-              if (homeController.mediaFiles.isNotEmpty)
+              // if (homeController.mediaFiles.isNotEmpty)
                 SizedBox(
                   height: 70.dp,
                   width: 200.dp,
@@ -439,9 +439,9 @@ class _DialogPostState extends State<DialogPost> {
                           );
                         },
                       )),
-                )
-              else
-                Container(),
+                ),
+              // else
+              //   Container(),
               SizedBox(height: 16.dp),
               Center(
                 child: Container(

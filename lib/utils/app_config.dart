@@ -1,4 +1,6 @@
 class AppConfig {
+  // static const String BASE_URL =
+  //     "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
   static const String BASE_URL =
       // "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
       ///uat

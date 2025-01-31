@@ -83,6 +83,7 @@ class NetworkAPICall {
       if (response.statusCode == 401) {
         return http.Response(unauthorised, 401);
       }
+
       if (kDebugMode) {
         log('Response status: ${response.statusCode}');
         log('Response body: ${response.body}');
