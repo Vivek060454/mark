@@ -26,6 +26,7 @@ class AppSharedPreference {
   static const String _avatarId = 'avatar_id';
   static const String _rlId = 'rl_id';
   static const String _idCanNotClear = 'idCanNotClear';
+  static const String _isTutorialWatched = 'isTutorialWatched';
 
   /// JWT
   static Future<void> setJwtToken(String jwtToken) async => await _getStorage.write(_jwtToken, jwtToken);
@@ -48,7 +49,10 @@ class AppSharedPreference {
       await _getStorage.write(_avatarSelection, allTabPassed);
 
   static bool? get getAvatarPassed => _getStorage.read(_avatarSelection);
+  static Future<void> setTutorialDone(bool isWatched) async =>
+      await _getStorage.write(_isTutorialWatched, isWatched);
 
+  static bool? get getTutorialDone => _getStorage.read(_isTutorialWatched);
   /// User ID
   static Future<void> setUserId(int userId) async => await _getStorage.write(_userId, userId);
 
