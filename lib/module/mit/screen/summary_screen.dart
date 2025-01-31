@@ -59,6 +59,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
       }
       showTutorial();
     });
+    _scrollController.addListener(_onScroll);
+
   }
 
   void showTutorial() {
