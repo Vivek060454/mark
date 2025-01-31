@@ -524,8 +524,8 @@ class _HomeScreenState extends State<HomeScreen>
                                                         .getCommentController(
                                                             page: 1,
                                                             postId: postId);
-                                                    _buildBottomCommentSheet(
-                                                        postId);
+                                                    // _buildBottomCommentSheet(
+                                                    //     postId);
                                                   },
                                                   onShares: (postId) {
                                                     homeController
