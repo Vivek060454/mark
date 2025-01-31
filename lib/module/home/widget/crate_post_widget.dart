@@ -353,7 +353,7 @@ class _DialogPostState extends State<DialogPost> {
           ),
         ),
         SizedBox(height: 16.dp),
-        if (homeController.mediaFiles.isNotEmpty)
+        // if (homeController.mediaFiles.isNotEmpty)
           SizedBox(
             height: 60.dp,
             child: Obx(() => ListView.builder(
@@ -447,9 +447,9 @@ class _DialogPostState extends State<DialogPost> {
                 );
               },
             )),
-          )
-        else
-          Container(),
+          ),
+        // else
+        //   Container(),
         SizedBox(height: 16.dp),
 
         Center(

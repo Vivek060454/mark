@@ -1460,7 +1460,14 @@ class HomeController extends GetxController {
 
     if (mediaSource != null) {
       if (mediaSource == MediaSource.Image) {
-        Get.to(() => FaceDetectCameraScreen(checkRoutes: 2));
+try{
+  Navigator.push(context, MaterialPageRoute(builder: (context)=>FaceDetectCameraScreen(checkRoutes: 2)));
+  // Get.to(() => const FaceDetectCameraScreen(checkRoutes: 2));
+
+}
+catch(e){
+  log('///$e');
+}
         // pickImageFromCamera();
       } else if (mediaSource == MediaSource.Video) {
         pickVideoFromCamera();
