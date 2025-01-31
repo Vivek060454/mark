@@ -59,7 +59,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
       if (mounted) {
         setState(() {});
       }
-      isNewUser ? showTutorial() : () {};
+      !isNewUser ? showTutorial() : () {};
     });
     _scrollController.addListener(_onScroll);
   }
