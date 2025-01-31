@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -9,12 +7,10 @@ import 'package:get/get_core/src/get_main.dart';
 import '../../helper/number_formatter.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
-import '../../utils/navigation/navigation.dart';
 import '../../widgets/app_text.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/ripple_effect_widget.dart';
 import '../../widgets/tag_line_loader.dart';
-import '../home/widget/home_summary_detail_widget.dart';
 import '../home/widget/menu_option_widget.dart';
 import 'controller/mit_dashboard_controller.dart';
 

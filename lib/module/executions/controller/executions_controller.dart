@@ -78,7 +78,11 @@ class ExecutionsController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             backgroundColor: AppColors.red,
@@ -142,7 +146,12 @@ class ExecutionsController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             backgroundColor: AppColors.red,
@@ -248,7 +257,12 @@ class ExecutionsController extends GetxController {
           backgroundColor: AppColors.red,
           message: json["message"],
         );
-      } else {
+      }
+
+      else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           backgroundColor: AppColors.red,

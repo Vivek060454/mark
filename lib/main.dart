@@ -48,32 +48,32 @@ Future<void> _requestStoragePermission() async {
   final PermissionStatus photoPermission = await Permission.photos.status;
 
   // Check the status for each permission and handle accordingly
-  if (statusStorage.isGranted) {
-    print("Storage permission granted");
-  } else if (statusStorage.isDenied) {
-    print("Storage permission denied");
-  } else if (statusStorage.isPermanentlyDenied) {
-    print("Storage permission permanently denied");
-    openAppSettings();
-  }
-
-  if (statusPhotos.isGranted) {
-    print("Photos permission granted");
-  } else if (statusPhotos.isDenied) {
-    print("Photos permission denied");
-  } else if (statusPhotos.isPermanentlyDenied) {
-    print("Photos permission permanently denied");
-    openAppSettings();
-  }
-
-  if (statusCamera.isGranted) {
-    print("Camera permission granted");
-  } else if (statusCamera.isDenied) {
-    print("Camera permission denied");
-  } else if (statusCamera.isPermanentlyDenied) {
-    print("Camera permission permanently denied");
-    openAppSettings();
-  }
+  // if (statusStorage.isGranted) {
+  //   print("Storage permission granted");
+  // } else if (statusStorage.isDenied) {
+  //   print("Storage permission denied");
+  // } else if (statusStorage.isPermanentlyDenied) {
+  //   print("Storage permission permanently denied");
+  //   openAppSettings();
+  // }
+  //
+  // if (statusPhotos.isGranted) {
+  //   print("Photos permission granted");
+  // } else if (statusPhotos.isDenied) {
+  //   print("Photos permission denied");
+  // } else if (statusPhotos.isPermanentlyDenied) {
+  //   print("Photos permission permanently denied");
+  //   openAppSettings();
+  // }
+  //
+  // if (statusCamera.isGranted) {
+  //   print("Camera permission granted");
+  // } else if (statusCamera.isDenied) {
+  //   print("Camera permission denied");
+  // } else if (statusCamera.isPermanentlyDenied) {
+  //   print("Camera permission permanently denied");
+  //   openAppSettings();
+  // }
 
   // Request permission for photo manager (for accessing media storage)
   final PermissionState permission = await PhotoManager.requestPermissionExtend();

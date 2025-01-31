@@ -180,13 +180,19 @@ class HomeController extends GetxController {
         }
       } else if (response.statusCode == 500) {
         AppSnackBar.serverErrorSnackBar();
-      } else if (response.statusCode == 401 || response.statusCode == 408) {
+      }
+
+      else if (response.statusCode == 401 || response.statusCode == 408) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: 'Error',
           message: json["message"],
         );
-      } else {
+      }
+      else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           message: response.body,
@@ -230,13 +236,19 @@ class HomeController extends GetxController {
             // } else {
             await DatabaseHelperV2().saveScoreCard(scoreCardModelToJson(newScoreCard));
             // }
-          } else {
+          }
+
+          else {
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: json["message"],
             );
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -289,7 +301,11 @@ class HomeController extends GetxController {
             message: json["message"],
           );
         }
-      } else {
+      }
+      else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           message: response.body,
@@ -338,7 +354,9 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -347,7 +365,11 @@ class HomeController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -433,13 +455,19 @@ class HomeController extends GetxController {
             //   message: 'There are no comments for this post.',
             // );
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
         }
-      } else {
+      }
+
+      else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           message: response.body,
@@ -522,7 +550,11 @@ class HomeController extends GetxController {
             message: json["message"],
           );
         }
-      } else {
+      }
+      else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           message: response.body,
@@ -568,13 +600,20 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -610,13 +649,19 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -658,13 +703,20 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -705,13 +757,20 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -758,13 +817,20 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -806,13 +872,20 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -854,13 +927,19 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+      else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+      else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -902,13 +981,20 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -952,13 +1038,18 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+       else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -966,6 +1057,9 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
+
+
+
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),
@@ -1247,13 +1341,19 @@ class HomeController extends GetxController {
         }
       } else if (response.statusCode == 500) {
         AppSnackBar.serverErrorSnackBar();
-      } else if (response.statusCode == 401 || response.statusCode == 408) {
+      }
+    else if (response.statusCode == 401 || response.statusCode == 408) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: 'Error',
           message: json["message"],
         );
-      } else {
+      }
+
+      else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      }
+    else {
         AppSnackBar.showSnackBar(
           title: 'Error Status Code ${response.statusCode}',
           message: response.body,
@@ -1614,7 +1714,9 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -1623,7 +1725,11 @@ class HomeController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,

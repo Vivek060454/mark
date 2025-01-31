@@ -270,6 +270,10 @@ class _LoginScreenState extends State<LoginScreen>
                           child: authController.tabIndex.value == 0
                               ? LoginTextField(
                                   keyboardType: TextInputType.phone,
+                                  textInputAction: TextInputAction.done,
+                            onTapOutSide:(PointerDownEvent pony ){
+                              FocusManager.instance.primaryFocus?.unfocus();
+                            },
                                   controller: authController.loginIdPhone,
                                   textInputFormatter: [
                                     FilteringTextInputFormatter.digitsOnly,
@@ -366,6 +370,10 @@ class _LoginScreenState extends State<LoginScreen>
                                 )
                               : LoginTextField(
                                   keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.done,
+                            onTapOutSide:(PointerDownEvent pony ){
+                              FocusManager.instance.primaryFocus?.unfocus();
+                            },
                                   controller: authController.loginIdEmail,
                                   onChanged: (val) {
                                     authController.isValidEmail(val);

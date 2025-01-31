@@ -40,7 +40,11 @@ class MitDashboardController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+        else if (response.statusCode == 429) {
+          log('erorr/////${response.statusCode}');
+        }
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -94,7 +98,9 @@ class MitDashboardController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -104,7 +110,11 @@ class MitDashboardController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('erorr/////${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             backgroundColor: AppColors.red,
@@ -148,7 +158,9 @@ class MitDashboardController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -158,7 +170,11 @@ class MitDashboardController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('erorr/////${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             backgroundColor: AppColors.red,
@@ -202,7 +218,9 @@ class MitDashboardController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        } else if (response.statusCode == 401 || response.statusCode == 408) {
+        }
+
+        else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: 'Error',
@@ -212,7 +230,11 @@ class MitDashboardController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          log('erorr/////${response.statusCode}');
+        }
+        else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             backgroundColor: AppColors.red,
