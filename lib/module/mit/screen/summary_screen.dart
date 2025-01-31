@@ -62,73 +62,91 @@ class _SummaryScreenState extends State<SummaryScreen> {
   }
 
   void showTutorial() {
-    final steps = [
-      TourStep(
-        targetKey: _qrButtonKey,
-        title: 'Join now',
-        content: 'Bar code to join new team members',
-        alignment: Alignment.bottomLeft,
+    tutorialCoachMark = TutorialCoachMark(
+      targets: _createTargets(),
+      colorShadow: AppColors.white,
+      textSkip: "SKIP",
+      paddingFocus: 10,
+      onFinish: () {
+        print("Tutorial finished");
+      },
+    )..show(context: context);
+  }
 
-        customContent: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('1/4'),
-            const Text('Join now'),
-            QrImageView(
-              padding: EdgeInsets.zero,
-              dataModuleStyle: const QrDataModuleStyle(
-                dataModuleShape: QrDataModuleShape.square,
-                color: AppColors.primaryColor1,
+  List<TargetFocus> _createTargets() {
+    return [
+      TargetFocus(
+        identify: "qr",
+        keyTarget: _qrButtonKey,
+        contents: [
+          TargetContent(
+            align: ContentAlign.bottom,
+            child: Dialog(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AppText(text: "1/4"),
+                    const AppText(text: "Join now"),
+                    QrImageView(
+                      padding: EdgeInsets.zero,
+                      dataModuleStyle: const QrDataModuleStyle(
+                        dataModuleShape: QrDataModuleShape.square,
+                        color: AppColors.primaryColor1,
+                      ),
+                      eyeStyle: const QrEyeStyle(
+                        eyeShape: QrEyeShape.square,
+                        color: AppColors.primaryColor1,
+                      ),
+                      data: AppSharedPreference.getRlId ?? '',
+                      version: QrVersions.auto,
+                      size: 44,
+                    ),
+                    const AppText(text: "Bar code to join new team members"),
+                  ],
+                ),
               ),
-              eyeStyle: const QrEyeStyle(
-                eyeShape: QrEyeShape.square,
-                color: AppColors.primaryColor1,
-              ),
-              data: AppSharedPreference.getRlId ?? '',
-              version: QrVersions.auto,
-              size: 44,
             ),
-            const Text('Bar code to join new team members'),
-          ],
-        ),
+          ),
+        ],
       ),
-      TourStep(
-        targetKey: _teamMembersKey,
-        title: 'Team Members',
-        content: 'View and manage your team members here.',
-        alignment: Alignment.topLeft,
-
+      TargetFocus(
+        identify: "team",
+        keyTarget: _teamMembersKey,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: const Text("Enter your details here.",
+                style: TextStyle(color: Colors.white, fontSize: 18)),
+          ),
+        ],
       ),
-      TourStep(
-        targetKey: _ordersKey,
-        title: 'Orders',
-        content: 'Track and manage your orders in this section.',
-        alignment: Alignment.topRight,
-
+      TargetFocus(
+        identify: "order",
+        keyTarget: _ordersKey,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: const Text(
+                "This floating action button lets you add new items.",
+                style: TextStyle(color: Colors.white, fontSize: 18)),
+          ),
+        ],
       ),
-      TourStep(
-        targetKey: _addNewKey,
-        title: 'Add New',
-        content: 'Create new orders or add items here.',
-        alignment: Alignment.topLeft,
-
+      TargetFocus(
+        identify: "add",
+        keyTarget: _addNewKey,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: const Text(
+                "This floating action button lets you add new items.",
+                style: TextStyle(color: Colors.white, fontSize: 18)),
+          ),
+        ],
       ),
     ];
-
-    // Show the guided tour
-    OverlayEntry overlayEntry = OverlayEntry(
-      builder: (context) => GuidedTour(
-        steps: steps,
-        onComplete: () {
-          print("Tutorial finished");
-        },
-        onSkip: () {
-          print("Tutorial skipped");
-        },
-      ),
-    );
-
-    Overlay.of(context).insert(overlayEntry);
   }
 
 // Call showTutorial in initState or wherever appropriate
@@ -192,13 +210,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
             leading: Row(
               children: [
                 Column(
-                  key: _qrButtonKey,
                   children: [
                     GestureDetector(
                       onTap: () {
                         enLargeQr();
                       },
                       child: QrImageView(
+                        key: _qrButtonKey,
                         padding: EdgeInsets.zero,
                         dataModuleStyle: const QrDataModuleStyle(
                           dataModuleShape: QrDataModuleShape.square,
@@ -376,7 +394,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   ),
                   const Divider(thickness: 0.5),
                   Padding(
-                    key: _teamMembersKey,
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -448,6 +465,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               itemBuilder: (context, index) {
                                 final member = teamMembers[index];
                                 return TeamMemberAvatar(
+                                    key: _teamMembersKey,
                                     name: member.name ?? "",
                                     imageUrl: member.profileImage,
                                     color: getRandomColorForIndex(index, [
@@ -463,7 +481,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       ],
                     ),
                   ),
-                  const Divider(thickness: 0.5),
+                  Divider(
+                    thickness: 0.5,
+                  ),
 
                   // Center(
                   //     child: Padding(
@@ -471,7 +491,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   //       child: Image.asset('assets/icons/vertical_lines.png'),
                   //     )),
                   // Orders History Section
-                  const Padding(
+                   Padding(
+                    key: _ordersKey,
                     padding: EdgeInsets.symmetric(horizontal: 16.0),
                     child: AppText(
                       text: 'Summary',
@@ -483,7 +504,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const SizedBox(height: 8),
                   // Order Items
                   Expanded(
-                    key: _ordersKey,
                     child: (mitController.orderHistoryModel.value.data?.data ??
                                 [])
                             .isEmpty
@@ -516,6 +536,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               var data = mitController
                                   .orderHistoryModel.value.data?.data?[index];
                               return OrderItem(
+
                                 isConnectedToInternet: isConnectedToInternet,
                                 onTap: () async {
                                   mitController.checkAndClearRlData();
@@ -849,222 +870,220 @@ class OpenCirclePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-
-class TourStep {
-  final String title;
-  final String content;
-  final GlobalKey targetKey;
-  final Widget? customContent;
-  final AlignmentGeometry alignment;
-
-  TourStep({
-    required this.title,
-    required this.content,
-    required this.targetKey,
-    this.customContent,
-    this.alignment = Alignment.bottomLeft,
-  });
-}
-
-class GuidedTour extends StatefulWidget {
-  final List<TourStep> steps;
-  final VoidCallback? onComplete;
-  final VoidCallback? onSkip;
-
-  const GuidedTour({
-    Key? key,
-    required this.steps,
-    this.onComplete,
-    this.onSkip,
-  }) : super(key: key);
-
-  @override
-  State<GuidedTour> createState() => _GuidedTourState();
-}
-
-class _GuidedTourState extends State<GuidedTour> {
-  int currentStep = 0;
-  OverlayEntry? _overlayEntry;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _showOverlay();
-    });
-  }
-
-  void _showOverlay() {
-    _overlayEntry?.remove();
-    _overlayEntry = _createOverlayEntry();
-    Overlay.of(context).insert(_overlayEntry!);
-  }
-
-  OverlayEntry _createOverlayEntry() {
-    return OverlayEntry(
-      builder: (context) => _buildOverlay(),
-    );
-  }
-
-  Widget _buildOverlay() {
-    final step = widget.steps[currentStep];
-    final RenderBox? renderBox = step.targetKey.currentContext?.findRenderObject() as RenderBox?;
-    final targetPosition = renderBox?.localToGlobal(Offset.zero);
-    final targetSize = renderBox?.size;
-
-    if (targetPosition == null || targetSize == null) {
-      return const SizedBox.shrink();
-    }
-
-    final screenSize = MediaQuery.of(context).size;
-
-    // Calculate the position for the tooltip
-    double top = targetPosition.dy;
-    double left = targetPosition.dx;
-
-    switch (step.alignment) {
-      case Alignment.bottomLeft:
-        top += targetSize.height + 10;
-        break;
-      case Alignment.bottomRight:
-        top += targetSize.height + 10;
-        left += targetSize.width - 300;
-        break;
-      case Alignment.topLeft:
-        top -= 10;
-        break;
-      case Alignment.topRight:
-        top -= 10;
-        left += targetSize.width - 300;
-        break;
-      default:
-        top += targetSize.height + 10;
-    }
-
-    // Adjust if the tooltip would go off-screen
-    if (left + 300 > screenSize.width) {
-      left = screenSize.width - 310;
-    }
-    if (left < 10) {
-      left = 10;
-    }
-    if (top + 200 > screenSize.height) {
-      top = screenSize.height - 210;
-    }
-    if (top < 10) {
-      top = 10;
-    }
-
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: GestureDetector(
-            onTap: () {}, // Prevent taps from passing through
-            child: Container(color: Colors.black54),
-          ),
-        ),
-        Positioned(
-          top: top,
-          left: left,
-          child: Material(
-            borderRadius: BorderRadius.circular(8),
-            child: Container(
-              width: 300,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${currentStep + 1}/${widget.steps.length}',
-                          style: TextStyle(color: Colors.grey[600], fontSize: 12),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          step.title,
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                        ),
-                        const SizedBox(height: 8),
-                        step.customContent ?? Text(
-                          step.content,
-                          style: TextStyle(color: Colors.grey[600], fontSize: 14),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(16.0),
-                    decoration: BoxDecoration(
-                      border: Border(
-                        top: BorderSide(color: Colors.grey[200]!, width: 1),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        TextButton(
-                          onPressed: () {
-                            _overlayEntry?.remove();
-                            widget.onSkip?.call();
-                          },
-                          child: const Text('Skip', style: TextStyle(color: Colors.grey)),
-                        ),
-                        ElevatedButton(
-                          onPressed: () {
-                            if (currentStep < widget.steps.length - 1) {
-                              setState(() {
-                                currentStep++;
-                                _showOverlay();
-                              });
-                            } else {
-                              _overlayEntry?.remove();
-                              widget.onComplete?.call();
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                          ),
-                          child: Text(currentStep == widget.steps.length - 1 ? 'Finish' : 'Next'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  @override
-  void dispose() {
-    _overlayEntry?.remove();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox.shrink();
-  }
-}
-
-
+//
+// class TourStep {
+//   final String title;
+//   final String content;
+//   final GlobalKey targetKey;
+//   final Widget? customContent;
+//   final AlignmentGeometry alignment;
+//
+//   TourStep({
+//     required this.title,
+//     required this.content,
+//     required this.targetKey,
+//     this.customContent,
+//     this.alignment = Alignment.bottomLeft,
+//   });
+// }
+//
+// class GuidedTour extends StatefulWidget {
+//   final List<TourStep> steps;
+//   final VoidCallback? onComplete;
+//   final VoidCallback? onSkip;
+//
+//   const GuidedTour({
+//     Key? key,
+//     required this.steps,
+//     this.onComplete,
+//     this.onSkip,
+//   }) : super(key: key);
+//
+//   @override
+//   State<GuidedTour> createState() => _GuidedTourState();
+// }
+//
+// class _GuidedTourState extends State<GuidedTour> {
+//   int currentStep = 0;
+//   OverlayEntry? _overlayEntry;
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     WidgetsBinding.instance.addPostFrameCallback((_) {
+//       _showOverlay();
+//     });
+//   }
+//
+//   void _showOverlay() {
+//     _overlayEntry?.remove();
+//     _overlayEntry = _createOverlayEntry();
+//     Overlay.of(context).insert(_overlayEntry!);
+//   }
+//
+//   OverlayEntry _createOverlayEntry() {
+//     return OverlayEntry(
+//       builder: (context) => _buildOverlay(),
+//     );
+//   }
+//
+//   Widget _buildOverlay() {
+//     final step = widget.steps[currentStep];
+//     final RenderBox? renderBox = step.targetKey.currentContext?.findRenderObject() as RenderBox?;
+//     final targetPosition = renderBox?.localToGlobal(Offset.zero);
+//     final targetSize = renderBox?.size;
+//
+//     if (targetPosition == null || targetSize == null) {
+//       return const SizedBox.shrink();
+//     }
+//
+//     final screenSize = MediaQuery.of(context).size;
+//
+//     // Calculate the position for the tooltip
+//     double top = targetPosition.dy;
+//     double left = targetPosition.dx;
+//
+//     switch (step.alignment) {
+//       case Alignment.bottomLeft:
+//         top += targetSize.height + 10;
+//         break;
+//       case Alignment.bottomRight:
+//         top += targetSize.height + 10;
+//         left += targetSize.width - 300;
+//         break;
+//       case Alignment.topLeft:
+//         top -= 10;
+//         break;
+//       case Alignment.topRight:
+//         top -= 10;
+//         left += targetSize.width - 300;
+//         break;
+//       default:
+//         top += targetSize.height + 10;
+//     }
+//
+//     // Adjust if the tooltip would go off-screen
+//     if (left + 300 > screenSize.width) {
+//       left = screenSize.width - 310;
+//     }
+//     if (left < 10) {
+//       left = 10;
+//     }
+//     if (top + 200 > screenSize.height) {
+//       top = screenSize.height - 210;
+//     }
+//     if (top < 10) {
+//       top = 10;
+//     }
+//
+//     return Stack(
+//       children: [
+//         Positioned.fill(
+//           child: GestureDetector(
+//             onTap: () {}, // Prevent taps from passing through
+//             child: Container(color: Colors.black54),
+//           ),
+//         ),
+//         Positioned(
+//           top: top,
+//           left: left,
+//           child: Material(
+//             borderRadius: BorderRadius.circular(8),
+//             child: Container(
+//               width: 300,
+//               decoration: BoxDecoration(
+//                 color: Colors.white,
+//                 borderRadius: BorderRadius.circular(8),
+//                 boxShadow: [
+//                   BoxShadow(
+//                     color: Colors.black.withOpacity(0.1),
+//                     blurRadius: 10,
+//                     offset: const Offset(0, 4),
+//                   ),
+//                 ],
+//               ),
+//               child: Column(
+//                 mainAxisSize: MainAxisSize.min,
+//                 crossAxisAlignment: CrossAxisAlignment.start,
+//                 children: [
+//                   Padding(
+//                     padding: const EdgeInsets.all(16.0),
+//                     child: Column(
+//                       crossAxisAlignment: CrossAxisAlignment.start,
+//                       children: [
+//                         Text(
+//                           '${currentStep + 1}/${widget.steps.length}',
+//                           style: TextStyle(color: Colors.grey[600], fontSize: 12),
+//                         ),
+//                         const SizedBox(height: 8),
+//                         Text(
+//                           step.title,
+//                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+//                         ),
+//                         const SizedBox(height: 8),
+//                         step.customContent ?? Text(
+//                           step.content,
+//                           style: TextStyle(color: Colors.grey[600], fontSize: 14),
+//                         ),
+//                       ],
+//                     ),
+//                   ),
+//                   Container(
+//                     padding: const EdgeInsets.all(16.0),
+//                     decoration: BoxDecoration(
+//                       border: Border(
+//                         top: BorderSide(color: Colors.grey[200]!, width: 1),
+//                       ),
+//                     ),
+//                     child: Row(
+//                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                       children: [
+//                         TextButton(
+//                           onPressed: () {
+//                             _overlayEntry?.remove();
+//                             widget.onSkip?.call();
+//                           },
+//                           child: const Text('Skip', style: TextStyle(color: Colors.grey)),
+//                         ),
+//                         ElevatedButton(
+//                           onPressed: () {
+//                             if (currentStep < widget.steps.length - 1) {
+//                               setState(() {
+//                                 currentStep++;
+//                                 _showOverlay();
+//                               });
+//                             } else {
+//                               _overlayEntry?.remove();
+//                               widget.onComplete?.call();
+//                             }
+//                           },
+//                           style: ElevatedButton.styleFrom(
+//                             backgroundColor: Colors.red,
+//                             foregroundColor: Colors.white,
+//                             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+//                           ),
+//                           child: Text(currentStep == widget.steps.length - 1 ? 'Finish' : 'Next'),
+//                         ),
+//                       ],
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+//
+//   @override
+//   void dispose() {
+//     _overlayEntry?.remove();
+//     super.dispose();
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return const SizedBox.shrink();
+//   }
+// }

@@ -1,6 +1,8 @@
 class AppConfig {
   static const String BASE_URL =
-      "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
+      // "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
+      ///uat
+      "http://uat.ko-mark.com/backend/public/";
 
   ///
   static const String getOtpUrl = "api/get_otp";
@@ -11,7 +13,6 @@ class AppConfig {
   static const String addOrderDataUrl = "api/add_order";
   static const String logoutUrl = "api/logout";
   static const String getTNCdataUrl = "api/getTNCdata";
-
 
   static const String getLanguageUrl = "api/showlanguage";
   static const String changeLanguageUrl = "api/changeLanguage";
@@ -52,9 +53,6 @@ class AppConfig {
   static const String getDataByThirdLevelUrl = "api/getDataByThirdLevel";
   static const String getDataByUnitUrl = "api/getDataByUnit";
   static const String getChangeDefaultOUUrl = "api/changeDefaultOU";
-
-
-
 }
 
 /// role information
