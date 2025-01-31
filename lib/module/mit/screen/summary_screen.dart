@@ -129,29 +129,30 @@ class _SummaryScreenState extends State<SummaryScreen> {
     );
 
     Overlay.of(context).insert(overlayEntry);
+    _scrollController.addListener(_onScroll);
   }
 
 // Call showTutorial in initState or wherever appropriate
 
-  // void _onScroll() {
-  //   if (_scrollController.position.pixels >=
-  //           _scrollController.position.maxScrollExtent &&
-  //       mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
-  //       !mitController.isLoadingMore.value) {
-  //     mitController.isLoadingMore.value = true;
-  //
-  //     mitController
-  //         .getOrdersHistoryService(pageNo: mitController.currentPage.value + 1)
-  //         .then((_) {
-  //       if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
-  //         mitController.currentPage.value += 1;
-  //       }
-  //       mitController.isLoadingMore.value = false;
-  //     }).catchError((_) {
-  //       mitController.isLoadingMore.value = false;
-  //     });
-  //   }
-  // }
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+            _scrollController.position.maxScrollExtent &&
+        mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
+        !mitController.isLoadingMore.value) {
+      mitController.isLoadingMore.value = true;
+
+      mitController
+          .getOrdersHistoryService(pageNo: mitController.currentPage.value + 1)
+          .then((_) {
+        if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
+          mitController.currentPage.value += 1;
+        }
+        mitController.isLoadingMore.value = false;
+      }).catchError((_) {
+        mitController.isLoadingMore.value = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
