@@ -42,6 +42,7 @@ Future<void> _requestStoragePermission() async {
   final statusStorage = await Permission.storage.request();
   final statusPhotos = await Permission.photos.request();
   final statusCamera = await Permission.camera.request();
+  // final mediaIOSPhotos = await Permission.mediaLibrary.request();
   final PermissionStatus storagePermission = await Permission.storage.status;
   final PermissionStatus cameraPermission = await Permission.camera.status;
   final PermissionStatus photoPermission = await Permission.photos.status;
