@@ -6,10 +6,8 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>KO Mark</string>
-
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>your usage description here</string>
-
 	<string>KO MARK</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
@@ -37,7 +35,6 @@
     <string>We need access to recognize your voice for search functionality.</string>
    <key>NSMicrophoneUsageDescription</key>
    <string>We need access to your microphone for voice search.</string>
-
     <key>NSCameraUsageDescription</key>
     <string>We need access to your camera to take photos.</string>
 	<key>UIMainStoryboardFile</key>
@@ -48,7 +45,6 @@
         <key>NSAllowsArbitraryLoads</key>
         <true/>
     </dict>
-
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>

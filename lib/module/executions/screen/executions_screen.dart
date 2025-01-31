@@ -200,7 +200,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               controller: serach,
               onChanged: (val) => _performSearch(val),
               decoration: InputDecoration(
-                hintText: "Search ",
+                hintText: "Search by OU,Country,and Hashtag",
 
                 // hintText: "Search for “your city",
                 fillColor: AppColors.lightShadeGreyColor,

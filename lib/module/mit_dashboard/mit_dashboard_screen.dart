@@ -7,8 +7,6 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
 import '../../helper/number_formatter.dart';
-import '../../helper/shared_preference.dart';
-import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
 import '../../utils/navigation/navigation.dart';
@@ -30,8 +28,7 @@ class MitDashboardScreen extends StatefulWidget {
 class _MitDashboardScreenState extends State<MitDashboardScreen> {
   final MitDashboardController mitDashboardController = Get.find();
   late ScrollController _scrollController;
-  int _currentIndex = 0; // Track the current index
-  int _currentStep = 0; // Track the current step (1 to 4)
+
 String header='Global';
   @override
   void initState() {
@@ -47,21 +44,7 @@ String header='Global';
     mitDashboardController.getOuApi();
   }
 
-  void fetchDataForStep(int index, int id) {
-    switch (_currentStep) {
-      case 1:
-        mitDashboardController.getCountryApi(id);
-        break;
-      case 2:
-        mitDashboardController.getThirdApi(id);
-        break;
-      case 3:
-        mitDashboardController.getFourthApi(id);
-        break;
-      default:
-        break;
-    }
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -211,12 +194,12 @@ String header='Global';
                                               ?.length ??
                                           0),
                                       itemBuilder: (context, index) {
-                                        bool isSelected = index == _currentIndex;
+                                        bool isSelected = index == mitDashboardController.currentIndex.value;
 
                                         return MyRippleEffectWidget(
                                           onTap: () {
 
-                                            onItemTapped(
+                                            mitDashboardController.onItemTapped(
                                                 index,
                                                 mitDashboardController
                                                         .ouDashboardModel
@@ -225,7 +208,7 @@ String header='Global';
                                                         .id ??
                                                     0);
 
-                                            if(_currentStep<=4){
+                                            if(mitDashboardController.currentStep.value<=4){
                                               header= mitDashboardController
                                                   .ouDashboardModel
                                                   .value
@@ -285,13 +268,5 @@ String header='Global';
     }
   }
 
-  void onItemTapped(int index, int id) {
-    setState(() {
-      _currentIndex = index;
-      log('gh//${index}');
-      // Change the header text based on the selected index
-      _currentStep++; // Increment to next step
-      fetchDataForStep(index, id); // Trigger appropriate API based on the step
-    });
-  }
+
 }
