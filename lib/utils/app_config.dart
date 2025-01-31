@@ -4,7 +4,11 @@ class AppConfig {
   static const String BASE_URL =
       // "http://ec2-13-203-98-160.ap-south-1.compute.amazonaws.com/backend/public/";
       ///uat
-      "http://uat.ko-mark.com/backend/public/";
+      // "http://uat.ko-mark.com/backend/public/";
+
+
+  ///live
+  "http://ko-mark.com/backend/public/";
 
   ///
   static const String getOtpUrl = "api/get_otp";

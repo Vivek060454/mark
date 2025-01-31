@@ -172,58 +172,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: PreferredSize(
+      appBar:PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: AppBar(
-            key: appBarKey,
-            elevation: 0,
-            actions: const [MenuOption()],
             backgroundColor: AppColors.white,
-            leadingWidth: MediaQuery.of(context).size.width * 0.15,
-            title: const Center(
-              child: HomeScoreCardDetail(
-                animatedContainer: true,
+            elevation: 0,
+            leading: const Align(
+              alignment: Alignment.topLeft,
+              child: IconWidget(
+                image: IconsAsset.back,
+                padding:
+                EdgeInsets.symmetric(vertical: 11, horizontal: 8),
               ),
             ),
-            leading: AppSharedPreference.getRoleId == 2
-                ? const SizedBox()
-                : MyRippleEffectWidget(
-                    onTap: () {
-                      if (AppSharedPreference.getRoleId == 2) {
-                        AppSnackBar.showSnackBar(
-                          title: 'Error',
-                          backgroundColor: AppColors.red,
-                          message: "You don't have an access",
-                        );
-                        return;
-                      }
-                      homeController.caption.clear();
-                      homeController.mediaFiles.clear();
-                      showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return AlertDialog(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                  BorderRadius.circular(16.0),
-                                ),
-                                title:const DialogPost()
+            title: AppText(text: 'Profile',fontSize: 16.dp,fontWeight: FontWeight.w400,),
 
-                            );
-                          });
-                      // Get.toNamed(Routes.postGalleryScreen);
-
-                      // _showCreatePostBottomSheet(context);
-                    },
-                    child: IconWidget(
-                      padding: const EdgeInsets.all(4),
-                      image: IconsAsset.editCircle,
-                      height: 24.dp,
-                      width: 24.dp,
-                    ),
-                  ),
           ),
         ),
       ),
