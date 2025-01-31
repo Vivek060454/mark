@@ -48,7 +48,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
     // setState(() {});
   }
 
-  bool isNewUser = AppSharedPreference.getAvatarPassed ?? false;
+  bool isNewUser = AppSharedPreference.getTutorialDone ?? false;
 
   @override
   void initState() {
@@ -397,6 +397,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             }
 
                             return SizedBox(
+                              key: _teamMembersKey,
                               height: 100,
                               child: ListView.builder(
                                 padding: EdgeInsets.zero,
@@ -405,7 +406,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 itemBuilder: (context, index) {
                                   final member = teamMembers[index];
                                   return TeamMemberAvatar(
-                                      key: _teamMembersKey,
                                       name: member.name ?? "",
                                       imageUrl: member.profileImage,
                                       color: getRandomColorForIndex(index, [
