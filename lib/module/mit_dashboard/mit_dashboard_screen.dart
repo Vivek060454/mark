@@ -257,6 +257,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                                         '',
                                                     fontFamily: 'ABeeZee',
                                                     fontSize: 18.dp,
+                                                    textAlign: TextAlign.center,
                                                     fontWeight: FontWeight.w400,
                                                     color: AppColors
                                                         .black1TextColor,
