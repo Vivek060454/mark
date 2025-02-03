@@ -216,10 +216,10 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
   Widget _buildIconWithLiveExecutionData(
       String title, String data, String icon, bool loading) {
     return Container(
-        height: widget.animatedContainer
-            ? MediaQuery.of(context).size.height * 0.06
-            : MediaQuery.of(context).size.height * 0.09,
-        width: 140,
+        // height: widget.animatedContainer
+        //     ? MediaQuery.of(context).size.height * 0.06
+        //     : MediaQuery.of(context).size.height * 0.09,
+        // width: 140,
         decoration: BoxDecoration(
           borderRadius: widget.animatedContainer
               ? BorderRadius.circular(90)
@@ -228,7 +228,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
         child: CustomPaint(
           painter: BorderPainter(2),
           child: Padding(
-            padding: const EdgeInsets.only(top: 1),
+            padding: const EdgeInsets.only(top: 1,left: 8,right: 8),
             child: Column(
               children: [
                 Opacity(opacity: 0, child: IconWidget(image: icon)),

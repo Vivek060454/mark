@@ -225,7 +225,11 @@ class _HomeScreenState extends State<HomeScreen>
               homeController.currentHeight.value = maxHeight;
             }
           // });
+
+
+
         },
+
         child: Stack(
           children: [
             Container(

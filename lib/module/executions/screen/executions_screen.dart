@@ -592,36 +592,33 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           child: Column(
                                             children: [
 
-                                              Obx(
-                                                    () => MyRippleEffectWidget(
-                                                  onTap: () async {
-                                                    if (!await CheckInternetConnection()
-                                                        .internetAvailable()) {
-                                                      AppSnackBar
-                                                          .noInterNetSnackBar();
-                                                      return;
-                                                    }
-                                                    homeController
-                                                        .sharePostController(
-                                                        postId: gallery.id??0);
-                                                    downloadAndShareImage(
-                                                        gallery.media?[0] ?? '',
-                                                        gallery.caption ?? '',
-                                                        '');
+                                              MyRippleEffectWidget(
+                                                onTap: () async {
+                                                  if (!await CheckInternetConnection()
+                                                      .internetAvailable()) {
+                                                    AppSnackBar
+                                                        .noInterNetSnackBar();
+                                                    return;
+                                                  }
+                                                  homeController
+                                                      .sharePostController(
+                                                      postId: gallery.id??0);
+                                                  downloadAndShareImage(
+                                                      gallery.media?[0] ?? '',
+                                                      gallery.caption ?? '',
+                                                      '');
 
 
-                                                  },
-                                                  child: Container(
+                                                },
+                                                child: Container(
                                                     padding: EdgeInsets.all(13),
                                                     decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      color: AppColors.white
+                                                        shape: BoxShape.circle,
+                                                        color: AppColors.white
                                                     ),
                                                     child:SvgPicture.asset(IconsAsset.share1)
-                                                  ),
                                                 ),
                                               ),
-
                                               SizedBox(height: 11.dp),
 
                                               Obx(
