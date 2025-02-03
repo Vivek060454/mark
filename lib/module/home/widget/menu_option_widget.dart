@@ -142,24 +142,33 @@ class _MenuOptionState extends State<MenuOption> {
     );
   }
 }
+
 class QuarterCirclePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
+    // Create a gradient from transparent to white
     Paint paint = Paint()
-      ..color = Colors.red // Color of the 1/4 circle
-      ..style = PaintingStyle.fill; // Filled circle
+      ..shader = RadialGradient(
+        center: Alignment.topRight,
+        radius: 1.0,
+        colors: [
+          Colors.transparent,
+          Colors.transparent,// Start color (transparent at the top-right corner)
+          Colors.white, // End color (white at the bottom-left)
+        ],
+        stops: [0.0,0.6, 1.0], // Start and end positions of the gradient
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)); // Define the area for the gradient
 
     // Create a Rect for the bounding box, now positioned at the top-right corner
-    // Increased the size of the quarter circle
-    Rect rect = Rect.fromLTWH(size.width / 2 - 50, 0, size.width, size.height); // Adjusted size
+    Rect rect = Rect.fromLTWH(size.width / 2 - 50, 0, size.width, size.height);
 
-    // Draw the 1/4 circle (arc) in the top-right corner
+    // Draw the 1/4 circle (arc) with the gradient paint
     canvas.drawArc(
       rect, // The bounding box for the arc
       3.14 / 2, // Start angle in radians (90 degrees, so it starts from top-right)
       3.14 / 2, // Sweep angle (90 degrees in radians)
       true, // Use the center of the rect to draw the arc
-      paint, // Paint object
+      paint, // Apply the gradient paint
     );
   }
 
@@ -168,3 +177,4 @@ class QuarterCirclePainter extends CustomPainter {
     return false; // No need to repaint unless the canvas changes
   }
 }
+
