@@ -36,7 +36,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
-  final SelectLanguageAndAvatarController selectLanguageAndAvatarController = Get.find();
+  final SelectLanguageAndAvatarController selectLanguageAndAvatarController =
+      Get.find();
   final HomeController homeController = Get.find();
 
   final GlobalKey appBarKey = GlobalKey();
@@ -76,7 +77,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Align(
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
-                      onTap: () => Navigator.pop(context), child: Image.asset('assets/icons/cancel.png'))),
+                      onTap: () => Navigator.pop(context),
+                      child: Image.asset('assets/icons/cancel.png'))),
               const SizedBox(height: 20),
               AppText(
                 text: "Are you sure you want to\nlog out?",
@@ -142,7 +144,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: const AppText(text: AppString.gallery),
               onTap: () {
                 Navigator.pop(context);
-                selectLanguageAndAvatarController.pickProfileImage(ImageSource.gallery, callApi: true);
+                selectLanguageAndAvatarController
+                    .pickProfileImage(ImageSource.gallery, callApi: true);
               },
             ),
             ListTile(
@@ -153,7 +156,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: const AppText(text: AppString.camera),
               onTap: () {
                 Navigator.pop(context);
-                selectLanguageAndAvatarController.pickProfileImage(ImageSource.camera, callApi: true);
+                selectLanguageAndAvatarController
+                    .pickProfileImage(ImageSource.camera, callApi: true);
               },
             ),
             const Divider(),
@@ -172,23 +176,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar:PreferredSize(
+      appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: AppBar(
             backgroundColor: AppColors.white,
             elevation: 0,
-            leading: const Align(
+            leading: Align(
               alignment: Alignment.topLeft,
               child: IconWidget(
+                onTap: () => Navigator.pop(context),
                 image: IconsAsset.back,
-                padding:
-                EdgeInsets.symmetric(vertical: 11, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
               ),
             ),
-            title: AppText(text: 'Profile',fontSize: 16.dp,fontWeight: FontWeight.w400,),
-
+            title: AppText(
+              text: 'Profile',
+              fontSize: 16.dp,
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ),
       ),
@@ -215,19 +222,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 children: [
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(130),
-                                    child: selectLanguageAndAvatarController.imagePath.value.isNotEmpty
+                                    child: selectLanguageAndAvatarController
+                                            .imagePath.value.isNotEmpty
                                         ? Image.file(
-                                            File(selectLanguageAndAvatarController.imagePath.value),
+                                            File(
+                                                selectLanguageAndAvatarController
+                                                    .imagePath.value),
                                             height: 130.dp,
                                             width: 130.dp,
                                             fit: BoxFit.cover,
                                           )
                                         : roundNetworkCacheImgWidget(
-                                            imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                                            imageUrl: AppSharedPreference
+                                                    .getOnlineProfileImage ??
+                                                '',
                                             height: 130.dp,
                                             width: 130.dp,
-                                            errorWidget: (p0, p1, p2) => Image.file(
-                                              File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                                            errorWidget: (p0, p1, p2) =>
+                                                Image.file(
+                                              File(AppSharedPreference
+                                                      .getOfflineProfileImage ??
+                                                  ''),
                                               height: 130.dp,
                                               width: 130.dp,
                                             ),
@@ -324,25 +339,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 0),
                           decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.primaryColor1,width: 2),
+                            border: Border.all(
+                                color: AppColors.primaryColor1, width: 2),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<OuList>(
                               isExpanded: true,
-                              value: homeController
-                                  .selectedOu.value.isNotEmpty
+                              value: homeController.selectedOu.value.isNotEmpty
                                   ? homeController.ouModel.value.data
-                                  ?.firstWhere(
-                                    (ou) =>
-                                ou.acronyms ==
-                                    homeController.selectedOu.value,
-                                orElse: () => OuList(),
-                              )
+                                      ?.firstWhere(
+                                      (ou) =>
+                                          ou.acronyms ==
+                                          homeController.selectedOu.value,
+                                      orElse: () => OuList(),
+                                    )
                                   : null,
                               hint: AppText(
-                                text: AppSharedPreference.getOuShortName ??
-                                    '',
+                                text: AppSharedPreference.getOuShortName ?? '',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12.dp,
                                 color: AppColors.black,
@@ -355,13 +369,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   homeController.getScoreCardController(
                                       newValue.id ?? 0, newValue.acronyms);
 
-                                  homeController.ouChangeController(id:  newValue.id ?? 0);
+                                  homeController.ouChangeController(
+                                      id: newValue.id ?? 0);
                                   // homeController.getOuApi(); // Call the API with the selected OU if necessary
                                 }
                               },
                               items: homeController.ouModel.value.data
-                                  ?.map<DropdownMenuItem<OuList>>(
-                                      (OuList ou) {
+                                      ?.map<DropdownMenuItem<OuList>>(
+                                          (OuList ou) {
                                     return DropdownMenuItem<OuList>(
                                       value: ou,
                                       child: Row(
@@ -369,10 +384,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           Center(
                                             child: ClipRRect(
                                               borderRadius:
-                                              BorderRadius.circular(
-                                                  130.dp),
+                                                  BorderRadius.circular(130.dp),
                                               child:
-                                              squareNetworkCacheImgWidget(
+                                                  squareNetworkCacheImgWidget(
                                                 imageUrl: ou.image ?? '',
                                                 height: 16.dp,
                                                 width: 16.dp,
@@ -399,7 +413,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
-                            profileController.policyName.value = 'Terms and condition';
+                            profileController.policyName.value =
+                                'Terms and condition';
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
                           title: AppString.tnc,
@@ -410,7 +425,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value = 'Privacy Policy';
+                            profileController.policyName.value =
+                                'Privacy Policy';
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
@@ -432,7 +448,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () async {
-                            await FlutterCrispChat.openCrispChat(config: config);
+                            await FlutterCrispChat.openCrispChat(
+                                config: config);
                           },
                           title: AppString.support,
                           imagePath: IconsAsset.support,
@@ -440,10 +457,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () {
-                                  showLogoutBottomSheet(context, () async {
-                                    await profileController.logOutApi();
-                                  });
-                                },
+                            showLogoutBottomSheet(context, () async {
+                              await profileController.logOutApi();
+                            });
+                          },
                           title: AppString.logout,
                           imagePath: IconsAsset.logout,
                         ),
