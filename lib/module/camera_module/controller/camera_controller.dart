@@ -35,7 +35,7 @@ class CameraControllerX extends GetxController {
 
   Future<void> initializeBackCamera() async {
     final backCamera = cameras.firstWhere(
-      (camera) => camera.lensDirection == CameraLensDirection.back,
+          (camera) => camera.lensDirection == CameraLensDirection.back,
     );
     if (backCamera.toString() == 'null') {
       throw Exception("No back camera found");

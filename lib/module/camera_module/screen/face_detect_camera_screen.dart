@@ -37,7 +37,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
     accelerometerSubscription = SensorsPlatform.instance.accelerometerEventStream().listen((event) {
       if ((controller.detectedObjects ?? []).isNotEmpty) {
         controller.detectedObjects?.forEach(
-          (element) {
+              (element) {
             if (element.classIndex == 0) {
               controller.personDetect.value = true;
             } else {
@@ -95,7 +95,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
     return Scaffold(
       backgroundColor: AppColors.black,
       body: Obx(
-        () => SafeArea(
+            () => SafeArea(
           child: Stack(
             children: [
               /// camera view and bottom buttons
@@ -103,50 +103,50 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                 children: [
                   !controller.cameraController.value.isInitialized
                       ? Expanded(
-                          child: loadingWidget(),
-                        )
+                    child: loadingWidget(),
+                  )
                       : Stack(
-                          children: [
-                            Transform(
-                              alignment: Alignment.center,
-                              transform: controller.isFrontCamera.value
-                                  ? (Matrix4.identity()..scale(-1.0, 1.0))
-                                  : Matrix4.identity(),
-                              child: GestureDetector(
-                                onTapUp: (details) {
-                                  controller.onTapFocus(details);
-                                  controller.showFocus(details.localPosition);
-                                },
-                                onScaleStart: (details) {
-                                  controller.previousZoom.value = controller.isZooming.value;
-                                },
-                                onScaleUpdate: (ScaleUpdateDetails details) {
-                                  const sensitivityFactor = 0.05;
-                                  double scaleChange = details.scale - 1.0;
+                    children: [
+                      Transform(
+                        alignment: Alignment.center,
+                        transform: controller.isFrontCamera.value
+                            ? (Matrix4.identity()..scale(-1.0, 1.0))
+                            : Matrix4.identity(),
+                        child: GestureDetector(
+                          onTapUp: (details) {
+                            controller.onTapFocus(details);
+                            controller.showFocus(details.localPosition);
+                          },
+                          onScaleStart: (details) {
+                            controller.previousZoom.value = controller.isZooming.value;
+                          },
+                          onScaleUpdate: (ScaleUpdateDetails details) {
+                            const sensitivityFactor = 0.05;
+                            double scaleChange = details.scale - 1.0;
 
-                                  double newZoom = controller.previousZoom.value + scaleChange * sensitivityFactor;
+                            double newZoom = controller.previousZoom.value + scaleChange * sensitivityFactor;
 
-                                  newZoom = newZoom.clamp(0.6, 10);
+                            newZoom = newZoom.clamp(0.6, 10);
 
-                                  controller.zoom(newZoom);
+                            controller.zoom(newZoom);
 
-                                  controller.previousZoom.value = newZoom;
-                                },
-                                child: CameraPreview(controller.cameraController),
-                              ),
-                            ),
-                            if (controller.showFocusIndicator.value && controller.focusPosition != null)
-                              Positioned(
-                                top: controller.focusPosition!.dy - 25,
-                                left: controller.focusPosition!.dx - 25,
-                                child: Icon(
-                                  Icons.circle,
-                                  size: 50,
-                                  color: AppColors.white.withOpacity(0.8),
-                                ),
-                              ),
-                          ],
+                            controller.previousZoom.value = newZoom;
+                          },
+                          child: CameraPreview(controller.cameraController),
                         ),
+                      ),
+                      if (controller.showFocusIndicator.value && controller.focusPosition != null)
+                        Positioned(
+                          top: controller.focusPosition!.dy - 25,
+                          left: controller.focusPosition!.dx - 25,
+                          child: Icon(
+                            Icons.circle,
+                            size: 50,
+                            color: AppColors.white.withOpacity(0.8),
+                          ),
+                        ),
+                    ],
+                  ),
                 ],
               ),
               if (controller.detectedObject.value == 'Model loaded successfully!' &&
@@ -226,7 +226,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                               onPressed: () async {
                                 final image = await controller.cameraController.takePicture();
                                 await Get.to(
-                                  () => OpenCameraImageScreen(
+                                      () => OpenCameraImageScreen(
                                     imagePath: image.path,
                                     index: widget.index,
                                     uploadOnTheGo: widget.uploadOnTheGo,
