@@ -583,11 +583,12 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                             context: context,
                                             builder: (BuildContext context) {
                                               return AlertDialog(
-                                                  backgroundColor: AppColors.black.withOpacity(0.8),
+                                                  // backgroundColor: AppColors.black.withOpacity(0.8),
                                                   shape: RoundedRectangleBorder(
                                                     borderRadius: BorderRadius.circular(16.0),
                                                   ),
                                                   title: SizedBox(
+                                                    width: MediaQuery.of(context).size.width, // Make dialog full width
                                                     height: MediaQuery.of(context).size.height * 0.7,
                                                     child: Column(
                                                       mainAxisAlignment: MainAxisAlignment.center,

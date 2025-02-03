@@ -106,7 +106,7 @@ class PostCard extends StatelessWidget {
                         context: context,
                         builder: (BuildContext context) {
                           return AlertDialog(
-                              backgroundColor: AppColors.black.withOpacity(0.8),
+                              // backgroundColor: AppColors.black.withOpacity(0.8),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(16.0),
                               ),

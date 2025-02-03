@@ -146,17 +146,17 @@ class _MenuOptionState extends State<MenuOption> {
 class QuarterCirclePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    // Create a gradient from transparent to white
     Paint paint = Paint()
       ..shader = RadialGradient(
-        center: Alignment.topRight,
-        radius: 1.0,
+        center: Alignment.topRight, // Start the gradient from the top-right
+        radius: 1.0, // Full radius of the arc
         colors: [
-          Colors.transparent,
-          Colors.transparent,// Start color (transparent at the top-right corner)
-          Colors.white, // End color (white at the bottom-left)
+          Colors.transparent, // Start color (transparent at the top-right corner)
+          Colors.transparent, // Continue transparent to allow top-right transparency
+          Colors.transparent, // Transition to white
+          Colors.white, // End color (white at the bottom-left corner)
         ],
-        stops: [0.0,0.6, 1.0], // Start and end positions of the gradient
+        stops: [0.0, 0.3, 0.6, 1.0], // Stops for each color, defining the gradient points
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)); // Define the area for the gradient
 
     // Create a Rect for the bounding box, now positioned at the top-right corner
@@ -177,4 +177,5 @@ class QuarterCirclePainter extends CustomPainter {
     return false; // No need to repaint unless the canvas changes
   }
 }
+
 
