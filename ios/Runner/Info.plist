@@ -42,7 +42,7 @@
     <string>LaunchScreen</string>
 
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>We need access to your photo library to pick images.</string>
+    <string>We need access to your photo library to pick imagesThis app requires access to your photo library to select images for profile updates, form submissions, and post creation.</string>
 
     <key>NSSpeechRecognitionUsageDescription</key>
     <string>We need access to recognize your voice for search functionality.</string>
@@ -51,7 +51,7 @@
     <string>We need access to your microphone for voice search.</string>
 
     <key>NSCameraUsageDescription</key>
-    <string>We need access to your camera to take photos.</string>
+    <string>This app requires camera access to capture photos for profile updates, form submissions, and post creation.</string>
 
     <key>UIMainStoryboardFile</key>
     <string>Main</string>
