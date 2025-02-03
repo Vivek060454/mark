@@ -53,3 +53,5 @@ class ScrollingAnimationController extends GetxController {
     super.onClose();
   }
 }
+
+
