@@ -22,6 +22,8 @@ import '../../../model/hashtag_model.dart';
 import '../../../model/ou_model.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/icon_widget.dart';
+import '../../../widgets/image _view_widget.dart';
+import '../../../widgets/post_coursel.dart';
 import '../../home/controller/home_controller.dart';
 import '../../home/service/home_service.dart';
 import '../../home/widget/comment_widget.dart';
@@ -188,6 +190,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
@@ -574,55 +577,65 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                             index + 1
                                         ? EdgeInsets.only(bottom: 20.dp)
                                         : EdgeInsets.zero,
-                                    child: Stack(
-                                      children: [
-                                        // Background image
-
-                                        squareNetworkCacheImgWidget(
-                                          height: 200.dp,
-                                          width:
-                                              MediaQuery.of(context).size.width,
-                                          imageUrl: gallery.media?[0] ?? '',
-                                          radius: 8,
-                                        ),
-                                        // Comment icon
-                                        Positioned(
-                                          bottom: 5,
-                                          right: 5,
-                                          child: Column(
-                                            children: [
-
-                                              MyRippleEffectWidget(
-                                                onTap: () async {
-                                                  if (!await CheckInternetConnection()
-                                                      .internetAvailable()) {
-                                                    AppSnackBar
-                                                        .noInterNetSnackBar();
-                                                    return;
-                                                  }
-                                                  homeController
-                                                      .sharePostController(
-                                                      postId: gallery.id??0);
-                                                  downloadAndShareImage(
-                                                      gallery.media?[0] ?? '',
-                                                      gallery.caption ?? '',
-                                                      '');
-
-
-                                                },
-                                                child: Container(
-                                                    padding: EdgeInsets.all(13),
-                                                    decoration: BoxDecoration(
-                                                        shape: BoxShape.circle,
-                                                        color: AppColors.white
+                                    child: MyRippleEffectWidget(
+                                      onTap: (){
+                                        showDialog(
+                                            context: context,
+                                            builder: (BuildContext context) {
+                                              return AlertDialog(
+                                                  backgroundColor: AppColors.black.withOpacity(0.8),
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius: BorderRadius.circular(16.0),
+                                                  ),
+                                                  title: SizedBox(
+                                                    height: MediaQuery.of(context).size.height * 0.7,
+                                                    child: Column(
+                                                      mainAxisAlignment: MainAxisAlignment.center,
+                                                      children: [
+                                                        Align(
+                                                            alignment: Alignment.topRight,
+                                                            child: GestureDetector(
+                                                                onTap: () => Navigator.pop(context),
+                                                                child: const IconWidget(
+                                                                    image: IconsAsset.cancel))),
+                                                        SizedBox(
+                                                          height: 10.dp,
+                                                        ),
+                                                        ProductDetailCoursel<String?>(
+                                                          aspectRatio: 6 / 9,
+                                                          items: gallery.media ?? [],
+                                                          itemBuilder: (context, image, index) {
+                                                            return ImageView(
+                                                              // height: 400.dp,
+                                                              size: size,
+                                                              image: image ?? '',
+                                                            );
+                                                          },
+                                                        ),
+                                                      ],
                                                     ),
-                                                    child:SvgPicture.asset(IconsAsset.share1)
-                                                ),
-                                              ),
-                                              SizedBox(height: 11.dp),
+                                                  ));
+                                            });
+                                      },
+                                      child: Stack(
+                                        children: [
+                                          // Background image
 
-                                              Obx(
-                                                () => MyRippleEffectWidget(
+                                          squareNetworkCacheImgWidget(
+                                            height: 200.dp,
+                                            width:
+                                                MediaQuery.of(context).size.width,
+                                            imageUrl: gallery.media?[0] ?? '',
+                                            radius: 8,
+                                          ),
+                                          // Comment icon
+                                          Positioned(
+                                            bottom: 5,
+                                            right: 5,
+                                            child: Column(
+                                              children: [
+
+                                                MyRippleEffectWidget(
                                                   onTap: () async {
                                                     if (!await CheckInternetConnection()
                                                         .internetAvailable()) {
@@ -630,139 +643,170 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                           .noInterNetSnackBar();
                                                       return;
                                                     }
-                                                    if (isLiked.value) {
-                                                      isLiked.value =
-                                                          false; // Dislike
-                                                      likesCount.value--;
-                                                      gallery.isLikesByAuthUser =
-                                                          0;
-                                                      homeController
-                                                          .disLikePostController(
-                                                              postId:
-                                                                  gallery.id ??
-                                                                      0);
-                                                    } else {
-                                                      isLiked.value =
-                                                          true; // Like
-                                                      likesCount.value++;
-                                                      gallery.isLikesByAuthUser =
-                                                          1;
-                                                      homeController
-                                                          .likePostController(
-                                                              postId:
-                                                                  gallery.id ??
-                                                                      0);
-                                                    }
+                                                    homeController
+                                                        .sharePostController(
+                                                        postId: gallery.id??0);
+                                                    downloadAndShareImage(
+                                                        gallery.media?[0] ?? '',
+                                                        gallery.caption ?? '',
+                                                        '');
+
+
                                                   },
-                                                  child:
-
-
-                                                  Container(
-                                                      padding: EdgeInsets.all(11),
+                                                  child: Container(
+                                                      padding: EdgeInsets.all(13),
                                                       decoration: BoxDecoration(
                                                           shape: BoxShape.circle,
                                                           color: AppColors.white
                                                       ),
-                                                      child:SvgPicture.asset(isLiked.value
-                                                          ? IconsAsset
-                                                          .favorite // Show liked icon
-                                                          : IconsAsset.favoriteIcon,)
+                                                      child:SvgPicture.asset(IconsAsset.share1)
                                                   ),
+                                                ),
+                                                SizedBox(height: 11.dp),
 
-                                                ),
-                                              ),
-                                              SizedBox(height: 2.dp),
-                                              Obx(
-                                                () => MyRippleEffectWidget(
-                                                  onTap: () {
-                                                    homeController
-                                                        .getPostLikeListController(
-                                                            page: 1,
-                                                            postId:
-                                                                gallery.id ?? 0);
-                                                    _buildBottomLikeSheet(
-                                                        gallery.id ?? 0);
-                                                  },
-                                                  child: AppText(
-                                                    text: NumberFormatter()
-                                                        .formatNumber(
-                                                            likesCount.value),
-                                                    fontWeight: FontWeight.w400,
-                                                    fontSize: 12.dp,
-                                                    color: AppColors.white,
-                                                  ),
-                                                ),
-                                              ),
-                                              SizedBox(height: 6.dp),
-                                              MyRippleEffectWidget(
-                                                onTap: () {
-                                                  homeController
-                                                      .getCommentController(
-                                                          page: 1,
-                                                          postId:
-                                                              gallery.id ?? 0);
-                                                  _buildBottomCommentSheet(
-                                                      gallery.id ?? 0);
-                                                },
-                                                child: Column(
-                                                  children: [
+                                                Obx(
+                                                  () => MyRippleEffectWidget(
+                                                    onTap: () async {
+                                                      if (!await CheckInternetConnection()
+                                                          .internetAvailable()) {
+                                                        AppSnackBar
+                                                            .noInterNetSnackBar();
+                                                        return;
+                                                      }
+                                                      if (isLiked.value) {
+                                                        isLiked.value =
+                                                            false; // Dislike
+                                                        likesCount.value--;
+                                                        gallery.isLikesByAuthUser =
+                                                            0;
+                                                        homeController
+                                                            .disLikePostController(
+                                                                postId:
+                                                                    gallery.id ??
+                                                                        0);
+                                                      } else {
+                                                        isLiked.value =
+                                                            true; // Like
+                                                        likesCount.value++;
+                                                        gallery.isLikesByAuthUser =
+                                                            1;
+                                                        homeController
+                                                            .likePostController(
+                                                                postId:
+                                                                    gallery.id ??
+                                                                        0);
+                                                      }
+                                                    },
+                                                    child:
+
+
                                                     Container(
-                                                        padding: EdgeInsets.all(6),
+                                                        padding: EdgeInsets.all(11),
                                                         decoration: BoxDecoration(
                                                             shape: BoxShape.circle,
                                                             color: AppColors.white
                                                         ),
-                                                        child:SvgPicture.asset(IconsAsset.comment1,height: 24.dp,width: 24.dp,)
+                                                        child:SvgPicture.asset(isLiked.value
+                                                            ? IconsAsset
+                                                            .favorite // Show liked icon
+                                                            : IconsAsset.favoriteIcon,)
                                                     ),
 
-                                                    SizedBox(height: 2.dp),
-                                                    AppText(
+                                                  ),
+                                                ),
+                                                SizedBox(height: 2.dp),
+                                                Obx(
+                                                  () => MyRippleEffectWidget(
+                                                    onTap: () {
+                                                      homeController
+                                                          .getPostLikeListController(
+                                                              page: 1,
+                                                              postId:
+                                                                  gallery.id ?? 0);
+                                                      _buildBottomLikeSheet(
+                                                          gallery.id ?? 0);
+                                                    },
+                                                    child: AppText(
                                                       text: NumberFormatter()
                                                           .formatNumber(
-                                                              gallery.comments ??
-                                                                  0),
+                                                              likesCount.value),
                                                       fontWeight: FontWeight.w400,
                                                       fontSize: 12.dp,
                                                       color: AppColors.white,
-                                                    )
-                                                  ],
+                                                    ),
+                                                  ),
                                                 ),
-                                              )
-                                            ],
+                                                SizedBox(height: 6.dp),
+                                                MyRippleEffectWidget(
+                                                  onTap: () {
+                                                    homeController
+                                                        .getCommentController(
+                                                            page: 1,
+                                                            postId:
+                                                                gallery.id ?? 0);
+                                                    _buildBottomCommentSheet(
+                                                        gallery.id ?? 0);
+                                                  },
+                                                  child: Column(
+                                                    children: [
+                                                      Container(
+                                                          padding: EdgeInsets.all(6),
+                                                          decoration: BoxDecoration(
+                                                              shape: BoxShape.circle,
+                                                              color: AppColors.white
+                                                          ),
+                                                          child:SvgPicture.asset(IconsAsset.comment1,height: 24.dp,width: 24.dp,)
+                                                      ),
+
+                                                      SizedBox(height: 2.dp),
+                                                      AppText(
+                                                        text: NumberFormatter()
+                                                            .formatNumber(
+                                                                gallery.comments ??
+                                                                    0),
+                                                        fontWeight: FontWeight.w400,
+                                                        fontSize: 12.dp,
+                                                        color: AppColors.white,
+                                                      )
+                                                    ],
+                                                  ),
+                                                )
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                        // Text container on the left
-                                        Positioned(
-                                          bottom: 5,
-                                          left: 5,
-                                          child: Row(
-                                            children: [
-                                              // Profile image
-                                              roundNetworkCacheImgWidget(
-                                                imageUrl: gallery
-                                                        .postUserProfileImage ??
-                                                    '',
-                                                height: 22.dp,
-                                                width: 22.dp,
-                                              ),
-                                              // Text details
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 5),
-                                                child: AppText(
-                                                  text:
-                                                      gallery.postUserName ?? '',
-                                                  fontSize: 11.dp,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: AppColors.white,
-                                                  maxLines: 1,
-                                                  overflow: TextOverflow.ellipsis,
+                                          // Text container on the left
+                                          Positioned(
+                                            bottom: 5,
+                                            left: 5,
+                                            child: Row(
+                                              children: [
+                                                // Profile image
+                                                roundNetworkCacheImgWidget(
+                                                  imageUrl: gallery
+                                                          .postUserProfileImage ??
+                                                      '',
+                                                  height: 22.dp,
+                                                  width: 22.dp,
                                                 ),
-                                              ),
-                                            ],
+                                                // Text details
+                                                Padding(
+                                                  padding: const EdgeInsets.only(
+                                                      left: 5),
+                                                  child: AppText(
+                                                    text:
+                                                        gallery.postUserName ?? '',
+                                                    fontSize: 11.dp,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: AppColors.white,
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ));
                             }),

@@ -110,30 +110,33 @@ class PostCard extends StatelessWidget {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(16.0),
                               ),
-                              title: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Align(
-                                      alignment: Alignment.topRight,
-                                      child: GestureDetector(
-                                          onTap: () => Navigator.pop(context),
-                                          child: const IconWidget(
-                                              image: IconsAsset.cancel))),
-                                  SizedBox(
-                                    height: 10.dp,
-                                  ),
-                                  ProductDetailCoursel<String?>(
-                                    aspectRatio: 9 / 9,
-                                    items: post.media ?? [],
-                                    itemBuilder: (context, image, index) {
-                                      return ImageView(
-                                        // height: 400.dp,
-                                        size: size,
-                                        image: image ?? '',
-                                      );
-                                    },
-                                  ),
-                                ],
+                              title: SizedBox(
+                                height: MediaQuery.of(context).size.height * 0.7,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Align(
+                                        alignment: Alignment.topRight,
+                                        child: GestureDetector(
+                                            onTap: () => Navigator.pop(context),
+                                            child: const IconWidget(
+                                                image: IconsAsset.cancel))),
+                                    SizedBox(
+                                      height: 10.dp,
+                                    ),
+                                    ProductDetailCoursel<String?>(
+                                      aspectRatio: 6 / 9,
+                                      items: post.media ?? [],
+                                      itemBuilder: (context, image, index) {
+                                        return ImageView(
+                                          // height: 400.dp,
+                                          size: size,
+                                          image: image ?? '',
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
                               ));
                         });
                   },
