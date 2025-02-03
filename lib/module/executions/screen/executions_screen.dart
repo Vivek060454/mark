@@ -187,7 +187,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
     await executionsController.getOuApi();
   }
 
-
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -276,8 +275,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                       padding: const EdgeInsets.only(left: 5),
                                       child: Container(
                                           height: 1.dp,
-                                          color:
-                                              AppColors.outlineColor // Line color
+                                          color: AppColors
+                                              .outlineColor // Line color
                                           ),
                                     ),
                                   ),
@@ -298,7 +297,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         child: Obx(
                                           () => MyRippleEffectWidget(
                                             onTap: () {
-                                              executionsController.selectedIndexOu
+                                              executionsController
+                                                  .selectedIndexOu
                                                   .value = ou.id ?? 0;
                                               executionsController
                                                   .getHashTagApi(ou.id ?? 1);
@@ -327,7 +327,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                   ),
                                                   AppText(
                                                       text: ou.acronyms ?? '',
-                                                      fontWeight: FontWeight.w600,
+                                                      fontWeight:
+                                                          FontWeight.w600,
                                                       fontSize: 12.dp,
                                                       color: ou.colorCode !=
                                                                   null &&
@@ -350,7 +351,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                           )),
                 Obx(() => executionsController.isHashTagLoading.value
                     ? const SizedBox()
-                    : (executionsController.hashtagModel.value.data ?? []).isEmpty
+                    : (executionsController.hashtagModel.value.data ?? [])
+                            .isEmpty
                         ? const SizedBox()
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -372,8 +374,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                       padding: const EdgeInsets.only(left: 5),
                                       child: Container(
                                           height: 1.dp,
-                                          color:
-                                              AppColors.outlineColor // Line color
+                                          color: AppColors
+                                              .outlineColor // Line color
                                           ),
                                     ),
                                   ),
@@ -386,9 +388,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                   scrollDirection: Axis.horizontal,
                                   padding: EdgeInsets.zero,
                                   listOfData: [
-                                ...?executionsController.hashtagModel.value.days,
-                                ...?executionsController.hashtagModel.value.data,
-                                ],
+                                    ...?executionsController
+                                        .hashtagModel.value.days,
+                                    ...?executionsController
+                                        .hashtagModel.value.data,
+                                  ],
                                   // List containing both Day and Hashtag items
                                   itemBuilder: (context, item, index) {
                                     bool isDay = item.name == null;
@@ -396,147 +400,152 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                     //         .selectedHashtagIndexOu.value ==
                                     //     (isDay ? index : index);
 
-                                    return  MyRippleEffectWidget(
+                                    return MyRippleEffectWidget(
                                       onTap: () {
                                         if (!isDay) {
-
                                           executionsController
                                               .selectedHashtagIndexOu
                                               .value = index;
-                                          executionsController
-                                              .getGalleryApi(
-                                            selectedHashtag:
-                                            item.id ?? 0,
-                                            selectedIndexOfOu:
-                                            executionsController
-                                                .selectedIndexOu
-                                                .value,
-                                            page: 1,
-                                            type: 'days'
-                                          );
+                                          executionsController.getGalleryApi(
+                                              selectedHashtag: item.id ?? 0,
+                                              selectedIndexOfOu:
+                                                  executionsController
+                                                      .selectedIndexOu.value,
+                                              page: 1,
+                                              type: 'days');
                                         } else {
                                           // Handle Hashtag selection logic
                                           executionsController
                                               .selectedHashtagIndexOu
                                               .value = index;
-                                          executionsController
-                                              .getGalleryApi(
-                                            selectedHashtag:
-                                                item.id ?? 0,
+                                          executionsController.getGalleryApi(
+                                            selectedHashtag: item.id ?? 0,
                                             selectedIndexOfOu:
                                                 executionsController
-                                                    .selectedIndexOu
-                                                    .value,
+                                                    .selectedIndexOu.value,
                                             type: 'hashtag',
                                             page: 1,
                                           );
                                         }
-                                        log('${executionsController
-                                            .selectedHashtagIndexOu
-                                            .value}');
+                                        log('${executionsController.selectedHashtagIndexOu.value}');
                                       },
-                                      child:
+                                      child: !isDay
+                                          ? item.name == 'Live'
+                                              ? Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          right: 8,
+                                                          top: 4,
+                                                          bottom: 4),
+                                                  child: Obx(
+                                                    () => Container(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              8),
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        border: Border.all(
+                                                            color: AppColors
+                                                                .outlineColor),
+                                                      ),
+                                                      child: Center(
+                                                        child: AppText(
+                                                            text:
+                                                                '${item.name ?? ''}',
+                                                            fontSize: executionsController
+                                                                        .selectedHashtagIndexOu
+                                                                        .value ==
+                                                                    index
+                                                                ? 14.dp
+                                                                : 12.dp,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color: AppColors
+                                                                .primaryColor1),
+                                                      ),
+                                                    ),
+                                                  ))
+                                              : Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          right: 8,
+                                                          top: 4,
+                                                          bottom: 4),
+                                                  child: Obx(() => AnimatedDays(
+                                                        name: item.name ?? ' ',
+                                                        fontSize:
+                                                            executionsController
+                                                                        .selectedHashtagIndexOu
+                                                                        .value ==
+                                                                    index
+                                                                ? 13.dp
+                                                                : 11.dp,
+                                                      ))
 
-                                      !isDay?
-                                      item.name=='Live'?
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            right: 8,
-                                            top: 4,
-                                            bottom: 4),
-                                        child: Obx(()=>Container(
-                                          padding: const EdgeInsets
-                                              .all(8),
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-
-                                            border: Border.all(
-                                                color: AppColors
-                                                    .outlineColor),
-                                          ),
-                                          child: Center(
-                                            child: AppText(
-                                                text:
-                                                '${ item.name ?? ''}',
-                                                fontSize:executionsController
-                                                    .selectedHashtagIndexOu.value ==index?14.dp: 12.dp,
-                                                fontWeight:
-                                                FontWeight.w700,
-                                                color: AppColors.primaryColor1
-                                            ),
-                                          ),
-                                        ),)
-                                      ):
-
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            right: 8,
-                                            top: 4,
-                                            bottom: 4),
-                                        child:
-                                     Obx(()=>   AnimatedDays(name:  item.name ?? ' ', fontSize:executionsController
-                                         .selectedHashtagIndexOu.value ==index?13.dp: 11.dp,))
-
-
-                                        // Container(
-                                        //   padding: const EdgeInsets
-                                        //       .all(8),
-                                        //   decoration: BoxDecoration(
-                                        //
-                                        //    shape: BoxShape.circle,
-                                        //     border: Border.all(
-                                        //         color: AppColors
-                                        //             .outlineColor),
-                                        //   ),
-                                        //   child: Center(
-                                        //     child: AppText(
-                                        //       text:
-                                        //       item.name ?? ' ',
-                                        //       fontSize: 11.dp,
-                                        //       fontWeight:
-                                        //       FontWeight.w600,
-                                        //       color:AppColors.black,
-                                        //     ),
-                                        //   ),
-                                        // ),
-                                      ):
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            right: 16,
-                                            top: 10,
-                                            bottom: 10),
-                                        child: Obx(()=>Container(
-                                          padding: const EdgeInsets
-                                              .symmetric(horizontal: 8),
-                                          decoration: BoxDecoration(
-                                            color: executionsController
-                                                .selectedHashtagIndexOu.value ==index
-                                                ? AppColors
-                                                .primaryColor1
-                                                : AppColors.white,
-                                            borderRadius:
-                                            BorderRadius.circular(
-                                                15),
-                                            border: Border.all(
-                                                color: AppColors
-                                                    .outlineColor),
-                                          ),
-                                          child: Center(
-                                            child: AppText(
-                                              text:
-                                              '#${item.title ?? ' '}',
-                                              fontSize: 14.dp,
-                                              fontWeight:
-                                              FontWeight.w600,
-                                              color: executionsController
-                                                  .selectedHashtagIndexOu.value ==index
-                                                  ? AppColors.white
-                                                  : AppColors
-                                                  .containerShadesColor,
-                                            ),
-                                          ),
-                                        ),)
-                                      ),
+                                                  // Container(
+                                                  //   padding: const EdgeInsets
+                                                  //       .all(8),
+                                                  //   decoration: BoxDecoration(
+                                                  //
+                                                  //    shape: BoxShape.circle,
+                                                  //     border: Border.all(
+                                                  //         color: AppColors
+                                                  //             .outlineColor),
+                                                  //   ),
+                                                  //   child: Center(
+                                                  //     child: AppText(
+                                                  //       text:
+                                                  //       item.name ?? ' ',
+                                                  //       fontSize: 11.dp,
+                                                  //       fontWeight:
+                                                  //       FontWeight.w600,
+                                                  //       color:AppColors.black,
+                                                  //     ),
+                                                  //   ),
+                                                  // ),
+                                                  )
+                                          : Padding(
+                                              padding: const EdgeInsets.only(
+                                                  right: 16,
+                                                  top: 10,
+                                                  bottom: 10),
+                                              child: Obx(
+                                                () => Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(horizontal: 8),
+                                                  decoration: BoxDecoration(
+                                                    color: executionsController
+                                                                .selectedHashtagIndexOu
+                                                                .value ==
+                                                            index
+                                                        ? AppColors
+                                                            .primaryColor1
+                                                        : AppColors.white,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            15),
+                                                    border: Border.all(
+                                                        color: AppColors
+                                                            .outlineColor),
+                                                  ),
+                                                  child: Center(
+                                                    child: AppText(
+                                                      text:
+                                                          '#${item.title ?? ' '}',
+                                                      fontSize: 14.dp,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      color: executionsController
+                                                                  .selectedHashtagIndexOu
+                                                                  .value ==
+                                                              index
+                                                          ? AppColors.white
+                                                          : AppColors
+                                                              .containerShadesColor,
+                                                    ),
+                                                  ),
+                                                ),
+                                              )),
                                     );
                                   },
                                 ),
@@ -578,38 +587,59 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         ? EdgeInsets.only(bottom: 20.dp)
                                         : EdgeInsets.zero,
                                     child: MyRippleEffectWidget(
-                                      onTap: (){
+                                      onTap: () {
                                         showDialog(
                                             context: context,
                                             builder: (BuildContext context) {
                                               return AlertDialog(
                                                   // backgroundColor: AppColors.black.withOpacity(0.8),
                                                   shape: RoundedRectangleBorder(
-                                                    borderRadius: BorderRadius.circular(16.0),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            16.0),
                                                   ),
                                                   title: SizedBox(
-                                                    width: MediaQuery.of(context).size.width, // Make dialog full width
-                                                    height: MediaQuery.of(context).size.height * 0.7,
+                                                    width:
+                                                        MediaQuery.of(context)
+                                                            .size
+                                                            .width,
+                                                    // Make dialog full width
+                                                    height:
+                                                        MediaQuery.of(context)
+                                                                .size
+                                                                .height *
+                                                            0.7,
                                                     child: Column(
-                                                      mainAxisAlignment: MainAxisAlignment.center,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
                                                       children: [
                                                         Align(
-                                                            alignment: Alignment.topRight,
+                                                            alignment: Alignment
+                                                                .topRight,
                                                             child: GestureDetector(
-                                                                onTap: () => Navigator.pop(context),
+                                                                onTap: () =>
+                                                                    Navigator.pop(
+                                                                        context),
                                                                 child: const IconWidget(
-                                                                    image: IconsAsset.cancel))),
+                                                                    image: IconsAsset
+                                                                        .cancel))),
                                                         SizedBox(
                                                           height: 10.dp,
                                                         ),
-                                                        ProductDetailCoursel<String?>(
+                                                        ProductDetailCoursel<
+                                                            String?>(
                                                           aspectRatio: 6 / 9,
-                                                          items: gallery.media ?? [],
-                                                          itemBuilder: (context, image, index) {
+                                                          items:
+                                                              gallery.media ??
+                                                                  [],
+                                                          itemBuilder: (context,
+                                                              image, index) {
                                                             return ImageView(
                                                               // height: 400.dp,
                                                               size: size,
-                                                              image: image ?? '',
+                                                              image:
+                                                                  image ?? '',
                                                             );
                                                           },
                                                         ),
@@ -624,8 +654,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
                                           squareNetworkCacheImgWidget(
                                             height: 200.dp,
-                                            width:
-                                                MediaQuery.of(context).size.width,
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
                                             imageUrl: gallery.media?[0] ?? '',
                                             radius: 8,
                                           ),
@@ -635,7 +666,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                             right: 5,
                                             child: Column(
                                               children: [
-
                                                 MyRippleEffectWidget(
                                                   onTap: () async {
                                                     if (!await CheckInternetConnection()
@@ -646,25 +676,27 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                     }
                                                     homeController
                                                         .sharePostController(
-                                                        postId: gallery.id??0);
+                                                            postId:
+                                                                gallery.id ??
+                                                                    0);
                                                     downloadAndShareImage(
                                                         gallery.media?[0] ?? '',
                                                         gallery.caption ?? '',
                                                         '');
-
-
                                                   },
                                                   child: Container(
-                                                      padding: const EdgeInsets.all(13),
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              13),
                                                       decoration: BoxDecoration(
-                                                          shape: BoxShape.circle,
-                                                          color: AppColors.white
-                                                      ),
-                                                      child:SvgPicture.asset(IconsAsset.share1)
-                                                  ),
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color:
+                                                              AppColors.white),
+                                                      child: SvgPicture.asset(
+                                                          IconsAsset.share1)),
                                                 ),
                                                 SizedBox(height: 11.dp),
-
                                                 Obx(
                                                   () => MyRippleEffectWidget(
                                                     onTap: () async {
@@ -682,9 +714,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             0;
                                                         homeController
                                                             .disLikePostController(
-                                                                postId:
-                                                                    gallery.id ??
-                                                                        0);
+                                                                postId: gallery
+                                                                        .id ??
+                                                                    0);
                                                       } else {
                                                         isLiked.value =
                                                             true; // Like
@@ -693,26 +725,30 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             1;
                                                         homeController
                                                             .likePostController(
-                                                                postId:
-                                                                    gallery.id ??
-                                                                        0);
+                                                                postId: gallery
+                                                                        .id ??
+                                                                    0);
                                                       }
                                                     },
-                                                    child:
-
-
-                                                    Container(
-                                                        padding: const EdgeInsets.all(11),
-                                                        decoration: BoxDecoration(
-                                                            shape: BoxShape.circle,
-                                                            color: AppColors.white
-                                                        ),
-                                                        child:SvgPicture.asset(isLiked.value
-                                                            ? IconsAsset
-                                                            .favorite // Show liked icon
-                                                            : IconsAsset.favoriteIcon,)
-                                                    ),
-
+                                                    child: Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(11),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                                shape: BoxShape
+                                                                    .circle,
+                                                                color: AppColors
+                                                                    .white),
+                                                        child: SvgPicture.asset(
+                                                          isLiked.value
+                                                              ? IconsAsset
+                                                                  .favorite // Show liked icon
+                                                              : IconsAsset
+                                                                  .favoriteIcon,
+                                                          height: 16.dp,
+                                                          width: 16.dp,
+                                                        )),
                                                   ),
                                                 ),
                                                 SizedBox(height: 2.dp),
@@ -723,7 +759,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                           .getPostLikeListController(
                                                               page: 1,
                                                               postId:
-                                                                  gallery.id ?? 0);
+                                                                  gallery.id ??
+                                                                      0);
                                                       _buildBottomLikeSheet(
                                                           gallery.id ?? 0);
                                                     },
@@ -731,7 +768,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                       text: NumberFormatter()
                                                           .formatNumber(
                                                               likesCount.value),
-                                                      fontWeight: FontWeight.w400,
+                                                      fontWeight:
+                                                          FontWeight.w400,
                                                       fontSize: 12.dp,
                                                       color: AppColors.white,
                                                     ),
@@ -744,28 +782,37 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         .getCommentController(
                                                             page: 1,
                                                             postId:
-                                                                gallery.id ?? 0);
+                                                                gallery.id ??
+                                                                    0);
                                                     _buildBottomCommentSheet(
                                                         gallery.id ?? 0);
                                                   },
                                                   child: Column(
                                                     children: [
                                                       Container(
-                                                          padding: const EdgeInsets.all(6),
-                                                          decoration: BoxDecoration(
-                                                              shape: BoxShape.circle,
-                                                              color: AppColors.white
-                                                          ),
-                                                          child:SvgPicture.asset(IconsAsset.comment1,height: 24.dp,width: 24.dp,)
-                                                      ),
-
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .all(6),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                                  shape: BoxShape
+                                                                      .circle,
+                                                                  color: AppColors
+                                                                      .white),
+                                                          child:
+                                                              SvgPicture.asset(
+                                                            IconsAsset.comment1,
+                                                            height: 24.dp,
+                                                            width: 24.dp,
+                                                          )),
                                                       SizedBox(height: 2.dp),
                                                       AppText(
                                                         text: NumberFormatter()
-                                                            .formatNumber(
-                                                                gallery.comments ??
-                                                                    0),
-                                                        fontWeight: FontWeight.w400,
+                                                            .formatNumber(gallery
+                                                                    .comments ??
+                                                                0),
+                                                        fontWeight:
+                                                            FontWeight.w400,
                                                         fontSize: 12.dp,
                                                         color: AppColors.white,
                                                       )
@@ -791,16 +838,19 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 ),
                                                 // Text details
                                                 Padding(
-                                                  padding: const EdgeInsets.only(
-                                                      left: 5),
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 5),
                                                   child: AppText(
                                                     text:
-                                                        gallery.postUserName ?? '',
+                                                        gallery.postUserName ??
+                                                            '',
                                                     fontSize: 11.dp,
                                                     fontWeight: FontWeight.w700,
                                                     color: AppColors.white,
                                                     maxLines: 1,
-                                                    overflow: TextOverflow.ellipsis,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                   ),
                                                 ),
                                               ],
@@ -838,16 +888,19 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
     );
   }
 }
+
 class AnimatedDays extends StatefulWidget {
   final String name;
   final double fontSize;
+
   const AnimatedDays({super.key, required this.name, required this.fontSize});
 
   @override
   State<AnimatedDays> createState() => _AnimatedDaysState();
 }
 
-class _AnimatedDaysState extends State<AnimatedDays>   with SingleTickerProviderStateMixin{
+class _AnimatedDaysState extends State<AnimatedDays>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
@@ -856,8 +909,7 @@ class _AnimatedDaysState extends State<AnimatedDays>   with SingleTickerProvider
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
-    )
-      ..repeat();
+    )..repeat();
   }
 
   @override
@@ -871,39 +923,30 @@ class _AnimatedDaysState extends State<AnimatedDays>   with SingleTickerProvider
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Center(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return CustomPaint(
-              painter: LineBorderPainter(
-                rotationAngle: _controller.value * 2 * 3.14159,
-              ),
-              child: child,
-            );
-          },
-          child: Container(
-            padding: const EdgeInsets
-                .all(8),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-
-              border: Border.all(
-                  color: AppColors
-                      .outlineColor),
-            ),
-            child: Center(
-              child: AppText(
-                  text:
-                  widget.name,
-                  fontSize:widget.fontSize,
-                  fontWeight:
-                  FontWeight.w700,
-                  color: AppColors.primaryColor1
-              ),
-            ),
-          )
-        )
-      ),
+          child: AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                return CustomPaint(
+                  painter: LineBorderPainter(
+                    rotationAngle: _controller.value * 2 * 3.14159,
+                  ),
+                  child: child,
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.outlineColor),
+                ),
+                child: Center(
+                  child: AppText(
+                      text: widget.name,
+                      fontSize: widget.fontSize,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primaryColor1),
+                ),
+              ))),
     );
   }
 }

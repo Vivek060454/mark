@@ -37,6 +37,8 @@ enum MediaSource { Image, Video }
 
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
+  final RxBool isExpanded = false.obs;
+
   RxBool isScoreCardLoading = false.obs;
   var compressionProgress = 0.0.obs;
   RxBool isBannerLoading = false.obs;
@@ -52,6 +54,8 @@ class HomeController extends GetxController {
   RxBool isWriteCommentLoading = false.obs;
   RxBool isPostLikeLoading = false.obs;
   RxBool isPostLikeHasMoreData = true.obs;
+
+
 
   RxString translatedText = ''.obs;
   var loadingFiles = <bool>[];

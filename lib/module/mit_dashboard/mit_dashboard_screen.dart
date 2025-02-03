@@ -21,6 +21,7 @@ class MitDashboardScreen extends StatefulWidget {
 
 class _MitDashboardScreenState extends State<MitDashboardScreen> {
   final MitDashboardController mitDashboardController = Get.find();
+
   // int _currentIndex = 0;
   // int _currentStep = 0;
   // String header='Global';
@@ -31,7 +32,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       mitDashboardController.currentIndex.value = 0;
       mitDashboardController.currentStep.value = 0;
-      mitDashboardController.header.value='Global';
+      mitDashboardController.header.value = 'Global';
 
       mitDashboardController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.38;
@@ -43,8 +44,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     mitDashboardController.getOuApi();
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     final double minHeight = MediaQuery.of(context).size.height * 0.38;
@@ -52,7 +51,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
@@ -62,28 +60,32 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
               actions: const [MenuOption()],
               backgroundColor: AppColors.white,
               leadingWidth: MediaQuery.of(context).size.width * 0.15,
-              title: AppText(text: 'MARK is Live',fontSize: 20.dp,fontWeight: FontWeight.w600,color: AppColors.bottomTextColor ,fontFamily: 'TCCC-UnityText',)
-
-          ),
+              title: AppText(
+                text: 'MARK is Live',
+                fontSize: 20.dp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.bottomTextColor,
+                fontFamily: 'TCCC-UnityText',
+              )),
         ),
       ),
       body: GestureDetector(
         onVerticalDragUpdate: (details) {
-            mitDashboardController.currentHeight.value -= details.delta.dy;
-            if (mitDashboardController.currentHeight.value < minHeight) {
-              mitDashboardController.currentHeight.value = minHeight;
-            }
-            if (mitDashboardController.currentHeight.value > maxHeight) {
-              mitDashboardController.currentHeight.value = maxHeight;
-            }
+          mitDashboardController.currentHeight.value -= details.delta.dy;
+          if (mitDashboardController.currentHeight.value < minHeight) {
+            mitDashboardController.currentHeight.value = minHeight;
+          }
+          if (mitDashboardController.currentHeight.value > maxHeight) {
+            mitDashboardController.currentHeight.value = maxHeight;
+          }
         },
         onVerticalDragEnd: (details) {
-            if (mitDashboardController.currentHeight.value <
-                (maxHeight + minHeight) / 2) {
-              mitDashboardController.currentHeight.value = minHeight;
-            } else {
-              mitDashboardController.currentHeight.value = maxHeight;
-            }
+          if (mitDashboardController.currentHeight.value <
+              (maxHeight + minHeight) / 2) {
+            mitDashboardController.currentHeight.value = minHeight;
+          } else {
+            mitDashboardController.currentHeight.value = maxHeight;
+          }
         },
         child: Stack(
           children: [
@@ -93,41 +95,57 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                 right: 0,
                 child: Padding(
                     padding: const EdgeInsets.all(16.0),
-                    child: Obx(()=>Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-
-                        AppText(text: '${mitDashboardController.header.value} executions',fontWeight: FontWeight.w400,fontSize: 12.dp,),
-                        AppText(text: NumberFormatter().formatNumber(mitDashboardController.totalExecution.value??0),fontWeight: FontWeight.w600,fontSize: 26.dp,fontFamily: 'TCCC-UnityText',color: AppColors.primaryColor1,),
-
-                         IconWidget(image: IconsAsset.worldMap,width: MediaQuery.of(context).size.width,)
-
-                      ],
-                    ),)
-                )),
-
+                    child: Obx(
+                      () => Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text:
+                                '${mitDashboardController.header.value} executions',
+                            fontWeight: FontWeight.w400,
+                            fontSize: 12.dp,
+                          ),
+                          AppText(
+                            text: NumberFormatter().formatNumber(
+                                mitDashboardController.totalExecution.value ??
+                                    0),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 26.dp,
+                            fontFamily: 'TCCC-UnityText',
+                            color: AppColors.primaryColor1,
+                          ),
+                          IconWidget(
+                            image: IconsAsset.worldMap,
+                            width: MediaQuery.of(context).size.width,
+                          )
+                        ],
+                      ),
+                    ))),
             Positioned(
               bottom: 0,
               left: 0,
               right: 0,
               child: Obx(
-                    () => GestureDetector(
+                () => GestureDetector(
                   onVerticalDragUpdate: (details) {
-                      mitDashboardController.currentHeight.value -= details.delta.dy;
-                      if (mitDashboardController.currentHeight.value < minHeight) {
-                        mitDashboardController.currentHeight.value = minHeight;
-                      }
-                      if (mitDashboardController.currentHeight.value > maxHeight) {
-                        mitDashboardController.currentHeight.value = maxHeight;
-                      }
+                    mitDashboardController.currentHeight.value -=
+                        details.delta.dy;
+                    if (mitDashboardController.currentHeight.value <
+                        minHeight) {
+                      mitDashboardController.currentHeight.value = minHeight;
+                    }
+                    if (mitDashboardController.currentHeight.value >
+                        maxHeight) {
+                      mitDashboardController.currentHeight.value = maxHeight;
+                    }
                   },
                   onVerticalDragEnd: (details) {
-                      if (mitDashboardController.currentHeight.value <
-                          (maxHeight + minHeight) / 2) {
-                        mitDashboardController.currentHeight.value = minHeight;
-                      } else {
-                        mitDashboardController.currentHeight.value = maxHeight;
-                      }
+                    if (mitDashboardController.currentHeight.value <
+                        (maxHeight + minHeight) / 2) {
+                      mitDashboardController.currentHeight.value = minHeight;
+                    } else {
+                      mitDashboardController.currentHeight.value = maxHeight;
+                    }
                   },
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
@@ -146,78 +164,34 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         top: Radius.circular(32),
                       ),
                     ),
-                    child:mitDashboardController.isOuLoading.value?const CircularLoader(): (mitDashboardController.ouDashboardModel.value.data ??
-                        [])
-                        .isEmpty
-                        ? Center(child:  AppText(text: 'No Data Found',fontSize: 16.dp,fontWeight: FontWeight.w400,))
-                        : Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Column(
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.symmetric(vertical: 8),
-                            height: 36.dp,
-                            width: MediaQuery.of(context).size.width,
-                            decoration: BoxDecoration(
-                                color: AppColors.containerBgColor,
-                                borderRadius: BorderRadius.circular(10)),
-                            child: Center(
-                              child: AppText(
-                                text: mitDashboardController.header.value,
-                                fontFamily: 'ABeeZee',
-                                fontSize: 18.dp,
+                    child: mitDashboardController.isOuLoading.value
+                        ? const CircularLoader()
+                        : (mitDashboardController.ouDashboardModel.value.data ??
+                                    [])
+                                .isEmpty
+                            ? Center(
+                                child: AppText(
+                                text: 'No Data Found',
+                                fontSize: 16.dp,
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.black1TextColor,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.only(bottom: 55),
-                              child: ListView.builder(
-                                scrollDirection: Axis.vertical,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 2),
-                                itemCount: (mitDashboardController
-                                    .ouDashboardModel
-                                    .value
-                                    .data
-                                    ?.length ??
-                                    0),
-                                itemBuilder: (context, index) {
-                                  bool isSelected = index == mitDashboardController.currentIndex.value;
-
-                                  return MyRippleEffectWidget(
-                                    onTap: () {
-
-                                      mitDashboardController.onItemTapped(
-                                          index,
-                                          mitDashboardController
-                                              .ouDashboardModel
-                                              .value
-                                              .data?[index]
-                                              .id ??
-                                              0);
-
-                                      if(mitDashboardController.currentStep.value<=4){
-                                        mitDashboardController.header.value= mitDashboardController
-                                            .ouDashboardModel
-                                            .value
-                                            .data?[index]
-                                            .name ??
-                                            '0';
-                                      }
-                                    },
-                                    child: Container(
-                                      margin: const EdgeInsets.symmetric(vertical: 8),
+                              ))
+                            : Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 8),
+                                      height: 36.dp,
+                                      width: MediaQuery.of(context).size.width,
+                                      decoration: BoxDecoration(
+                                          color: AppColors.containerBgColor,
+                                          borderRadius:
+                                              BorderRadius.circular(10)),
                                       child: Center(
                                         child: AppText(
                                           text: mitDashboardController
-                                              .ouDashboardModel
-                                              .value
-                                              .data?[index]
-                                              .name ??
-                                              '',
+                                              .header.value,
                                           fontFamily: 'ABeeZee',
                                           fontSize: 18.dp,
                                           fontWeight: FontWeight.w400,
@@ -225,14 +199,78 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                         ),
                                       ),
                                     ),
-                                  );
-                                },
+                                    Expanded(
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 55),
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.vertical,
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 2),
+                                          itemCount: (mitDashboardController
+                                                  .ouDashboardModel
+                                                  .value
+                                                  .data
+                                                  ?.length ??
+                                              0),
+                                          itemBuilder: (context, index) {
+                                            bool isSelected = index ==
+                                                mitDashboardController
+                                                    .currentIndex.value;
+
+                                            return MyRippleEffectWidget(
+                                              onTap: () {
+                                                mitDashboardController
+                                                    .onItemTapped(
+                                                        index,
+                                                        mitDashboardController
+                                                                .ouDashboardModel
+                                                                .value
+                                                                .data?[index]
+                                                                .id ??
+                                                            0);
+
+                                                if (mitDashboardController
+                                                        .currentStep.value <=
+                                                    4) {
+                                                  mitDashboardController
+                                                          .header.value =
+                                                      mitDashboardController
+                                                              .ouDashboardModel
+                                                              .value
+                                                              .data?[index]
+                                                              .name ??
+                                                          '0';
+                                                }
+                                              },
+                                              child: Container(
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                        vertical: 8),
+                                                child: Center(
+                                                  child: AppText(
+                                                    text: mitDashboardController
+                                                            .ouDashboardModel
+                                                            .value
+                                                            .data?[index]
+                                                            .name ??
+                                                        '',
+                                                    fontFamily: 'ABeeZee',
+                                                    fontSize: 18.dp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppColors
+                                                        .black1TextColor,
+                                                  ),
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
                               ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
                   ),
                 ),
               ),
@@ -257,6 +295,4 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
         return '';
     }
   }
-
-
 }

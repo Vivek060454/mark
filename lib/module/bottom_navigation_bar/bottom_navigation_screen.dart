@@ -61,6 +61,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   @override
   void initState() {
     super.initState();
+    RxInt selectedTab = 0.obs;
     bottomNavController.pageController = PageController(initialPage: 1);
     mitController.getRole();
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());

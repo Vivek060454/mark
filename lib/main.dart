@@ -76,13 +76,13 @@ Future<void> _requestStoragePermission() async {
   // }
 
   // Request permission for photo manager (for accessing media storage)
-  final PermissionState permission = await PhotoManager.requestPermissionExtend();
-
-  if (permission == PermissionState.authorized) {
-    print("PhotoManager permission granted");
-  } else {
-    print("PhotoManager permission denied");
-  }
+  // final PermissionState permission = await PhotoManager.requestPermissionExtend();
+  //
+  // if (permission == PermissionState.authorized) {
+  //   print("PhotoManager permission granted");
+  // } else {
+  //   print("PhotoManager permission denied");
+  // }
 }
 
 // Future<void> _requestStoragePermission() async {

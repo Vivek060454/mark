@@ -201,28 +201,17 @@ class _HomeScreenState extends State<HomeScreen>
       ),
       body: GestureDetector(
         onVerticalDragUpdate: (details) {
-          // setState(() {
-            homeController.currentHeight.value -= details.delta.dy;
-            if (homeController.currentHeight.value < minHeight) {
-              homeController.currentHeight.value = minHeight;
-            }
-            if (homeController.currentHeight.value > maxHeight) {
-              homeController.currentHeight.value = maxHeight;
-            }
-          // });
+          homeController.currentHeight.value -= details.delta.dy * 20; // More sensitive to small drags
+          homeController.currentHeight.value = homeController.currentHeight.value.clamp(minHeight, maxHeight);
+          _scrollController.jumpTo(1.0);
         },
         onVerticalDragEnd: (details) {
-          // setState(() {
-            if (homeController.currentHeight.value <
-                (maxHeight + minHeight) / 2) {
-              homeController.currentHeight.value = minHeight;
-            } else {
-              homeController.currentHeight.value = maxHeight;
-            }
-          // });
-
-
-
+          double midPoint = minHeight + (maxHeight - minHeight) * 0.1; // Smaller threshold for easier switching
+          if (homeController.currentHeight.value < midPoint) {
+            homeController.currentHeight.value = minHeight;
+          } else {
+            homeController.currentHeight.value = maxHeight;
+          }
         },
 
         child: Stack(
@@ -320,25 +309,17 @@ class _HomeScreenState extends State<HomeScreen>
               right: 0,
               child: GestureDetector(
                 onVerticalDragUpdate: (details) {
-                  // setState(() {
-                    homeController.currentHeight.value -= details.delta.dy;
-                    if (homeController.currentHeight.value < minHeight) {
-                      homeController.currentHeight.value = minHeight;
-                    }
-                    if (homeController.currentHeight.value > maxHeight) {
-                      homeController.currentHeight.value = maxHeight;
-                    }
-                  // });
+                  homeController.currentHeight.value -= details.delta.dy * 20;
+                  homeController.currentHeight.value = homeController.currentHeight.value.clamp(minHeight, maxHeight);
+               _scrollController.jumpTo(1.0);
                 },
                 onVerticalDragEnd: (details) {
-                  // setState(() {
-                    if (homeController.currentHeight.value <
-                        (maxHeight + minHeight) / 2) {
-                      homeController.currentHeight.value = minHeight;
-                    } else {
-                      homeController.currentHeight.value = maxHeight;
-                    }
-                  // });
+                  double midPoint = minHeight + (maxHeight - minHeight) * 0.1;
+                  if (homeController.currentHeight.value < midPoint) {
+                    homeController.currentHeight.value = minHeight;
+                  } else {
+                    homeController.currentHeight.value = maxHeight;
+                  }
                 },
                 child: Obx(
                   () => AnimatedContainer(

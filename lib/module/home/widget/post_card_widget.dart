@@ -96,49 +96,49 @@ class PostCard extends StatelessWidget {
               : MyRippleEffectWidget(
                   onTap: () {
                     // onComments(post.id ?? 0);
-                    Get.to(
-                      PostDetailScreen(
-                        items: post.media ?? [],
-                        postId: post.id ?? 0,
-                      ),
-                    );
-                    // showDialog(
-                    //     context: context,
-                    //     builder: (BuildContext context) {
-                    //       return AlertDialog(
-                    //           // backgroundColor: AppColors.black.withOpacity(0.8),
-                    //           shape: RoundedRectangleBorder(
-                    //             borderRadius: BorderRadius.circular(16.0),
-                    //           ),
-                    //           title: SizedBox(
-                    //             height: MediaQuery.of(context).size.height * 0.7,
-                    //             child: Column(
-                    //               mainAxisAlignment: MainAxisAlignment.center,
-                    //               children: [
-                    //                 Align(
-                    //                     alignment: Alignment.topRight,
-                    //                     child: GestureDetector(
-                    //                         onTap: () => Navigator.pop(context),
-                    //                         child: const IconWidget(
-                    //                             image: IconsAsset.cancel))),
-                    //                 SizedBox(
-                    //                   height: 10.dp,
-                    //                 ),
-                    //                 ProductDetailCoursel<String?>(
-                    //                   aspectRatio: 6 / 9,
-                    //                   items: post.media ?? [],
-                    //                   itemBuilder: (context, image, index) {
-                    //                     return ImageView(
-                    //                       // height: 400.dp,
-                    //                       size: size,
-                    //                       image: image ?? '',
-                    //                     );
-                    //                   },
-                    //                 ),
-                    //               ],
-                    //             ),
-                    //           ));
-                    //     });
+                    // Get.to(
+                    //   PostDetailScreen(
+                    //     items: post.media ?? [],
+                    //     postId: post.id ?? 0,
+                    //   ),
+                    // );
+                    showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                              // backgroundColor: AppColors.black.withOpacity(0.8),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16.0),
+                              ),
+                              title: SizedBox(
+                                height: MediaQuery.of(context).size.height * 0.7,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Align(
+                                        alignment: Alignment.topRight,
+                                        child: GestureDetector(
+                                            onTap: () => Navigator.pop(context),
+                                            child: const IconWidget(
+                                                image: IconsAsset.cancel))),
+                                    SizedBox(
+                                      height: 10.dp,
+                                    ),
+                                    ProductDetailCoursel<String?>(
+                                      aspectRatio: 6 / 9,
+                                      items: post.media ?? [],
+                                      itemBuilder: (context, image, index) {
+                                        return ImageView(
+                                          // height: 400.dp,
+                                          size: size,
+                                          image: image ?? '',
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ));
+                        });
                   },
                   child: MediaGrid(mediaUrls: post.media ?? []),
 
