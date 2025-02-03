@@ -45,6 +45,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
@@ -54,11 +55,26 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             elevation: 0,
             actions: const [MenuOption()],
             backgroundColor: AppColors.white,
-            title: AppText(
-              text: AppString.post,
-              fontSize: 16.dp,
-              fontWeight: FontWeight.w400,
-              fontFamily: AppString.tcccFontFamilyName,
+            title:    Row(
+              children: [
+                roundNetworkCacheImgWidget(
+                  imageUrl: '',
+                  height: 29.dp,
+                  width: 29.dp,
+                  fit: BoxFit.contain,
+                  errorWidget: (p0, p1, p2) =>
+                      SvgPicture.asset(IconsAsset.profileNew),
+                ),
+                SizedBox(width: 8),
+                AppText(
+                  text: 'Jitesh Jain',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 17.dp,
+                  // textAlign: TextAlign.center,
+                  // letterSpacing: 0.5,
+                  fontFamily: AppString.tcccFontFamilyName,
+                ),
+              ],
             ),
             leading: GestureDetector(
               onTap: () => Navigator.pop(context),
@@ -73,7 +89,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       body: Column(
         children: [
           ProductDetailCoursel<String?>(
-            // aspectRatio: 15/15,
+             aspectRatio: 9/9,
             items: widget.items,
             itemBuilder: (context, image, index) {
               return ImageView(
@@ -173,40 +189,38 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
           //     size: 46.dp,
           //   ),
           // ),
-          Row(
-            children: [
-              roundNetworkCacheImgWidget(
-                imageUrl: '',
-                height: 29.dp,
-                width: 29.dp,
-                fit: BoxFit.contain,
-                errorWidget: (p0, p1, p2) =>
-                    SvgPicture.asset(IconsAsset.profileNew),
-              ),
-              SizedBox(width: 8),
-              AppText(
-                text: 'Jitesh Jain',
-                fontWeight: FontWeight.w400,
-                fontSize: 17.dp,
-                // textAlign: TextAlign.center,
-                // letterSpacing: 0.5,
-                fontFamily: AppString.tcccFontFamilyName,
-              ),
-            ],
-          ),
+
           SizedBox(height: 8),
 
           Wrap(
             children: [
-              AppText(
-                maxLines: 4,
-                text:
-                'Happiness Bottled for You! Open the Adventures of Coca-Cola ❤️ #TasteTheFeeling',
-                fontWeight: FontWeight.w400,
-                fontSize: 14.dp,
-                // textAlign: TextAlign.center,
-                // letterSpacing: 0.5,
-              ),
+
+                ReadMoreText(
+                  'Happiness Bottled for You! Open the Adventures of Coca-Cola ❤️ #TasteTheFeeling',
+                  trimMode: TrimMode.Line,
+                  trimLines: 2,
+                  postDataTextStyle: TextStyle(
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blackTextColor),
+                  preDataTextStyle: TextStyle(
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blackTextColor),
+                  colorClickableText: Colors.pink,
+                  trimCollapsedText: 'Show more',
+                  trimExpandedText: 'Show less',
+                  moreStyle: TextStyle(
+                      fontSize: 11.dp,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.blue),
+                  lessStyle: TextStyle(
+                      fontSize: 11.dp,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.blue),
+                ),
+
+
             ],
           ),
           SizedBox(height: 8),

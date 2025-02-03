@@ -16,8 +16,10 @@ class MitDashboardController extends GetxController {
   RxInt totalExecution = 0.obs;
   Rx<OuDashboardModel> ouDashboardModel = OuDashboardModel().obs;
   RxBool isOuLoading = false.obs;
-  RxInt currentIndex = 0.obs; // Track the current index
-  RxInt currentStep = 0.obs; // Track the current step (1 to 4)
+  RxInt currentIndex = 0.obs;
+  RxInt currentStep = 0.obs;
+
+  RxString header='Global'.obs;
   Future<void> getOuApi() async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -256,13 +258,14 @@ class MitDashboardController extends GetxController {
     }
   }
 
+
   void fetchDataForStep(int index, int id) {
     switch (currentStep.value) {
       case 1:
-        getCountryApi(id);
+       getCountryApi(id);
         break;
       case 2:
-        getThirdApi(id);
+     getThirdApi(id);
         break;
       case 3:
         getFourthApi(id);
@@ -272,13 +275,12 @@ class MitDashboardController extends GetxController {
     }
   }
 
+
   void onItemTapped(int index, int id) {
-    // setState(() {
+
       currentIndex.value = index;
-      log('gh//${index}');
-      // Change the header text based on the selected index
-      currentStep++; // Increment to next step
-      fetchDataForStep(index, id); // Trigger appropriate API based on the step
-    // });
+      currentStep.value++;
+      fetchDataForStep(index, id);
+
   }
 }

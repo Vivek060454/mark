@@ -21,13 +21,18 @@ class MitDashboardScreen extends StatefulWidget {
 
 class _MitDashboardScreenState extends State<MitDashboardScreen> {
   final MitDashboardController mitDashboardController = Get.find();
-  int _currentIndex = 0;
-  int _currentStep = 0;
-  String header='Global';
+  // int _currentIndex = 0;
+  // int _currentStep = 0;
+  // String header='Global';
   @override
   void initState() {
     super.initState();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      mitDashboardController.currentIndex.value = 0;
+      mitDashboardController.currentStep.value = 0;
+      mitDashboardController.header.value='Global';
+
       mitDashboardController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.38;
       fetchInitialData();
@@ -38,21 +43,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     mitDashboardController.getOuApi();
   }
 
-  void fetchDataForStep(int index, int id) {
-    switch (_currentStep) {
-      case 1:
-        mitDashboardController.getCountryApi(id);
-        break;
-      case 2:
-        mitDashboardController.getThirdApi(id);
-        break;
-      case 3:
-        mitDashboardController.getFourthApi(id);
-        break;
-      default:
-        break;
-    }
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +69,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
       ),
       body: GestureDetector(
         onVerticalDragUpdate: (details) {
-          setState(() {
             mitDashboardController.currentHeight.value -= details.delta.dy;
             if (mitDashboardController.currentHeight.value < minHeight) {
               mitDashboardController.currentHeight.value = minHeight;
@@ -86,17 +76,14 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
             if (mitDashboardController.currentHeight.value > maxHeight) {
               mitDashboardController.currentHeight.value = maxHeight;
             }
-          });
         },
         onVerticalDragEnd: (details) {
-          setState(() {
             if (mitDashboardController.currentHeight.value <
                 (maxHeight + minHeight) / 2) {
               mitDashboardController.currentHeight.value = minHeight;
             } else {
               mitDashboardController.currentHeight.value = maxHeight;
             }
-          });
         },
         child: Stack(
           children: [
@@ -110,7 +97,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
 
-                        AppText(text: '$header executions',fontWeight: FontWeight.w400,fontSize: 12.dp,),
+                        AppText(text: '${mitDashboardController.header.value} executions',fontWeight: FontWeight.w400,fontSize: 12.dp,),
                         AppText(text: NumberFormatter().formatNumber(mitDashboardController.totalExecution.value??0),fontWeight: FontWeight.w600,fontSize: 26.dp,fontFamily: 'TCCC-UnityText',color: AppColors.primaryColor1,),
 
                          IconWidget(image: IconsAsset.worldMap,width: MediaQuery.of(context).size.width,)
@@ -126,7 +113,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
               child: Obx(
                     () => GestureDetector(
                   onVerticalDragUpdate: (details) {
-                    setState(() {
                       mitDashboardController.currentHeight.value -= details.delta.dy;
                       if (mitDashboardController.currentHeight.value < minHeight) {
                         mitDashboardController.currentHeight.value = minHeight;
@@ -134,17 +120,14 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                       if (mitDashboardController.currentHeight.value > maxHeight) {
                         mitDashboardController.currentHeight.value = maxHeight;
                       }
-                    });
                   },
                   onVerticalDragEnd: (details) {
-                    setState(() {
                       if (mitDashboardController.currentHeight.value <
                           (maxHeight + minHeight) / 2) {
                         mitDashboardController.currentHeight.value = minHeight;
                       } else {
                         mitDashboardController.currentHeight.value = maxHeight;
                       }
-                    });
                   },
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
@@ -180,7 +163,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                 borderRadius: BorderRadius.circular(10)),
                             child: Center(
                               child: AppText(
-                                text: header,
+                                text: mitDashboardController.header.value,
                                 fontFamily: 'ABeeZee',
                                 fontSize: 18.dp,
                                 fontWeight: FontWeight.w400,
@@ -202,12 +185,12 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                     ?.length ??
                                     0),
                                 itemBuilder: (context, index) {
-                                  bool isSelected = index == _currentIndex;
+                                  bool isSelected = index == mitDashboardController.currentIndex.value;
 
                                   return MyRippleEffectWidget(
                                     onTap: () {
 
-                                      onItemTapped(
+                                      mitDashboardController.onItemTapped(
                                           index,
                                           mitDashboardController
                                               .ouDashboardModel
@@ -216,8 +199,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                               .id ??
                                               0);
 
-                                      if(_currentStep<=4){
-                                        header= mitDashboardController
+                                      if(mitDashboardController.currentStep.value<=4){
+                                        mitDashboardController.header.value= mitDashboardController
                                             .ouDashboardModel
                                             .value
                                             .data?[index]
@@ -275,11 +258,5 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     }
   }
 
-  void onItemTapped(int index, int id) {
-    setState(() {
-      _currentIndex = index;
-      _currentStep++;
-      fetchDataForStep(index, id);
-    });
-  }
+
 }
