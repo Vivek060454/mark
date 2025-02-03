@@ -1,22 +1,14 @@
-import 'dart:developer';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 import '../../helper/number_formatter.dart';
-import '../../helper/shared_preference.dart';
-import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
-import '../../utils/navigation/navigation.dart';
 import '../../widgets/app_text.dart';
 import '../../widgets/icon_widget.dart';
 import '../../widgets/ripple_effect_widget.dart';
 import '../../widgets/tag_line_loader.dart';
-import '../home/widget/home_summary_detail_widget.dart';
 import '../home/widget/menu_option_widget.dart';
 import 'controller/mit_dashboard_controller.dart';
 
@@ -29,9 +21,8 @@ class MitDashboardScreen extends StatefulWidget {
 
 class _MitDashboardScreenState extends State<MitDashboardScreen> {
   final MitDashboardController mitDashboardController = Get.find();
-  late ScrollController _scrollController;
-  int _currentIndex = 0; // Track the current index
-  int _currentStep = 0; // Track the current step (1 to 4)
+  int _currentIndex = 0;
+  int _currentStep = 0;
   String header='Global';
   @override
   void initState() {
@@ -162,17 +153,17 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                       color: AppColors.white,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.2), // Shadow color
-                          offset: Offset(0, -1), // The offset of the shadow (move it upwards)
-                          blurRadius: 2, // The blur radius of the shadow
-                          spreadRadius: 0, // How much the shadow spreads
+                          color: Colors.black.withOpacity(0.2),
+                          offset: const Offset(0, -1),
+                          blurRadius: 2,
+                          spreadRadius: 0,
                         ),
                       ],
                       borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(32),
                       ),
                     ),
-                    child:mitDashboardController.isOuLoading.value?CircularLoader(): (mitDashboardController.ouDashboardModel.value.data ??
+                    child:mitDashboardController.isOuLoading.value?const CircularLoader(): (mitDashboardController.ouDashboardModel.value.data ??
                         [])
                         .isEmpty
                         ? Center(child:  AppText(text: 'No Data Found',fontSize: 16.dp,fontWeight: FontWeight.w400,))
@@ -181,7 +172,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                       child: Column(
                         children: [
                           Container(
-                            margin: EdgeInsets.symmetric(vertical: 8),
+                            margin: const EdgeInsets.symmetric(vertical: 8),
                             height: 36.dp,
                             width: MediaQuery.of(context).size.width,
                             decoration: BoxDecoration(
@@ -269,7 +260,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     );
   }
 
-  // Helper function to get the heading text for the selected index
   String getHeadingText(int index) {
     switch (index) {
       case 0:
@@ -288,10 +278,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
   void onItemTapped(int index, int id) {
     setState(() {
       _currentIndex = index;
-      log('gh//${index}');
-      // Change the header text based on the selected index
-      _currentStep++; // Increment to next step
-      fetchDataForStep(index, id); // Trigger appropriate API based on the step
+      _currentStep++;
+      fetchDataForStep(index, id);
     });
   }
 }
