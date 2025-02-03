@@ -122,7 +122,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         AppText(text: '$header executions',fontWeight: FontWeight.w400,fontSize: 12.dp,),
                         AppText(text: NumberFormatter().formatNumber(mitDashboardController.totalExecution.value??0),fontWeight: FontWeight.w600,fontSize: 26.dp,fontFamily: 'TCCC-UnityText',color: AppColors.primaryColor1,),
 
-                        const IconWidget(image: IconsAsset.worldMap)
+                         IconWidget(image: IconsAsset.worldMap,width: MediaQuery.of(context).size.width,)
 
                       ],
                     ),)
