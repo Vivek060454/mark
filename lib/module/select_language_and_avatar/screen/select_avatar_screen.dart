@@ -141,20 +141,20 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                             ),
                           ),
                           SizedBox(height: 2.h),
-                          Align(
-                            alignment: Alignment.center,
-                            child: MyRippleEffectWidget(
-                              onTap: () {
-                                _showImageSourceOptions();
-                              },
-                              child: AppText(
-                                text: AppString.upload,
-                                fontSize: 14.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.redGradient1,
-                              ),
-                            ),
-                          ),
+                          // Align(
+                          //   alignment: Alignment.center,
+                          //   child: MyRippleEffectWidget(
+                          //     onTap: () {
+                          //       _showImageSourceOptions();
+                          //     },
+                          //     child: AppText(
+                          //       text: AppString.upload,
+                          //       fontSize: 14.dp,
+                          //       fontWeight: FontWeight.w600,
+                          //       color: AppColors.redGradient1,
+                          //     ),
+                          //   ),
+                          // ),
                           SizedBox(height: 14.h),
 
                           ///

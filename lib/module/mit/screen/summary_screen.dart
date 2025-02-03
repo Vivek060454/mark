@@ -42,8 +42,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
   apiCall() async {
     mitController.currentPage.value = 1;
-    await mitController.getOrdersHistoryService(
-        pageNo: mitController.currentPage.value);
+    await mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value);
     // isConnectedToInternet = await CheckInternetConnection().internetAvailable();
     // setState(() {});
   }
@@ -89,15 +88,12 @@ class _SummaryScreenState extends State<SummaryScreen> {
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >=
-            _scrollController.position.maxScrollExtent &&
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
         mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
         !mitController.isLoadingMore.value) {
       mitController.isLoadingMore.value = true;
 
-      mitController
-          .getOrdersHistoryService(pageNo: mitController.currentPage.value + 1)
-          .then((_) {
+      mitController.getOrdersHistoryService(pageNo: mitController.currentPage.value + 1).then((_) {
         if (mitController.orderHistoryModel.value.data?.nextPageUrl != null) {
           mitController.currentPage.value += 1;
         }
@@ -117,7 +113,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
         backgroundColor: AppColors.white,
         resizeToAvoidBottomInset: false,
         appBar: PreferredSize(
-          preferredSize: Size.fromHeight(60.dp),
+          preferredSize: Size.fromHeight(68.dp),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: AppBar(
@@ -137,8 +133,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     () => mitController.orderHistoryLoading.value
                         ? const SizedBox()
                         : AppText(
-                            text:
-                                'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                            text: 'Team : ${mitController.orderHistoryModel.value.teamCode ?? ''}',
                             fontSize: 10,
                             fontWeight: FontWeight.w400,
                             color: AppColors.lightTextColor,
@@ -168,13 +163,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           ),
                           data: AppSharedPreference.getRlId ?? '',
                           version: QrVersions.auto,
-                          size: 44,
+                          size: 48,
                         ),
                       ),
+                      const SizedBox(height: 2),
                       const Center(
                         child: AppText(
                           text: 'click to enlarge',
-                          fontSize: 4,
+                          fontSize: 5,
                           fontWeight: FontWeight.w400,
                           color: AppColors.lightTextColor,
                           fontFamily: AppString.tcccFontFamilyName,
@@ -197,8 +193,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     const Divider(thickness: 0.5),
                     // Stats Section
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 18.0, vertical: 4),
+                      padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 4),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,13 +203,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             children: [
                               // Custom Paint for Open Circle
                               CustomPaint(
-                                size: const Size(
-                                    90, 90), // Adjust the size as needed
+                                size: const Size(90, 90), // Adjust the size as needed
                                 painter: OpenCirclePainter(
-                                  borderColor:
-                                      AppColors.red, // Set the border color
-                                  strokeWidth:
-                                      2.0, // Adjust the stroke width as needed
+                                  borderColor: AppColors.red, // Set the border color
+                                  strokeWidth: 2.0, // Adjust the stroke width as needed
                                 ),
                               ),
                               // Content inside the circle
@@ -222,14 +214,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: mitController.orderHistoryModel.value
-                                                .activeUser
-                                                .toString() ==
-                                            'null'
+                                    text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
                                         ? ''
-                                        : mitController
-                                            .orderHistoryModel.value.activeUser
-                                            .toString(),
+                                        : mitController.orderHistoryModel.value.activeUser.toString(),
                                     fontSize: 16.dp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -250,13 +237,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             children: [
                               // Custom Paint for Open Circle
                               CustomPaint(
-                                size: const Size(
-                                    90, 90), // Adjust the size as needed
+                                size: const Size(90, 90), // Adjust the size as needed
                                 painter: OpenCirclePainter(
                                   borderColor: AppColors.dashboardColor,
                                   // Set the border color
-                                  strokeWidth:
-                                      2.0, // Adjust the stroke width as needed
+                                  strokeWidth: 2.0, // Adjust the stroke width as needed
                                 ),
                               ),
                               // Content inside the circle
@@ -264,14 +249,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: mitController.orderHistoryModel.value
-                                                .noOfTeams
-                                                .toString() ==
-                                            'null'
+                                    text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
                                         ? ''
-                                        : mitController
-                                            .orderHistoryModel.value.noOfTeams
-                                            .toString(),
+                                        : mitController.orderHistoryModel.value.noOfTeams.toString(),
                                     fontSize: 16.dp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -292,13 +272,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             children: [
                               // Custom Paint for Open Circle
                               CustomPaint(
-                                size: const Size(
-                                    90, 90), // Adjust the size as needed
+                                size: const Size(90, 90), // Adjust the size as needed
                                 painter: OpenCirclePainter(
                                   borderColor: AppColors.orangeColor,
                                   // Set the border color
-                                  strokeWidth:
-                                      2.0, // Adjust the stroke width as needed
+                                  strokeWidth: 2.0, // Adjust the stroke width as needed
                                 ),
                               ),
                               // Content inside the circle
@@ -306,14 +284,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: mitController.orderHistoryModel.value
-                                                .totalExecutions
-                                                .toString() ==
-                                            'null'
+                                    text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
                                         ? ''
-                                        : mitController.orderHistoryModel.value
-                                            .totalExecutions
-                                            .toString(),
+                                        : mitController.orderHistoryModel.value.totalExecutions.toString(),
                                     fontSize: 16.dp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -384,8 +357,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         children: [
                           // const SizedBox(height: 20),
                           Obx(() {
-                            final teamMembers = mitController
-                                .orderHistoryModel.value.teamMembers;
+                            final teamMembers = mitController.orderHistoryModel.value.teamMembers;
                             if (teamMembers == null || teamMembers.isEmpty) {
                               return SizedBox(
                                 width: MediaQuery.sizeOf(context).width,
@@ -445,10 +417,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     const SizedBox(height: 8),
                     // Order Items
                     Expanded(
-                      child: (mitController
-                                      .orderHistoryModel.value.data?.data ??
-                                  [])
-                              .isEmpty
+                      child: (mitController.orderHistoryModel.value.data?.data ?? []).isEmpty
                           ? const Center(
                               child: AppText(
                                 text: 'No Order Found',
@@ -460,14 +429,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           : ListView.builder(
                               controller: _scrollController,
                               shrinkWrap: true,
-                              itemCount: (mitController.orderHistoryModel.value
-                                          .data?.data?.length ??
-                                      0) +
+                              itemCount: (mitController.orderHistoryModel.value.data?.data?.length ?? 0) +
                                   (mitController.isLoadingMore.value ? 1 : 0),
                               itemBuilder: (context, index) {
-                                if (index ==
-                                    mitController.orderHistoryModel.value.data
-                                        ?.data?.length) {
+                                if (index == mitController.orderHistoryModel.value.data?.data?.length) {
                                   return Padding(
                                     padding: EdgeInsets.only(bottom: 200.dp),
                                     child: Center(
@@ -475,20 +440,16 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     ),
                                   );
                                 }
-                                var data = mitController
-                                    .orderHistoryModel.value.data?.data?[index];
+                                var data = mitController.orderHistoryModel.value.data?.data?[index];
                                 return OrderItem(
                                   isConnectedToInternet: isConnectedToInternet,
                                   onTap: () async {
                                     mitController.checkAndClearRlData();
-                                    if ((AppSharedPreference.getRlId ?? '')
-                                        .isNotEmpty) {
+                                    if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
                                       Get.to(
                                         () => TaskFormScreen(
                                           isEdit: true,
-                                          id: mitController.orderHistoryModel
-                                                  .value.data?.data?[index].id
-                                                  .toString() ??
+                                          id: mitController.orderHistoryModel.value.data?.data?[index].id.toString() ??
                                               '',
                                         ),
                                       );
@@ -497,12 +458,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   title: data?.outletName ?? '',
                                   channel: data?.channelName ?? '',
                                   ouName: data?.ouName ?? '',
-                                  status:
-                                      (data?.submittedAnswerFlag.toString() ??
-                                                  '')
-                                              .contains('0')
-                                          ? 'In-Progress'
-                                          : 'Completed',
+                                  status: (data?.submittedAnswerFlag.toString() ?? '').contains('0')
+                                      ? 'In-Progress'
+                                      : 'Completed',
                                   bgColor: getRandomColorForIndex(index, [
                                     AppColors.orderCardColorF1,
                                     AppColors.orderCardColorF2,
@@ -511,8 +469,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     AppColors.orangeColorLight,
                                     AppColors.greenDarkColor,
                                   ]),
-                                  submittedAnswerFlag:
-                                      data?.submittedAnswerFlag ?? <int>[],
+                                  submittedAnswerFlag: data?.submittedAnswerFlag ?? <int>[],
                                 );
                               },
                               padding: const EdgeInsets.all(16),
@@ -779,8 +736,7 @@ class OrderItem extends StatelessWidget {
                       onTap: onTap,
                       child: Container(
                         decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.red),
-                            borderRadius: BorderRadius.circular(5)),
+                            border: Border.all(color: AppColors.red), borderRadius: BorderRadius.circular(5)),
                         child: Padding(
                           padding: const EdgeInsets.all(4.0),
                           child: Row(
@@ -1051,8 +1007,7 @@ class TutorialHelper {
                         scrollDirection: Axis.horizontal,
                         itemCount: 4,
                         itemBuilder: (context, index) {
-                          return const TeamMemberAvatarForTutorial(
-                              imageUrl: '');
+                          return const TeamMemberAvatarForTutorial(imageUrl: '');
                         },
                       ),
                     ),
@@ -1112,8 +1067,7 @@ class TutorialHelper {
                 child: _buildStandardTooltip(
                   stepNumber: "3/4",
                   title: "Your activity summary",
-                  description:
-                      "Check your in-progress and completed executions here....",
+                  description: "Check your in-progress and completed executions here....",
                   controller: controller,
                 ),
               );
