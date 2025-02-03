@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/utils/app_colors.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';
@@ -96,7 +97,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                             )
                           : SingleChildScrollView(
                               child: SizedBox(
-                                height: MediaQuery.of(context).size.height * 0.75,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.75,
                                 child: CustomListView<CommentListData>(
                                     fetchMore:
                                         homeController.commentHasMoreData.value,
@@ -104,44 +106,51 @@ class _CommentWidgetState extends State<CommentWidget> {
                                     loader: const Center(
                                       child: CircularProgressIndicator(),
                                     ),
-                                    listOfData: homeController
-                                            .commentListModel.value.data?.data ??
+                                    listOfData: homeController.commentListModel
+                                            .value.data?.data ??
                                         [],
                                     itemBuilder: (context, comment, index) {
                                       RxBool isLiked =
                                           (comment.isLikesByAuthUser == 1).obs;
-                                      RxInt likesCount = (comment.likes ?? 0).obs;
-                                     return Column(
+                                      RxInt likesCount =
+                                          (comment.likes ?? 0).obs;
+                                      return Column(
                                         children: [
                                           Table(
                                             columnWidths: const {
                                               0: FlexColumnWidth(1),
                                               1: FlexColumnWidth(8),
-                                              2: FlexColumnWidth(1)
+                                              // 2: FlexColumnWidth(1)
                                             },
                                             children: [
                                               TableRow(children: [
                                                 roundNetworkCacheImgWidget(
                                                     imageUrl:
-                                                        comment.profileImage ?? '',
+                                                        comment.profileImage ??
+                                                            '',
                                                     height: 29.dp,
                                                     width: 29.dp,
                                                     fit: BoxFit.contain),
                                                 Padding(
-                                                  padding:
-                                                      EdgeInsets.only(left: 8.dp),
+                                                  padding: EdgeInsets.only(
+                                                      left: 8.dp),
                                                   child: Column(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment.start,
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children: [
                                                       Row(
+                                                        mainAxisAlignment:MainAxisAlignment.spaceBetween,
                                                         children: [
                                                           AppText(
                                                             text:
-                                                                comment.name ?? '',
+                                                                comment.name ??
+                                                                    '',
                                                             fontWeight:
-                                                                FontWeight.w700,
-                                                            fontSize: 14.dp,
+                                                                FontWeight.w400,
+                                                            fontSize: 13.dp,
+                                                            color: AppColors
+                                                                .blackTextColor,
                                                           ),
                                                           SizedBox(
                                                             width: 5.dp,
@@ -154,7 +163,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                         .toString()),
                                                             fontWeight:
                                                                 FontWeight.w400,
-                                                            fontSize: 13.dp,
+                                                            fontSize: 11.dp,
                                                             color: Colors.grey,
                                                           ),
                                                         ],
@@ -164,9 +173,33 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                       ),
 
                                                       ReadMoreText(
-                                                        comment.isTranslated != null && comment.isTranslated == true && comment.translatedText != null
-                                                            ? comment.translatedText ?? ''
-                                                            : comment.text ?? '',
+                                                        comment.isTranslated !=
+                                                                    null &&
+                                                                comment.isTranslated ==
+                                                                    true &&
+                                                                comment.translatedText !=
+                                                                    null
+                                                            ? comment
+                                                                    .translatedText ??
+                                                                ''
+                                                            : comment.text ??
+                                                                '',
+                                                        preDataTextStyle:
+                                                            TextStyle(
+                                                          fontSize: 11.dp,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: AppColors
+                                                              .bottomTextColor,
+                                                        ),
+                                                        postDataTextStyle:
+                                                            TextStyle(
+                                                          fontSize: 11.dp,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: AppColors
+                                                              .bottomTextColor,
+                                                        ),
                                                         trimMode: TrimMode.Line,
                                                         trimLines: 5,
                                                         colorClickableText:
@@ -176,15 +209,17 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                         trimExpandedText:
                                                             ' Show less',
                                                         moreStyle: TextStyle(
-                                                            fontSize: 11.dp,
-                                                            fontWeight:
-                                                                FontWeight.w400,
-                                                            color: Colors.grey),
+                                                          fontSize: 11.dp,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: AppColors.grey,
+                                                        ),
                                                         lessStyle: TextStyle(
-                                                            fontSize: 11.dp,
-                                                            fontWeight:
-                                                                FontWeight.w400,
-                                                            color: Colors.grey),
+                                                          fontSize: 11.dp,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: AppColors.grey,
+                                                        ),
                                                       ),
 
                                                       // AppText(
@@ -204,20 +239,28 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                       comment.isTccc == 0
                                                           ? MyRippleEffectWidget(
                                                               onTap: () async {
-                                                                await homeController.translateComment(index);
+                                                                await homeController
+                                                                    .translateComment(
+                                                                        index);
                                                               },
                                                               child: Center(
                                                                 child: AppText(
-                                                                  text: (homeController.commentListModel.value.data?.data?[index].isTranslated ?? false)
+                                                                  text: (homeController
+                                                                              .commentListModel
+                                                                              .value
+                                                                              .data
+                                                                              ?.data?[index]
+                                                                              .isTranslated ??
+                                                                          false)
                                                                       ? 'Show Original'
                                                                       : 'Translate',
-
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w400,
-                                                                  fontSize: 11.dp,
-                                                                  color:
-                                                                      Colors.blue,
+                                                                  fontSize:
+                                                                      11.dp,
+                                                                  color: Colors
+                                                                      .blue,
                                                                 ),
                                                               ),
                                                             )
@@ -254,7 +297,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                             return;
                                                           }
                                                           if (isLiked.value) {
-                                                            isLiked.value = false;
+                                                            isLiked.value =
+                                                                false;
                                                             likesCount.value--;
                                                             comment.isLikesByAuthUser =
                                                                 0;
@@ -264,7 +308,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                         comment.id ??
                                                                             0);
                                                           } else {
-                                                            isLiked.value = true;
+                                                            isLiked.value =
+                                                                true;
                                                             likesCount.value++;
                                                             comment.isLikesByAuthUser =
                                                                 1;
@@ -277,7 +322,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                         },
                                                         child: IconWidget(
                                                           image: isLiked.value
-                                                              ? IconsAsset.favorite
+                                                              ? IconsAsset
+                                                                  .favorite
                                                               : IconsAsset
                                                                   .favoriteIcon,
                                                           height: 16.dp,
@@ -287,7 +333,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                       AppText(
                                                         text:
                                                             '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
-                                                        fontWeight: FontWeight.w400,
+                                                        fontWeight:
+                                                            FontWeight.w400,
                                                         fontSize: 16.dp,
                                                         color: Colors.grey,
                                                       )
@@ -342,7 +389,6 @@ class _CommentWidgetState extends State<CommentWidget> {
             ),
           ),
         ),
-
         Positioned(
           bottom: 0,
           left: 0,
@@ -366,21 +412,20 @@ class _CommentWidgetState extends State<CommentWidget> {
                       onTap: homeController.isWriteCommentLoading.value
                           ? null
                           : () {
-                        if(homeController.commentText.text==''){
-
-                        }
-                        else{
-                        homeController.writeCommentController(
-                            postId: widget.postId);}
-                      },
+                              if (homeController.commentText.text == '') {
+                              } else {
+                                homeController.writeCommentController(
+                                    postId: widget.postId);
+                              }
+                            },
                       child: homeController.isWriteCommentLoading.value
                           ? const Center(
-                        child: CircularProgressIndicator(),
-                      )
+                              child: CircularProgressIndicator(),
+                            )
                           : IconWidget(
-                        image: IconsAsset.share,
-                        width: 45.dp,
-                      ))
+                              image: IconsAsset.share,
+                              width: 45.dp,
+                            ))
                 ])
               ],
             ),
