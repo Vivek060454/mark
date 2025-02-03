@@ -4,10 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
 
+import 'network_cache_image_widget.dart';
+
 class FullScreenImageViewer extends StatelessWidget {
   final String imageUrl;
+  final bool? isReferenceImage;
 
-  const FullScreenImageViewer({super.key, required this.imageUrl});
+  const FullScreenImageViewer({
+    super.key,
+    required this.imageUrl,
+    this.isReferenceImage = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,18 +26,31 @@ class FullScreenImageViewer extends StatelessWidget {
         backgroundColor: AppColors.black.withOpacity(0.9),
         body: Stack(
           children: [
-            Center(
-              child: InteractiveViewer(
-                maxScale: 5.0,
-                minScale: 1.0,
-                child: Image.file(
-                  File(imageUrl),
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => const Icon(Icons.broken_image, color: Colors.white),
-
-                ),
-              ),
-            ),
+            isReferenceImage ?? false
+                ? Center(
+                    child: SizedBox(
+                      height: MediaQuery.sizeOf(context).height / 2,
+                      width: MediaQuery.sizeOf(context).width / 2,
+                      child: squareNetworkCacheImgWidget(
+                        imageUrl: imageUrl,
+                        fit: BoxFit.cover,
+                        errorWidget: (context, error, stackTrace) =>
+                            const Icon(Icons.broken_image, color: Colors.white),
+                      ),
+                    ),
+                  )
+                : Center(
+                    child: InteractiveViewer(
+                      maxScale: 5.0,
+                      minScale: 1.0,
+                      child: Image.file(
+                        File(imageUrl),
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Icon(Icons.broken_image, color: Colors.white),
+                      ),
+                    ),
+                  ),
             // Close Button
             Positioned(
               top: 40,

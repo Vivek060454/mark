@@ -155,7 +155,7 @@ class _MitFirstScreenState extends State<MitFirstScreen> {
                   children: [
                     const Divider(thickness: 0.5),
                     RichText(
-                      text:  TextSpan(
+                      text: TextSpan(
                         text: "Adventure, ",
                         style: TextStyle(
                             color: Colors.black,

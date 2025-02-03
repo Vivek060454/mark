@@ -57,6 +57,22 @@ class _MenuOptionState extends State<MenuOption> {
       builder: (context) {
         return Stack(
           children: [
+            
+            Positioned(
+
+              top: -110, // Align to top
+              right: -50, // Align to the right
+              child: MyRippleEffectWidget(
+                onTap:  _toggleMenu,
+                child: Container(
+                  width: 300, // Increased width of the container
+                   height: 300, // Increased height of the container
+                  child: CustomPaint(
+                    painter: QuarterCirclePainter(),
+                  ),
+                ),
+              ),),
+            
 // Positioned(
 //     top: 1,
 //     right: 1,
@@ -126,3 +142,40 @@ class _MenuOptionState extends State<MenuOption> {
     );
   }
 }
+
+class QuarterCirclePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    Paint paint = Paint()
+      ..shader = RadialGradient(
+        center: Alignment.topRight, // Start the gradient from the top-right
+        radius: 1.0, // Full radius of the arc
+        colors: [
+          Colors.transparent, // Start color (transparent at the top-right corner)
+          Colors.transparent, // Continue transparent to allow top-right transparency
+          Colors.transparent, // Transition to white
+          Colors.white, // End color (white at the bottom-left corner)
+        ],
+        stops: [0.0, 0.3, 0.6, 1.0], // Stops for each color, defining the gradient points
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)); // Define the area for the gradient
+
+    // Create a Rect for the bounding box, now positioned at the top-right corner
+    Rect rect = Rect.fromLTWH(size.width / 2 - 50, 0, size.width, size.height);
+
+    // Draw the 1/4 circle (arc) with the gradient paint
+    canvas.drawArc(
+      rect, // The bounding box for the arc
+      3.14 / 2, // Start angle in radians (90 degrees, so it starts from top-right)
+      3.14 / 2, // Sweep angle (90 degrees in radians)
+      true, // Use the center of the rect to draw the arc
+      paint, // Apply the gradient paint
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return false; // No need to repaint unless the canvas changes
+  }
+}
+
+
