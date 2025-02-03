@@ -10,7 +10,6 @@ import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/model/profile_model.dart';
-import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/profile/service/profile_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -155,7 +154,6 @@ class ProfileController extends GetxController {
             // );
             // AppSharedPreference.clear();
             await AppSharedPreference.clearAllExceptRlId().then((_) => Get.offAllNamed(Routes.login));
-            WidgetsBinding.instance.addPostFrameCallback((_) => selectedTab.value = 0);
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

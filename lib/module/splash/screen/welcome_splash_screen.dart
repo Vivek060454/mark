@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -37,6 +38,7 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
   void initState() {
     // TODO: implement initState
     super.initState();
+    selectedTab.value = 0;
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     _controller = AnimationController(
       duration: const Duration(milliseconds: 700),
