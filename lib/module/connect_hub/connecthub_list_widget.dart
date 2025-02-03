@@ -63,122 +63,142 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                   letterSpacing: 0.5,
                 ),
               )
-            : SizedBox(
-              height: MediaQuery.of(context).size.height * 0.75,
-              child:
-
-
-              connectHubController.selectedIndexType.value==1?
-              CustomListViewV2<ConnectDataList>(
-                padding: EdgeInsets.zero,
-                fetchMore:
-                connectHubController.connectHasMoreData.value,
-                controller: _scrollController,
-                loader: const Center(
-                  child: CircularProgressIndicator(),
-                ),
-                listOfData: connectHubController
-                    .connectHubModel.value.data?.data ??
-                    [],
-                scrollDirection: Axis.vertical,
-                scrollController: false,
-                itemBuilder: (context, connectHub, index) {
-                  return      Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8),
-                    child: Stack(
-                      children: [
-                        squareNetworkCacheImgWidget(
-                            imageUrl: connectHub.file ?? '',
-                            height: 110.dp,
-                            fit: BoxFit.cover,
-                            width: MediaQuery.of(context).size.width *0.36,
-                            radius: 8),
-                        Positioned(
-                            bottom: 5,
-                            left: 5,
-                            child: AppText(text: connectHub.headline??'',color: AppColors.white,))
-                      ],
-                    ),
-                  );
-                },
-              )
-
-                  :CustomListView<ConnectDataList>(
-                padding: EdgeInsets.zero,
-                  fetchMore:
-                      connectHubController.connectHasMoreData.value,
-                  controller: _scrollController,
-                  loader: const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                  listOfData: connectHubController
-                          .connectHubModel.value.data?.data ??
-                      [],
-                  itemBuilder: (context, connectHub, index) {
-                    return Container(
-                      margin: const EdgeInsets.symmetric(vertical: 8),
-                      padding:  const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: AppColors.white,
-                        boxShadow: const [
-                          BoxShadow(
-                            color: AppColors.boxShadeGreyColor,
-                            spreadRadius: 1,
-                            blurRadius: 1,
-                            offset: Offset(0, 1),
+            : Padding(
+                padding: const EdgeInsets.only(bottom: 58.0),
+                child: SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.75,
+                  child: connectHubController.selectedIndexType.value == 1
+                      ? CustomListViewV2<ConnectDataList>(
+                          padding: EdgeInsets.zero,
+                          fetchMore:
+                              connectHubController.connectHasMoreData.value,
+                          controller: _scrollController,
+                          loader: const Center(
+                            child: CircularProgressIndicator(),
                           ),
-                          // BoxShadow(
-                          //   color:  AppColors.boxShadeGreyColor,
-                          //   spreadRadius: 1,
-                          //   blurRadius: 2,
-                          //   offset: Offset(0, -1),
-                          // ),
-                          // BoxShadow(
-                          //   color:  AppColors.boxShadeGreyColor,
-                          //   spreadRadius: 1,
-                          //   blurRadius: 2,
-                          //   offset: Offset(1, 0),
-                          // ),
-                          // BoxShadow(
-                          //   color:  AppColors.boxShadeGreyColor,
-                          //   spreadRadius: 1,
-                          //   blurRadius: 2,
-                          //   offset: Offset(-1, 0),
-                          // ),
-                        ],
-                      ),
-                      child: Table(
-                        columnWidths: const {
-                          0: FlexColumnWidth(7),
-                          1: FlexColumnWidth(3)
-                        },
-                        children: [
-                          TableRow(children: [
-
-
-
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 11,vertical: 8),
-                              child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                          listOfData: connectHubController
+                                  .connectHubModel.value.data?.data ??
+                              [],
+                          scrollDirection: Axis.vertical,
+                          scrollController: false,
+                          itemBuilder: (context, connectHub, index) {
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 8),
+                              child: Stack(
                                 children: [
-                                  AppText(text: connectHub.headline ?? '',maxLines: 2,overflow: TextOverflow.ellipsis,fontWeight: FontWeight.w400,fontSize: 13.dp,color: AppColors.black2TextColor,),
-                                  AppText(text: connectHub.description ?? '',maxLines: 2,overflow: TextOverflow.ellipsis,fontWeight: FontWeight.w400,fontSize: 14.dp,)
-
+                                  squareNetworkCacheImgWidget(
+                                      imageUrl: connectHub.file ?? '',
+                                      height: 110.dp,
+                                      fit: BoxFit.cover,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.36,
+                                      radius: 8),
+                                  Positioned(
+                                      bottom: 5,
+                                      left: 5,
+                                      child: AppText(
+                                        text: connectHub.headline ?? '',
+                                        color: AppColors.white,
+                                      ))
                                 ],
                               ),
-                            ),
-                            squareNetworkCacheImgWidget(
-                                imageUrl: connectHub.file ?? '',
-                                radius: 8),
-                          ])
-                        ],
-                      ),
-                    );
-                  }),
-            ),
+                            );
+                          },
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.only(bottom: 58.0),
+                          child: CustomListView<ConnectDataList>(
+                              padding: EdgeInsets.zero,
+                              fetchMore:
+                                  connectHubController.connectHasMoreData.value,
+                              controller: _scrollController,
+                              loader: const Center(
+                                child: CircularProgressIndicator(),
+                              ),
+                              listOfData: connectHubController
+                                      .connectHubModel.value.data?.data ??
+                                  [],
+                              itemBuilder: (context, connectHub, index) {
+                                return Container(
+                                  margin:
+                                      const EdgeInsets.symmetric(vertical: 8),
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    color: AppColors.white,
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: AppColors.boxShadeGreyColor,
+                                        spreadRadius: 1,
+                                        blurRadius: 1,
+                                        offset: Offset(0, 1),
+                                      ),
+                                      // BoxShadow(
+                                      //   color:  AppColors.boxShadeGreyColor,
+                                      //   spreadRadius: 1,
+                                      //   blurRadius: 2,
+                                      //   offset: Offset(0, -1),
+                                      // ),
+                                      // BoxShadow(
+                                      //   color:  AppColors.boxShadeGreyColor,
+                                      //   spreadRadius: 1,
+                                      //   blurRadius: 2,
+                                      //   offset: Offset(1, 0),
+                                      // ),
+                                      // BoxShadow(
+                                      //   color:  AppColors.boxShadeGreyColor,
+                                      //   spreadRadius: 1,
+                                      //   blurRadius: 2,
+                                      //   offset: Offset(-1, 0),
+                                      // ),
+                                    ],
+                                  ),
+                                  child: Table(
+                                    columnWidths: const {
+                                      0: FlexColumnWidth(7),
+                                      1: FlexColumnWidth(3)
+                                    },
+                                    children: [
+                                      TableRow(children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 11, vertical: 8),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              AppText(
+                                                text: connectHub.headline ?? '',
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 13.dp,
+                                                color:
+                                                    AppColors.black2TextColor,
+                                              ),
+                                              AppText(
+                                                text: connectHub.description ??
+                                                    '',
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 14.dp,
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                        squareNetworkCacheImgWidget(
+                                            imageUrl: connectHub.file ?? '',
+                                            radius: 8),
+                                      ])
+                                    ],
+                                  ),
+                                );
+                              }),
+                        ),
+                ),
+              ),
       ),
     );
   }
