@@ -100,6 +100,9 @@ class IconsAsset {
 
   static const String support = '$icons/support.png';
   static const String dot = '$icons/dot.png';
+  static const String arrowDown = '$icons/arrow_down.svg';
+  static const String arrowUp = '$icons/arrow_up.svg';
+  static const String expand = '$icons/expand.svg';
 }
 
 class LineAsset {
