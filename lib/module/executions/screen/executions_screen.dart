@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/executions/controller/executions_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -22,6 +23,7 @@ import '../../../model/ou_model.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/icon_widget.dart';
 import '../../home/controller/home_controller.dart';
+import '../../home/service/home_service.dart';
 import '../../home/widget/comment_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
 import '../../home/widget/post_like_widget.dart';
@@ -589,6 +591,39 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           right: 5,
                                           child: Column(
                                             children: [
+
+                                              Obx(
+                                                    () => MyRippleEffectWidget(
+                                                  onTap: () async {
+                                                    if (!await CheckInternetConnection()
+                                                        .internetAvailable()) {
+                                                      AppSnackBar
+                                                          .noInterNetSnackBar();
+                                                      return;
+                                                    }
+                                                    homeController
+                                                        .sharePostController(
+                                                        postId: gallery.id??0);
+                                                    downloadAndShareImage(
+                                                        gallery.media?[0] ?? '',
+                                                        gallery.caption ?? '',
+                                                        '');
+
+
+                                                  },
+                                                  child: Container(
+                                                    padding: EdgeInsets.all(13),
+                                                    decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color: AppColors.white
+                                                    ),
+                                                    child:SvgPicture.asset(IconsAsset.share1)
+                                                  ),
+                                                ),
+                                              ),
+
+                                              SizedBox(height: 11.dp),
+
                                               Obx(
                                                 () => MyRippleEffectWidget(
                                                   onTap: () async {
@@ -622,23 +657,21 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                       0);
                                                     }
                                                   },
-                                                  child: IconWidget(
-                                                    height: 14.dp,
-                                                    width: 14.dp,
-                                                    borderRadius: 90,
-                                                    image: isLiked.value
-                                                        ? IconsAsset
-                                                            .favorite // Show liked icon
-                                                        : IconsAsset.favoriteIcon,
-                                                    // Show unliked icon
-                                                    borderColor: Border.all(
-                                                        color: isLiked.value
-                                                            ? AppColors
-                                                                .primaryColor1
-                                                            : AppColors.white),
-                                                    padding:
-                                                        const EdgeInsets.all(8),
+                                                  child:
+
+
+                                                  Container(
+                                                      padding: EdgeInsets.all(11),
+                                                      decoration: BoxDecoration(
+                                                          shape: BoxShape.circle,
+                                                          color: AppColors.white
+                                                      ),
+                                                      child:SvgPicture.asset(isLiked.value
+                                                          ? IconsAsset
+                                                          .favorite // Show liked icon
+                                                          : IconsAsset.favoriteIcon,)
                                                   ),
+
                                                 ),
                                               ),
                                               SizedBox(height: 2.dp),
@@ -676,16 +709,15 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 },
                                                 child: Column(
                                                   children: [
-                                                    IconWidget(
-                                                      height: 22.dp,
-                                                      width: 22.dp,
-                                                      borderRadius: 90,
-                                                      image: IconsAsset.comment1,
-                                                      backgroundColor:
-                                                          AppColors.white,
-                                                      padding:
-                                                          const EdgeInsets.all(4),
+                                                    Container(
+                                                        padding: EdgeInsets.all(6),
+                                                        decoration: BoxDecoration(
+                                                            shape: BoxShape.circle,
+                                                            color: AppColors.white
+                                                        ),
+                                                        child:SvgPicture.asset(IconsAsset.comment1,height: 24.dp,width: 24.dp,)
                                                     ),
+
                                                     SizedBox(height: 2.dp),
                                                     AppText(
                                                       text: NumberFormatter()
