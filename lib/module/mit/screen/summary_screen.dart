@@ -147,42 +147,45 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   // ),
                 ],
               ),
-              leading: Row(
-                children: [
-                  Column(
+              centerTitle: true,
+              leading: Padding(
+                padding: const EdgeInsets.only(left: 8.0),
+                child: GestureDetector(
+                  onTap: () {
+                    enLargeQr(); // Show full-screen QR
+                  },
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      GestureDetector(
-                        onTap: () {
-                          enLargeQr();
-                        },
-                        child: QrImageView(
-                          key: _qrButtonKey,
-                          padding: EdgeInsets.zero,
-                          dataModuleStyle: const QrDataModuleStyle(
-                            dataModuleShape: QrDataModuleShape.square,
-                            color: AppColors.primaryColor1,
-                          ),
-                          eyeStyle: const QrEyeStyle(
-                            eyeShape: QrEyeShape.square,
-                            color: AppColors.primaryColor1,
-                          ),
-                          data: AppSharedPreference.getRlId ?? '',
-                          version: QrVersions.auto,
-                          size: 44,
+                      QrImageView(
+                        key: _qrButtonKey,
+                        padding: EdgeInsets.zero,
+                        dataModuleStyle: const QrDataModuleStyle(
+                          dataModuleShape: QrDataModuleShape.square,
+                          color: AppColors.primaryColor1,
                         ),
+                        eyeStyle: const QrEyeStyle(
+                          eyeShape: QrEyeShape.square,
+                          color: AppColors.primaryColor1,
+                        ),
+                        data: AppSharedPreference.getRlId ?? '',
+                        version: QrVersions.auto,
+                        size: 44.dp, // Small QR code inside AppBar
                       ),
-                      const Center(
+                      const SizedBox(height: 2),
+                       FittedBox(
                         child: AppText(
-                          text: 'click to enlarge',
-                          fontSize: 4,
-                          fontWeight: FontWeight.w400,
+                          text: 'Click to Enlarge',
+                          fontSize: 9.dp, // Slightly bigger text
+                          fontWeight: FontWeight.w500,
                           color: AppColors.lightTextColor,
                           fontFamily: AppString.tcccFontFamilyName,
                         ),
                       ),
                     ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
