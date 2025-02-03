@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +10,6 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/icon_widget.dart';
-import '../../../widgets/network_cache_image_widget.dart';
 
 class MenuOption extends StatefulWidget {
   const MenuOption({super.key});
@@ -60,13 +58,13 @@ class _MenuOptionState extends State<MenuOption> {
             
             Positioned(
 
-              top: -110, // Align to top
-              right: -50, // Align to the right
+              top: -110,
+              right: -50,
               child: MyRippleEffectWidget(
                 onTap:  _toggleMenu,
-                child: Container(
-                  width: 300, // Increased width of the container
-                   height: 300, // Increased height of the container
+                child: SizedBox(
+                  width: 300,
+                   height: 300, 
                   child: CustomPaint(
                     painter: QuarterCirclePainter(),
                   ),
@@ -147,34 +145,32 @@ class QuarterCirclePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     Paint paint = Paint()
-      ..shader = RadialGradient(
-        center: Alignment.topRight, // Start the gradient from the top-right
-        radius: 1.0, // Full radius of the arc
+      ..shader = const RadialGradient(
+        center: Alignment.topRight,
+        radius: 1.0,
         colors: [
-          Colors.transparent, // Start color (transparent at the top-right corner)
-          Colors.transparent, // Continue transparent to allow top-right transparency
-          Colors.transparent, // Transition to white
-          Colors.white, // End color (white at the bottom-left corner)
+          Colors.transparent,
+          Colors.transparent,
+          Colors.transparent,
+          Colors.white,
         ],
-        stops: [0.0, 0.3, 0.6, 1.0], // Stops for each color, defining the gradient points
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)); // Define the area for the gradient
+        stops: [0.0, 0.3, 0.6, 1.0],
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
 
-    // Create a Rect for the bounding box, now positioned at the top-right corner
     Rect rect = Rect.fromLTWH(size.width / 2 - 50, 0, size.width, size.height);
 
-    // Draw the 1/4 circle (arc) with the gradient paint
     canvas.drawArc(
-      rect, // The bounding box for the arc
-      3.14 / 2, // Start angle in radians (90 degrees, so it starts from top-right)
-      3.14 / 2, // Sweep angle (90 degrees in radians)
-      true, // Use the center of the rect to draw the arc
-      paint, // Apply the gradient paint
+      rect,
+      3.14 / 2,
+      3.14 / 2,
+      true,
+      paint,
     );
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return false; // No need to repaint unless the canvas changes
+    return false;
   }
 }
 

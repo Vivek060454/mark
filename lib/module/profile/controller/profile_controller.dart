@@ -44,7 +44,7 @@ class ProfileController extends GetxController {
         isProfileLoading.value = false;
       } else {
         final response = await ProfileService.getUserProfileService();
-        print('response -- ${response.statusCode}');
+        log('response -- ${response.statusCode}');
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getUserProfileApi json:--> $json  ");

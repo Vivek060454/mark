@@ -655,7 +655,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
                                                   },
                                                   child: Container(
-                                                      padding: EdgeInsets.all(13),
+                                                      padding: const EdgeInsets.all(13),
                                                       decoration: BoxDecoration(
                                                           shape: BoxShape.circle,
                                                           color: AppColors.white
@@ -702,7 +702,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
 
                                                     Container(
-                                                        padding: EdgeInsets.all(11),
+                                                        padding: const EdgeInsets.all(11),
                                                         decoration: BoxDecoration(
                                                             shape: BoxShape.circle,
                                                             color: AppColors.white
@@ -751,7 +751,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                   child: Column(
                                                     children: [
                                                       Container(
-                                                          padding: EdgeInsets.all(6),
+                                                          padding: const EdgeInsets.all(6),
                                                           decoration: BoxDecoration(
                                                               shape: BoxShape.circle,
                                                               color: AppColors.white

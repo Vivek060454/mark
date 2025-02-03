@@ -66,7 +66,7 @@ class _ImageViewState extends State<ImageView> {
       ..initialize().then((_) {
         setState(() {
           isVideoInitialized = true;
-          _videoController!.play();
+          _videoController!.pause();
         });
       }).catchError((error) {
         print('Error during video initialization: $error');
