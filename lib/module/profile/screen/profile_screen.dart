@@ -409,16 +409,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ),
                         ),
-                        SizedBox(height: 4.h),
-                        menuOption(
-                          onTap: () {
-
-
-                            Get.toNamed(Routes.languageScreen);
-                          },
-                          title: AppString.language,
-                          imagePath: IconsAsset.languageIcon,
-                        ),
+                        // SizedBox(height: 4.h),
+                        // menuOption(
+                        //   onTap: () {
+                        //
+                        //
+                        //     Get.toNamed(Routes.languageScreen);
+                        //   },
+                        //   title: AppString.language,
+                        //   imagePath: IconsAsset.languageIcon,
+                        // ),
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () {
