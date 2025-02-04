@@ -9,6 +9,11 @@ class AppString {
   static const interFont = 'inter';
 
 
+
+  ///const
+  static const noDataFound = 'No Data Found...';
+  ///
+
   ///bottomNav
   static const home = 'Home';
   static const myMark = "My Mark";
@@ -20,18 +25,15 @@ class AppString {
   static const pinnedChat = "Pinned chat";
   static const allChats = "All chats";
 
-
   ///connecthub
 
   static const listening = "Listening...";
   static const yourMicrophoneIsNowActive = "Your microphone is now active";
   static const microphoneDisabled = "Microphone Disabled";
-  static const unableToStartSpeechRecognitionPleaseCheckYourDevice = "Unable to start speech recognition. Please check your device.";
+  static const unableToStartSpeechRecognitionPleaseCheckYourDevice =
+      "Unable to start speech recognition. Please check your device.";
   static const speechStopped = "Speech Stopped";
   static const theMicrophoneIsNowTurnedOff = "The microphone is now turned off";
-
-
-
 
   ///
   static const loading = 'Loading';
@@ -120,15 +122,8 @@ class AppString {
   ///post
   static const post = 'Post';
 
-
-
   ///notification
   static const all = 'All';
   static const unread = 'Unread';
   static const read = 'Read';
-
-
-
-
-
 }

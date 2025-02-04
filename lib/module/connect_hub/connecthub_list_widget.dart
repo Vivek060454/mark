@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/list_view.dart';
 import '../../../widgets/network_cache_image_widget.dart';
@@ -56,7 +57,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                 .isEmpty
             ? Center(
                 child: AppText(
-                  text: 'No Data Found...',
+                  text: AppString.noDataFound,
                   fontWeight: FontWeight.w400,
                   fontSize: 17.dp,
                   textAlign: TextAlign.center,
