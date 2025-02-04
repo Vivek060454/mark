@@ -159,7 +159,7 @@ class _ScrollingContainerAnimationState
               ),
               MyRippleEffectWidget(
                 onTap: () {
-                  selectedTab.value = 2;
+                  selectedTab.value = 1;
                 },
                 child: Container(
                   padding:

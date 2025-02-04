@@ -110,7 +110,7 @@ class AppString {
   static const profile = 'Profile';
 
   static const termsAndCondition = 'Terms and condition';
-
+  static const language = 'Language';
 
 
 

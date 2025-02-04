@@ -11,7 +11,7 @@ class PostDetailService {
   PostDetailService();
 
   /// get post detail
-  static Future<http.Response> getPostService(int postId) async {
+  static Future<http.Response> getPostDetailService(int postId) async {
     try {
       final body = {"post_id": postId.toString()};
       final headers = {

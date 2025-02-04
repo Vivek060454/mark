@@ -23,6 +23,8 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 class SelectLanguageAndAvatarController extends GetxController {
   RxBool isLoading = false.obs;
 
+
+  RxString selectedLanguage=''.obs;
   ImagePicker pick = ImagePicker();
   RxString imagePath = ''.obs;
 
@@ -133,6 +135,9 @@ class SelectLanguageAndAvatarController extends GetxController {
               backgroundColor: AppColors.successColour,
             );
             await AppSharedPreference.setLanguagePassed(true);
+            // await AppSharedPreference.setLanguageCode('hi');
+            // await AppSharedPreference.setLanguageName('hindi');
+
             Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
           } else {
             AppSnackBar.showSnackBar(

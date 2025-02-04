@@ -22,6 +22,7 @@ import '../../module/chatroom/screen/single_chat_room.dart';
 import '../../module/home/post_screen.dart';
 import '../../module/home/widget/crate_post_widget.dart';
 import '../../module/profile/service/privacy_policy.dart';
+import '../../module/select_language_and_avatar/screen/language_screen.dart';
 
 mixin Routes {
   static const defaultTransition = Transition.rightToLeft;
@@ -48,9 +49,11 @@ mixin Routes {
   static const String chatRoomScreen = '/chatRoomScreen';
   static const String singleChatRoomScreen = '/singleChatRoomScreen';
   static const String notificationScreen = '/notificationScreen';
-
-
   static const String termsLoginScreen = '/termsLoginScreen';
+
+  static const String languageScreen = '/languageScreen';
+
+
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -166,11 +169,11 @@ mixin Routes {
     ),
 
 
-    // GetPage<dynamic>(
-    //   name: termsLoginScreen,
-    //   page: () => const TermsScreen(),
-    //   transition: defaultTransition,
-    // ),
+    GetPage<dynamic>(
+      name: languageScreen,
+      page: () => const LanguageScreen(),
+      transition: defaultTransition,
+    ),
 
   ];
 }

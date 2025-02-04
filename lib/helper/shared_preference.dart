@@ -20,6 +20,7 @@ class AppSharedPreference {
   static const String _ouFullName = 'ou_full_name';
   static const String _ouShortName = 'ou_short_name';
   static const String _languageCode = 'language_code';
+  static const String _languageName = 'language_name';
   static const String _ouColorCode = 'ou_color_code';
   static const String _languageSelection = 'language_selection';
   static const String _avatarSelection = 'avatar_selection';
@@ -43,6 +44,8 @@ class AppSharedPreference {
       await _getStorage.write(_languageSelection, allTabPassed);
 
   static bool? get getLanguagePassed => _getStorage.read(_languageSelection);
+
+
 
   /// User avatar selection Passed
   static Future<void> setAvatarPassed(bool allTabPassed) async =>
@@ -130,6 +133,13 @@ class AppSharedPreference {
   static Future<void> setLanguageCode(String slung) async => await _getStorage.write(_languageCode, slung);
 
   static String? get getLanguageCode => _getStorage.read(_languageCode);
+
+  ///  language name
+  static Future<void> setLanguageName(String id) async => await _getStorage.write(_languageName, id);
+
+  static String? get getLanguageName => _getStorage.read(_languageName);
+
+
 
   /// Ou short name
   static Future<void> setOuShortName(String name) async => await _getStorage.write(_ouShortName, name);

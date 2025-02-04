@@ -7,6 +7,8 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/list_view.dart';
 import '../../../widgets/network_cache_image_widget.dart';
+import '../../helper/check_internet_connection.dart';
+import '../../helper/snackbar_helper.dart';
 import '../../model/connect_hub_model.dart';
 import '../../utils/app_colors.dart';
 import 'controller/connect_hub_controller.dart';
@@ -83,11 +85,15 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                       scrollController: false,
                       itemBuilder: (context, connectHub, index) {
                         return MyRippleEffectWidget(
-                          onTap: (){
+                          onTap: () async {
+                            if (!await CheckInternetConnection().internetAvailable()) {
+                            AppSnackBar.noInterNetSnackBar();
+                            return;
+                            }
                             Get.to(
-                              const ConnectHubDetail(
+                               ConnectHubDetail(
 
-                                // postId: gallery.id ?? 0,
+                                id: connectHub.id ?? 0,
                               ),
                             );
                           },
@@ -130,79 +136,93 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                                   .connectHubModel.value.data?.data ??
                               [],
                           itemBuilder: (context, connectHub, index) {
-                            return Container(
-                              margin:
-                                  const EdgeInsets.symmetric(vertical: 8),
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16),
-                                color: AppColors.white,
-                                boxShadow: const [
-                                  BoxShadow(
-                                    color: AppColors.boxShadeGreyColor,
-                                    spreadRadius: 1,
-                                    blurRadius: 1,
-                                    offset: Offset(0, 1),
+                            return MyRippleEffectWidget(
+                              onTap: () async {
+                                if (!await CheckInternetConnection().internetAvailable()) {
+                                AppSnackBar.noInterNetSnackBar();
+                                return;
+                                }
+                                Get.to(
+                                  ConnectHubDetail(
+
+                                    id: connectHub.id ?? 0,
                                   ),
-                                  // BoxShadow(
-                                  //   color:  AppColors.boxShadeGreyColor,
-                                  //   spreadRadius: 1,
-                                  //   blurRadius: 2,
-                                  //   offset: Offset(0, -1),
-                                  // ),
-                                  // BoxShadow(
-                                  //   color:  AppColors.boxShadeGreyColor,
-                                  //   spreadRadius: 1,
-                                  //   blurRadius: 2,
-                                  //   offset: Offset(1, 0),
-                                  // ),
-                                  // BoxShadow(
-                                  //   color:  AppColors.boxShadeGreyColor,
-                                  //   spreadRadius: 1,
-                                  //   blurRadius: 2,
-                                  //   offset: Offset(-1, 0),
-                                  // ),
-                                ],
-                              ),
-                              child: Table(
-                                columnWidths: const {
-                                  0: FlexColumnWidth(7),
-                                  1: FlexColumnWidth(3)
-                                },
-                                children: [
-                                  TableRow(children: [
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 11, vertical: 8),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          AppText(
-                                            text: connectHub.headline ?? '',
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 13.dp,
-                                            color:
-                                                AppColors.black2TextColor,
-                                          ),
-                                          AppText(
-                                            text: connectHub.description ??
-                                                '',
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 14.dp,
-                                          )
-                                        ],
-                                      ),
+                                );
+                              },
+                              child: Container(
+                                margin:
+                                    const EdgeInsets.symmetric(vertical: 8),
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16),
+                                  color: AppColors.white,
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: AppColors.boxShadeGreyColor,
+                                      spreadRadius: 1,
+                                      blurRadius: 1,
+                                      offset: Offset(0, 1),
                                     ),
-                                    squareNetworkCacheImgWidget(
-                                        imageUrl: connectHub.file ?? '',
-                                        radius: 8),
-                                  ])
-                                ],
+                                    // BoxShadow(
+                                    //   color:  AppColors.boxShadeGreyColor,
+                                    //   spreadRadius: 1,
+                                    //   blurRadius: 2,
+                                    //   offset: Offset(0, -1),
+                                    // ),
+                                    // BoxShadow(
+                                    //   color:  AppColors.boxShadeGreyColor,
+                                    //   spreadRadius: 1,
+                                    //   blurRadius: 2,
+                                    //   offset: Offset(1, 0),
+                                    // ),
+                                    // BoxShadow(
+                                    //   color:  AppColors.boxShadeGreyColor,
+                                    //   spreadRadius: 1,
+                                    //   blurRadius: 2,
+                                    //   offset: Offset(-1, 0),
+                                    // ),
+                                  ],
+                                ),
+                                child: Table(
+                                  columnWidths: const {
+                                    0: FlexColumnWidth(7),
+                                    1: FlexColumnWidth(3)
+                                  },
+                                  children: [
+                                    TableRow(children: [
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 11, vertical: 8),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            AppText(
+                                              text: connectHub.headline ?? '',
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 13.dp,
+                                              color:
+                                                  AppColors.black2TextColor,
+                                            ),
+                                            AppText(
+                                              text: connectHub.description ??
+                                                  '',
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 14.dp,
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                      squareNetworkCacheImgWidget(
+                                          imageUrl: connectHub.file ?? '',
+                                          radius: 8),
+                                    ])
+                                  ],
+                                ),
                               ),
                             );
                           }),

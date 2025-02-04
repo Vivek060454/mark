@@ -336,7 +336,11 @@ borderRadius: BorderRadius.circular(4),
                         width: 16.dp,
                       ),
                       MyRippleEffectWidget(
-                        onTap: (){
+                        onTap: () async {
+                          if (!await CheckInternetConnection().internetAvailable()) {
+                          AppSnackBar.noInterNetSnackBar();
+                          return;
+                          }
                           homeController
                               .sharePostController(
                               postId:  homeController.postDetailModel.value.data?.id??0);

@@ -94,8 +94,12 @@ class PostCard extends StatelessWidget {
           (post.mediaType == 1 || (post.media?.isEmpty ?? true))
               ? Container()
               : MyRippleEffectWidget(
-                  onTap: () {
+                  onTap: () async {
                     // onComments(post.id ?? 0);
+                    if (!await CheckInternetConnection().internetAvailable()) {
+                    AppSnackBar.noInterNetSnackBar();
+                    return;
+                    }
                     Get.to(
                       PostDetailScreen(
 

@@ -13,6 +13,7 @@ import 'package:mark_app/module/connect_hub/service/connect_service.dart';
 import 'package:mark_app/module/executions/service/executions_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 
+import '../../../model/connect_hub_detail_model.dart';
 import '../../../model/hashtag_model.dart';
 import '../../../model/ou_model.dart';
 
@@ -21,7 +22,11 @@ class ConnectHubController extends GetxController {
   RxInt selectedIndexType = 1.obs;
 
   Rx<ConnectHubTypeModel> connectHubTypeModel = ConnectHubTypeModel().obs;
+
+  Rx<ConnectHubDetailModel> connectHubDetailModel = ConnectHubDetailModel().obs;
+
   RxBool isConnectLoading = false.obs;
+  RxBool isConnectHubDetailLoading = false.obs;
 
   RxBool connectHasMoreData = true.obs;
   RxInt connectCurrentPage = 1.obs;
@@ -183,6 +188,48 @@ class ConnectHubController extends GetxController {
       );
     } finally {
       isConnectLoading.value = false;
+    }
+  }
+
+  Future<void> getConnectHubDetailsController(int id) async {
+    try {
+      isConnectHubDetailLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        isConnectHubDetailLoading.value = false;
+      } else {
+        final response = await ConnectService.getConnectHubDetailService(id);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getConnectHubDetailsController json:--> $json");
+          if (json['status'] == 'success') {
+
+            final data = ConnectHubDetailModel.fromJson(json);
+            connectHubDetailModel.value = data;
+
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isConnectHubDetailLoading.value = false;
+      log("getConnectHubDetailsController e:- $e st:- $st");
+    } finally {
+      isConnectHubDetailLoading.value = false;
     }
   }
 }

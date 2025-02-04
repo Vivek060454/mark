@@ -95,6 +95,7 @@ class IconsAsset {
   static const String worldMap = '$icons/world_map.svg';
   static const String share2 = '$icons/share1.svg';
   static const String share3 = '$icons/share2.svg';
+  static const String languageIcon = '$icons/language_icon.svg';
 
 
   ///mit screens
@@ -105,6 +106,9 @@ class IconsAsset {
   static const String arrowDown = '$icons/arrow_down.svg';
   static const String arrowUp = '$icons/arrow_up.svg';
   static const String expand = '$icons/expand.svg';
+
+
+
 }
 
 class LineAsset {

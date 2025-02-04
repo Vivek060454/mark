@@ -44,4 +44,21 @@ class ConnectService {
       rethrow;
     }
   }
+
+  static Future<http.Response> getConnectHubDetailService(int id) async {
+    try {
+      final body = {"connect_hub_id": id.toString()};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.post(AppConfig.getConnectHubDetailUrl,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("getConnectHubDetailService error :- $e $st");
+      rethrow;
+    }
+  }
 }

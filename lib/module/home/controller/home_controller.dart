@@ -1065,13 +1065,13 @@ RxInt totalCommentPostDetail=0.obs;
       if (!await CheckInternetConnection().internetAvailable()) {
         isLoadingPostDetails.value = false;
       } else {
-        final response = await PostDetailService.getPostService(postId);
+        final response = await PostDetailService.getPostDetailService(postId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getPostDetailsController json:--> $json");
           if (json['status'] == 'success') {
-            final newScoreCard = PostDetailModel.fromJson(json);
-            postDetailModel.value = newScoreCard;
+            final data = PostDetailModel.fromJson(json);
+            postDetailModel.value = data;
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',

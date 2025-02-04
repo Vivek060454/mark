@@ -588,7 +588,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         ? EdgeInsets.only(bottom: 20.dp)
                                         : EdgeInsets.zero,
                                     child: MyRippleEffectWidget(
-                                      onTap: () {
+                                      onTap: () async {
+                                        if (!await CheckInternetConnection().internetAvailable()) {
+                                        AppSnackBar.noInterNetSnackBar();
+                                        return;
+                                        }
                                         Get.to(
                                           PostDetailScreen(
 
