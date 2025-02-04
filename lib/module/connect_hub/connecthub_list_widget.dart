@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/connect_hub/connect_hub_detail.dart';
 import 'package:mark_app/utils/strings_utils.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/list_view.dart';
 import '../../../widgets/network_cache_image_widget.dart';
@@ -80,26 +82,36 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                       scrollDirection: Axis.vertical,
                       scrollController: false,
                       itemBuilder: (context, connectHub, index) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 8),
-                          child: Stack(
-                            children: [
-                              squareNetworkCacheImgWidget(
-                                  imageUrl: connectHub.file ?? '',
-                                  height: 110.dp,
-                                  fit: BoxFit.cover,
-                                  width: MediaQuery.of(context).size.width *
-                                      0.36,
-                                  radius: 8),
-                              Positioned(
-                                  bottom: 5,
-                                  left: 5,
-                                  child: AppText(
-                                    text: connectHub.headline ?? '',
-                                    color: AppColors.white,
-                                  ))
-                            ],
+                        return MyRippleEffectWidget(
+                          onTap: (){
+                            Get.to(
+                              const ConnectHubDetail(
+
+                                // postId: gallery.id ?? 0,
+                              ),
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 8),
+                            child: Stack(
+                              children: [
+                                squareNetworkCacheImgWidget(
+                                    imageUrl: connectHub.file ?? '',
+                                    height: 110.dp,
+                                    fit: BoxFit.cover,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.36,
+                                    radius: 8),
+                                Positioned(
+                                    bottom: 5,
+                                    left: 5,
+                                    child: AppText(
+                                      text: connectHub.headline ?? '',
+                                      color: AppColors.white,
+                                    ))
+                              ],
+                            ),
                           ),
                         );
                       },

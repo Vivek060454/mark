@@ -187,5 +187,7 @@ class AppString {
   static const  markIsLive = "MARK is Live";
   static const  executions = "executions";
 
+///notification
+  static const  notification = "Notification";
 
 }

@@ -30,6 +30,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
   }
   @override
   Widget build(BuildContext context) {
+
+
+
+
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar:PreferredSize(
@@ -41,7 +45,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             elevation: 0,
 
             backgroundColor: AppColors.white,
-            title:AppText(text: 'Notification',fontWeight: FontWeight.w400,fontFamily: AppString.aBeeZeeFont,fontSize: 19.dp,),
+            title:AppText(text: AppString.notification,fontWeight: FontWeight.w400,fontFamily: AppString.aBeeZeeFont,fontSize: 19.dp,),
             leadingWidth: 30.dp,
             leading: GestureDetector(
               onTap: () => Navigator.pop(context),

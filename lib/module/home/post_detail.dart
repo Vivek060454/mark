@@ -70,7 +70,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             title: Row(
               children: [
                 roundNetworkCacheImgWidget(
-                  imageUrl: '',
+                  imageUrl: homeController.postDetailModel.value.data?.postUserProfileImage??'',
                   height: 29.dp,
                   width: 29.dp,
                   fit: BoxFit.contain,
@@ -79,7 +79,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                 ),
                 const SizedBox(width: 8),
                 AppText(
-                  text: 'Jitesh Jain',
+                  text:homeController.postDetailModel.value.data?.postUserName??'',
                   fontWeight: FontWeight.w400,
                   fontSize: 17.dp,
                   // textAlign: TextAlign.center,
