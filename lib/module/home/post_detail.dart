@@ -102,9 +102,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-        Obx(()=>
-
-        homeController.isLoadingPostDetails.value?Padding(
+        Obx((){
+          RxBool isLiked =
+              (homeController.postDetailModel.value.data?.isLikesByAuthUser ==
+                  1)
+                  .obs;
+          RxInt likesCount =
+              (homeController.postDetailModel.value.data?.likes ?? 0).obs;
+          RxInt shareCount =
+              (homeController.postDetailModel.value.data?.shares ?? 0).obs;
+        return homeController.isLoadingPostDetails.value?Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 8),
           child: Column(
             children: [
@@ -131,7 +138,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       ),
                     ),
                     Container(
-                      margin: EdgeInsets.symmetric(vertical: 8),
+                      margin: const EdgeInsets.symmetric(vertical: 8),
                       height: 8.dp,
                       width: MediaQuery.of(context).size.width,
                       decoration: const BoxDecoration(
@@ -149,7 +156,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       ),
                     ),
                     Container(
-                      margin: EdgeInsets.symmetric(vertical: 4),
+                      margin: const EdgeInsets.symmetric(vertical: 4),
                       height: 8.dp,
                       width: MediaQuery.of(context).size.width *0.6,
                       decoration: const BoxDecoration(
@@ -170,7 +177,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     Row(
                       children: [
                         Container(
-                          margin: EdgeInsets.symmetric(vertical: 4),
+                          margin: const EdgeInsets.symmetric(vertical: 4),
                           height: 25.dp,
                           width: 60,
                           decoration:  BoxDecoration(
@@ -191,7 +198,7 @@ borderRadius: BorderRadius.circular(4),
                           width: 15.dp,
                         ),
                         Container(
-                          margin: EdgeInsets.symmetric(vertical: 4),
+                          margin: const EdgeInsets.symmetric(vertical: 4),
                           height: 25.dp,
                           width: 60,
                           decoration:  BoxDecoration(
@@ -269,30 +276,32 @@ borderRadius: BorderRadius.circular(4),
                   SizedBox(
                     height: 8.dp,
                   ),
-                  Row(
+                  Obx(()=>Row(
                     children: [
                       MyRippleEffectWidget(
                         onTap: () async {
                           if (!await CheckInternetConnection().internetAvailable()) {
-                          AppSnackBar.noInterNetSnackBar();
-                          return;
+                            AppSnackBar.noInterNetSnackBar();
+                            return;
                           }
 
-                          final isLiked = homeController.postDetailModel.value.data?.isLikesByAuthUser == 1;
+                          // final isLiked = homeController.postDetailModel.value.data?.isLikesByAuthUser == 1;
 
-                          if (isLiked) {
+                          if (isLiked.value) {
                             homeController
                                 .disLikePostController(
                                 postId:  homeController.postDetailModel.value.data?.id??0);
-                          homeController.postDetailModel.value.data?.likes = (homeController.postDetailModel.value.data?.likes ?? 0) - 1;
-                          homeController.postDetailModel.value.data?.isLikesByAuthUser = 0;
+                            isLiked.value = false;
+                            likesCount.value--;
+                            homeController.postDetailModel.value.data?.isLikesByAuthUser = 0;
                           } else {
 
                             homeController
                                 .likePostController(
                                 postId: homeController.postDetailModel.value.data?.id??0);
-                          homeController.postDetailModel.value.data?.likes = (homeController.postDetailModel.value.data?.likes ?? 0) + 1;
-                          homeController.postDetailModel.value.data?.isLikesByAuthUser = 1;
+                            isLiked.value = true;
+                            likesCount.value++;
+                            homeController.postDetailModel.value.data?.isLikesByAuthUser = 1;
                           }
                         },
                         child: Container(
@@ -304,7 +313,7 @@ borderRadius: BorderRadius.circular(4),
                           child: Row(
                             children: [
                               IconWidget(
-                                image: homeController.postDetailModel.value.data?.isLikesByAuthUser == 1
+                                image:isLiked.value
                                     ? IconsAsset.favorite
                                     : IconsAsset.favoriteIcon,
                                 height: 16.dp,
@@ -314,7 +323,7 @@ borderRadius: BorderRadius.circular(4),
                                 width: 6.dp,
                               ),
                               AppText(
-                                text: NumberFormatter().formatNumber(homeController.postDetailModel.value.data?.likes??0),
+                                text: NumberFormatter().formatNumber(likesCount.value),
                                 fontSize: 14.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.bottomTextColor,
@@ -335,8 +344,7 @@ borderRadius: BorderRadius.circular(4),
                               homeController.postDetailModel.value.data?.media?[0] ?? '',
                               homeController.postDetailModel.value.data?.caption ?? '',
                               homeController.postDetailModel.value.data?.postUrl ?? '');
-                          homeController.postDetailModel.value.data?.shares = (homeController.postDetailModel.value.data?.shares ?? 0) + 1;
-
+                        shareCount.value++;
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(
@@ -356,7 +364,7 @@ borderRadius: BorderRadius.circular(4),
                                 width: 6.dp,
                               ),
                               AppText(
-                                text: NumberFormatter().formatNumber(homeController.postDetailModel.value.data?.shares??0),
+                                text: NumberFormatter().formatNumber(shareCount.value),
                                 fontSize: 14.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.bottomTextColor,
@@ -366,7 +374,7 @@ borderRadius: BorderRadius.circular(4),
                         ),
                       )
                     ],
-                  ),
+                  ),),
                   SizedBox(
                     height: 10.dp,
                   ),
@@ -377,7 +385,7 @@ borderRadius: BorderRadius.circular(4),
               ),
             ),
           ],
-        )
+        );}
         ),
           Expanded(
             child: CommentWidgetV2(
@@ -567,7 +575,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                 ),
                 SizedBox(width: 6.dp),
                 AppText(
-                  text: '${homeController.totalCommentPostDetail.value ?? 0}',
+                  text: '${homeController.totalCommentPostDetail.value}',
                   fontSize: 13.dp,
                   color: AppColors.red,
                   fontWeight: FontWeight.w400,

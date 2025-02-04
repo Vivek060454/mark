@@ -3,6 +3,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
@@ -62,13 +63,13 @@ apiCall()async{
           }
 
           String? contentToShow;
-          if (profileController.policyName.value == 'Privacy Policy') {
+          if (profileController.policyName.value == AppString.privacyPolicy) {
             contentToShow = profileController.privacyModel.value.policyAndPrivacy;
           }
-          else if(profileController.policyName.value == 'Terms and condition'){
+          else if(profileController.policyName.value == AppString.termsAndCondition){
             contentToShow = profileController.privacyModel.value.termsAndConditions;
           }
-          else if(profileController.policyName.value == 'Disclaimer'){
+          else if(profileController.policyName.value == AppString.disclaimer){
             contentToShow = profileController.privacyModel.value.disclaimer;
           }
           else {
