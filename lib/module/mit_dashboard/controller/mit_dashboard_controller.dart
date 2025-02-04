@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../../helper/check_internet_connection.dart';
 import '../../../helper/logout_helper.dart';
@@ -19,7 +20,7 @@ class MitDashboardController extends GetxController {
   RxInt currentIndex = 0.obs;
   RxInt currentStep = 0.obs;
 
-  RxString header='Global'.obs;
+  RxString header=AppString.global1.obs;
   Future<void> getOuApi() async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {

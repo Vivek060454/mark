@@ -116,13 +116,13 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                 children: [
                   Image.asset(IconsAsset.dot),
                   AppText(
-                    text: ' LIVE  ',
+                    text: ' ${AppString.live}  '.toUpperCase(),
                     fontSize: 14.dp,
                     fontWeight: FontWeight.w600,
                     color: AppColors.red,
                   ),
                   AppText(
-                    text: 'Execution',
+                    text: AppString.execution.toUpperCase(),
                     fontSize: 13.dp,
                     fontWeight: FontWeight.w600,
                     color: AppColors.blackTextColor,
@@ -154,7 +154,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                   // Center the row horizontally
                   children: [
                     _buildIconWithData(
-                        'Active Users',
+                        AppString.activeUsers,
                         NumberFormatter().formatNumber(
                             homeController.scoreCardModel.value.totalUsers ??
                                 0),
@@ -168,7 +168,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                         IconsAsset.totalExecution,
                         homeController.isScoreCardLoading.value),
                     _buildIconWithData(
-                        'Active Teams',
+                        AppString.activeTeams,
                         NumberFormatter().formatNumber(
                             homeController.scoreCardModel.value.noOfTeams ?? 0),
                         IconsAsset.activeTeam,
@@ -241,13 +241,13 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                   children: [
                     Image.asset(IconsAsset.dot),
                     AppText(
-                      text: ' LIVE  ',
+                      text: ' ${AppString.live}  '.toUpperCase(),
                       fontSize: 14.dp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.red,
                     ),
                     AppText(
-                      text: 'Execution',
+                      text: AppString.execution.toUpperCase(),
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.blackTextColor,

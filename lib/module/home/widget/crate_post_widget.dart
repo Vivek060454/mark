@@ -33,7 +33,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
         elevation: 0,
         centerTitle: true,
         backgroundColor: AppColors.white,
-        title: AppText(text: 'New post', fontSize: 18.dp, fontWeight: FontWeight.w400),
+        title: AppText(text: AppString.newPost, fontSize: 18.dp, fontWeight: FontWeight.w400),
         leading: MyRippleEffectWidget(
           onTap: () {
             homeController.clearFields();
@@ -54,7 +54,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             child: Padding(
               padding: const EdgeInsets.all(13.0),
               child: AppText(
-                text: 'Edit',
+                text: AppString.edit,
                 fontWeight: FontWeight.w600,
                 fontSize: 16.dp,
                 color: AppColors.primaryColor1,
@@ -151,7 +151,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                 TextField(
                   controller: homeController.caption,
                   decoration: InputDecoration(
-                    hintText: 'Write what’s on your mind',
+                    hintText: AppString.writeWhatOnYourMind,
                     hintStyle:
                         TextStyle(fontSize: 16.dp, fontWeight: FontWeight.w400, fontFamily: AppString.fontFamilyName),
                     fillColor: AppColors.white,
@@ -237,7 +237,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                               color: AppColors.white,
                             )
                           : AppText(
-                              text: 'Share',
+                              text: AppString.share,
                               color: AppColors.white,
                             ),
                     ),
@@ -278,7 +278,7 @@ class _DialogPostState extends State<DialogPost> {
                   height: 8.dp,
                 ),
                 AppText(
-                  text: 'please wait\nYour post is been sharing....',
+                  text: '${AppString.pleaseWait}\n${AppString.yourPostIsBeenSharing}',
                   textAlign: TextAlign.center,
                   fontWeight: FontWeight.w600,
                   fontSize: 16.dp,
@@ -294,7 +294,7 @@ class _DialogPostState extends State<DialogPost> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   AppText(
-                    text: 'New post',
+                    text: AppString.newPost,
                     fontWeight: FontWeight.w400,
                     fontSize: 18.dp,
                   ),
@@ -310,7 +310,7 @@ class _DialogPostState extends State<DialogPost> {
                 controller: homeController.caption,
                 maxLines: 5,
                 decoration: InputDecoration(
-                  hintText: 'Write what’s on your mind',
+                  hintText: AppString.writeWhatOnYourMind,
                   hintStyle:
                       TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w600, fontFamily: AppString.fontFamilyName),
                   fillColor: AppColors.lightShadeGreyColor,
@@ -343,7 +343,7 @@ class _DialogPostState extends State<DialogPost> {
                       width: 5.dp,
                     ),
                     AppText(
-                      text: 'Add media',
+                      text: AppString.addMedia,
                       fontSize: 12.dp,
                       fontWeight: FontWeight.w600,
                     )
@@ -455,8 +455,8 @@ class _DialogPostState extends State<DialogPost> {
                               await homeController.compressAndProceed();
                             } else {
                               AppSnackBar.showSnackBar(
-                                title: "No media selected",
-                                message: "Please select media before sharing.",
+                                title: AppString.noMediaSelected,
+                                message: AppString.pleaseSelectMediaBeforeSharing,
                                 backgroundColor: AppColors.red,
                               );
                             }
@@ -491,7 +491,7 @@ class _DialogPostState extends State<DialogPost> {
                             mainAxisSize: MainAxisSize.min, // Wrap the content tightly
                             children: [
                               AppText(
-                                text: 'Share',
+                                text: AppString.share,
                                 fontSize: 14.dp,
                                 fontWeight: FontWeight.w400,
                                 color: homeController.mediaFiles.isNotEmpty

@@ -8,10 +8,9 @@ class AppString {
   static const aBeeZeeFont = 'ABeeZee';
   static const interFont = 'inter';
 
-
-
   ///const
   static const noDataFound = 'No Data Found...';
+
   ///
 
   ///bottomNav
@@ -105,6 +104,15 @@ class AppString {
   static const disclaimer = 'Disclaimer';
   static const support = 'Support';
   static const logout = 'Logout';
+  static const areYouSureYouWantTo = 'Are you sure you want to';
+  static const logOut1 = 'log out?';
+  static const confirmLogout = 'Confirm Logout';
+  static const profile = 'Profile';
+
+  static const termsAndCondition = 'Terms and condition';
+
+
+
 
   /// edit profile
   static const tapToChangeAvatar = 'Tap to change avatar';
@@ -126,4 +134,58 @@ class AppString {
   static const all = 'All';
   static const unread = 'Unread';
   static const read = 'Read';
+
+  ///execution
+  static const searchByOUCountryAndHashtag = 'Search by OU,Country,and Hashtag';
+  static const oUs = 'OUs';
+  static const popularHastags = 'Popular hastags';
+  static const live = 'Live';
+
+
+
+  ///home
+  static const takeActionNow = 'Take action now';
+  static const execution = 'Execution';
+  static const bePartOfTheJourney = 'Be part of the journey';
+  static const joinNow = 'Join now';
+  static const getLatestUpdates = 'Get Latest Updates';
+
+  static const connectNow = 'Connect Now';
+  static const marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
+  static const comments = 'Comments';
+  static const showMore = 'Show more';
+  static const showLess = 'Show less';
+  static const showOriginal = 'Show Original';
+  static const translate = 'Translate';
+
+  static const newPost = 'New post';
+  static const writeWhatOnYourMind = 'Write what’s on your mind';
+  static const share = 'Share';
+  static const yourPostIsBeenSharing = 'Your post is been sharing....';
+  static const addMedia = 'Add media';
+  static const noMediaSelected = 'No media selected';
+  static const pleaseSelectMediaBeforeSharing = 'Please select media before sharing.';
+
+  static const activeUsers = 'Active Users';
+  static const activeTeams = 'Active Teams';
+  static const  moreOptions = 'More options';
+
+  static const  delete = 'Delete';
+  static const  report = 'Report';
+  static const  likes = 'Likes';
+  static const  youDonHaveAnAccess = "You don't have an access";
+  static const  whatNew = "What’s new ?";
+  static const  whatInYourMind = "what’s in your mind";
+  static const  addComment = "Add Comment";
+  static const  likedAlready = "Liked already";
+
+  static const  like = "Like";
+  static const  select = "Select";
+  static const  noMediaFound = "No media found";
+///mit dashboard
+  static const  global1 = "Global";
+  static const  markIsLive = "MARK is Live";
+  static const  executions = "executions";
+
+
 }

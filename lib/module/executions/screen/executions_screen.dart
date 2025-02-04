@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/executions/controller/executions_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/grid_view.dart';
 import 'package:mark_app/widgets/list_view.dart';
@@ -77,7 +78,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         _isListening = true;
       });
 
-      _showListeningDialog("Listening...", "Your microphone is now active.");
+      _showListeningDialog(AppString.listening, AppString.yourMicrophoneIsNowActive);
 
       _speechToText.listen(
         onResult: (result) {
@@ -91,8 +92,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         },
       );
     } else {
-      _showListeningDialog("Microphone Disabled",
-          "Unable to start speech recognition. Please check your device.");
+      _showListeningDialog(AppString.microphoneDisabled,AppString.unableToStartSpeechRecognitionPleaseCheckYourDevice
+         );
     }
   }
 
@@ -102,7 +103,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
     });
     _speechToText.stop();
 
-    _showListeningDialog("Speech Stopped", "The microphone is now turned off.");
+    _showListeningDialog(AppString.speechStopped,AppString.theMicrophoneIsNowTurnedOff );
 
     Future.delayed(const Duration(seconds: 2), () {
       _closeListeningDialog();
@@ -183,7 +184,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         selectedHashtag: 1,
         page: 1);
 
-    print('kjhgfv');
     await executionsController.getOuApi();
   }
 
@@ -204,7 +204,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               controller: serach,
               onChanged: (val) => _performSearch(val),
               decoration: InputDecoration(
-                hintText: "Search by OU,Country,and Hashtag",
+                hintText: AppString.searchByOUCountryAndHashtag,
 
                 // hintText: "Search for “your city",
                 fillColor: AppColors.lightShadeGreyColor,
@@ -262,7 +262,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: 'OUs',
+                                    text: AppString.oUs,
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.black1TextColor,
@@ -361,7 +361,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: 'Popular hastags',
+                                    text: AppString.popularHastags,
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.black1TextColor,
@@ -430,7 +430,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         log('${executionsController.selectedHashtagIndexOu.value}');
                                       },
                                       child: !isDay
-                                          ? item.name == 'Live'
+                                          ? item.name == AppString.live
                                               ? Padding(
                                                   padding:
                                                       const EdgeInsets.only(
@@ -557,7 +557,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                         .isEmpty
                     ? Center(
                         child: AppText(
-                          text: 'No Data Found...',
+                          text: AppString.noDataFound,
                           fontWeight: FontWeight.w400,
                           fontSize: 17.dp,
                           textAlign: TextAlign.center,

@@ -124,8 +124,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       fontWeight: FontWeight.w400,
                       color: AppColors.blackTextColor),
                   colorClickableText: Colors.pink,
-                  trimCollapsedText: 'Show more',
-                  trimExpandedText: 'Show less',
+                  trimCollapsedText: AppString.showMore,
+                  trimExpandedText: AppString.showLess,
                   moreStyle: TextStyle(
                       fontSize: 11.dp,
                       fontWeight: FontWeight.w400,
@@ -243,7 +243,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                 CustomTextField(
                   contentPadding:
                   const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                  hintText: "Add Comment",
+                  hintText: AppString.addComment,
                   controller: homeController.commentText,
                 ),
                 IconButton(
@@ -383,7 +383,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
         Obx(()=>  Row(
           children: [
             AppText(
-              text: 'Comments',
+              text: AppString.comments,
               fontSize: 15.dp,
               color: Colors.black,
               fontWeight: FontWeight.w400,
@@ -408,7 +408,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                     // const SizedBox()
                     Center(
                         child: AppText(
-                          text: 'No Data Found...',
+                          text: AppString.noDataFound,
                           fontWeight: FontWeight.w400,
                           fontSize: 17.dp,
                           textAlign: TextAlign.center,
@@ -512,9 +512,9 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                   colorClickableText:
                                                       Colors.pink,
                                                   trimCollapsedText:
-                                                      ' Show more',
+                                                      ' ${AppString.showMore}',
                                                   trimExpandedText:
-                                                      ' Show less',
+                                                      ' ${AppString.showLess}',
                                                   moreStyle: TextStyle(
                                                       fontSize: 11.dp,
                                                       fontWeight:
@@ -583,7 +583,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                            ),
                                                            SizedBox(width: 4.dp),
                                                            AppText(
-                                                             text: isLiked.value?'Liked already':'Like',
+                                                             text: isLiked.value?AppString.likedAlready:AppString.like,
                                                              // '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
                                                              fontWeight:
                                                              FontWeight.w400,
@@ -634,8 +634,8 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                             ?.data?[index]
                                                                             .isTranslated ??
                                                                         false)
-                                                                    ? 'Show Original'
-                                                                    : 'Translate',
+                                                                    ? AppString.showOriginal
+                                                                    : AppString.translate,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w400,

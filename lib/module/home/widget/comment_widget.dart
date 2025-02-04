@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';
@@ -74,7 +75,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                 ),
                 Center(
                     child: AppText(
-                  text: 'Comments',
+                  text: AppString.comments,
                   fontSize: 16.dp,
                   color: Colors.black,
                   fontWeight: FontWeight.w700,
@@ -88,7 +89,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                               .isEmpty
                           ? Center(
                               child: AppText(
-                                text: 'No Data Found...',
+                                text: AppString.noDataFound,
                                 fontWeight: FontWeight.w400,
                                 fontSize: 17.dp,
                                 textAlign: TextAlign.center,
@@ -205,9 +206,9 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                         colorClickableText:
                                                             Colors.pink,
                                                         trimCollapsedText:
-                                                            ' Show more',
+                                                            ' ${AppString.showMore}',
                                                         trimExpandedText:
-                                                            ' Show less',
+                                                            ' ${AppString.showLess}',
                                                         moreStyle: TextStyle(
                                                           fontSize: 11.dp,
                                                           fontWeight:
@@ -252,8 +253,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                               ?.data?[index]
                                                                               .isTranslated ??
                                                                           false)
-                                                                      ? 'Show Original'
-                                                                      : 'Translate',
+                                                                      ? AppString.showOriginal
+                                                                      : AppString.translate,
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w400,
@@ -405,7 +406,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                   CustomTextField(
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 14, horizontal: 16),
-                    hintText: "Comment",
+                    hintText: AppString.comments,
                     controller: homeController.commentText,
                   ),
                   MyRippleEffectWidget(

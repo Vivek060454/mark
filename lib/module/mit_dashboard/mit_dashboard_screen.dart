@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../helper/number_formatter.dart';
 import '../../utils/app_colors.dart';
@@ -32,7 +33,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       mitDashboardController.currentIndex.value = 0;
       mitDashboardController.currentStep.value = 0;
-      mitDashboardController.header.value = 'Global';
+      mitDashboardController.header.value = AppString.global1;
 
       mitDashboardController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.38;
@@ -61,11 +62,11 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
               backgroundColor: AppColors.white,
               leadingWidth: MediaQuery.of(context).size.width * 0.15,
               title: AppText(
-                text: 'MARK is Live',
+                text: AppString.markIsLive,
                 fontSize: 20.dp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.bottomTextColor,
-                fontFamily: 'TCCC-UnityText',
+                fontFamily: AppString.tcccFontFamilyName
               )),
         ),
       ),
@@ -101,7 +102,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         children: [
                           AppText(
                             text:
-                                '${mitDashboardController.header.value} executions',
+                                '${mitDashboardController.header.value} ${AppString.executions}',
                             fontWeight: FontWeight.w400,
                             fontSize: 12.dp,
                           ),
@@ -111,7 +112,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                     0),
                             fontWeight: FontWeight.w600,
                             fontSize: 26.dp,
-                            fontFamily: 'TCCC-UnityText',
+                            fontFamily: AppString.tcccFontFamilyName,
                             color: AppColors.primaryColor1,
                           ),
                           IconWidget(
@@ -171,7 +172,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                 .isEmpty
                             ? Center(
                                 child: AppText(
-                                text: 'No Data Found',
+                                text: AppString.noDataFound,
                                 fontSize: 16.dp,
                                 fontWeight: FontWeight.w400,
                               ))
@@ -192,7 +193,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                         child: AppText(
                                           text: mitDashboardController
                                               .header.value,
-                                          fontFamily: 'ABeeZee',
+                                          fontFamily: AppString.aBeeZeeFont,
                                           fontSize: 18.dp,
                                           fontWeight: FontWeight.w400,
                                           color: AppColors.black1TextColor,
@@ -255,8 +256,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                                             .data?[index]
                                                             .name ??
                                                         '',
-                                                    fontFamily: 'ABeeZee',
-                                                    fontSize: 18.dp,
+                                                    fontFamily: AppString.aBeeZeeFont,                                                    fontSize: 18.dp,
                                                     textAlign: TextAlign.center,
                                                     fontWeight: FontWeight.w400,
                                                     color: AppColors
@@ -282,18 +282,5 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     );
   }
 
-  String getHeadingText(int index) {
-    switch (index) {
-      case 0:
-        return 'Global';
-      case 1:
-        return 'Step 2 - Inswa';
-      case 2:
-        return 'Step 3 - Bother';
-      case 3:
-        return 'Step 4 - Unit';
-      default:
-        return '';
-    }
-  }
+
 }

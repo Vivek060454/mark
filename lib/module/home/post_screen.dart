@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:mark_app/module/home/controller/home_controller.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/dot_wave.dart';
 import 'package:photo_manager/photo_manager.dart';
 import '../../helper/snackbar_helper.dart';
@@ -38,7 +39,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
           centerTitle: true,
           backgroundColor: AppColors.white,
           title: AppText(
-              text: 'New post', fontSize: 18.dp, fontWeight: FontWeight.w400),
+              text: AppString.newPost, fontSize: 18.dp, fontWeight: FontWeight.w400),
           leading: MyRippleEffectWidget(
             onTap: () => Get.back(),
             child: IconWidget(
@@ -58,7 +59,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppText(
-                          text: 'Gallery',
+                          text: AppString.gallery,
                           fontSize: 14.dp,
                           fontWeight: FontWeight.w400),
                       MyRippleEffectWidget(
@@ -70,9 +71,9 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                                   await controller.compressAndProceed();
                                 } else {
                                   AppSnackBar.showSnackBar(
-                                    title: "No media selected",
-                                    message:
-                                        "Please select media before sharing.",
+                                    title: AppString.noMediaSelected,
+                                    message:AppString.pleaseSelectMediaBeforeSharing,
+
                                     backgroundColor: AppColors.red,
                                   );
                                 }
@@ -104,7 +105,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                               child: Row(
                                 children: [
                                   AppText(
-                                    text: 'Select',
+                                    text: AppString.select,
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w400,
                                     color: controller
@@ -149,7 +150,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                             child: controller.galleryMedia.isEmpty
                                 ? Center(
                                     child: AppText(
-                                        text: 'No media found',
+                                        text: AppString.noMediaFound,
                                         fontSize: 16.dp))
                                 : GridView.builder(
                                     key: ValueKey(

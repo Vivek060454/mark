@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
+import '../../../helper/date_formatter.dart';
 import '../../../model/post_like_list_model.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/list_view.dart';
@@ -59,7 +61,7 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
           ),
           Center(
               child: AppText(
-                text: 'Likes',
+                text: AppString.likes,
                 fontSize: 16.dp,
                 color: Colors.black,
                 fontWeight: FontWeight.w700,
@@ -73,7 +75,7 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
                 .isEmpty
                 ? Center(
               child: AppText(
-                text: 'No Data Found...',
+                text: AppString.newPost,
                 fontWeight: FontWeight.w400,
                 fontSize: 17.dp,
                 textAlign: TextAlign.center,
@@ -113,12 +115,16 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
                                   SizedBox(
                                     height: 5.dp,
                                   ),
-                                  AppText(
-                                    text: '2d',
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 13.dp,
-                                    color: Colors.grey,
-                                  ),
+                                  // AppText(
+                                  //   text: AppDateFormatter()
+                                  //       .calculateDaysToGoFor(
+                                  //       postLike
+                                  //           .createdAt
+                                  //           .toString()),
+                                  //   fontWeight: FontWeight.w400,
+                                  //   fontSize: 13.dp,
+                                  //   color: Colors.grey,
+                                  // ),
                                 ],
                               ),
                             ),

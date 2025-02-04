@@ -13,6 +13,7 @@ import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/module/home/widget/post_like_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
@@ -118,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen>
                         AppSnackBar.showSnackBar(
                           title: 'Error',
                           backgroundColor: AppColors.red,
-                          message: "You don't have an access",
+                          message: AppString.youDonHaveAnAccess,
                         );
                         return;
                       }
@@ -342,7 +343,7 @@ class _HomeScreenState extends State<HomeScreen>
                             height: 6.dp,
                           ),
                           AppText(
-                            text: 'What’s new ?',
+                            text: AppString.whatNew,
                             fontWeight: FontWeight.w600,
                             fontSize: 18.dp,
                             // fontFamily: AppString,
@@ -364,7 +365,7 @@ class _HomeScreenState extends State<HomeScreen>
                                             title: 'Error',
                                             backgroundColor: AppColors.red,
                                             message:
-                                                "You don't have an access",
+                                                AppString.youDonHaveAnAccess
                                           );
                                           return;
                                         }
@@ -414,7 +415,7 @@ class _HomeScreenState extends State<HomeScreen>
                                                 ),
                                                 AppText(
                                                     text:
-                                                        '| what’s in your mind',
+                                                        '| ${AppString.whatInYourMind}',
                                                     fontWeight:
                                                         FontWeight.w400,
                                                     fontSize: 14.dp,
@@ -439,7 +440,7 @@ class _HomeScreenState extends State<HomeScreen>
                                       .isEmpty
                                   ? Center(
                                       child: AppText(
-                                        text: 'No Data Found...',
+                                        text: AppString.noDataFound,
                                         fontWeight: FontWeight.w400,
                                         fontSize: 16.dp,
                                         textAlign: TextAlign.center,

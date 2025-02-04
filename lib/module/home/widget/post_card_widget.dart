@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/home/post_detail.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:readmore/readmore.dart';
 
@@ -15,7 +16,6 @@ import '../../../widgets/app_text.dart';
 import '../../../widgets/icon_widget.dart';
 import '../../../widgets/image _view_widget.dart';
 import '../../../widgets/network_cache_image_widget.dart';
-import '../../../widgets/post_coursel.dart';
 import '../controller/home_controller.dart';
 import 'action_icon_post_widget.dart';
 
@@ -175,8 +175,8 @@ class PostCard extends StatelessWidget {
                   fontWeight: FontWeight.w400,
                   color: AppColors.blackTextColor),
               colorClickableText: Colors.pink,
-              trimCollapsedText: 'Show more',
-              trimExpandedText: 'Show less',
+              trimCollapsedText: AppString.showMore,
+              trimExpandedText: AppString.showLess,
               moreStyle: TextStyle(
                   fontSize: 11.dp,
                   fontWeight: FontWeight.w400,
@@ -231,14 +231,14 @@ class PostCard extends StatelessWidget {
               width: 11.dp,
             ),
             Tooltip(
-              message: "More options", // Tooltip message
+              message: AppString.moreOptions, // Tooltip message
               child: PopupMenuButton<String>(
                 onSelected: (option) => _onMenuOptionSelected(option),
                 itemBuilder: (BuildContext context) {
                   return [
                     post.isUserPost == 1
                         ? PopupMenuItem<String>(
-                            value: 'Delete',
+                            value: AppString.delete,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
@@ -247,7 +247,7 @@ class PostCard extends StatelessWidget {
                                   width: 5.dp,
                                 ),
                                 AppText(
-                                  text: 'Delete',
+                                  text: AppString.delete,
                                   fontSize: 12.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.bottomTextColor,
@@ -256,7 +256,7 @@ class PostCard extends StatelessWidget {
                             ),
                           )
                         : PopupMenuItem<String>(
-                            value: 'Report',
+                            value: AppString.report,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
@@ -265,7 +265,7 @@ class PostCard extends StatelessWidget {
                                   width: 5.dp,
                                 ),
                                 AppText(
-                                    text: 'Report',
+                                    text: AppString.report,
                                     fontSize: 12.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.bottomTextColor),
@@ -379,9 +379,9 @@ class PostCard extends StatelessWidget {
   void _onMenuOptionSelected(String option) {
     final HomeController homeController = Get.find();
 
-    if (option == 'Delete') {
+    if (option == AppString.delete) {
       homeController.deletePostController(postId: post.id ?? 0);
-    } else if (option == 'Report') {
+    } else if (option == AppString.report) {
       homeController.reportPostController(postId: post.id ?? 0);
     } else {}
   }

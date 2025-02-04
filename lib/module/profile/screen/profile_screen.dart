@@ -81,7 +81,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Image.asset('assets/icons/cancel.png'))),
               const SizedBox(height: 20),
               AppText(
-                text: "Are you sure you want to\nlog out?",
+                text: "${AppString.areYouSureYouWantTo}\n${AppString.logOut1}",
                 fontSize: 18.dp,
                 fontWeight: FontWeight.w400,
                 textAlign: TextAlign.center,
@@ -96,7 +96,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       onConfirm();
                     },
                     child: AppText(
-                      text: "Confirm Logout",
+                      text: AppString.confirmLogout,
                       fontSize: 16.dp,
                       color: AppColors.red,
                       fontWeight: FontWeight.w600,
@@ -111,7 +111,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       onPressed: () => Navigator.pop(context),
                       child: AppText(
-                        text: "Cancel",
+                        text: AppString.cancel,
                         fontSize: 16.dp,
                         color: AppColors.white,
                         fontWeight: FontWeight.w600,
@@ -192,7 +192,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             title: AppText(
-              text: 'Profile',
+              text: AppString.profile,
               fontSize: 16.dp,
               fontWeight: FontWeight.w400,
             ),
@@ -414,7 +414,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
                             profileController.policyName.value =
-                                'Terms and condition';
+                                AppString.termsAndCondition;
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
                           title: AppString.tnc,
@@ -426,7 +426,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
                             profileController.policyName.value =
-                                'Privacy Policy';
+                                AppString.privacyPolicyCaps;
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
@@ -438,7 +438,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value = 'Disclaimer';
+                            profileController.policyName.value = AppString.disclaimer;
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },

@@ -4,6 +4,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
@@ -91,10 +92,10 @@ class _ScrollingContainerAnimationState
               Padding(
                 padding: const EdgeInsets.only(top: 13),
                 child: AppText(
-                  text: 'Take action now ',
+                  text: '${AppString.takeActionNow} ',
                   fontWeight: FontWeight.w400,
                   fontSize: 26.dp,
-                  fontFamily: 'AmbridgeDemoRegular',
+                  fontFamily: AppString.ambridgeRegular,
                   color: AppColors.white,
                 ),
               ),
@@ -116,7 +117,7 @@ class _ScrollingContainerAnimationState
                       borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
-                      text: 'Execution',
+                      text: AppString.execution,
                       fontWeight: FontWeight.w600,
                       fontSize: 16.dp,
                       color: AppColors.primaryColor1,
@@ -145,10 +146,10 @@ class _ScrollingContainerAnimationState
               Padding(
                 padding: const EdgeInsets.only(top: 13),
                 child: AppText(
-                  text: 'Be part of the journey ',
+                  text: '${AppString.bePartOfTheJourney} ',
                   fontWeight: FontWeight.w400,
                   fontSize: 26.dp,
-                  fontFamily: 'AmbridgeDemoRegular',
+                  fontFamily: AppString.ambridgeRegular,
                   color: AppColors.white,
                 ),
               ),
@@ -170,7 +171,7 @@ class _ScrollingContainerAnimationState
                       borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
-                      text: 'Join now',
+                      text: AppString.joinNow,
                       fontWeight: FontWeight.w600,
                       fontSize: 16.dp,
                       color: AppColors.primaryColor1,
@@ -199,10 +200,10 @@ class _ScrollingContainerAnimationState
               Padding(
                 padding: const EdgeInsets.only(top: 13),
                 child: AppText(
-                  text: 'Get Latest Updates ',
+                  text: '${AppString.getLatestUpdates} ',
                   fontWeight: FontWeight.w400,
                   fontSize: 22.dp,
-                  fontFamily: 'AmbridgeDemoRegular',
+                  fontFamily: AppString.ambridgeRegular,
                   color: AppColors.white,
                 ),
               ),
@@ -224,7 +225,7 @@ class _ScrollingContainerAnimationState
                       borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
-                      text: 'Connect Now',
+                      text: AppString.connectNow,
                       fontWeight: FontWeight.w600,
                       fontSize: 16.dp,
                       color: AppColors.primaryColor1,
@@ -254,10 +255,10 @@ class _ScrollingContainerAnimationState
               Padding(
                 padding: const EdgeInsets.only(top: 9),
                 child: AppText(
-                  text: 'Market Activation Recruitment Week ',
+                  text: '${AppString.marketActivationRecruitmentWeek} ',
                   fontWeight: FontWeight.w400,
                   fontSize: 20.dp,
-                  fontFamily: 'AmbridgeDemoRegular',
+                  fontFamily: AppString.ambridgeRegular,
                   color: AppColors.white,
                 ),
               ),
