@@ -25,7 +25,7 @@ class AppConfig {
   static const String getAvatarsUrl = "api/avatars";
   static const String setUserAvatarsUrl = "api/update_user_avatar";
   static const String getPostUrl = "api/getposts";
-  static const String getPostDetailUrl = "api/getposts";
+  static const String getPostDetailUrl = "api/getPostDetails";
   static const String writeCommentUrl = "api/create_comment";
   static const String getCommentUrl = "api/getPostComments";
   static const String getPostLikesUrl = "api/getpostlikes";

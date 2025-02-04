@@ -28,10 +28,12 @@ import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/common_model.dart';
 import '../../../model/ou_change_model.dart';
 import '../../../model/ou_model.dart';
+import '../../../model/post_details_model.dart';
 import '../../../model/post_list_model.dart';
 import '../../bottom_navigation_bar/bottom_navigation_screen.dart';
 import '../../mit/controller/mit_controller.dart';
 import '../service/home_service.dart';
+import '../service/post_detail_service.dart';
 
 enum MediaSource { Image, Video }
 
@@ -54,7 +56,8 @@ class HomeController extends GetxController {
   RxBool isWriteCommentLoading = false.obs;
   RxBool isPostLikeLoading = false.obs;
   RxBool isPostLikeHasMoreData = true.obs;
-
+  Rx<PostDetailModel> postDetailModel = PostDetailModel().obs;
+  var isLoadingPostDetails = false.obs;
 
 
   RxString translatedText = ''.obs;
@@ -75,7 +78,7 @@ class HomeController extends GetxController {
 
   Rx<ScoreCardModel> scoreCardModel = ScoreCardModel().obs;
   Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
-
+RxInt totalCommentPostDetail=0.obs;
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
   Rx<likeData.PostLikeListModel> postLikeListModel = likeData.PostLikeListModel().obs;
   final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
@@ -95,22 +98,7 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     getOuApi();
-    //
-    //   // (ouModel, (_) {
-    //   //   if (AppSharedPreference.getOuShortName != null &&
-    //   //       ouModel.value.data != null) {
-    //   //     final matchingOu = ouModel.value.data!.firstWhere(
-    //   //       (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
-    //   //       orElse: () => OuList(),
-    //   //     );
-    //   //
-    //   //     if (matchingOu.acronyms != null) {
-    //   //       selectedOu.value = matchingOu.acronyms!;
-    //   //     } else {
-    //   //       selectedOu.value = "";
-    //   //     }
-    //   //   }
-    //   // });
+
   }
 
   Future<void> getPostController({required int page}) async {
@@ -433,7 +421,7 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           var newComments = data.CommentListModel.fromJson(json).data;
-
+          totalCommentPostDetail.value=newComments?.total??0;
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             commentListModel.update((model) {
               model?.data?.data?.addAll(newComments.data!);
@@ -1071,7 +1059,45 @@ class HomeController extends GetxController {
       log("deleteCommentController e:- $e st:- $st");
     } finally {}
   }
-
+  Future<void> getPostDetailsController(int postId) async {
+    try {
+      isLoadingPostDetails.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        isLoadingPostDetails.value = false;
+      } else {
+        final response = await PostDetailService.getPostService(postId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("getPostDetailsController json:--> $json");
+          if (json['status'] == 'success') {
+            final newScoreCard = PostDetailModel.fromJson(json);
+            postDetailModel.value = newScoreCard;
+          } else {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        } else {
+          AppSnackBar.showSnackBar(
+            title: 'Error Status Code ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: e.toString(),
+      );
+      isLoadingPostDetails.value = false;
+      log("getPostDetailsController e:- $e st:- $st");
+    } finally {
+      isLoadingPostDetails.value = false;
+    }
+  }
   // Future<void> pickMedia() async {
   //   try {
   //     // Check and request permissions

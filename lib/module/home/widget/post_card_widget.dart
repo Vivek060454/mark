@@ -98,7 +98,7 @@ class PostCard extends StatelessWidget {
                     // onComments(post.id ?? 0);
                     Get.to(
                       PostDetailScreen(
-                        items: post.media ?? [],
+
                         postId: post.id ?? 0,
                       ),
                     );

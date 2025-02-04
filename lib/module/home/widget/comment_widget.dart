@@ -16,6 +16,7 @@ import '../../../widgets/icon_widget.dart';
 import '../../../widgets/list_view.dart';
 import '../../../widgets/network_cache_image_widget.dart';
 import '../../../widgets/ripple_effect_widget.dart';
+import '../../../widgets/tag_line_loader.dart';
 import '../controller/home_controller.dart';
 
 class CommentWidget extends StatefulWidget {
@@ -83,7 +84,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                 Obx(
                   () =>
                       // homeController.isCommentLoading.value
-                      //     ? loadingWidget()
+                      //     ? CircularLoader()
                       //     :
                       (homeController.commentListModel.value.data?.data ?? [])
                               .isEmpty
@@ -105,7 +106,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                         homeController.commentHasMoreData.value,
                                     controller: _scrollController,
                                     loader: const Center(
-                                      child: CircularProgressIndicator(),
+                                      child: CircularLoader(),
                                     ),
                                     listOfData: homeController.commentListModel
                                             .value.data?.data ??

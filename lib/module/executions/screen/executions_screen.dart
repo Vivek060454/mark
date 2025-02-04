@@ -26,6 +26,7 @@ import '../../../widgets/icon_widget.dart';
 import '../../../widgets/image _view_widget.dart';
 import '../../../widgets/post_coursel.dart';
 import '../../home/controller/home_controller.dart';
+import '../../home/post_detail.dart';
 import '../../home/service/home_service.dart';
 import '../../home/widget/comment_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
@@ -588,65 +589,71 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         : EdgeInsets.zero,
                                     child: MyRippleEffectWidget(
                                       onTap: () {
-                                        showDialog(
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return AlertDialog(
-                                                  // backgroundColor: AppColors.black.withOpacity(0.8),
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            16.0),
-                                                  ),
-                                                  title: SizedBox(
-                                                    width:
-                                                        MediaQuery.of(context)
-                                                            .size
-                                                            .width,
-                                                    // Make dialog full width
-                                                    height:
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .height *
-                                                            0.7,
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Align(
-                                                            alignment: Alignment
-                                                                .topRight,
-                                                            child: GestureDetector(
-                                                                onTap: () =>
-                                                                    Navigator.pop(
-                                                                        context),
-                                                                child: const IconWidget(
-                                                                    image: IconsAsset
-                                                                        .cancel))),
-                                                        SizedBox(
-                                                          height: 10.dp,
-                                                        ),
-                                                        ProductDetailCoursel<
-                                                            String?>(
-                                                          aspectRatio: 6 / 9,
-                                                          items:
-                                                              gallery.media ??
-                                                                  [],
-                                                          itemBuilder: (context,
-                                                              image, index) {
-                                                            return ImageView(
-                                                              // height: 400.dp,
-                                                              size: size,
-                                                              image:
-                                                                  image ?? '',
-                                                            );
-                                                          },
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ));
-                                            });
+                                        Get.to(
+                                          PostDetailScreen(
+
+                                            postId: gallery.id ?? 0,
+                                          ),
+                                        );
+                                        // showDialog(
+                                        //     context: context,
+                                        //     builder: (BuildContext context) {
+                                        //       return AlertDialog(
+                                        //           // backgroundColor: AppColors.black.withOpacity(0.8),
+                                        //           shape: RoundedRectangleBorder(
+                                        //             borderRadius:
+                                        //                 BorderRadius.circular(
+                                        //                     16.0),
+                                        //           ),
+                                        //           title: SizedBox(
+                                        //             width:
+                                        //                 MediaQuery.of(context)
+                                        //                     .size
+                                        //                     .width,
+                                        //             // Make dialog full width
+                                        //             height:
+                                        //                 MediaQuery.of(context)
+                                        //                         .size
+                                        //                         .height *
+                                        //                     0.7,
+                                        //             child: Column(
+                                        //               mainAxisAlignment:
+                                        //                   MainAxisAlignment
+                                        //                       .center,
+                                        //               children: [
+                                        //                 Align(
+                                        //                     alignment: Alignment
+                                        //                         .topRight,
+                                        //                     child: GestureDetector(
+                                        //                         onTap: () =>
+                                        //                             Navigator.pop(
+                                        //                                 context),
+                                        //                         child: const IconWidget(
+                                        //                             image: IconsAsset
+                                        //                                 .cancel))),
+                                        //                 SizedBox(
+                                        //                   height: 10.dp,
+                                        //                 ),
+                                        //                 ProductDetailCoursel<
+                                        //                     String?>(
+                                        //                   aspectRatio: 6 / 9,
+                                        //                   items:
+                                        //                       gallery.media ??
+                                        //                           [],
+                                        //                   itemBuilder: (context,
+                                        //                       image, index) {
+                                        //                     return ImageView(
+                                        //                       // height: 400.dp,
+                                        //                       size: size,
+                                        //                       image:
+                                        //                           image ?? '',
+                                        //                     );
+                                        //                   },
+                                        //                 ),
+                                        //               ],
+                                        //             ),
+                                        //           ));
+                                        //     });
                                       },
                                       child: Stack(
                                         children: [
