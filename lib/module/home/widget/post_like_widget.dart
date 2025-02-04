@@ -3,7 +3,6 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 
-import '../../../helper/date_formatter.dart';
 import '../../../model/post_like_list_model.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/list_view.dart';

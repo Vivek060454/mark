@@ -1,21 +1,16 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/connect_hub_model.dart' as data;
 import 'package:mark_app/model/connect_hub_type_model.dart';
-import 'package:mark_app/model/gallery_model.dart';
 import 'package:mark_app/module/connect_hub/service/connect_service.dart';
-import 'package:mark_app/module/executions/service/executions_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 
 import '../../../model/connect_hub_detail_model.dart';
-import '../../../model/hashtag_model.dart';
-import '../../../model/ou_model.dart';
 
 class ConnectHubController extends GetxController {
   RxBool isConnectHubTypeLoading = false.obs;
@@ -180,7 +175,7 @@ class ConnectHubController extends GetxController {
           message: response.body,
         );
       }
-    } catch (e, st) {
+    } catch (e) {
       AppSnackBar.showSnackBar(
         title: 'Error',
         message: e.toString(),

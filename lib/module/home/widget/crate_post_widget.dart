@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -64,7 +63,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
         ],
       ),
       body: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Obx(
           () => SingleChildScrollView(
             child: Column(
@@ -302,7 +301,7 @@ class _DialogPostState extends State<DialogPost> {
                       onTap: () {
                         Get.back();
                       },
-                      child: IconWidget(image: IconsAsset.cancel))
+                      child: const IconWidget(image: IconsAsset.cancel))
                 ],
               ),
               SizedBox(height: 16.dp),
@@ -338,7 +337,7 @@ class _DialogPostState extends State<DialogPost> {
                 },
                 child: Row(
                   children: [
-                    IconWidget(image: IconsAsset.media),
+                    const IconWidget(image: IconsAsset.media),
                     SizedBox(
                       width: 5.dp,
                     ),
@@ -370,7 +369,7 @@ class _DialogPostState extends State<DialogPost> {
                                   child: IconWidget(
                                     backgroundColor: AppColors.white,
                                     image: IconsAsset.camera1,
-                                    padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                     borderRadius: 6,
                                     borderColor: Border.all(color: AppColors.outlineColor),
                                   ),

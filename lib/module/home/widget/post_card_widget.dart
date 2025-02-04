@@ -43,7 +43,6 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 11),
       margin: const EdgeInsets.symmetric(vertical: 11),
@@ -394,7 +393,7 @@ class PostCard extends StatelessWidget {
 class MediaGrid extends StatelessWidget {
   final List<String?> mediaUrls;
 
-  const MediaGrid({Key? key, required this.mediaUrls}) : super(key: key);
+  const MediaGrid({super.key, required this.mediaUrls});
 
   @override
   Widget build(BuildContext context) {

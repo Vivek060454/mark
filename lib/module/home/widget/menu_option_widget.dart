@@ -1,4 +1,3 @@
-
 import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -55,23 +54,20 @@ class _MenuOptionState extends State<MenuOption> {
       builder: (context) {
         return Stack(
           children: [
-            
             Positioned(
-
               top: -110,
               right: -50,
               child: MyRippleEffectWidget(
-                onTap:  _toggleMenu,
+                onTap: _toggleMenu,
                 child: SizedBox(
                   width: 300,
-                   height: 300, 
+                  height: 300,
                   child: CustomPaint(
                     painter: QuarterCirclePainter(),
                   ),
                 ),
-              ),),
-            
-
+              ),
+            ),
 
             // Positioned(
             //     top: position.dy + 10,
@@ -176,5 +172,3 @@ class QuarterCirclePainter extends CustomPainter {
     return false;
   }
 }
-
-

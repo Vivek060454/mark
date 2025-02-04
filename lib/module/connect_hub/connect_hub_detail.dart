@@ -1,9 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:shimmer/shimmer.dart';
@@ -202,7 +200,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                     height: 10.dp,
                   ),
                   Table(
-                    columnWidths: {
+                    columnWidths: const {
                       0:FlexColumnWidth(8),
                       1:FlexColumnWidth(2)
                     },
@@ -220,12 +218,12 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                                        '');
                                 },
                                 child: Container(
-                                  margin: EdgeInsets.only(top: 6),
-                                  decoration:  BoxDecoration(
+                                  margin: const EdgeInsets.only(top: 6),
+                                  decoration:  const BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: AppColors.outlineColor
                                   ),
-                                  child: IconWidget(image: IconsAsset.share2,imageColor:AppColors.primaryColor1,padding: EdgeInsets.all(11),height: 16.dp,width: 16.dp,),
+                                  child: IconWidget(image: IconsAsset.share2,imageColor:AppColors.primaryColor1,padding: const EdgeInsets.all(11),height: 16.dp,width: 16.dp,),
                                 ),
                               ),
                             )

@@ -1298,16 +1298,16 @@ RxInt totalCommentPostDetail=0.obs;
     return await showDialog<MediaSource>(
       context: Get.context!,
       builder: (context) => AlertDialog(
-        title: Text('Select Media Type'),
+        title: const Text('Select Media Type'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              title: Text('Image'),
+              title: const Text('Image'),
               onTap: () => Navigator.of(context).pop(MediaSource.Image),
             ),
             ListTile(
-              title: Text('Video'),
+              title: const Text('Video'),
               onTap: () => Navigator.of(context).pop(MediaSource.Video),
             ),
           ],

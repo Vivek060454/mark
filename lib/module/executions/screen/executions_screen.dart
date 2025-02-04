@@ -23,8 +23,6 @@ import '../../../model/hashtag_model.dart';
 import '../../../model/ou_model.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/icon_widget.dart';
-import '../../../widgets/image _view_widget.dart';
-import '../../../widgets/post_coursel.dart';
 import '../../home/controller/home_controller.dart';
 import '../../home/post_detail.dart';
 import '../../home/service/home_service.dart';
@@ -190,7 +188,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
