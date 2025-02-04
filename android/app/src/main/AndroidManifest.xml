@@ -14,18 +14,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-<!--    <uses-permission-->
-<!--        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"-->
-<!--        tools:ignore="ScopedStorage" />-->
     <uses-permission android:name="android.permission.GALLERY" />
     <!--     For Android 13 and above-->
-
-    <!-- For Android 13 and above -->
-    <!--    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />-->
-
-    <!--    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>-->
-
-    <!--    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"  />-->
     <uses-permission
         android:name="android.permission.READ_MEDIA_IMAGES"
         android:required="true" />
