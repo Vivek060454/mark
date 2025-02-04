@@ -67,7 +67,7 @@ body: Padding(
   child: Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-AppText(text: 'Selected language',fontSize: 18.dp,fontWeight: FontWeight.w400,fontFamily: AppString.tcccFontFamilyName,color: AppColors.black1TextColor,),
+AppText(text: AppString.selectedLanguage,fontSize: 18.dp,fontWeight: FontWeight.w400,fontFamily: AppString.tcccFontFamilyName,color: AppColors.black1TextColor,),
   
   SizedBox(height: 10.dp,),
       
@@ -91,7 +91,7 @@ AppText(text: 'Selected language',fontSize: 18.dp,fontWeight: FontWeight.w400,fo
 
 
       SizedBox(height: 20.dp,),
-      AppText(text: 'Other languages',fontSize: 18.dp,fontWeight: FontWeight.w400,fontFamily: AppString.tcccFontFamilyName,color: AppColors.black1TextColor,),
+      AppText(text: AppString.otherLanguages,fontSize: 18.dp,fontWeight: FontWeight.w400,fontFamily: AppString.tcccFontFamilyName,color: AppColors.black1TextColor,),
 
       SizedBox(height: 20.dp,),
      Obx(()=>

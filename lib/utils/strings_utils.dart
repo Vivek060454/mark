@@ -111,6 +111,9 @@ class AppString {
 
   static const termsAndCondition = 'Terms and condition';
   static const language = 'Language';
+  static const selectedLanguage = 'Selected language';
+  static const otherLanguages = 'Other languages';
+
 
 
 
