@@ -94,6 +94,8 @@ class IconsAsset {
   static const String report = '$icons/report.svg';
   static const String worldMap = '$icons/world_map.svg';
   static const String share2 = '$icons/share1.svg';
+  static const String share3 = '$icons/share2.svg';
+
 
   ///mit screens
   static const String imagePlaceholder = '$icons/image_placeholder.png';

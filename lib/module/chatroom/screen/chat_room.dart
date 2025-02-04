@@ -7,6 +7,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/list_view.dart';
@@ -77,7 +78,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                   SizedBox(
                     width: 5.dp,
                   ),
-                  AppText(text: 'Pinned chat',fontSize: 18.dp,fontWeight: FontWeight.w400,),
+                  AppText(text: AppString.pinnedChat,fontSize: 18.dp,fontWeight: FontWeight.w400,),
                 ],
               ),
               SizedBox(
@@ -138,7 +139,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                   SizedBox(
                     width: 8.dp,
                   ),
-                  AppText(text: 'All chats',fontSize: 18.dp,fontWeight: FontWeight.w400,)
+                  AppText(text: AppString.allChats,fontSize: 18.dp,fontWeight: FontWeight.w400,)
                 ],
               ),
               SizedBox(

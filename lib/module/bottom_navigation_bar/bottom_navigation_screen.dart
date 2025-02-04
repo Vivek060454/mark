@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/module/Notification/controller/notification_controller.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
 import 'package:mark_app/module/connect_hub/connect_hub_screen.dart';
@@ -44,6 +45,7 @@ class BottomNavigationScreen extends StatefulWidget {
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
+  final NotificationController _notificationController = Get.put(NotificationController());
   final MitDashboardController mitDashboardController =
       Get.put(MitDashboardController());
   final HomeController homeController = Get.put(HomeController());

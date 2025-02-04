@@ -862,6 +862,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                   ));
                             }),
                       )),
+
+                SizedBox(
+                  height: 20.dp,
+                )
               ],
             ),
           ),

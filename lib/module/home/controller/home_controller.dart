@@ -38,7 +38,7 @@ enum MediaSource { Image, Video }
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
   final RxBool isExpanded = false.obs;
-
+  var postsMap = <int, PostListData>{}.obs;
   RxBool isScoreCardLoading = false.obs;
   var compressionProgress = 0.0.obs;
   RxBool isBannerLoading = false.obs;
@@ -1750,6 +1750,37 @@ class HomeController extends GetxController {
       log("getOuApi e:- $e st:- $st");
     } finally {
       isOuLoading.value = false;
+    }
+  }
+  void setPosts(List<PostListData> posts) {
+    postsMap.clear();
+    for (var post in posts) {
+      postsMap[post.id!] = post;
+    }
+  }
+
+  void updateLikes(int postId, bool isLiked) {
+    if (postsMap.containsKey(postId)) {
+      var post = postsMap[postId]!;
+      int newLikesCount = (post.likes ?? 0) + (isLiked ? 1 : -1);
+      postsMap[postId] = post.copyWith(
+        isLikesByAuthUser: isLiked ? 1 : 0,
+        likes: newLikesCount.clamp(0, double.infinity).toInt(),
+      );
+    }
+  }
+
+  void updateComments(int postId, int newCommentCount) {
+    if (postsMap.containsKey(postId)) {
+      var post = postsMap[postId]!;
+      postsMap[postId] = post.copyWith(comments: newCommentCount);
+    }
+  }
+
+  void updateShares(int postId) {
+    if (postsMap.containsKey(postId)) {
+      var post = postsMap[postId]!;
+      postsMap[postId] = post.copyWith(shares: (post.shares ?? 0) + 1);
     }
   }
 }

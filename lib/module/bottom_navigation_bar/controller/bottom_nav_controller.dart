@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 class BottomNavController extends GetxController {
   RxBool isKeyboardOpen = false.obs;
@@ -13,13 +14,12 @@ class BottomNavController extends GetxController {
     IconsAsset.dashboardNew,
     IconsAsset.photos,
     IconsAsset.profileNew,
-
   ].obs;
   RxList<String> bottomTabName = <String>[
-    "Home",
-    "My Mark",
-    "Dashboard",
-    "Photos",
-    "Explore",
+    AppString.home,
+    AppString.myMark,
+    AppString.dashboard,
+    AppString.photos,
+    AppString.explore,
   ].obs;
 }

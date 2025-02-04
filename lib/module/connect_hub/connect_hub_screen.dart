@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/model/connect_hub_type_model.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -65,7 +66,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
         _isListening = true;
       });
 
-      _showListeningDialog("Listening...", "Your microphone is now active.");
+      _showListeningDialog(AppString.listening, AppString.yourMicrophoneIsNowActive);
 
       _speechToText.listen(
         onResult: (result) {
@@ -79,7 +80,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
         },
       );
     } else {
-      _showListeningDialog("Microphone Disabled", "Unable to start speech recognition. Please check your device.");
+      _showListeningDialog(AppString.microphoneDisabled, AppString.unableToStartSpeechRecognitionPleaseCheckYourDevice);
     }
   }
 
@@ -89,7 +90,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
     });
     _speechToText.stop();
 
-    _showListeningDialog("Speech Stopped", "The microphone is now turned off.");
+    _showListeningDialog(AppString.speechStopped, AppString.theMicrophoneIsNowTurnedOff);
 
     Future.delayed(const Duration(seconds: 2), () {
       _closeListeningDialog();
@@ -268,8 +269,8 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
 
             Expanded(child: ConnectHubListWidget(type: connectHubController.selectedIndexType.value,)),
             SizedBox(
-              height: 8.dp,
-            ),
+              height: 25.dp,
+            )
           ],
         ),
       )

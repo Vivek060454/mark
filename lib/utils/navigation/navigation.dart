@@ -15,6 +15,7 @@ import 'package:mark_app/module/select_language_and_avatar/screen/select_languag
 import 'package:mark_app/module/splash/screen/splash_screen.dart';
 import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
+import '../../module/Notification/notification_screen.dart';
 import '../../module/camera_module/screen/face_detect_camera_screen.dart';
 import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/chatroom/screen/single_chat_room.dart';
@@ -46,6 +47,7 @@ mixin Routes {
   static const String faceDetectCameraScreen = '/faceDetectCameraScreen';
   static const String chatRoomScreen = '/chatRoomScreen';
   static const String singleChatRoomScreen = '/singleChatRoomScreen';
+  static const String notificationScreen = '/notificationScreen';
 
 
   static const String termsLoginScreen = '/termsLoginScreen';
@@ -155,6 +157,11 @@ mixin Routes {
     GetPage<dynamic>(
       name: singleChatRoomScreen,
       page: () =>  const SingleChatRoomScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: notificationScreen,
+      page: () =>  const NotificationScreen(),
       transition: defaultTransition,
     ),
 
