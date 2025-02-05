@@ -277,7 +277,7 @@ class _DialogPostState extends State<DialogPost> {
                   height: 8.dp,
                 ),
                 AppText(
-                  text: '${AppString().pleaseWait}\n${AppString.yourPostIsBeenSharing}',
+                  text: '${AppString().pleaseWait}\n${AppString().yourPostIsBeenSharing}',
                   textAlign: TextAlign.center,
                   fontWeight: FontWeight.w600,
                   fontSize: 16.dp,
@@ -293,7 +293,7 @@ class _DialogPostState extends State<DialogPost> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   AppText(
-                    text: AppString.newPost,
+                    text: AppString().newPost,
                     fontWeight: FontWeight.w400,
                     fontSize: 18.dp,
                   ),
@@ -315,7 +315,7 @@ class _DialogPostState extends State<DialogPost> {
                     //   val = homeController.caption.text;
                     // },
                     decoration: InputDecoration(
-                      hintText: AppString.writeWhatOnYourMind,
+                      hintText: AppString().writeWhatOnYourMind,
                       hintStyle: TextStyle(
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w600,
@@ -359,7 +359,7 @@ class _DialogPostState extends State<DialogPost> {
                       width: 5.dp,
                     ),
                     AppText(
-                      text: AppString.addMedia,
+                      text: AppString().addMedia,
                       fontSize: 12.dp,
                       fontWeight: FontWeight.w600,
                     )
@@ -471,8 +471,8 @@ class _DialogPostState extends State<DialogPost> {
                               await homeController.compressAndProceed();
                             } else {
                               AppSnackBar.showSnackBar(
-                                title: AppString.noMediaSelected,
-                                message: AppString.pleaseSelectMediaBeforeSharing,
+                                title: AppString().noMediaSelected,
+                                message: AppString().pleaseSelectMediaBeforeSharing,
                                 backgroundColor: AppColors.red,
                               );
                             }
@@ -510,7 +510,7 @@ class _DialogPostState extends State<DialogPost> {
                             children: [
                               const Spacer(),
                               AppText(
-                                text: AppString.share,
+                                text: AppString().share,
                                 fontSize: 14.dp,
                                 fontWeight: FontWeight.w400,
                                 color: homeController.mediaFiles.isNotEmpty

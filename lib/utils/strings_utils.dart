@@ -131,6 +131,8 @@ class AppString {
   var moreOptions = 'More options';
   var like = "Like";
   var select = "Select";
+  var addMedia = "Add media";
+  var yourPostIsBeenSharing = "Your post is been sharing";
   var noMediaFound = "No media found";
 
   /// mit
