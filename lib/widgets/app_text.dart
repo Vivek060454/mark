@@ -17,6 +17,7 @@ class AppText extends StatelessWidget {
   final double? wordSpacing;
   final bool? softWrap;
   final TextDecoration? decoration;
+  final List<Shadow>? shadow;
 
   const AppText({
     super.key,
@@ -33,6 +34,7 @@ class AppText extends StatelessWidget {
     this.wordSpacing,
     this.fontFamily,
     this.decoration,
+    this.shadow
   });
 
   @override
@@ -44,6 +46,7 @@ class AppText extends StatelessWidget {
       maxLines: maxLines,
       overflow: overflow,
       style: TextStyle(
+        shadows: shadow,
         fontFamily: fontFamily ?? AppString.fontFamilyName,
         color: color ?? AppColors.black,
         fontWeight: fontWeight ?? FontWeight.w400,
