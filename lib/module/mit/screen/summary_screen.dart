@@ -216,9 +216,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: mitController.orderHistoryModel.value.activeUser.toString() == 'null'
-                                        ? ''
-                                        : mitController.orderHistoryModel.value.activeUser.toString(),
+                                    text: mitController.orderHistoryModel.value.outletCovers.toString() == 'null'
+                                        ? '0'
+                                        : mitController.orderHistoryModel.value.outletCovers.toString(),
                                     fontSize: 16.dp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -259,9 +259,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: mitController.orderHistoryModel.value.noOfTeams.toString() == 'null'
-                                        ? ''
-                                        : mitController.orderHistoryModel.value.noOfTeams.toString(),
+                                    text: mitController.orderHistoryModel.value.taskCompleted.toString() == 'null'
+                                        ? '0'
+                                        : mitController.orderHistoryModel.value.taskCompleted.toString(),
                                     fontSize: 16.dp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -302,9 +302,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: mitController.orderHistoryModel.value.totalExecutions.toString() == 'null'
-                                        ? ''
-                                        : mitController.orderHistoryModel.value.totalExecutions.toString(),
+                                    text: mitController.orderHistoryModel.value.executionAchieved.toString() == 'null'
+                                        ? '0'
+                                        : mitController.orderHistoryModel.value.executionAchieved.toString(),
                                     fontSize: 16.dp,
                                     fontWeight: FontWeight.w600,
                                   ),

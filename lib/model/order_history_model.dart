@@ -13,6 +13,9 @@ class OrderHistoryModel {
   final String? message;
   final String? teamCode;
   final dynamic liveMits;
+  final dynamic taskCompleted;
+  final dynamic executionAchieved;
+  final dynamic outletCovers;
   final dynamic totalMits;
   final dynamic totalExecutions;
   final dynamic activeUser;
@@ -26,6 +29,9 @@ class OrderHistoryModel {
     this.teamCode,
     this.liveMits,
     this.totalMits,
+    this.executionAchieved,
+    this.outletCovers,
+    this.taskCompleted,
     this.totalExecutions,
     this.teamMembers,
     this.activeUser,
@@ -37,6 +43,9 @@ class OrderHistoryModel {
     status: json["status"],
     message: json["message"],
     liveMits: json["live_mits"],
+    taskCompleted: json["task_completed"],
+    outletCovers: json["outlet_covers"],
+    executionAchieved: json["execution_achieved"],
     teamCode: json["team_code"],
     activeUser: json["active_users"],
     noOfTeams: json["no_of_teams"],
@@ -51,6 +60,9 @@ class OrderHistoryModel {
     "message": message,
     "team_code": teamCode,
     "live_mits": liveMits,
+    "outlet_covers": outletCovers,
+    "task_completed": taskCompleted,
+    "execution_achieved": executionAchieved,
     "active_users": activeUser,
     "no_of_teams": noOfTeams,
     "total_mits": totalMits,
