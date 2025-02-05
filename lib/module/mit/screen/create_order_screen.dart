@@ -330,6 +330,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       },
       child: AppText(
         text: val?.name ?? '',
+        color: isSelected ? AppColors.white : AppColors.grey,
       ),
     );
   }
