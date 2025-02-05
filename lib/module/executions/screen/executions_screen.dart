@@ -592,7 +592,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         }
                                         Get.to(
                                           PostDetailScreen(
-
+                                            isNavigatedFromExecution: true,
                                             postId: gallery.id ?? 0,
                                           ),
                                         );

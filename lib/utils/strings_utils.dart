@@ -82,7 +82,8 @@ class AppString {
   static const endUserLicenseAgreement = 'End-User License Agreement.';
 
   ///  progress step
-  static const twoClicksAway = "Hey, you're just 2\nclick away from\njoining us.";
+  static const twoClicksAway =
+      "Hey, you're just 2\nclick away from\njoining us.";
   static const loginCompletedSuccessfully = 'Login completed successfully';
   static const step = 'Step';
   static const languageSelection = 'Language selection';
@@ -154,7 +155,8 @@ class AppString {
   static const getLatestUpdates = 'Get Latest Updates';
 
   static const connectNow = 'Connect Now';
-  static const marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
+  static const marketActivationRecruitmentWeek =
+      'Market Activation Recruitment Week';
   static const comments = 'Comments';
   static const showMore = 'Show more';
   static const showLess = 'Show less';
@@ -167,7 +169,8 @@ class AppString {
   static const yourPostIsBeenSharing = 'Your post is been sharing....';
   static const addMedia = 'Add media';
   static const noMediaSelected = 'No media selected';
-  static const pleaseSelectMediaBeforeSharing = 'Please select media before sharing.';
+  static const pleaseSelectMediaBeforeSharing =
+      'Please select media before sharing.';
 
   static const activeUsers = 'Active Users';
   static const activeTeams = 'Active Teams';
@@ -197,9 +200,45 @@ class AppString {
   /// mit form
   static const selectChannel = "Select channel";
   static const enterOutletName = "Enter outlet name";
-  static const tapToView  = "Tap to view";
-  static const task  = "Task";
-
-  /// do not changes
-
+  static const tapToView = "Tap to view";
+  static const task = "Task";
+  static const adventure = 'Adventure, ';
+  static const beginsNow = 'begins now.';
+  static const spottedGreatExecution =
+      "Spotted a great execution? Share it with everyone!";
+  static const uploadAPic = 'Upload a Pic';
+  static const onTheGo = 'On The Go';
+  static const askYourRouteLeader =
+      'Ask your Route Leader to share QR code available in “My MARK” section.';
+  static const joinTeam = 'Join a Team';
+  static const toParticipate = 'To Participate';
+  static const cameraPermissionDenied = "Camera Permission Denied";
+  static const grantPermissionMessage =
+      "This app requires Camera access to perform this action. Please grant the permission from settings.";
+  static const openSettings = "Open Settings";
+  static const perfect = 'Perfect';
+  static const meetYourTeamMates = "Meet your teammates.";
+  static const successfullyJoined =  "You've successfully joined the ";
+  static const mark =  'MARK';
+  static const team =   ' Team.';
+  static const teamS =   'Team :';
+  static const clickToEnlarge =   'Click to Enlarge';
+  static const addNew =   'Add new';
+  static const outlets = 'OUTLETS';
+  static const covered = 'Covered';
+  static const tasks = 'TASKS';
+  static const completed = 'Completed';
+  static const executionsCaps = 'EXECUTIONS';
+  static const achieved = 'Achieved';
+  static const teamMembers = 'Team members';
+  static const exitTeam = 'Exit Team';
+  static const summary = 'Summary';
+  static const noOrderFound = 'No Order Found';
+  static const inProgress = 'In-Progress';
+  static const completedCaps = 'Completed';
+  static const pleaseEnterOutlet = 'Please enter outlet name';
+  static const onlyNumberLetter = 'Only letters, numbers, and spaces are allowed';
+  static const error = 'Error';
+  static const pleaseSelectChannel = 'Please select channel';
+  static const moveToTask = "Move to tasks";
 }
