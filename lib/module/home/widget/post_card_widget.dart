@@ -90,95 +90,95 @@ class PostCard extends StatelessWidget {
           //   color: Colors.grey,
           // ),
           SizedBox(height: 5.dp),
-          (post.mediaType == 1 || (post.media?.isEmpty ?? true))
-              ? Container()
-              : MyRippleEffectWidget(
-                  onTap: () async {
-                    // onComments(post.id ?? 0);
-                    if (!await CheckInternetConnection().internetAvailable()) {
-                      AppSnackBar.noInterNetSnackBar();
-                      return;
-                    }
-                    Get.to(
-                      PostDetailScreen(
-                        isNavigatedFromExecution: false,
-                        postId: post.id ?? 0,
-                      ),
-                    );
-                    // showDialog(
-                    //     context: context,
-                    //     builder: (BuildContext context) {
-                    //       return AlertDialog(
-                    //           // backgroundColor: AppColors.black.withOpacity(0.8),
-                    //           shape: RoundedRectangleBorder(
-                    //             borderRadius: BorderRadius.circular(16.0),
-                    //           ),
-                    //           title: SizedBox(
-                    //             height: MediaQuery.of(context).size.height * 0.7,
-                    //             child: Column(
-                    //               mainAxisAlignment: MainAxisAlignment.center,
-                    //               children: [
-                    //                 Align(
-                    //                     alignment: Alignment.topRight,
-                    //                     child: GestureDetector(
-                    //                         onTap: () => Navigator.pop(context),
-                    //                         child: const IconWidget(
-                    //                             image: IconsAsset.cancel))),
-                    //                 SizedBox(
-                    //                   height: 10.dp,
-                    //                 ),
-                    //                 ProductDetailCoursel<String?>(
-                    //                   aspectRatio: 6 / 9,
-                    //                   items: post.media ?? [],
-                    //                   itemBuilder: (context, image, index) {
-                    //                     return ImageView(
-                    //                       // height: 400.dp,
-                    //                       size: size,
-                    //                       image: image ?? '',
-                    //                     );
-                    //                   },
-                    //                 ),
-                    //               ],
-                    //             ),
-                    //           ));
-                    //     });
-                  },
-                  child: MediaGrid(mediaUrls: post.media ?? []),
 
-                  // ProductDetailCoursel<String?>(
-                  //             aspectRatio: 9/9,
-                  //     items: post.media ?? [],
-                  //     itemBuilder: (context, image, index) {
-                  //       return ImageView(
-                  //         // height: 400.dp,
-                  //         size: size,
-                  //         image: image??'',
-                  //       );
-                  //     },
-                  //   ),
-                ),
+          ReadMoreText(
+            post.caption ?? '',
+            trimMode: TrimMode.Line,
+            trimLines: 2,
+            postDataTextStyle: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+            preDataTextStyle: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+            colorClickableText: Colors.pink,
+            trimCollapsedText: AppString.showMore,
+            trimExpandedText: AppString.showLess,
+            moreStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+            lessStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+          ),
+          SizedBox(height: 8.dp),
+          if (post.caption != null)
+            (post.mediaType == 1 || (post.media?.isEmpty ?? true))
+                ? Container()
+                : MyRippleEffectWidget(
+                    onTap: () async {
+                      // onComments(post.id ?? 0);
+                      if (!await CheckInternetConnection().internetAvailable()) {
+                        AppSnackBar.noInterNetSnackBar();
+                        return;
+                      }
+                      Get.to(
+                        PostDetailScreen(
+                          isNavigatedFromExecution: false,
+                          postId: post.id ?? 0,
+                        ),
+                      );
+                      // showDialog(
+                      //     context: context,
+                      //     builder: (BuildContext context) {
+                      //       return AlertDialog(
+                      //           // backgroundColor: AppColors.black.withOpacity(0.8),
+                      //           shape: RoundedRectangleBorder(
+                      //             borderRadius: BorderRadius.circular(16.0),
+                      //           ),
+                      //           title: SizedBox(
+                      //             height: MediaQuery.of(context).size.height * 0.7,
+                      //             child: Column(
+                      //               mainAxisAlignment: MainAxisAlignment.center,
+                      //               children: [
+                      //                 Align(
+                      //                     alignment: Alignment.topRight,
+                      //                     child: GestureDetector(
+                      //                         onTap: () => Navigator.pop(context),
+                      //                         child: const IconWidget(
+                      //                             image: IconsAsset.cancel))),
+                      //                 SizedBox(
+                      //                   height: 10.dp,
+                      //                 ),
+                      //                 ProductDetailCoursel<String?>(
+                      //                   aspectRatio: 6 / 9,
+                      //                   items: post.media ?? [],
+                      //                   itemBuilder: (context, image, index) {
+                      //                     return ImageView(
+                      //                       // height: 400.dp,
+                      //                       size: size,
+                      //                       image: image ?? '',
+                      //                     );
+                      //                   },
+                      //                 ),
+                      //               ],
+                      //             ),
+                      //           ));
+                      //     });
+                    },
+                    child: MediaGrid(mediaUrls: post.media ?? []),
+
+                    // ProductDetailCoursel<String?>(
+                    //             aspectRatio: 9/9,
+                    //     items: post.media ?? [],
+                    //     itemBuilder: (context, image, index) {
+                    //       return ImageView(
+                    //         // height: 400.dp,
+                    //         size: size,
+                    //         image: image??'',
+                    //       );
+                    //     },
+                    //   ),
+                  ),
 
           // squareNetworkCacheImgWidget(
           //   imageUrl: post.media ?? '',
           //   height: 290.dp,
           //   width: MediaQuery.of(context).size.width,
           // ),
-          SizedBox(height: 8.dp),
-          if (post.caption != null)
-            ReadMoreText(
-              post.caption ?? '',
-              trimMode: TrimMode.Line,
-              trimLines: 2,
-              postDataTextStyle:
-                  TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
-              preDataTextStyle:
-                  TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
-              colorClickableText: Colors.pink,
-              trimCollapsedText: AppString.showMore,
-              trimExpandedText: AppString.showLess,
-              moreStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
-              lessStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
-            ),
+
           SizedBox(height: 8.dp),
           _buildActions(context),
         ],
