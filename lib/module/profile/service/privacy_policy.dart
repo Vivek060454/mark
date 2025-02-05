@@ -63,13 +63,13 @@ apiCall()async{
           }
 
           String? contentToShow;
-          if (profileController.policyName.value == AppString.privacyPolicy) {
+          if (profileController.policyName.value == 'privacy policy') {
             contentToShow = profileController.privacyModel.value.policyAndPrivacy;
           }
-          else if(profileController.policyName.value == AppString.termsAndCondition){
+          else if(profileController.policyName.value == 'terms and condition'){
             contentToShow = profileController.privacyModel.value.termsAndConditions;
           }
-          else if(profileController.policyName.value == AppString.disclaimer){
+          else if(profileController.policyName.value == 'disclaimer'){
             contentToShow = profileController.privacyModel.value.disclaimer;
           }
           else {

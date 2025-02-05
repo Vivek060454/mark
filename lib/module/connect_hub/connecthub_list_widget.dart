@@ -60,7 +60,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                 .isEmpty
             ? Center(
                 child: AppText(
-                  text: AppString.noDataFound,
+                  text: AppString().noDataFound,
                   fontWeight: FontWeight.w400,
                   fontSize: 17.dp,
                   textAlign: TextAlign.center,

@@ -33,7 +33,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                 children: [
                   SizedBox(height: 13.h),
                   AppText(
-                    text: AppString.twoClicksAway,
+                    text: AppString().heyYouAreJustTwoClickAwayFromJoinUs,
                     fontSize: 23.dp,
                     fontWeight: FontWeight.w600,
                     fontFamily: AppString.tcccFontFamilyName,
@@ -81,7 +81,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AppText(
-                            text: '${AppString.step} 1',
+                            text: '${AppString().step} 1',
                             fontSize: 16.dp,
                             fontWeight: FontWeight.w600,
                             color: AppColors.successColour,
@@ -96,7 +96,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                               ),
                               const SizedBox(width: 10),
                               AppText(
-                                text: AppString.loginCompletedSuccessfully,
+                                text: AppString().loginCompletedSuccessfully,
                                 fontSize: 16.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.successColour,
@@ -106,7 +106,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                           ),
                           SizedBox(height: 10.h),
                           AppText(
-                            text: '${AppString.step} 2',
+                            text: '${AppString().step} 2',
                             fontSize: 16.dp,
                             fontWeight: FontWeight.w600,
                             color: AppSharedPreference.getLanguagePassed == true
@@ -125,7 +125,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                               ),
                               const SizedBox(width: 10),
                               AppText(
-                                text: AppString.languageSelection,
+                                text: AppString().languageSelection,
                                 fontSize: 16.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppSharedPreference.getLanguagePassed == true
@@ -137,7 +137,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                           ),
                           SizedBox(height: 10.h),
                           AppText(
-                            text: '${AppString.step} 3',
+                            text: '${AppString().step} 3',
                             fontSize: 16.dp,
                             fontWeight: FontWeight.w600,
                             color: AppColors.grey,
@@ -152,7 +152,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                               ),
                               const SizedBox(width: 10),
                               AppText(
-                                text: AppString.avatarSelection,
+                                text: AppString().avatarSelection,
                                 fontSize: 16.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
@@ -176,8 +176,8 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                         }
                       },
                       text: AppSharedPreference.getLanguagePassed == true
-                          ? AppString.selectAvatar
-                          : AppString.selectLanguage,
+                          ? AppString().selectAvatar
+                          : AppString().selectLanguage,
                       height: 42.dp,
                     ),
                   ),
@@ -197,7 +197,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
                           child: Center(
                             child: AppText(
-                              text: AppString.skipForNow,
+                              text: AppString().skipForNow,
                               fontSize: 14.dp,
                               fontWeight: FontWeight.w600,
                               color: AppColors.redGradient1,

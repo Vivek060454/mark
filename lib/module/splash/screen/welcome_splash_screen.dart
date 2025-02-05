@@ -84,14 +84,14 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
                 Center(child: markLogo),
                 SizedBox(height: 4.h),
                 AppText(
-                  text: AppString.awesome,
+                  text: AppString().awesome,
                   fontSize: 20.dp,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppString.aBeeZeeFont,
                 ),
                 const SizedBox(height: 30),
                 AppText(
-                  text: AppString.youAreAllSetFor,
+                  text: AppString().youAreAllSetFor,
                   fontSize: 16.dp,
                   fontWeight: FontWeight.w400,
                   fontFamily: AppString.aBeeZeeFont,
@@ -113,7 +113,7 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
                         ).createShader(bounds);
                       },
                       child: AppText(
-                       text: AppString.trueGlobalImpact,
+                       text: AppString().trueGlobalImpact,
                         fontSize: 17.dp,
                         fontWeight: FontWeight.w600,
                         fontFamily: AppString.tcccFontFamilyName,

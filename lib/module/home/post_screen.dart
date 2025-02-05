@@ -59,7 +59,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppText(
-                          text: AppString.gallery,
+                          text: AppString().gallery,
                           fontSize: 14.dp,
                           fontWeight: FontWeight.w400),
                       MyRippleEffectWidget(

@@ -72,7 +72,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                   ),
                   SizedBox(height: 4.h),
                   AppText(
-                    text: AppString.languageSelection,
+                    text: AppString().languageSelection,
                     fontSize: 17.dp,
                     fontWeight: FontWeight.w400,
                     fontFamily: AppString.tcccFontFamilyName,
@@ -83,7 +83,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                     () => _languageController.isLoading.value
                         ? loadingWidget()
                         : searchDropDown(
-                            hintText: 'Select language',
+                            hintText: AppString().selectLanguage,
                             dropDownList: _languageController.languageList,
                             selectedValue: _languageController.selectLanguage,
                             onChanged: (IdNamePair? val) async {
@@ -117,14 +117,14 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                                 ? () {}
                                 : () async {
                                     if (_languageController.selectLanguageCode.value == '') {
-                                      AppSnackBar.showSnackBar(message: 'Please select Language', title: 'Error');
+                                      AppSnackBar.showSnackBar(message: AppString().pleaseSelectLanguage, title: AppString().errorWord);
                                     } else {
                                       await _languageController.changeLanguageController(
                                         languageSlung: _languageController.selectLanguageCode.value,
                                       );
                                     }
                                   },
-                            text: _languageController.isUploadLoading.value ? AppString.loading : AppString.next,
+                            text: _languageController.isUploadLoading.value ? AppString().loading : AppString().next,
                             color: _languageController.selectLanguageCode.value.isNotEmpty
                                 ? AppColors.redGradient1
                                 : AppColors.disableButton,

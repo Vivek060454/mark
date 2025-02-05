@@ -47,14 +47,14 @@ Future<void> enterOTP() async {
                           loadingWidget(),
                           SizedBox(height: 3.h),
                           AppText(
-                            text: AppString.pleaseWait,
+                            text: AppString().pleaseWait,
                             fontSize: 14.dp,
                             fontWeight: FontWeight.w600,
                             color: AppColors.grey,
                           ),
                           const SizedBox(height: 2),
                           AppText(
-                            text: AppString.verifyingYou,
+                            text: AppString().verifyingYou,
                             fontSize: 14.dp,
                             fontWeight: FontWeight.w600,
                             color: AppColors.grey,
@@ -65,7 +65,7 @@ Future<void> enterOTP() async {
                         children: [
                           SizedBox(height: 4.h),
                           AppText(
-                            text: AppString.enterVerificationCode,
+                            text: AppString().enterVerificationCode,
                             fontSize: 18.dp,
                             fontWeight: FontWeight.w600,
                             fontFamily: AppString.tcccFontFamilyName,
@@ -73,20 +73,20 @@ Future<void> enterOTP() async {
                           ),
                           SizedBox(height: 2.h),
                           AppText(
-                            text: AppString.codeSentTO,
+                            text: AppString().codeSentTO,
                             fontSize: 14.dp,
                             fontWeight: FontWeight.w400,
                             color: AppColors.grey,
                           ),
                           authController.tabIndex.value == 0
                               ? AppText(
-                                  text: AppString.mobileNumber,
+                                  text: AppString().mobileNumber,
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
                                 )
                               : AppText(
-                                  text: AppString.emailAddress,
+                                  text: AppString().emailAddress,
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
@@ -160,7 +160,7 @@ Future<void> enterOTP() async {
                                     }
                                   }
                                 : () {},
-                            text: AppString.verifyOTP,
+                            text: AppString().verifyOTP,
                             height: 42.dp,
                             width: 160.dp,
                             color: authController.isOTPFilled.value
@@ -181,20 +181,20 @@ Future<void> enterOTP() async {
                                 child: Row(
                                   children: [
                                     AppText(
-                                      text: '${AppString.change} ',
+                                      text: '${AppString().change} ',
                                       fontSize: 13.dp,
                                       fontWeight: FontWeight.w400,
                                       color: AppColors.redGradient1,
                                     ),
                                     authController.tabIndex.value == 0
                                         ? AppText(
-                                            text: AppString.mobileNumber,
+                                            text: AppString().mobileNumber,
                                             fontSize: 14.dp,
                                             fontWeight: FontWeight.w400,
                                             color: AppColors.redGradient1,
                                           )
                                         : AppText(
-                                            text: AppString.emailAddress,
+                                            text: AppString().emailAddress,
                                             fontSize: 14.dp,
                                             fontWeight: FontWeight.w400,
                                             color: AppColors.redGradient1,

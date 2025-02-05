@@ -277,7 +277,7 @@ class _DialogPostState extends State<DialogPost> {
                   height: 8.dp,
                 ),
                 AppText(
-                  text: '${AppString.pleaseWait}\n${AppString.yourPostIsBeenSharing}',
+                  text: '${AppString().pleaseWait}\n${AppString.yourPostIsBeenSharing}',
                   textAlign: TextAlign.center,
                   fontWeight: FontWeight.w600,
                   fontSize: 16.dp,

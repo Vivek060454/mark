@@ -117,7 +117,7 @@ class _ScrollingContainerAnimationState
                       borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
-                      text: AppString.execution,
+                      text: AppString().execution,
                       fontWeight: FontWeight.w600,
                       fontSize: 16.dp,
                       color: AppColors.primaryColor1,

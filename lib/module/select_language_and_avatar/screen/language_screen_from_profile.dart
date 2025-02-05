@@ -155,8 +155,8 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
                 child: CustomButton(
                   width: 60.w,
                   text: selectLanguageAndAvatarController.isUploadLoading.value
-                      ? AppString.loading
-                      : AppString.saveChanges,
+                      ? AppString().loading
+                      : AppString().saveChanges,
                   onTap: selectLanguageAndAvatarController.isUploadLoading.value
                       ? () {}
                       : () async {

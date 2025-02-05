@@ -398,7 +398,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     if (status.isGranted) {
       return true;
     } else {
-      _showPermissionDeniedDialog(context, AppString.camera);
+      _showPermissionDeniedDialog(context, AppString().camera);
       return false;
     }
   }
@@ -414,7 +414,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(AppString.cancel),
+            child: Text(AppString().cancel),
           ),
           TextButton(
             onPressed: () {

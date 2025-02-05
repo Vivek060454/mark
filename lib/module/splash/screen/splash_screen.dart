@@ -84,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               children: [
               const Spacer(),
                 AppText(
-                  text: AppString.welcomeTo,
+                  text: AppString().welcomeTo,
                   fontSize: 18.dp,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppString.tcccFontFamilyName,

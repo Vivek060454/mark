@@ -172,7 +172,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                 .isEmpty
                             ? Center(
                                 child: AppText(
-                                text: AppString.noDataFound,
+                                text: AppString().noDataFound,
                                 fontSize: 16.dp,
                                 fontWeight: FontWeight.w400,
                               ))

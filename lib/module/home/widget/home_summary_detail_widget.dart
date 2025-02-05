@@ -25,8 +25,7 @@ class HomeScoreCardDetail extends StatefulWidget {
   _HomeScoreCardDetailState createState() => _HomeScoreCardDetailState();
 }
 
-class _HomeScoreCardDetailState extends State<HomeScoreCardDetail>
-    with SingleTickerProviderStateMixin {
+class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _gradientAnimation;
 
@@ -53,18 +52,13 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail>
           height: widget.animatedContainer
               ? MediaQuery.of(context).size.height * 0.06
               : MediaQuery.of(context).size.height * 0.09,
-          width: widget.animatedContainer
-              ? MediaQuery.of(context).size.width * 0.6
-              : MediaQuery.of(context).size.width,
+          width: widget.animatedContainer ? MediaQuery.of(context).size.width * 0.6 : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            borderRadius: widget.animatedContainer
-                ? BorderRadius.circular(90)
-                : BorderRadius.circular(20),
+            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
           ),
           child: CustomPaint(
               painter: BorderPainter(_gradientAnimation.value),
-              child:
-                  DataHomeWidget(animatedContainer: widget.animatedContainer)),
+              child: DataHomeWidget(animatedContainer: widget.animatedContainer)),
         );
       },
     );
@@ -105,83 +99,78 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => widget.animatedContainer
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Image.asset(IconsAsset.dot),
-                  AppText(
-                    text: ' ${AppString.live}  '.toUpperCase(),
-                    fontSize: 14.dp,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.red,
-                  ),
-                  AppText(
-                    text: AppString.execution.toUpperCase(),
-                    fontSize: 13.dp,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.blackTextColor,
-                  ),
-
-                ],
-              ),
-
-              // AppText(
-              //   text: 'Total Execution',
-              //   fontSize: 10.dp,
-              //   fontWeight: FontWeight.w400,
-              //   color: AppColors.blackTextColor,
-              // ),
-              homeController.isScoreCardLoading.value
-                  ? const WaveDots() // Show loading indicator when loading
-                  : const NumberAnimation(),
-            ],
-          )
-        : Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: MyRippleEffectWidget(
-                onTap: () {
-                  selectedTab.value = 1;
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  // Center the row horizontally
+    return Obx(
+      () => widget.animatedContainer
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    _buildIconWithData(
-                        AppString.activeUsers,
-                        NumberFormatter().formatNumber(
-                            homeController.scoreCardModel.value.totalUsers ??
-                                0),
-                        IconsAsset.usersTeam,
-                        homeController.isScoreCardLoading.value),
-                    _buildIconWithLiveExecutionData(
-                        '',
-                        NumberFormatter().formatNumber(homeController
-                                .scoreCardModel.value.noOfExecutions ??
-                            0),
-                        IconsAsset.totalExecution,
-                        homeController.isScoreCardLoading.value),
-                    _buildIconWithData(
-                        AppString.activeTeams,
-                        NumberFormatter().formatNumber(
-                            homeController.scoreCardModel.value.noOfTeams ?? 0),
-                        IconsAsset.activeTeam,
-                        homeController.isScoreCardLoading.value),
+                    Image.asset(IconsAsset.dot),
+                    AppText(
+                      text: ' ${AppString().live}  ',
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.red,
+                    ),
+                    AppText(
+                      text: AppString().execution,
+                      fontSize: 13.dp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.blackTextColor,
+                    ),
                   ],
+                ),
+
+                // AppText(
+                //   text: 'Total Execution',
+                //   fontSize: 10.dp,
+                //   fontWeight: FontWeight.w400,
+                //   color: AppColors.blackTextColor,
+                // ),
+                homeController.isScoreCardLoading.value
+                    ? const WaveDots() // Show loading indicator when loading
+                    : const NumberAnimation(),
+              ],
+            )
+          : Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: MyRippleEffectWidget(
+                  onTap: () {
+                    selectedTab.value = 1;
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // Center the row horizontally
+                    children: [
+                      _buildIconWithData(
+                          AppString().activeUsers,
+                          NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers ?? 0),
+                          IconsAsset.usersTeam,
+                          homeController.isScoreCardLoading.value),
+                      _buildIconWithLiveExecutionData(
+                          '',
+                          NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions ?? 0),
+                          IconsAsset.totalExecution,
+                          homeController.isScoreCardLoading.value),
+                      _buildIconWithData(
+                          AppString().activeTeams,
+                          NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams ?? 0),
+                          IconsAsset.activeTeam,
+                          homeController.isScoreCardLoading.value),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ));
+    );
   }
 
-  Padding _buildIconWithData(
-      String title, String data, String icon, bool loading) {
+  Padding _buildIconWithData(String title, String data, String icon, bool loading) {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(
@@ -213,22 +202,19 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
     );
   }
 
-  Widget _buildIconWithLiveExecutionData(
-      String title, String data, String icon, bool loading) {
+  Widget _buildIconWithLiveExecutionData(String title, String data, String icon, bool loading) {
     return Container(
         // height: widget.animatedContainer
         //     ? MediaQuery.of(context).size.height * 0.06
         //     : MediaQuery.of(context).size.height * 0.09,
         // width: 140,
         decoration: BoxDecoration(
-          borderRadius: widget.animatedContainer
-              ? BorderRadius.circular(90)
-              : BorderRadius.circular(20),
+          borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
         ),
         child: CustomPaint(
           painter: BorderPainter(2),
           child: Padding(
-            padding: const EdgeInsets.only(top: 1,left: 8,right: 8),
+            padding: const EdgeInsets.only(top: 1, left: 8, right: 8),
             child: Column(
               children: [
                 Opacity(opacity: 0, child: IconWidget(image: icon)),
@@ -241,18 +227,17 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                   children: [
                     Image.asset(IconsAsset.dot),
                     AppText(
-                      text: ' ${AppString.live}  '.toUpperCase(),
+                      text: ' ${AppString().live}  ',
                       fontSize: 14.dp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.red,
                     ),
                     AppText(
-                      text: AppString.execution.toUpperCase(),
+                      text: AppString().executionCaps,
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.blackTextColor,
                     ),
-
                   ],
                 ),
                 SizedBox(

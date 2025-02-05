@@ -4,7 +4,6 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -62,7 +61,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                 Icons.photo_library,
                 color: AppColors.redGradient1,
               ),
-              title: const AppText(text: AppString.gallery),
+              title:  AppText(text: AppString().gallery),
               onTap: () {
                 Navigator.pop(context);
                 _avatarController.pickProfileImage(ImageSource.gallery, callApi: false);
@@ -73,7 +72,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                 Icons.camera_alt,
                 color: AppColors.redGradient1,
               ),
-              title: const AppText(text: AppString.camera),
+              title:  AppText(text: AppString().camera),
               onTap: () {
                 Navigator.pop(context);
                 _avatarController.pickProfileImage(ImageSource.camera, callApi: false);
@@ -82,7 +81,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
             const Divider(),
             ListTile(
               leading: const Icon(Icons.cancel),
-              title: const AppText(text: AppString.cancel),
+              title:  AppText(text: AppString().cancel),
               onTap: () => Navigator.pop(context),
             ),
           ],
@@ -108,7 +107,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                         children: [
                           SizedBox(height: 5.h),
                           AppText(
-                            text: AppString.selectYourFavoriteAvatar,
+                            text: AppString().selectYourFavoriteAvatar,
                             fontSize: 17.dp,
                             fontWeight: FontWeight.w400,
                             fontFamily: AppString.tcccFontFamilyName,
@@ -141,20 +140,20 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                             ),
                           ),
                           SizedBox(height: 2.h),
-                          // Align(
-                          //   alignment: Alignment.center,
-                          //   child: MyRippleEffectWidget(
-                          //     onTap: () {
-                          //       _showImageSourceOptions();
-                          //     },
-                          //     child: AppText(
-                          //       text: AppString.upload,
-                          //       fontSize: 14.dp,
-                          //       fontWeight: FontWeight.w600,
-                          //       color: AppColors.redGradient1,
-                          //     ),
-                          //   ),
-                          // ),
+                          Align(
+                            alignment: Alignment.center,
+                            child: MyRippleEffectWidget(
+                              onTap: () {
+                                _showImageSourceOptions();
+                              },
+                              child: AppText(
+                                text: AppString().chooseFromLibrary,
+                                fontSize: 14.dp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.redGradient1,
+                              ),
+                            ),
+                          ),
                           SizedBox(height: 14.h),
 
                           ///
@@ -224,7 +223,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                       : () async {
                                           if (_avatarController.selectedId.value == -1 &&
                                               _avatarController.imagePath.value.isEmpty) {
-                                            AppSnackBar.showSnackBar(message: 'Please select Avatar', title: 'Error');
+                                            AppSnackBar.showSnackBar(message: AppString().pleaseSelectAvatar, title:AppString().errorWord);
                                           } else {
                                             if (_avatarController.imagePath.value.isNotEmpty) {
                                               await _avatarController.setUserProfileController(
@@ -240,10 +239,10 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                           }
                                         },
                                   text: _avatarController.isUploadLoading.value
-                                      ? AppString.loading
+                                      ? AppString().loading
                                       : ((argument ?? '') == 'profile')
-                                          ? AppString.saveChanges
-                                          : AppString.saveAndContinue,
+                                          ? AppString().saveChanges
+                                          : AppString().saveAndContinue,
                                   height: 42.dp,
                                   color: _avatarController.imagePath.value.isEmpty &&
                                           _avatarController.selectedAvatarIndex.value == -1 &&

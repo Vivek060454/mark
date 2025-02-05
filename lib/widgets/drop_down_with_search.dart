@@ -4,6 +4,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 
 Widget searchDropDown({
@@ -70,7 +71,7 @@ Widget searchDropDown({
         searchFieldProps: TextFieldProps(
           cursorColor: AppColors.black,
           decoration: InputDecoration(
-            hintText: 'Search...',
+            hintText: AppString().search,
             hintStyle: TextStyle(
               color: AppColors.hintTextColor,
               fontSize: 13.dp,

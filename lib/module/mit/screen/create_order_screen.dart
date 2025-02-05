@@ -129,7 +129,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                       height: MediaQuery.of(context).size.height / 2.4,
                       child: Center(
                         child: AppText(
-                          text: AppString.noDataFound,
+                          text: AppString().noDataFound,
                           fontWeight: FontWeight.w400,
                           fontSize: 17.dp,
                           textAlign: TextAlign.center,

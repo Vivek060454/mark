@@ -14,7 +14,6 @@ import 'package:mark_app/module/authentication/widget/login_textfield.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
-import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
@@ -28,8 +27,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen>
-    with TickerProviderStateMixin {
+class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
   final AuthController authController = Get.find();
   final ProfileController profileController = Get.find();
 
@@ -72,11 +70,11 @@ class _LoginScreenState extends State<LoginScreen>
       // authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
       // authController.loginIdEmail.text = 'Vivekprajapati@gmail.com';
       // authController.loginIdEmail.text = 'yogeshsavarkar@gmail.com';
-      // authController.loginIdEmail.text = 'shri322@gmail.com';
+      authController.loginIdEmail.text = 'shri322@gmail.com';
       // authController.loginIdPhone.text = '9757292663';
-      authController.loginIdPhone.text = '7878784562';
-      // authController.isEmailValid.value = 2;
-      authController.isPhoneValid.value = 2;
+      // authController.loginIdPhone.text = '7878784562';
+      authController.isEmailValid.value = 2;
+      // authController.isPhoneValid.value = 2;
     }
     _tabController = TabController(length: 2, vsync: this);
     config = CrispConfig(
@@ -150,8 +148,7 @@ class _LoginScreenState extends State<LoginScreen>
           children: [
             MediaQuery.of(context).viewInsets.bottom > 0
                 ? const SizedBox()
-                : Positioned(
-                top: -60, child: SvgPicture.asset(LineAsset.login)),
+                : Positioned(top: -60, child: SvgPicture.asset(LineAsset.login)),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -173,7 +170,7 @@ class _LoginScreenState extends State<LoginScreen>
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: AppText(
-                    text: AppString.signInToYourAccount,
+                    text: AppString().signInToYourAccount,
                     fontSize: 16.dp,
                     fontWeight: FontWeight.w600,
                     fontFamily: AppString.tcccFontFamilyName,
@@ -203,19 +200,16 @@ class _LoginScreenState extends State<LoginScreen>
                       children: [
                         SizedBox(height: 2.h),
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           child: Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 8),
+                            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             decoration: BoxDecoration(
                               color: AppColors.lightGrey,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: TabBar(
                               controller: _tabController,
-                              indicatorPadding: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 6),
+                              indicatorPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                               onTap: (i) {
                                 authController.tabIndex.value = i;
                                 FocusScope.of(context).unfocus();
@@ -244,9 +238,9 @@ class _LoginScreenState extends State<LoginScreen>
                                 fontFamily: AppString.fontFamilyName,
                                 color: AppColors.grey,
                               ),
-                              tabs: const [
-                                Tab(text: 'Mobile Number'),
-                                Tab(text: 'Email'),
+                              tabs: [
+                                Tab(text: AppString().mobileNumberAllCaps),
+                                Tab(text: AppString().email),
                               ],
                             ),
                           ),
@@ -256,13 +250,13 @@ class _LoginScreenState extends State<LoginScreen>
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: authController.tabIndex.value == 0
                               ? AppText(
-                                  text: AppString.enterYourMobileNumber,
+                                  text: AppString().enterYourMobileNumber,
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
                                 )
                               : AppText(
-                                  text: AppString.enterYourEmail,
+                                  text: AppString().enterYourEmail,
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
@@ -275,9 +269,9 @@ class _LoginScreenState extends State<LoginScreen>
                               ? LoginTextField(
                                   keyboardType: TextInputType.phone,
                                   textInputAction: TextInputAction.done,
-                            onTapOutSide:(PointerDownEvent pony ){
-                              FocusManager.instance.primaryFocus?.unfocus();
-                            },
+                                  onTapOutSide: (PointerDownEvent pony) {
+                                    FocusManager.instance.primaryFocus?.unfocus();
+                                  },
                                   controller: authController.loginIdPhone,
                                   textInputFormatter: [
                                     FilteringTextInputFormatter.digitsOnly,
@@ -299,20 +293,14 @@ class _LoginScreenState extends State<LoginScreen>
                                       flagWidth: 20,
                                       onChanged: (data) {
                                         if (data.toString() != 'null') {
-                                          authController.ISOCode.value =
-                                              data.code ?? '';
-                                          authController.dialCode.value =
-                                              data.dialCode ?? '';
+                                          authController.ISOCode.value = data.code ?? '';
+                                          authController.dialCode.value = data.dialCode ?? '';
                                         }
-                                        if (authController.loginIdPhone.text
-                                                .trim()
-                                                .length >=
-                                            6) {
+                                        if (authController.loginIdPhone.text.trim().length >= 6) {
                                           _validatePhoneNumber();
                                         }
                                       },
-                                      initialSelection:
-                                          authController.ISOCode.value,
+                                      initialSelection: authController.ISOCode.value,
                                       textStyle: TextStyle(
                                         color: AppColors.blackTF,
                                         fontSize: 15.3.dp,
@@ -324,49 +312,30 @@ class _LoginScreenState extends State<LoginScreen>
                                       alignLeft: false,
                                       showDropDownButton: true,
                                       padding: EdgeInsets.zero,
-                                      margin: const EdgeInsets.only(
-                                          right: 10, left: 10),
+                                      margin: const EdgeInsets.only(right: 10, left: 10),
                                       searchDecoration: InputDecoration(
                                         enabled: true,
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                                vertical: 12.0, horizontal: 16),
+                                        contentPadding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16),
                                         fillColor: AppColors.loginTF,
                                         border: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(5)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
                                           borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textFieldBorderColor
-                                                  .withOpacity(0.6),
-                                              width: 1),
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
                                         ),
                                         focusedBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(5)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
                                           borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textFieldBorderColor
-                                                  .withOpacity(0.6),
-                                              width: 1),
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
                                         ),
                                         enabledBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(5)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
                                           borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textFieldBorderColor
-                                                  .withOpacity(0.6),
-                                              width: 1),
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
                                         ),
                                         disabledBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(5)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
                                           borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textFieldBorderColor
-                                                  .withOpacity(0.6),
-                                              width: 1),
+                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
                                         ),
                                       ),
                                     ),
@@ -374,10 +343,10 @@ class _LoginScreenState extends State<LoginScreen>
                                 )
                               : LoginTextField(
                                   keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.done,
-                            onTapOutSide:(PointerDownEvent pony ){
-                              FocusManager.instance.primaryFocus?.unfocus();
-                            },
+                                  textInputAction: TextInputAction.done,
+                                  onTapOutSide: (PointerDownEvent pony) {
+                                    FocusManager.instance.primaryFocus?.unfocus();
+                                  },
                                   controller: authController.loginIdEmail,
                                   onChanged: (val) {
                                     authController.isValidEmail(val);
@@ -389,14 +358,14 @@ class _LoginScreenState extends State<LoginScreen>
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: authController.isPhoneValid.value == 1
                                 ? AppText(
-                                    text: AppString.wrongMobileNumber,
+                                    text: AppString().wrongMobileNumber,
                                     fontSize: 10.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.error,
                                   )
                                 : authController.isPhoneValid.value == 2
                                     ? AppText(
-                                        text: AppString.validMobileNumber,
+                                        text: AppString().validMobileNumber,
                                         fontSize: 10.dp,
                                         fontWeight: FontWeight.w400,
                                         color: AppColors.greenDarkColor,
@@ -408,14 +377,14 @@ class _LoginScreenState extends State<LoginScreen>
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: authController.isEmailValid.value == 1
                                 ? AppText(
-                                    text: AppString.wrongEmail,
+                                    text: AppString().wrongEmail,
                                     fontSize: 10.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.error,
                                   )
                                 : authController.isEmailValid.value == 2
                                     ? AppText(
-                                        text: AppString.validEmail,
+                                        text: AppString().validEmail,
                                         fontSize: 10.dp,
                                         fontWeight: FontWeight.w400,
                                         color: AppColors.greenDarkColor,
@@ -429,8 +398,7 @@ class _LoginScreenState extends State<LoginScreen>
                             children: [
                               MyRippleEffectWidget(
                                 onTap: () {
-                                  authController.termsAgree.value =
-                                      !authController.termsAgree.value;
+                                  authController.termsAgree.value = !authController.termsAgree.value;
                                 },
                                 splashColor: AppColors.grey.withOpacity(0.2),
                                 child: Padding(
@@ -449,8 +417,7 @@ class _LoginScreenState extends State<LoginScreen>
                                       padding: const EdgeInsets.all(2.0),
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(2),
+                                          borderRadius: BorderRadius.circular(2),
                                           color: authController.termsAgree.value
                                               ? AppColors.redTermColor
                                               : AppColors.transparent,
@@ -462,7 +429,7 @@ class _LoginScreenState extends State<LoginScreen>
                               ),
                               const SizedBox(width: 2),
                               AppText(
-                                text: AppString.iAgreeToThe,
+                                text: AppString().iAgreeToThe,
                                 fontSize: 13.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
@@ -479,9 +446,7 @@ class _LoginScreenState extends State<LoginScreen>
                                         topRight: Radius.circular(30),
                                       ),
                                       child: Container(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.7,
+                                        height: MediaQuery.of(context).size.height * 0.7,
                                         decoration: BoxDecoration(
                                           color: AppColors.lightShadeGreyColor,
                                           borderRadius: const BorderRadius.only(
@@ -490,8 +455,7 @@ class _LoginScreenState extends State<LoginScreen>
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: AppColors.black
-                                                  .withOpacity(0.2),
+                                              color: AppColors.black.withOpacity(0.2),
                                               spreadRadius: 1,
                                               blurRadius: 8,
                                               offset: const Offset(0, -1),
@@ -506,7 +470,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   );
                                 },
                                 child: AppText(
-                                  text: AppString.endUserLicenseAgreement,
+                                  text: AppString().endUserLicenseAgreement,
                                   fontSize: 13.dp,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.blackTF,
@@ -521,8 +485,7 @@ class _LoginScreenState extends State<LoginScreen>
                             children: [
                               MyRippleEffectWidget(
                                 onTap: () {
-                                  authController.privacyAgree.value =
-                                      !authController.privacyAgree.value;
+                                  authController.privacyAgree.value = !authController.privacyAgree.value;
                                 },
                                 splashColor: AppColors.grey.withOpacity(0.2),
                                 child: Padding(
@@ -541,12 +504,10 @@ class _LoginScreenState extends State<LoginScreen>
                                       padding: const EdgeInsets.all(2.0),
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(2),
-                                          color:
-                                              authController.privacyAgree.value
-                                                  ? AppColors.redTermColor
-                                                  : AppColors.transparent,
+                                          borderRadius: BorderRadius.circular(2),
+                                          color: authController.privacyAgree.value
+                                              ? AppColors.redTermColor
+                                              : AppColors.transparent,
                                         ),
                                       ),
                                     ),
@@ -555,7 +516,7 @@ class _LoginScreenState extends State<LoginScreen>
                               ),
                               const SizedBox(width: 2),
                               AppText(
-                                text: AppString.iHaveReadAndUnderstoodThe,
+                                text: AppString().iHaveReadAndUnderstoodThe,
                                 fontSize: 13.dp,
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey,
@@ -572,9 +533,7 @@ class _LoginScreenState extends State<LoginScreen>
                                         topRight: Radius.circular(30),
                                       ),
                                       child: Container(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.7,
+                                        height: MediaQuery.of(context).size.height * 0.7,
                                         decoration: BoxDecoration(
                                           color: AppColors.lightShadeGreyColor,
                                           borderRadius: const BorderRadius.only(
@@ -583,8 +542,7 @@ class _LoginScreenState extends State<LoginScreen>
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: AppColors.black
-                                                  .withOpacity(0.2),
+                                              color: AppColors.black.withOpacity(0.2),
                                               spreadRadius: 1,
                                               blurRadius: 8,
                                               offset: const Offset(0, -1),
@@ -599,7 +557,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   );
                                 },
                                 child: AppText(
-                                  text: AppString.privacyPolicy,
+                                  text: AppString().privacyPolicy,
                                   fontSize: 13.dp,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.blackTF,
@@ -615,8 +573,7 @@ class _LoginScreenState extends State<LoginScreen>
                             children: [
                               MyRippleEffectWidget(
                                 onTap: () async {
-                                  await FlutterCrispChat.openCrispChat(
-                                      config: config);
+                                  await FlutterCrispChat.openCrispChat(config: config);
                                 },
                                 borderRadius: 100,
                                 child: Image.asset(
@@ -627,78 +584,48 @@ class _LoginScreenState extends State<LoginScreen>
                               Expanded(
                                 child: CustomButton(
                                   onTap: (authController.tabIndex.value == 1 &&
-                                              authController
-                                                      .isEmailValid.value !=
-                                                  2) ||
-                                          (authController.tabIndex.value == 0 &&
-                                              authController
-                                                      .isPhoneValid.value !=
-                                                  2)
+                                              authController.isEmailValid.value != 2) ||
+                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
                                       ? () {}
                                       : () async {
-                                          if (authController.termsAgree.value ==
-                                              false) {
+                                          if (authController.termsAgree.value == false) {
                                             AppSnackBar.showSnackBar(
-                                              title: 'Error',
-                                              message:
-                                                  'Please accept ${AppString.termsAndConditions}',
+                                              title:AppString().errorWord,
+                                              message: AppString().pleaseAcceptEndUserLicenseAgreement,
                                             );
-                                          } else if (authController
-                                                  .privacyAgree.value ==
-                                              false) {
+                                          } else if (authController.privacyAgree.value == false) {
                                             AppSnackBar.showSnackBar(
-                                              title: 'Error',
-                                              message:
-                                                  'Please accept ${AppString.privacyPolicy}',
+                                              title: AppString().errorWord,
+                                              message: AppString().pleaseAcceptPrivacyPolicy,
                                             );
                                           } else {
                                             authController.otpCon.clear();
-                                            authController.isOTPFilled.value =
-                                                false;
-                                            authController.hasError.value =
-                                                false;
+                                            authController.isOTPFilled.value = false;
+                                            authController.hasError.value = false;
                                             enterOTP();
-                                            if (authController.tabIndex.value ==
-                                                0) {
-                                              await authController
-                                                  .getOtpController(
-                                                loginId: authController
-                                                    .loginIdPhone.text
-                                                    .trim(),
+                                            if (authController.tabIndex.value == 0) {
+                                              await authController.getOtpController(
+                                                loginId: authController.loginIdPhone.text.trim(),
                                                 emailOrNot: false,
                                               );
                                             } else {
-                                              await authController
-                                                  .getOtpController(
-                                                loginId: authController
-                                                    .loginIdEmail.text
-                                                    .trim(),
+                                              await authController.getOtpController(
+                                                loginId: authController.loginIdEmail.text.trim(),
                                                 emailOrNot: true,
                                               );
                                             }
                                           }
                                         },
-                                  text: AppString.signIn,
+                                  text: AppString().signIn,
                                   height: 42.dp,
                                   color: (authController.tabIndex.value == 1 &&
-                                              authController
-                                                      .isEmailValid.value !=
-                                                  2) ||
-                                          (authController.tabIndex.value == 0 &&
-                                              authController
-                                                      .isPhoneValid.value !=
-                                                  2)
+                                              authController.isEmailValid.value != 2) ||
+                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
                                       ? AppColors.disableButton
                                       : AppColors.redGradient1,
-                                  textColor: (authController.tabIndex.value ==
-                                                  1 &&
-                                              authController
-                                                      .isEmailValid.value !=
-                                                  2) ||
-                                          (authController.tabIndex.value == 0 &&
-                                              authController
-                                                      .isPhoneValid.value !=
-                                                  2)
+                                  textColor: (authController.tabIndex.value == 1 &&
+                                              authController.isEmailValid.value != 2) ||
+                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
                                       ? AppColors.disableText
                                       : AppColors.white,
                                 ),
@@ -714,7 +641,6 @@ class _LoginScreenState extends State<LoginScreen>
                 ),
               ],
             ),
-
           ],
         ),
       ),

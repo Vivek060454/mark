@@ -420,7 +420,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 width: MediaQuery.sizeOf(context).width,
                                 child: Center(
                                   child: AppText(
-                                    text: AppString.noDataFound,
+                                    text: AppString().noDataFound,
                                     color: AppColors.white,
                                   ),
                                 ),

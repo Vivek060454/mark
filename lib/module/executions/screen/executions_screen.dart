@@ -428,7 +428,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         log('${executionsController.selectedHashtagIndexOu.value}');
                                       },
                                       child: !isDay
-                                          ? item.name == AppString.live
+                                          ? item.name == 'Live'//AppString.live
                                               ? Padding(
                                                   padding:
                                                       const EdgeInsets.only(
@@ -555,7 +555,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                         .isEmpty
                     ? Center(
                         child: AppText(
-                          text: AppString.noDataFound,
+                          text: AppString().noDataFound,
                           fontWeight: FontWeight.w400,
                           fontSize: 17.dp,
                           textAlign: TextAlign.center,

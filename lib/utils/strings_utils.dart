@@ -3,6 +3,7 @@ import 'package:mark_app/module/select_language_and_avatar/controller/select_lan
 
 class AppString {
   static SelectLanguageAndAvatarController _languageAndAvatarController = Get.find();
+
   static const appName = 'Mark';
   static const developedByKSPL = 'Developed By Kanishka Software Pvt Ltd';
   static const fontFamilyName = 'OpenSans';
@@ -13,7 +14,7 @@ class AppString {
   static const interFont = 'inter';
 
   ///const
-  static const noDataFound = 'No Data Found...';
+  var errorWord = 'Error';
 
   ///
 
@@ -39,74 +40,94 @@ class AppString {
   static const theMicrophoneIsNowTurnedOff = "The microphone is now turned off";
 
   ///
-  static const loading = 'Loading';
-  static const pleaseWait = 'Please wait';
-  static const verifyingYou = 'we are verifying you....';
-  static const continueText = 'Continue';
+  var loading = 'Loading';
+  var pleaseWait = 'Please wait';
+  var verifyingYou = 'we are verifying you....';
+  var continueText = 'Continue';
+  var saveChanges = 'Save changes';
 
   /// splash screen
-  static const welcomeTo = ' Welcome To ';
-  static const oneNetwork = 'ONE NETWORK, ONE WEEK,';
-  static const trueText = 'TRUE ';
-  static const global = 'GLOBAL';
-  static const impact = ' IMPACT.';
+  // var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcome ?? 'Welcome To';
+  var welcomeTo = 'Welcome To';
 
-  /// welcome splash
-  static const welcomeBack = ' Welcome Back! ';
-  static const awesome = ' Awesome! ';
-  static const youAreAllSetFor = 'You are all set for';
-  static const trueGlobalImpact = 'TRUE GLOBAL IMPACT';
-
-  static const readyToDiveIn = ' Ready to dive in and make\nthings happen?';
-
-  /// authentication
-  static const signInToYourAccount = 'Sign in to your Account';
-  static const enterYourEmail = 'Enter your email';
-  static const wrongEmail = 'Wrong email address';
-  static const validEmail = 'Email address verified ';
-  static const enterYourMobileNumber = 'Enter your mobile number';
-  static const wrongMobileNumber = 'Wrong mobile number';
-  static const validMobileNumber = 'Mobile number verified';
-  static const iAgreeToThe = 'I agree to the ';
-  static const termsAndConditions = 'Terms and Conditions';
-  static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
-  static const privacyPolicy = 'Privacy Policy.';
-  static const signIn = 'Sign In';
-  static const emailAddress = 'email address';
-  static const mobileNumber = 'mobile number';
-  static const enterVerificationCode = 'Enter verification code';
-  static const codeSentTO = 'The 6 digit code is send to your register';
-  static const verifyOTP = 'Verify OTP';
-  static const change = 'Change';
-  static const agreeAndProceed = 'Agree and Proceed';
-  static const endUserLicenseAgreement = 'End-User License Agreement.';
+  /// login screen
+  var signInToYourAccount = 'Sign in to your Account';
+  var mobileNumberAllCaps = 'Mobile Number';
+  var email = 'Email';
+  var enterYourEmail = 'Enter your email';
+  var wrongEmail = 'Wrong email address';
+  var validEmail = 'Email address verified ';
+  var enterYourMobileNumber = 'Enter your mobile number';
+  var wrongMobileNumber = 'Wrong mobile number';
+  var validMobileNumber = 'Mobile number verified';
+  var iAgreeToThe = 'I agree to the ';
+  var termsAndConditions = 'Terms and Conditions';
+  var iHaveReadAndUnderstoodThe = 'I have read and understood the ';
+  var privacyPolicy = 'Privacy Policy.';
+  var pleaseAcceptEndUserLicenseAgreement = 'Please accept End-User License Agreement.';
+  var pleaseAcceptPrivacyPolicy = 'Please accept Privacy Policy';
+  var signIn = 'Sign In';
+  var emailAddress = 'email address';
+  var mobileNumber = 'mobile number';
+  var enterVerificationCode = 'Enter verification code';
+  var codeSentTO = 'The 6 digit code is send to your register';
+  var verifyOTP = 'Verify OTP';
+  var change = 'Change';
+  var agreeAndProceed = 'Agree and Proceed';
+  var endUserLicenseAgreement = 'End-User License Agreement.';
 
   ///  progress step
-  static const twoClicksAway =
-      "Hey, you're just 2\nclick away from\njoining us.";
-  static const loginCompletedSuccessfully = 'Login completed successfully';
-  static const step = 'Step';
-  static const languageSelection = 'Language selection';
-  static const avatarSelection = 'Avatar selection';
-  static const selectLanguage = 'Select language';
-  static const selectAvatar = 'Select avatar';
-  static const skipForNow = 'Skip for now';
+  var heyYouAreJustTwoClickAwayFromJoinUs = "Hey, you're just 2\nclick away from\njoining us.";
+  var loginCompletedSuccessfully = 'Login completed successfully';
+  var step = 'Step';
+  var languageSelection = 'Language selection';
+  var avatarSelection = 'Avatar selection';
+  var selectLanguage = 'Select language';
+  var selectAvatar = 'Select avatar';
+  var skipForNow = 'Skip for now';
 
   /// select language and avatar
-  static const next = 'Next';
-  static const selectYourFavoriteAvatar = 'Select your favorite profile icons';
-  static const randomize = 'Randomize';
-  static const upload = 'Upload';
-  static const saveAndContinue = 'Save and continue';
+  var next = 'Next';
+  var search = 'Search...';
+  var pleaseSelectLanguage = 'Please select Language';
+  var selectYourFavoriteAvatar = 'Select your favorite profile icons';
+  var chooseFromLibrary = 'Choose from library';
+  var saveAndContinue = 'Save and continue';
+  var pleaseSelectAvatar = 'Please select Avatar';
+  var gallery = 'Gallery';
+  var camera = 'Camera';
+  var cancel = 'Cancel';
+
+  /// welcome splash
+  var awesome = ' Awesome! ';
+  var youAreAllSetFor = 'You are all set for';
+  var trueGlobalImpact = 'TRUE GLOBAL IMPACT';
+
+  /// home
+  var live = 'LIVE';
+  static const takeActionNow = 'Take action now';
+  var executionCaps = 'EXECUTION';
+  var execution = 'Execution';
+  static const bePartOfTheJourney = 'Be part of the journey';
+  static const joinNow = 'Join now';
+  static const getLatestUpdates = 'Get Latest Updates';
+  var activeUsers = 'Active Users';
+  var activeTeams = 'Active Teams';
+  static const delete = 'Delete';
+  static const report = 'Report';
+  static const likes = 'Likes';
+  var youDonHaveAnAccess = "You don't have an access";
+  var whatNew = "What’s new ?";
+  var whatInYourMind = "what’s in your mind";
+  var noDataFound = 'No Data Found...';
+
+  static const addComment = "Add Comment";
+  static const likedAlready = "Liked already";
 
   /// profile
-  static const gallery = 'Gallery';
-  static const camera = 'Camera';
-  static const cancel = 'Cancel';
   static const edit = 'Edit';
   static const tnc = 'TNC';
   static const privacyPolicyCaps = 'Privacy policy';
-  // var  privacyPolicyCaps = _languageAndAvatarController.changeLanguageModel.value.translations?.passwordMismatch ?? 'Privacy policy';
   static const disclaimer = 'Disclaimer';
   static const support = 'Support';
   static const logout = 'Logout';
@@ -125,7 +146,6 @@ class AppString {
   static const enterName = 'Enter name';
   static const mobileNumberCaps = 'Mobile number';
   static const enterEmail = 'Enter email';
-  static const saveChanges = 'Save changes';
 
   ///
   static const takeAPhoto = 'Take a photo';
@@ -145,18 +165,9 @@ class AppString {
   static const searchByOUCountryAndHashtag = 'Search by OU,Country,and Hashtag';
   static const oUs = 'OUs';
   static const popularHastags = 'Popular hastags';
-  static const live = 'Live';
-
-  ///home
-  static const takeActionNow = 'Take action now';
-  static const execution = 'Execution';
-  static const bePartOfTheJourney = 'Be part of the journey';
-  static const joinNow = 'Join now';
-  static const getLatestUpdates = 'Get Latest Updates';
 
   static const connectNow = 'Connect Now';
-  static const marketActivationRecruitmentWeek =
-      'Market Activation Recruitment Week';
+  static const marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
   static const comments = 'Comments';
   static const showMore = 'Show more';
   static const showLess = 'Show less';
@@ -169,21 +180,9 @@ class AppString {
   static const yourPostIsBeenSharing = 'Your post is been sharing....';
   static const addMedia = 'Add media';
   static const noMediaSelected = 'No media selected';
-  static const pleaseSelectMediaBeforeSharing =
-      'Please select media before sharing.';
+  static const pleaseSelectMediaBeforeSharing = 'Please select media before sharing.';
 
-  static const activeUsers = 'Active Users';
-  static const activeTeams = 'Active Teams';
   static const moreOptions = 'More options';
-
-  static const delete = 'Delete';
-  static const report = 'Report';
-  static const likes = 'Likes';
-  static const youDonHaveAnAccess = "You don't have an access";
-  static const whatNew = "What’s new ?";
-  static const whatInYourMind = "what’s in your mind";
-  static const addComment = "Add Comment";
-  static const likedAlready = "Liked already";
 
   static const like = "Like";
   static const select = "Select";
@@ -204,12 +203,10 @@ class AppString {
   static const task = "Task";
   static const adventure = 'Adventure, ';
   static const beginsNow = 'begins now.';
-  static const spottedGreatExecution =
-      "Spotted a great execution? Share it with everyone!";
+  static const spottedGreatExecution = "Spotted a great execution? Share it with everyone!";
   static const uploadAPic = 'Upload a Pic';
   static const onTheGo = 'On The Go';
-  static const askYourRouteLeader =
-      'Ask your Route Leader to share QR code available in “My MARK” section.';
+  static const askYourRouteLeader = 'Ask your Route Leader to share QR code available in “My MARK” section.';
   static const joinTeam = 'Join a Team';
   static const toParticipate = 'To Participate';
   static const cameraPermissionDenied = "Camera Permission Denied";
@@ -218,12 +215,12 @@ class AppString {
   static const openSettings = "Open Settings";
   static const perfect = 'Perfect';
   static const meetYourTeamMates = "Meet your teammates.";
-  static const successfullyJoined =  "You've successfully joined the ";
-  static const mark =  'MARK';
-  static const team =   ' Team.';
-  static const teamS =   'Team :';
-  static const clickToEnlarge =   'Click to Enlarge';
-  static const addNew =   'Add new';
+  static const successfullyJoined = "You've successfully joined the ";
+  static const mark = 'MARK';
+  static const team = ' Team.';
+  static const teamS = 'Team :';
+  static const clickToEnlarge = 'Click to Enlarge';
+  static const addNew = 'Add new';
   static const outlets = 'OUTLETS';
   static const covered = 'Covered';
   static const tasks = 'TASKS';
