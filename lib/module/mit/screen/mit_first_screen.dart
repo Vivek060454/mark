@@ -30,6 +30,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
   final MitController mitController = Get.find();
   final HomeController homeController = Get.find();
   final BottomNavController bottomNavController = Get.find();
+  late Animation<double> _scaleAnimation;
 
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -45,6 +46,12 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     _animation = CurvedAnimation(
       parent: _controller,
       curve: Curves.fastOutSlowIn,
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.bounceInOut,
+      ),
     );
   }
 
@@ -120,8 +127,8 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                                             _animation.value *
                                                 -100.0, // Z-index animation
                                           ),
-                                        child: _buildUploadCard(
-                                            cardHeight, cardWidth),
+                                        child: _buildUploadCard(cardHeight,
+                                            cardWidth, isUploadOnTop),
                                       ),
                                     ),
                                     // Second Card (Join Team)
@@ -136,8 +143,8 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                                             (1 - _animation.value) *
                                                 -100.0, // Z-index animation
                                           ),
-                                        child: _buildJoinTeamCard(
-                                            cardHeight, cardWidth),
+                                        child: _buildJoinTeamCard(cardHeight,
+                                            cardWidth, isUploadOnTop),
                                       ),
                                     ),
                                   ]
@@ -153,8 +160,8 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                                             (1 - _animation.value) *
                                                 -100.0, // Z-index animation
                                           ),
-                                        child: _buildJoinTeamCard(
-                                            cardHeight, cardWidth),
+                                        child: _buildJoinTeamCard(cardHeight,
+                                            cardWidth, isUploadOnTop),
                                       ),
                                     ),
                                     Positioned(
@@ -168,8 +175,8 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                                             _animation.value *
                                                 -100.0, // Z-index animation
                                           ),
-                                        child: _buildUploadCard(
-                                            cardHeight, cardWidth),
+                                        child: _buildUploadCard(cardHeight,
+                                            cardWidth, isUploadOnTop),
                                       ),
                                     ),
                                   ],
@@ -222,7 +229,8 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     );
   }
 
-  Widget _buildUploadCard(double cardHeight, double cardWidth) {
+  Widget _buildUploadCard(
+      double cardHeight, double cardWidth, bool isUploadOnTop) {
     return GestureDetector(
       onTap: () async {
         Get.to(() => const FaceDetectCameraScreen(uploadOnTheGo: true));
@@ -282,23 +290,29 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                 ),
               ),
             ),
-            SizedBox(width: 2.w),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AppText(
-                  text: AppString().uploadAPic,
-                  fontSize: 15.dp,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: AppString.tcccFontFamilyName,
-                ),
-                AppText(
-                  text: AppString().onTheGo,
-                  fontSize: 12.dp,
-                  fontWeight: FontWeight.w400,
-                ),
-                SvgPicture.asset(IconsAsset.arrowDown),
-              ],
+            Padding(
+              padding: const EdgeInsets.only(left: 18.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AppText(
+                    text: AppString().uploadAPic,
+                    fontSize: 14.dp,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                  AppText(
+                    text: AppString().onTheGo,
+                    fontSize: 11.dp,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  SizedBox(height: 4),
+                  Transform.scale(
+
+                      scale: isUploadOnTop ? _scaleAnimation.value : 0.7,
+                      child: SvgPicture.asset(IconsAsset.arrowDown)),
+                ],
+              ),
             ),
           ],
         ),
@@ -306,36 +320,42 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     );
   }
 
-  Widget _buildJoinTeamCard(double cardHeight, double cardWidth) {
+  Widget _buildJoinTeamCard(
+      double cardHeight, double cardWidth, bool isUploadOnTop) {
     return GestureDetector(
       onTap: () async {
-        if (await _requestCameraPermission(context)) {
+        // if (await _requestCameraPermission(context)) {
           Get.to(const QRScannerScreen());
-        }
+        // }
       },
       child: SizedBox(
         height: cardHeight,
         width: cardWidth,
         child: Row(
           children: [
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SvgPicture.asset(IconsAsset.arrowUp),
-                AppText(
-                  text: AppString().joinTeam,
-                  fontSize: 15.dp,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: AppString.tcccFontFamilyName,
-                ),
-                AppText(
-                  text: AppString().toParticipate,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 12.dp,
-                ),
-              ],
+            Padding(
+              padding: const EdgeInsets.only(right: 18.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Transform.scale(
+                      scale: isUploadOnTop ? 0.7 : _scaleAnimation.value,
+                      child: SvgPicture.asset(IconsAsset.arrowUp)),
+                  SizedBox(height: 4),
+                  AppText(
+                    text: AppString().joinTeam,
+                    fontSize: 14.dp,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                  AppText(
+                    text: AppString().toParticipate,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 11.dp,
+                  ),
+                ],
+              ),
             ),
-            SizedBox(width: 2.w),
             Expanded(
               child: Card(
                 clipBehavior: Clip.hardEdge,

@@ -203,7 +203,7 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
               ),
               MyRippleEffectWidget(
                 onTap: () {
-                  selectedTab.value = 4;
+                  selectedTab.value = 1;
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
@@ -250,8 +250,8 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
                     ),
                     Image.asset(
                       IconsAsset.activation1,
-                      height: 26.dp,
-                      width: 26.dp,
+                      height: 30.dp,
+                      width: 30.dp,
                     )
                     // IconWidget(image: IconsAsset.activation),
                   ],

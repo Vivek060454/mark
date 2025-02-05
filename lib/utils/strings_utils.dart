@@ -54,22 +54,26 @@ class AppString {
   var termsAndConditions = 'Terms and Conditions';
   var iHaveReadAndUnderstoodThe = 'I have read and understood the ';
   var privacyPolicy = 'Privacy Policy.';
+  var privacyPolicySemiColun = 'Privacy Policy:';
   var pleaseAcceptEndUserLicenseAgreement = 'Please accept End-User License Agreement.';
   var pleaseAcceptPrivacyPolicy = 'Please accept Privacy Policy';
   var signIn = 'Sign In';
   var emailAddress = 'email address';
   var mobileNumber = 'mobile number';
   var enterVerificationCode = 'Enter verification code';
-  var codeSentTO = 'The 6 digit code is send to your register';
+  var codeSentTO = 'The 6-digit code is send to your registered';
   var verifyOTP = 'Verify OTP';
   var change = 'Change';
   var agreeAndProceed = 'Agree and Proceed';
   var endUserLicenseAgreement = 'End-User License Agreement.';
+  var endUserLicenseAgreementSemiColun = 'End-User License Agreement:';
 
   ///  progress step
   var heyYouAreJustTwoClickAwayFromJoinUs = "Hey, you're just 2\nclick away from\njoining us.";
   var loginCompletedSuccessfully = 'Login completed successfully';
   var step = 'Step';
+  var whichLanguageWouldYouLikeToUse = 'Which language would you like to use?';
+  var youCanUpdateThisLaterInProfileSettings = 'You can update this later in Profile Settings';
   var languageSelection = 'Language selection';
   var avatarSelection = 'Avatar selection';
   var selectLanguage = 'Select language';
@@ -108,7 +112,7 @@ class AppString {
   var likes = 'Likes';
   var youDonHaveAnAccess = "You don't have an access";
   var whatNew = "What’s new ?";
-  var whatInYourMind = "what’s in your mind";
+  var whatOnYourMind = "what’s on your mind";
   var noDataFound = 'No Data Found...';
   var addComment = "Add Comment";
   var likedAlready = "Liked already";

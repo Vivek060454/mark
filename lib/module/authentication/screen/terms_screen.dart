@@ -53,7 +53,7 @@ class _TermsScreenState extends State<TermsScreen> {
                           ),
                           const SizedBox(width: 10),
                           AppText(
-                            text: widget.data == 'terms' ? AppString().pleaseAcceptEndUserLicenseAgreement : AppString().privacyPolicy,
+                            text: widget.data == 'terms' ? AppString().endUserLicenseAgreementSemiColun : AppString().privacyPolicySemiColun,
                             color: AppColors.redGradient1,
                           ),
                           const Spacer(),

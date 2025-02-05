@@ -1,3 +1,4 @@
+import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -19,6 +20,20 @@ class ProgressStepScreen extends StatefulWidget {
 }
 
 class _ProgressStepScreenState extends State<ProgressStepScreen> {
+  final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
+  late CrispConfig config;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    config = CrispConfig(
+      websiteID: websiteID,
+      user: User(
+        // email: AppSharedPreference.getEmail,
+        // nickName: AppSharedPreference.getUserName,
+      ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -165,50 +180,63 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                     ],
                   ),
                   const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
-                    child: CustomButtonWithNextIcon(
-                      onTap: () {
-                        if (AppSharedPreference.getLanguagePassed == true) {
-                          Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
-                        } else {
-                          Get.toNamed(Routes.selectLanguageScreen);
-                        }
-                      },
-                      text: AppSharedPreference.getLanguagePassed == true
-                          ? AppString().selectAvatar
-                          : AppString().selectLanguage,
-                      height: 42.dp,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
                   Row(
                     children: [
-                      const Spacer(),
                       MyRippleEffectWidget(
-                        onTap: () {
-                          AppSharedPreference.setAllTabPassed(true);
-                          AppSharedPreference.setLanguagePassed(true);
-                          AppSharedPreference.setAvatarPassed(true);
-                          Get.offAllNamed(Routes.welcomeSplashScreen);
+                        onTap: () async {
+                          await FlutterCrispChat.openCrispChat(config: config);
                         },
-                        borderRadius: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Center(
-                            child: AppText(
-                              text: AppString().skipForNow,
-                              fontSize: 14.dp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.redGradient1,
-                            ),
-                          ),
+                        borderRadius: 100,
+                        child: Image.asset(
+                          IconsAsset.chatIcon,
+                          scale: 5,
                         ),
                       ),
-                      const Spacer(),
+                      Expanded(
+                        child: CustomButtonWithNextIcon(
+                          onTap: () {
+                            if (AppSharedPreference.getLanguagePassed == true) {
+                              Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
+                            } else {
+                              Get.toNamed(Routes.selectLanguageScreen);
+                            }
+                          },
+                          text: AppSharedPreference.getLanguagePassed == true
+                              ? AppString().selectAvatar
+                              : AppString().selectLanguage,
+                          height: 42.dp,
+                        ),
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 16),
+                  // Row(
+                  //   children: [
+                  //     const Spacer(),
+                  //     MyRippleEffectWidget(
+                  //       onTap: () {
+                  //         AppSharedPreference.setAllTabPassed(true);
+                  //         AppSharedPreference.setLanguagePassed(true);
+                  //         AppSharedPreference.setAvatarPassed(true);
+                  //         Get.offAllNamed(Routes.welcomeSplashScreen);
+                  //       },
+                  //       borderRadius: 0,
+                  //       child: Padding(
+                  //         padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  //         child: Center(
+                  //           child: AppText(
+                  //             text: AppString().skipForNow,
+                  //             fontSize: 14.dp,
+                  //             fontWeight: FontWeight.w600,
+                  //             color: AppColors.redGradient1,
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     const Spacer(),
+                  //   ],
+                  // ),
+                  // const SizedBox(height: 10),
                 ],
               ),
             ),

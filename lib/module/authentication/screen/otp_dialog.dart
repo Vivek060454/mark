@@ -183,20 +183,20 @@ Future<void> enterOTP() async {
                                     AppText(
                                       text: '${AppString().change} ',
                                       fontSize: 13.dp,
-                                      fontWeight: FontWeight.w400,
+                                      fontWeight: FontWeight.w600,
                                       color: AppColors.redGradient1,
                                     ),
                                     authController.tabIndex.value == 0
                                         ? AppText(
                                             text: AppString().mobileNumber,
                                             fontSize: 14.dp,
-                                            fontWeight: FontWeight.w400,
+                                            fontWeight: FontWeight.w600,
                                             color: AppColors.redGradient1,
                                           )
                                         : AppText(
                                             text: AppString().emailAddress,
                                             fontSize: 14.dp,
-                                            fontWeight: FontWeight.w400,
+                                            fontWeight: FontWeight.w600,
                                             color: AppColors.redGradient1,
                                           ),
                                     AppText(

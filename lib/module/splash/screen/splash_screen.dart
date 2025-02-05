@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,6 +9,7 @@ import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/line_animation/line_animation.dart';
+import 'package:upgrader/upgrader.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -77,70 +79,77 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
-              children: [
-              const Spacer(),
-                AppText(
-                  text: AppString().welcomeTo,
-                  fontSize: 18.dp,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: AppString.tcccFontFamilyName,
-                ),
-                const SizedBox(height: 4),
-                Center(child: markLogo),
-                const SizedBox(height: 40),
+      body: UpgradeAlert(
+        upgrader: Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+        dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
+        barrierDismissible: false,
+        showIgnore: false,
+        showLater: false,
+        child: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                children: [
                 const Spacer(),
-                // Row(
-                //   mainAxisAlignment: MainAxisAlignment.center,
-                //   children: [
-                //     AppText(
-                //       text: AppString.trueText,
-                //       fontSize: 16.dp,
-                //       fontWeight: FontWeight.w600,
-                //       fontFamily: AppString.tcccFontFamilyName,
-                //     ),
-                //     GradientText(
-                //       AppString.global,
-                //       gradient: LinearGradient(
-                //         colors: AppColors.textGlobalGradient,
-                //         begin: Alignment.centerLeft,
-                //         end: Alignment.centerRight,
-                //       ),
-                //       gradientWidthFactor: 0.8,
-                //       style: TextStyle(
-                //         fontSize: 16.dp,
-                //         fontWeight: FontWeight.w600,
-                //         fontFamily: AppString.tcccFontFamilyName,
-                //       ),
-                //     ),
-                //     AppText(
-                //       text: AppString.impact,
-                //       fontSize: 16.dp,
-                //       fontWeight: FontWeight.w600,
-                //       fontFamily: AppString.tcccFontFamilyName,
-                //     ),
-                //   ],
-                // ),
-                /// animation
-                // Expanded(
-                //   child: LineAnimation(
-                //     points: points,
-                //     animation: _animation,
-                //     color1: AppColors.redGradient1,
-                //     color2: AppColors.orangeGradient2,
-                //     color3: AppColors.lightBlueGradient4,
-                //   ),
-                // ),
-              ],
-            ),
-            Positioned(
-              top: MediaQuery.of(context).size.height * 0.05,
-              child: SvgPicture.asset(LineAsset.splash),
-            ),
-          ],
+                  AppText(
+                    text: AppString().welcomeTo,
+                    fontSize: 18.dp,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                  const SizedBox(height: 4),
+                  Center(child: markLogo),
+                  const SizedBox(height: 40),
+                  const Spacer(),
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.center,
+                  //   children: [
+                  //     AppText(
+                  //       text: AppString.trueText,
+                  //       fontSize: 16.dp,
+                  //       fontWeight: FontWeight.w600,
+                  //       fontFamily: AppString.tcccFontFamilyName,
+                  //     ),
+                  //     GradientText(
+                  //       AppString.global,
+                  //       gradient: LinearGradient(
+                  //         colors: AppColors.textGlobalGradient,
+                  //         begin: Alignment.centerLeft,
+                  //         end: Alignment.centerRight,
+                  //       ),
+                  //       gradientWidthFactor: 0.8,
+                  //       style: TextStyle(
+                  //         fontSize: 16.dp,
+                  //         fontWeight: FontWeight.w600,
+                  //         fontFamily: AppString.tcccFontFamilyName,
+                  //       ),
+                  //     ),
+                  //     AppText(
+                  //       text: AppString.impact,
+                  //       fontSize: 16.dp,
+                  //       fontWeight: FontWeight.w600,
+                  //       fontFamily: AppString.tcccFontFamilyName,
+                  //     ),
+                  //   ],
+                  // ),
+                  /// animation
+                  // Expanded(
+                  //   child: LineAnimation(
+                  //     points: points,
+                  //     animation: _animation,
+                  //     color1: AppColors.redGradient1,
+                  //     color2: AppColors.orangeGradient2,
+                  //     color3: AppColors.lightBlueGradient4,
+                  //   ),
+                  // ),
+                ],
+              ),
+              Positioned(
+                top: MediaQuery.of(context).size.height * 0.05,
+                child: SvgPicture.asset(LineAsset.splash),
+              ),
+            ],
+          ),
         ),
       ),
     );

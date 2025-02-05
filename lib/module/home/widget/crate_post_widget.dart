@@ -263,111 +263,135 @@ class _DialogPostState extends State<DialogPost> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(()=>
-
-    homeController.isLoadingPost.value
-        ?Center(child: SizedBox(
-      height: 300.dp,
-
-      child:Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircularProgressIndicator(color: AppColors.primaryColor1,),
-          SizedBox(
-            height: 8.dp,
-          ),
-          AppText(text: 'please wait\nYour post is been sharing....',textAlign: TextAlign.center,fontWeight: FontWeight.w600,fontSize: 16.dp,color: AppColors.black1TextColor,)
-        ],
-      ),
-    )):
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            AppText(text: 'New post',fontWeight: FontWeight.w400,fontSize: 18.dp,),
-
-            MyRippleEffectWidget(
-                onTap: (){
-                  Get.back();
-                },
-                child: IconWidget(image: IconsAsset.cancel))
-          ],
-        ),
-
-        SizedBox(height: 16.dp),
-
-        TextField(
-          controller: homeController.caption,
-          maxLines:5,
-
-          decoration: InputDecoration(
-            hintText: 'Write what’s on your mind',
-            hintStyle: TextStyle(
-                fontSize: 14.dp,
-                fontWeight: FontWeight.w600,
-                fontFamily: AppString.fontFamilyName),
-            fillColor: AppColors.lightShadeGreyColor,
-            filled: true,
-            // prefixIcon: const IconWidget(
-            //   image: IconsAsset.write,
-            //   padding: EdgeInsets.all(13),
-            // ),
-            contentPadding: const EdgeInsets.all(8),
-            border: InputBorder.none,
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
+    return Obx(() => homeController.isLoadingPost.value
+        ? Center(
+            child: SizedBox(
+            height: 300.dp,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const CircularProgressIndicator(
+                  color: AppColors.primaryColor1,
+                ),
+                SizedBox(
+                  height: 8.dp,
+                ),
+                AppText(
+                  text: '${AppString().pleaseWait}\n${AppString.yourPostIsBeenSharing}',
+                  textAlign: TextAlign.center,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16.dp,
+                  color: AppColors.black1TextColor,
+                )
+              ],
             ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-          ),
-        ),
-        SizedBox(height: 16.dp),
-        MyRippleEffectWidget(
-          onTap: (){
-            homeController.pickMedia();
-          },
-          child: Row(
+          ))
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconWidget(image: IconsAsset.media),
-              SizedBox(
-                width: 5.dp,
-              ),
-              AppText(text: 'Add media',fontSize: 12.dp,fontWeight: FontWeight.w600,)
-            ],
-          ),
-        ),
-        SizedBox(height: 16.dp),
-        // if (homeController.mediaFiles.isNotEmpty)
-          SizedBox(
-            height: 60.dp,
-            child: Obx(() => ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: homeController.mediaFiles.length + 1, // +1 for the camera icon
-              itemBuilder: (context, listViewIndex) {
-                // Check if it's the last index (camera icon)
-                if (listViewIndex == homeController.mediaFiles.length) {
-                  return GestureDetector(
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  AppText(
+                    text: AppString.newPost,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18.dp,
+                  ),
+                  MyRippleEffectWidget(
                       onTap: () {
-                        homeController
-                            .chooseMediaSource(context);
+                        Get.back();
                       },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 9),
-                        child: IconWidget(
-                          backgroundColor: AppColors.white,
-                          image: IconsAsset.camera1,
-                          padding: EdgeInsets.symmetric(horizontal: 14,vertical: 8),
-                          borderRadius: 6,
-                          borderColor: Border.all(color: AppColors.outlineColor),
-                        ),
-                      )
-                  );
-                }
+                      child: const IconWidget(image: IconsAsset.cancel))
+                ],
+              ),
+              SizedBox(height: 16.dp),
+              Stack(
+                children: [
+                  TextField(
+                    controller: homeController.caption,
+                    maxLines: 5,
+                    maxLength: 100,
+                    // onChanged: (val){
+                    //   val = homeController.caption.text;
+                    // },
+                    decoration: InputDecoration(
+                      hintText: AppString.writeWhatOnYourMind,
+                      hintStyle: TextStyle(
+                        fontSize: 14.dp,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: AppString.fontFamilyName,
+                      ),
+                      fillColor: AppColors.lightShadeGreyColor,
+                      filled: true,
+                      contentPadding: const EdgeInsets.all(8).copyWith(bottom: 24), // Adjust padding for space
+                      border: InputBorder.none,
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      counterText: "", // Hide default counter
+                    ),
+                  ),
+                  /// un comment to show length
+                  // Positioned(
+                  //   bottom: 4,
+                  //   right: 8,
+                  //   child:  Text(
+                  //     "${homeController.caption.text.length}/100",
+                  //     style: TextStyle(fontSize: 12, color: Colors.grey),
+                  //   ),
+                  // ),
+                ],
+              ),
+              SizedBox(height: 16.dp),
+              MyRippleEffectWidget(
+                onTap: () {
+                  homeController.pickMedia();
+                },
+                child: Row(
+                  children: [
+                    const IconWidget(image: IconsAsset.media),
+                    SizedBox(
+                      width: 5.dp,
+                    ),
+                    AppText(
+                      text: AppString.addMedia,
+                      fontSize: 12.dp,
+                      fontWeight: FontWeight.w600,
+                    )
+                  ],
+                ),
+              ),
+              SizedBox(height: 16.dp),
+              // if (homeController.mediaFiles.isNotEmpty)
+                SizedBox(
+                  height: 70.dp,
+                  width: 200.dp,
+                  child: Obx(() => ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: homeController.mediaFiles.length + 1, // +1 for the camera icon
+                        itemBuilder: (context, listViewIndex) {
+                          // Check if it's the last index (camera icon)
+                          if (listViewIndex == homeController.mediaFiles.length) {
+                            return GestureDetector(
+                                onTap: () {
+                                  homeController.chooseMediaSource(context);
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 9),
+                                  child: IconWidget(
+                                    backgroundColor: AppColors.white,
+                                    image: IconsAsset.camera1,
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                    borderRadius: 6,
+                                    borderColor: Border.all(color: AppColors.outlineColor),
+                                  ),
+                                ));
+                          }
 
                           // For media files
                           final mediaFile = homeController.mediaFiles[listViewIndex];
@@ -418,102 +442,102 @@ class _DialogPostState extends State<DialogPost> {
                                   onTap: () {
                                     final selectedFile = File(homeController.mediaFiles[listViewIndex].path);
 
-                          homeController.removeMedia(selectedFile);
-                          // Remove file
+                                    homeController.removeMedia(selectedFile);
+                                    // Remove file
+                                  },
+                                  child: const Icon(
+                                    Icons.close,
+                                    color: Colors.red,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
                         },
-                        child: const Icon(
-                          Icons.close,
-                          color: Colors.red,
-                        ),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            )),
-          ),
-        // else
-        //   Container(),
-        SizedBox(height: 16.dp),
-
-        Center(
-          child: Container(
-            width: 110,
-            alignment: Alignment.center,
-            child: MyRippleEffectWidget(
-              onTap: homeController.isCompressing.value
-                  ? null
-                  : () async {
-                if (homeController.mediaFiles.isNotEmpty) {
-                  await homeController.compressAndProceed();
-                } else {
-                  AppSnackBar.showSnackBar(
-                    title: "No media selected",
-                    message: "Please select media before sharing.",
-                    backgroundColor: AppColors.red,
-                  );
-                }
-              },
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center, // Center elements vertically
-                crossAxisAlignment: CrossAxisAlignment.center, // Center elements horizontally
-                children: [
-                  if (homeController.isCompressing.value)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      )),
+                ),
+              // else
+              //   Container(),
+              SizedBox(height: 16.dp),
+              Center(
+                child: Container(
+                  width: 300,
+                  alignment: Alignment.center,
+                  child: MyRippleEffectWidget(
+                    onTap: homeController.isCompressing.value
+                        ? null
+                        : () async {
+                            if (homeController.mediaFiles.isNotEmpty) {
+                              await homeController.compressAndProceed();
+                            } else {
+                              AppSnackBar.showSnackBar(
+                                title: AppString.noMediaSelected,
+                                message: AppString.pleaseSelectMediaBeforeSharing,
+                                backgroundColor: AppColors.red,
+                              );
+                            }
+                          },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center, // Center elements vertically
+                      crossAxisAlignment: CrossAxisAlignment.center, // Center elements horizontally
                       children: [
-                        AppText(
-                          text:
-                          " ${homeController.compressionProgress.value.toStringAsFixed(0)}%",
-                          color: Colors.black,
-                          fontSize: 14.dp,
-                        ),
-                        const WaveDots(
-                          color: AppColors.primaryColor1,
-                        ),
-                      ],
-                    ),
-                  Container(
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: homeController.mediaFiles.isNotEmpty
-                          ? AppColors.primaryColor1
-                          : AppColors.containerGreyColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min, // Wrap the content tightly
-                      children: [
-                        AppText(
-                          text: 'Share',
-                          fontSize: 14.dp,
-                          fontWeight: FontWeight.w400,
-                          color: homeController.mediaFiles.isNotEmpty
-                              ? AppColors.white
-                              : AppColors.containerShadesColor,
-                        ),
-                        SizedBox(width: 6.dp),
-                        homeController.isCompressing.value
-                            ? SizedBox(
-                          height: 12.dp,
-                          width: 12.dp,
-                          child: CircularProgressIndicator(
-                            value: homeController.compressionProgress.value / 100,
-                            strokeWidth: 2,
+                        if (homeController.isCompressing.value)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              AppText(
+                                text: " ${homeController.compressionProgress.value.toStringAsFixed(0)}%",
+                                color: Colors.black,
+                                fontSize: 14.dp,
+                              ),
+                              const WaveDots(
+                                color: AppColors.primaryColor1,
+                              ),
+                            ],
                           ),
-                        )
-                            : Container(),
+                        Container(
+                          width: 200,
+                          height: 40,
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: homeController.mediaFiles.isNotEmpty
+                                ? AppColors.primaryColor1
+                                : AppColors.containerGreyColor,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min, // Wrap the content tightly
+                            children: [
+                              const Spacer(),
+                              AppText(
+                                text: AppString.share,
+                                fontSize: 14.dp,
+                                fontWeight: FontWeight.w400,
+                                color: homeController.mediaFiles.isNotEmpty
+                                    ? AppColors.white
+                                    : AppColors.containerShadesColor,
+                              ),
+                              SizedBox(width: 6.dp),
+                              homeController.isCompressing.value
+                                  ? SizedBox(
+                                      height: 12.dp,
+                                      width: 12.dp,
+                                      child: CircularProgressIndicator(
+                                        value: homeController.compressionProgress.value / 100,
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : Container(),
+                              const Spacer(),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-        )
-
-      ],
-    ));
+                ),
+              )
+            ],
+          ));
   }
 }
