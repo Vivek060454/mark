@@ -78,8 +78,7 @@ class AppString {
   static const endUserLicenseAgreement = 'End-User License Agreement.';
 
   ///  progress step
-  static const twoClicksAway =
-      "Hey, you're just 2\nclick away from\njoining us.";
+  static const twoClicksAway = "Hey, you're just 2\nclick away from\njoining us.";
   static const loginCompletedSuccessfully = 'Login completed successfully';
   static const step = 'Step';
   static const languageSelection = 'Language selection';
@@ -115,9 +114,6 @@ class AppString {
   static const selectedLanguage = 'Selected language';
   static const otherLanguages = 'Other languages';
 
-
-
-
   /// edit profile
   static const tapToChangeAvatar = 'Tap to change avatar';
   static const enterName = 'Enter name';
@@ -145,8 +141,6 @@ class AppString {
   static const popularHastags = 'Popular hastags';
   static const live = 'Live';
 
-
-
   ///home
   static const takeActionNow = 'Take action now';
   static const execution = 'Execution';
@@ -172,26 +166,31 @@ class AppString {
 
   static const activeUsers = 'Active Users';
   static const activeTeams = 'Active Teams';
-  static const  moreOptions = 'More options';
+  static const moreOptions = 'More options';
 
-  static const  delete = 'Delete';
-  static const  report = 'Report';
-  static const  likes = 'Likes';
-  static const  youDonHaveAnAccess = "You don't have an access";
-  static const  whatNew = "What’s new ?";
-  static const  whatInYourMind = "what’s in your mind";
-  static const  addComment = "Add Comment";
-  static const  likedAlready = "Liked already";
+  static const delete = 'Delete';
+  static const report = 'Report';
+  static const likes = 'Likes';
+  static const youDonHaveAnAccess = "You don't have an access";
+  static const whatNew = "What’s new ?";
+  static const whatInYourMind = "what’s in your mind";
+  static const addComment = "Add Comment";
+  static const likedAlready = "Liked already";
 
-  static const  like = "Like";
-  static const  select = "Select";
-  static const  noMediaFound = "No media found";
-///mit dashboard
-  static const  global1 = "Global";
-  static const  markIsLive = "MARK is Live";
-  static const  executions = "executions";
+  static const like = "Like";
+  static const select = "Select";
+  static const noMediaFound = "No media found";
 
-///notification
-  static const  notification = "Notification";
+  ///mit dashboard
+  static const global1 = "Global";
+  static const markIsLive = "MARK is Live";
+  static const executions = "executions";
+
+  ///notification
+  static const notification = "Notification";
+
+  /// mit form
+  static const selectChannel = "Select channel";
+  static const enterOutletName = "Enter outlet name";
 
 }

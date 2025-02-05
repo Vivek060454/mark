@@ -15,6 +15,7 @@ class AppColors {
   static Color bottomBarGreyColor = const Color(0xFFF3F2F3);
   static Color bottomBarBlackColor = const Color(0xFF2F2F2F);
   static Color dialogBorderGrey = const Color(0xFFD9D9D9);
+  static Color selectedYellow = const Color(0xFFF79900);
 
   static const Color textColor = Color.fromRGBO(59, 34, 48, 1);
   static const Color textHintColor = Color.fromRGBO(51, 51, 51, 1);

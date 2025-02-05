@@ -3,14 +3,13 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/route_manager.dart';
 import 'package:mark_app/helper/save_offline_image.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/edit_channel_data_model.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_textfield.dart';
-
 
 import '../../../model/id_name_model.dart';
 import '../../../widgets/loading_widget.dart';
@@ -151,23 +150,37 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    Align(
+                                      alignment: Alignment.topRight,
+                                      child: IconButton(
+                                        onPressed: () {
+                                          Get.back();
+                                        },
+                                        icon: Icon(
+                                          Icons.close,
+                                          color: AppColors.redGradient1,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 5),
                                     Row(
                                       children: [
-                                        const AppText(
-                                          text: 'Enter outlet name',
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.textHintColor,
-                                        ),
                                         AppText(
-                                          text: ' *',
+                                          text: AppString.enterOutletName,
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
-                                          color: AppColors.red,
+                                          color: AppColors.blackTabHeading,
+                                          fontFamily: AppString.tcccFontFamilyName,
                                         ),
+                                        // AppText(
+                                        //   text: ' *',
+                                        //   fontSize: 16,
+                                        //   fontWeight: FontWeight.w400,
+                                        //   color: AppColors.red,
+                                        // ),
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
+                                    const SizedBox(height: 12),
                                     CustomTextField(
                                       controller: mitController.outletNameCon,
                                       textCapitalization: TextCapitalization.sentences,
@@ -186,21 +199,22 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     const SizedBox(height: 20),
                                     Row(
                                       children: [
-                                        const AppText(
-                                          text: 'Select channel',
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.textHintColor,
-                                        ),
                                         AppText(
-                                          text: ' *',
+                                          text: AppString.selectChannel,
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
-                                          color: AppColors.red,
+                                          color: AppColors.blackTabHeading,
+                                          fontFamily: AppString.tcccFontFamilyName,
                                         ),
+                                        // AppText(
+                                        //   text: ' *',
+                                        //   fontSize: 16,
+                                        //   fontWeight: FontWeight.w400,
+                                        //   color: AppColors.red,
+                                        // ),
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
+                                    const SizedBox(height: 12),
                                     mitController.channelList.isEmpty
                                         ? const Center(child: CircularProgressIndicator())
                                         : Wrap(
@@ -286,7 +300,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       style: ElevatedButton.styleFrom(
         elevation: 0,
         foregroundColor: isSelected ? AppColors.white : AppColors.unselectedTextColor,
-        backgroundColor: isSelected ? AppColors.tealColor : AppColors.outlineColor,
+        backgroundColor: isSelected ? AppColors.selectedYellow : AppColors.outlineColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),
@@ -314,11 +328,8 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
           mitController.argDataList.clear();
         }
       },
-      child: Text(
-        val?.name ?? '',
-        style: TextStyle(
-          fontWeight: isSelected ? FontWeight.normal : FontWeight.normal,
-        ),
+      child: AppText(
+        text: val?.name ?? '',
       ),
     );
   }
