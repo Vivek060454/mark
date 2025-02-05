@@ -129,45 +129,57 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   : (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
                       ? Container()
                       : Obx(
-                          () => homeController.isOuLoading.value
-                              ? const SizedBox()
-                              : Container(
-                                  margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                      border: Border.all(color: AppColors.markColor),
-                                      borderRadius: BorderRadius.circular(6)),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Center(
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(130.dp),
-                                          child: Image.file(
-                                            File(AppSharedPreference.getOfflineOuImage ?? ''),
-                                            height: 19.dp,
-                                            width: 19.dp,
-                                            errorBuilder: (context, error, stackTrace) => squareNetworkCacheImgWidget(
-                                              imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
-                                              height: 22.dp,
-                                              width: 22.dp,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      AppText(
-                                        text: AppSharedPreference.getOuShortName ?? '',
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 12.dp,
-                                        color: AppColors.black,
-                                      )
-                                    ],
-                                  ),
-                                ),
-                        ),
-            ),
-          ),
-        ),
+                        () => homeController.isOuLoading.value
+                        ? const SizedBox()
+                        : Container(
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                          border: Border.all(
+                              color: AppColors.red,width: 2),
+                          borderRadius: BorderRadius.circular(6)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Center(
+                            child: ClipRRect(
+                              borderRadius:
+                              BorderRadius.circular(130.dp),
+                              child: Image.file(
+                                File(AppSharedPreference
+                                    .getOfflineOuImage ??
+                                    ''),
+                                height: 19.dp,
+                                width: 19.dp,
+                                errorBuilder:
+                                    (context, error, stackTrace) =>
+                                    squareNetworkCacheImgWidget(
+                                      imageUrl: AppSharedPreference
+                                          .getOnlineOuImage ??
+                                          '',
+                                      height: 22.dp,
+                                      width: 22.dp,
+                                    ),
+                              ),
+                            ),
+                          ),
+                          // SizedBox(
+                          //   width: 6.dp,
+                          // ),
+                          AppText(
+                            text: AppSharedPreference
+                                .getOuShortName ??
+                                '',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12.dp,
+                            color: AppColors.black,
+                          )
+                        ],
+                      ),
+                    ),
+                  )),
+            ),)
       ),
       body: GestureDetector(
         onVerticalDragUpdate: (details) {
