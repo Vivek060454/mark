@@ -156,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen>
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                           border: Border.all(
-                              color: AppColors.markColor),
+                              color: AppColors.red,width: 2),
                           borderRadius: BorderRadius.circular(6)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
