@@ -1,9 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:get/get_common/get_reset.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -78,7 +75,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                   SizedBox(
                     width: 5.dp,
                   ),
-                  AppText(text: AppString.pinnedChat,fontSize: 18.dp,fontWeight: FontWeight.w400,),
+                  AppText(text: AppString().pinnedChat,fontSize: 18.dp,fontWeight: FontWeight.w400,),
                 ],
               ),
               SizedBox(
@@ -139,7 +136,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                   SizedBox(
                     width: 8.dp,
                   ),
-                  AppText(text: AppString.allChats,fontSize: 18.dp,fontWeight: FontWeight.w400,)
+                  AppText(text: AppString().allChats,fontSize: 18.dp,fontWeight: FontWeight.w400,)
                 ],
               ),
               SizedBox(

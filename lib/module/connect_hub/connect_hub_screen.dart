@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:developer';
 
@@ -26,8 +25,7 @@ class ConnectHubScreen extends StatefulWidget {
   State<ConnectHubScreen> createState() => _ConnectHubScreenState();
 }
 
-class _ConnectHubScreenState extends State<ConnectHubScreen>
-    with SingleTickerProviderStateMixin {
+class _ConnectHubScreenState extends State<ConnectHubScreen> with SingleTickerProviderStateMixin {
   final GlobalKey appBarKey = GlobalKey();
   TextEditingController serach = TextEditingController();
 
@@ -35,6 +33,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
   Timer? _debounce;
   final stt.SpeechToText _speechToText = stt.SpeechToText();
   bool _isListening = false;
+
   @override
   void initState() {
     super.initState();
@@ -43,12 +42,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
 
   Future<void> _initializeData() async {
     await connectHubController.geConnectHubTypeApi();
-
   }
-
-
-
-
 
   Future<void> _startListening() async {
     bool available = await _speechToText.initialize(
@@ -61,7 +55,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
         _isListening = true;
       });
 
-      _showListeningDialog(AppString.listening, AppString.yourMicrophoneIsNowActive);
+      _showListeningDialog(AppString().listening, AppString().yourMicrophoneIsNowActive);
 
       _speechToText.listen(
         onResult: (result) {
@@ -75,7 +69,8 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
         },
       );
     } else {
-      _showListeningDialog(AppString.microphoneDisabled, AppString.unableToStartSpeechRecognitionPleaseCheckYourDevice);
+      _showListeningDialog(
+          AppString().microphoneDisabled, AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice);
     }
   }
 
@@ -85,22 +80,20 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
     });
     _speechToText.stop();
 
-    _showListeningDialog(AppString.speechStopped, AppString.theMicrophoneIsNowTurnedOff);
+    _showListeningDialog(AppString().speechStopped, AppString().theMicrophoneIsNowTurnedOff);
 
     Future.delayed(const Duration(seconds: 2), () {
       _closeListeningDialog();
     });
   }
 
-
   void _performSearch(String query) async {
     if (_debounce?.isActive ?? false) _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () async {
-      await connectHubController.geConnectHubApi(type:connectHubController.selectedIndexType.value,query: query,page: 1);
+      await connectHubController.geConnectHubApi(
+          type: connectHubController.selectedIndexType.value, query: query, page: 1);
     });
   }
-
-
 
   void _showListeningDialog(String title, String message) {
     showDialog(
@@ -148,128 +141,137 @@ class _ConnectHubScreenState extends State<ConnectHubScreen>
       },
     );
   }
+
   void _closeListeningDialog() {
     if (Navigator.canPop(context)) {
       Navigator.of(context).pop();
     }
   }
+
   @override
   void dispose() {
     _speechToText.stop();
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: AppBar(
+        key: appBarKey,
+        elevation: 0,
+        actions: const [MenuOption()],
         backgroundColor: AppColors.white,
-        appBar: AppBar(
-          key: appBarKey,
-          elevation: 0,
-          actions: const [MenuOption()],
-          backgroundColor: AppColors.white,
-          leadingWidth: MediaQuery.of(context).size.width * 0.15,
-          title: SizedBox(
-              height: 45.dp,
-              child: TextField(
-                controller: serach,
-                onChanged: (val) => _performSearch(val),
-                decoration: InputDecoration(
-                  hintText: "Search ",
+        leadingWidth: MediaQuery.of(context).size.width * 0.15,
+        title: SizedBox(
+          height: 45.dp,
+          child: TextField(
+            controller: serach,
+            onChanged: (val) => _performSearch(val),
+            decoration: InputDecoration(
+              hintText: AppString().search,
 
-                  // hintText: "Search for “your city",
-                  fillColor: AppColors.lightShadeGreyColor,
-                  filled: true,
-                  prefixIcon: MyRippleEffectWidget(
-                    onTap: _isListening ? _stopListening : _startListening,
-                    child: const IconWidget(
-                      image: IconsAsset.mic,
-                      padding: EdgeInsets.all(13),
-                    ),
-                  ),
-                  contentPadding: const EdgeInsets.only(top: 2),
-                  suffixIcon: const Padding(
-                    padding: EdgeInsets.all(6.0),
-                    child: IconWidget(
-                      image: IconsAsset.search,
-                      padding: EdgeInsets.all(9),
-                      backgroundColor: AppColors.primaryColor1,
-                      borderRadius: 90,
-                    ),
-                  ),
-                  border: InputBorder.none,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
+              // hintText: "Search for “your city",
+              fillColor: AppColors.lightShadeGreyColor,
+              filled: true,
+              prefixIcon: MyRippleEffectWidget(
+                onTap: _isListening ? _stopListening : _startListening,
+                child: const IconWidget(
+                  image: IconsAsset.mic,
+                  padding: EdgeInsets.all(13),
                 ),
-              )),
+              ),
+              contentPadding: const EdgeInsets.only(top: 2),
+              suffixIcon: const Padding(
+                padding: EdgeInsets.all(6.0),
+                child: IconWidget(
+                  image: IconsAsset.search,
+                  padding: EdgeInsets.all(9),
+                  backgroundColor: AppColors.primaryColor1,
+                  borderRadius: 90,
+                ),
+              ),
+              border: InputBorder.none,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
         ),
-      body:Padding(
+      ),
+      body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
             SizedBox(
               height: 8.dp,
             ),
-           Obx(()=>
-           connectHubController.isConnectHubTypeLoading.value
-               ? const SizedBox()
-               : (connectHubController.connectHubTypeModel.value.data ?? []).isEmpty
-               ? const SizedBox()
-               :
+            Obx(
+              () => connectHubController.isConnectHubTypeLoading.value
+                  ? const SizedBox()
+                  : (connectHubController.connectHubTypeModel.value.data ?? []).isEmpty
+                      ? const SizedBox()
+                      : Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          height: 50.dp,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: AppColors.outlineColor),
+                            borderRadius: BorderRadius.circular(90),
+                          ),
+                          child: CustomListView<ConnectTypeList>(
+                            scrollDirection: Axis.horizontal,
+                            listOfData: connectHubController.connectHubTypeModel.value.data ?? [],
+                            itemBuilder: (context, type, index) {
+                              return MyRippleEffectWidget(
+                                onTap: () async {
+                                  serach.text = '';
 
-               Container(
-                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                 height: 50.dp,
-                   decoration: BoxDecoration(border: Border.all(color: AppColors.outlineColor),
-               borderRadius: BorderRadius.circular(90),
-
-               ),
-               child: CustomListView<ConnectTypeList>(
-                   scrollDirection: Axis.horizontal,
-
-                   listOfData: connectHubController.connectHubTypeModel.value.data ?? [], itemBuilder: (context,type,index){
-                 return MyRippleEffectWidget(
-                   onTap: ()async{
-                     serach.text='';
-
-
-                     await connectHubController.geConnectHubApi(page: 1,type:  type.id );
-                     connectHubController.selectedIndexType.value=type.id??0;
-
-                   },
-                   child: Obx(
-                       ()=> Container(
-                       margin:  const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
-                         padding: const EdgeInsets.symmetric(horizontal: 11,vertical: 4),
-                         decoration: BoxDecoration(
-                           borderRadius: BorderRadius.circular(48),
-                           color:connectHubController.selectedIndexType.value==type.id?AppColors.primaryColor1: AppColors.white
-                         ),
-                         child: Center(child: AppText(text: type.title??'',fontSize: 14.dp,fontWeight: FontWeight.w500,
-                         color: connectHubController.selectedIndexType.value==type.id?AppColors.white:AppColors.primaryColor1,
-                         ))),
-                   ),
-                 );
-               })
-               )
-           ),
-
-            Expanded(child: Padding(
-              padding: const EdgeInsets.only(bottom: 56),
-              child: ConnectHubListWidget(type: connectHubController.selectedIndexType.value,),
-            )),
-
+                                  await connectHubController.geConnectHubApi(page: 1, type: type.id);
+                                  connectHubController.selectedIndexType.value = type.id ?? 0;
+                                },
+                                child: Obx(
+                                  () => Container(
+                                    margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(48),
+                                        color: connectHubController.selectedIndexType.value == type.id
+                                            ? AppColors.primaryColor1
+                                            : AppColors.white),
+                                    child: Center(
+                                      child: AppText(
+                                        text: type.title ?? '',
+                                        fontSize: 14.dp,
+                                        fontWeight: FontWeight.w500,
+                                        color: connectHubController.selectedIndexType.value == type.id
+                                            ? AppColors.white
+                                            : AppColors.primaryColor1,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 56),
+                child: ConnectHubListWidget(
+                  type: connectHubController.selectedIndexType.value,
+                ),
+              ),
+            ),
           ],
         ),
-      )
+      ),
     );
   }
 }

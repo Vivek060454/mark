@@ -282,7 +282,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             AppText(
-                                              text: '${AppString.task} ${index + 1}',
+                                              text: '${AppString().task} ${index + 1}',
                                               fontSize: 12,
                                               fontWeight: FontWeight.w600,
                                               color: AppColors.white,
@@ -836,7 +836,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                       color: AppColors.white,
                                     ),
                                     AppText(
-                                      text: AppString.takeAPhoto,
+                                      text: AppString().takeAPhoto,
                                       color: AppColors.white,
                                       textAlign: TextAlign.center,
                                       fontSize: 13.dp,

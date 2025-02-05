@@ -32,7 +32,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
         elevation: 0,
         centerTitle: true,
         backgroundColor: AppColors.white,
-        title: AppText(text: AppString.newPost, fontSize: 18.dp, fontWeight: FontWeight.w400),
+        title: AppText(text: AppString().newPost, fontSize: 18.dp, fontWeight: FontWeight.w400),
         leading: MyRippleEffectWidget(
           onTap: () {
             homeController.clearFields();
@@ -53,7 +53,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             child: Padding(
               padding: const EdgeInsets.all(13.0),
               child: AppText(
-                text: AppString.edit,
+                text: AppString().edit,
                 fontWeight: FontWeight.w600,
                 fontSize: 16.dp,
                 color: AppColors.primaryColor1,
@@ -150,7 +150,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                 TextField(
                   controller: homeController.caption,
                   decoration: InputDecoration(
-                    hintText: AppString.writeWhatOnYourMind,
+                    hintText: AppString().writeWhatOnYourMind,
                     hintStyle:
                         TextStyle(fontSize: 16.dp, fontWeight: FontWeight.w400, fontFamily: AppString.fontFamilyName),
                     fillColor: AppColors.white,
@@ -236,7 +236,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                               color: AppColors.white,
                             )
                           : AppText(
-                              text: AppString.share,
+                              text: AppString().share,
                               color: AppColors.white,
                             ),
                     ),

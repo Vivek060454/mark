@@ -55,7 +55,7 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
               ),
             ),
             title: AppText(
-              text: AppString.language,
+              text: AppString().language,
               fontSize: 16.dp,
               fontWeight: FontWeight.w400,
               fontFamily: AppString.tcccFontFamilyName,
@@ -70,7 +70,7 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                text: AppString.selectedLanguage,
+                text: AppString().selectedLanguage,
                 fontSize: 18.dp,
                 fontWeight: FontWeight.w400,
                 fontFamily: AppString.tcccFontFamilyName,
@@ -105,7 +105,7 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
                 height: 20.dp,
               ),
               AppText(
-                text: AppString.otherLanguages,
+                text: AppString().otherLanguages,
                 fontSize: 18.dp,
                 fontWeight: FontWeight.w400,
                 fontFamily: AppString.tcccFontFamilyName,

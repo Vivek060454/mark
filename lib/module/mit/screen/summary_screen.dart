@@ -3,7 +3,6 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_task_form_screen_v2.dart';
 import 'package:mark_app/module/mit/widget/exit_team_bottom_sheet.dart';
 import 'package:mark_app/module/mit/widget/large_qr_code.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -139,7 +138,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         ? const SizedBox()
                         : AppText(
                             text:
-                                '${AppString.teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                                '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
                             fontSize: 10,
                             fontWeight: FontWeight.w400,
                             color: AppColors.lightTextColor,
@@ -177,7 +176,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       const SizedBox(height: 2),
                       FittedBox(
                         child: AppText(
-                          text: AppString.clickToEnlarge,
+                          text: AppString().clickToEnlarge,
                           fontSize: 4,
                           // Slightly bigger text
                           fontWeight: FontWeight.w500,
@@ -240,7 +239,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.outlets,
+                                    text: AppString().outlets,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w600,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -248,7 +247,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.covered,
+                                    text: AppString().covered,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -290,7 +289,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.tasks,
+                                    text: AppString().tasks,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w600,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -298,7 +297,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.completed,
+                                    text: AppString().completed,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -340,7 +339,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.executionsCaps,
+                                    text: AppString().executionsCaps,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w600,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -348,7 +347,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.achieved,
+                                    text: AppString().achieved,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -370,7 +369,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           AppText(
                             key: _teamMembersKey,
 
-                            text: AppString.teamMembers,
+                            text: AppString().teamMembers,
                             // color: AppColors.white,
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -387,7 +386,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               child: Row(
                                 children: [
                                   AppText(
-                                    text: AppString.exitTeam,
+                                    text: AppString().exitTeam,
                                     // color: AppColors.white,
                                     fontSize: 12.dp,
                                     fontWeight: FontWeight.w600,
@@ -465,7 +464,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: AppText(
                         key: _ordersKey,
-                        text: AppString.summary,
+                        text: AppString().summary,
                         fontSize: 18,
                         fontWeight: FontWeight.w400,
                         fontFamily: AppString.tcccFontFamilyName,
@@ -478,9 +477,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       .orderHistoryModel.value.data?.data ??
                                   [])
                               .isEmpty
-                          ? const Center(
+                          ?  Center(
                               child: AppText(
-                                text: AppString.noOrderFound,
+                                text: AppString().noOrderFound,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w400,
                                 fontFamily: AppString.tcccFontFamilyName,
@@ -530,8 +529,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
                                               .contains('0')
-                                          ? AppString.inProgress
-                                          : AppString.completedCaps,
+                                          ? AppString().inProgress
+                                          : AppString().completedCaps,
                                   bgColor: getRandomColorForIndex(index, [
                                     AppColors.orderCardColorF1,
                                     AppColors.orderCardColorF2,
@@ -588,7 +587,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const SizedBox(width: 4), // Space between icon and text
                   AppText(
                     key: _addNewKey,
-                    text: AppString.addNew,
+                    text: AppString().addNew,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.white,

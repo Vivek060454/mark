@@ -40,7 +40,7 @@ Future<void> selectCoverImage({required bool isEdit, String? orderId}) async {
               children: [
                 SizedBox(height: 2.h),
                 AppText(
-                  text: AppString.selectExecutionImage,
+                  text: AppString().selectExecutionImage,
                   fontSize: 18.dp,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppString.tcccFontFamilyName,
@@ -152,11 +152,9 @@ Future<void> selectCoverImage({required bool isEdit, String? orderId}) async {
                       );
                     } else {
                       Get.back();
-
-
                     }
                   },
-                  text: AppString.submit,
+                  text: AppString().submit,
                   height: 42.dp,
                   width: 160.dp,
                   color: AppColors.redGradient1,

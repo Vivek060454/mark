@@ -33,7 +33,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       mitDashboardController.currentIndex.value = 0;
       mitDashboardController.currentStep.value = 0;
-      mitDashboardController.header.value = AppString.global1;
+      mitDashboardController.header.value = AppString().global;
 
       mitDashboardController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.38;
@@ -62,7 +62,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
               backgroundColor: AppColors.white,
               leadingWidth: MediaQuery.of(context).size.width * 0.15,
               title: AppText(
-                text: AppString.markIsLive,
+                text: AppString().markIsLive,
                 fontSize: 20.dp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.bottomTextColor,
@@ -102,7 +102,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         children: [
                           AppText(
                             text:
-                                '${mitDashboardController.header.value} ${AppString.executions}',
+                                '${mitDashboardController.header.value} ${AppString().executions}',
                             fontWeight: FontWeight.w400,
                             fontSize: 12.dp,
                           ),

@@ -142,7 +142,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               SizedBox(height: 2.h),
               Center(
                 child: AppText(
-                  text: AppString.tapToChangeAvatar,
+                  text: AppString().tapToChangeAvatar,
                   fontSize: 14.dp,
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey,
@@ -150,7 +150,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
               SizedBox(height: 5.h),
               AppText(
-                text: AppString.enterName,
+                text: AppString().enterName,
                 fontSize: 14.dp,
                 fontWeight: FontWeight.w400,
                 color: AppColors.grey,
@@ -164,7 +164,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
               const SizedBox(height: 25),
               AppText(
-                text: AppString.mobileNumberCaps,
+                text: AppString().mobileNumberCaps,
                 fontSize: 14.dp,
                 fontWeight: FontWeight.w400,
                 color: AppColors.grey,
@@ -181,7 +181,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
               const SizedBox(height: 25),
               AppText(
-                text: AppString.enterEmail,
+                text: AppString().enterEmail,
                 fontSize: 14.dp,
                 fontWeight: FontWeight.w400,
                 color: AppColors.grey,

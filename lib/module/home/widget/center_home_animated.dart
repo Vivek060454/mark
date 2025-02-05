@@ -13,12 +13,10 @@ import '../../../widgets/app_text.dart';
 
 class ScrollingContainerAnimation extends StatefulWidget {
   @override
-  _ScrollingContainerAnimationState createState() =>
-      _ScrollingContainerAnimationState();
+  _ScrollingContainerAnimationState createState() => _ScrollingContainerAnimationState();
 }
 
-class _ScrollingContainerAnimationState
-    extends State<ScrollingContainerAnimation> {
+class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimation> {
   var verticalPosition = 0.0.obs;
   var horizontalPosition = 0.0.obs;
   var currentIndex = 0.obs;
@@ -92,14 +90,14 @@ class _ScrollingContainerAnimationState
               Padding(
                 padding: const EdgeInsets.only(top: 13),
                 child: AppText(
-                  text: '${AppString.takeActionNow} ',
+                  text: '${AppString().takeActionNow} ',
                   fontWeight: FontWeight.w400,
                   fontSize: 26.dp,
                   fontFamily: AppString.ambridgeRegular,
                   color: AppColors.white,
                 ),
               ),
-              IconWidget(
+              const IconWidget(
                 image: IconsAsset.exclamation,
                 padding: EdgeInsets.only(bottom: 4),
               ),
@@ -108,13 +106,9 @@ class _ScrollingContainerAnimationState
                   selectedTab.value = 3;
                 },
                 child: Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 22, vertical: 3),
-                  margin:
-                  const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
-                  decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(90)),
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 3),
+                  margin: const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
+                  decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
                       text: AppString().execution,
@@ -146,7 +140,7 @@ class _ScrollingContainerAnimationState
               Padding(
                 padding: const EdgeInsets.only(top: 13),
                 child: AppText(
-                  text: '${AppString.bePartOfTheJourney} ',
+                  text: '${AppString().bePartOfTheJourney} ',
                   fontWeight: FontWeight.w400,
                   fontSize: 26.dp,
                   fontFamily: AppString.ambridgeRegular,
@@ -162,16 +156,12 @@ class _ScrollingContainerAnimationState
                   selectedTab.value = 1;
                 },
                 child: Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 19, vertical: 3),
-                  margin:
-                  const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
-                  decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(90)),
+                  padding: const EdgeInsets.symmetric(horizontal: 19, vertical: 3),
+                  margin: const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
+                  decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
-                      text: AppString.joinNow,
+                      text: AppString().joinNow,
                       fontWeight: FontWeight.w600,
                       fontSize: 16.dp,
                       color: AppColors.primaryColor1,
@@ -200,7 +190,7 @@ class _ScrollingContainerAnimationState
               Padding(
                 padding: const EdgeInsets.only(top: 13),
                 child: AppText(
-                  text: '${AppString.getLatestUpdates} ',
+                  text: '${AppString().getLatestUpdates} ',
                   fontWeight: FontWeight.w400,
                   fontSize: 22.dp,
                   fontFamily: AppString.ambridgeRegular,
@@ -216,16 +206,12 @@ class _ScrollingContainerAnimationState
                   selectedTab.value = 4;
                 },
                 child: Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
-                  margin:
-                  const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-                  decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(90)),
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
+                  margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                  decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
-                      text: AppString.connectNow,
+                      text: AppString().connectNow,
                       fontWeight: FontWeight.w600,
                       fontSize: 16.dp,
                       color: AppColors.primaryColor1,
@@ -239,40 +225,40 @@ class _ScrollingContainerAnimationState
       ),
       showItem4.value
           ? Container(
-        height: MediaQuery.of(context).size.height * 0.1,
-        alignment: Alignment.center,
-        child: Container(
-          margin: const EdgeInsets.all(8),
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height * 0.1,
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            // Center the content horizontally
-            crossAxisAlignment: CrossAxisAlignment.center,
-            // Center the content vertically
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 9),
-                child: AppText(
-                  text: '${AppString.marketActivationRecruitmentWeek} ',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 20.dp,
-                  fontFamily: AppString.ambridgeRegular,
-                  color: AppColors.white,
+              height: MediaQuery.of(context).size.height * 0.1,
+              alignment: Alignment.center,
+              child: Container(
+                margin: const EdgeInsets.all(8),
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height * 0.1,
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  // Center the content horizontally
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  // Center the content vertically
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 9),
+                      child: AppText(
+                        text: '${AppString().marketActivationRecruitmentWeek} ',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 20.dp,
+                        fontFamily: AppString.ambridgeRegular,
+                        color: AppColors.white,
+                      ),
+                    ),
+                    Image.asset(
+                      IconsAsset.activation1,
+                      height: 26.dp,
+                      width: 26.dp,
+                    )
+                    // IconWidget(image: IconsAsset.activation),
+                  ],
                 ),
               ),
-              Image.asset(
-                IconsAsset.activation1,
-                height: 26.dp,
-                width: 26.dp,
-              )
-              // IconWidget(image: IconsAsset.activation),
-            ],
-          ),
-        ),
-      )
-          : SizedBox(),
+            )
+          : const SizedBox(),
     ];
     return Center(
       child: Container(
@@ -292,13 +278,9 @@ class _ScrollingContainerAnimationState
               // Smooth transition curve
               top: (index < 3) ? verticalPosition.value + (index * 100) : null,
               left: (index == 2 && moveItem3Left.value)
-                  ? -MediaQuery.of(context)
-                  .size
-                  .width // Move Item 3 out of screen to the left
+                  ? -MediaQuery.of(context).size.width // Move Item 3 out of screen to the left
                   : 0,
-              right: (index == 2 && moveItem3Left.value)
-                  ? MediaQuery.of(context).size.width
-                  : 0,
+              right: (index == 2 && moveItem3Left.value) ? MediaQuery.of(context).size.width : 0,
               // Off-screen after moving
               child: entry.value,
             );

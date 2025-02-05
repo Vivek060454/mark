@@ -976,7 +976,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 color: AppColors.white,
                               ),
                               AppText(
-                                text: AppString.takeAPhoto,
+                                text: AppString().takeAPhoto,
                                 color: AppColors.white,
                                 textAlign: TextAlign.center,
                                 fontSize: 13.dp,
