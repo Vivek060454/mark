@@ -96,12 +96,12 @@ class PostCard extends StatelessWidget {
                   onTap: () async {
                     // onComments(post.id ?? 0);
                     if (!await CheckInternetConnection().internetAvailable()) {
-                    AppSnackBar.noInterNetSnackBar();
-                    return;
+                      AppSnackBar.noInterNetSnackBar();
+                      return;
                     }
                     Get.to(
                       PostDetailScreen(
-
+                        isNavigatedFromExecution: false,
                         postId: post.id ?? 0,
                       ),
                     );
