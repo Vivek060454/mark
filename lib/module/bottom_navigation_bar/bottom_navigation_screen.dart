@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +24,7 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import 'package:upgrader/upgrader.dart';
 
 import '../../helper/internet_helper_realtime_controller.dart';
 import '../home/controller/animation_controller.dart';
@@ -136,177 +138,184 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
             child: Scaffold(
                 resizeToAvoidBottomInset: false,
                 backgroundColor: AppColors.white,
-                body: Obx(
-                  () => Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-                      selectedTab.value == 0
-                          ? const HomeScreen()
-                          : selectedTab.value == 1
-                              // && mitController.roleId.value
-                              //         ? SummaryScreen()
-                              //         : selectedTab.value == 2
-                              ? mitController.roleId.value
-                                  ? const SummaryScreen()
-                                  : const MitFirstScreen()
-                              : selectedTab.value == 2
-                                  ? const MitDashboardScreen()
-                                  : selectedTab.value == 3
-                                      ? const ExecutionsScreen()
-                                      : const ConnectHubScreen(),
-                      Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Container(
-                            margin: EdgeInsets.only(bottom: 5),
-                            height: 70.dp,
-                            padding: EdgeInsets.symmetric(horizontal: 10.dp),
-                            decoration: BoxDecoration(
-                              color: AppColors.white,
-                              // borderRadius: BorderRadius.circular(15),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: List.generate(
-                                bottomNavController.bottomTabName.length,
-                                (index) {
-                                  return Expanded(
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          height: 3.dp,
-                                          decoration: BoxDecoration(
-                                              color: index == selectedTab.value
-                                                  ? _getColorForTab(index)
-                                                  : AppColors.white,
-                                              borderRadius:
-                                                  const BorderRadius.only(
-                                                      bottomRight:
-                                                          Radius.circular(8),
-                                                      bottomLeft:
-                                                          Radius.circular(8))),
-                                        ),
-                                        Container(
-                                          height: 60.dp,
-                                          // width: 60.dp,
-                                          margin: EdgeInsets.only(
-                                            right: index ==
-                                                    bottomNavController
-                                                            .bottomTabName
-                                                            .length -
-                                                        1
-                                                ? 0
-                                                : 8.dp,
+                body: UpgradeAlert(
+                  upgrader: Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+                  dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
+                  barrierDismissible: false,
+                  showIgnore: false,
+                  showLater: false,
+                  child: Obx(
+                    () => Stack(
+                      alignment: Alignment.bottomCenter,
+                      children: [
+                        selectedTab.value == 0
+                            ? const HomeScreen()
+                            : selectedTab.value == 1
+                                // && mitController.roleId.value
+                                //         ? SummaryScreen()
+                                //         : selectedTab.value == 2
+                                ? mitController.roleId.value
+                                    ? const SummaryScreen()
+                                    : const MitFirstScreen()
+                                : selectedTab.value == 2
+                                    ? const MitDashboardScreen()
+                                    : selectedTab.value == 3
+                                        ? const ExecutionsScreen()
+                                        : const ConnectHubScreen(),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              margin: EdgeInsets.only(bottom: 5),
+                              height: 70.dp,
+                              padding: EdgeInsets.symmetric(horizontal: 10.dp),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                // borderRadius: BorderRadius.circular(15),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                children: List.generate(
+                                  bottomNavController.bottomTabName.length,
+                                  (index) {
+                                    return Expanded(
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            height: 3.dp,
+                                            decoration: BoxDecoration(
+                                                color: index == selectedTab.value
+                                                    ? _getColorForTab(index)
+                                                    : AppColors.white,
+                                                borderRadius:
+                                                    const BorderRadius.only(
+                                                        bottomRight:
+                                                            Radius.circular(8),
+                                                        bottomLeft:
+                                                            Radius.circular(8))),
                                           ),
+                                          Container(
+                                            height: 60.dp,
+                                            // width: 60.dp,
+                                            margin: EdgeInsets.only(
+                                              right: index ==
+                                                      bottomNavController
+                                                              .bottomTabName
+                                                              .length -
+                                                          1
+                                                  ? 0
+                                                  : 8.dp,
+                                            ),
 
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            // border: Border(
-                                            //     top: BorderSide(
-                                            //       color: index == selectedTab.value
-                                            //           ? Colors.blue
-                                            //           : AppColors.white,
-                                            //       width: 2.0,
-                                            //     ),
-                                            //     bottom: BorderSide.none,
-                                            //     left: BorderSide.none,
-                                            //     right: BorderSide.none),
-                                            // color: index == selectedTab.value ? AppColors.primaryColor : AppColors.white,
-                                          ),
-                                          child: MyRippleEffectWidget(
-                                            borderRadius: 10,
-                                            splashColor: AppColors.hintTextColor
-                                                .withOpacity(0.2),
-                                            onTap: () {
-                                              selectedTab.value = index;
-                                            },
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                IconWidget(
-                                                  image: bottomNavController
-                                                      .bottomImage[index],
-                                                  height: 24.dp,
-                                                  width: 24.dp,
-                                                ),
-                                                SizedBox(height: 5.dp),
-                                                AppText(
-                                                  text: bottomNavController
-                                                      .bottomTabName[index],
-                                                  fontSize:
-                                                      selectedTab.value == index
-                                                          ? 12.dp
-                                                          : 10.dp,
-                                                  maxLines: 1,
-                                                  decoration:
-                                                      TextDecoration.none,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  color:
-                                                      AppColors.bottomTextColor,
-                                                ),
-                                                const SizedBox(height: 3),
-                                              ],
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              // border: Border(
+                                              //     top: BorderSide(
+                                              //       color: index == selectedTab.value
+                                              //           ? Colors.blue
+                                              //           : AppColors.white,
+                                              //       width: 2.0,
+                                              //     ),
+                                              //     bottom: BorderSide.none,
+                                              //     left: BorderSide.none,
+                                              //     right: BorderSide.none),
+                                              // color: index == selectedTab.value ? AppColors.primaryColor : AppColors.white,
+                                            ),
+                                            child: MyRippleEffectWidget(
+                                              borderRadius: 10,
+                                              splashColor: AppColors.hintTextColor
+                                                  .withOpacity(0.2),
+                                              onTap: () {
+                                                selectedTab.value = index;
+                                              },
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.end,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                children: [
+                                                  IconWidget(
+                                                    image: bottomNavController
+                                                        .bottomImage[index],
+                                                    height: 24.dp,
+                                                    width: 24.dp,
+                                                  ),
+                                                  SizedBox(height: 5.dp),
+                                                  AppText(
+                                                    text: bottomNavController
+                                                        .bottomTabName[index],
+                                                    fontSize:
+                                                        selectedTab.value == index
+                                                            ? 12.dp
+                                                            : 10.dp,
+                                                    maxLines: 1,
+                                                    decoration:
+                                                        TextDecoration.none,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    color:
+                                                        AppColors.bottomTextColor,
+                                                  ),
+                                                  const SizedBox(height: 3),
+                                                ],
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                ),
                               ),
                             ),
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            child: Obx(() {
-                              if (!networkController.isConnected.value) {
-                                return Container(
-                                  height: 15.dp,
-                                  width: MediaQuery.of(context).size.width,
-                                  decoration: BoxDecoration(
-                                      color: AppColors.primaryColor1),
-                                  child: Center(
-                                    child: AppText(
-                                      text: 'No connection',
-                                      fontSize: 11.dp,
-                                      color: AppColors.white,
-                                      fontWeight: FontWeight.w600,
+                            Positioned(
+                              bottom: 0,
+                              child: Obx(() {
+                                if (!networkController.isConnected.value) {
+                                  return Container(
+                                    height: 15.dp,
+                                    width: MediaQuery.of(context).size.width,
+                                    decoration: BoxDecoration(
+                                        color: AppColors.primaryColor1),
+                                    child: Center(
+                                      child: AppText(
+                                        text: 'No connection',
+                                        fontSize: 11.dp,
+                                        color: AppColors.white,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
-                                  ),
-                                );
-                              } else if (networkController
-                                  .showBackOnline.value) {
-                                Future.delayed(Duration(seconds: 3), () {
-                                  networkController.showBackOnline.value =
-                                      false;
-                                });
-                                return Container(
-                                  height: 15.dp,
-                                  width: MediaQuery.of(context).size.width,
-                                  decoration:
-                                      BoxDecoration(color: Colors.green),
-                                  child: Center(
-                                    child: AppText(
-                                      text: 'Back online',
-                                      fontSize: 11.dp,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
+                                  );
+                                } else if (networkController
+                                    .showBackOnline.value) {
+                                  Future.delayed(Duration(seconds: 3), () {
+                                    networkController.showBackOnline.value =
+                                        false;
+                                  });
+                                  return Container(
+                                    height: 15.dp,
+                                    width: MediaQuery.of(context).size.width,
+                                    decoration:
+                                        BoxDecoration(color: Colors.green),
+                                    child: Center(
+                                      child: AppText(
+                                        text: 'Back online',
+                                        fontSize: 11.dp,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
-                                  ),
-                                );
-                              } else {
-                                return SizedBox.shrink(); // Hide the message
-                              }
-                            }),
-                          )
-                        ],
-                      ),
-                    ],
+                                  );
+                                } else {
+                                  return SizedBox.shrink(); // Hide the message
+                                }
+                              }),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 )),
           ),

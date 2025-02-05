@@ -29,7 +29,7 @@ class DatabaseHelper {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, fileName);
 
-      return await openDatabase(path, version: 5, onCreate: _createDB);
+      return await openDatabase(path, version: 6, onCreate: _createDB,onUpgrade: _upgradeDB);
     } catch (e, st) {
       log('Error initializing database: $e $st');
       AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
@@ -91,6 +91,25 @@ class DatabaseHelper {
       log('Error creating database table:$e $st');
       AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
       throw Exception('Error creating database table: $e');
+    }
+  }
+
+  Future<void> _upgradeDB(Database db, int oldVersion, int newVersion) async {
+    try {
+      if (oldVersion < 5) {
+        // If upgrading from version <5, add the new table
+        await db.execute('''
+        CREATE TABLE IF NOT EXISTS language_data (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          data TEXT NOT NULL
+        )
+      ''');
+      }
+
+      log('Database upgraded from version $oldVersion to $newVersion');
+    } catch (e, st) {
+      log('Error upgrading database: $e $st');
+      throw Exception('Database upgrade failed: $e');
     }
   }
 
