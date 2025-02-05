@@ -84,103 +84,93 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(60.dp),
-        child: Obx(
-          () => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            child: AppBar(
-              elevation: 0,
-              actions: const [MenuOption()],
-              backgroundColor: AppColors.white,
-              leadingWidth: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
-                  ? MediaQuery.of(context).size.width * 0.15
-                  : MediaQuery.of(context).size.width * 0.31,
-              title: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
-                  ? const Center(
-                      child: HomeScoreCardDetail(
-                      animatedContainer: true,
-                    ))
-                  : Container(),
-              leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
-                  ? AppSharedPreference.getRoleId == 2
-                      ? const SizedBox()
-                      : MyRippleEffectWidget(
-                          onTap: () {
-                            homeController.caption.clear();
-                            homeController.mediaFiles.clear();
-                            showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return AlertDialog(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(16.0),
-                                      ),
-                                      title: const DialogPost());
-                                });
-                            // _showCreatePostBottomSheet(context);
-                          },
-                          child: IconWidget(
-                            padding: const EdgeInsets.all(4),
-                            image: IconsAsset.editCircle,
-                            height: 24.dp,
-                            width: 24.dp,
-                          ),
-                        )
-                  : (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
-                      ? Container()
-                      : Obx(
-                        () => homeController.isOuLoading.value
-                        ? const SizedBox()
-                        : Container(
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                          border: Border.all(
-                              color: AppColors.red,width: 2),
-                          borderRadius: BorderRadius.circular(6)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Center(
-                            child: ClipRRect(
-                              borderRadius:
-                              BorderRadius.circular(130.dp),
-                              child: Image.file(
-                                File(AppSharedPreference
-                                    .getOfflineOuImage ??
-                                    ''),
-                                height: 19.dp,
-                                width: 19.dp,
-                                errorBuilder:
-                                    (context, error, stackTrace) =>
-                                    squareNetworkCacheImgWidget(
-                                      imageUrl: AppSharedPreference
-                                          .getOnlineOuImage ??
-                                          '',
-                                      height: 22.dp,
-                                      width: 22.dp,
-                                    ),
+          preferredSize: Size.fromHeight(60.dp),
+          child: Obx(
+            () => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              child: AppBar(
+                  elevation: 0,
+                  actions: const [MenuOption()],
+                  backgroundColor: AppColors.white,
+                  leadingWidth: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
+                      ? MediaQuery.of(context).size.width * 0.15
+                      : MediaQuery.of(context).size.width * 0.31,
+                  title: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
+                      ? const Center(
+                          child: HomeScoreCardDetail(
+                          animatedContainer: true,
+                        ))
+                      : Container(),
+                  leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
+                      ? AppSharedPreference.getRoleId == 2
+                          ? const SizedBox()
+                          : MyRippleEffectWidget(
+                              onTap: () {
+                                homeController.caption.clear();
+                                homeController.mediaFiles.clear();
+                                showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(16.0),
+                                          ),
+                                          title: const DialogPost());
+                                    });
+                                // _showCreatePostBottomSheet(context);
+                              },
+                              child: IconWidget(
+                                padding: const EdgeInsets.all(4),
+                                image: IconsAsset.editCircle,
+                                height: 24.dp,
+                                width: 24.dp,
                               ),
-                            ),
-                          ),
-                          // SizedBox(
-                          //   width: 6.dp,
-                          // ),
-                          AppText(
-                            text: AppSharedPreference
-                                .getOuShortName ??
-                                '',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12.dp,
-                            color: AppColors.black,
-                          )
-                        ],
-                      ),
-                    ),
-                  )),
-            ),)
-      ),
+                            )
+                      : (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
+                          ? Container()
+                          : Obx(
+                              () => homeController.isOuLoading.value
+                                  ? const SizedBox()
+                                  : Container(
+                                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                          border: Border.all(color: AppColors.red, width: 2),
+                                          borderRadius: BorderRadius.circular(6)),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Center(
+                                            child: ClipRRect(
+                                              borderRadius: BorderRadius.circular(130.dp),
+                                              child: Image.file(
+                                                File(AppSharedPreference.getOfflineOuImage ?? ''),
+                                                height: 19.dp,
+                                                width: 19.dp,
+                                                errorBuilder: (context, error, stackTrace) =>
+                                                    squareNetworkCacheImgWidget(
+                                                  imageUrl: AppSharedPreference.getOnlineOuImage ?? '',
+                                                  height: 22.dp,
+                                                  width: 22.dp,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          // SizedBox(
+                                          //   width: 6.dp,
+                                          // ),
+                                          AppText(
+                                            text: AppSharedPreference.getOuShortName ?? '',
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 12.dp,
+                                            color: AppColors.black,
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                            )),
+            ),
+          )),
       body: GestureDetector(
         onVerticalDragUpdate: (details) {
           homeController.currentHeight.value -= details.delta.dy * 20; // More sensitive to small drags
@@ -331,8 +321,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                       onTap: () {
                                         if (AppSharedPreference.getRoleId == 2) {
                                           AppSnackBar.showSnackBar(
-                                              title: AppString().errorWord,
-                                              message: AppString().youDonHaveAnAccess);
+                                              title: AppString().errorWord, message: AppString().youDonHaveAnAccess);
                                           return;
                                         }
                                         homeController.caption.clear();
