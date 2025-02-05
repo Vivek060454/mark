@@ -118,7 +118,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                     Center(
                       child: GradientText(
                         gradientWidthFactor: 0.8,
-                        'Perfect',
+                        AppString.perfect,
                         gradient: LinearGradient(
                           colors: AppColors.textGlobalGradient,
                           begin: Alignment.centerLeft,
@@ -143,7 +143,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                     const SizedBox(height: 40),
                     const Center(
                       child: AppText(
-                        text: "Meet your teammates.",
+                        text: AppString.meetYourTeamMates,
                         fontSize: 18,
                       ),
                     ),
@@ -226,11 +226,11 @@ class CenteredText extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             const AppText(
-              text: "You've successfully joined the ",
+              text: AppString.successfullyJoined,
               fontSize: 20,
             ),
             GradientText(
-              'MARK',
+              AppString.mark,
               gradient: LinearGradient(
                 colors: AppColors.textGlobalGradient,
                 begin: Alignment.centerLeft,
@@ -270,7 +270,7 @@ class CenteredText extends StatelessWidget {
             //   ),
             // ),
             const AppText(
-              text: ' Team.',
+              text:AppString.team,
               fontSize: 20,
             ),
           ],

@@ -57,9 +57,12 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       mitController.outletNameCon.text = data.outletName ?? '';
       mitController.selectChannel.value = data.channelName ?? '';
       mitController.selectChannelId.value = data.channelId.toString() ?? '';
-      mitController.channelIndex.value =
-          mitController.channelDataModel.value.data?.indexWhere((channel) => channel.id == data.channelId) ?? -1;
-      final milestones = mitController.editFormDataModel.value.data?.milestones ?? [];
+      mitController.channelIndex.value = mitController
+              .channelDataModel.value.data
+              ?.indexWhere((channel) => channel.id == data.channelId) ??
+          -1;
+      final milestones =
+          mitController.editFormDataModel.value.data?.milestones ?? [];
       final orderTasks = data.ordertask ?? [];
 
       for (int i = 0; i < milestones.length; i++) {
@@ -78,7 +81,8 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
         );
 
         if (matchedTask.toString() != 'null' && matchedTask.optionId != null) {
-          mitController.answerList[milestones.indexOf(milestone)].value = matchedTask.optionId.toString();
+          mitController.answerList[milestones.indexOf(milestone)].value =
+              matchedTask.optionId.toString();
         } else {
           mitController.answerList[milestones.indexOf(milestone)].value = '';
         }
@@ -91,7 +95,8 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
           }
 
           mitController.argDataList[milestones.indexOf(milestone)].clear();
-          mitController.argDataList[milestones.indexOf(milestone)].addAll(localImagePaths);
+          mitController.argDataList[milestones.indexOf(milestone)]
+              .addAll(localImagePaths);
         }
       }
       mitController.isLoadingImages.value = false;
@@ -108,9 +113,11 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: ClipRRect(
-        borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+        borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(30), topRight: Radius.circular(30)),
         child: Obx(
           () => mitController.isChannelLoading.value
               ? SizedBox(
@@ -122,7 +129,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                       height: MediaQuery.of(context).size.height / 2.4,
                       child: Center(
                         child: AppText(
-                          text: 'No Data Found...',
+                          text: AppString.noDataFound,
                           fontWeight: FontWeight.w400,
                           fontSize: 17.dp,
                           textAlign: TextAlign.center,
@@ -170,7 +177,8 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
                                           color: AppColors.blackTabHeading,
-                                          fontFamily: AppString.tcccFontFamilyName,
+                                          fontFamily:
+                                              AppString.tcccFontFamilyName,
                                         ),
                                         // AppText(
                                         //   text: ' *',
@@ -183,14 +191,16 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     const SizedBox(height: 12),
                                     CustomTextField(
                                       controller: mitController.outletNameCon,
-                                      textCapitalization: TextCapitalization.sentences,
+                                      textCapitalization:
+                                          TextCapitalization.sentences,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return 'Please enter outlet name';
+                                          return AppString.pleaseEnterOutlet;
                                         }
                                         // Check if value contains only alphanumeric characters and spaces
-                                        if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(value)) {
-                                          return 'Only letters, numbers, and spaces are allowed';
+                                        if (!RegExp(r'^[a-zA-Z0-9\s]+$')
+                                            .hasMatch(value)) {
+                                          return AppString.onlyNumberLetter;
                                         }
 
                                         return null;
@@ -204,7 +214,8 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
                                           color: AppColors.blackTabHeading,
-                                          fontFamily: AppString.tcccFontFamilyName,
+                                          fontFamily:
+                                              AppString.tcccFontFamilyName,
                                         ),
                                         // AppText(
                                         //   text: ' *',
@@ -216,13 +227,16 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     ),
                                     const SizedBox(height: 12),
                                     mitController.channelList.isEmpty
-                                        ? const Center(child: CircularProgressIndicator())
+                                        ? const Center(
+                                            child: CircularProgressIndicator())
                                         : Wrap(
                                             spacing: 8,
                                             runSpacing: 8,
                                             children: mitController.channelList
                                                 .map(
-                                                  (channel) => _buildChannelButton(channel),
+                                                  (channel) =>
+                                                      _buildChannelButton(
+                                                          channel),
                                                 )
                                                 .toList(),
                                           ),
@@ -230,28 +244,41 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     SizedBox(
                                       width: double.infinity,
                                       child: Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 58.0),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 58.0),
                                         child: ElevatedButton(
                                           style: ElevatedButton.styleFrom(
                                             backgroundColor: AppColors.redColor,
-                                            padding: const EdgeInsets.symmetric(vertical: 16),
+                                            padding: const EdgeInsets.symmetric(
+                                                vertical: 16),
                                             shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(8),
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
                                             ),
                                           ),
                                           onPressed: () {
                                             log('onPressed message');
-                                            if (_formKey.currentState!.validate()) {
+                                            if (_formKey.currentState!
+                                                .validate()) {
                                               log('validate message');
 
-                                              if (mitController.selectChannelId.value.isNotEmpty &&
-                                                  mitController.channelIndex.value != -1) {
+                                              if (mitController.selectChannelId
+                                                      .value.isNotEmpty &&
+                                                  mitController
+                                                          .channelIndex.value !=
+                                                      -1) {
                                                 //TODO add capital letter
                                                 if (widget.isEdit) {
                                                   Get.back();
-                                                  if (mitController.editFormDataModel.value.orders!.channelId
+                                                  if (mitController
+                                                          .editFormDataModel
+                                                          .value
+                                                          .orders!
+                                                          .channelId
                                                           .toString() ==
-                                                      mitController.selectChannelId.value) {
+                                                      mitController
+                                                          .selectChannelId
+                                                          .value) {
                                                     getEditApiCall();
                                                   }
                                                 } else {
@@ -261,17 +288,22 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                                     isEdit: widget.isEdit,
                                                   ));
                                                 }
-                                              } else if (mitController.selectChannel.value.isEmpty ||
-                                                  mitController.selectChannelId.value.isEmpty) {
+                                              } else if (mitController
+                                                      .selectChannel
+                                                      .value
+                                                      .isEmpty ||
+                                                  mitController.selectChannelId
+                                                      .value.isEmpty) {
                                                 AppSnackBar.showSnackBar(
-                                                  title: 'Error',
-                                                  message: 'Please select channel',
+                                                  title: AppString.error,
+                                                  message: AppString
+                                                      .pleaseSelectChannel,
                                                 );
                                               }
                                             }
                                           },
                                           child: const Text(
-                                            "Move to tasks",
+                                            AppString.moveToTask,
                                             style: TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
@@ -299,8 +331,10 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         elevation: 0,
-        foregroundColor: isSelected ? AppColors.white : AppColors.unselectedTextColor,
-        backgroundColor: isSelected ? AppColors.selectedYellow : AppColors.outlineColor,
+        foregroundColor:
+            isSelected ? AppColors.white : AppColors.unselectedTextColor,
+        backgroundColor:
+            isSelected ? AppColors.selectedYellow : AppColors.outlineColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),
@@ -312,11 +346,14 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
           mitController.argDataList.clear();
           mitController.selectChannel.value = val.name.toString();
           mitController.selectChannelId.value = val.id.toString();
-          mitController.channelIndex.value =
-              mitController.channelDataModel.value.data?.indexWhere((data) => data.id == val.id) ?? -1;
-          for (var a
-              in ((mitController.channelDataModel.value.data ?? [])[mitController.channelIndex.value].milestones ??
-                  [])) {
+          mitController.channelIndex.value = mitController
+                  .channelDataModel.value.data
+                  ?.indexWhere((data) => data.id == val.id) ??
+              -1;
+          for (var a in ((mitController.channelDataModel.value.data ??
+                      [])[mitController.channelIndex.value]
+                  .milestones ??
+              [])) {
             mitController.answerList.add(RxString(''));
             mitController.argDataList.add(<String>[].obs);
           }

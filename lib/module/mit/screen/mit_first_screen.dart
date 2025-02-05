@@ -74,13 +74,13 @@ class _MitFirstScreenState extends State<MitFirstScreen>
               children: [
                 AppText(
                     fontWeight: FontWeight.w400,
-                    text: 'Adventure, ',
+                    text: AppString.adventure,
                     color: Colors.black,
                     fontSize: 17.dp,
                     fontFamily: AppString.tcccFontFamilyName),
                 AppText(
                     fontWeight: FontWeight.w400,
-                    text: 'begins now.',
+                    text: AppString.beginsNow,
                     color: AppColors.redColor,
                     fontSize: 17.dp,
                     fontFamily: AppString.tcccFontFamilyName),
@@ -270,8 +270,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                           ),
                           const SizedBox(height: 16),
                           const AppText(
-                            text:
-                                "Spotted a great execution? Share it with everyone!",
+                            text: AppString.spottedGreatExecution,
                             color: Colors.white,
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
@@ -288,13 +287,13 @@ class _MitFirstScreenState extends State<MitFirstScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 AppText(
-                  text: 'Upload a Pic',
+                  text: AppString.uploadAPic,
                   fontSize: 15.dp,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppString.tcccFontFamilyName,
                 ),
                 AppText(
-                  text: 'On The Go',
+                  text: AppString.onTheGo,
                   fontSize: 12.dp,
                   fontWeight: FontWeight.w400,
                 ),
@@ -324,13 +323,13 @@ class _MitFirstScreenState extends State<MitFirstScreen>
               children: [
                 SvgPicture.asset(IconsAsset.arrowUp),
                 AppText(
-                  text: 'Join a Team',
+                  text: AppString.joinTeam,
                   fontSize: 15.dp,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppString.tcccFontFamilyName,
                 ),
                 AppText(
-                  text: 'To Participate',
+                  text: AppString.toParticipate,
                   fontWeight: FontWeight.w400,
                   fontSize: 12.dp,
                 ),
@@ -369,8 +368,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                         children: [
                           const SizedBox(height: 16),
                           const AppText(
-                            text:
-                                'Ask your Route Leader to share QR code available in the "My Profile" section.',
+                            text: AppString.askYourRouteLeader,
                             color: Colors.white,
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
@@ -400,7 +398,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     if (status.isGranted) {
       return true;
     } else {
-      _showPermissionDeniedDialog(context, "Camera");
+      _showPermissionDeniedDialog(context, AppString.camera);
       return false;
     }
   }
@@ -409,21 +407,21 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text("$permission Permission Denied"),
+        title: Text("$permission ${AppString.cameraPermissionDenied}"),
         content: Text(
-          "This app requires $permission access to perform this action. Please grant the permission from settings.",
+          AppString.grantPermissionMessage,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
+            child: const Text(AppString.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               openAppSettings();
             },
-            child: const Text("Open Settings"),
+            child: const Text(AppString.openSettings),
           ),
         ],
       ),
