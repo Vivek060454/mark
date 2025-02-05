@@ -66,7 +66,7 @@ class AppString {
   static const iAgreeToThe = 'I agree to the ';
   static const termsAndConditions = 'Terms and Conditions';
   static const iHaveReadAndUnderstoodThe = 'I have read and understood the ';
-  static const privacyPolicy = 'Privacy Policy';
+  static const privacyPolicy = 'Privacy Policy.';
   static const signIn = 'Sign In';
   static const emailAddress = 'email address';
   static const mobileNumber = 'mobile number';
@@ -75,6 +75,7 @@ class AppString {
   static const verifyOTP = 'Verify OTP';
   static const change = 'Change';
   static const agreeAndProceed = 'Agree and Proceed';
+  static const endUserLicenseAgreement = 'End-User License Agreement.';
 
   ///  progress step
   static const twoClicksAway =

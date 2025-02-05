@@ -148,6 +148,10 @@ class _LoginScreenState extends State<LoginScreen>
       body: SafeArea(
         child: Stack(
           children: [
+            MediaQuery.of(context).viewInsets.bottom > 0
+                ? const SizedBox()
+                : Positioned(
+                top: -60, child: SvgPicture.asset(LineAsset.login)),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -502,7 +506,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   );
                                 },
                                 child: AppText(
-                                  text: AppString.termsAndConditions,
+                                  text: AppString.endUserLicenseAgreement,
                                   fontSize: 13.dp,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.blackTF,
@@ -710,10 +714,7 @@ class _LoginScreenState extends State<LoginScreen>
                 ),
               ],
             ),
-            MediaQuery.of(context).viewInsets.bottom > 0
-                ? const SizedBox()
-                : Positioned(
-                    top: -60, child: SvgPicture.asset(LineAsset.login)),
+
           ],
         ),
       ),

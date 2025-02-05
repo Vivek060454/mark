@@ -54,7 +54,10 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
       body: SafeArea(
         child: Stack(
           children: [
-            SvgPicture.asset(LineAsset.step),
+            Padding(
+              padding: EdgeInsets.only(top: 30.dp),
+              child: SvgPicture.asset(LineAsset.step),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               child: Column(
