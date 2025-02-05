@@ -192,5 +192,7 @@ class AppString {
   /// mit form
   static const selectChannel = "Select channel";
   static const enterOutletName = "Enter outlet name";
+  static const tapToView  = "Tap to view";
+  static const task  = "Task";
 
 }
