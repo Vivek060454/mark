@@ -50,6 +50,7 @@ class User {
   String? lastLoginAt;
   int? isActive;
   String? language;
+  String? languageName;
   int? avatarId;
   dynamic createdAt;
   String? updatedAt;
@@ -74,6 +75,7 @@ class User {
     this.roleId,
     this.mobileNo,
     this.emailOtp,
+    this.languageName,
     this.mobileOtp,
     this.lastLoginAt,
     this.isActive,
@@ -100,6 +102,7 @@ class User {
         state: json["state"],
         city: json["city"],
         createdBy: json["created_by"],
+        languageName: json["language_name"],
         roleId: json["role_id"],
         mobileNo: json["mobile_no"],
         emailOtp: json["email_otp"],
@@ -132,6 +135,7 @@ class User {
         "role_id": roleId,
         "mobile_no": mobileNo,
         "email_otp": emailOtp,
+        "language_name": languageName,
         "mobile_otp": mobileOtp,
         "last_login_at": lastLoginAt,
         "is_active": isActive,

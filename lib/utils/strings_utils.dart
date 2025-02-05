@@ -1,4 +1,8 @@
+import 'package:get/get.dart';
+import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
+
 class AppString {
+  static SelectLanguageAndAvatarController _languageAndAvatarController = Get.find();
   static const appName = 'Mark';
   static const developedByKSPL = 'Developed By Kanishka Software Pvt Ltd';
   static const fontFamilyName = 'OpenSans';
@@ -101,6 +105,7 @@ class AppString {
   static const edit = 'Edit';
   static const tnc = 'TNC';
   static const privacyPolicyCaps = 'Privacy policy';
+  // var  privacyPolicyCaps = _languageAndAvatarController.changeLanguageModel.value.translations?.passwordMismatch ?? 'Privacy policy';
   static const disclaimer = 'Disclaimer';
   static const support = 'Support';
   static const logout = 'Logout';
@@ -194,5 +199,7 @@ class AppString {
   static const enterOutletName = "Enter outlet name";
   static const tapToView  = "Tap to view";
   static const task  = "Task";
+
+  /// do not changes
 
 }

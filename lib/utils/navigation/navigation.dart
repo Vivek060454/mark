@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
-import 'package:mark_app/module/authentication/screen/terms_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
@@ -9,6 +8,7 @@ import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
 import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
+import 'package:mark_app/module/select_language_and_avatar/screen/language_screen_from_profile.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/progress_step_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/select_avatar_screen.dart';
 import 'package:mark_app/module/select_language_and_avatar/screen/select_language_screen.dart';
@@ -22,7 +22,6 @@ import '../../module/chatroom/screen/single_chat_room.dart';
 import '../../module/home/post_screen.dart';
 import '../../module/home/widget/crate_post_widget.dart';
 import '../../module/profile/service/privacy_policy.dart';
-import '../../module/select_language_and_avatar/screen/language_screen.dart';
 
 mixin Routes {
   static const defaultTransition = Transition.rightToLeft;
@@ -171,7 +170,7 @@ mixin Routes {
 
     GetPage<dynamic>(
       name: languageScreen,
-      page: () => const LanguageScreen(),
+      page: () =>  const LanguageScreenFromProfile(),
       transition: defaultTransition,
     ),
 

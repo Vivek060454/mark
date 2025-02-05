@@ -24,6 +24,7 @@ class IconsAsset {
   static const String user = '$icons/user.png';
   static const String lock = '$icons/lock.png';
   static const String activation1 = '$icons/activation1.png';
+  static const String changeLanguage= '$icons/change_language.png';
 
   /// home screen
   static const String upi = '$icons/upi.png';
@@ -33,15 +34,6 @@ class IconsAsset {
   // static const String more = '$icons/more.png';
   static const String trash = '$icons/trash.png';
 
-  /// payment screen
-  static const String insertCard = '$icons/insertcard.jpg';
-  static const String check1 = '$icons/check.png';
-  static const String initial = '$icons/initial.png';
-  static const String mediumWhite = '$icons/medium_white.png';
-  static const String mediumPurple = '$icons/medium_purple.png';
-  static const String lastWhite = '$icons/last_white.png';
-  static const String lastPurple = '$icons/last_purple.png';
-  static const String upiScanImg = '$icons/upiScanImg.png';
 
   /// homeScreen
   static const String moreHorizontal = '$icons/more_horiz.svg';

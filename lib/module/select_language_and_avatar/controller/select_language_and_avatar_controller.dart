@@ -10,6 +10,8 @@ import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/save_offline_image.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/local_db/local_db_helper.dart';
+import 'package:mark_app/model/change_language_model.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/model/select_avatar_model.dart';
 import 'package:mark_app/model/show_language_model.dart';
@@ -21,10 +23,11 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 
 class SelectLanguageAndAvatarController extends GetxController {
+
   RxBool isLoading = false.obs;
 
-
-  RxString selectedLanguage=''.obs;
+  RxString selectedLanguage = ''.obs;
+  RxString selectedLanguageCode = ''.obs;
   ImagePicker pick = ImagePicker();
   RxString imagePath = ''.obs;
 
@@ -38,7 +41,7 @@ class SelectLanguageAndAvatarController extends GetxController {
       imagePath.value = image.path;
 
       if (callApi ?? true) {
-        await setUserProfileController(imagePath: imagePath.value,fromWhere: 'profile' );
+        await setUserProfileController(imagePath: imagePath.value, fromWhere: 'profile');
       }
     }
   }
@@ -50,7 +53,7 @@ class SelectLanguageAndAvatarController extends GetxController {
   RxList<IdNamePair> languageList = <IdNamePair>[].obs;
   RxString updatedProfile = ''.obs;
 
-  Future<void> getLanguageApi() async {
+  Future<void> getLanguageApi({bool? onboardPage}) async {
     try {
       isLoading.value = true;
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -72,6 +75,10 @@ class SelectLanguageAndAvatarController extends GetxController {
                   slung: e.code ?? '',
                 );
               }).toList();
+              // if (onboardPage == false) {
+              //   (showLanguageModel.value.data ?? [])
+              //       .removeWhere((test) => test.name == AppSharedPreference.getLanguageName);
+              // }
             }
           } else {
             AppSnackBar.showSnackBar(
@@ -90,11 +97,9 @@ class SelectLanguageAndAvatarController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr/////${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -114,8 +119,12 @@ class SelectLanguageAndAvatarController extends GetxController {
   }
 
   /// change language slung
+  Rx<ChangeLanguageModel> changeLanguageModel = ChangeLanguageModel().obs;
+
   Future<void> changeLanguageController({
     required String languageSlung,
+    String? languageName,
+    bool? navigation,
   }) async {
     try {
       print('languageSlung -- $languageSlung');
@@ -128,6 +137,8 @@ class SelectLanguageAndAvatarController extends GetxController {
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("changeLanguageController json:--> $json");
+          changeLanguageModel.value = ChangeLanguageModel.fromJson(json);
+
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
               title: 'Success',
@@ -135,10 +146,18 @@ class SelectLanguageAndAvatarController extends GetxController {
               backgroundColor: AppColors.successColour,
             );
             await AppSharedPreference.setLanguagePassed(true);
-            // await AppSharedPreference.setLanguageCode('hi');
-            // await AppSharedPreference.setLanguageName('hindi');
-
-            Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
+            await DatabaseHelper.instance.insertLanguageData(json);
+            getLanguageDataFromLocalDb();
+            log("changeLanguageModel.value json:--> ${changeLanguageModel.value.toJson()}");
+            if (navigation != false) {
+              Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
+            } else {
+              getLanguageApi(onboardPage: false);
+              AppSharedPreference.setLanguageCode(languageSlung);
+              AppSharedPreference.setLanguageName(languageName ?? '');
+              selectedLanguage.value = AppSharedPreference.getLanguageName ?? '';
+              selectedLanguageCode.value = AppSharedPreference.getLanguageCode ?? '';
+            }
           } else {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -153,11 +172,9 @@ class SelectLanguageAndAvatarController extends GetxController {
             title: 'Error',
             message: json["message"],
           );
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr/////${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -173,6 +190,18 @@ class SelectLanguageAndAvatarController extends GetxController {
       log("changeLanguageController e:- $e st:- $st");
     } finally {
       isUploadLoading.value = false;
+    }
+  }
+
+  getLanguageDataFromLocalDb() async {
+    try {
+      final jsonData = await DatabaseHelper.instance.fetchLanguageData();
+      if (jsonData != null) {
+        changeLanguageModel.value = ChangeLanguageModel.fromJson(jsonData);
+        log('getLanguageDataFromLocalDb -- ${changeLanguageModel.value.toJson()}');
+      }
+    } catch (e, st) {
+      log('error getLanguageDataFromLocalDb -- $e --- $st');
     }
   }
 
@@ -210,7 +239,6 @@ class SelectLanguageAndAvatarController extends GetxController {
               }
             }
           } else {
-
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: json["message"],
@@ -227,10 +255,9 @@ class SelectLanguageAndAvatarController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr${response.statusCode}');
-        }else {
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -307,12 +334,9 @@ class SelectLanguageAndAvatarController extends GetxController {
             title: 'Error',
             message: json["message"],
           );
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -368,7 +392,9 @@ class SelectLanguageAndAvatarController extends GetxController {
             if (fromWhere == 'profile') {
               ProfileController controller = Get.find();
               // Navigator.pop(Get.context!);
-             await controller.getUserProfileApi(saveProfileImage: true,);
+              await controller.getUserProfileApi(
+                saveProfileImage: true,
+              );
               Get.forceAppUpdate();
             } else {
               Get.offAllNamed(Routes.welcomeSplashScreen);
@@ -387,12 +413,9 @@ class SelectLanguageAndAvatarController extends GetxController {
             title: 'Error',
             message: json["message"],
           );
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: 'Error Status Code ${response.statusCode}',
             message: response.body,
@@ -409,5 +432,12 @@ class SelectLanguageAndAvatarController extends GetxController {
     } finally {
       isUploadLoading.value = false;
     }
+  }
+
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    super.onInit();
+    getLanguageDataFromLocalDb();
   }
 }

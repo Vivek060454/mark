@@ -29,7 +29,7 @@ class DatabaseHelper {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, fileName);
 
-      return await openDatabase(path, version: 4, onCreate: _createDB);
+      return await openDatabase(path, version: 5, onCreate: _createDB);
     } catch (e, st) {
       log('Error initializing database: $e $st');
       AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
@@ -79,6 +79,12 @@ class DatabaseHelper {
           isApproved5 TEXT,
           userId TEXT,
           isSynced $boolType
+        )
+      ''');
+      await db.execute('''
+        CREATE TABLE language_data (
+          id $idType,
+          data $textType
         )
       ''');
     } catch (e, st) {
@@ -188,6 +194,7 @@ class DatabaseHelper {
       // Store the updated JSON in the database
       final db = await instance.database;
       String updatedJson = jsonEncode(jsonData);
+      log('updatedJson -- $updatedJson');
       await db.delete('json_data');
       await db.insert(
         'json_data',
@@ -254,6 +261,57 @@ class DatabaseHelper {
       log('Error _saveImageLocally : $e $st');
       return '';
       throw Exception('Error downloading image: $e');
+    }
+  }
+
+  /// ---------------------------------------------------------
+  /// Function to store language translations
+  Future<void> insertLanguageData(Map<String, dynamic> jsonData) async {
+    try {
+      log('jsonData -- $jsonData');
+     final db = await instance.database;
+      await db.delete('language_data');
+      String updatedJson = jsonEncode(jsonData);
+
+      await db.insert(
+        'language_data',
+        {'data': updatedJson},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      // AppSnackBar.showSnackBar(
+      //   title: 'Success',
+      //   message: 'JSON data inserted successfully',
+      //   backgroundColor: AppColors.successColour,
+      // );
+    } catch (e, st) {
+      log('Error insertLanguageData JSON data: $e $st');
+      AppSnackBar.showSnackBar(
+        title: 'Error',
+        message: 'Error insertLanguageData JSON data: $e',
+      );
+      throw Exception('Error inserting JSON data: $e');
+    }
+  }
+
+  Future<Map<String, dynamic>?> fetchLanguageData() async {
+    try {
+      final db = await instance.database;
+      final result = await db.query('language_data', limit: 1);
+
+      if (result.isNotEmpty) {
+        String jsonString = result.first['data'] as String;
+
+        return jsonDecode(jsonString);
+      } else {
+        return null;
+      }
+    } catch (e, st) {
+      log('Error insertLanguageData JSON data: $e $st');
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: 'Error',
+      );
+      throw Exception('Error insertLanguageData JSON data: $e');
     }
   }
 }

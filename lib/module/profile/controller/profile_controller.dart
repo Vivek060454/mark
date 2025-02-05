@@ -57,6 +57,7 @@ class ProfileController extends GetxController {
               AppSharedPreference.setOnlineOuImage(profileModel.value.user?.ouImage ?? '');
               AppSharedPreference.setOnlineProfileImage(profileModel.value.user?.profileImage ?? '');
               AppSharedPreference.setLanguageCode(profileModel.value.user?.language ?? '');
+              AppSharedPreference.setLanguageName(profileModel.value.user?.languageName ?? '');
               AppSharedPreference.setMobileNumber(profileModel.value.user?.mobileNo ?? '');
               AppSharedPreference.setEmail(profileModel.value.user?.email ?? '');
               AppSharedPreference.setAvatarId(profileModel.value.user?.avatarId ?? -1);
