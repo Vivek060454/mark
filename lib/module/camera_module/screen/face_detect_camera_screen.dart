@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
 
   @override
   void initState() {
+
     controller.detectedObjects?.clear();
     controller.isActive.value = true;
     controller.personDetect.value = false;
