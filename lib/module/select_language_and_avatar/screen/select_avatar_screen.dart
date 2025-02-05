@@ -105,14 +105,14 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 5.h),
-                          AppText(
-                            text: AppString().selectYourFavoriteAvatar,
-                            fontSize: 17.dp,
-                            fontWeight: FontWeight.w400,
-                            fontFamily: AppString.tcccFontFamilyName,
-                            color: AppColors.blackTabHeading,
-                          ),
+                          SizedBox(height: 8.h),
+                          // AppText(
+                          //   text: AppString().selectYourFavoriteAvatar,
+                          //   fontSize: 17.dp,
+                          //   fontWeight: FontWeight.w400,
+                          //   fontFamily: AppString.tcccFontFamilyName,
+                          //   color: AppColors.blackTabHeading,
+                          // ),
                           SizedBox(height: 13.h),
                           Center(
                             child: Container(

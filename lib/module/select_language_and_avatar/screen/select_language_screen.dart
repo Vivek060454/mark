@@ -72,8 +72,8 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                   ),
                   SizedBox(height: 4.h),
                   AppText(
-                    text: AppString().languageSelection,
-                    fontSize: 17.dp,
+                    text: AppString().whichLanguageWouldYouLikeToUse,
+                    fontSize: 16.dp,
                     fontWeight: FontWeight.w400,
                     fontFamily: AppString.tcccFontFamilyName,
                     color: AppColors.blackTabHeading,
@@ -96,6 +96,14 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                               }
                             },
                           ),
+                  ),
+                  SizedBox(height: 2.h),
+                  AppText(
+                    text: AppString().youCanUpdateThisLaterInProfileSettings,
+                    fontSize: 12.dp,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: AppString.tcccFontFamilyName,
+                    color: AppColors.disableText,
                   ),
                   const Spacer(),
                   Obx(

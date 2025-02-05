@@ -360,14 +360,14 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 ? AppText(
                                     text: AppString().wrongMobileNumber,
                                     fontSize: 10.dp,
-                                    fontWeight: FontWeight.w400,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.error,
                                   )
                                 : authController.isPhoneValid.value == 2
                                     ? AppText(
                                         text: AppString().validMobileNumber,
                                         fontSize: 10.dp,
-                                        fontWeight: FontWeight.w400,
+                                        fontWeight: FontWeight.w600,
                                         color: AppColors.greenDarkColor,
                                       )
                                     : const SizedBox(),
@@ -379,14 +379,14 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 ? AppText(
                                     text: AppString().wrongEmail,
                                     fontSize: 10.dp,
-                                    fontWeight: FontWeight.w400,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.error,
                                   )
                                 : authController.isEmailValid.value == 2
                                     ? AppText(
                                         text: AppString().validEmail,
                                         fontSize: 10.dp,
-                                        fontWeight: FontWeight.w400,
+                                        fontWeight: FontWeight.w600,
                                         color: AppColors.greenDarkColor,
                                       )
                                     : const SizedBox(),
@@ -590,12 +590,14 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                       : () async {
                                           if (authController.termsAgree.value == false) {
                                             AppSnackBar.showSnackBar(
-                                              title:AppString().errorWord,
+                                              title: '',
+                                              // title:AppString().errorWord,
                                               message: AppString().pleaseAcceptEndUserLicenseAgreement,
                                             );
                                           } else if (authController.privacyAgree.value == false) {
                                             AppSnackBar.showSnackBar(
-                                              title: AppString().errorWord,
+                                              title: '',
+                                              // title: AppString().errorWord,
                                               message: AppString().pleaseAcceptPrivacyPolicy,
                                             );
                                           } else {

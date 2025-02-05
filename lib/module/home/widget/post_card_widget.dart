@@ -169,25 +169,15 @@ class PostCard extends StatelessWidget {
               post.caption ?? '',
               trimMode: TrimMode.Line,
               trimLines: 2,
-              postDataTextStyle: TextStyle(
-                  fontSize: 14.dp,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.blackTextColor),
-              preDataTextStyle: TextStyle(
-                  fontSize: 14.dp,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.blackTextColor),
+              postDataTextStyle:
+                  TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+              preDataTextStyle:
+                  TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
               colorClickableText: Colors.pink,
               trimCollapsedText: AppString.showMore,
               trimExpandedText: AppString.showLess,
-              moreStyle: TextStyle(
-                  fontSize: 11.dp,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.blue),
-              lessStyle: TextStyle(
-                  fontSize: 11.dp,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.blue),
+              moreStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+              lessStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
             ),
           SizedBox(height: 8.dp),
           _buildActions(context),
@@ -230,9 +220,7 @@ class PostCard extends StatelessWidget {
                     height: 16.dp,
                   )
                 : Container(),
-            SizedBox(
-              width: 11.dp,
-            ),
+
             Tooltip(
               message: AppString.moreOptions, // Tooltip message
               child: PopupMenuButton<String>(
@@ -299,9 +287,7 @@ class PostCard extends StatelessWidget {
             width: 19.dp,
             favoriteIcon: isLiked.value ? true : false,
             icon: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
-            total: (likesCount.value) > 0
-                ? NumberFormatter().formatNumber(likesCount.value)
-                : '',
+            total: (likesCount.value) > 0 ? NumberFormatter().formatNumber(likesCount.value) : '',
             // NumberFormatter().formatNumber(likesCount.value),
             onTapIcon: () async {
               if (!await CheckInternetConnection().internetAvailable()) {
@@ -334,9 +320,7 @@ class PostCard extends StatelessWidget {
           height: 19.dp,
           width: 19.dp,
           icon: IconsAsset.commentsNew,
-          total: (post.comments ?? 0) > 0
-              ? NumberFormatter().formatNumber(post.comments ?? 0)
-              : '',
+          total: (post.comments ?? 0) > 0 ? NumberFormatter().formatNumber(post.comments ?? 0) : '',
           onTapIcon: () async {
             if (!await CheckInternetConnection().internetAvailable()) {
               AppSnackBar.noInterNetSnackBar();
@@ -357,9 +341,7 @@ class PostCard extends StatelessWidget {
           height: 19.dp,
           width: 19.dp,
           icon: IconsAsset.shareNew,
-          total: (post.shares ?? 0) > 0
-              ? NumberFormatter().formatNumber(post.shares ?? 0)
-              : '',
+          total: (post.shares ?? 0) > 0 ? NumberFormatter().formatNumber(post.shares ?? 0) : '',
           onTapIcon: () async {
             if (!await CheckInternetConnection().internetAvailable()) {
               AppSnackBar.noInterNetSnackBar();
