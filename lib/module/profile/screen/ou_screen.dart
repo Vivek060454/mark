@@ -23,7 +23,6 @@ class OuScreenFromProfile extends StatefulWidget {
 
 class _OuScreenFromProfileState extends State<OuScreenFromProfile> {
   final HomeController homeController = Get.find();
-  RxInt ouId = 0.obs;
 
   @override
   void initState() {
@@ -135,7 +134,7 @@ log('message////${homeController.selectedOu.value}//${AppSharedPreference.getOuS
                                         homeController.ouModel.value
                                                 .data?[index].acronyms ??
                                             '';
-                                    ouId.value = homeController
+                                    homeController.ouId.value = homeController
                                             .ouModel.value.data?[index].id ??
                                         0;
                                   },
@@ -173,10 +172,10 @@ log('message////${homeController.selectedOu.value}//${AppSharedPreference.getOuS
                       ? () {}
                       : () async {
                           homeController.getScoreCardController(
-                              ouId.value, homeController.selectedOu.value);
+                              homeController.ouId.value, homeController.selectedOu.value);
 
                           homeController.ouChangeController(
-                              id: ouId.value ?? 0);
+                              id: homeController.ouId.value ?? 0);
                         },
                 ),
               ),

@@ -41,6 +41,8 @@ enum MediaSource { Image, Video }
 
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
+  RxInt ouId = 0.obs;
+
   final RxBool isExpanded = false.obs;
   var postsMap = <int, PostListData>{}.obs;
   RxBool isScoreCardLoading = false.obs;
@@ -1751,8 +1753,10 @@ class HomeController extends GetxController {
 
               if (matchingOu.acronyms != null) {
                 selectedOu.value = matchingOu.acronyms!;
+                ouId.value=matchingOu.id!;
               } else {
                 selectedOu.value = "";
+                ouId.value=0;
               }
             }
           } else {
