@@ -181,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           _scrollController.jumpTo(1.0);
         },
         onVerticalDragEnd: (details) {
-          double midPoint = minHeight + (maxHeight - minHeight) * 0.1; // Smaller threshold for easier switching
+          double midPoint = minHeight + (maxHeight - minHeight) * 0.1;
           if (homeController.currentHeight.value < midPoint) {
             homeController.currentHeight.value = minHeight;
           } else {

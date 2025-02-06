@@ -136,7 +136,9 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     : const NumberAnimation(),
               ],
             )
-          : Center(
+          :
+
+      Center(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: MyRippleEffectWidget(
