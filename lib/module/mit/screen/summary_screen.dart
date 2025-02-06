@@ -966,8 +966,8 @@ class TutorialHelper {
                       fontWeight: FontWeight.w400,
                     ),
                     const SizedBox(height: 8),
-                    const AppText(
-                      text: AppString.joinNow,
+                     AppText(
+                      text: AppString().joinNow,
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       fontFamily: 'Source Sans Pro',

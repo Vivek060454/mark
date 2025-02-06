@@ -386,7 +386,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 16),
-                          const Wrap(
+                          Wrap(
                             children: [
                               AppText(
                                 text: AppString().askYourRouteLeader,
@@ -394,14 +394,14 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
                               ),
-                              AppText(
-                                text: AppString.myMarkInDoubleQuotes,
+                               AppText(
+                                text: AppString().myMarkInDoubleQuotes,
                                 color: Colors.white,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w500,
                               ),
-                              AppText(
-                                text: AppString.section,
+                               AppText(
+                                text: AppString().section,
                                 color: Colors.white,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
