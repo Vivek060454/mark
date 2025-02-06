@@ -163,47 +163,11 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> with SingleTickerPr
         elevation: 0,
         actions: const [MenuOption()],
         backgroundColor: AppColors.white,
-        leadingWidth: MediaQuery.of(context).size.width * 0.15,
-        title: SizedBox(
-          height: 45.dp,
-          child: TextField(
-            controller: serach,
-            onChanged: (val) => _performSearch(val),
-            decoration: InputDecoration(
-              hintText: AppString().search,
-
-              // hintText: "Search for “your city",
-              fillColor: AppColors.lightShadeGreyColor,
-              filled: true,
-              prefixIcon: MyRippleEffectWidget(
-                onTap: _isListening ? _stopListening : _startListening,
-                child: const IconWidget(
-                  image: IconsAsset.mic,
-                  padding: EdgeInsets.all(13),
-                ),
-              ),
-              contentPadding: const EdgeInsets.only(top: 2),
-              suffixIcon: const Padding(
-                padding: EdgeInsets.all(6.0),
-                child: IconWidget(
-                  image: IconsAsset.search,
-                  padding: EdgeInsets.all(9),
-                  backgroundColor: AppColors.primaryColor1,
-                  borderRadius: 90,
-                ),
-              ),
-              border: InputBorder.none,
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
-            ),
-          ),
-        ),
+        leadingWidth: MediaQuery.of(context).size.width * 0.5,
+        leading: Padding(
+          padding: const EdgeInsets.only(top: 16,left: 21),
+          child: AppText(text: 'Explore',fontSize: 22.dp,fontWeight: FontWeight.w600,fontFamily: AppString.tcccFontFamilyName,),
+        )
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
