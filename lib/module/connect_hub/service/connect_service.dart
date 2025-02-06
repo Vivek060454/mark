@@ -26,7 +26,7 @@ class ConnectService {
 
   static Future<http.Response> getConnectList({
     required int type,
-    int page=1,
+    required int page,
     String? query,
   }) async {
     try {
@@ -36,7 +36,7 @@ class ConnectService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall.get('${AppConfig.connectHubUrl}?connect_hub_type_id=$type&search=$query',
+      final response = await _networkAPICall.get('${AppConfig.connectHubUrl}?page=$page&connect_hub_type_id=$type&search=$query',
       header: headers);
       return response;
     } catch (e, st) {

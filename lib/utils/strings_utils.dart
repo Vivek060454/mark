@@ -243,7 +243,8 @@ class AppString {
   var popularHastags = 'Popular hastags';
 
   /// connect hub
-  var details = 'details';
+  var details = 'Details';
+
 
   /// camera
   var noBackCameraFound = 'No back camera found';

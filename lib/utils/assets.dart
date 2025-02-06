@@ -100,6 +100,9 @@ class IconsAsset {
   static const String arrowUp = '$icons/arrow_up.svg';
   static const String expand = '$icons/expand.svg';
 
+  static const String file = '$icons/file.svg';
+  static const String image = '$icons/image.svg';
+  static const String video = '$icons/video.svg';
 
 
 }
