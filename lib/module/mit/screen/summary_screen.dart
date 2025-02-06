@@ -62,7 +62,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
       }
       // !isNewUser ?
       showTutorial()
-          // : () {}
+      // : () {}
           ;
     });
     _scrollController.addListener(_onScroll);
@@ -94,7 +94,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
   void _onScroll() {
     if (_scrollController.position.pixels >=
-            _scrollController.position.maxScrollExtent &&
+        _scrollController.position.maxScrollExtent &&
         mitController.orderHistoryModel.value.data?.nextPageUrl != null &&
         !mitController.isLoadingMore.value) {
       mitController.isLoadingMore.value = true;
@@ -138,15 +138,17 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     color: AppColors.redColor,
                   ),
                   Obx(
-                    () => mitController.orderHistoryLoading.value
+                        () =>
+                    mitController.orderHistoryLoading.value
                         ? const SizedBox()
                         : AppText(
-                            text:
-                                '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.lightTextColor,
-                          ),
+                      text:
+                      '${AppString().teamS} ${mitController.orderHistoryModel
+                          .value.teamCode ?? ''}',
+                      fontSize: 10,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.lightTextColor,
+                    ),
                   ),
                   // ),
                 ],
@@ -197,366 +199,372 @@ class _SummaryScreenState extends State<SummaryScreen> {
         ),
 
         body: Obx(
-          () => mitController.orderHistoryLoading.value
+              () =>
+          mitController.orderHistoryLoading.value
               ? loadingWidget()
               : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Divider(thickness: 0.5),
+              // Stats Section
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 18.0, vertical: 4),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Divider(thickness: 0.5),
-                    // Stats Section
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 18.0, vertical: 4),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              // Custom Paint for Open Circle
-                              CustomPaint(
-                                size: const Size(
-                                    90, 90), // Adjust the size as needed
-                                painter: OpenCirclePainter(
-                                  borderColor:
-                                      AppColors.red, // Set the border color
-                                  strokeWidth:
-                                      2.0, // Adjust the stroke width as needed
-                                ),
-                              ),
-                              // Content inside the circle
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  AppText(
-                                    text: mitController.orderHistoryModel.value
-                                                .outletCovers
-                                                .toString() ==
-                                            'null'
-                                        ? '0'
-                                        : mitController.orderHistoryModel.value
-                                            .outletCovers
-                                            .toString(),
-                                    fontSize: 16.dp,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                  AppText(
-                                    textAlign: TextAlign.center,
-                                    text: AppString().outlets,
-                                    fontSize: 9.dp,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: AppString.tcccFontFamilyName,
-                                    color: AppColors.redColor,
-                                  ),
-                                  AppText(
-                                    textAlign: TextAlign.center,
-                                    text: AppString().covered,
-                                    fontSize: 9.dp,
-                                    fontWeight: FontWeight.w400,
-                                    fontFamily: AppString.tcccFontFamilyName,
-                                    color: AppColors.redColor,
-                                  ),
-                                ],
-                              ),
-                            ],
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // Custom Paint for Open Circle
+                        CustomPaint(
+                          size: const Size(
+                              90, 90), // Adjust the size as needed
+                          painter: OpenCirclePainter(
+                            borderColor:
+                            AppColors.red, // Set the border color
+                            strokeWidth:
+                            2.0, // Adjust the stroke width as needed
                           ),
-                          Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              // Custom Paint for Open Circle
-                              CustomPaint(
-                                size: const Size(
-                                    90, 90), // Adjust the size as needed
-                                painter: OpenCirclePainter(
-                                  borderColor: AppColors.dashboardColor,
-                                  // Set the border color
-                                  strokeWidth:
-                                      2.0, // Adjust the stroke width as needed
-                                ),
-                              ),
-                              // Content inside the circle
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  AppText(
-                                    text: mitController.orderHistoryModel.value
-                                                .taskCompleted
-                                                .toString() ==
-                                            'null'
-                                        ? '0'
-                                        : mitController.orderHistoryModel.value
-                                            .taskCompleted
-                                            .toString(),
-                                    fontSize: 16.dp,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                  AppText(
-                                    textAlign: TextAlign.center,
-                                    text: AppString().tasks,
-                                    fontSize: 9.dp,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: AppString.tcccFontFamilyName,
-                                    color: AppColors.dashboardColor,
-                                  ),
-                                  AppText(
-                                    textAlign: TextAlign.center,
-                                    text: AppString().completed,
-                                    fontSize: 9.dp,
-                                    fontWeight: FontWeight.w400,
-                                    fontFamily: AppString.tcccFontFamilyName,
-                                    color: AppColors.dashboardColor,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              // Custom Paint for Open Circle
-                              CustomPaint(
-                                size: const Size(
-                                    90, 90), // Adjust the size as needed
-                                painter: OpenCirclePainter(
-                                  borderColor: AppColors.orangeColor,
-                                  // Set the border color
-                                  strokeWidth:
-                                      2.0, // Adjust the stroke width as needed
-                                ),
-                              ),
-                              // Content inside the circle
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  AppText(
-                                    text: mitController.orderHistoryModel.value
-                                                .executionAchieved
-                                                .toString() ==
-                                            'null'
-                                        ? '0'
-                                        : mitController.orderHistoryModel.value
-                                            .executionAchieved
-                                            .toString(),
-                                    fontSize: 16.dp,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                  AppText(
-                                    textAlign: TextAlign.center,
-                                    text: AppString().executionsCaps,
-                                    fontSize: 9.dp,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: AppString.tcccFontFamilyName,
-                                    color: AppColors.orangeColor,
-                                  ),
-                                  AppText(
-                                    textAlign: TextAlign.center,
-                                    text: AppString().achieved,
-                                    fontSize: 9.dp,
-                                    fontWeight: FontWeight.w400,
-                                    fontFamily: AppString.tcccFontFamilyName,
-                                    color: AppColors.orangeColor,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Divider(thickness: 0.5),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AppText(
-                            key: _teamMembersKey,
-
-                            text: AppString().teamMembers,
-                            // color: AppColors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          if (AppSharedPreference.getRoleId != 2)
-                            MyRippleEffectWidget(
-                              onTap: () {
-                                showExitTeamBottomSheet(context, () async {
-                                  AppSharedPreference.clearRlIdKey();
-                                  mitController.getRole();
-                                  Get.forceAppUpdate();
-                                });
-                              },
-                              child: Row(
-                                children: [
-                                  AppText(
-                                    text: AppString().exitTeam,
-                                    // color: AppColors.white,
-                                    fontSize: 12.dp,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.red,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Icon(
-                                    Icons.logout,
-                                    color: AppColors.red,
-                                  ),
-                                ],
-                              ),
+                        ),
+                        // Content inside the circle
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AppText(
+                              text: mitController.orderHistoryModel.value
+                                  .outletCovers
+                                  .toString() ==
+                                  'null'
+                                  ? '0'
+                                  : mitController.orderHistoryModel.value
+                                  .outletCovers
+                                  .toString(),
+                              fontSize: 16.dp,
+                              fontWeight: FontWeight.w600,
                             ),
-                        ],
-                      ),
-                    ),
-                    // Team Members Section
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      // Padding for inner content
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // const SizedBox(height: 20),
-                          Obx(() {
-                            final teamMembers = mitController
-                                .orderHistoryModel.value.teamMembers;
-                            if (teamMembers == null || teamMembers.isEmpty) {
-                              return SizedBox(
-                                width: MediaQuery.sizeOf(context).width,
-                                child: Center(
-                                  child: AppText(
-                                    text: AppString().noDataFound,
-                                    color: AppColors.white,
-                                  ),
-                                ),
-                              );
-                            }
-
-                            return SizedBox(
-                              height: 100,
-                              child: ListView.builder(
-                                padding: EdgeInsets.zero,
-                                scrollDirection: Axis.horizontal,
-                                itemCount: teamMembers.length ?? 0,
-                                itemBuilder: (context, index) {
-                                  final member = teamMembers[index];
-                                  return TeamMemberAvatar(
-                                      name: member.name ?? "",
-                                      imageUrl: member.profileImage,
-                                      color: getRandomColorForIndex(index, [
-                                        AppColors.red,
-                                        AppColors.orangeColorLight,
-                                        AppColors.secondaryColor,
-                                        AppColors.dashboardColor,
-                                      ]));
-                                },
-                              ),
-                            );
-                          }),
-                        ],
-                      ),
-                    ),
-                    const Divider(
-                      thickness: 0.5,
-                    ),
-
-                    // Center(
-                    //     child: Padding(
-                    //       padding: const EdgeInsets.all(8.0),
-                    //       child: Image.asset('assets/icons/vertical_lines.png'),
-                    //     )),
-                    // Orders History Section
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: AppText(
-                        key: _ordersKey,
-                        text: AppString().summary,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w400,
-                        fontFamily: AppString.tcccFontFamilyName,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    // Order Items
-                    Expanded(
-                      child: (mitController
-                                      .orderHistoryModel.value.data?.data ??
-                                  [])
-                              .isEmpty
-                          ?  Center(
-                              child: AppText(
-                                text: AppString().noOrderFound,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: AppString.tcccFontFamilyName,
-                              ),
-                            )
-                          : ListView.builder(
-                              controller: _scrollController,
-                              shrinkWrap: true,
-                              itemCount: (mitController.orderHistoryModel.value
-                                          .data?.data?.length ??
-                                      0) +
-                                  (mitController.isLoadingMore.value ? 1 : 0),
-                              itemBuilder: (context, index) {
-                                if (index ==
-                                    mitController.orderHistoryModel.value.data
-                                        ?.data?.length) {
-                                  return Padding(
-                                    padding: EdgeInsets.only(bottom: 200.dp),
-                                    child: Center(
-                                      child: loadingWidget(),
-                                    ),
-                                  );
-                                }
-                                var data = mitController
-                                    .orderHistoryModel.value.data?.data?[index];
-                                return OrderItem(
-                                  isConnectedToInternet: isConnectedToInternet,
-                                  onTap: () async {
-                                    mitController.checkAndClearRlData();
-                                    if ((AppSharedPreference.getRlId ?? '')
-                                        .isNotEmpty) {
-                                      Get.to(
-                                        () => TaskFormScreen(
-                                          isEdit: true,
-                                          id: mitController.orderHistoryModel
-                                                  .value.data?.data?[index].id
-                                                  .toString() ??
-                                              '',
-                                        ),
-                                      );
-                                    }
-                                  },
-                                  title: data?.outletName ?? '',
-                                  channel: data?.channelName ?? '',
-                                  ouName: data?.ouName ?? '',
-                                  status:
-                                      (data?.submittedAnswerFlag.toString() ??
-                                                  '')
-                                              .contains('0')
-                                          ? AppString().inProgress
-                                          : AppString().completedCaps,
-                                  bgColor: getRandomColorForIndex(index, [
-                                    AppColors.orderCardColorF1,
-                                    AppColors.orderCardColorF2,
-                                  ]),
-                                  statusColor: getRandomColorForIndex(index, [
-                                    AppColors.orangeColorLight,
-                                    AppColors.greenDarkColor,
-                                  ]),
-                                  submittedAnswerFlag:
-                                      data?.submittedAnswerFlag ?? <int>[],
-                                );
-                              },
-                              padding: const EdgeInsets.all(16),
+                            AppText(
+                              textAlign: TextAlign.center,
+                              text: AppString().outlets,
+                              fontSize: 9.dp,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: AppString.tcccFontFamilyName,
+                              color: AppColors.redColor,
                             ),
+                            AppText(
+                              textAlign: TextAlign.center,
+                              text: AppString().covered,
+                              fontSize: 9.dp,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppString.tcccFontFamilyName,
+                              color: AppColors.redColor,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-
-                    const SizedBox(height: 80),
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // Custom Paint for Open Circle
+                        CustomPaint(
+                          size: const Size(
+                              90, 90), // Adjust the size as needed
+                          painter: OpenCirclePainter(
+                            borderColor: AppColors.dashboardColor,
+                            // Set the border color
+                            strokeWidth:
+                            2.0, // Adjust the stroke width as needed
+                          ),
+                        ),
+                        // Content inside the circle
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AppText(
+                              text: mitController.orderHistoryModel.value
+                                  .taskCompleted
+                                  .toString() ==
+                                  'null'
+                                  ? '0'
+                                  : mitController.orderHistoryModel.value
+                                  .taskCompleted
+                                  .toString(),
+                              fontSize: 16.dp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            AppText(
+                              textAlign: TextAlign.center,
+                              text: AppString().tasks,
+                              fontSize: 9.dp,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: AppString.tcccFontFamilyName,
+                              color: AppColors.dashboardColor,
+                            ),
+                            AppText(
+                              textAlign: TextAlign.center,
+                              text: AppString().completed,
+                              fontSize: 9.dp,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppString.tcccFontFamilyName,
+                              color: AppColors.dashboardColor,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // Custom Paint for Open Circle
+                        CustomPaint(
+                          size: const Size(
+                              90, 90), // Adjust the size as needed
+                          painter: OpenCirclePainter(
+                            borderColor: AppColors.orangeColor,
+                            // Set the border color
+                            strokeWidth:
+                            2.0, // Adjust the stroke width as needed
+                          ),
+                        ),
+                        // Content inside the circle
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AppText(
+                              text: mitController.orderHistoryModel.value
+                                  .executionAchieved
+                                  .toString() ==
+                                  'null'
+                                  ? '0'
+                                  : mitController.orderHistoryModel.value
+                                  .executionAchieved
+                                  .toString(),
+                              fontSize: 16.dp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            AppText(
+                              textAlign: TextAlign.center,
+                              text: AppString().executionsCaps,
+                              fontSize: 9.dp,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: AppString.tcccFontFamilyName,
+                              color: AppColors.orangeColor,
+                            ),
+                            AppText(
+                              textAlign: TextAlign.center,
+                              text: AppString().achieved,
+                              fontSize: 9.dp,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppString.tcccFontFamilyName,
+                              color: AppColors.orangeColor,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ],
                 ),
+              ),
+              const Divider(thickness: 0.5),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    AppText(
+                      key: _teamMembersKey,
+
+                      text: AppString().teamMembers,
+                      // color: AppColors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    if (AppSharedPreference.getRoleId != 2)
+                      MyRippleEffectWidget(
+                        onTap: () {
+                          showExitTeamBottomSheet(context, () async {
+                            AppSharedPreference.clearRlIdKey();
+                            mitController.getRole();
+                            Get.forceAppUpdate();
+                          });
+                        },
+                        child: Row(
+                          children: [
+                            AppText(
+                              text: AppString().exitTeam,
+                              // color: AppColors.white,
+                              fontSize: 12.dp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.red,
+                            ),
+                            const SizedBox(width: 8),
+                            Icon(
+                              Icons.logout,
+                              color: AppColors.red,
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              // Team Members Section
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                // Padding for inner content
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // const SizedBox(height: 20),
+                    Obx(() {
+                      final teamMembers = mitController
+                          .orderHistoryModel.value.teamMembers;
+                      if (teamMembers == null || teamMembers.isEmpty) {
+                        return SizedBox(
+                          width: MediaQuery
+                              .sizeOf(context)
+                              .width,
+                          child: Center(
+                            child: AppText(
+                              text: AppString().noDataFound,
+                              color: AppColors.white,
+                            ),
+                          ),
+                        );
+                      }
+
+                      return SizedBox(
+                        height: 100,
+                        child: ListView.builder(
+                          padding: EdgeInsets.zero,
+                          scrollDirection: Axis.horizontal,
+                          itemCount: teamMembers.length ?? 0,
+                          itemBuilder: (context, index) {
+                            final member = teamMembers[index];
+                            return TeamMemberAvatar(
+                                name: member.name ?? "",
+                                imageUrl: member.profileImage,
+                                color: getRandomColorForIndex(index, [
+                                  AppColors.red,
+                                  AppColors.orangeColorLight,
+                                  AppColors.secondaryColor,
+                                  AppColors.dashboardColor,
+                                ]));
+                          },
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
+              const Divider(
+                thickness: 0.5,
+              ),
+
+              // Center(
+              //     child: Padding(
+              //       padding: const EdgeInsets.all(8.0),
+              //       child: Image.asset('assets/icons/vertical_lines.png'),
+              //     )),
+              // Orders History Section
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: AppText(
+                  key: _ordersKey,
+                  text: AppString().summary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: AppString.tcccFontFamilyName,
+                ),
+              ),
+              const SizedBox(height: 8),
+              // Order Items
+              Expanded(
+                child: (mitController
+                    .orderHistoryModel.value.data?.data ??
+                    [])
+                    .isEmpty
+                    ? Center(
+                  child: AppText(
+                    text: AppString().noOrderFound,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                )
+                    : ListView.builder(
+                  controller: _scrollController,
+                  shrinkWrap: true,
+                  itemCount: (mitController.orderHistoryModel.value
+                      .data?.data?.length ??
+                      0) +
+                      (mitController.isLoadingMore.value ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    if (index ==
+                        mitController.orderHistoryModel.value.data
+                            ?.data?.length) {
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 200.dp),
+                        child: Center(
+                          child: loadingWidget(),
+                        ),
+                      );
+                    }
+                    var data = mitController
+                        .orderHistoryModel.value.data?.data?[index];
+                    return OrderItem(
+                      isConnectedToInternet: isConnectedToInternet,
+                      onTap: () async {
+                        mitController.checkAndClearRlData();
+                        if ((AppSharedPreference.getRlId ?? '')
+                            .isNotEmpty) {
+                          Get.to(
+                                () =>
+                                TaskFormScreen(
+                                  isEdit: true,
+                                  id: mitController.orderHistoryModel
+                                      .value.data?.data?[index].id
+                                      .toString() ??
+                                      '',
+                                ),
+                          );
+                        }
+                      },
+                      title: data?.outletName ?? '',
+                      channel: data?.channelName ?? '',
+                      ouName: data?.ouName ?? '',
+                      status:
+                      (data?.submittedAnswerFlag.toString() ??
+                          '')
+                          .contains('0')
+                          ? AppString().inProgress
+                          : AppString().completedCaps,
+                      bgColor: getRandomColorForIndex(index, [
+                        AppColors.orderCardColorF1,
+                        AppColors.orderCardColorF2,
+                      ]),
+                      statusColor: getRandomColorForIndex(index, [
+                        AppColors.orangeColorLight,
+                        AppColors.greenDarkColor,
+                      ]),
+                      submittedAnswerFlag:
+                      data?.submittedAnswerFlag ?? <int>[],
+                    );
+                  },
+                  padding: const EdgeInsets.all(16),
+                ),
+              ),
+
+              const SizedBox(height: 80),
+            ],
+          ),
         ),
         floatingActionButton: SizedBox(
-          width: MediaQuery.sizeOf(context).width / 2.6,
+          width: MediaQuery
+              .sizeOf(context)
+              .width / 2.6,
           child: Padding(
             padding: EdgeInsets.only(bottom: 60.dp),
             child: ElevatedButton(
@@ -568,7 +576,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     context: context,
                     isScrollControlled: true,
                     backgroundColor: AppColors.lightShadeGreyColor,
-                    builder: (context) => const CreateOrderScreen(
+                    builder: (context) =>
+                    const CreateOrderScreen(
                       isEdit: false,
                     ),
                   );
@@ -641,11 +650,12 @@ class TeamMemberAvatar extends StatelessWidget {
               imageUrl: imageUrl ?? '',
               height: 35.dp,
               width: 35.dp,
-              errorWidget: (p0, p1, p2) => SizedBox(
-                height: 35.dp,
-                width: 35.dp,
-                child: Image.asset('assets/icons/person.png'),
-              ),
+              errorWidget: (p0, p1, p2) =>
+                  SizedBox(
+                    height: 35.dp,
+                    width: 35.dp,
+                    child: Image.asset('assets/icons/person.png'),
+                  ),
             ),
             const SizedBox(height: 4),
             AppText(
@@ -674,14 +684,24 @@ class TeamMemberAvatarForTutorial extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: roundNetworkCacheImgWidget(
-        imageUrl: imageUrl ?? '',
-        height: 35.dp,
-        width: 35.dp,
-        errorWidget: (p0, p1, p2) => SizedBox(
-          height: 35.dp,
-          width: 35.dp,
-          child: Image.asset('assets/icons/person.png'),
+      child: CircleAvatar(
+        radius: 35.dp / 2, // Half of height/width for proper circular shape
+        backgroundColor: Colors.transparent, // Optional: remove any background
+        child: ClipOval(
+          child: roundNetworkCacheImgWidget(
+            imageUrl: imageUrl ?? '',
+            height: 35.dp,
+            width: 35.dp,
+            fit: BoxFit.cover,
+            // Ensures the image fills the circle
+            errorWidget: (context, url, error) =>
+                Image.asset(
+                  'assets/icons/person.png',
+                  fit: BoxFit.cover, // Ensures it fills the circular area
+                  height: 35.dp,
+                  width: 35.dp,
+                ),
+          ),
         ),
       ),
     );
@@ -775,8 +795,12 @@ class OrderItem extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                     ),
                     SizedBox(
-                      width: MediaQuery.sizeOf(context).width / 2.3,
-                      height: MediaQuery.sizeOf(context).height * 0.03,
+                      width: MediaQuery
+                          .sizeOf(context)
+                          .width / 2.3,
+                      height: MediaQuery
+                          .sizeOf(context)
+                          .height * 0.03,
                       child: ListView.builder(
                         padding: const EdgeInsets.only(left: 8),
                         scrollDirection: Axis.horizontal,
@@ -921,7 +945,8 @@ class TutorialHelper {
 
         return true;
       },
-    )..show(context: context);
+    )
+      ..show(context: context);
   }
 
   static List<TargetFocus> createTargets({
@@ -966,7 +991,7 @@ class TutorialHelper {
                       fontWeight: FontWeight.w400,
                     ),
                     const SizedBox(height: 8),
-                     AppText(
+                    AppText(
                       text: AppString().joinNow,
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -1001,7 +1026,9 @@ class TutorialHelper {
                     Row(
                       children: [
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width / 4,
+                          width: MediaQuery
+                              .sizeOf(context)
+                              .width / 4,
                         ),
                         TextButton(
                           onPressed: () {
@@ -1009,18 +1036,22 @@ class TutorialHelper {
                           },
                           child: AppText(
                             text: AppString().skip,
-                            color: Colors.grey,
+                            color: AppColors.blackTextColor,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width / 9,
+                          width: MediaQuery
+                              .sizeOf(context)
+                              .width / 9,
                         ),
                         ElevatedButton(
                           onPressed: () {
                             controller.next();
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
+                            backgroundColor: AppColors.red,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -1071,16 +1102,18 @@ class TutorialHelper {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const AppText(
-                      text: "2/4",
-                      color: Colors.grey,
-                      fontSize: 12,
+                    AppText(
+                      text: AppString().twoByFour,
+                      color: AppColors.blackTextColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
                     ),
                     const SizedBox(height: 8),
-                    const AppText(
-                      text: "Team Members",
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                    AppText(
+                      text: AppString().teamMembers,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: 'Source Sans Pro',
                     ),
                     SizedBox(
                       height: 90,
@@ -1152,7 +1185,7 @@ class TutorialHelper {
                   stepNumber: "3/4",
                   title: "Your activity summary",
                   description:
-                      "Check your in-progress and completed executions here....",
+                  "Check your in-progress and completed executions here....",
                   controller: controller,
                 ),
               );
