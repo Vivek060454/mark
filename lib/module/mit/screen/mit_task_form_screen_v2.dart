@@ -30,8 +30,9 @@ import 'dart:math' as math;
 class TaskFormScreenV2 extends StatefulWidget {
   final bool isEdit;
   final String? id;
+  final List<int>? submittedAns;
 
-  const TaskFormScreenV2({super.key, required this.isEdit, this.id});
+  const TaskFormScreenV2({super.key, required this.isEdit, this.id,  this.submittedAns});
 
   @override
   TaskFormScreenV2State createState() => TaskFormScreenV2State();
@@ -39,7 +40,7 @@ class TaskFormScreenV2 extends StatefulWidget {
 
 class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   final MitController mitController = Get.find();
-  bool isExpand = false;
+  List<bool>? isExpand = [];
   late PageController _pageController;
   int currentPage = 0;
   SwiperController _swiperController = SwiperController();
@@ -59,6 +60,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         getEditApiCall();
       });
     }
+    print("edit. ${widget.isEdit}");
+    List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length??0, ((index)=>isExpand?.add(false)));
+
   }
 
   @override
@@ -70,9 +74,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   getEditApiCall() async {
     mitController.isLoadingImages.value = true;
     mitController.clearCons();
-    await mitController.getEditFormDataApi(widget.id ?? '');
+    await mitController.getEditFormDataApi(widget.id ?? '').then((onValue){
+
+    });
     mitController.answerList.clear();
     mitController.argDataList.clear();
+    // List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length??0, ((index)=>isExpand.add(false)));
 
     if (mitController.editFormDataModel.value.data != null) {
       final data = mitController.editFormDataModel.value.orders!;
@@ -82,10 +89,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
       mitController.channelIndex.value = mitController.channelDataModel.value.data?.indexWhere((channel) => channel.id == data.channelId) ?? -1;
       final milestones = mitController.editFormDataModel.value.data?.milestones ?? [];
       final orderTasks = data.ordertask ?? [];
-
       for (int i = 0; i < milestones.length; i++) {
         if (mitController.argDataList.length <= i) {
           mitController.argDataList.add(<String>[].obs);
+
         }
         if (mitController.answerList.length <= i) {
           mitController.answerList.add(RxString(''));
@@ -386,9 +393,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       ),*/
                       Container(
                         height: 450,
-                        width: 480,
+                        width: 500,
                         child: Swiper(
                           controller: _swiperController,
+                          itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??0,
                           index: currentPage,
                           onIndexChanged: (int index) {
                             setState(() {
@@ -400,15 +408,16 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
                                 var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
                             return FlipCard(
-                              isExpanded: isExpand,
+                              isExpanded: isExpand?[index] ?? false,
                               frontWidget: ClipRRect(
                                 borderRadius: BorderRadius.circular(16),
                                 child: Stack(
                                   children: [
                                     Container(
                                       height: 450,
-                                      width: 480,
+                                      width: 400,
                                       decoration: BoxDecoration(
+                                        border: Border.all(color: AppColors.black),
                                         boxShadow: [
                                           BoxShadow(
                                             color: Colors.black.withOpacity(0.1),
@@ -435,14 +444,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             children: [
                                               AppText(
                                                 text: 'Task ${index + 1}',
-                                                color: AppColors.black,
+                                                color: AppColors.white,
                                                 fontWeight: FontWeight.w600,
                                                 fontSize: 30.dp,
                                               ),
                                               AppText(
                                                 text: 'Tap to view',
                                                 fontSize: 15.dp,
-                                                color: AppColors.black,
+                                                color: AppColors.white,
                                                 fontWeight: FontWeight.w600,
                                               ),
                                             ],
@@ -451,7 +460,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           GestureDetector(
                                             onTap: () {
                                               setState(() {
-                                                isExpand = true;
+                                                isExpand?[index] = true;
                                               });
                                             },
                                             child: Container(
@@ -482,14 +491,24 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 ),
                               ),
                               backWidget: Container(
-                                height: 400,
-                                width: 480,
+                                height: 440,
+                                width: 500,
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: AppColors.black),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.1),
+                                      offset: Offset(1, 4),
+                                      blurRadius: 1,
+                                      spreadRadius: 1,
+                                    )
+                                  ],
                                 ),
                                 padding: EdgeInsets.all(15),
                                 child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       children: [
@@ -507,7 +526,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         GestureDetector(
                                           onTap: () {
                                             setState(() {
-                                              isExpand = false;
+                                              isExpand?[index] = false;
                                             });
                                           },
                                           child: SvgPicture.asset("assets/icons/cancel.svg"),
@@ -620,14 +639,22 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         ),
                                       ],
                                     ),
+                                    SizedBox(height: 15,),
+                                    Center(
+                                      child: AppText(
+                                          text:  (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty) ? "Completed".toUpperCase():"INCOMPLETE".toUpperCase(),
+                                        color: (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty) ? AppColors.green:AppColors.selectedYellow,
+                                        fontSize: 14.dp,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    )
                                   ],
                                 ),
                               ),
                             );
                           },
-                          itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
                           itemWidth: 300.0,
-                          curve: Curves.bounceInOut,
+                          curve: Curves.fastEaseInToSlowEaseOut,
                           layout: SwiperLayout.STACK,
                           axisDirection: AxisDirection.right,
 
@@ -885,44 +912,43 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 //   duration: const Duration(milliseconds: 300),
                                 //   curve: Curves.fastLinearToSlowEaseIn,
                                 // );
-                                isExpand = false;
-                                setState(() {});
+                               isExpand?.clear();
+                               List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length??0, ((index)=>isExpand?.add(false)));
+
+                               setState(() {});
                               },
                               child: const Icon(
                                 Icons.arrow_back_ios,
                                 color: AppColors.redColor,
                               )),
                         // if (currentPage > 0) const SizedBox(width: 16),
-                        ...List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
+                        ...List.generate(widget.submittedAns != null ? widget.submittedAns?.length ?? 0 : mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
                             (index) {
-                          var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                          // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
                           return Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 4),
                             child: TweenAnimationBuilder<double>(
                               duration: const Duration(milliseconds: 300),
                               tween: Tween<double>(
                                 begin: 1.0,
-                                end: index == currentPage ? 1.2 : 1.0,
+                                end: index == currentPage ? 1.3 : 1.0,
                               ),
                               builder: (context, scale, child) {
                                 return Transform.scale(
                                   scale: scale,
                                   child: Container(
-                                    width:  index == currentPage ? 30:25,
-                                    height:  index == currentPage ?30:25,
+                                    width:  index == currentPage ? 30:22,
+                                    height:  index == currentPage ?30:22,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: /* index < completedTasks.length && completedTasks[index]
+                                      color: ( widget.submittedAns != null && widget.submittedAns?[index] ==1)
                                     ? Colors.green
-                                    : */
-                                          Colors.grey.shade300,
+                                    : Colors.grey.shade300,
                                     ),
                                     child: Center(
-                                      child: Icon(
-                                        /* index < completedTasks.length && completedTasks[index]
+                                      child: Icon((widget.submittedAns != null  && widget.submittedAns?[index] ==1)
                                       ? Icons.check
-                                      : */
-                                        Icons.close,
+                                      : Icons.close,
                                         color: Colors.white,
                                         size: 18,
                                       ),
@@ -942,7 +968,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 //   duration: const Duration(milliseconds: 300),
                                 //   curve: Curves.fastLinearToSlowEaseIn,
                                 // );
-                                isExpand = false;
+                                isExpand?.clear();
+                                List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length??0, ((index)=>isExpand?.add(false)));
                                 setState(() {});
                               },
                               child: const Icon(
@@ -1155,6 +1182,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),

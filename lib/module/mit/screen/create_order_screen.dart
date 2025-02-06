@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:mark_app/helper/save_offline_image.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/edit_channel_data_model.dart';
+import 'package:mark_app/module/mit/screen/mit_task_form_screen_v2.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
@@ -284,7 +285,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                                 } else {
                                                   Get.back();
 
-                                                  Get.to(TaskFormScreen(
+                                                  Get.to(TaskFormScreenV2(
                                                     isEdit: widget.isEdit,
                                                   ));
                                                 }

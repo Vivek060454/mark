@@ -21,6 +21,7 @@ import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/chatroom/screen/single_chat_room.dart';
 import '../../module/home/post_screen.dart';
 import '../../module/home/widget/crate_post_widget.dart';
+import '../../module/mit/screen/mit_task_form_screen_v2.dart';
 import '../../module/profile/screen/ou_screen.dart';
 import '../../module/profile/service/privacy_policy.dart';
 
@@ -126,7 +127,7 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: mitTaskFormScreen,
-      page: () => TaskFormScreen(
+      page: () => TaskFormScreenV2(
         isEdit: false,
       ),
       transition: defaultTransition,

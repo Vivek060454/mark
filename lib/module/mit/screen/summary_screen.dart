@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -510,12 +512,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 return OrderItem(
                                   isConnectedToInternet: isConnectedToInternet,
                                   onTap: () async {
+                                    // print("submitted ${data?.submittedAnswerFlag}");
                                     mitController.checkAndClearRlData();
                                     if ((AppSharedPreference.getRlId ?? '')
                                         .isNotEmpty) {
                                       Get.to(
                                         () =>
                                             TaskFormScreenV2(
+                                              submittedAns: data?.submittedAnswerFlag ?? <int>[],
                                           isEdit: true,
                                           id: mitController.orderHistoryModel
                                                   .value.data?.data?[index].id
