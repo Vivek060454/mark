@@ -17,11 +17,11 @@ class AppString {
   static const interFont = 'inter';
 
   ///bottom Navigation bar
-  static const home = 'Home';
-  static const myMark = "My Mark";
-  static const dashboard = 'Dashboard';
-  static const photos = 'Photos';
-  static const explore = 'Explore';
+ var home = 'Home';
+ var myMark = "My Mark";
+ var dashboard = 'Dashboard';
+ var photos = 'Photos';
+ var explore = 'Explore';
 
   /// other words
   var success = 'Success';
