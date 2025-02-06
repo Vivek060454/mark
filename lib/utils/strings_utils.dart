@@ -125,7 +125,7 @@ class AppString {
   var comments = 'Comments';
   var newPost = 'New post';
   var editPost = 'Edit post';
-  var writeWhatOnYourMind = 'Write what’s on your mind';
+  var writeWhatOnYourMind = 'Start typing here....';
   var connectNow = 'Connect Now';
   var marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
   var showMore = 'Show more';
