@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/camera_module/widgets/box_widget.dart';
 import 'package:mark_app/module/camera_module/widgets/camera_view_singleton.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:pytorch_lite/pytorch_lite.dart';
 
 class CameraControllerX extends GetxController {
@@ -38,6 +39,10 @@ class CameraControllerX extends GetxController {
           (camera) => camera.lensDirection == CameraLensDirection.back,
     );
     if (backCamera.toString() == 'null') {
+      AppSnackBar.showSnackBar(
+        title: AppString().errorWord,
+        message: AppString().noBackCameraFound,
+      );
       throw Exception("No back camera found");
     } else {
       cameraController = CameraController(
@@ -264,11 +269,10 @@ class CameraControllerX extends GetxController {
       boundingBoxes2([]);
 
       log('Error run Object Detection : $e\n$st');
-      AppSnackBar.showSnackBar(
-        title: 'Error',
-        message: 'Failed to detect object: $e',
-        backgroundColor: Colors.green.withOpacity(0.7),
-      );
+      // AppSnackBar.showSnackBar(
+      //   title: AppString().errorWord,
+      //   message: 'Failed to detect object: $e',
+      // );
     }
   }
 

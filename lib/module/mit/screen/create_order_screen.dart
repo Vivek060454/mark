@@ -295,7 +295,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                                   mitController.selectChannelId
                                                       .value.isEmpty) {
                                                 AppSnackBar.showSnackBar(
-                                                  title: AppString().error,
+                                                  title: AppString().errorWord,
                                                   message: AppString()
                                                       .pleaseSelectChannel,
                                                 );

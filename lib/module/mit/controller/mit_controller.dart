@@ -20,6 +20,7 @@ import 'package:mark_app/model/team_member_model.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/service/mit_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:path_provider/path_provider.dart';
 
 class MitController extends GetxController {
@@ -107,7 +108,7 @@ class MitController extends GetxController {
             errorInApiCall.value = true;
             fetchLocalChannelData();
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -119,7 +120,7 @@ class MitController extends GetxController {
           errorInApiCall.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -135,7 +136,7 @@ class MitController extends GetxController {
           errorInApiCall.value = true;
           fetchLocalChannelData();
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
@@ -144,7 +145,7 @@ class MitController extends GetxController {
       errorInApiCall.value = true;
       fetchLocalChannelData();
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isChannelLoading.value = false;
@@ -181,7 +182,7 @@ class MitController extends GetxController {
         } else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
         }
@@ -190,7 +191,7 @@ class MitController extends GetxController {
       } else if (response.statusCode == 401 || response.statusCode == 408) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
-          title: 'Error',
+          title: AppString().errorWord,
           message: json["message"],
         );
         if (response.statusCode == 401) {
@@ -203,13 +204,13 @@ class MitController extends GetxController {
       }
       else {
         AppSnackBar.showSnackBar(
-          title: 'Error Status Code ${response.statusCode}',
+          title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
         );
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isEditDataLoading.value = false;
@@ -238,7 +239,7 @@ class MitController extends GetxController {
           log("connectWithRlController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              title: 'Success',
+              title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
             );
@@ -248,7 +249,7 @@ class MitController extends GetxController {
           } else {
             Get.back();
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
             isConnectWithRlLoading.value = false;
@@ -265,7 +266,7 @@ class MitController extends GetxController {
             Get.back();
           }
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
         }
@@ -276,7 +277,7 @@ class MitController extends GetxController {
         else {
           Get.back();
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
@@ -284,7 +285,7 @@ class MitController extends GetxController {
     } catch (e, st) {
       Get.back();
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isConnectWithRlLoading.value = false;
@@ -312,14 +313,14 @@ class MitController extends GetxController {
         // );
       } else {
         AppSnackBar.showSnackBar(
-          title: 'No Data',
-          message: 'No channel data found in local storage.',
+          title: AppString().noData,
+          message: AppString().noChannelDataFoundInLocalStorage,
         );
       }
     } catch (e, st) {
       log('Error fetching data from local storage: $e $st');
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
     }
@@ -486,7 +487,7 @@ class MitController extends GetxController {
           if (json['status'] == 'success') {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
-              title: 'Success',
+              title: AppString().success,
               backgroundColor: AppColors.successColour,
               message: json["message"],
             );
@@ -500,7 +501,7 @@ class MitController extends GetxController {
             }
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -509,7 +510,7 @@ class MitController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -521,14 +522,14 @@ class MitController extends GetxController {
         }
         else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isSubmitLoading.value = false;
@@ -557,7 +558,7 @@ class MitController extends GetxController {
           if (json['status'] == 'success') {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
-              title: 'Success',
+              title: AppString().success,
               backgroundColor: AppColors.successColour,
               message: json["message"],
             );
@@ -570,7 +571,7 @@ class MitController extends GetxController {
             //     lastSubmissionDate.value.toIso8601String());
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
             return false;
@@ -581,7 +582,7 @@ class MitController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -590,7 +591,7 @@ class MitController extends GetxController {
           return false;
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
           return false;
@@ -598,7 +599,7 @@ class MitController extends GetxController {
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       log('$e,$st');
@@ -651,7 +652,7 @@ class MitController extends GetxController {
             // await DatabaseHelper.instance.insertJsonData(json);
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -660,7 +661,7 @@ class MitController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -672,14 +673,14 @@ class MitController extends GetxController {
         }
         else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       orderHistoryLoading.value = false;
@@ -721,7 +722,7 @@ class MitController extends GetxController {
           } else {
             errorInApiCall.value = true;
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -732,7 +733,7 @@ class MitController extends GetxController {
           errorInApiCall.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -745,7 +746,7 @@ class MitController extends GetxController {
         else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
@@ -753,7 +754,7 @@ class MitController extends GetxController {
     } catch (e, st) {
       errorInApiCall.value = true;
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isChannelLoading.value = false;
@@ -794,7 +795,7 @@ class MitController extends GetxController {
           } else {
             errorInApiCall.value = true;
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -805,7 +806,7 @@ class MitController extends GetxController {
           errorInApiCall.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -819,7 +820,7 @@ class MitController extends GetxController {
         else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
@@ -827,7 +828,7 @@ class MitController extends GetxController {
     } catch (e, st) {
       errorInApiCall.value = true;
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isChannelLoading.value = false;

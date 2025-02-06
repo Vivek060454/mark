@@ -36,8 +36,7 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -48,8 +47,7 @@ class MitDashboardController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -57,7 +55,7 @@ class MitDashboardController extends GetxController {
           }
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             backgroundColor: AppColors.red,
             message: response.body,
           );
@@ -65,9 +63,8 @@ class MitDashboardController extends GetxController {
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -92,8 +89,7 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -102,8 +98,7 @@ class MitDashboardController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -113,17 +108,15 @@ class MitDashboardController extends GetxController {
           log('erorr/////${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -148,8 +141,7 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -158,8 +150,7 @@ class MitDashboardController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -169,17 +160,15 @@ class MitDashboardController extends GetxController {
           log('erorr/////${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -204,8 +193,7 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -214,8 +202,7 @@ class MitDashboardController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -225,7 +212,7 @@ class MitDashboardController extends GetxController {
           log('erorr/////${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             backgroundColor: AppColors.red,
             message: response.body,
           );
@@ -233,9 +220,8 @@ class MitDashboardController extends GetxController {
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 

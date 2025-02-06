@@ -3,7 +3,9 @@ import 'package:mark_app/module/select_language_and_avatar/controller/select_lan
 
 class AppString {
   static SelectLanguageAndAvatarController _languageAndAvatarController = Get.find();
+  // var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcome ?? 'Welcome To';
 
+  /// app usages
   static const appName = 'Mark';
   static const developedByKSPL = 'Developed By Kanishka Software Pvt Ltd';
   static const fontFamilyName = 'OpenSans';
@@ -13,10 +15,6 @@ class AppString {
   static const aBeeZeeFont = 'ABeeZee';
   static const interFont = 'inter';
 
-  ///const
-  var errorWord = 'Error';
-
-
   ///bottomNav
   static const home = 'Home';
   static const myMark = "My Mark";
@@ -24,12 +22,18 @@ class AppString {
   static const photos = 'Photos';
   static const explore = 'Explore';
 
-  ///chatRoom
-  var pinnedChat = "Pinned chat";
-  var allChats = "All chats";
-
-
-  ///
+  /// other words
+  var success = 'Success';
+  var errorWord = 'Error';
+  var internet = 'Internet';
+  var checkYourInternetConnection = 'Check Your Internet Connection!';
+  var serverError = 'Server Error';
+  var errorStatusCode = 'Error Status Code';
+  var noMoreDataAvailable = 'No more data available';
+  var youHaveReachedTheLastPage = 'You have reached the last page.';
+  var requestTimeOutPleaseTryAgainWithBetterConnection = 'Request time out!! Please try again with better connection';
+  var unauthorisedLoginSessionExpired = 'Unauthorised...Login session expired';
+  var tooManyAttempts = 'Too many attempts';
   var loading = 'Loading';
   var pleaseWait = 'Please wait';
   var verifyingYou = 'we are verifying you....';
@@ -37,7 +41,6 @@ class AppString {
   var saveChanges = 'Save changes';
 
   /// splash screen
-  // var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcome ?? 'Welcome To';
   var welcomeTo = 'Welcome To';
 
   /// login screen
@@ -134,6 +137,26 @@ class AppString {
   var addMedia = "Add media";
   var yourPostIsBeenSharing = "Your post is been sharing";
   var noMediaFound = "No media found";
+  var limitReached = "Limit Reached";
+  var youCanOnlyPickUpTo20MediaFiles = "You can only pick up to 20 media files.";
+  var failedToPickMediaPleaseTryAgain = "Failed to pick media. Please try again.";
+  var fileTooLarge = "File Too Large";
+  var videosMustBeLessThan20MB = "Videos must be less than 20MB.";
+  var videoTooLong = "Video Too Long";
+  var videosMustBeLessThan10MinutesLong = "Videos must be less than 10 minutes long.";
+  var image = "Image";
+  var video = "Video";
+  var chooseMediaType = "Choose media type";
+  var pleaseAddACaptionOrMediaToPost = "Please add a caption or media to post.";
+  var offlineMode = "Offline Mode";
+  var postSavedLocallyAndWillBeUploadedWhenOnline = "Post saved locally and will be uploaded when online.";
+  var offlinePostUploadedSuccessfully = "Offline post uploaded successfully!";
+  var unableToFindCommentAtThisIndex = "Unable to find comment at this index.";
+  var anUnexpectedErrorOccurred = "An unexpected error occurred. ";
+  var failedToCompressVideo = "Failed to compress video.";
+  var failedToCompressMedia = "Failed to compress media.";
+  var noData = 'No Data';
+  var noChannelDataFoundInLocalStorage = 'No channel data found in local storage.';
 
   /// mit
   var takeAPhoto = 'Take a photo';
@@ -178,9 +201,14 @@ class AppString {
   var completedCaps = 'Completed';
   var pleaseEnterOutlet = 'Please enter outlet name';
   var onlyNumberLetter = 'Only letters, numbers, and spaces are allowed';
-  var error = 'Error';
   var pleaseSelectChannel = 'Please select channel';
   var moveToTask = "Move to tasks";
+  var pleaseAddOutletName = 'Please add outlet name';
+  var onlyLettersNumbersAndSpacesAreAllowed = 'Only letters, numbers, and spaces are allowed';
+  var pleaseAnswerAtLeastOneQuestion = 'Please answer at least one question';
+  var pleaseUploadAtLeastOneImage = 'Please upload at least one image';
+  var formSubmittedSuccessfully = 'Form submitted successfully!';
+  var errorWhileInsertingJSONData = 'Error while inserting JSON data:';
 
   ///mit dashboard
   var global = "Global";
@@ -201,6 +229,18 @@ class AppString {
 
   /// connect hub
   var details = 'details';
+
+  /// camera
+  var noBackCameraFound = 'No back camera found';
+  var humanInFrameAndCameraIsTiltedToTheLeft = 'Human is in frame and Camera is tilted to the left!';
+  var humanInFrameAndCameraIsTiltedToTheRight = 'Human is in frame and Camera is tilted to the right!';
+  var humanInFrame = 'Human is in frame!';
+  var cameraIsTiltedToTheLeft = 'Camera is tilted to the left!';
+  var cameraIsTiltedToTheRight = 'Camera is tilted to the right!';
+  var lowLight = 'Low light';
+  var pleaseKeepTheCameraSteadyWeAreAnalyzingForAnyHumanDetection =
+      'Please keep the camera steady, we are analyzing for any human detection.';
+  var noImageSelected = 'No image selected';
 
   /// profile
   var edit = 'Edit';
@@ -230,4 +270,12 @@ class AppString {
   var all = 'All';
   var unread = 'Unread';
   var read = 'Read';
+
+  /// chat room
+  var oneNetworkOneWeekTrueGlobalImpact = 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
+  var markTeam = 'Mark team';
+  var typeAMessage = 'Type a message...';
+  var pinnedChat = "Pinned chat";
+  var allChats = "All chats";
+
 }

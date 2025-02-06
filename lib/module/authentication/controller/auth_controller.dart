@@ -12,6 +12,7 @@ import 'package:mark_app/model/login_model.dart';
 import 'package:mark_app/module/authentication/service/auth_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 class AuthController extends GetxController {
   TextEditingController loginIdEmail = TextEditingController();
@@ -80,7 +81,7 @@ class AuthController extends GetxController {
           } else {
             hasError.value = true;
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -91,13 +92,13 @@ class AuthController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           hasError.value = true;
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
         } else {
           hasError.value = true;
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
@@ -105,7 +106,7 @@ class AuthController extends GetxController {
     } catch (e, st) {
       hasError.value = true;
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isLoading.value = false;
@@ -168,8 +169,7 @@ class AuthController extends GetxController {
           } else {
             hasError.value = true;
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.error,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -180,15 +180,13 @@ class AuthController extends GetxController {
           hasError.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.error,
+            title: AppString().errorWord,
             message: json["message"],
           );
         } else {
           hasError.value = true;
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.error,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
@@ -196,9 +194,8 @@ class AuthController extends GetxController {
     } catch (e, st) {
       hasError.value = true;
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.error,
       );
       isLoading.value = false;
       log("verifyOtpController e:- $e st:- $st");

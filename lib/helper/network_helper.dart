@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:mark_app/utils/app_config.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 class NetworkAPICall {
   static final NetworkAPICall _networkAPICall = NetworkAPICall._internal();
@@ -23,9 +24,9 @@ class NetworkAPICall {
   static const int retryDelaySeconds = 5; // Wait time before retrying
 
   var staticResponse =
-  jsonEncode({"status": 'error', "message": "Request time out!! Please try again with better connection"});
-  var unauthorised = jsonEncode({"status": 'error', "message": "Unauthorised...Login session expired"});
-  var tooManyAttempt = jsonEncode({"status": 'error', "message": "Too many attempts"});
+  jsonEncode({"status": 'error', "message": AppString().requestTimeOutPleaseTryAgainWithBetterConnection});
+  var unauthorised = jsonEncode({"status": 'error', "message": AppString().unauthorisedLoginSessionExpired});
+  var tooManyAttempt = jsonEncode({"status": 'error', "message": AppString().tooManyAttempts});
 
   Future<http.Response> post(String url, {dynamic body, Map<String, String>? header}) async {
     try {
