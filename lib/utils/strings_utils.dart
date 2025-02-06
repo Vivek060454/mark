@@ -2,7 +2,8 @@ import 'package:get/get.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 
 class AppString {
-  static SelectLanguageAndAvatarController _languageAndAvatarController = Get.find();
+  static SelectLanguageAndAvatarController _languageAndAvatarController =
+      Get.find();
 
   static const appName = 'Mark';
   static const developedByKSPL = 'Developed By Kanishka Software Pvt Ltd';
@@ -64,7 +65,8 @@ class AppString {
   var termsAndConditions = 'Terms and Conditions';
   var iHaveReadAndUnderstoodThe = 'I have read and understood the ';
   var privacyPolicy = 'Privacy Policy.';
-  var pleaseAcceptEndUserLicenseAgreement = 'Please accept End-User License Agreement.';
+  var pleaseAcceptEndUserLicenseAgreement =
+      'Please accept End-User License Agreement.';
   var pleaseAcceptPrivacyPolicy = 'Please accept Privacy Policy';
   var signIn = 'Sign In';
   var emailAddress = 'email address';
@@ -77,7 +79,8 @@ class AppString {
   var endUserLicenseAgreement = 'End-User License Agreement.';
 
   ///  progress step
-  var heyYouAreJustTwoClickAwayFromJoinUs = "Hey, you're just 2\nclick away from\njoining us.";
+  var heyYouAreJustTwoClickAwayFromJoinUs =
+      "Hey, you're just 2\nclick away from\njoining us.";
   var loginCompletedSuccessfully = 'Login completed successfully';
   var step = 'Step';
   var languageSelection = 'Language selection';
@@ -167,7 +170,8 @@ class AppString {
   static const popularHastags = 'Popular hastags';
 
   static const connectNow = 'Connect Now';
-  static const marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
+  static const marketActivationRecruitmentWeek =
+      'Market Activation Recruitment Week';
   static const comments = 'Comments';
   static const showMore = 'Show more';
   static const showLess = 'Show less';
@@ -180,7 +184,8 @@ class AppString {
   static const yourPostIsBeenSharing = 'Your post is been sharing....';
   static const addMedia = 'Add media';
   static const noMediaSelected = 'No media selected';
-  static const pleaseSelectMediaBeforeSharing = 'Please select media before sharing.';
+  static const pleaseSelectMediaBeforeSharing =
+      'Please select media before sharing.';
 
   static const moreOptions = 'More options';
 
@@ -203,10 +208,14 @@ class AppString {
   static const task = "Task";
   static const adventure = 'Adventure, ';
   static const beginsNow = 'begins now.';
-  static const spottedGreatExecution = "Spotted a great execution? Share it with everyone!";
+  static const spottedGreatExecution =
+      "Spotted a great execution? Share it with everyone!";
   static const uploadAPic = 'Upload a Pic';
   static const onTheGo = 'On The Go';
-  static const askYourRouteLeader = 'Ask your Route Leader to share QR code available in “My MARK” section.';
+  static const askYourRouteLeader =
+      'Ask your Route Leader to share QR code available in';
+  static const myMarkInDoubleQuotes = '“My MARK”';
+  static const section = 'section.';
   static const joinTeam = 'Join a Team';
   static const toParticipate = 'To Participate';
   static const cameraPermissionDenied = "Camera Permission Denied";
@@ -234,8 +243,18 @@ class AppString {
   static const inProgress = 'In-Progress';
   static const completedCaps = 'Completed';
   static const pleaseEnterOutlet = 'Please enter outlet name';
-  static const onlyNumberLetter = 'Only letters, numbers, and spaces are allowed';
+  static const onlyNumberLetter =
+      'Only letters, numbers, and spaces are allowed';
   static const error = 'Error';
   static const pleaseSelectChannel = 'Please select channel';
   static const moveToTask = "Move to tasks";
+  var tasksWithColon = 'Tasks:';
+  var editWithSpace = ' Edit ';
+  var oneByFour = "1 / 4";
+  var twoByFour = "2 / 4";
+  var threeByFour = "3 / 4";
+  var fourByFour = "4 / 4";
+  var showQrcodeToTeamMembers = "Show QR-code to add team members";
+  var barcodeToTeamMembers = "Show QR-code to add team members";
+  var skip = 'Skip';
 }
