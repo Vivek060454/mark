@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:mark_app/module/splash/controller/splash_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -30,19 +31,20 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   void initState() {
     // TODO: implement initState
     super.initState();
-    // _controller = AnimationController(
-    //   duration: const Duration(seconds: 3),
-    //   vsync: this,
-    // );
+    _controller = AnimationController(
+      // duration: const Duration(seconds: 3),
+      vsync: this,
+    );
     // _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
-    // _controller.addStatusListener((status) {
-    //   if (status == AnimationStatus.completed) {
-    //     splashController.openScreen();
-    //   }
-    // });
+    _controller.addListener(() {
+      print("Posotion. ${AnimationStatus.completed.isCompleted}");
+      if (AnimationStatus.completed.isCompleted) {
+        splashController.openScreen();
+      }
+    });
     // _controller.forward();
     /// remove this when use animation
-    splashController.openScreen();
+    // splashController.openScreen();
   }
 
   void _updatePoints() {
@@ -89,16 +91,38 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           child: Stack(
             children: [
               Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                 const Spacer(),
-                  AppText(
-                    text: AppString().welcomeTo,
-                    fontSize: 18.dp,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: AppString.tcccFontFamilyName,
+                  Center(
+                    child: AppText(
+                      text: AppString().welcomeTo,
+                      fontSize: 18.dp,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: AppString.tcccFontFamilyName,
+                    ),
                   ),
                   const SizedBox(height: 4),
-                  Center(child: markLogo),
+                  SizedBox(
+                    height: screenHeight*0.4,
+                    child: Lottie.asset(
+                      // frameRate: FrameRate(25),
+                      'assets/lottie/welcome_lottie.json',
+                      animate: true,
+                      repeat: true,
+                      controller: _controller,
+
+                      onLoaded: (composition) {
+                        // Play Lottie animation 2x faster
+                        //  composition.duration * 2;
+                        _controller
+                          ..duration = composition.duration * 0.3
+                          ..repeat();
+                        print("Posotion ${composition.duration}. and ${_controller.isCompleted}");
+                      },
+                    ),
+                  ),
                   const SizedBox(height: 40),
                   const Spacer(),
                   // Row(

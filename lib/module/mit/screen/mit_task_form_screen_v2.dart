@@ -1,3 +1,4 @@
+import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -23,6 +24,8 @@ import '../../../widgets/network_cache_image_widget.dart';
 import '../../../widgets/ripple_effect_widget.dart';
 import '../../camera_module/screen/face_detect_camera_screen.dart';
 import 'create_order_screen.dart';
+import 'dart:math' as math;
+
 
 class TaskFormScreenV2 extends StatefulWidget {
   final bool isEdit;
@@ -39,16 +42,18 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   bool isExpand = false;
   late PageController _pageController;
   int currentPage = 0;
+  SwiperController _swiperController = SwiperController();
+
 
   @override
   void initState() {
     super.initState();
-    _pageController = PageController();
-    _pageController.addListener(() {
-      setState(() {
-        currentPage = _pageController.page?.round() ?? 0;
-      });
-    });
+    // _pageController = PageController(viewportFraction: 0.8);
+    // _pageController.addListener(() {
+    //   setState(() {
+    //     currentPage = _pageController.page?.round() ?? 0;
+    //   });
+    // });
     if (widget.isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         getEditApiCall();
@@ -149,47 +154,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             color: AppColors.redGradient1,
           ),
         ),
-        // leading: (AppSharedPreference.getOuShortName == null ||
-        //         AppSharedPreference.getOuShortName == "")
-        //     ? Container()
-        //     : Container(
-        //         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        //         padding: const EdgeInsets.all(8),
-        //         decoration: BoxDecoration(
-        //             border: Border.all(color: AppColors.markColor),
-        //             borderRadius: BorderRadius.circular(6)),
-        //         child: Row(
-        //           mainAxisAlignment: MainAxisAlignment.center,
-        //           children: [
-        //             Center(
-        //               child: ClipRRect(
-        //                 borderRadius: BorderRadius.circular(130.dp),
-        //                 child: Image.file(
-        //                   File(AppSharedPreference.getOfflineOuImage ?? ''),
-        //                   height: 19.dp,
-        //                   width: 19.dp,
-        //                   errorBuilder: (context, error, stackTrace) =>
-        //                       squareNetworkCacheImgWidget(
-        //                     imageUrl:
-        //                         AppSharedPreference.getOnlineOuImage ?? '',
-        //                     height: 22.dp,
-        //                     width: 22.dp,
-        //                   ),
-        //                 ),
-        //               ),
-        //             ),
-        //             // SizedBox(
-        //             //   width: 6.dp,
-        //             // ),
-        //             AppText(
-        //               text: AppSharedPreference.getOuShortName ?? '',
-        //               fontWeight: FontWeight.w600,
-        //               fontSize: 12.dp,
-        //               color: AppColors.black,
-        //             )
-        //           ],
-        //         ),
-        //       ),
+
       ),
       body: Obx(
         () => mitController.isEditDataLoading.value || mitController.isChannelLoading.value || mitController.isLoadingImages.value
@@ -419,351 +384,572 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           },
                         ),
                       ),*/
-                      Center(
-                        child: Container(
-                          decoration: BoxDecoration(border: Border.all(color: AppColors.black), borderRadius: BorderRadius.circular(10)),
-                          height: screenHeight * 0.45,
-                          width: screenWidth * 0.8,
-                          child: Stack(
-                            children: [
-                              // PageView
-                              PageView.builder(
-                                controller: _pageController,
-                                itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
-                                itemBuilder: (context, index) {
-                                  var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                                  var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
-                                  return !isExpand
-                                      ? Padding(
-                                          padding: const EdgeInsets.all(10.0),
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(16),
-                                            child: Stack(
-                                              // fit: StackFit.,
-                                              children: [
-                                                // Background Image
-                                                Container(
-                                                  height: screenHeight * 0.45,
-                                                  decoration: BoxDecoration(
-                                                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.3), offset: Offset(0, 4))]),
-                                                  foregroundDecoration:
-                                                      BoxDecoration(image: DecorationImage(image: NetworkImage(data?.image), fit: BoxFit.fill)),
-                                                  // child: squareNetworkCacheImgWidget(
-                                                  //   height: 200,
-                                                  //   imageUrl: data?.image ?? '',
-                                                  //   fit: BoxFit.contain,
-                                                  //   errorWidget: (context, error, stackTrace) => squareFileImage(
-                                                  //     imageUrl: data?.image ?? '',
-                                                  //     radius: 16,
-                                                  //   ),
-                                                  // ),
-                                                ),
-                                                // Gradient Overlay
-                                                // Container(
-                                                //   decoration: BoxDecoration(
-                                                //     gradient: LinearGradient(
-                                                //       begin: Alignment.topCenter,
-                                                //       end: Alignment.bottomCenter,
-                                                //       colors: [
-                                                //         Colors.black.withOpacity(0.3),
-                                                //         Colors.black.withOpacity(0.6),
-                                                //       ],
-                                                //     ),
-                                                //   ),
-                                                // ),
-                                                // Content
-                                                Padding(
-                                                  padding: const EdgeInsets.all(16.0),
-                                                  child: Row(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Column(
-                                                        mainAxisAlignment: MainAxisAlignment.end,
-                                                        children: [
-                                                          AppText(
-                                                            text: 'Task ${index + 1}',
-                                                            color: AppColors.black, fontWeight: FontWeight.w600, fontSize: 30.dp,
-                                                            // shadow: [
-                                                            //   BoxShadow(color: AppColors.black.withOpacity(0.2),offset: Offset(0, 2),spreadRadius: 3,blurRadius: 2)
-                                                            // ],
-                                                          ),
-                                                          AppText(
-                                                            text: 'Tap to view',
-                                                            fontSize: 15.dp,
-                                                            color: AppColors.black,
-                                                            fontWeight: FontWeight.w600,
-                                                            // shadow: [
-                                                            //   BoxShadow(color: AppColors.black.withOpacity(0.2),offset: Offset(0, 2),spreadRadius: 3,blurRadius: 2)
-                                                            // ],
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      Spacer(),
-                                                      GestureDetector(
-                                                        onTap: (){
-                                                          isExpand = true;
-                                                          setState(() {
-
-                                                          });
-                                                        },
-                                                        child: Container(
-                                                          padding: EdgeInsets.all(10),
-                                                          decoration: BoxDecoration(
-                                                              color: AppColors.white,
-                                                              borderRadius: BorderRadius.circular(10),
-                                                              boxShadow: [
-                                                                BoxShadow(
-                                                                    color: AppColors.black.withOpacity(0.2),
-                                                                    offset: Offset(0, 2),
-                                                                    spreadRadius: 3,
-                                                                    blurRadius: 2)
-                                                              ]),
-                                                          child: Icon(
-                                                            Icons.open_in_full,
-                                                            color: Colors.black,
-                                                            size: 24,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        )
-                                      : Container(
-                                          decoration:  BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius: BorderRadius.circular(10),
-
-                                          ),
-                                          padding: EdgeInsets.all(15),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  AppText(text: "Task ${index +1}",color: AppColors.red,fontSize: 20.dp,),
-                                                  AppText(text: " of ${itemCount}",color: AppColors.grey,fontSize: 14.dp,),
-                                                  Spacer(),
-                                                  GestureDetector(
-                                                    onTap: (){
-                                                      isExpand = false;
-                                                      setState(() {});
-                                                    },
-                                                      child: SvgPicture.asset("assets/icons/cancel.svg"))
-
-                                                ],
-                                              ),
-                                              SizedBox(height: 10,),
-                                              AppText(text: data?.title ??""),
-                                              SizedBox(height: 10,),
-                                              Row(
-                                                children: [
-                                                  MyRippleEffectWidget(
-                                                    onTap: () async => await launchURL(data?.link ?? ''),
-                                                    child: const AppText(
-                                                      text: 'link',
-                                                      // Link part
-                                                      fontSize: 14,
-                                                      color: Colors.blue,
-                                                      // Link text color
-                                                      fontWeight: FontWeight.w600,
-                                                      decoration: TextDecoration.underline, // Underline the link
-                                                    ),
-                                                  ),
-                                                  const SizedBox(width: 10),
-                                                  AppText(
-                                                    text: '#${data?.hashtag ?? ''}',
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: AppColors.white,
-                                                  ),
-                                                ],
-                                              ),
-                                              SizedBox(height: 10,),
-                                               ...List.generate(
-                                                  data?.milestoneoptions?.length ?? 0,
-                                                      (optionIndex) {
-                                                    return selectOptionRadio(
-                                                      title: data?.milestoneoptions?[optionIndex].option ?? '-',
-                                                      onTap: () {
-                                                        mitController.answerList[index].value =
-                                                            (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
-                                                        Get.forceAppUpdate();
-                                                      },
-                                                      isSelected: RxBool(
-                                                        mitController.answerList[index].value ==
-                                                            data?.milestoneoptions?[optionIndex].id.toString(),
-                                                      ),
-                                                      onDoubleTap: () {
-                                                        mitController.answerList[index].value = '';
-                                                        Get.forceAppUpdate();
-                                                      },
-                                                    );
-                                                  },
-                                                ),
-                                              Spacer(),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    child: GestureDetector(
-                                                      onTap: () {
-                                                        Get.dialog(
-                                                          FullScreenImageViewer(
-                                                            isReferenceImage: true,
-                                                            imageUrl: data?.image ?? '',
-                                                          ),
-                                                        );
-                                                      },
-                                                      child: Container(
-                                                        height:100,
-                                                        // width:150,
-                                                        decoration:BoxDecoration(borderRadius: BorderRadius.circular(10)),
-                                                        child: squareNetworkCacheImgWidget(
-                                                          radius: 10,
-                                                          imageUrl: data?.image ?? '',
-                                                          fit: BoxFit.cover,
-                                                          errorWidget: (p0, p1, p2) => squareFileImage(
-                                                            imageUrl: data?.image ?? '',
-                                                            radius: 8,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  SizedBox(width: 10,),
-                                                  Expanded(
-                                                    child: Container(
-                                                      height:100,
-                                                      child: takeAPhotoRow(
-                                                        data: data,
-                                                        takeAPhotoOnTap: () async {
-                                                          // mitController.argDataList[index].clear();
-                                                    
-                                                          Get.to(() => FaceDetectCameraScreen(
-                                                            index: index,
-                                                          ));
-                                                        },
-                                                        argData: mitController.argDataList[index],
-                                                        clearFile: () {
-                                                          mitController.argDataList[index].clear();
-                                                          Get.forceAppUpdate();
-                                                        },
-                                                        noFileChosenOnTap: () {
-                                                          if (mitController.argDataList[index].isNotEmpty) {
-                                                            Get.dialog(
-                                                              FullScreenImageViewer(
-                                                                imageUrl: mitController.argDataList[index][0] ?? '',
-                                                              ),
-                                                            );
-                                                          }
-                                                        },
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ));
-
-                                },
-                              ),
-                              // Navigation Buttons
-                            ],
-                          ),
-                        ),
-                      ),
-                    Spacer(),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 32,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          // Previous Button
-                          if (currentPage > 0)
-                            GestureDetector(
-                                onTap: () {
-                                  _pageController.previousPage(
-                                    duration: const Duration(milliseconds: 300),
-                                    curve: Curves.decelerate,
-                                  );
-                                },
-                                child: const Icon(
-                                  Icons.arrow_back_ios,
-                                  color: AppColors.redColor,
-                                )),
-                          // if (currentPage > 0) const SizedBox(width: 16),
-                          ...List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
-                              (index) {
+                      Container(
+                        height: 450,
+                        width: 480,
+                        child: Swiper(
+                          controller: _swiperController,
+                          index: currentPage,
+                          onIndexChanged: (int index) {
+                            setState(() {
+                              currentPage = index;  // Update the currentPage or use it directly
+                            });
+                            print("Current index: $index");  // Or perform any logic with the current index
+                          },
+                          itemBuilder: (BuildContext context, int index) {
                             var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4),
-                              child: TweenAnimationBuilder<double>(
-                                duration: const Duration(milliseconds: 300),
-                                tween: Tween<double>(
-                                  begin: 1.0,
-                                  end: index == currentPage ? 1.2 : 1.0,
-                                ),
-                                builder: (context, scale, child) {
-                                  return Transform.scale(
-                                    scale: scale,
-                                    child: Container(
-                                      width: 32,
-                                      height: 32,
+                                var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
+                            return FlipCard(
+                              isExpanded: isExpand,
+                              frontWidget: ClipRRect(
+                                borderRadius: BorderRadius.circular(16),
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      height: 450,
+                                      width: 480,
                                       decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: /* index < completedTasks.length && completedTasks[index]
-                                      ? Colors.green
-                                      : */
-                                            Colors.grey.shade300,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(0.1),
+                                            offset: Offset(1, 4),
+                                            blurRadius: 1,
+                                            spreadRadius: 1,
+                                          )
+                                        ],
                                       ),
-                                      child: Center(
-                                        child: Icon(
-                                          /* index < completedTasks.length && completedTasks[index]
-                                        ? Icons.check
-                                        : */
-                                          Icons.close,
-                                          color: Colors.white,
-                                          size: 18,
+                                      foregroundDecoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          image: NetworkImage(data?.image),
+                                          fit: BoxFit.fill,
                                         ),
                                       ),
                                     ),
-                                  );
-                                },
+                                    Padding(
+                                      padding: const EdgeInsets.all(16.0),
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                        children: [
+                                          Column(
+                                            mainAxisAlignment: MainAxisAlignment.end,
+                                            children: [
+                                              AppText(
+                                                text: 'Task ${index + 1}',
+                                                color: AppColors.black,
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 30.dp,
+                                              ),
+                                              AppText(
+                                                text: 'Tap to view',
+                                                fontSize: 15.dp,
+                                                color: AppColors.black,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ],
+                                          ),
+                                          Spacer(),
+                                          GestureDetector(
+                                            onTap: () {
+                                              setState(() {
+                                                isExpand = true;
+                                              });
+                                            },
+                                            child: Container(
+                                              padding: EdgeInsets.all(10),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.white,
+                                                borderRadius: BorderRadius.circular(10),
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: AppColors.black.withOpacity(0.2),
+                                                    offset: Offset(0, 2),
+                                                    spreadRadius: 3,
+                                                    blurRadius: 2,
+                                                  ),
+                                                ],
+                                              ),
+                                              child: Icon(
+                                                Icons.open_in_full,
+                                                color: Colors.black,
+                                                size: 24,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              backWidget: Container(
+                                height: 400,
+                                width: 480,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                padding: EdgeInsets.all(15),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        AppText(
+                                          text: "Task ${index + 1}",
+                                          color: AppColors.red,
+                                          fontSize: 20.dp,
+                                        ),
+                                        AppText(
+                                          text: " of ${itemCount}",
+                                          color: AppColors.grey,
+                                          fontSize: 14.dp,
+                                        ),
+                                        Spacer(),
+                                        GestureDetector(
+                                          onTap: () {
+                                            setState(() {
+                                              isExpand = false;
+                                            });
+                                          },
+                                          child: SvgPicture.asset("assets/icons/cancel.svg"),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 10),
+                                    AppText(text: data?.title ?? ""),
+                                    SizedBox(height: 10),
+                                    Row(
+                                      children: [
+                                        MyRippleEffectWidget(
+                                          onTap: () async => await launchURL(data?.link ?? ''),
+                                          child: const AppText(
+                                            text: 'link',
+                                            fontSize: 14,
+                                            color: Colors.blue,
+                                            fontWeight: FontWeight.w600,
+                                            decoration: TextDecoration.underline,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        AppText(
+                                          text: '#${data?.hashtag ?? ''}',
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.white,
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 10),
+                                    ...List.generate(
+                                      data?.milestoneoptions?.length ?? 0,
+                                          (optionIndex) {
+                                        return selectOptionRadio(
+                                          title: data?.milestoneoptions?[optionIndex].option ?? '-',
+                                          onTap: () {
+                                            mitController.answerList[index].value =
+                                                (data?.milestoneoptions?[optionIndex].id ?? 0)
+                                                    .toString();
+                                            Get.forceAppUpdate();
+                                          },
+                                          isSelected: RxBool(
+                                            mitController.answerList[index].value ==
+                                                data?.milestoneoptions?[optionIndex].id.toString(),
+                                          ),
+                                          onDoubleTap: () {
+                                            mitController.answerList[index].value = '';
+                                            Get.forceAppUpdate();
+                                          },
+                                        );
+                                      },
+                                    ),
+                                    Spacer(),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          flex:1,
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              Get.dialog(
+                                                FullScreenImageViewer(
+                                                  isReferenceImage: true,
+                                                  imageUrl: data?.image ?? '',
+                                                ),
+                                              );
+                                            },
+                                            child: Container(
+                                              height: 100,
+                                              decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(10),
+                                              ),
+                                              child: squareNetworkCacheImgWidget(
+                                                radius: 10,
+                                                imageUrl: data?.image ?? '',
+                                                fit: BoxFit.cover,
+                                                errorWidget: (p0, p1, p2) => squareFileImage(
+                                                  imageUrl: data?.image ?? '',
+                                                  radius: 8,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(width: 10),
+                                        Expanded(
+                                          child: Container(
+                                            height: 100,
+                                            child: takeAPhotoRow(
+                                              data: data,
+                                              takeAPhotoOnTap: () async {
+                                                Get.to(() => FaceDetectCameraScreen(index: index));
+                                              },
+                                              argData: mitController.argDataList[index],
+                                              clearFile: () {
+                                                mitController.argDataList[index].clear();
+                                                Get.forceAppUpdate();
+                                              },
+                                              noFileChosenOnTap: () {
+                                                if (mitController.argDataList[index].isNotEmpty) {
+                                                  Get.dialog(
+                                                    FullScreenImageViewer(
+                                                      imageUrl: mitController.argDataList[index][0] ?? '',
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
-                          }),
-                          // Page Indicator
-                          // Text(
-                          //   '${currentPage + 1} / ${mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length}',
-                          //   style: const TextStyle(
-                          //     color: Colors.white,
-                          //     fontSize: 18,
-                          //     fontWeight: FontWeight.bold,
-                          //   ),
-                          // ),
-                          if (currentPage < mitController.channelDataModel.value.data![mitController.channelIndex.value].milestones!.length - 1)
-                            const SizedBox(width: 16),
-                          // Next Button
-                          if (currentPage < mitController.channelDataModel.value.data![mitController.channelIndex.value].milestones!.length - 1)
-                            GestureDetector(
-                                onTap: () {
-                                  _pageController.nextPage(
-                                    duration: const Duration(milliseconds: 300),
-                                    curve: Curves.decelerate,
-                                  );
-                                },
-                                child: const Icon(
-                                  Icons.arrow_forward_ios,
-                                  color: AppColors.redColor,
-                                )),
-                        ],
-                      ),
+                          },
+                          itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
+                          itemWidth: 300.0,
+                          curve: Curves.bounceInOut,
+                          layout: SwiperLayout.STACK,
+                          axisDirection: AxisDirection.right,
+
+                        ),),
+
+
+
+                      //   PageView.builder(
+                      //     pageSnapping: false,
+                      //     physics: NeverScrollableScrollPhysics(),
+                      //     controller: _pageController,
+                      //     itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
+                      //     itemBuilder: (context, index) {
+                      //       var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                      //       var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
+                      //       return FlipCard(
+                      //         isExpanded: isExpand,
+                      //         frontWidget: ClipRRect(
+                      //           borderRadius: BorderRadius.circular(16),
+                      //           child: Stack(
+                      //             children: [
+                      //               Container(
+                      //                 height: 400,
+                      //                 width: 480,
+                      //                 decoration: BoxDecoration(
+                      //                   boxShadow: [
+                      //                     BoxShadow(
+                      //                       color: Colors.black.withOpacity(0.1),
+                      //                       offset: Offset(1, 4),
+                      //                       blurRadius: 1,
+                      //                       spreadRadius: 1,
+                      //                     )
+                      //                   ],
+                      //                 ),
+                      //                 foregroundDecoration: BoxDecoration(
+                      //                   image: DecorationImage(
+                      //                     image: NetworkImage(data?.image),
+                      //                     fit: BoxFit.fill,
+                      //                   ),
+                      //                 ),
+                      //               ),
+                      //               Padding(
+                      //                 padding: const EdgeInsets.all(16.0),
+                      //                 child: Row(
+                      //                   crossAxisAlignment: CrossAxisAlignment.end,
+                      //                   children: [
+                      //                     Column(
+                      //                       mainAxisAlignment: MainAxisAlignment.end,
+                      //                       children: [
+                      //                         AppText(
+                      //                           text: 'Task ${index + 1}',
+                      //                           color: AppColors.black,
+                      //                           fontWeight: FontWeight.w600,
+                      //                           fontSize: 30.dp,
+                      //                         ),
+                      //                         AppText(
+                      //                           text: 'Tap to view',
+                      //                           fontSize: 15.dp,
+                      //                           color: AppColors.black,
+                      //                           fontWeight: FontWeight.w600,
+                      //                         ),
+                      //                       ],
+                      //                     ),
+                      //                     Spacer(),
+                      //                     GestureDetector(
+                      //                       onTap: () {
+                      //                         setState(() {
+                      //                           isExpand = true;
+                      //                         });
+                      //                       },
+                      //                       child: Container(
+                      //                         padding: EdgeInsets.all(10),
+                      //                         decoration: BoxDecoration(
+                      //                           color: AppColors.white,
+                      //                           borderRadius: BorderRadius.circular(10),
+                      //                           boxShadow: [
+                      //                             BoxShadow(
+                      //                               color: AppColors.black.withOpacity(0.2),
+                      //                               offset: Offset(0, 2),
+                      //                               spreadRadius: 3,
+                      //                               blurRadius: 2,
+                      //                             ),
+                      //                           ],
+                      //                         ),
+                      //                         child: Icon(
+                      //                           Icons.open_in_full,
+                      //                           color: Colors.black,
+                      //                           size: 24,
+                      //                         ),
+                      //                       ),
+                      //                     ),
+                      //                   ],
+                      //                 ),
+                      //               ),
+                      //             ],
+                      //           ),
+                      //         ),
+                      //         backWidget: Container(
+                      //           height: 400,
+                      //           width: 480,
+                      //           decoration: BoxDecoration(
+                      //             color: Colors.white,
+                      //             borderRadius: BorderRadius.circular(10),
+                      //           ),
+                      //           padding: EdgeInsets.all(15),
+                      //           child: Column(
+                      //             children: [
+                      //               Row(
+                      //                 children: [
+                      //                   AppText(
+                      //                     text: "Task ${index + 1}",
+                      //                     color: AppColors.red,
+                      //                     fontSize: 20.dp,
+                      //                   ),
+                      //                   AppText(
+                      //                     text: " of ${itemCount}",
+                      //                     color: AppColors.grey,
+                      //                     fontSize: 14.dp,
+                      //                   ),
+                      //                   Spacer(),
+                      //                   GestureDetector(
+                      //                     onTap: () {
+                      //                       setState(() {
+                      //                         isExpand = false;
+                      //                       });
+                      //                     },
+                      //                     child: SvgPicture.asset("assets/icons/cancel.svg"),
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //               SizedBox(height: 10),
+                      //               AppText(text: data?.title ?? ""),
+                      //               SizedBox(height: 10),
+                      //               Row(
+                      //                 children: [
+                      //                   MyRippleEffectWidget(
+                      //                     onTap: () async => await launchURL(data?.link ?? ''),
+                      //                     child: const AppText(
+                      //                       text: 'link',
+                      //                       fontSize: 14,
+                      //                       color: Colors.blue,
+                      //                       fontWeight: FontWeight.w600,
+                      //                       decoration: TextDecoration.underline,
+                      //                     ),
+                      //                   ),
+                      //                   const SizedBox(width: 10),
+                      //                   AppText(
+                      //                     text: '#${data?.hashtag ?? ''}',
+                      //                     fontSize: 12,
+                      //                     fontWeight: FontWeight.w600,
+                      //                     color: AppColors.white,
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //               SizedBox(height: 10),
+                      //               ...List.generate(
+                      //                 data?.milestoneoptions?.length ?? 0,
+                      //                     (optionIndex) {
+                      //                   return selectOptionRadio(
+                      //                     title: data?.milestoneoptions?[optionIndex].option ?? '-',
+                      //                     onTap: () {
+                      //                       mitController.answerList[index].value =
+                      //                           (data?.milestoneoptions?[optionIndex].id ?? 0)
+                      //                               .toString();
+                      //                       Get.forceAppUpdate();
+                      //                     },
+                      //                     isSelected: RxBool(
+                      //                       mitController.answerList[index].value ==
+                      //                           data?.milestoneoptions?[optionIndex].id.toString(),
+                      //                     ),
+                      //                     onDoubleTap: () {
+                      //                       mitController.answerList[index].value = '';
+                      //                       Get.forceAppUpdate();
+                      //                     },
+                      //                   );
+                      //                 },
+                      //               ),
+                      //               Spacer(),
+                      //               Row(
+                      //                 children: [
+                      //                   Expanded(
+                      //                     flex:1,
+                      //                     child: GestureDetector(
+                      //                       onTap: () {
+                      //                         Get.dialog(
+                      //                           FullScreenImageViewer(
+                      //                             isReferenceImage: true,
+                      //                             imageUrl: data?.image ?? '',
+                      //                           ),
+                      //                         );
+                      //                       },
+                      //                       child: Container(
+                      //                         height: 100,
+                      //                         decoration: BoxDecoration(
+                      //                           borderRadius: BorderRadius.circular(10),
+                      //                         ),
+                      //                         child: squareNetworkCacheImgWidget(
+                      //                           radius: 10,
+                      //                           imageUrl: data?.image ?? '',
+                      //                           fit: BoxFit.cover,
+                      //                           errorWidget: (p0, p1, p2) => squareFileImage(
+                      //                             imageUrl: data?.image ?? '',
+                      //                             radius: 8,
+                      //                           ),
+                      //                         ),
+                      //                       ),
+                      //                     ),
+                      //                   ),
+                      //                   SizedBox(width: 10),
+                      //                   Expanded(
+                      //                     child: Container(
+                      //                       height: 100,
+                      //                       child: takeAPhotoRow(
+                      //                         data: data,
+                      //                         takeAPhotoOnTap: () async {
+                      //                           Get.to(() => FaceDetectCameraScreen(index: index));
+                      //                         },
+                      //                         argData: mitController.argDataList[index],
+                      //                         clearFile: () {
+                      //                           mitController.argDataList[index].clear();
+                      //                           Get.forceAppUpdate();
+                      //                         },
+                      //                         noFileChosenOnTap: () {
+                      //                           if (mitController.argDataList[index].isNotEmpty) {
+                      //                             Get.dialog(
+                      //                               FullScreenImageViewer(
+                      //                                 imageUrl: mitController.argDataList[index][0] ?? '',
+                      //                               ),
+                      //                             );
+                      //                           }
+                      //                         },
+                      //                       ),
+                      //                     ),
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //             ],
+                      //           ),
+                      //         ),
+                      //       );
+                      //
+                      //     },
+                      //   ),
+                      // ),
+                    Spacer(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // Previous Button
+                        // if (currentPage > 0)
+                          GestureDetector(
+                              onTap: () {
+                               _swiperController.previous();
+                                // _pageController.previousPage(
+                                //   duration: const Duration(milliseconds: 300),
+                                //   curve: Curves.fastLinearToSlowEaseIn,
+                                // );
+                                isExpand = false;
+                                setState(() {});
+                              },
+                              child: const Icon(
+                                Icons.arrow_back_ios,
+                                color: AppColors.redColor,
+                              )),
+                        // if (currentPage > 0) const SizedBox(width: 16),
+                        ...List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
+                            (index) {
+                          var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: TweenAnimationBuilder<double>(
+                              duration: const Duration(milliseconds: 300),
+                              tween: Tween<double>(
+                                begin: 1.0,
+                                end: index == currentPage ? 1.2 : 1.0,
+                              ),
+                              builder: (context, scale, child) {
+                                return Transform.scale(
+                                  scale: scale,
+                                  child: Container(
+                                    width:  index == currentPage ? 30:25,
+                                    height:  index == currentPage ?30:25,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: /* index < completedTasks.length && completedTasks[index]
+                                    ? Colors.green
+                                    : */
+                                          Colors.grey.shade300,
+                                    ),
+                                    child: Center(
+                                      child: Icon(
+                                        /* index < completedTasks.length && completedTasks[index]
+                                      ? Icons.check
+                                      : */
+                                        Icons.close,
+                                        color: Colors.white,
+                                        size: 18,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        }),
+                        // if (currentPage < mitController.channelDataModel.value.data![mitController.channelIndex.value].milestones!.length - 1)
+                          GestureDetector(
+                              onTap: () {
+                                _swiperController.next();
+                                print("object ${_swiperController.index}");
+                                // _pageController.nextPage(
+                                //   duration: const Duration(milliseconds: 300),
+                                //   curve: Curves.fastLinearToSlowEaseIn,
+                                // );
+                                isExpand = false;
+                                setState(() {});
+                              },
+                              child: const Icon(
+                                Icons.arrow_forward_ios,
+                                color: AppColors.redColor,
+                              )),
+                      ],
                     ),
                     const SizedBox(height: 16),
                     Center(
@@ -983,197 +1169,194 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     required RxList<String> argData,
     required chan.Milestone? data,
   }) {
-    return Expanded(
-      flex: 1,
-      child: Stack(
-        children: [
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.only(
-                topRight: Radius.circular(16),
-                bottomRight: Radius.circular(16),
-                bottomLeft: Radius.circular(16),
-                topLeft: Radius.circular(16),
-              ),
-              color: Colors.grey.shade200,
+    return Stack(
+      children: [
+        Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(16),
+              bottomRight: Radius.circular(16),
+              bottomLeft: Radius.circular(16),
+              topLeft: Radius.circular(16),
             ),
-            child: ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topRight: Radius.circular(16),
-                bottomRight: Radius.circular(16),
-                bottomLeft: Radius.circular(16),
-                topLeft: Radius.circular(16),
-              ),
-              child: argData.isNotEmpty
-                  ? (argData.length == 1
-                      ? MyRippleEffectWidget(
-                          onTap: () {
-                            Get.dialog(
-                              FullScreenImageViewer(
-                                imageUrl: argData[0],
-                              ),
-                            );
-                          },
-                          child: squareFileImage(
-                            imageUrl: argData.first,
-                          ),
-                        )
-                      : Column(
-                          children: List.generate(
-                            2,
-                            (index) => Expanded(
-                              child: Stack(
-                                children: [
-                                  MyRippleEffectWidget(
-                                    onTap: () {
-                                      Get.dialog(
-                                        FullScreenImageViewer(
-                                          imageUrl: argData[index],
-                                        ),
-                                      );
-                                    },
-                                    child: SizedBox(
-                                      width: double.infinity,
-                                      child: squareFileImage(
+            color: Colors.grey.shade200,
+          ),
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(16),
+              bottomRight: Radius.circular(16),
+              bottomLeft: Radius.circular(16),
+              topLeft: Radius.circular(16),
+            ),
+            child: argData.isNotEmpty
+                ? (argData.length == 1
+                    ? MyRippleEffectWidget(
+                        onTap: () {
+                          Get.dialog(
+                            FullScreenImageViewer(
+                              imageUrl: argData[0],
+                            ),
+                          );
+                        },
+                        child: squareFileImage(
+                          imageUrl: argData.first,
+                        ),
+                      )
+                    : Column(
+                        children: List.generate(
+                          2,
+                          (index) => Expanded(
+                            child: Stack(
+                              children: [
+                                MyRippleEffectWidget(
+                                  onTap: () {
+                                    Get.dialog(
+                                      FullScreenImageViewer(
                                         imageUrl: argData[index],
+                                      ),
+                                    );
+                                  },
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    child: squareFileImage(
+                                      imageUrl: argData[index],
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 4,
+                                  right: 4,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      argData.removeAt(index);
+                                      Get.forceAppUpdate();
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.black.withOpacity(0.5),
+                                      ),
+                                      padding: const EdgeInsets.all(4),
+                                      child: const Icon(
+                                        Icons.close,
+                                        color: Colors.white,
+                                        size: 16,
                                       ),
                                     ),
                                   ),
-                                  Positioned(
-                                    top: 4,
-                                    right: 4,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        argData.removeAt(index);
-                                        Get.forceAppUpdate();
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.black.withOpacity(0.5),
-                                        ),
-                                        padding: const EdgeInsets.all(4),
-                                        child: const Icon(
-                                          Icons.close,
-                                          color: Colors.white,
-                                          size: 16,
-                                        ),
-                                      ),
-                                    ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ))
+                : MyRippleEffectWidget(
+                    onTap: takeAPhotoOnTap,
+                    child: Stack(
+                      children: [
+                        ///uncomment this for showing image in background
+                        // SizedBox(
+                        //   width: double.infinity,
+                        //   height: double.infinity,
+                        //   child: squareNetworkCacheImgWidget(
+                        //     imageUrl: data?.image ?? '',
+                        //     fit: BoxFit.cover,
+                        //     errorWidget: (p0, p1, p2) => squareFileImage(
+                        //       imageUrl: data?.image ?? '',
+                        //       radius: 8,
+                        //     ),
+                        //   ),
+                        // ),
+                        SizedBox(
+                          width: double.infinity,
+                          height: double.infinity,
+                          child: Container(color: AppColors.boxShadeGreyColor),
+                        ),
+                        Center(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.blackTF.withOpacity(0.5),
+                            ),
+                            width: double.infinity,
+                            height: double.infinity,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.camera_alt,
+                                    color: AppColors.white,
+                                  ),
+                                  AppText(
+                                    text: AppString().takeAPhoto,
+                                    color: AppColors.white,
+                                    textAlign: TextAlign.center,
+                                    fontSize: 13.dp,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ],
                               ),
                             ),
                           ),
-                        ))
-                  : MyRippleEffectWidget(
-                      onTap: takeAPhotoOnTap,
-                      child: Stack(
-                        children: [
-                          ///uncomment this for showing image in background
-                          // SizedBox(
-                          //   width: double.infinity,
-                          //   height: double.infinity,
-                          //   child: squareNetworkCacheImgWidget(
-                          //     imageUrl: data?.image ?? '',
-                          //     fit: BoxFit.cover,
-                          //     errorWidget: (p0, p1, p2) => squareFileImage(
-                          //       imageUrl: data?.image ?? '',
-                          //       radius: 8,
-                          //     ),
-                          //   ),
-                          // ),
-                          SizedBox(
-                            width: double.infinity,
-                            height: double.infinity,
-                            child: Container(color: AppColors.red),
-                          ),
-                          Center(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.blackTF.withOpacity(0.5),
-                              ),
-                              width: double.infinity,
-                              height: double.infinity,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.camera_alt,
-                                      color: AppColors.white,
-                                    ),
-                                    AppText(
-                                      text: AppString().takeAPhoto,
-                                      color: AppColors.white,
-                                      textAlign: TextAlign.center,
-                                      fontSize: 13.dp,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
+                        )
+                      ],
                     ),
-            ),
+                  ),
           ),
-          if (argData.length == 1)
-            Positioned(
-              top: 4,
-              right: 8,
-              child: GestureDetector(
-                onTap: () {
-                  argData.removeAt(0);
-                  Get.forceAppUpdate();
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.black.withOpacity(0.5), // Background for contrast
-                  ),
-                  padding: const EdgeInsets.all(4),
-                  child: const Icon(
-                    Icons.close,
-                    color: Colors.white,
-                    size: 16,
-                  ),
+        ),
+        if (argData.length == 1)
+          Positioned(
+            top: 4,
+            right: 8,
+            child: GestureDetector(
+              onTap: () {
+                argData.removeAt(0);
+                Get.forceAppUpdate();
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.black.withOpacity(0.5), // Background for contrast
+                ),
+                padding: const EdgeInsets.all(4),
+                child: const Icon(
+                  Icons.close,
+                  color: Colors.white,
+                  size: 16,
                 ),
               ),
             ),
+          ),
 
-          /// un comment this for two image selection
-          // if (argData.length == 1)
-          //   Align(
-          //     alignment: Alignment.bottomCenter,
-          //     child: Padding(
-          //       padding: const EdgeInsets.only(bottom: 8.0),
-          //       child: MyRippleEffectWidget(
-          //         onTap: takeAPhotoOnTap,
-          //         child: Container(
-          //           decoration: BoxDecoration(color: AppColors.blackTF.withOpacity(0.5)),
-          //           child: Padding(
-          //             padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
-          //             child: AppText(
-          //               text: AppString.takeAPhoto,
-          //               color: AppColors.white,
-          //               textAlign: TextAlign.center,
-          //               fontSize: 13.dp,
-          //               fontWeight: FontWeight.w600,
-          //             ),
-          //           ),
-          //         ),
-          //       ),
-          //     ),
-          //   )
-        ],
-      ),
+        /// un comment this for two image selection
+        // if (argData.length == 1)
+        //   Align(
+        //     alignment: Alignment.bottomCenter,
+        //     child: Padding(
+        //       padding: const EdgeInsets.only(bottom: 8.0),
+        //       child: MyRippleEffectWidget(
+        //         onTap: takeAPhotoOnTap,
+        //         child: Container(
+        //           decoration: BoxDecoration(color: AppColors.blackTF.withOpacity(0.5)),
+        //           child: Padding(
+        //             padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+        //             child: AppText(
+        //               text: AppString.takeAPhoto,
+        //               color: AppColors.white,
+        //               textAlign: TextAlign.center,
+        //               fontSize: 13.dp,
+        //               fontWeight: FontWeight.w600,
+        //             ),
+        //           ),
+        //         ),
+        //       ),
+        //     ),
+        //   )
+      ],
     );
   }
 
@@ -1197,7 +1380,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 width: 14,
                 padding: EdgeInsets.all(2),
                 decoration: BoxDecoration(
-                  // color:
+                  // color: 
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: AppColors.red,
@@ -1225,3 +1408,70 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     );
   }
 }
+
+class FlipCard extends StatefulWidget {
+  final bool isExpanded;
+  final Widget frontWidget;
+  final Widget backWidget;
+
+  FlipCard({
+    required this.isExpanded,
+    required this.frontWidget,
+    required this.backWidget,
+  });
+
+  @override
+  _FlipCardState createState() => _FlipCardState();
+}
+
+class _FlipCardState extends State<FlipCard> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 500),
+    );
+    _animation = Tween<double>(begin: 0, end: 1).animate(_controller)
+      ..addListener(() {
+        setState(() {});
+      });
+  }
+
+  @override
+  void didUpdateWidget(covariant FlipCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isExpanded != oldWidget.isExpanded) {
+      if (widget.isExpanded) {
+        _controller.reverse();
+      } else {
+        _controller.reverse();
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: AnimatedSwitcher(
+        duration: Duration(milliseconds: 500),
+        child: Transform(
+          transform: Matrix4.rotationY(_animation.value * 345),
+          alignment: Alignment.center,
+          child: widget.isExpanded ? widget.backWidget : widget.frontWidget,
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+}
+
