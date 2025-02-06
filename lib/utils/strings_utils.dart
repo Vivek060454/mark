@@ -118,6 +118,7 @@ class AppString {
   var youDonHaveAnAccess = "You don't have an access";
   var whatNew = "What’s new ?";
   var whatOnYourMind = "what’s on your mind";
+  var shareItWithEveryone = "Share it with everyone";
   var noDataFound = 'No Data Found...';
   var addComment = "Add Comment";
   var likedAlready = "Liked already";
