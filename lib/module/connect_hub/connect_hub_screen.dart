@@ -20,7 +20,7 @@ class ConnectHubScreen extends StatefulWidget {
   State<ConnectHubScreen> createState() => _ConnectHubScreenState();
 }
 
-class _ConnectHubScreenState extends State<ConnectHubScreen> with SingleTickerProviderStateMixin {
+class _ConnectHubScreenState extends State<ConnectHubScreen> {
   final GlobalKey appBarKey = GlobalKey();
   TextEditingController serach = TextEditingController();
 
@@ -29,9 +29,12 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> with SingleTickerPr
   @override
   void initState() {
     super.initState();
+    _initializeData();
   }
 
-
+  Future<void> _initializeData() async {
+    await connectHubController.geConnectHubTypeApi();
+  }
 
   @override
   void dispose() {

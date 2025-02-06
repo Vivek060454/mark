@@ -21,7 +21,6 @@ import '../../../model/privacy_model.dart';
 
 class ProfileController extends GetxController {
   final BottomNavController _bottomNavController = Get.find();
-
   ///
   TextEditingController nameCon = TextEditingController();
   TextEditingController numberCon = TextEditingController();

@@ -338,7 +338,7 @@ class PostCard extends StatelessWidget {
                 icon: isLiked.value ? IconsAsset.favorite : IconsAsset
                     .favoriteIcon,
                 total: (likesCount.value) > 0 ? NumberFormatter().formatNumber(
-                    likesCount.value) : '',
+                    likesCount.value) : '0',
                 // NumberFormatter().formatNumber(likesCount.value),
                 onTapIcon: () async {
                   if (!await CheckInternetConnection().internetAvailable()) {
@@ -372,7 +372,7 @@ class PostCard extends StatelessWidget {
           width: 19.dp,
           icon: IconsAsset.commentsNew,
           total: (post.comments ?? 0) > 0 ? NumberFormatter().formatNumber(
-              post.comments ?? 0) : '',
+              post.comments ?? 0) : '0',
           onTapIcon: () async {
             if (!await CheckInternetConnection().internetAvailable()) {
               AppSnackBar.noInterNetSnackBar();
@@ -394,7 +394,7 @@ class PostCard extends StatelessWidget {
           width: 19.dp,
           icon: IconsAsset.shareNew,
           total: (post.shares ?? 0) > 0 ? NumberFormatter().formatNumber(
-              post.shares ?? 0) : '',
+              post.shares ?? 0) : '0',
           onTapIcon: () async {
             if (!await CheckInternetConnection().internetAvailable()) {
               AppSnackBar.noInterNetSnackBar();
