@@ -30,6 +30,8 @@ import '../mit/controller/mit_controller.dart';
 import 'controller/home_controller.dart';
 import 'package:shimmer/shimmer.dart';
 
+import 'controller/type_animation_controller.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -42,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   final MitController mitController = Get.find();
   final ScrollController _scrollController = ScrollController();
   final GlobalKey appBarKey = GlobalKey();
+  final TypingController typingController = Get.put(TypingController());
 
   @override
   void initState() {
@@ -359,11 +362,18 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                                 SizedBox(
                                                   width: 8.dp,
                                                 ),
+
+
                                                 AppText(
-                                                    text: '| ${AppString().whatOnYourMind}',
+                                                    text: '| ${typingController.displayedText.value}',
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 14.dp,
                                                     color: AppColors.black1TextColor)
+                                                // AppText(
+                                                //     text: '| ${AppString().whatOnYourMind}',
+                                                //     fontWeight: FontWeight.w400,
+                                                //     fontSize: 14.dp,
+                                                //     color: AppColors.black1TextColor)
                                               ],
                                             ),
                                           ),
