@@ -64,52 +64,140 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
             : SizedBox(
                 height: MediaQuery.of(context).size.height * 0.75,
                 child: connectHubController.selectedIndexType.value == 1
-                    ? CustomListViewV2<ConnectDataList>(
-                        padding: EdgeInsets.zero,
-                        fetchMore: connectHubController.connectHasMoreData.value,
-                        controller: _scrollController,
-                        loader: const Center(
-                          child: CircularProgressIndicator(),
-                        ),
-                        listOfData: connectHubController.connectHubModel.value.data?.data ?? [],
-                        scrollDirection: Axis.vertical,
-                        scrollController: false,
-                        itemBuilder: (context, connectHub, index) {
-                          return MyRippleEffectWidget(
-                            onTap: () async {
-                              if (!await CheckInternetConnection().internetAvailable()) {
-                                AppSnackBar.noInterNetSnackBar();
-                                return;
-                              }
-                              Get.to(
-                                ConnectHubDetail(
-                                  id: connectHub.id ?? 0,
-                                ),
-                              );
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                              child: Stack(
-                                children: [
-                                  squareNetworkCacheImgWidget(
-                                      imageUrl: connectHub.file ?? '',
-                                      height: 110.dp,
-                                      fit: BoxFit.cover,
-                                      width: MediaQuery.of(context).size.width * 0.36,
-                                      radius: 8),
-                                  Positioned(
+                    ?CustomListViewV2<ConnectDataList>(
+                  padding: EdgeInsets.zero,
+                  fetchMore: connectHubController.connectHasMoreData.value,
+                  controller: _scrollController,
+                  loader: const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                  listOfData: connectHubController.connectHubModel.value.data?.data ?? [],
+                  itemBuilder: (context, connectHub, index) {
+                    final safeIndex = index ?? 0; // Provide a default value in case index is null
+                    final listLength = connectHubController.connectHubModel.value.data?.data?.length ?? 0;
+
+                    // Ensure index + 1 is valid before using it
+                    if (safeIndex % 3 == 0 && safeIndex + 1 < listLength) {
+                      // Display a grid view row with alternating 7:3 and 3:7 ratios
+                      return Row(
+                        children: [
+                          Flexible(
+                            flex: safeIndex % 4 == 0 ? 6 : 4,
+                            child: MyRippleEffectWidget(
+                              onTap: () async {
+                                if (!await CheckInternetConnection().internetAvailable()) {
+                                  AppSnackBar.noInterNetSnackBar();
+                                  return;
+                                }
+                                Get.to(
+                                  ConnectHubDetail(
+                                    id: connectHub.id ?? 0,
+                                  ),
+                                );
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                                child: Stack(
+                                  children: [
+                                    squareNetworkCacheImgWidget(
+                                        imageUrl: connectHubController.connectHubModel.value.data?.data?[safeIndex].file ?? '',
+                                        height: 110.dp,
+                                        fit: BoxFit.cover,
+                                        width: double.infinity, // Make image take full width
+                                        radius: 8),
+                                    Positioned(
                                       bottom: 5,
                                       left: 5,
                                       child: AppText(
                                         text: connectHub.headline ?? '',
                                         color: AppColors.white,
-                                      ))
-                                ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
+                            ),
+                          ),
+                          Flexible(
+                            flex: safeIndex % 4 == 0 ? 4 : 6,
+                            child: MyRippleEffectWidget(
+                              onTap: () async {
+                                if (!await CheckInternetConnection().internetAvailable()) {
+                                  AppSnackBar.noInterNetSnackBar();
+                                  return;
+                                }
+                                Get.to(
+                                  ConnectHubDetail(
+                                    id: connectHub.id ?? 0,
+                                  ),
+                                );
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                                child: Stack(
+                                  children: [
+                                    squareNetworkCacheImgWidget(
+                                        imageUrl: connectHubController.connectHubModel.value.data?.data?[safeIndex + 1].file ?? '',
+                                        height: 110.dp,
+                                        fit: BoxFit.cover,
+                                        width: double.infinity, // Make image take full width
+                                        radius: 8),
+                                    Positioned(
+                                      bottom: 5,
+                                      left: 5,
+                                      child: AppText(
+                                        text: connectHub.headline ?? '',
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    } else if (safeIndex % 3 != 2) {
+                      return SizedBox.shrink();
+                    } else {
+                      return MyRippleEffectWidget(
+                        onTap: () async {
+                          if (!await CheckInternetConnection().internetAvailable()) {
+                            AppSnackBar.noInterNetSnackBar();
+                            return;
+                          }
+                          Get.to(
+                            ConnectHubDetail(
+                              id: connectHub.id ?? 0,
                             ),
                           );
                         },
-                      )
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                          child: Stack(
+                            children: [
+                              squareNetworkCacheImgWidget(
+                                  imageUrl: connectHubController.connectHubModel.value.data?.data?[safeIndex].file ?? '',
+                                  height: 110.dp,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity, // Make image take full width
+                                  radius: 8),
+                              Positioned(
+                                bottom: 5,
+                                left: 5,
+                                child: AppText(
+                                  text: connectHub.headline ?? '',
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                )
+
                     : Padding(
                         padding: const EdgeInsets.only(bottom: 58.0),
                         child: CustomListView<ConnectDataList>(
