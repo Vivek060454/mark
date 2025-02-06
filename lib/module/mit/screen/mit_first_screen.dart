@@ -430,12 +430,13 @@ class _MitFirstScreenState extends State<MitFirstScreen>
 
   Future<bool> _requestCameraPermission(BuildContext context) async {
     final status = await Permission.camera.request();
-    if (status.isGranted) {
-      return true;
-    } else {
-      _showPermissionDeniedDialog(context, AppString().camera);
-      return false;
-    }
+    return true;
+    // if (status.isGranted) {
+    //   return true;
+    // } else {
+    //   _showPermissionDeniedDialog(context, AppString().camera);
+    //   return false;
+    // }
   }
 
   void _showPermissionDeniedDialog(BuildContext context, String permission) {
@@ -454,7 +455,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              openAppSettings();
+              // openAppSettings();
             },
             child: Text(AppString().openSettings),
           ),
