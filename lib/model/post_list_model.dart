@@ -161,7 +161,7 @@ String? postUrl;
   int? isUserPost;
   int? isLikesByAuthUser;
   int? isCommentByAuthUser;
-  List<Comment>? comment;
+  List<PostComment>? comment;
   List<dynamic>? like;
 
   PostListData({
@@ -214,7 +214,7 @@ String? postUrl;
     String? mediaDecoded,
     int? isLikesByAuthUser,
     int? isCommentByAuthUser,
-    List<Comment>? comment,
+    List<PostComment>? comment,
     List<dynamic>? like,
   }) =>
       PostListData(
@@ -269,7 +269,7 @@ String? postUrl;
     mediaDecoded: json["media_decoded"],
     isLikesByAuthUser: json["is_likes_by_auth_user"],
     isCommentByAuthUser: json["is_comment_by_auth_user"],
-    comment: json["comment"] == null ? [] : List<Comment>.from(json["comment"]!.map((x) => Comment.fromJson(x))),
+    comment: json["comment"] == null ? [] : List<PostComment>.from(json["comment"]!.map((x) => PostComment.fromJson(x))),
     like: json["like"] == null ? [] : List<dynamic>.from(json["like"]!.map((x) => x)),
   );
 
@@ -303,7 +303,7 @@ String? postUrl;
   };
 }
 
-class Comment {
+class PostComment {
   int? id;
   int? userId;
   String? text;
@@ -319,7 +319,7 @@ class Comment {
   DateTime? updatedAt;
   String? profileImage;
 
-  Comment({
+  PostComment({
     this.id,
     this.userId,
     this.text,
@@ -336,7 +336,7 @@ class Comment {
     this.profileImage,
   });
 
-  Comment copyWith({
+  PostComment copyWith({
     int? id,
     int? userId,
     String? text,
@@ -352,7 +352,7 @@ class Comment {
     DateTime? updatedAt,
     String? profileImage,
   }) =>
-      Comment(
+      PostComment(
         id: id ?? this.id,
         userId: userId ?? this.userId,
         text: text ?? this.text,
@@ -369,7 +369,7 @@ class Comment {
         profileImage: profileImage ?? this.profileImage,
       );
 
-  factory Comment.fromJson(Map<String, dynamic> json) => Comment(
+  factory PostComment.fromJson(Map<String, dynamic> json) => PostComment(
     id: json["id"],
     userId: json["user_id"],
     text: json["text"],

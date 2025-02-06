@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:path/path.dart' as path;
-
+import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
@@ -20,6 +20,7 @@ import 'package:mark_app/model/comment_list_model.dart' as data;
 import 'package:mark_app/model/post_like_list_model.dart' as likeData;
 import 'package:mark_app/model/post_list_model.dart' as postData;
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:video_compress/video_compress.dart';
@@ -60,7 +61,6 @@ class HomeController extends GetxController {
   Rx<PostDetailModel> postDetailModel = PostDetailModel().obs;
   var isLoadingPostDetails = false.obs;
 
-
   RxString translatedText = ''.obs;
   var loadingFiles = <bool>[];
 
@@ -79,9 +79,10 @@ class HomeController extends GetxController {
 
   Rx<ScoreCardModel> scoreCardModel = ScoreCardModel().obs;
   Rx<HomeBannerModel> homeBannerModel = HomeBannerModel().obs;
-RxInt totalCommentPostDetail=0.obs;
+  RxInt totalCommentPostDetail = 0.obs;
   Rx<data.CommentListModel> commentListModel = data.CommentListModel().obs;
-  Rx<likeData.PostLikeListModel> postLikeListModel = likeData.PostLikeListModel().obs;
+  Rx<likeData.PostLikeListModel> postLikeListModel =
+      likeData.PostLikeListModel().obs;
   final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
 
   RxDouble currentHeight = 0.0.obs;
@@ -93,20 +94,18 @@ RxInt totalCommentPostDetail=0.obs;
   RxList<XFile> mediaFiles = <XFile>[].obs;
   RxSet<int> selectedMediaIndices = <int>{}.obs; // Track selected media indices
 
-  final ImagePicker _picker = ImagePicker();
-
   @override
   void onInit() {
     super.onInit();
     getOuApi();
-
   }
 
   Future<void> getPostController({required int page}) async {
     try {
       isPostLoading.value = true;
       if (page == 1) {
-        postModel.value = postData.PostModel(postData: postData.PostData(data: <postData.PostListData>[]));
+        postModel.value = postData.PostModel(
+            postData: postData.PostData(data: <postData.PostListData>[]));
         postHasMoreData.value = true;
       }
 
@@ -144,7 +143,8 @@ RxInt totalCommentPostDetail=0.obs;
               model?.postData?.data?.addAll(newComments.data!);
             });
 
-            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
               postHasMoreData.value = false;
               if (((newComments.total ?? 0) < 10)) {
               } else {
@@ -173,19 +173,15 @@ RxInt totalCommentPostDetail=0.obs;
         }
       } else if (response.statusCode == 500) {
         AppSnackBar.serverErrorSnackBar();
-      }
-
-      else if (response.statusCode == 401 || response.statusCode == 408) {
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: AppString().errorWord,
           message: json["message"],
         );
-      }
-      else if (response.statusCode == 429) {
+      } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-      else {
+      } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
@@ -227,21 +223,18 @@ RxInt totalCommentPostDetail=0.obs;
             scoreCardModel.value = newScoreCard;
             // if (ouShortName != AppSharedPreference.getOuShortName) {
             // } else {
-            await DatabaseHelperV2().saveScoreCard(scoreCardModelToJson(newScoreCard));
+            await DatabaseHelperV2()
+                .saveScoreCard(scoreCardModelToJson(newScoreCard));
             // }
-          }
-
-          else {
+          } else {
             AppSnackBar.showSnackBar(
               title: AppString().errorWord,
               message: json["message"],
             );
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -294,11 +287,9 @@ RxInt totalCommentPostDetail=0.obs;
             message: json["message"],
           );
         }
-      }
-      else if (response.statusCode == 429) {
+      } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-      else {
+      } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
@@ -325,7 +316,8 @@ RxInt totalCommentPostDetail=0.obs;
         AppSnackBar.noInterNetSnackBar();
         isWriteCommentLoading.value = false;
       } else {
-        final response = await HomeService.writeComment(text: commentText.value.text, postId: postId);
+        final response = await HomeService.writeComment(
+            text: commentText.value.text, postId: postId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("writeCommentController json:--> $json");
@@ -347,9 +339,7 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
@@ -358,11 +348,9 @@ RxInt totalCommentPostDetail=0.obs;
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -415,21 +403,23 @@ RxInt totalCommentPostDetail=0.obs;
       }
 
       // Fetch comments from API
-      final response = await HomeService.getCommentList(postId: postId, page: page);
+      final response =
+          await HomeService.getCommentList(postId: postId, page: page);
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
 
         if (json['status'] == 'success') {
           var newComments = data.CommentListModel.fromJson(json).data;
-          totalCommentPostDetail.value=newComments?.total??0;
+          totalCommentPostDetail.value = newComments?.total ?? 0;
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             commentListModel.update((model) {
               model?.data?.data?.addAll(newComments.data!);
             });
 
             // Update pagination state
-            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
               commentHasMoreData.value = false;
               if (((newComments.total ?? 0) < 10)) {
               } else {
@@ -448,25 +438,21 @@ RxInt totalCommentPostDetail=0.obs;
             //   message: 'There are no comments for this post.',
             // );
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
         }
-      }
-
-      else {
+      } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
         );
       }
-    } catch (e, st) {
+    } catch (e) {
       AppSnackBar.showSnackBar(
         title: AppString().errorWord,
         message: e.toString(),
@@ -517,7 +503,8 @@ RxInt totalCommentPostDetail=0.obs;
               model?.data?.data?.addAll(newComments.data!);
             });
 
-            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null ||
+                newComments.currentPage == newComments.lastPage) {
               isPostLikeHasMoreData.value = false;
 
               if (((newComments.total ?? 0) < 10)) {
@@ -543,11 +530,9 @@ RxInt totalCommentPostDetail=0.obs;
             message: json["message"],
           );
         }
-      }
-      else if (response.statusCode == 429) {
+      } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-      else {
+      } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
@@ -584,7 +569,7 @@ RxInt totalCommentPostDetail=0.obs;
             //   backgroundColor: AppColors.green,
             // );
           } else {
-            if(json['message'] != 'Post already liked.') {
+            if (json['message'] != 'Post already liked.') {
               AppSnackBar.showSnackBar(
                 title: AppString().errorWord,
               message: json["message"],
@@ -593,20 +578,17 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -642,19 +624,15 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -665,7 +643,7 @@ RxInt totalCommentPostDetail=0.obs;
       AppSnackBar.showSnackBar(
         title: AppString().errorWord,
         message: e.toString(),
-     );
+      );
       log("sharePostController e:- $e st:- $st");
     } finally {}
   }
@@ -696,20 +674,15 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -750,20 +723,15 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -792,10 +760,14 @@ RxInt totalCommentPostDetail=0.obs;
           log("reportPostController json:--> $json");
           if (json['status'] == 'success') {
             ouChangesModel.value = OuChangesModel.fromJson(json);
-            AppSharedPreference.setOuShortName(ouChangesModel.value.ouData?.acronynms ?? '');
-            AppSharedPreference.setOuLongName(ouChangesModel.value.ouData?.name ?? '');
-            AppSharedPreference.setOuColorCode(ouChangesModel.value.ouData?.colorCode ?? '');
-            AppSharedPreference.setOnlineOuImage(ouChangesModel.value.ouData?.image ?? '');
+            AppSharedPreference.setOuShortName(
+                ouChangesModel.value.ouData?.acronynms ?? '');
+            AppSharedPreference.setOuLongName(
+                ouChangesModel.value.ouData?.name ?? '');
+            AppSharedPreference.setOuColorCode(
+                ouChangesModel.value.ouData?.colorCode ?? '');
+            AppSharedPreference.setOnlineOuImage(
+                ouChangesModel.value.ouData?.image ?? '');
 
             // AppSnackBar.showSnackBar(
             //   title: 'Success',
@@ -810,20 +782,15 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -865,20 +832,15 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -901,7 +863,8 @@ RxInt totalCommentPostDetail=0.obs;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response = await HomeService.commentLikePost(commentId: commentId);
+        final response =
+            await HomeService.commentLikePost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("likeCommentController json:--> $json");
@@ -920,19 +883,15 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-      else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-      else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -955,7 +914,8 @@ RxInt totalCommentPostDetail=0.obs;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response = await HomeService.commentDisLikePost(commentId: commentId);
+        final response =
+            await HomeService.commentDisLikePost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("disLikeCommentController json:--> $json");
@@ -974,20 +934,17 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -1011,7 +968,8 @@ RxInt totalCommentPostDetail=0.obs;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
       } else {
-        final response = await HomeService.deleteCommentPost(commentId: commentId);
+        final response =
+            await HomeService.deleteCommentPost(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("deleteCommentController json:--> $json");
@@ -1031,18 +989,15 @@ RxInt totalCommentPostDetail=0.obs;
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-       else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -1050,9 +1005,6 @@ RxInt totalCommentPostDetail=0.obs;
         }
       }
     } catch (e, st) {
-
-
-
       AppSnackBar.showSnackBar(
         title: AppString().errorWord,
         message: e.toString(),
@@ -1060,6 +1012,7 @@ RxInt totalCommentPostDetail=0.obs;
       log("deleteCommentController e:- $e st:- $st");
     } finally {}
   }
+
   Future<void> getPostDetailsController(int postId) async {
     try {
       isLoadingPostDetails.value = true;
@@ -1099,6 +1052,7 @@ RxInt totalCommentPostDetail=0.obs;
       isLoadingPostDetails.value = false;
     }
   }
+
   // Future<void> pickMedia() async {
   //   try {
   //     // Check and request permissions
@@ -1173,14 +1127,15 @@ RxInt totalCommentPostDetail=0.obs;
   Future<void> pickMedia() async {
     try {
       final bool permissionsGranted = await _checkAndRequestPermissions();
-      final PermissionState permission = await PhotoManager.requestPermissionExtend();
-          // if (!permissionsGranted) {
-          //   Get.snackbar(
-          //     'Permission Denied',
-          //     'Storage and Camera permissions are required to pick media.',
-          //   );
-          //   return;
-          // }
+      final PermissionState permission =
+          await PhotoManager.requestPermissionExtend();
+      // if (!permissionsGranted) {
+      //   Get.snackbar(
+      //     'Permission Denied',
+      //     'Storage and Camera permissions are required to pick media.',
+      //   );
+      //   return;
+      // }
       // Prevent selecting more than 20 files
       if (mediaFiles.length >= 20) {
         Get.snackbar(AppString().limitReached,AppString().youCanOnlyPickUpTo20MediaFiles);
@@ -1203,7 +1158,6 @@ RxInt totalCommentPostDetail=0.obs;
         if (result != null || result!.files.isNotEmpty) {
           pickedFiles = result.paths.map((path) => File(path!)).toList();
         }
-
       } else if (selectedSource == MediaSource.Video) {
         // pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
         result = await FilePicker.platform.pickFiles(
@@ -1245,7 +1199,8 @@ RxInt totalCommentPostDetail=0.obs;
     final PermissionStatus storagePermission = await Permission.storage.status;
     final PermissionStatus cameraPermission = await Permission.camera.status;
     final PermissionStatus photoPermission = await Permission.photos.status;
-    final PermissionState permission = await PhotoManager.requestPermissionExtend();
+    final PermissionState permission =
+        await PhotoManager.requestPermissionExtend();
     if (storagePermission.isGranted && cameraPermission.isGranted) {
       return true;
     }
@@ -1265,7 +1220,9 @@ RxInt totalCommentPostDetail=0.obs;
     final fileSize = await file.length();
 
     // Check if the file is a video
-    if (pickedFile.path.endsWith('.mp4') || pickedFile.path.endsWith('.mkv') || pickedFile.path.endsWith('.webm')) {
+    if (pickedFile.path.endsWith('.mp4') ||
+        pickedFile.path.endsWith('.mkv') ||
+        pickedFile.path.endsWith('.webm')) {
       // Validate file size
       if (fileSize > 20 * 1024 * 1024) {
         Get.snackbar(AppString().fileTooLarge, AppString().videosMustBeLessThan20MB);
@@ -1372,19 +1329,15 @@ RxInt totalCommentPostDetail=0.obs;
         }
       } else if (response.statusCode == 500) {
         AppSnackBar.serverErrorSnackBar();
-      }
-    else if (response.statusCode == 401 || response.statusCode == 408) {
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: AppString().errorWord,
           message: json["message"],
         );
-      }
-
-      else if (response.statusCode == 429) {
+      } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-    else {
+      } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
@@ -1404,12 +1357,15 @@ RxInt totalCommentPostDetail=0.obs;
   Future<void> syncOfflinePosts() async {
     if (!await CheckInternetConnection().internetAvailable()) return;
 
-    List<Map<String, dynamic>> pendingPosts = await _databaseHelper.getPendingPosts();
+    List<Map<String, dynamic>> pendingPosts =
+        await _databaseHelper.getPendingPosts();
 
     for (var post in pendingPosts) {
       final response = await HomeService.createPost(
         caption: post['caption'],
-        mediaFiles: (post['mediaFiles'] as List<dynamic>).map((path) => XFile(path)).toList(),
+        mediaFiles: (post['mediaFiles'] as List<dynamic>)
+            .map((path) => XFile(path))
+            .toList(),
       );
 
       if (response.statusCode == 200) {
@@ -1437,7 +1393,8 @@ RxInt totalCommentPostDetail=0.obs;
 
       if (comment != null) {
         if (!(comment.isTranslated ?? false)) {
-          final translatedText = await HomeService.translateText(comment.text ?? '', 'en');
+          final translatedText =
+              await HomeService.translateText(comment.text ?? '', 'en');
 
           if (translatedText != null) {
             comment.translatedText = translatedText;
@@ -1499,7 +1456,8 @@ RxInt totalCommentPostDetail=0.obs;
   }
 
   Future<void> fetchGalleryMedia() async {
-    final PermissionState permission = await PhotoManager.requestPermissionExtend();
+    final PermissionState permission =
+        await PhotoManager.requestPermissionExtend();
     if (permission.isAuth) {
       List<AssetPathEntity> albums = await PhotoManager.getAssetPathList(
         onlyAll: true,
@@ -1507,7 +1465,8 @@ RxInt totalCommentPostDetail=0.obs;
       );
 
       if (albums.isNotEmpty) {
-        final List<AssetEntity> media = await albums.first.getAssetListPaged(page: 0, size: 100);
+        final List<AssetEntity> media =
+            await albums.first.getAssetListPaged(page: 0, size: 100);
         galleryMedia.assignAll(media);
         isLoading.value = false;
       }
@@ -1555,6 +1514,47 @@ RxInt totalCommentPostDetail=0.obs;
   //   final MediaInfo? mediaInfo = await VideoCompress.getMediaInfo(filePath);
   //   return (mediaInfo?.duration ?? 0) ~/ 1000;
   // }
+  Future<void> loadExistingMedia(List<String> mediaList) async {
+    for (String media in mediaList) {
+      if (media.startsWith("http")) {
+        // It's a remote file, download it first
+        XFile? downloadedFile = await downloadMedia(media);
+        if (downloadedFile != null) {
+          mediaFiles.add(downloadedFile);
+        }
+      } else {
+        // It's a local file
+        mediaFiles.add(XFile(media));
+      }
+    }
+  }
+
+  Future<XFile?> downloadMedia(String url) async {
+    try {
+      final tempDir = await getTemporaryDirectory();
+      final fileName = url.split('/').last; // Extract file name
+      final filePath = '${tempDir.path}/$fileName';
+
+      // Check if it's already downloaded
+      if (File(filePath).existsSync()) {
+        return XFile(filePath);
+      }
+
+      // Download the media
+      final response = await http.get(Uri.parse(url));
+      if (response.statusCode == 200) {
+        final file = File(filePath);
+        await file.writeAsBytes(response.bodyBytes);
+        return XFile(filePath);
+      } else {
+        log("Failed to download media: ${response.statusCode}");
+      }
+    } catch (e) {
+      log("Error downloading media: $e");
+    }
+    return null;
+  }
+
   Future<void> chooseMediaSource(BuildContext context) async {
     final mediaSource = await showDialog<MediaSource>(
       context: context,
@@ -1575,14 +1575,17 @@ RxInt totalCommentPostDetail=0.obs;
 
     if (mediaSource != null) {
       if (mediaSource == MediaSource.Image) {
-try{
-  Navigator.push(context, MaterialPageRoute(builder: (context)=>FaceDetectCameraScreen(checkRoutes: 2)));
-  // Get.to(() => const FaceDetectCameraScreen(checkRoutes: 2));
+        try {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                      const FaceDetectCameraScreen(checkRoutes: 2)));
+          // Get.to(() => const FaceDetectCameraScreen(checkRoutes: 2));
+        } catch (e) {
 
-}
-catch(e){
-  log('///$e');
-}
+          log('$e');
+        }
         // pickImageFromCamera();
       } else if (mediaSource == MediaSource.Video) {
         pickVideoFromCamera();
@@ -1591,10 +1594,12 @@ catch(e){
   }
 
   Future<void> pickImageFromCamera() async {
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.camera);
+    final XFile? pickedFile =
+        await picker.pickImage(source: ImageSource.camera);
     if (pickedFile != null) {
       // mediaFiles.add(XFile(pickedFile.path));
-      File? compressed1File = await mitController.testCompressAndGetFile(File(pickedFile.path),
+      File? compressed1File = await mitController.testCompressAndGetFile(
+          File(pickedFile.path),
           '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${pickedFile.path.split('.').last}');
 
       // Navigator.pop(context);
@@ -1606,7 +1611,8 @@ catch(e){
   }
 
   Future<void> pickVideoFromCamera() async {
-    final XFile? pickedFile = await picker.pickVideo(source: ImageSource.camera);
+    final XFile? pickedFile =
+        await picker.pickVideo(source: ImageSource.camera);
 
     if (pickedFile != null) {
       try {
@@ -1679,9 +1685,11 @@ catch(e){
     }
   }
 
-  bool _isImage(String path) => path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
+  bool _isImage(String path) =>
+      path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
 
-  bool _isVideo(String path) => path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
+  bool _isVideo(String path) =>
+      path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
 
   Future<File?> _compressImage(String filePath) async {
     try {
@@ -1730,7 +1738,8 @@ catch(e){
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouModel.value = OuModel.fromJson(json);
-            if (AppSharedPreference.getOuShortName != null && ouModel.value.data != null) {
+            if (AppSharedPreference.getOuShortName != null &&
+                ouModel.value.data != null) {
               final matchingOu = ouModel.value.data!.firstWhere(
                 (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
                 orElse: () => OuList(),
@@ -1750,9 +1759,7 @@ catch(e){
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
@@ -1761,11 +1768,9 @@ catch(e){
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -1784,6 +1789,7 @@ catch(e){
       isOuLoading.value = false;
     }
   }
+
   void setPosts(List<PostListData> posts) {
     postsMap.clear();
     for (var post in posts) {

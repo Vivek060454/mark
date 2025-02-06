@@ -36,6 +36,7 @@ class AppString {
   var tooManyAttempts = 'Too many attempts';
   var loading = 'Loading';
   var pleaseWait = 'Please wait';
+  var uploadingYouPost = 'Uploading your post...';
   var verifyingYou = 'we are verifying you....';
   var continueText = 'Continue';
   var saveChanges = 'Save changes';
@@ -121,6 +122,7 @@ class AppString {
   var likedAlready = "Liked already";
   var comments = 'Comments';
   var newPost = 'New post';
+  var editPost = 'Edit post';
   var writeWhatOnYourMind = 'Write what’s on your mind';
   var connectNow = 'Connect Now';
   var marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
@@ -129,6 +131,7 @@ class AppString {
   var showOriginal = 'Show Original';
   var translate = 'Translate';
   var share = 'Share';
+  var update = 'Update';
   var noMediaSelected = 'No media selected';
   var pleaseSelectMediaBeforeSharing = 'Please select media before sharing.';
   var moreOptions = 'More options';
