@@ -559,6 +559,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               ),
                                               SizedBox(height: 10,),
                                               AppText(text: data?.title ??""),
+                                              SizedBox(height: 10,),
                                               Row(
                                                 children: [
                                                   MyRippleEffectWidget(
@@ -582,6 +583,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                   ),
                                                 ],
                                               ),
+                                              SizedBox(height: 10,),
                                                ...List.generate(
                                                   data?.milestoneoptions?.length ?? 0,
                                                       (optionIndex) {
@@ -634,28 +636,31 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                   ),
                                                   SizedBox(width: 10,),
                                                   Expanded(
-                                                    child: GestureDetector(
-                                                      onTap: () {
-                                                        Get.dialog(
-                                                          FullScreenImageViewer(
-                                                            isReferenceImage: true,
-                                                            imageUrl: data?.image ?? '',
-                                                          ),
-                                                        );
-                                                      },
-                                                      child: Container(
-                                                        height:100,
-                                                        // width:150,
-                                                        decoration:BoxDecoration(borderRadius: BorderRadius.circular(10)),
-                                                        child: squareNetworkCacheImgWidget(
-                                                          radius: 10,
-                                                          imageUrl: data?.image ?? '',
-                                                          fit: BoxFit.cover,
-                                                          errorWidget: (p0, p1, p2) => squareFileImage(
-                                                            imageUrl: data?.image ?? '',
-                                                            radius: 8,
-                                                          ),
-                                                        ),
+                                                    child: Container(
+                                                      height:100,
+                                                      child: takeAPhotoRow(
+                                                        data: data,
+                                                        takeAPhotoOnTap: () async {
+                                                          // mitController.argDataList[index].clear();
+                                                    
+                                                          Get.to(() => FaceDetectCameraScreen(
+                                                            index: index,
+                                                          ));
+                                                        },
+                                                        argData: mitController.argDataList[index],
+                                                        clearFile: () {
+                                                          mitController.argDataList[index].clear();
+                                                          Get.forceAppUpdate();
+                                                        },
+                                                        noFileChosenOnTap: () {
+                                                          if (mitController.argDataList[index].isNotEmpty) {
+                                                            Get.dialog(
+                                                              FullScreenImageViewer(
+                                                                imageUrl: mitController.argDataList[index][0] ?? '',
+                                                              ),
+                                                            );
+                                                          }
+                                                        },
                                                       ),
                                                     ),
                                                   ),
@@ -989,6 +994,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(16),
                 bottomRight: Radius.circular(16),
+                bottomLeft: Radius.circular(16),
+                topLeft: Radius.circular(16),
               ),
               color: Colors.grey.shade200,
             ),
@@ -996,6 +1003,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(16),
                 bottomRight: Radius.circular(16),
+                bottomLeft: Radius.circular(16),
+                topLeft: Radius.circular(16),
               ),
               child: argData.isNotEmpty
                   ? (argData.length == 1

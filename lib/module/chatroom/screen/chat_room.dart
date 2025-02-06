@@ -114,11 +114,11 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                               SizedBox(
                                 height: 5.dp,
                               ),
-                              AppText(text: 'Mark team',fontSize: 16.dp,fontWeight: FontWeight.w400,),
+                              AppText(text: AppString().markTeam,fontSize: 16.dp,fontWeight: FontWeight.w400,),
                               SizedBox(
                                 height: 5.dp,
                               ),
-                              AppText(text: 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.',fontSize: 10.dp,fontWeight: FontWeight.w600,color: AppColors.black1TextColor,),
+                              AppText(text: AppString().oneNetworkOneWeekTrueGlobalImpact,fontSize: 10.dp,fontWeight: FontWeight.w600,color: AppColors.black1TextColor,),
 
                             ],
                           )

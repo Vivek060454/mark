@@ -16,10 +16,10 @@ class BottomNavController extends GetxController {
     IconsAsset.profileNew,
   ].obs;
   RxList<String> bottomTabName = <String>[
-    AppString.home,
-    AppString.myMark,
-    AppString.dashboard,
-    AppString.photos,
-    AppString.explore,
+    AppString().home,
+    AppString().myMark,
+    AppString().dashboard,
+    AppString().photos,
+    AppString().explore,
   ].obs;
 }

@@ -7,6 +7,7 @@ import 'package:mark_app/helper/internet_helper_realtime_controller.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/outlet_model.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
@@ -29,10 +30,13 @@ class DatabaseHelper {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, fileName);
 
-      return await openDatabase(path, version: 6, onCreate: _createDB,onUpgrade: _upgradeDB);
+      return await openDatabase(path, version: 6, onCreate: _createDB, onUpgrade: _upgradeDB);
     } catch (e, st) {
       log('Error initializing database: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
       throw Exception('Error initializing database: $e');
     }
   }
@@ -89,7 +93,10 @@ class DatabaseHelper {
       ''');
     } catch (e, st) {
       log('Error creating database table:$e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
       throw Exception('Error creating database table: $e');
     }
   }
@@ -121,8 +128,8 @@ class DatabaseHelper {
       int data = await db.insert('outlets', outlet.toMap());
       if (networkController.isConnected.value == false) {
         AppSnackBar.showSnackBar(
-          title: 'Success',
-          message: 'Form submitted successfully',
+          title: AppString().success,
+          message: AppString().formSubmittedSuccessfully,
           backgroundColor: AppColors.successColour,
         );
       }
@@ -133,7 +140,10 @@ class DatabaseHelper {
         message: 'Error inserting outlet: $e',
       );
       log('Error inserting outlet: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
       throw Exception('Error inserting outlet: $e');
     }
   }
@@ -145,7 +155,10 @@ class DatabaseHelper {
       return maps.map((map) => Outlet.fromMap(map)).toList();
     } catch (e, st) {
       log('Error fetching outlets: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
       throw Exception('Error fetching outlets: $e');
     }
   }
@@ -161,7 +174,7 @@ class DatabaseHelper {
       );
     } catch (e, st) {
       log('Error updating outlet: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      AppSnackBar.showSnackBar(message: e.toString(), title: AppString().errorWord,);
       throw Exception('Error updating outlet: $e');
     }
   }
@@ -176,7 +189,7 @@ class DatabaseHelper {
       );
     } catch (e, st) {
       log('Error deleting outlet: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      AppSnackBar.showSnackBar(message: e.toString(), title: AppString().errorWord,);
       throw Exception('Error deleting outlet: $e');
     }
   }
@@ -187,7 +200,7 @@ class DatabaseHelper {
       return await db.delete('outlets');
     } catch (e, st) {
       log('Error deleteOutletDatabase outlet: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: 'Error');
+      AppSnackBar.showSnackBar(message: e.toString(), title: AppString().errorWord,);
       throw Exception('Error deleting outlet: $e');
     }
   }
@@ -228,8 +241,8 @@ class DatabaseHelper {
     } catch (e, st) {
       log('Error inserting JSON data: $e $st');
       AppSnackBar.showSnackBar(
-        title: 'Error',
-        message: 'Error inserting JSON data: $e',
+        title: AppString().errorWord,
+        message: '${AppString().errorWhileInsertingJSONData} $e',
       );
       throw Exception('Error inserting JSON data: $e');
     }
@@ -251,7 +264,7 @@ class DatabaseHelper {
       log('Error fetching JSON data: $e $st');
       AppSnackBar.showSnackBar(
         message: e.toString(),
-        title: 'Error',
+        title: AppString().errorWord,
       );
       throw Exception('Error fetching JSON data: $e');
     }
@@ -288,7 +301,7 @@ class DatabaseHelper {
   Future<void> insertLanguageData(Map<String, dynamic> jsonData) async {
     try {
       log('jsonData -- $jsonData');
-     final db = await instance.database;
+      final db = await instance.database;
       await db.delete('language_data');
       String updatedJson = jsonEncode(jsonData);
 
@@ -305,8 +318,8 @@ class DatabaseHelper {
     } catch (e, st) {
       log('Error insertLanguageData JSON data: $e $st');
       AppSnackBar.showSnackBar(
-        title: 'Error',
-        message: 'Error insertLanguageData JSON data: $e',
+        title: AppString().errorWord,
+        message: '${AppString().errorWhileInsertingJSONData} $e',
       );
       throw Exception('Error inserting JSON data: $e');
     }
@@ -328,7 +341,7 @@ class DatabaseHelper {
       log('Error insertLanguageData JSON data: $e $st');
       AppSnackBar.showSnackBar(
         message: e.toString(),
-        title: 'Error',
+        title: AppString().errorWord,
       );
       throw Exception('Error insertLanguageData JSON data: $e');
     }

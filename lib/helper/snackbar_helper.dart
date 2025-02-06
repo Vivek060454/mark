@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 class AppSnackBar {
   static Future<void> showSnackBar({
@@ -38,8 +39,8 @@ class AppSnackBar {
     Get.closeAllSnackbars();
     await Future.delayed(const Duration(milliseconds: 100));
     Get.snackbar(
-      'Internet',
-      'Check Your Internet Connection',
+      AppString().internet,
+      AppString().checkYourInternetConnection,
       snackPosition: SnackPosition.TOP,
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       borderRadius: 8,
@@ -56,8 +57,8 @@ class AppSnackBar {
     Get.closeAllSnackbars();
     await Future.delayed(const Duration(milliseconds: 100));
     Get.snackbar(
-      'Error',
-      'Server Error',
+      AppString().errorWord,
+      AppString().serverError,
       snackPosition: SnackPosition.TOP,
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       borderRadius: 8,

@@ -152,7 +152,7 @@ class _SingleChatRoomScreenState extends State<SingleChatRoomScreen> {
                                 // controller: serach,
 
                                 decoration: InputDecoration(
-                                  hintText: "Type a message ... ",
+                                  hintText: AppString().typeAMessage,
 
                                   // hintText: "Search for “your city",
                                   fillColor: AppColors.lightShadeGreyColor,

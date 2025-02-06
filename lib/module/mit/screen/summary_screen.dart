@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -59,7 +60,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
       if (mounted) {
         setState(() {});
       }
-      !isNewUser ? showTutorial() : () {};
+      // !isNewUser ?
+      showTutorial()
+          // : () {}
+          ;
     });
     _scrollController.addListener(_onScroll);
   }
@@ -745,12 +749,10 @@ class OrderItem extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  status.toUpperCase(),
-                  style: TextStyle(
-                    color: statusColor,
-                    fontWeight: FontWeight.bold,
-                  ),
+                AppText(
+                  text: status.toUpperCase(),
+                  color: statusColor,
+                  fontWeight: FontWeight.bold,
                 ),
               ],
             ),
@@ -768,7 +770,7 @@ class OrderItem extends StatelessWidget {
                 Row(
                   children: [
                     AppText(
-                      text: 'Tasks:',
+                      text: AppString().tasksWithColon,
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w400,
                     ),
@@ -818,7 +820,7 @@ class OrderItem extends StatelessWidget {
                                 color: AppColors.redColor,
                               ),
                               AppText(
-                                text: ' Edit ',
+                                text: AppString().editWithSpace,
                                 color: AppColors.redColor,
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12.dp,
@@ -883,7 +885,7 @@ class TutorialHelper {
       hideSkip: true,
       // skipWidget: Container(
       //   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      //   child: const Text(
+      //   child: const AppText(
       //     'Skip',
       //     style: TextStyle(
       //       color: Colors.grey,
@@ -899,16 +901,22 @@ class TutorialHelper {
       onFinish: () {
         AppSharedPreference.setTutorialDone(true);
 
-        print("Tutorial finished");
+        if (kDebugMode) {
+          print("Tutorial finished");
+        }
         _activeTutorial = null;
       },
       onClickTarget: (target) {
-        print('${target.identify} clicked');
+        if (kDebugMode) {
+          print('${target.identify} clicked');
+        }
       },
       onSkip: () {
         AppSharedPreference.setTutorialDone(true);
 
-        print("Tutorial skipped");
+        if (kDebugMode) {
+          print("Tutorial skipped");
+        }
         _activeTutorial = null;
 
         return true;
@@ -951,20 +959,18 @@ class TutorialHelper {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      "1/4",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 12,
-                      ),
+                    AppText(
+                      text: AppString().oneByFour,
+                      color: AppColors.blackTextColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      "Join now",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                     AppText(
+                      text: AppString().joinNow,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: 'Source Sans Pro',
                     ),
                     const SizedBox(height: 12),
                     QrImageView(
@@ -982,27 +988,32 @@ class TutorialHelper {
                       size: 60,
                     ),
                     const SizedBox(height: 12),
-                    Text(
-                      AppSharedPreference.getRoleId == 2
-                          ? 'Share this Bar code for participants to join your team '
-                          : 'Bar code to join new team members',
-                      style: const TextStyle(
-                        color: Colors.grey,
-                        fontSize: 14,
-                      ),
+                    AppText(
+                      text: AppSharedPreference.getRoleId == 2
+                          ? AppString().showQrcodeToTeamMembers
+                          : AppString().barcodeToTeamMembers,
+                      color: AppColors.unselectedTextColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Source Sans Pro',
                     ),
                     const SizedBox(height: 16),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width / 4,
+                        ),
                         TextButton(
                           onPressed: () {
                             controller.skip();
                           },
-                          child: const Text(
-                            'Skip',
-                            style: TextStyle(color: Colors.grey),
+                          child: AppText(
+                            text: AppString().skip,
+                            color: Colors.grey,
                           ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width / 9,
                         ),
                         ElevatedButton(
                           onPressed: () {
@@ -1015,7 +1026,10 @@ class TutorialHelper {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: const Text('Next'),
+                          child: AppText(
+                            text: AppString().next,
+                            color: AppColors.white,
+                          ),
                         ),
                       ],
                     ),
@@ -1057,20 +1071,16 @@ class TutorialHelper {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      "2/4",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 12,
-                      ),
+                    const AppText(
+                      text: "2/4",
+                      color: Colors.grey,
+                      fontSize: 12,
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      "Team Members",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    const AppText(
+                      text: "Team Members",
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
                     ),
                     SizedBox(
                       height: 90,
@@ -1085,12 +1095,10 @@ class TutorialHelper {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      "Your team members....",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 14,
-                      ),
+                    const AppText(
+                      text: "Your team members....",
+                      color: Colors.grey,
+                      fontSize: 14,
                     ),
                     const SizedBox(height: 16),
                     Row(
@@ -1100,9 +1108,9 @@ class TutorialHelper {
                           onPressed: () {
                             controller.skip();
                           },
-                          child: const Text(
-                            'Skip',
-                            style: TextStyle(color: Colors.grey),
+                          child: AppText(
+                            text: 'Skip',
+                            color: Colors.grey,
                           ),
                         ),
                         ElevatedButton(
@@ -1116,7 +1124,10 @@ class TutorialHelper {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: const Text('Next'),
+                          child: AppText(
+                            text: AppString().next,
+                            color: AppColors.white,
+                          ),
                         ),
                       ],
                     ),
@@ -1243,7 +1254,7 @@ class TutorialHelper {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: Text(isLast ? 'Finish' : 'Next'),
+                child: AppText(text: isLast ? 'Finish' : 'Next'),
               ),
             ],
           ),
