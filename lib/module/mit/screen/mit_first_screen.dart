@@ -306,9 +306,8 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                     fontSize: 11.dp,
                     fontWeight: FontWeight.w400,
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Transform.scale(
-
                       scale: isUploadOnTop ? _scaleAnimation.value : 0.7,
                       child: SvgPicture.asset(IconsAsset.arrowDown)),
                 ],
@@ -325,7 +324,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     return GestureDetector(
       onTap: () async {
         // if (await _requestCameraPermission(context)) {
-          Get.to(const QRScannerScreen());
+        Get.to(const QRScannerScreen());
         // }
       },
       child: SizedBox(
@@ -341,7 +340,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                   Transform.scale(
                       scale: isUploadOnTop ? 0.7 : _scaleAnimation.value,
                       child: SvgPicture.asset(IconsAsset.arrowUp)),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   AppText(
                     text: AppString().joinTeam,
                     fontSize: 14.dp,
@@ -387,11 +386,27 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 16),
-                           AppText(
-                            text: AppString().askYourRouteLeader,
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
+                          const Wrap(
+                            children: [
+                              AppText(
+                                text: AppString().askYourRouteLeader,
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              AppText(
+                                text: AppString.myMarkInDoubleQuotes,
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              AppText(
+                                text: AppString.section,
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 16),
                           Image.asset(

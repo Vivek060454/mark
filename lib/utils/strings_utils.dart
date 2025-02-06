@@ -58,6 +58,8 @@ class AppString {
   var termsAndConditions = 'Terms and Conditions';
   var iHaveReadAndUnderstoodThe = 'I have read and understood the ';
   var privacyPolicy = 'Privacy Policy.';
+  var pleaseAcceptEndUserLicenseAgreement =
+      'Please accept End-User License Agreement.';
   var privacyPolicySemiColun = 'Privacy Policy:';
   var pleaseAcceptEndUserLicenseAgreement = 'Please accept End-User License Agreement.';
   var pleaseAcceptPrivacyPolicy = 'Please accept Privacy Policy';
@@ -73,7 +75,8 @@ class AppString {
   var endUserLicenseAgreementSemiColun = 'End-User License Agreement:';
 
   ///  progress step
-  var heyYouAreJustTwoClickAwayFromJoinUs = "Hey, you're just 2\nclick away from\njoining us.";
+  var heyYouAreJustTwoClickAwayFromJoinUs =
+      "Hey, you're just 2\nclick away from\njoining us.";
   var loginCompletedSuccessfully = 'Login completed successfully';
   var step = 'Step';
   var whichLanguageWouldYouLikeToUse = 'Which language would you like to use?';
@@ -263,10 +266,58 @@ class AppString {
   var otherLanguages = 'Other languages';
 
   /// edit profile
-  var tapToChangeAvatar = 'Tap to change avatar';
-  var enterName = 'Enter name';
-  var mobileNumberCaps = 'Mobile number';
-  var enterEmail = 'Enter email';
+  static const tapToChangeAvatar = 'Tap to change avatar';
+  static const enterName = 'Enter name';
+  static const mobileNumberCaps = 'Mobile number';
+  static const enterEmail = 'Enter email';
+
+  ///
+  static const takeAPhoto = 'Take a photo';
+  static const addAnotherImage = 'Add Another Image';
+  static const submit = 'Submit';
+  static const selectExecutionImage = 'Select Execution Image';
+
+  ///post
+  static const post = 'Post';
+
+  ///notification
+  static const all = 'All';
+  static const unread = 'Unread';
+  static const read = 'Read';
+
+  ///execution
+  static const searchByOUCountryAndHashtag = 'Search by OU,Country,and Hashtag';
+  static const oUs = 'OUs';
+  static const popularHastags = 'Popular hastags';
+
+  static const connectNow = 'Connect Now';
+  static const marketActivationRecruitmentWeek =
+      'Market Activation Recruitment Week';
+  static const comments = 'Comments';
+  static const showMore = 'Show more';
+  static const showLess = 'Show less';
+  static const showOriginal = 'Show Original';
+  static const translate = 'Translate';
+
+  static const newPost = 'New post';
+  static const writeWhatOnYourMind = 'Write what’s on your mind';
+  static const share = 'Share';
+  static const yourPostIsBeenSharing = 'Your post is been sharing....';
+  static const addMedia = 'Add media';
+  static const noMediaSelected = 'No media selected';
+  static const pleaseSelectMediaBeforeSharing =
+      'Please select media before sharing.';
+
+  static const moreOptions = 'More options';
+
+  static const like = "Like";
+  static const select = "Select";
+  static const noMediaFound = "No media found";
+
+  ///mit dashboard
+  static const global1 = "Global";
+  static const markIsLive = "MARK is Live";
+  static const executions = "executions";
 
   ///notification
   var notification = "Notification";
