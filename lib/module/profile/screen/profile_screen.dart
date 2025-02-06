@@ -319,76 +319,84 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         //   ),
                         // ),
                         SizedBox(height: 2.h),
-                        Container(
-                          height: 36.dp,
-                          width: MediaQuery.of(context).size.width * 0.4,
-                          margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.primaryColor1, width: 2),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<OuList>(
-                              isExpanded: true,
-                              value: homeController.selectedOu.value.isNotEmpty
-                                  ? homeController.ouModel.value.data?.firstWhere(
-                                      (ou) => ou.acronyms == homeController.selectedOu.value,
-                                      orElse: () => OuList(),
-                                    )
-                                  : null,
-                              hint: AppText(
-                                text: AppSharedPreference.getOuShortName ?? '',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12.dp,
-                                color: AppColors.black,
-                              ),
-                              icon: const Icon(Icons.arrow_drop_down),
-                              onChanged: (OuList? newValue) {
-                                homeController.selectedOu.value = newValue?.acronyms ?? "";
-                                if (newValue != null) {
-                                  homeController.getScoreCardController(newValue.id ?? 0, newValue.acronyms);
-
-                                  homeController.ouChangeController(id: newValue.id ?? 0);
-                                  // homeController.getOuApi(); // Call the API with the selected OU if necessary
-                                }
-                              },
-                              items: homeController.ouModel.value.data?.map<DropdownMenuItem<OuList>>((OuList ou) {
-                                    return DropdownMenuItem<OuList>(
-                                      value: ou,
-                                      child: Row(
-                                        children: [
-                                          Center(
-                                            child: ClipRRect(
-                                              borderRadius: BorderRadius.circular(130.dp),
-                                              child: squareNetworkCacheImgWidget(
-                                                imageUrl: ou.image ?? '',
-                                                height: 16.dp,
-                                                width: 16.dp,
-                                              ),
-                                            ),
-                                          ),
-                                          SizedBox(width: 4.dp),
-                                          AppText(
-                                            text: ou.acronyms ?? '',
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 12.dp,
-                                            color: AppColors.black,
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  }).toList() ??
-                                  [], // Provide an empty list if data is null
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
+                        // Container(
+                        //   height: 36.dp,
+                        //   width: MediaQuery.of(context).size.width * 0.4,
+                        //   margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+                        //   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+                        //   decoration: BoxDecoration(
+                        //     border: Border.all(color: AppColors.primaryColor1, width: 2),
+                        //     borderRadius: BorderRadius.circular(6),
+                        //   ),
+                        //   child: DropdownButtonHideUnderline(
+                        //     child: DropdownButton<OuList>(
+                        //       isExpanded: true,
+                        //       value: homeController.selectedOu.value.isNotEmpty
+                        //           ? homeController.ouModel.value.data?.firstWhere(
+                        //               (ou) => ou.acronyms == homeController.selectedOu.value,
+                        //               orElse: () => OuList(),
+                        //             )
+                        //           : null,
+                        //       hint: AppText(
+                        //         text: AppSharedPreference.getOuShortName ?? '',
+                        //         fontWeight: FontWeight.w600,
+                        //         fontSize: 12.dp,
+                        //         color: AppColors.black,
+                        //       ),
+                        //       icon: const Icon(Icons.arrow_drop_down),
+                        //       onChanged: (OuList? newValue) {
+                        //         homeController.selectedOu.value = newValue?.acronyms ?? "";
+                        //         if (newValue != null) {
+                        //           homeController.getScoreCardController(newValue.id ?? 0, newValue.acronyms);
+                        //
+                        //           homeController.ouChangeController(id: newValue.id ?? 0);
+                        //
+                        //         }
+                        //       },
+                        //       items: homeController.ouModel.value.data?.map<DropdownMenuItem<OuList>>((OuList ou) {
+                        //             return DropdownMenuItem<OuList>(
+                        //               value: ou,
+                        //               child: Row(
+                        //                 children: [
+                        //                   Center(
+                        //                     child: ClipRRect(
+                        //                       borderRadius: BorderRadius.circular(130.dp),
+                        //                       child: squareNetworkCacheImgWidget(
+                        //                         imageUrl: ou.image ?? '',
+                        //                         height: 16.dp,
+                        //                         width: 16.dp,
+                        //                       ),
+                        //                     ),
+                        //                   ),
+                        //                   SizedBox(width: 4.dp),
+                        //                   AppText(
+                        //                     text: ou.acronyms ?? '',
+                        //                     fontWeight: FontWeight.w600,
+                        //                     fontSize: 12.dp,
+                        //                     color: AppColors.black,
+                        //                   ),
+                        //                 ],
+                        //               ),
+                        //             );
+                        //           }).toList() ??
+                        //           [], // Provide an empty list if data is null
+                        //     ),
+                        //   ),
+                        // ),
+                        // SizedBox(height: 4.h),
                         menuOption(
                           onTap: () {
                             Get.toNamed(Routes.languageScreen);
                           },
                           title: AppString().language,
+                          imagePath: IconsAsset.changeLanguage,
+                        ),
+                        SizedBox(height: 8.dp),
+                        menuOption(
+                          onTap: () {
+                            Get.toNamed(Routes.ouScreenFromProfile);
+                          },
+                          title: AppString().ou,
                           imagePath: IconsAsset.changeLanguage,
                         ),
                         SizedBox(height: 8.dp),

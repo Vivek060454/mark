@@ -41,9 +41,12 @@ enum MediaSource { Image, Video }
 
 class HomeController extends GetxController {
   RxBool isPostLoading = false.obs;
+  RxInt ouId = 0.obs;
+
   final RxBool isExpanded = false.obs;
   var postsMap = <int, PostListData>{}.obs;
   RxBool isScoreCardLoading = false.obs;
+  RxBool isChangeOuLoading = false.obs;
   var compressionProgress = 0.0.obs;
   RxBool isBannerLoading = false.obs;
   RxBool isCompressing = false.obs;
@@ -751,8 +754,10 @@ class HomeController extends GetxController {
     required int id,
   }) async {
     try {
+      isChangeOuLoading.value =true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
+        isChangeOuLoading.value =false;
       } else {
         final response = await HomeService.ouChangeApi(id: id);
         if (response.statusCode == 200) {
@@ -769,16 +774,13 @@ class HomeController extends GetxController {
             AppSharedPreference.setOnlineOuImage(
                 ouChangesModel.value.ouData?.image ?? '');
 
-            // AppSnackBar.showSnackBar(
-            //   title: 'Success',
-            //   message: json["message"],
-            //   backgroundColor: AppColors.green,
-            // );
+            isChangeOuLoading.value =false;
           } else {
             AppSnackBar.showSnackBar(
               title: AppString().errorWord,
               message: json["message"],
             );
+
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
@@ -801,9 +803,13 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: AppString().errorWord,
         message: e.toString(),
+
       );
-      log("reportPostController e:- $e st:- $st");
-    } finally {}
+      isChangeOuLoading.value =false;
+      log("ouChangeController e:- $e st:- $st");
+    } finally {
+      isChangeOuLoading.value =false;
+    }
   }
 
   Future<void> disLikePostController({
@@ -1747,8 +1753,10 @@ class HomeController extends GetxController {
 
               if (matchingOu.acronyms != null) {
                 selectedOu.value = matchingOu.acronyms!;
+                ouId.value=matchingOu.id!;
               } else {
                 selectedOu.value = "";
+                ouId.value=0;
               }
             }
           } else {

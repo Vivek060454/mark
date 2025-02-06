@@ -21,6 +21,7 @@ import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/chatroom/screen/single_chat_room.dart';
 import '../../module/home/post_screen.dart';
 import '../../module/home/widget/crate_post_widget.dart';
+import '../../module/profile/screen/ou_screen.dart';
 import '../../module/profile/service/privacy_policy.dart';
 
 mixin Routes {
@@ -51,6 +52,7 @@ mixin Routes {
   static const String termsLoginScreen = '/termsLoginScreen';
 
   static const String languageScreen = '/languageScreen';
+  static const String ouScreenFromProfile = '/ouScreenFromProfile';
 
 
 
@@ -171,6 +173,12 @@ mixin Routes {
     GetPage<dynamic>(
       name: languageScreen,
       page: () =>  const LanguageScreenFromProfile(),
+      transition: defaultTransition,
+    ),
+
+    GetPage<dynamic>(
+      name: ouScreenFromProfile,
+      page: () =>  const OuScreenFromProfile(),
       transition: defaultTransition,
     ),
 

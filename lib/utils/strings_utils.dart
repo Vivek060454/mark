@@ -275,6 +275,11 @@ class AppString {
   var confirmLogout = 'Confirm Logout';
   var profile = 'Profile';
   var language = 'Language';
+  var ou = 'OU';
+
+  var selectedOu = 'Selected OU';
+  var otherOu = 'Other OU';
+
 
   /// change language
   var selectedLanguage = 'Selected language';

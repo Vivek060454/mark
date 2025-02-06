@@ -57,10 +57,8 @@ class HomeService {
     }
   }
 
-  static Future<http.Response> getCommentList({
-    required int postId,
-    int page=1
-  }) async {
+  static Future<http.Response> getCommentList(
+      {required int postId, int page = 1}) async {
     try {
       var body = {
         "post_id": postId.toString(),
@@ -70,8 +68,10 @@ class HomeService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall.post('${AppConfig.getCommentUrl}?page=$page',
-          body: body, header: headers);
+      final response = await _networkAPICall.post(
+          '${AppConfig.getCommentUrl}?page=$page',
+          body: body,
+          header: headers);
       return response;
     } catch (e, st) {
       log("getCommentListService error :- $e $st");
@@ -79,10 +79,8 @@ class HomeService {
     }
   }
 
-  static Future<http.Response> getLikeList({
-    required int postId,
-    int page=1
-  }) async {
+  static Future<http.Response> getLikeList(
+      {required int postId, int page = 1}) async {
     try {
       var body = {
         "post_id": postId.toString(),
@@ -92,8 +90,10 @@ class HomeService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall.post('${AppConfig.getPostLikesUrl}?page=$page',
-          body: body, header: headers);
+      final response = await _networkAPICall.post(
+          '${AppConfig.getPostLikesUrl}?page=$page',
+          body: body,
+          header: headers);
       return response;
     } catch (e, st) {
       log("getLikeListService error :- $e $st");
@@ -205,6 +205,7 @@ class HomeService {
       rethrow;
     }
   }
+
   static Future<http.Response> deleteCommentPost({
     required int commentId,
   }) async {
@@ -225,11 +226,15 @@ class HomeService {
       rethrow;
     }
   }
+
   static Future<http.Response> createPost({
     required String caption,
     required List<XFile> mediaFiles,
-  }) async {
+  })
+  async {
     try {
+      log('//////media${mediaFiles.length}');
+
       var headers = {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
@@ -237,18 +242,18 @@ class HomeService {
 
       var request = http.MultipartRequest(
         'POST',
-
         Uri.parse('${AppConfig.BASE_URL}${AppConfig.createPostUrl}'),
       );
 
       int mediaType = 1;
 
+      // Determine media type based on file type and other factors
       if (mediaFiles.isEmpty) {
         mediaType = 1;
       } else if (mediaFiles.length == 1) {
         if (caption.isNotEmpty) {
           mediaType = 5;
-        } else if (mediaFiles[0].path.endsWith('.jpg')) {
+        } else if (mediaFiles[0].path.endsWith('.jpg') || mediaFiles[0].path.endsWith('.jpeg')) {
           mediaType = 2;
         } else if (mediaFiles[0].path.endsWith('.mp4')) {
           mediaType = 3;
@@ -259,6 +264,7 @@ class HomeService {
         mediaType = 5;
       }
 
+      // Add fields to request
       request.fields.addAll({
         'caption': caption,
         'media_type': mediaType.toString(),
@@ -266,6 +272,7 @@ class HomeService {
 
       log('Media////: ${mediaFiles.isNotEmpty ? mediaFiles[0].path : 'No media'}, Media Type:${mediaFiles.length} $mediaType');
 
+      // Add media files to request
       if (mediaFiles.isNotEmpty) {
         if (mediaFiles.length == 1) {
           if (caption.isNotEmpty) {
@@ -280,8 +287,14 @@ class HomeService {
         }
       }
 
+      // Log the request details for debugging
+      log('Request fields: ${request.fields}');
+      log('Request files: ${request.files}');
+
+      // Add headers to request
       request.headers.addAll(headers);
 
+      // Send the request
       final http.StreamedResponse response = await request.send();
 
       if (response.statusCode == 200) {
@@ -294,22 +307,17 @@ class HomeService {
       rethrow;
     }
   }
-
-
-
-
-
-
   static Future<String> translateText(String text, String language) async {
     final String apiKey = 'AIzaSyC9XsuYoCx8Otqekagl-RHbmMCwyX2d6c0';
-    final url = Uri.parse('https://translation.googleapis.com/language/translate/v2?key=$apiKey');
+    final url = Uri.parse(
+        'https://translation.googleapis.com/language/translate/v2?key=$apiKey');
 
     final response = await http.post(
       url,
       headers: {"Content-Type": "application/json"},
       body: json.encode({
         'q': text,
-        'target': AppSharedPreference.getLanguageCode ,
+        'target': AppSharedPreference.getLanguageCode,
       }),
     );
 
@@ -330,15 +338,16 @@ class HomeService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-
-      final response = await _networkAPICall
-          .get('${AppConfig.scoreBoardUrl}${id==0?'':'?ou_id=$id'}', header: headers);
+      final response = await _networkAPICall.get(
+          '${AppConfig.scoreBoardUrl}${id == 0 ? '' : '?ou_id=$id'}',
+          header: headers);
       return response;
     } catch (e, st) {
       log("getScoreCardService error :- $e $st");
       rethrow;
     }
   }
+
   static Future<http.Response> getHomeBannerService() async {
     try {
       final headers = {
@@ -346,8 +355,8 @@ class HomeService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall
-          .get(AppConfig.getHomeImagesUrl, header: headers);
+      final response = await _networkAPICall.get(AppConfig.getHomeImagesUrl,
+          header: headers);
       return response;
     } catch (e, st) {
       log("getHomeBannerService error :- $e $st");
@@ -357,15 +366,20 @@ class HomeService {
 
   static Future<http.Response> getOuService() async {
     try {
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
-      final response = await _networkAPICall.get(AppConfig.ouUrl, header: headers);
+      final response =
+          await _networkAPICall.get(AppConfig.ouUrl, header: headers);
       return response;
     } catch (e, st) {
       log("getOuService error :- $e $st");
       rethrow;
     }
   }
+
   static Future<http.Response> deletePost({
     required int postId,
   }) async {
@@ -386,6 +400,7 @@ class HomeService {
       rethrow;
     }
   }
+
   static Future<http.Response> reportPost({
     required int postId,
   }) async {
@@ -406,6 +421,7 @@ class HomeService {
       rethrow;
     }
   }
+
   static Future<http.Response> ouChangeApi({
     required int id,
   }) async {
@@ -418,8 +434,8 @@ class HomeService {
         'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
       };
 
-      final response = await _networkAPICall.post(AppConfig.getChangeDefaultOUUrl,
-          body: body, header: headers);
+      final response = await _networkAPICall
+          .post(AppConfig.getChangeDefaultOUUrl, body: body, header: headers);
       return response;
     } catch (e, st) {
       log("OuChange error :- $e $st");
@@ -427,7 +443,9 @@ class HomeService {
     }
   }
 }
-Future<void> downloadAndShareImage(String? imageUrl, String? caption, String? postUrl) async {
+
+Future<void> downloadAndShareImage(
+    String? imageUrl, String? caption, String? postUrl) async {
   if (imageUrl == null || imageUrl.isEmpty) {
     print('Invalid image URL');
     return;
@@ -444,14 +462,12 @@ Future<void> downloadAndShareImage(String? imageUrl, String? caption, String? po
       await file.writeAsBytes(response.bodyBytes);
 
       final xFile = XFile(filePath);
-      await Share.shareXFiles(
-          [xFile], text: '${caption ?? ''}\n${postUrl ?? ''}');
+      await Share.shareXFiles([xFile],
+          text: '${caption ?? ''}\n${postUrl ?? ''}');
     } else {
       // print('Failed to download image: ${response.statusCode}');
     }
   } catch (e) {
     print('Error downloading or sharing the image: $e');
   }
-
-
 }

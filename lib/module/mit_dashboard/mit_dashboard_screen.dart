@@ -31,9 +31,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      mitDashboardController.currentIndex.value = 0;
-      mitDashboardController.currentStep.value = 0;
-      mitDashboardController.header.value = AppString().global;
 
       mitDashboardController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.38;
@@ -42,6 +39,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
   }
 
   void fetchInitialData() {
+    mitDashboardController.currentIndex.value = 0;
+    mitDashboardController.currentStep.value = 0;
+    mitDashboardController.header.value = AppString().global;
+
     mitDashboardController.getOuApi();
   }
 
@@ -106,14 +107,32 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                             fontWeight: FontWeight.w400,
                             fontSize: 12.dp,
                           ),
-                          AppText(
-                            text: NumberFormatter().formatNumber(
-                                mitDashboardController.totalExecution.value ??
-                                    0),
-                            fontWeight: FontWeight.w600,
-                            fontSize: 26.dp,
-                            fontFamily: AppString.tcccFontFamilyName,
-                            color: AppColors.primaryColor1,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              AppText(
+                                text: NumberFormatter().formatNumber(
+                                    mitDashboardController.totalExecution.value ??
+                                        0),
+                                fontWeight: FontWeight.w600,
+                                fontSize: 26.dp,
+                                fontFamily: AppString.tcccFontFamilyName,
+                                color: AppColors.primaryColor1,
+                              ),
+                              mitDashboardController.currentStep.value==-0?const SizedBox():     MyRippleEffectWidget(
+                                onTap: (){
+                                  fetchInitialData();
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(horizontal: 8,vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.redMediumShadeColor,
+                                    borderRadius: BorderRadius.circular(8)
+                                  ),
+                                  child: AppText(text: 'Reset',color: AppColors.primaryColor1,),
+                                ),
+                              )
+                            ],
                           ),
                           IconWidget(
                             image: IconsAsset.worldMap,
