@@ -360,7 +360,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                                   width: 8.dp,
                                                 ),
                                                 AppText(
-                                                    text: '| ${AppString().whatInYourMind}',
+                                                    text: '| ${AppString().whatOnYourMind}',
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 14.dp,
                                                     color: AppColors.black1TextColor)

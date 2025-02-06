@@ -305,30 +305,47 @@ class _DialogPostState extends State<DialogPost> {
                 ],
               ),
               SizedBox(height: 16.dp),
-              TextField(
-                controller: homeController.caption,
-                maxLines: 5,
-                decoration: InputDecoration(
-                  hintText: AppString.writeWhatOnYourMind,
-                  hintStyle:
-                      TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w600, fontFamily: AppString.fontFamilyName),
-                  fillColor: AppColors.lightShadeGreyColor,
-                  filled: true,
-                  // prefixIcon: const IconWidget(
-                  //   image: IconsAsset.write,
-                  //   padding: EdgeInsets.all(13),
+              Stack(
+                children: [
+                  TextField(
+                    controller: homeController.caption,
+                    maxLines: 5,
+                    maxLength: 100,
+                    // onChanged: (val){
+                    //   val = homeController.caption.text;
+                    // },
+                    decoration: InputDecoration(
+                      hintText: AppString.writeWhatOnYourMind,
+                      hintStyle: TextStyle(
+                        fontSize: 14.dp,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: AppString.fontFamilyName,
+                      ),
+                      fillColor: AppColors.lightShadeGreyColor,
+                      filled: true,
+                      contentPadding: const EdgeInsets.all(8).copyWith(bottom: 24), // Adjust padding for space
+                      border: InputBorder.none,
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      counterText: "", // Hide default counter
+                    ),
+                  ),
+                  /// un comment to show length
+                  // Positioned(
+                  //   bottom: 4,
+                  //   right: 8,
+                  //   child:  Text(
+                  //     "${homeController.caption.text.length}/100",
+                  //     style: TextStyle(fontSize: 12, color: Colors.grey),
+                  //   ),
                   // ),
-                  contentPadding: const EdgeInsets.all(8),
-                  border: InputBorder.none,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+                ],
               ),
               SizedBox(height: 16.dp),
               MyRippleEffectWidget(
@@ -444,7 +461,7 @@ class _DialogPostState extends State<DialogPost> {
               SizedBox(height: 16.dp),
               Center(
                 child: Container(
-                  width: 110,
+                  width: 300,
                   alignment: Alignment.center,
                   child: MyRippleEffectWidget(
                     onTap: homeController.isCompressing.value
@@ -479,16 +496,19 @@ class _DialogPostState extends State<DialogPost> {
                             ],
                           ),
                         Container(
+                          width: 200,
+                          height: 40,
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: homeController.mediaFiles.isNotEmpty
                                 ? AppColors.primaryColor1
                                 : AppColors.containerGreyColor,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min, // Wrap the content tightly
                             children: [
+                              const Spacer(),
                               AppText(
                                 text: AppString.share,
                                 fontSize: 14.dp,
@@ -508,6 +528,7 @@ class _DialogPostState extends State<DialogPost> {
                                       ),
                                     )
                                   : Container(),
+                              const Spacer(),
                             ],
                           ),
                         ),

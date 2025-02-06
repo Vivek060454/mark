@@ -324,9 +324,9 @@ class _MitFirstScreenState extends State<MitFirstScreen>
       double cardHeight, double cardWidth, bool isUploadOnTop) {
     return GestureDetector(
       onTap: () async {
-        if (await _requestCameraPermission(context)) {
+        // if (await _requestCameraPermission(context)) {
           Get.to(const QRScannerScreen());
-        }
+        // }
       },
       child: SizedBox(
         height: cardHeight,

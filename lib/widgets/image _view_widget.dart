@@ -85,7 +85,8 @@ class _ImageViewState extends State<ImageView> {
     final isImage = widget.image.trim().toLowerCase().endsWith('.png') ||
         widget.image.trim().toLowerCase().endsWith('.jpg') ||
         widget.image.trim().toLowerCase().endsWith('.jpeg') ||
-        widget.image.trim().toLowerCase().endsWith('.svg');
+        widget.image.trim().toLowerCase().endsWith('.svg')||
+        widget.image.trim().toLowerCase().endsWith('.jfif');
 
     return SizedBox(
       height: widget.height ?? 320.dp,

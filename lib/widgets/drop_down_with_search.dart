@@ -34,7 +34,7 @@ Widget searchDropDown({
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 fontSize: 14.dp,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w600,
                 color: AppColors.blackTabHeading,
               );
       },
@@ -46,7 +46,7 @@ Widget searchDropDown({
           padding: const EdgeInsets.only(top: 0),
           child: Icon(
             Icons.keyboard_arrow_down_sharp,
-            color: AppColors.grey.withOpacity(0.6),
+            color: AppColors.blackTF,
           ),
         ),
       ),
@@ -99,7 +99,7 @@ Widget searchDropDown({
             title: AppText(
               text: item.name,
               fontSize: 13.dp,
-              fontWeight: FontWeight.w400,
+              fontWeight: FontWeight.w600,
               color: AppColors.black,
             ),
           );
