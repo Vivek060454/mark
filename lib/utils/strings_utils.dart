@@ -293,4 +293,5 @@ class AppString {
   var typeAMessage = 'Type a message...';
   var pinnedChat = "Pinned chat";
   var allChats = "All chats";
+
 }
