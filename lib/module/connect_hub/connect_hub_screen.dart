@@ -50,7 +50,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> with SingleTickerPr
         leadingWidth: MediaQuery.of(context).size.width * 0.5,
         leading: Padding(
           padding: const EdgeInsets.only(top: 16,left: 21),
-          child: AppText(text: 'Explore',fontSize: 22.dp,fontWeight: FontWeight.w600,fontFamily: AppString.tcccFontFamilyName,),
+          child: AppText(text:AppString().explore,fontSize: 22.dp,fontWeight: FontWeight.w600,fontFamily: AppString.tcccFontFamilyName,),
         )
       ),
       body: Padding(

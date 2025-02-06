@@ -203,7 +203,8 @@ class AppString {
   var popularHastags = 'Popular hastags';
 
   /// connect hub
-  var details = 'details';
+  var details = 'Details';
+
 
   /// profile
   var edit = 'Edit';
