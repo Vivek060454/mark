@@ -224,6 +224,11 @@ class AppString {
   var showQrcodeToTeamMembers = "Show QR-code to add team members";
   var barcodeToTeamMembers = "Show QR-code to add team members";
   var skip = 'Skip';
+  var yourTeamMembers ="Your team members....";
+  var yourActivitySummary ="Your activity summary";
+  var orderDescription = "Check your in-progress and completed executions here....";
+  var addNewOutlet = "Add new Outlet from here";
+  var finish = 'Finish';
 
   ///mit dashboard
   var global = "Global";
