@@ -540,7 +540,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                text: comment.text ?? '',
+                text: comment.name ?? '',
                 fontWeight: FontWeight.w400,
                 fontSize: 11.dp,
                 color: AppColors.blackTextColor,
