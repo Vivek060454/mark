@@ -74,15 +74,20 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             title: Row(
               children: [
                 roundNetworkCacheImgWidget(
-                  imageUrl: homeController.postDetailModel.value.data?.postUserProfileImage ?? '',
+                  imageUrl: homeController
+                          .postDetailModel.value.data?.postUserProfileImage ??
+                      '',
                   height: 29.dp,
                   width: 29.dp,
                   fit: BoxFit.contain,
-                  errorWidget: (p0, p1, p2) => SvgPicture.asset(IconsAsset.profileNew),
+                  errorWidget: (p0, p1, p2) =>
+                      SvgPicture.asset(IconsAsset.profileNew),
                 ),
                 const SizedBox(width: 8),
                 AppText(
-                  text: homeController.postDetailModel.value.data?.postUserName ?? '',
+                  text:
+                      homeController.postDetailModel.value.data?.postUserName ??
+                          '',
                   fontWeight: FontWeight.w400,
                   fontSize: 17.dp,
                   // textAlign: TextAlign.center,
@@ -106,17 +111,24 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Obx(() {
-            RxBool isLiked = (homeController.postDetailModel.value.data?.isLikesByAuthUser == 1).obs;
-            RxInt likesCount = (homeController.postDetailModel.value.data?.likes ?? 0).obs;
-            RxInt shareCount = (homeController.postDetailModel.value.data?.shares ?? 0).obs;
+            RxBool isLiked =
+                (homeController.postDetailModel.value.data?.isLikesByAuthUser ==
+                        1)
+                    .obs;
+            RxInt likesCount =
+                (homeController.postDetailModel.value.data?.likes ?? 0).obs;
+            RxInt shareCount =
+                (homeController.postDetailModel.value.data?.shares ?? 0).obs;
             return homeController.isLoadingPostDetails.value
                 ? Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Column(
                       children: [
                         Shimmer.fromColors(
                           baseColor: AppColors.containerBgColor,
-                          highlightColor: AppColors.containerBgColor.withOpacity(0.1),
+                          highlightColor:
+                              AppColors.containerBgColor.withOpacity(0.1),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -173,7 +185,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                               Row(
                                 children: [
                                   Container(
-                                    margin: const EdgeInsets.symmetric(vertical: 4),
+                                    margin:
+                                        const EdgeInsets.symmetric(vertical: 4),
                                     height: 25.dp,
                                     width: 60,
                                     decoration: BoxDecoration(
@@ -194,7 +207,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                     width: 15.dp,
                                   ),
                                   Container(
-                                    margin: const EdgeInsets.symmetric(vertical: 4),
+                                    margin:
+                                        const EdgeInsets.symmetric(vertical: 4),
                                     height: 25.dp,
                                     width: 60,
                                     decoration: BoxDecoration(
@@ -224,11 +238,18 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     children: [
                       ProductDetailCoursel<String?>(
                         aspectRatio: 14 / 9,
-                        items: homeController.postDetailModel.value.data?.media ?? [],
+                        items:
+                            homeController.postDetailModel.value.data?.media ??
+                                [],
                         itemBuilder: (context, image, index) {
                           return MyRippleEffectWidget(
                             onTap: () {
-                              _showImageDialog(context, homeController.postDetailModel.value.data?.media ?? [], index,
+                              _showImageDialog(
+                                  context,
+                                  homeController
+                                          .postDetailModel.value.data?.media ??
+                                      [],
+                                  index,
                                   widget.isNavigatedFromExecution);
                             },
                             child: ImageView(
@@ -244,20 +265,34 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if (homeController.postDetailModel.value.data?.caption != null)
+                            if (homeController
+                                    .postDetailModel.value.data?.caption !=
+                                null)
                               ReadMoreText(
-                                homeController.postDetailModel.value.data?.caption ?? '',
+                                homeController
+                                        .postDetailModel.value.data?.caption ??
+                                    '',
                                 trimMode: TrimMode.Line,
                                 trimLines: 2,
                                 postDataTextStyle: TextStyle(
-                                    fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+                                    fontSize: 14.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.blackTextColor),
                                 preDataTextStyle: TextStyle(
-                                    fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+                                    fontSize: 14.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.blackTextColor),
                                 colorClickableText: Colors.pink,
                                 trimCollapsedText: AppString().showMore,
                                 trimExpandedText: AppString().showLess,
-                                moreStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
-                                lessStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+                                moreStyle: TextStyle(
+                                    fontSize: 11.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.blue),
+                                lessStyle: TextStyle(
+                                    fontSize: 11.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.blue),
                               ),
                             SizedBox(
                               height: 8.dp,
@@ -267,7 +302,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                 children: [
                                   MyRippleEffectWidget(
                                     onTap: () async {
-                                      if (!await CheckInternetConnection().internetAvailable()) {
+                                      if (!await CheckInternetConnection()
+                                          .internetAvailable()) {
                                         AppSnackBar.noInterNetSnackBar();
                                         return;
                                       }
@@ -276,27 +312,44 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
 
                                       if (isLiked.value) {
                                         homeController.disLikePostController(
-                                            postId: homeController.postDetailModel.value.data?.id ?? 0);
+                                            postId: homeController
+                                                    .postDetailModel
+                                                    .value
+                                                    .data
+                                                    ?.id ??
+                                                0);
                                         isLiked.value = false;
                                         likesCount.value--;
-                                        homeController.postDetailModel.value.data?.isLikesByAuthUser = 0;
+                                        homeController.postDetailModel.value
+                                            .data?.isLikesByAuthUser = 0;
                                       } else {
                                         homeController.likePostController(
-                                            postId: homeController.postDetailModel.value.data?.id ?? 0);
+                                            postId: homeController
+                                                    .postDetailModel
+                                                    .value
+                                                    .data
+                                                    ?.id ??
+                                                0);
                                         isLiked.value = true;
                                         likesCount.value++;
-                                        homeController.postDetailModel.value.data?.isLikesByAuthUser = 1;
+                                        homeController.postDetailModel.value
+                                            .data?.isLikesByAuthUser = 1;
                                       }
                                     },
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 4),
                                       decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
-                                          border: Border.all(color: AppColors.outlineColor)),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          border: Border.all(
+                                              color: AppColors.outlineColor)),
                                       child: Row(
                                         children: [
                                           IconWidget(
-                                            image: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
+                                            image: isLiked.value
+                                                ? IconsAsset.favorite
+                                                : IconsAsset.favoriteIcon,
                                             height: 16.dp,
                                             width: 16.dp,
                                           ),
@@ -304,7 +357,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                             width: 6.dp,
                                           ),
                                           AppText(
-                                            text: NumberFormatter().formatNumber(likesCount.value),
+                                            text: NumberFormatter()
+                                                .formatNumber(likesCount.value),
                                             fontSize: 14.dp,
                                             fontWeight: FontWeight.w400,
                                             color: AppColors.bottomTextColor,
@@ -318,36 +372,50 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                   ),
                                   MyRippleEffectWidget(
                                     onTap: () async {
-                                      if (!await CheckInternetConnection().internetAvailable()) {
+                                      if (!await CheckInternetConnection()
+                                          .internetAvailable()) {
                                         AppSnackBar.noInterNetSnackBar();
                                         return;
                                       }
                                       homeController.sharePostController(
-                                          postId: homeController.postDetailModel.value.data?.id ?? 0);
+                                          postId: homeController.postDetailModel
+                                                  .value.data?.id ??
+                                              0);
                                       downloadAndShareImage(
-                                          homeController.postDetailModel.value.data?.media?[0] ?? '',
-                                          homeController.postDetailModel.value.data?.caption ?? '',
-                                          homeController.postDetailModel.value.data?.postUrl ?? '');
+                                          homeController.postDetailModel.value
+                                                  .data?.media?[0] ??
+                                              '',
+                                          homeController.postDetailModel.value
+                                                  .data?.caption ??
+                                              '',
+                                          homeController.postDetailModel.value
+                                                  .data?.postUrl ??
+                                              '');
                                       shareCount.value++;
                                     },
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 4),
                                       decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
-                                          border: Border.all(color: AppColors.outlineColor)),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          border: Border.all(
+                                              color: AppColors.outlineColor)),
                                       child: Row(
                                         children: [
                                           IconWidget(
                                             image: IconsAsset.share1,
                                             height: 14.dp,
                                             width: 14.dp,
-                                            imageColor: AppColors.containerShadesColor,
+                                            imageColor:
+                                                AppColors.containerShadesColor,
                                           ),
                                           SizedBox(
                                             width: 6.dp,
                                           ),
                                           AppText(
-                                            text: NumberFormatter().formatNumber(shareCount.value),
+                                            text: NumberFormatter()
+                                                .formatNumber(shareCount.value),
                                             fontSize: 14.dp,
                                             fontWeight: FontWeight.w400,
                                             color: AppColors.bottomTextColor,
@@ -381,7 +449,11 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       bottomSheet: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Table(
-            columnWidths: const {0: FlexColumnWidth(1.5), 1: FlexColumnWidth(7), 2: FlexColumnWidth(1.5)},
+            columnWidths: const {
+              0: FlexColumnWidth(1.5),
+              1: FlexColumnWidth(7),
+              2: FlexColumnWidth(1.5)
+            },
             children: [
               TableRow(children: [
                 Center(
@@ -389,11 +461,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     padding: const EdgeInsets.only(top: 6, right: 6),
                     child: ClipOval(
                       child: roundNetworkCacheImgWidget(
-                        imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                        imageUrl:
+                            AppSharedPreference.getOnlineProfileImage ?? '',
                         height: 36,
                         width: 36,
                         errorWidget: (p0, p1, p2) => Image.file(
-                          File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                          File(
+                              AppSharedPreference.getOfflineProfileImage ?? ''),
                           height: 36,
                           width: 36,
                           fit: BoxFit.cover,
@@ -403,7 +477,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                   ),
                 ),
                 CustomTextField(
-                  contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
                   hintText: AppString().addComment,
                   controller: homeController.commentText,
                 ),
@@ -412,13 +487,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       ? null
                       : () {
                           if (homeController.commentText.text.isNotEmpty) {
-                            homeController.writeCommentController(postId: widget.postId);
+                            homeController.writeCommentController(
+                                postId: widget.postId);
                           }
                         },
                   icon: homeController.isWriteCommentLoading.value
                       ? const CircularProgressIndicator()
                       : Container(
-                          decoration: const BoxDecoration(color: AppColors.primaryColor1, shape: BoxShape.circle),
+                          decoration: const BoxDecoration(
+                              color: AppColors.primaryColor1,
+                              shape: BoxShape.circle),
                           child: const Padding(
                             padding: EdgeInsets.all(6.0),
                             child: IconWidget(
@@ -432,30 +510,35 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     );
   }
 
-  void _showImageDialog(BuildContext context, List<String?> images, int initialIndex, bool isNavigatedFromExecution) {
+  void _showImageDialog(BuildContext context, List<String?> images,
+      int initialIndex, bool isNavigatedFromExecution) {
     showDialog(
       context: context,
+      barrierColor: Colors.white.withOpacity(0.95), // Darken background
       builder: (context) {
         RxInt currentIndex = initialIndex.obs;
         return Dialog(
           backgroundColor: Colors.transparent,
-          child: Obx(() => Stack(
-                alignment: Alignment.center,
-                children: [
-                  AspectRatio(
-                    aspectRatio: 6 / 9,
-                    child: ImageView(
-                      borderRadius: 15,
-                      size: MediaQuery.of(context).size,
-                      image: images[currentIndex.value] ?? '',
+          child: Obx(() => SafeArea(
+                child: Stack(
+                  children: [
+                    /// **Full-screen Image with Border Radius**
+                    SizedBox.expand(
+                      child: Image.network(
+                        images[currentIndex.value] ?? '',
+                        fit: BoxFit.contain, // Prevents cropping
+                      ),
                     ),
-                  ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          left: 10,
+
+                    /// **Back Button (Left)**
+                    if (!isNavigatedFromExecution)
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: IconButton(
-                            icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+                            icon: const Icon(Icons.arrow_back_ios,
+                                color: Colors.black),
                             onPressed: () {
                               if (currentIndex.value > 0) {
                                 currentIndex.value -= 1;
@@ -463,12 +546,17 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             },
                           ),
                         ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          right: 10,
+                      ),
+
+                    /// **Next Button (Right)**
+                    if (!isNavigatedFromExecution)
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: IconButton(
-                            icon: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+                            icon: const Icon(Icons.arrow_forward_ios,
+                                color: Colors.black),
                             onPressed: () {
                               if (currentIndex.value < images.length - 1) {
                                 currentIndex.value += 1;
@@ -476,19 +564,25 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             },
                           ),
                         ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          top: 10,
-                          right: 10,
+                      ),
+
+                    /// **Close Button (Top Right)**
+                    if (!isNavigatedFromExecution)
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 40),
                           child: IconButton(
-                            icon: const Icon(Icons.close, color: Colors.white),
+                            icon:  Icon(Icons.close,
+                                color: Colors.black, size: 60.dp),
                             onPressed: () {
                               Get.back();
                             },
                           ),
                         ),
-                ],
+                      ),
+                  ],
+                ),
               )),
         );
       },
@@ -517,9 +611,13 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
   void initState() {
     super.initState();
     _scrollController.addListener(() {
-      if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
-        if (homeController.commentHasMoreData.value && !homeController.isCommentLoading.value) {
-          homeController.getCommentController(page: homeController.commentCurrentPage.value, postId: widget.postId);
+      if (_scrollController.position.pixels ==
+          _scrollController.position.maxScrollExtent) {
+        if (homeController.commentHasMoreData.value &&
+            !homeController.isCommentLoading.value) {
+          homeController.getCommentController(
+              page: homeController.commentCurrentPage.value,
+              postId: widget.postId);
         }
       }
     });
@@ -583,9 +681,12 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                             loader: const Center(
                               child: CircularLoader(),
                             ),
-                            listOfData: homeController.commentListModel.value.data?.data ?? [],
+                            listOfData: homeController
+                                    .commentListModel.value.data?.data ??
+                                [],
                             itemBuilder: (context, comment, index) {
-                              RxBool isLiked = (comment.isLikesByAuthUser == 1).obs;
+                              RxBool isLiked =
+                                  (comment.isLikesByAuthUser == 1).obs;
                               RxInt likesCount = (comment.likes ?? 0).obs;
                               return Column(
                                 children: [
@@ -597,27 +698,34 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                     children: [
                                       TableRow(children: [
                                         roundNetworkCacheImgWidget(
-                                            imageUrl: comment.profileImage ?? '',
+                                            imageUrl:
+                                                comment.profileImage ?? '',
                                             height: 29.dp,
                                             width: 29.dp,
                                             fit: BoxFit.contain),
                                         Padding(
                                           padding: EdgeInsets.only(left: 8.dp),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
                                                 children: [
                                                   AppText(
                                                     text: comment.name ?? '',
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 12.dp,
-                                                    color: AppColors.blackTextColor,
+                                                    color: AppColors
+                                                        .blackTextColor,
                                                   ),
                                                   AppText(
                                                     text: AppDateFormatter()
-                                                        .calculateDaysToGoFor(comment.createdAt.toString()),
+                                                        .calculateDaysToGoFor(
+                                                            comment.createdAt
+                                                                .toString()),
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 13.dp,
                                                     color: Colors.grey,
@@ -629,94 +737,137 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                               ),
                                               ReadMoreText(
                                                 comment.isTranslated != null &&
-                                                        comment.isTranslated == true &&
-                                                        comment.translatedText != null
-                                                    ? comment.translatedText ?? ''
+                                                        comment.isTranslated ==
+                                                            true &&
+                                                        comment.translatedText !=
+                                                            null
+                                                    ? comment.translatedText ??
+                                                        ''
                                                     : comment.text ?? '',
                                                 trimMode: TrimMode.Line,
                                                 trimLines: 5,
                                                 preDataTextStyle: TextStyle(
                                                   fontSize: 11.dp,
                                                   fontWeight: FontWeight.w400,
-                                                  color: AppColors.bottomTextColor,
+                                                  color:
+                                                      AppColors.bottomTextColor,
                                                 ),
                                                 postDataTextStyle: TextStyle(
                                                   fontSize: 11.dp,
                                                   fontWeight: FontWeight.w400,
-                                                  color: AppColors.bottomTextColor,
+                                                  color:
+                                                      AppColors.bottomTextColor,
                                                 ),
                                                 colorClickableText: Colors.pink,
-                                                trimCollapsedText: ' ${AppString().showMore}',
-                                                trimExpandedText: ' ${AppString().showLess}',
+                                                trimCollapsedText:
+                                                    ' ${AppString().showMore}',
+                                                trimExpandedText:
+                                                    ' ${AppString().showLess}',
                                                 moreStyle: TextStyle(
-                                                    fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.grey),
+                                                    fontSize: 11.dp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Colors.grey),
                                                 lessStyle: TextStyle(
-                                                    fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.grey),
+                                                    fontSize: 11.dp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Colors.grey),
                                               ),
                                               SizedBox(
                                                 height: 4.dp,
                                               ),
                                               Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
                                                 children: [
                                                   Obx(
                                                     () => Row(
                                                       children: [
                                                         MyRippleEffectWidget(
                                                           onTap: () async {
-                                                            if (!await CheckInternetConnection().internetAvailable()) {
-                                                              AppSnackBar.noInterNetSnackBar();
+                                                            if (!await CheckInternetConnection()
+                                                                .internetAvailable()) {
+                                                              AppSnackBar
+                                                                  .noInterNetSnackBar();
                                                               return;
                                                             }
                                                             if (isLiked.value) {
-                                                              isLiked.value = false;
-                                                              likesCount.value--;
-                                                              comment.isLikesByAuthUser = 0;
-                                                              homeController.disLikeCommentController(
-                                                                  commentId: comment.id ?? 0);
+                                                              isLiked.value =
+                                                                  false;
+                                                              likesCount
+                                                                  .value--;
+                                                              comment.isLikesByAuthUser =
+                                                                  0;
+                                                              homeController
+                                                                  .disLikeCommentController(
+                                                                      commentId:
+                                                                          comment.id ??
+                                                                              0);
                                                             } else {
-                                                              isLiked.value = true;
-                                                              likesCount.value++;
-                                                              comment.isLikesByAuthUser = 1;
-                                                              homeController.likeCommentController(
-                                                                  commentId: comment.id ?? 0);
+                                                              isLiked.value =
+                                                                  true;
+                                                              likesCount
+                                                                  .value++;
+                                                              comment.isLikesByAuthUser =
+                                                                  1;
+                                                              homeController
+                                                                  .likeCommentController(
+                                                                      commentId:
+                                                                          comment.id ??
+                                                                              0);
                                                             }
                                                           },
                                                           child: IconWidget(
                                                             image: isLiked.value
-                                                                ? IconsAsset.favoriteIcon
-                                                                : IconsAsset.favorite,
+                                                                ? IconsAsset
+                                                                    .favoriteIcon
+                                                                : IconsAsset
+                                                                    .favorite,
                                                             height: 16.dp,
                                                             width: 16.dp,
                                                           ),
                                                         ),
                                                         SizedBox(width: 4.dp),
                                                         AppText(
-                                                          text:
-                                                              isLiked.value ? AppString().likedAlready : AppString().like,
+                                                          text: isLiked.value
+                                                              ? AppString()
+                                                                  .likedAlready
+                                                              : AppString()
+                                                                  .like,
                                                           // '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
-                                                          fontWeight: FontWeight.w400,
+                                                          fontWeight:
+                                                              FontWeight.w400,
                                                           fontSize: 12.dp,
                                                           color: isLiked.value
-                                                              ? AppColors.containerShadesColor
-                                                              : AppColors.primaryColor1,
+                                                              ? AppColors
+                                                                  .containerShadesColor
+                                                              : AppColors
+                                                                  .primaryColor1,
                                                         ),
                                                         SizedBox(width: 8.dp),
                                                         SizedBox(
                                                           width: 8.dp,
                                                         ),
-                                                        comment.isCommentByAuthUser == 1
+                                                        comment.isCommentByAuthUser ==
+                                                                1
                                                             ? IconButton(
                                                                 onPressed: () {
-                                                                  homeController.deleteCommentController(
-                                                                    commentId: comment.id ?? 0,
-                                                                    postId: comment.postId ?? 0,
+                                                                  homeController
+                                                                      .deleteCommentController(
+                                                                    commentId:
+                                                                        comment.id ??
+                                                                            0,
+                                                                    postId:
+                                                                        comment.postId ??
+                                                                            0,
                                                                   );
                                                                 },
                                                                 icon: Icon(
                                                                   Icons.delete,
                                                                   size: 19,
-                                                                  color: AppColors.grey,
+                                                                  color:
+                                                                      AppColors
+                                                                          .grey,
                                                                 ))
                                                             : Container(),
                                                       ],
@@ -725,18 +876,30 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                   comment.isTccc == 0
                                                       ? MyRippleEffectWidget(
                                                           onTap: () async {
-                                                            await homeController.translateComment(index);
+                                                            await homeController
+                                                                .translateComment(
+                                                                    index);
                                                           },
                                                           child: Center(
                                                             child: AppText(
-                                                              text: (homeController.commentListModel.value.data
-                                                                          ?.data?[index].isTranslated ??
+                                                              text: (homeController
+                                                                          .commentListModel
+                                                                          .value
+                                                                          .data
+                                                                          ?.data?[
+                                                                              index]
+                                                                          .isTranslated ??
                                                                       false)
-                                                                  ? AppString().showOriginal
-                                                                  : AppString().translate,
-                                                              fontWeight: FontWeight.w400,
+                                                                  ? AppString()
+                                                                      .showOriginal
+                                                                  : AppString()
+                                                                      .translate,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w400,
                                                               fontSize: 11.dp,
-                                                              color: Colors.blue,
+                                                              color:
+                                                                  Colors.blue,
                                                             ),
                                                           ),
                                                         )
