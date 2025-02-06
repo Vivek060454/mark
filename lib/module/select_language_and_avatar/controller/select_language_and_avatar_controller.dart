@@ -146,6 +146,8 @@ class SelectLanguageAndAvatarController extends GetxController {
               message: json["message"],
               backgroundColor: AppColors.successColour,
             );
+            AppSharedPreference.setLanguageCode(languageSlung);
+            AppSharedPreference.setLanguageName(languageName ?? '');
             await AppSharedPreference.setLanguagePassed(true);
             await DatabaseHelper.instance.insertLanguageData(json);
             getLanguageDataFromLocalDb();
@@ -154,8 +156,6 @@ class SelectLanguageAndAvatarController extends GetxController {
               Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
             } else {
               getLanguageApi(onboardPage: false);
-              AppSharedPreference.setLanguageCode(languageSlung);
-              AppSharedPreference.setLanguageName(languageName ?? '');
               selectedLanguage.value = AppSharedPreference.getLanguageName ?? '';
               selectedLanguageCode.value = AppSharedPreference.getLanguageCode ?? '';
             }
