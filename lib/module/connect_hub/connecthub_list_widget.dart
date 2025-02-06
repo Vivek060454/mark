@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/connect_hub/connect_hub_detail.dart';
+import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/strings_utils.dart';
+import 'package:mark_app/widgets/icon_widget.dart';
+import 'package:mark_app/widgets/image%20_view_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/list_view.dart';
@@ -75,125 +78,45 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                   itemBuilder: (context, connectHub, index) {
                     final safeIndex = index ?? 0; // Provide a default value in case index is null
                     final listLength = connectHubController.connectHubModel.value.data?.data?.length ?? 0;
+                    final fileType = connectHubController.connectHubModel.value.data?.data?[safeIndex].file ?? '';
 
-                    // Ensure index + 1 is valid before using it
+
+                    final isImage = fileType.toLowerCase().contains('.png') ||
+                        fileType.toLowerCase().contains('.jpg') ||
+                        fileType.toLowerCase().contains('.jpeg') ||
+                        fileType.toLowerCase().contains('.svg') ||
+                        fileType.toLowerCase().contains('.jfif');
+
+                    final isVideo = fileType.toLowerCase().contains('.mp4') ||
+                        fileType.toLowerCase().contains('.mkv') ||
+                        fileType.toLowerCase().contains('.webm');
+
+                    final isPDF = fileType.toLowerCase().contains('.pdf');
+                    final isExcel = fileType.toLowerCase().contains('.xls') ||
+                        fileType.toLowerCase().contains('.xlsx');
+                    final isWord = fileType.toLowerCase().contains('.doc') ||
+                        fileType.toLowerCase().contains('.docx');
+                    final isText = fileType.toLowerCase().contains('.txt');
+
+                    final isOtherFile =  !isPDF && !isExcel && !isWord && !isText;
+
                     if (safeIndex % 3 == 0 && safeIndex + 1 < listLength) {
-                      // Display a grid view row with alternating 7:3 and 3:7 ratios
                       return Row(
                         children: [
                           Flexible(
                             flex: safeIndex % 4 == 0 ? 6 : 4,
-                            child: MyRippleEffectWidget(
-                              onTap: () async {
-                                if (!await CheckInternetConnection().internetAvailable()) {
-                                  AppSnackBar.noInterNetSnackBar();
-                                  return;
-                                }
-                                Get.to(
-                                  ConnectHubDetail(
-                                    id: connectHub.id ?? 0,
-                                  ),
-                                );
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                                child: Stack(
-                                  children: [
-                                    squareNetworkCacheImgWidget(
-                                        imageUrl: connectHubController.connectHubModel.value.data?.data?[safeIndex].file ?? '',
-                                        height: 110.dp,
-                                        fit: BoxFit.cover,
-                                        width: double.infinity, // Make image take full width
-                                        radius: 8),
-                                    Positioned(
-                                      bottom: 5,
-                                      left: 5,
-                                      child: AppText(
-                                        text: connectHub.headline ?? '',
-                                        color: AppColors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
+                            child: cardWidget(connectHub, isImage, context, safeIndex, isVideo),
                           ),
                           Flexible(
                             flex: safeIndex % 4 == 0 ? 4 : 6,
-                            child: MyRippleEffectWidget(
-                              onTap: () async {
-                                if (!await CheckInternetConnection().internetAvailable()) {
-                                  AppSnackBar.noInterNetSnackBar();
-                                  return;
-                                }
-                                Get.to(
-                                  ConnectHubDetail(
-                                    id: connectHub.id ?? 0,
-                                  ),
-                                );
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                                child: Stack(
-                                  children: [
-                                    squareNetworkCacheImgWidget(
-                                        imageUrl: connectHubController.connectHubModel.value.data?.data?[safeIndex + 1].file ?? '',
-                                        height: 110.dp,
-                                        fit: BoxFit.cover,
-                                        width: double.infinity, // Make image take full width
-                                        radius: 8),
-                                    Positioned(
-                                      bottom: 5,
-                                      left: 5,
-                                      child: AppText(
-                                        text: connectHub.headline ?? '',
-                                        color: AppColors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
+                            child: cardWidget(connectHub, isImage, context, safeIndex+1, isVideo),
                           ),
                         ],
                       );
                     } else if (safeIndex % 3 != 2) {
                       return SizedBox.shrink();
                     } else {
-                      return MyRippleEffectWidget(
-                        onTap: () async {
-                          if (!await CheckInternetConnection().internetAvailable()) {
-                            AppSnackBar.noInterNetSnackBar();
-                            return;
-                          }
-                          Get.to(
-                            ConnectHubDetail(
-                              id: connectHub.id ?? 0,
-                            ),
-                          );
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                          child: Stack(
-                            children: [
-                              squareNetworkCacheImgWidget(
-                                  imageUrl: connectHubController.connectHubModel.value.data?.data?[safeIndex].file ?? '',
-                                  height: 110.dp,
-                                  fit: BoxFit.cover,
-                                  width: double.infinity, // Make image take full width
-                                  radius: 8),
-                              Positioned(
-                                bottom: 5,
-                                left: 5,
-                                child: AppText(
-                                  text: connectHub.headline ?? '',
-                                  color: AppColors.white,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
+                      return cardWidget(connectHub, isImage, context, safeIndex, isVideo);
                     }
                   },
                 )
@@ -292,5 +215,77 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
               ),
       ),
     );
+  }
+
+  MyRippleEffectWidget cardWidget(ConnectDataList connectHub, bool isImage, BuildContext context, int safeIndex, bool isVideo) {
+    return MyRippleEffectWidget(
+                            onTap: () async {
+                              if (!await CheckInternetConnection().internetAvailable()) {
+                                AppSnackBar.noInterNetSnackBar();
+                                return;
+                              }
+                              Get.to(
+                                ConnectHubDetail(
+                                  id: connectHub.id ?? 0,
+                                ),
+                              );
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                              child: Stack(
+                                children: [
+                                  isImage ?
+                                  ImageView(size: MediaQuery.of(context).size,height: 110.dp,borderRadius: 8, image: connectHubController.connectHubModel.value.data?.data?[safeIndex].file ?? ''):
+                                  isVideo ?
+                                  ImageView(size: MediaQuery.of(context).size,height: 110.dp,borderRadius: 8, image: connectHubController.connectHubModel.value.data?.data?[safeIndex].file ?? ''):
+
+                                  Container(
+                                    height: 110.dp,
+
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: AppColors.outlineColor),
+                                      borderRadius: BorderRadius.circular(8)
+                                    ),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: AppColors.redLightShadeColor,
+
+                                      ),child: IconWidget(image:IconsAsset.file,padding: EdgeInsets.all(8), ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 5,
+                                    left: 5,
+                                    child: Row(
+                                      children: [
+                                        Container(
+
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color:isImage? AppColors.white1Color:AppColors.redMediumShadeColor,
+
+                                            ),
+
+                                            child: IconWidget(image:isImage? IconsAsset.image: IconsAsset.video,padding: EdgeInsets.all(8),)),
+                                     SizedBox(
+                                       width: 10.dp,
+                                     ),
+                                        AppText(
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          text: connectHub.headline ?? '',
+                                          color:isImage? AppColors.lightShadeGreyColor:isVideo?AppColors.lightShadeGreyColor:AppColors.bottomTextColor,
+                                          fontSize: 15.dp,
+                                          fontWeight: FontWeight.w400,
+
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
   }
 }
