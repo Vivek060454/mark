@@ -8,6 +8,7 @@ import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/gallery_model.dart' as data;
 import 'package:mark_app/module/executions/service/executions_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../../model/hashtag_model.dart';
 import '../../../model/ou_model.dart';
@@ -29,13 +30,8 @@ class ExecutionsController extends GetxController {
   Rx<data.GalleryModel> galleryModel = data.GalleryModel().obs;
   Rx<OuModel> ouModel = OuModel().obs;
 
-
-
-
-
   Future<void> getOuApi() async {
     try {
-
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOuLoading.value = false;
@@ -48,20 +44,14 @@ class ExecutionsController extends GetxController {
             ouModel.value = OuModel.fromJson(json);
             if (ouModel.value.data == null || (ouModel.value.data?.isEmpty ?? true)) {
               selectedIndexOu.value = 0;
-              await getHashTagApi( ouModel.value.data?[0].id??0);
-
+              await getHashTagApi(ouModel.value.data?[0].id ?? 0);
             } else {
-              selectedIndexOu.value =ouModel.value.data?[0].id??0;
-              await getHashTagApi( ouModel.value.data?[0].id??0);
-
-
-
+              selectedIndexOu.value = ouModel.value.data?[0].id ?? 0;
+              await getHashTagApi(ouModel.value.data?[0].id ?? 0);
             }
-
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -70,30 +60,25 @@ class ExecutionsController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -103,14 +88,13 @@ class ExecutionsController extends GetxController {
     }
   }
 
-  Future<void> getHashTagApi(int? selectedIndexOfOu ) async {
+  Future<void> getHashTagApi(int? selectedIndexOfOu) async {
     try {
-
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isHashTagLoading.value = false;
       } else {
-        final response = await ExecutionsService.getHashTagService(selectedIndexOfOu??1);
+        final response = await ExecutionsService.getHashTagService(selectedIndexOfOu ?? 1);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getHashTagApi json:--> $json");
@@ -119,17 +103,16 @@ class ExecutionsController extends GetxController {
 
             // if (hashtagModel.value.data == null || (hashtagModel.value.data?.isEmpty ?? true)) {
             //   selectedHashtagIndexOu.value = 0;
-              getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: selectedHashtagIndexOu.value ,page: 1);
+            getGalleryApi(
+                selectedIndexOfOu: selectedIndexOfOu ?? 1, selectedHashtag: selectedHashtagIndexOu.value, page: 1);
             // } else {
             //   selectedHashtagIndexOu.value = hashtagModel.value.data?[0].id ?? 0;
             //   getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: selectedHashtagIndexOu.value??0,page: 1 );
             //
             // }
-          }
-          else {
+          } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -138,31 +121,25 @@ class ExecutionsController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isHashTagLoading.value = false;
 
@@ -172,14 +149,17 @@ class ExecutionsController extends GetxController {
     }
   }
 
-
-  Future<void> getGalleryApi({bool? loading, int? selectedIndexOfOu , int? selectedHashtag ,String? query , required int page,String? type})
-  async {
+  Future<void> getGalleryApi(
+      {bool? loading,
+      int? selectedIndexOfOu,
+      int? selectedHashtag,
+      String? query,
+      required int page,
+      String? type}) async {
     try {
       isGalleryLoading.value = true;
       if (page == 1) {
-        galleryModel.value = data.GalleryModel(
-            data: data.Data(data: <data.GalleryList>[]));
+        galleryModel.value = data.GalleryModel(data: data.Data(data: <data.GalleryList>[]));
         galleryHasMoreData.value = true;
       }
 
@@ -199,8 +179,8 @@ class ExecutionsController extends GetxController {
         isGalleryLoading.value = false;
         return;
       }
-      final response = await ExecutionsService.getGalleryService( ou: selectedIndexOfOu??1,hashtag:selectedHashtag ,query:query??'' ,   page: page,type:type??'');
-
+      final response = await ExecutionsService.getGalleryService(
+          ou: selectedIndexOfOu ?? 1, hashtag: selectedHashtag, query: query ?? '', page: page, type: type ?? '');
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -211,27 +191,22 @@ class ExecutionsController extends GetxController {
 
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             galleryModel.update((model) {
-
               model?.data?.data?.addAll(newComments.data!);
             });
 
-            if (newComments.nextPageUrl == null ||
-                newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
               galleryHasMoreData.value = false;
-              if( ((newComments.total ?? 0) < 10)){
-              }else{
+              if (((newComments.total ?? 0) < 10)) {
+              } else {
                 // AppSnackBar.showSnackBar(
                 //   title: 'No more data available',
                 //   backgroundColor: AppColors.red,
                 //   message: 'You have reached the last page.',
                 // );
               }
-
-
             } else {
               galleryCurrentPage.value = newComments.currentPage! + 1;
             }
-
           } else {
             galleryHasMoreData.value = false;
             // AppSnackBar.showSnackBar(
@@ -242,8 +217,7 @@ class ExecutionsController extends GetxController {
           }
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
         }
@@ -252,27 +226,21 @@ class ExecutionsController extends GetxController {
       } else if (response.statusCode == 401 || response.statusCode == 408) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
-          title: 'Error',
-          backgroundColor: AppColors.red,
+          title: AppString().errorWord,
           message: json["message"],
         );
-      }
-
-      else if (response.statusCode == 429) {
+      } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-      else {
+      } else {
         AppSnackBar.showSnackBar(
-          title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
+          title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
         );
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isGalleryLoading.value = false;
       log("getGalleryApi e:- $e st:- $st");

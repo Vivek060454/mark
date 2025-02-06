@@ -537,7 +537,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           decoration:  BoxDecoration(
                                             color: Colors.white,
                                             borderRadius: BorderRadius.circular(10),
-                                            
+
                                           ),
                                           padding: EdgeInsets.all(15),
                                           child: Column(
@@ -1108,7 +1108,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       color: AppColors.white,
                                     ),
                                     AppText(
-                                      text: AppString.takeAPhoto,
+                                      text: AppString().takeAPhoto,
                                       color: AppColors.white,
                                       textAlign: TextAlign.center,
                                       fontSize: 13.dp,
@@ -1197,7 +1197,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 width: 14,
                 padding: EdgeInsets.all(2),
                 decoration: BoxDecoration(
-                  // color: 
+                  // color:
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: AppColors.red,

@@ -14,6 +14,7 @@ import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_cont
 import 'package:mark_app/module/profile/service/profile_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../../helper/sql_post_data_helper.dart';
 import '../../../model/privacy_model.dart';
@@ -86,7 +87,7 @@ class ProfileController extends GetxController {
             } catch (e) {}
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -95,7 +96,7 @@ class ProfileController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -107,14 +108,14 @@ class ProfileController extends GetxController {
         }
         else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isProfileLoading.value = false;
@@ -157,7 +158,7 @@ class ProfileController extends GetxController {
             await AppSharedPreference.clearAllExceptRlId().then((_) => Get.offAllNamed(Routes.login));
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -166,7 +167,7 @@ class ProfileController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -178,14 +179,14 @@ class ProfileController extends GetxController {
         }
         else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isLogOutLoading.value = false;
@@ -206,11 +207,7 @@ class ProfileController extends GetxController {
           privacyModel.value = PrivacyModel.fromJson(json.decode(storedPrivacyPolicy));
         } else {
           // Handle case where there's no data saved in the database
-          AppSnackBar.showSnackBar(
-            title: 'Error',
-            message: 'No internet and no saved privacy policy.',
-            backgroundColor: AppColors.red,
-          );
+          AppSnackBar.noInterNetSnackBar();
         }
         privacyLoading.value = false;
       } else {
@@ -226,8 +223,7 @@ class ProfileController extends GetxController {
               await DatabaseHelperV2().savePrivacyPolicy(jsonEncode(json));
             } else {
               AppSnackBar.showSnackBar(
-                title: 'Error',
-                backgroundColor: AppColors.red,
+                title: AppString().errorWord,
                 message: json["message"],
               );
             }
@@ -236,8 +232,7 @@ class ProfileController extends GetxController {
           } else if (response.statusCode == 401 || response.statusCode == 408) {
             final json = jsonDecode(utf8.decode(response.bodyBytes));
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
             if (response.statusCode == 401) {
@@ -249,8 +244,7 @@ class ProfileController extends GetxController {
           }
           else {
             AppSnackBar.showSnackBar(
-              title: 'Error Status Code ${response.statusCode}',
-              backgroundColor: AppColors.red,
+              title: '${AppString().errorStatusCode} ${response.statusCode}',
               message: response.body,
             );
           }
@@ -258,9 +252,8 @@ class ProfileController extends GetxController {
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       privacyLoading.value = false;
 

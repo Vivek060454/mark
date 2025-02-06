@@ -1,9 +1,13 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/home/post_detail.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import 'package:path/path.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';
@@ -18,6 +22,7 @@ import '../../../widgets/image _view_widget.dart';
 import '../../../widgets/network_cache_image_widget.dart';
 import '../controller/home_controller.dart';
 import 'action_icon_post_widget.dart';
+import 'crate_post_widget.dart';
 
 class PostCard extends StatelessWidget {
   final PostListData post;
@@ -95,83 +100,95 @@ class PostCard extends StatelessWidget {
             post.caption ?? '',
             trimMode: TrimMode.Line,
             trimLines: 2,
-            postDataTextStyle: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
-            preDataTextStyle: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+            postDataTextStyle: TextStyle(
+                fontSize: 14.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.blackTextColor),
+            preDataTextStyle: TextStyle(
+                fontSize: 14.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.blackTextColor),
             colorClickableText: Colors.pink,
-            trimCollapsedText: AppString.showMore,
-            trimExpandedText: AppString.showLess,
-            moreStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
-            lessStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+            trimCollapsedText: AppString().showMore,
+            trimExpandedText: AppString().showLess,
+            moreStyle: TextStyle(
+                fontSize: 11.dp,
+                fontWeight: FontWeight.w400,
+                color: Colors.blue),
+            lessStyle: TextStyle(
+                fontSize: 11.dp,
+                fontWeight: FontWeight.w400,
+                color: Colors.blue),
           ),
           SizedBox(height: 8.dp),
-          if (post.caption != null)
-            (post.mediaType == 1 || (post.media?.isEmpty ?? true))
-                ? Container()
-                : MyRippleEffectWidget(
-                    onTap: () async {
-                      // onComments(post.id ?? 0);
-                      if (!await CheckInternetConnection().internetAvailable()) {
-                        AppSnackBar.noInterNetSnackBar();
-                        return;
-                      }
-                      Get.to(
-                        PostDetailScreen(
-                          isNavigatedFromExecution: false,
-                          postId: post.id ?? 0,
-                        ),
-                      );
-                      // showDialog(
-                      //     context: context,
-                      //     builder: (BuildContext context) {
-                      //       return AlertDialog(
-                      //           // backgroundColor: AppColors.black.withOpacity(0.8),
-                      //           shape: RoundedRectangleBorder(
-                      //             borderRadius: BorderRadius.circular(16.0),
-                      //           ),
-                      //           title: SizedBox(
-                      //             height: MediaQuery.of(context).size.height * 0.7,
-                      //             child: Column(
-                      //               mainAxisAlignment: MainAxisAlignment.center,
-                      //               children: [
-                      //                 Align(
-                      //                     alignment: Alignment.topRight,
-                      //                     child: GestureDetector(
-                      //                         onTap: () => Navigator.pop(context),
-                      //                         child: const IconWidget(
-                      //                             image: IconsAsset.cancel))),
-                      //                 SizedBox(
-                      //                   height: 10.dp,
-                      //                 ),
-                      //                 ProductDetailCoursel<String?>(
-                      //                   aspectRatio: 6 / 9,
-                      //                   items: post.media ?? [],
-                      //                   itemBuilder: (context, image, index) {
-                      //                     return ImageView(
-                      //                       // height: 400.dp,
-                      //                       size: size,
-                      //                       image: image ?? '',
-                      //                     );
-                      //                   },
-                      //                 ),
-                      //               ],
-                      //             ),
-                      //           ));
-                      //     });
-                    },
-                    child: MediaGrid(mediaUrls: post.media ?? []),
+          // if (post.caption != null)
+          (post.mediaType == 1 || (post.media?.isEmpty ?? true))
+              ? Container()
+              : MyRippleEffectWidget(
+                  onTap: () async {
+                    // onComments(post.id ?? 0);
+                    if (!await CheckInternetConnection().internetAvailable()) {
+                      AppSnackBar.noInterNetSnackBar();
+                      return;
+                    }
+                    Get.to(
+                      PostDetailScreen(
+                        isNavigatedFromExecution: false,
+                        postId: post.id ?? 0,
+                      ),
+                    );
+                    // showDialog(
+                    //     context: context,
+                    //     builder: (BuildContext context) {
+                    //       return AlertDialog(
+                    //           // backgroundColor: AppColors.black.withOpacity(0.8),
+                    //           shape: RoundedRectangleBorder(
+                    //             borderRadius: BorderRadius.circular(16.0),
+                    //           ),
+                    //           title: SizedBox(
+                    //             height: MediaQuery.of(context).size.height * 0.7,
+                    //             child: Column(
+                    //               mainAxisAlignment: MainAxisAlignment.center,
+                    //               children: [
+                    //                 Align(
+                    //                     alignment: Alignment.topRight,
+                    //                     child: GestureDetector(
+                    //                         onTap: () => Navigator.pop(context),
+                    //                         child: const IconWidget(
+                    //                             image: IconsAsset.cancel))),
+                    //                 SizedBox(
+                    //                   height: 10.dp,
+                    //                 ),
+                    //                 ProductDetailCoursel<String?>(
+                    //                   aspectRatio: 6 / 9,
+                    //                   items: post.media ?? [],
+                    //                   itemBuilder: (context, image, index) {
+                    //                     return ImageView(
+                    //                       // height: 400.dp,
+                    //                       size: size,
+                    //                       image: image ?? '',
+                    //                     );
+                    //                   },
+                    //                 ),
+                    //               ],
+                    //             ),
+                    //           ));
+                    //     });
+                  },
+                  child: MediaGrid(mediaUrls: post.media ?? []),
 
-                    // ProductDetailCoursel<String?>(
-                    //             aspectRatio: 9/9,
-                    //     items: post.media ?? [],
-                    //     itemBuilder: (context, image, index) {
-                    //       return ImageView(
-                    //         // height: 400.dp,
-                    //         size: size,
-                    //         image: image??'',
-                    //       );
-                    //     },
-                    //   ),
-                  ),
+                  // ProductDetailCoursel<String?>(
+                  //             aspectRatio: 9/9,
+                  //     items: post.media ?? [],
+                  //     itemBuilder: (context, image, index) {
+                  //       return ImageView(
+                  //         // height: 400.dp,
+                  //         size: size,
+                  //         image: image??'',
+                  //       );
+                  //     },
+                  //   ),
+                ),
 
           // squareNetworkCacheImgWidget(
           //   imageUrl: post.media ?? '',
@@ -181,6 +198,11 @@ class PostCard extends StatelessWidget {
 
           SizedBox(height: 8.dp),
           _buildActions(context),
+          SizedBox(height: 8.dp),
+
+          CommentAnimation(
+            comments: post.comment ?? [],
+          )
         ],
       ),
     );
@@ -222,14 +244,15 @@ class PostCard extends StatelessWidget {
                 : Container(),
 
             Tooltip(
-              message: AppString.moreOptions, // Tooltip message
-              child: PopupMenuButton<String>(
-                onSelected: (option) => _onMenuOptionSelected(option),
-                itemBuilder: (BuildContext context) {
-                  return [
-                    post.isUserPost == 1
-                        ? PopupMenuItem<String>(
-                            value: AppString.delete,
+              message: AppString().moreOptions, // Tooltip message
+              child: post.isUserPost == 1
+                  ? PopupMenuButton<String>(
+                      onSelected: (option) =>
+                          _onMenuOptionSelected(option, context),
+                      itemBuilder: (BuildContext context) {
+                        return [
+                          PopupMenuItem<String>(
+                            value: AppString().delete,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
@@ -238,16 +261,42 @@ class PostCard extends StatelessWidget {
                                   width: 5.dp,
                                 ),
                                 AppText(
-                                  text: AppString.delete,
+                                  text: AppString().delete,
                                   fontSize: 12.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.bottomTextColor,
                                 ),
                               ],
                             ),
-                          )
-                        : PopupMenuItem<String>(
-                            value: AppString.report,
+                          ),
+                          PopupMenuItem<String>(
+                            value: AppString().edit,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                const IconWidget(image: IconsAsset.edit1),
+                                SizedBox(
+                                  width: 5.dp,
+                                ),
+                                AppText(
+                                    text: AppString().edit,
+                                    fontSize: 12.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.bottomTextColor),
+                              ],
+                            ),
+                          ),
+                        ];
+                      },
+                      icon: const Icon(Icons.more_vert), // Menu icon
+                    )
+                  : PopupMenuButton<String>(
+                      onSelected: (option) =>
+                          _onMenuOptionSelected(option, context),
+                      itemBuilder: (BuildContext context) {
+                        return [
+                          PopupMenuItem<String>(
+                            value: AppString().report,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
@@ -256,17 +305,17 @@ class PostCard extends StatelessWidget {
                                   width: 5.dp,
                                 ),
                                 AppText(
-                                    text: AppString.report,
+                                    text: AppString().report,
                                     fontSize: 12.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.bottomTextColor),
                               ],
                             ),
                           ),
-                  ];
-                },
-                icon: const Icon(Icons.more_vert), // Menu icon
-              ),
+                        ];
+                      },
+                      icon: const Icon(Icons.more_vert), // Menu icon
+                    ),
             ),
             // IconWidget(
             //   image: IconsAsset.more,
@@ -287,7 +336,9 @@ class PostCard extends StatelessWidget {
             width: 19.dp,
             favoriteIcon: isLiked.value ? true : false,
             icon: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
-            total: (likesCount.value) > 0 ? NumberFormatter().formatNumber(likesCount.value) : '',
+            total: (likesCount.value) > 0
+                ? NumberFormatter().formatNumber(likesCount.value)
+                : '',
             // NumberFormatter().formatNumber(likesCount.value),
             onTapIcon: () async {
               if (!await CheckInternetConnection().internetAvailable()) {
@@ -320,7 +371,9 @@ class PostCard extends StatelessWidget {
           height: 19.dp,
           width: 19.dp,
           icon: IconsAsset.commentsNew,
-          total: (post.comments ?? 0) > 0 ? NumberFormatter().formatNumber(post.comments ?? 0) : '',
+          total: (post.comments ?? 0) > 0
+              ? NumberFormatter().formatNumber(post.comments ?? 0)
+              : '',
           onTapIcon: () async {
             if (!await CheckInternetConnection().internetAvailable()) {
               AppSnackBar.noInterNetSnackBar();
@@ -341,7 +394,9 @@ class PostCard extends StatelessWidget {
           height: 19.dp,
           width: 19.dp,
           icon: IconsAsset.shareNew,
-          total: (post.shares ?? 0) > 0 ? NumberFormatter().formatNumber(post.shares ?? 0) : '',
+          total: (post.shares ?? 0) > 0
+              ? NumberFormatter().formatNumber(post.shares ?? 0)
+              : '',
           onTapIcon: () async {
             if (!await CheckInternetConnection().internetAvailable()) {
               AppSnackBar.noInterNetSnackBar();
@@ -361,14 +416,147 @@ class PostCard extends StatelessWidget {
     );
   }
 
-  void _onMenuOptionSelected(String option) {
+  void _onMenuOptionSelected(String option, context) {
     final HomeController homeController = Get.find();
 
-    if (option == AppString.delete) {
+    if (option == AppString().edit) {
+      showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16.0),
+                ),
+                title: DialogPost(existingPost: post));
+          });
+      // homeController.deletePostController(postId: post.id ?? 0);
+    }
+    if (option == AppString().delete) {
       homeController.deletePostController(postId: post.id ?? 0);
-    } else if (option == AppString.report) {
+    } else if (option == AppString().report) {
       homeController.reportPostController(postId: post.id ?? 0);
     } else {}
+  }
+}
+
+class CommentAnimation extends StatefulWidget {
+  final List<PostComment> comments;
+
+  const CommentAnimation({super.key, required this.comments});
+
+  @override
+  State<CommentAnimation> createState() => _CommentAnimationState();
+}
+
+class _CommentAnimationState extends State<CommentAnimation> {
+  final ScrollController _scrollController = ScrollController();
+  late Timer _timer;
+  int _currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.comments.isNotEmpty) {
+      _startAutoScroll();
+    }
+  }
+
+  void _startAutoScroll() {
+    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      if (_currentIndex < widget.comments.length - 1) {
+        _currentIndex++;
+      } else {
+        _currentIndex = 0; // Reset to first comment
+      }
+      _scrollToIndex(_currentIndex);
+    });
+  }
+
+  void _scrollToIndex(int index) {
+    _scrollController.animateTo(
+      index * 45.0, // Adjust height as per comment widget
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.comments.isEmpty
+        ? Container()
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(
+                text: 'Top comments',
+                fontSize: 11.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.black1TextColor,
+              ),
+              SizedBox(height: 8.dp),
+              SizedBox(
+                height: 45, // Single comment height
+                child: ListView.builder(
+                  controller: _scrollController,
+                  itemCount: widget.comments.length,
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (context, index) {
+                    return _buildCommentItem(widget.comments[index]);
+                  },
+                ),
+              ),
+            ],
+          );
+  }
+
+  Widget _buildCommentItem(PostComment comment) {
+    return SizedBox(
+      height: 45,
+      child: Row(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 0, right: 13),
+            child: ClipOval(
+              child: Image.network(
+                comment.profileImage ?? '',
+                height: 36,
+                width: 36,
+                errorBuilder: (context, error, stackTrace) => Image.file(
+                  File(comment.profileImage ?? ''),
+                  height: 36,
+                  width: 36,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(
+                text: comment.text ?? '',
+                fontWeight: FontWeight.w400,
+                fontSize: 11.dp,
+                color: AppColors.blackTextColor,
+              ),
+              AppText(
+                text: comment.text ?? '',
+                fontWeight: FontWeight.w400,
+                fontSize: 11.dp,
+                color: AppColors.bottomTextColor,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
 

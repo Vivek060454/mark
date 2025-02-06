@@ -7,6 +7,7 @@ import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_cont
 import 'package:mark_app/module/home/controller/home_controller.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import '../../../utils/navigation/navigation.dart';
 
@@ -59,7 +60,7 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                     ? Flexible(
                         child: Image.file(File(widget.imagePath)),
                       )
-                    : const Text('No image selected'),
+                    : Text(AppString().noImageSelected),
                 const SizedBox(height: 20),
                 loading
                     ? const SizedBox()

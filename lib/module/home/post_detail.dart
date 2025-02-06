@@ -283,8 +283,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.blackTextColor),
                                 colorClickableText: Colors.pink,
-                                trimCollapsedText: AppString.showMore,
-                                trimExpandedText: AppString.showLess,
+                                trimCollapsedText: AppString().showMore,
+                                trimExpandedText: AppString().showLess,
                                 moreStyle: TextStyle(
                                     fontSize: 11.dp,
                                     fontWeight: FontWeight.w400,
@@ -479,7 +479,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                 CustomTextField(
                   contentPadding:
                       const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                  hintText: AppString.addComment,
+                  hintText: AppString().addComment,
                   controller: homeController.commentText,
                 ),
                 IconButton(
@@ -514,28 +514,31 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       int initialIndex, bool isNavigatedFromExecution) {
     showDialog(
       context: context,
+      barrierColor: Colors.white.withOpacity(0.95), // Darken background
       builder: (context) {
         RxInt currentIndex = initialIndex.obs;
         return Dialog(
           backgroundColor: Colors.transparent,
-          child: Obx(() => Stack(
-                alignment: Alignment.center,
-                children: [
-                  AspectRatio(
-                    aspectRatio: 6 / 9,
-                    child: ImageView(
-                      borderRadius: 15,
-                      size: MediaQuery.of(context).size,
-                      image: images[currentIndex.value] ?? '',
+          child: Obx(() => SafeArea(
+                child: Stack(
+                  children: [
+                    /// **Full-screen Image with Border Radius**
+                    SizedBox.expand(
+                      child: Image.network(
+                        images[currentIndex.value] ?? '',
+                        fit: BoxFit.contain, // Prevents cropping
+                      ),
                     ),
-                  ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          left: 10,
+
+                    /// **Back Button (Left)**
+                    if (!isNavigatedFromExecution)
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: IconButton(
                             icon: const Icon(Icons.arrow_back_ios,
-                                color: Colors.white),
+                                color: Colors.black),
                             onPressed: () {
                               if (currentIndex.value > 0) {
                                 currentIndex.value -= 1;
@@ -543,13 +546,17 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             },
                           ),
                         ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          right: 10,
+                      ),
+
+                    /// **Next Button (Right)**
+                    if (!isNavigatedFromExecution)
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: IconButton(
                             icon: const Icon(Icons.arrow_forward_ios,
-                                color: Colors.white),
+                                color: Colors.black),
                             onPressed: () {
                               if (currentIndex.value < images.length - 1) {
                                 currentIndex.value += 1;
@@ -557,19 +564,25 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             },
                           ),
                         ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          top: 10,
-                          right: 10,
+                      ),
+
+                    /// **Close Button (Top Right)**
+                    if (!isNavigatedFromExecution)
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 40),
                           child: IconButton(
-                            icon: const Icon(Icons.close, color: Colors.white),
+                            icon:  Icon(Icons.close,
+                                color: Colors.black, size: 60.dp),
                             onPressed: () {
                               Get.back();
                             },
                           ),
                         ),
-                ],
+                      ),
+                  ],
+                ),
               )),
         );
       },
@@ -626,7 +639,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
             () => Row(
               children: [
                 AppText(
-                  text: AppString.comments,
+                  text: AppString().comments,
                   fontSize: 15.dp,
                   color: Colors.black,
                   fontWeight: FontWeight.w400,
@@ -747,9 +760,9 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                 ),
                                                 colorClickableText: Colors.pink,
                                                 trimCollapsedText:
-                                                    ' ${AppString.showMore}',
+                                                    ' ${AppString().showMore}',
                                                 trimExpandedText:
-                                                    ' ${AppString.showLess}',
+                                                    ' ${AppString().showLess}',
                                                 moreStyle: TextStyle(
                                                     fontSize: 11.dp,
                                                     fontWeight: FontWeight.w400,
@@ -817,9 +830,10 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                         SizedBox(width: 4.dp),
                                                         AppText(
                                                           text: isLiked.value
-                                                              ? AppString
+                                                              ? AppString()
                                                                   .likedAlready
-                                                              : AppString.like,
+                                                              : AppString()
+                                                                  .like,
                                                           // '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
                                                           fontWeight:
                                                               FontWeight.w400,
@@ -876,9 +890,9 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                               index]
                                                                           .isTranslated ??
                                                                       false)
-                                                                  ? AppString
+                                                                  ? AppString()
                                                                       .showOriginal
-                                                                  : AppString
+                                                                  : AppString()
                                                                       .translate,
                                                               fontWeight:
                                                                   FontWeight

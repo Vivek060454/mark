@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:mark_app/module/camera_module/controller/camera_controller.dart';
 import 'package:mark_app/module/camera_module/screen/open_camera_image_screen.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
@@ -37,7 +39,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
     accelerometerSubscription = SensorsPlatform.instance.accelerometerEventStream().listen((event) {
       if ((controller.detectedObjects ?? []).isNotEmpty) {
         controller.detectedObjects?.forEach(
-              (element) {
+          (element) {
             if (element.classIndex == 0) {
               controller.personDetect.value = true;
             } else {
@@ -61,19 +63,19 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
     const tiltThreshold = 1.5;
     if (x > tiltThreshold) {
       if (personDetect) {
-        setState(() => message = 'Human is in frame and Camera is tilted to the left!');
+        setState(() => message = AppString().humanInFrameAndCameraIsTiltedToTheLeft);
       } else {
-        setState(() => message = 'Camera is tilted to the left!');
+        setState(() => message = AppString().cameraIsTiltedToTheLeft);
       }
     } else if (x < -tiltThreshold) {
       if (personDetect) {
-        setState(() => message = 'Human is in frame and Camera is tilted to the right!');
+        setState(() => message = AppString().humanInFrameAndCameraIsTiltedToTheRight);
       } else {
-        setState(() => message = 'Camera is tilted to the right!');
+        setState(() => message = AppString().cameraIsTiltedToTheRight);
       }
     } else {
       if (personDetect) {
-        setState(() => message = 'Human is in frame');
+        setState(() => message = AppString().humanInFrame);
       } else {
         setState(() => message = '');
       }
@@ -95,7 +97,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
     return Scaffold(
       backgroundColor: AppColors.black,
       body: Obx(
-            () => SafeArea(
+        () => SafeArea(
           child: Stack(
             children: [
               /// camera view and bottom buttons
@@ -103,50 +105,50 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                 children: [
                   !controller.cameraController.value.isInitialized
                       ? Expanded(
-                    child: loadingWidget(),
-                  )
+                          child: loadingWidget(),
+                        )
                       : Stack(
-                    children: [
-                      Transform(
-                        alignment: Alignment.center,
-                        transform: controller.isFrontCamera.value
-                            ? (Matrix4.identity()..scale(-1.0, 1.0))
-                            : Matrix4.identity(),
-                        child: GestureDetector(
-                          onTapUp: (details) {
-                            controller.onTapFocus(details);
-                            controller.showFocus(details.localPosition);
-                          },
-                          onScaleStart: (details) {
-                            controller.previousZoom.value = controller.isZooming.value;
-                          },
-                          onScaleUpdate: (ScaleUpdateDetails details) {
-                            const sensitivityFactor = 0.05;
-                            double scaleChange = details.scale - 1.0;
+                          children: [
+                            Transform(
+                              alignment: Alignment.center,
+                              transform: controller.isFrontCamera.value
+                                  ? (Matrix4.identity()..scale(-1.0, 1.0))
+                                  : Matrix4.identity(),
+                              child: GestureDetector(
+                                onTapUp: (details) {
+                                  controller.onTapFocus(details);
+                                  controller.showFocus(details.localPosition);
+                                },
+                                onScaleStart: (details) {
+                                  controller.previousZoom.value = controller.isZooming.value;
+                                },
+                                onScaleUpdate: (ScaleUpdateDetails details) {
+                                  const sensitivityFactor = 0.05;
+                                  double scaleChange = details.scale - 1.0;
 
-                            double newZoom = controller.previousZoom.value + scaleChange * sensitivityFactor;
+                                  double newZoom = controller.previousZoom.value + scaleChange * sensitivityFactor;
 
-                            newZoom = newZoom.clamp(0.6, 10);
+                                  newZoom = newZoom.clamp(0.6, 10);
 
-                            controller.zoom(newZoom);
+                                  controller.zoom(newZoom);
 
-                            controller.previousZoom.value = newZoom;
-                          },
-                          child: CameraPreview(controller.cameraController),
+                                  controller.previousZoom.value = newZoom;
+                                },
+                                child: CameraPreview(controller.cameraController),
+                              ),
+                            ),
+                            if (controller.showFocusIndicator.value && controller.focusPosition != null)
+                              Positioned(
+                                top: controller.focusPosition!.dy - 25,
+                                left: controller.focusPosition!.dx - 25,
+                                child: Icon(
+                                  Icons.circle,
+                                  size: 50,
+                                  color: AppColors.white.withOpacity(0.8),
+                                ),
+                              ),
+                          ],
                         ),
-                      ),
-                      if (controller.showFocusIndicator.value && controller.focusPosition != null)
-                        Positioned(
-                          top: controller.focusPosition!.dy - 25,
-                          left: controller.focusPosition!.dx - 25,
-                          child: Icon(
-                            Icons.circle,
-                            size: 50,
-                            color: AppColors.white.withOpacity(0.8),
-                          ),
-                        ),
-                    ],
-                  ),
                 ],
               ),
               if (controller.detectedObject.value == 'Model loaded successfully!' &&
@@ -226,7 +228,7 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                               onPressed: () async {
                                 final image = await controller.cameraController.takePicture();
                                 await Get.to(
-                                      () => OpenCameraImageScreen(
+                                  () => OpenCameraImageScreen(
                                     imagePath: image.path,
                                     index: widget.index,
                                     uploadOnTheGo: widget.uploadOnTheGo,
@@ -271,9 +273,9 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                   child: Container(
                     color: Colors.black54,
                     padding: const EdgeInsets.all(8.0),
-                    child: const Text(
-                      'Low light',
-                      style: TextStyle(
+                    child: Text(
+                      AppString().lowLight,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -342,9 +344,9 @@ class _FaceDetectCameraScreenState extends State<FaceDetectCameraScreen> {
                   child: Container(
                     color: Colors.black54,
                     padding: const EdgeInsets.all(8.0),
-                    child: const Text(
-                      'Please keep the camera steady, we are analyzing for any human detection.',
-                      style: TextStyle(
+                    child: Text(
+                      AppString().pleaseKeepTheCameraSteadyWeAreAnalyzingForAnyHumanDetection,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
                         fontWeight: FontWeight.bold,

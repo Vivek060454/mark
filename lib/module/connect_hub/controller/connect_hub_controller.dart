@@ -9,6 +9,7 @@ import 'package:mark_app/model/connect_hub_model.dart' as data;
 import 'package:mark_app/model/connect_hub_type_model.dart';
 import 'package:mark_app/module/connect_hub/service/connect_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../../model/connect_hub_detail_model.dart';
 
@@ -47,8 +48,7 @@ class ConnectHubController extends GetxController {
             await geConnectHubApi(page: 1, type: id);
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -57,30 +57,25 @@ class ConnectHubController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isConnectHubTypeLoading.value = false;
 
@@ -90,11 +85,7 @@ class ConnectHubController extends GetxController {
     }
   }
 
-  Future<void> geConnectHubApi({
-    int? type,
-    required int page,
-    String? query
-  }) async {
+  Future<void> geConnectHubApi({int? type, required int page, String? query}) async {
     try {
       isConnectLoading.value = true;
 
@@ -114,16 +105,14 @@ class ConnectHubController extends GetxController {
 
       if (!connectHasMoreData.value) {
         AppSnackBar.showSnackBar(
-          title: 'No more data available',
-          backgroundColor: AppColors.red,
-          message: 'You have reached the last page.',
+          title: AppString().noMoreDataAvailable,
+          message: AppString().youHaveReachedTheLastPage,
         );
         isConnectLoading.value = false;
         return;
       }
 
-      final response =
-          await ConnectService.getConnectList(page: page, type: type ?? 0,query:query??'');
+      final response = await ConnectService.getConnectList(page: page, type: type ?? 0, query: query ?? '');
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -136,8 +125,7 @@ class ConnectHubController extends GetxController {
               model?.data?.data?.addAll(newComments.data!);
             });
 
-            if (newComments.nextPageUrl == null ||
-                newComments.currentPage == newComments.lastPage) {
+            if (newComments.nextPageUrl == null || newComments.currentPage == newComments.lastPage) {
               connectHasMoreData.value = false;
               // AppSnackBar.showSnackBar(
               //   title: 'No more data available',
@@ -158,28 +146,22 @@ class ConnectHubController extends GetxController {
           }
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
         }
-      }
-
-      else if (response.statusCode == 429) {
+      } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-      else {
+      } else {
         AppSnackBar.showSnackBar(
-          title: 'Error Status Code ${response.statusCode}',
-          backgroundColor: AppColors.red,
+          title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
         );
       }
     } catch (e) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
     } finally {
       isConnectLoading.value = false;
@@ -197,13 +179,11 @@ class ConnectHubController extends GetxController {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getConnectHubDetailsController json:--> $json");
           if (json['status'] == 'success') {
-
             final data = ConnectHubDetailModel.fromJson(json);
             connectHubDetailModel.value = data;
-
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -211,14 +191,14 @@ class ConnectHubController extends GetxController {
           log('${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isConnectHubDetailLoading.value = false;

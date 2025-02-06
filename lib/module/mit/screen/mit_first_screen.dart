@@ -81,13 +81,13 @@ class _MitFirstScreenState extends State<MitFirstScreen>
               children: [
                 AppText(
                     fontWeight: FontWeight.w400,
-                    text: AppString.adventure,
+                    text: AppString().adventure,
                     color: Colors.black,
                     fontSize: 17.dp,
                     fontFamily: AppString.tcccFontFamilyName),
                 AppText(
                     fontWeight: FontWeight.w400,
-                    text: AppString.beginsNow,
+                    text: AppString().beginsNow,
                     color: AppColors.redColor,
                     fontSize: 17.dp,
                     fontFamily: AppString.tcccFontFamilyName),
@@ -277,8 +277,8 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                             width: 50,
                           ),
                           const SizedBox(height: 16),
-                          const AppText(
-                            text: AppString.spottedGreatExecution,
+                          AppText(
+                            text: AppString().spottedGreatExecution,
                             color: Colors.white,
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
@@ -296,19 +296,18 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppText(
-                    text: AppString.uploadAPic,
+                    text: AppString().uploadAPic,
                     fontSize: 14.dp,
                     fontWeight: FontWeight.w600,
                     fontFamily: AppString.tcccFontFamilyName,
                   ),
                   AppText(
-                    text: AppString.onTheGo,
+                    text: AppString().onTheGo,
                     fontSize: 11.dp,
                     fontWeight: FontWeight.w400,
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Transform.scale(
-
                       scale: isUploadOnTop ? _scaleAnimation.value : 0.7,
                       child: SvgPicture.asset(IconsAsset.arrowDown)),
                 ],
@@ -325,7 +324,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     return GestureDetector(
       onTap: () async {
         // if (await _requestCameraPermission(context)) {
-          Get.to(const QRScannerScreen());
+        Get.to(const QRScannerScreen());
         // }
       },
       child: SizedBox(
@@ -341,15 +340,15 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                   Transform.scale(
                       scale: isUploadOnTop ? 0.7 : _scaleAnimation.value,
                       child: SvgPicture.asset(IconsAsset.arrowUp)),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   AppText(
-                    text: AppString.joinTeam,
+                    text: AppString().joinTeam,
                     fontSize: 14.dp,
                     fontWeight: FontWeight.w600,
                     fontFamily: AppString.tcccFontFamilyName,
                   ),
                   AppText(
-                    text: AppString.toParticipate,
+                    text: AppString().toParticipate,
                     fontWeight: FontWeight.w400,
                     fontSize: 11.dp,
                   ),
@@ -387,11 +386,27 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 16),
-                          const AppText(
-                            text: AppString.askYourRouteLeader,
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
+                          Wrap(
+                            children: [
+                              AppText(
+                                text: AppString().askYourRouteLeader,
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                               AppText(
+                                text: AppString().myMarkInDoubleQuotes,
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                              ),
+                               AppText(
+                                text: AppString().section,
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 16),
                           Image.asset(
@@ -428,9 +443,9 @@ class _MitFirstScreenState extends State<MitFirstScreen>
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text("$permission ${AppString.cameraPermissionDenied}"),
+        title: Text("$permission ${AppString().cameraPermissionDenied}"),
         content: Text(
-          AppString.grantPermissionMessage,
+          AppString().grantPermissionMessage,
         ),
         actions: [
           TextButton(
@@ -442,7 +457,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
               Navigator.pop(context);
               // openAppSettings();
             },
-            child: const Text(AppString.openSettings),
+            child: Text(AppString().openSettings),
           ),
         ],
       ),

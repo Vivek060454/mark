@@ -21,6 +21,7 @@ import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/module/select_language_and_avatar/service/select_language_and_avatar_service.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 class SelectLanguageAndAvatarController extends GetxController {
 
@@ -82,7 +83,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             }
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -91,7 +92,7 @@ class SelectLanguageAndAvatarController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -101,14 +102,14 @@ class SelectLanguageAndAvatarController extends GetxController {
           log('erorr/////${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isLoading.value = false;
@@ -141,10 +142,12 @@ class SelectLanguageAndAvatarController extends GetxController {
 
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              title: 'Success',
+              title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
             );
+            AppSharedPreference.setLanguageCode(languageSlung);
+            AppSharedPreference.setLanguageName(languageName ?? '');
             await AppSharedPreference.setLanguagePassed(true);
             await DatabaseHelper.instance.insertLanguageData(json);
             getLanguageDataFromLocalDb();
@@ -153,14 +156,12 @@ class SelectLanguageAndAvatarController extends GetxController {
               Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
             } else {
               getLanguageApi(onboardPage: false);
-              AppSharedPreference.setLanguageCode(languageSlung);
-              AppSharedPreference.setLanguageName(languageName ?? '');
               selectedLanguage.value = AppSharedPreference.getLanguageName ?? '';
               selectedLanguageCode.value = AppSharedPreference.getLanguageCode ?? '';
             }
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -169,21 +170,21 @@ class SelectLanguageAndAvatarController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
         } else if (response.statusCode == 429) {
           log('erorr/////${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isUploadLoading.value = false;
@@ -240,7 +241,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             }
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -249,7 +250,7 @@ class SelectLanguageAndAvatarController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -259,14 +260,14 @@ class SelectLanguageAndAvatarController extends GetxController {
           log('erorr${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isLoading.value = false;
@@ -296,7 +297,7 @@ class SelectLanguageAndAvatarController extends GetxController {
           log("setUserAvatarController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              title: 'Success',
+              title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
             );
@@ -322,7 +323,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             }
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -331,21 +332,21 @@ class SelectLanguageAndAvatarController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
         } else if (response.statusCode == 429) {
           log('erorr${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isUploadLoading.value = false;
@@ -373,7 +374,7 @@ class SelectLanguageAndAvatarController extends GetxController {
           log("setUserAvatarController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              title: 'Success',
+              title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
             );
@@ -401,7 +402,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             }
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
@@ -410,21 +411,21 @@ class SelectLanguageAndAvatarController extends GetxController {
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
+            title: AppString().errorWord,
             message: json["message"],
           );
         } else if (response.statusCode == 429) {
           log('erorr${response.statusCode}');
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
       );
       isUploadLoading.value = false;

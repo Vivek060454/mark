@@ -77,7 +77,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         _isListening = true;
       });
 
-      _showListeningDialog(AppString.listening, AppString.yourMicrophoneIsNowActive);
+      _showListeningDialog(AppString().listening, AppString().yourMicrophoneIsNowActive);
 
       _speechToText.listen(
         onResult: (result) {
@@ -91,7 +91,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         },
       );
     } else {
-      _showListeningDialog(AppString.microphoneDisabled,AppString.unableToStartSpeechRecognitionPleaseCheckYourDevice
+      _showListeningDialog(AppString().microphoneDisabled,AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice
          );
     }
   }
@@ -102,7 +102,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
     });
     _speechToText.stop();
 
-    _showListeningDialog(AppString.speechStopped,AppString.theMicrophoneIsNowTurnedOff );
+    _showListeningDialog(AppString().speechStopped,AppString().theMicrophoneIsNowTurnedOff );
 
     Future.delayed(const Duration(seconds: 2), () {
       _closeListeningDialog();
@@ -202,7 +202,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               controller: serach,
               onChanged: (val) => _performSearch(val),
               decoration: InputDecoration(
-                hintText: AppString.searchByOUCountryAndHashtag,
+                hintText: AppString().searchByOUCountryAndHashtag,
 
                 // hintText: "Search for “your city",
                 fillColor: AppColors.lightShadeGreyColor,
@@ -260,7 +260,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: AppString.oUs,
+                                    text: AppString().oUs,
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.black1TextColor,
@@ -359,7 +359,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   AppText(
-                                    text: AppString.popularHastags,
+                                    text: AppString().popularHastags,
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.black1TextColor,

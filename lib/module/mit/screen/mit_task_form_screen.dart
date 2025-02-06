@@ -282,7 +282,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             AppText(
-                                              text: '${AppString.task} ${index + 1}',
+                                              text: '${AppString().task} ${index + 1}',
                                               fontSize: 12,
                                               fontWeight: FontWeight.w600,
                                               color: AppColors.white,
@@ -414,21 +414,21 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                           : () async {
                               if (mitController.outletNameCon.text.trim().isEmpty) {
                                 AppSnackBar.showSnackBar(
-                                  title: 'Error',
-                                  message: 'Please add outlet name',
+                                  title: AppString().errorWord,
+                                  message: AppString().pleaseAddOutletName,
                                 );
                               } else if (
                                   // Check if value contains only alphanumeric characters and spaces
                                   !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
                                 AppSnackBar.showSnackBar(
-                                  title: 'Error',
-                                  message: 'Only letters, numbers, and spaces are allowed',
+                                  title: AppString().errorWord,
+                                  message: AppString().onlyLettersNumbersAndSpacesAreAllowed,
                                 );
                               } else if (mitController.selectChannel.value.isEmpty ||
                                   mitController.selectChannelId.value.isEmpty) {
                                 AppSnackBar.showSnackBar(
-                                  title: 'Error',
-                                  message: 'Please select channel',
+                                  title: AppString().errorWord,
+                                  message: AppString().pleaseSelectChannel,
                                 );
                               } else {
                                 bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
@@ -467,8 +467,8 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                 // } else
                                 if (!answerListValidation) {
                                   AppSnackBar.showSnackBar(
-                                    title: 'Error',
-                                    message: 'Please answer at least one question',
+                                    title: AppString().errorWord,
+                                    message: AppString().pleaseAnswerAtLeastOneQuestion,
                                   );
                                 }
                                 //   else if (mismatchedAnswerImage) {
@@ -480,8 +480,8 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                 else {
                                   if (!imageListValidation && !allAnswerListFilledUpValidation) {
                                     AppSnackBar.showSnackBar(
-                                      title: 'Error',
-                                      message: 'Please upload at least one image',
+                                      title: AppString().errorWord,
+                                      message: AppString().pleaseUploadAtLeastOneImage,
                                     );
                                   } else {
                                     ///
@@ -836,7 +836,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                       color: AppColors.white,
                                     ),
                                     AppText(
-                                      text: AppString.takeAPhoto,
+                                      text: AppString().takeAPhoto,
                                       color: AppColors.white,
                                       textAlign: TextAlign.center,
                                       fontSize: 13.dp,

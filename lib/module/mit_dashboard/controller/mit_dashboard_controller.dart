@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../../helper/check_internet_connection.dart';
@@ -20,7 +19,8 @@ class MitDashboardController extends GetxController {
   RxInt currentIndex = 0.obs;
   RxInt currentStep = 0.obs;
 
-  RxString header=AppString.global1.obs;
+  RxString header = AppString().global.obs;
+
   Future<void> getOuApi() async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -36,22 +36,18 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr/////${response.statusCode}');
-        }
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
@@ -59,7 +55,7 @@ class MitDashboardController extends GetxController {
           }
         } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             backgroundColor: AppColors.red,
             message: response.body,
           );
@@ -67,9 +63,8 @@ class MitDashboardController extends GetxController {
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -94,42 +89,34 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr/////${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -154,42 +141,34 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr/////${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
-            backgroundColor: AppColors.red,
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
         }
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -214,32 +193,26 @@ class MitDashboardController extends GetxController {
             totalExecution.value = ouDashboardModel.value.totalExecution ?? 0;
           } else {
             AppSnackBar.showSnackBar(
-              title: 'Error',
-              backgroundColor: AppColors.red,
+              title: AppString().errorWord,
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
-        }
-
-        else if (response.statusCode == 401 || response.statusCode == 408) {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
-            title: 'Error',
-            backgroundColor: AppColors.red,
+            title: AppString().errorWord,
             message: json["message"],
           );
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('erorr/////${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
-            title: 'Error Status Code ${response.statusCode}',
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
             backgroundColor: AppColors.red,
             message: response.body,
           );
@@ -247,9 +220,8 @@ class MitDashboardController extends GetxController {
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-        title: 'Error',
+        title: AppString().errorWord,
         message: e.toString(),
-        backgroundColor: AppColors.red,
       );
       isOuLoading.value = false;
 
@@ -259,14 +231,13 @@ class MitDashboardController extends GetxController {
     }
   }
 
-
   void fetchDataForStep(int index, int id) {
     switch (currentStep.value) {
       case 1:
-       getCountryApi(id);
+        getCountryApi(id);
         break;
       case 2:
-     getThirdApi(id);
+        getThirdApi(id);
         break;
       case 3:
         getFourthApi(id);
@@ -276,12 +247,9 @@ class MitDashboardController extends GetxController {
     }
   }
 
-
   void onItemTapped(int index, int id) {
-
-      currentIndex.value = index;
-      currentStep.value++;
-      fetchDataForStep(index, id);
-
+    currentIndex.value = index;
+    currentStep.value++;
+    fetchDataForStep(index, id);
   }
 }

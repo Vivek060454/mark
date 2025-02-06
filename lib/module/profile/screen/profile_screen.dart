@@ -36,8 +36,7 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
-  final SelectLanguageAndAvatarController selectLanguageAndAvatarController =
-      Get.find();
+  final SelectLanguageAndAvatarController selectLanguageAndAvatarController = Get.find();
   final HomeController homeController = Get.find();
 
   final GlobalKey appBarKey = GlobalKey();
@@ -77,11 +76,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Align(
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Image.asset('assets/icons/cancel.png'))),
+                      onTap: () => Navigator.pop(context), child: Image.asset('assets/icons/cancel.png'))),
               const SizedBox(height: 20),
               AppText(
-                text: "${AppString.areYouSureYouWantTo}\n${AppString.logOut1}",
+                text: "${AppString().areYouSureYouWantTo}\n${AppString().logOut1}",
                 fontSize: 18.dp,
                 fontWeight: FontWeight.w400,
                 textAlign: TextAlign.center,
@@ -96,7 +94,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       onConfirm();
                     },
                     child: AppText(
-                      text: AppString.confirmLogout,
+                      text: AppString().confirmLogout,
                       fontSize: 16.dp,
                       color: AppColors.red,
                       fontWeight: FontWeight.w600,
@@ -144,8 +142,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: AppText(text: AppString().gallery),
               onTap: () {
                 Navigator.pop(context);
-                selectLanguageAndAvatarController
-                    .pickProfileImage(ImageSource.gallery, callApi: true);
+                selectLanguageAndAvatarController.pickProfileImage(ImageSource.gallery, callApi: true);
               },
             ),
             ListTile(
@@ -156,8 +153,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: AppText(text: AppString().camera),
               onTap: () {
                 Navigator.pop(context);
-                selectLanguageAndAvatarController
-                    .pickProfileImage(ImageSource.camera, callApi: true);
+                selectLanguageAndAvatarController.pickProfileImage(ImageSource.camera, callApi: true);
               },
             ),
             const Divider(),
@@ -192,7 +188,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             title: AppText(
-              text: AppString.profile,
+              text: AppString().profile,
               fontSize: 16.dp,
               fontWeight: FontWeight.w400,
               fontFamily: AppString.tcccFontFamilyName,
@@ -223,27 +219,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 children: [
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(130),
-                                    child: selectLanguageAndAvatarController
-                                            .imagePath.value.isNotEmpty
+                                    child: selectLanguageAndAvatarController.imagePath.value.isNotEmpty
                                         ? Image.file(
-                                            File(
-                                                selectLanguageAndAvatarController
-                                                    .imagePath.value),
+                                            File(selectLanguageAndAvatarController.imagePath.value),
                                             height: 130.dp,
                                             width: 130.dp,
                                             fit: BoxFit.cover,
                                           )
                                         : roundNetworkCacheImgWidget(
-                                            imageUrl: AppSharedPreference
-                                                    .getOnlineProfileImage ??
-                                                '',
+                                            imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
                                             height: 130.dp,
                                             width: 130.dp,
-                                            errorWidget: (p0, p1, p2) =>
-                                                Image.file(
-                                              File(AppSharedPreference
-                                                      .getOfflineProfileImage ??
-                                                  ''),
+                                            errorWidget: (p0, p1, p2) => Image.file(
+                                              File(AppSharedPreference.getOfflineProfileImage ?? ''),
                                               height: 130.dp,
                                               width: 130.dp,
                                             ),
@@ -260,8 +248,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         decoration: BoxDecoration(
                                           color: AppColors.red,
                                           shape: BoxShape.circle,
-                                          border: Border.all(
-                                              color: AppColors.red, width: 2),
+                                          border: Border.all(color: AppColors.red, width: 2),
                                         ),
                                         child: const Icon(
                                           Icons.edit,
@@ -335,24 +322,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Container(
                           height: 36.dp,
                           width: MediaQuery.of(context).size.width * 0.4,
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 4, vertical: 0),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 0),
+                          margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                           decoration: BoxDecoration(
-                            border: Border.all(
-                                color: AppColors.primaryColor1, width: 2),
+                            border: Border.all(color: AppColors.primaryColor1, width: 2),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<OuList>(
                               isExpanded: true,
                               value: homeController.selectedOu.value.isNotEmpty
-                                  ? homeController.ouModel.value.data
-                                      ?.firstWhere(
-                                      (ou) =>
-                                          ou.acronyms ==
-                                          homeController.selectedOu.value,
+                                  ? homeController.ouModel.value.data?.firstWhere(
+                                      (ou) => ou.acronyms == homeController.selectedOu.value,
                                       orElse: () => OuList(),
                                     )
                                   : null,
@@ -364,30 +345,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               icon: const Icon(Icons.arrow_drop_down),
                               onChanged: (OuList? newValue) {
-                                homeController.selectedOu.value =
-                                    newValue?.acronyms ?? "";
+                                homeController.selectedOu.value = newValue?.acronyms ?? "";
                                 if (newValue != null) {
-                                  homeController.getScoreCardController(
-                                      newValue.id ?? 0, newValue.acronyms);
+                                  homeController.getScoreCardController(newValue.id ?? 0, newValue.acronyms);
 
-                                  homeController.ouChangeController(
-                                      id: newValue.id ?? 0);
+                                  homeController.ouChangeController(id: newValue.id ?? 0);
                                   // homeController.getOuApi(); // Call the API with the selected OU if necessary
                                 }
                               },
-                              items: homeController.ouModel.value.data
-                                      ?.map<DropdownMenuItem<OuList>>(
-                                          (OuList ou) {
+                              items: homeController.ouModel.value.data?.map<DropdownMenuItem<OuList>>((OuList ou) {
                                     return DropdownMenuItem<OuList>(
                                       value: ou,
                                       child: Row(
                                         children: [
                                           Center(
                                             child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(130.dp),
-                                              child:
-                                                  squareNetworkCacheImgWidget(
+                                              borderRadius: BorderRadius.circular(130.dp),
+                                              child: squareNetworkCacheImgWidget(
                                                 imageUrl: ou.image ?? '',
                                                 height: 16.dp,
                                                 width: 16.dp,
@@ -412,11 +386,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 4.h),
                         menuOption(
                           onTap: () {
-
-
                             Get.toNamed(Routes.languageScreen);
                           },
-                          title: AppString.language,
+                          title: AppString().language,
                           imagePath: IconsAsset.changeLanguage,
                         ),
                         SizedBox(height: 8.dp),
@@ -424,11 +396,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
-                            profileController.policyName.value =
-                                'terms and condition';
+                            profileController.policyName.value = 'terms and condition';
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
-                          title: AppString.tnc,
+                          title: AppString().tnc,
                           imagePath: IconsAsset.setting,
                         ),
                         SizedBox(height: 8.dp),
@@ -436,12 +407,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value =
-                                'privacy policy';
+                            profileController.policyName.value = 'privacy policy';
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
-                          title: AppString.privacyPolicyCaps,
+                          title: AppString().privacyPolicyCaps,
                           imagePath: IconsAsset.privacy,
                         ),
                         SizedBox(height: 8.dp),
@@ -453,16 +423,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
-                          title: AppString.disclaimer,
+                          title: AppString().disclaimer,
                           imagePath: IconsAsset.user,
                         ),
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () async {
-                            await FlutterCrispChat.openCrispChat(
-                                config: config);
+                            await FlutterCrispChat.openCrispChat(config: config);
                           },
-                          title: AppString.support,
+                          title: AppString().support,
                           imagePath: IconsAsset.support,
                         ),
                         SizedBox(height: 8.dp),
@@ -472,7 +441,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               await profileController.logOutApi();
                             });
                           },
-                          title: AppString.logout,
+                          title: AppString().logout,
                           imagePath: IconsAsset.logout,
                         ),
 

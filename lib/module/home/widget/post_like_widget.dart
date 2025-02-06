@@ -11,10 +11,11 @@ import '../controller/home_controller.dart';
 
 class PostLikeWidget extends StatefulWidget {
   final int postId;
-  const PostLikeWidget({
-    super.key, required this.postId,
-  });
 
+  const PostLikeWidget({
+    super.key,
+    required this.postId,
+  });
 
   @override
   State<PostLikeWidget> createState() => _PostLikeWidgetState();
@@ -28,17 +29,14 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
   void initState() {
     super.initState();
     _scrollController.addListener(() {
-      if (_scrollController.position.pixels ==
-          _scrollController.position.maxScrollExtent) {
-        if (homeController.commentHasMoreData.value &&
-            !homeController.isPostLikeLoading.value) {
-          homeController.getPostLikeListController(
-              page: homeController.postCurrentPage.value,
-              postId: widget.postId);
+      if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
+        if (homeController.commentHasMoreData.value && !homeController.isPostLikeLoading.value) {
+          homeController.getPostLikeListController(page: homeController.postCurrentPage.value, postId: widget.postId);
         }
       }
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -60,82 +58,78 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
           ),
           Center(
               child: AppText(
-                text: AppString.likes,
-                fontSize: 16.dp,
-                color: Colors.black,
-                fontWeight: FontWeight.w700,
-              )),
+            text: AppString().likes,
+            fontSize: 16.dp,
+            color: Colors.black,
+            fontWeight: FontWeight.w700,
+          )),
           Obx(
-                () =>
+            () =>
                 // homeController.isPostLikeLoading.value
                 // ? loadingWidget()
                 // :
-                (homeController.postLikeListModel.value.data?.data ?? [])
-                .isEmpty
-                ? Center(
-              child: AppText(
-                text: AppString.newPost,
-                fontWeight: FontWeight.w400,
-                fontSize: 17.dp,
-                textAlign: TextAlign.center,
-                letterSpacing: 0.5,
-              ),
-            )
-                : CustomListView<PostLikeList>(
-                listOfData: homeController
-                    .postLikeListModel.value.data?.data ??
-                    [],
-                itemBuilder: (context, postLike, index) {
-                  return Column(
-                    children: [
-                      Table(
-                        columnWidths: const {
-                          0: FlexColumnWidth(1),
-                          1: FlexColumnWidth(9),
-                        },
-                        children: [
-                          TableRow(children: [
-                            roundNetworkCacheImgWidget(
-                                imageUrl: postLike.profileImage ?? '',
-                                height: 29.dp,
-                                width: 29.dp,
-                                fit: BoxFit.contain),
-                            Padding(
-                              padding: EdgeInsets.only(left: 8.dp),
-                              child: Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                (homeController.postLikeListModel.value.data?.data ?? []).isEmpty
+                    ? Center(
+                        child: AppText(
+                          text: AppString().newPost,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 17.dp,
+                          textAlign: TextAlign.center,
+                          letterSpacing: 0.5,
+                        ),
+                      )
+                    : CustomListView<PostLikeList>(
+                        listOfData: homeController.postLikeListModel.value.data?.data ?? [],
+                        itemBuilder: (context, postLike, index) {
+                          return Column(
+                            children: [
+                              Table(
+                                columnWidths: const {
+                                  0: FlexColumnWidth(1),
+                                  1: FlexColumnWidth(9),
+                                },
                                 children: [
-                                  AppText(
-                                    text: postLike.name ?? '',
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 14.dp,
-                                  ),
-                                  SizedBox(
-                                    height: 5.dp,
-                                  ),
-                                  // AppText(
-                                  //   text: AppDateFormatter()
-                                  //       .calculateDaysToGoFor(
-                                  //       postLike
-                                  //           .createdAt
-                                  //           .toString()),
-                                  //   fontWeight: FontWeight.w400,
-                                  //   fontSize: 13.dp,
-                                  //   color: Colors.grey,
-                                  // ),
+                                  TableRow(children: [
+                                    roundNetworkCacheImgWidget(
+                                        imageUrl: postLike.profileImage ?? '',
+                                        height: 29.dp,
+                                        width: 29.dp,
+                                        fit: BoxFit.contain),
+                                    Padding(
+                                      padding: EdgeInsets.only(left: 8.dp),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          AppText(
+                                            text: postLike.name ?? '',
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 14.dp,
+                                          ),
+                                          SizedBox(
+                                            height: 5.dp,
+                                          ),
+                                          // AppText(
+                                          //   text: AppDateFormatter()
+                                          //       .calculateDaysToGoFor(
+                                          //       postLike
+                                          //           .createdAt
+                                          //           .toString()),
+                                          //   fontWeight: FontWeight.w400,
+                                          //   fontSize: 13.dp,
+                                          //   color: Colors.grey,
+                                          // ),
+                                        ],
+                                      ),
+                                    ),
+                                  ])
                                 ],
                               ),
-                            ),
-                          ])
-                        ],
-                      ),
-                      Divider(
-                        height: 11.dp,
-                      )
-                    ],
-                  );
-                }),
+                              Divider(
+                                height: 11.dp,
+                              )
+                            ],
+                          );
+                        }),
           ),
         ],
       ),

@@ -173,7 +173,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     Row(
                                       children: [
                                         AppText(
-                                          text: AppString.enterOutletName,
+                                          text: AppString().enterOutletName,
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
                                           color: AppColors.blackTabHeading,
@@ -195,12 +195,12 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                           TextCapitalization.sentences,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return AppString.pleaseEnterOutlet;
+                                          return AppString().pleaseEnterOutlet;
                                         }
                                         // Check if value contains only alphanumeric characters and spaces
                                         if (!RegExp(r'^[a-zA-Z0-9\s]+$')
                                             .hasMatch(value)) {
-                                          return AppString.onlyNumberLetter;
+                                          return AppString().onlyNumberLetter;
                                         }
 
                                         return null;
@@ -210,7 +210,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     Row(
                                       children: [
                                         AppText(
-                                          text: AppString.selectChannel,
+                                          text: AppString().selectChannel,
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
                                           color: AppColors.blackTabHeading,
@@ -295,15 +295,15 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                                   mitController.selectChannelId
                                                       .value.isEmpty) {
                                                 AppSnackBar.showSnackBar(
-                                                  title: AppString.error,
-                                                  message: AppString
+                                                  title: AppString().errorWord,
+                                                  message: AppString()
                                                       .pleaseSelectChannel,
                                                 );
                                               }
                                             }
                                           },
-                                          child: const Text(
-                                            AppString.moveToTask,
+                                          child:  Text(
+                                            AppString().moveToTask,
                                             style: TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,

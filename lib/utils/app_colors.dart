@@ -45,6 +45,8 @@ class AppColors {
   static const Color lightShadeGreyColor = Color.fromRGBO(248, 248, 248, 1);
   static const Color boxShadeGreyColor = Color.fromRGBO(0, 0, 0, 0.05);
   static const Color outlineColor = Color.fromRGBO(235, 235, 235, 1);
+  static const Color redLightShadeColor = Color.fromRGBO(255, 227, 227, 1);
+  static const Color redMediumShadeColor = Color.fromRGBO(255, 222, 222, 1);
 
   static const Color bottomTextColor = Color.fromRGBO(71, 71, 71, 1);
   static const Color blackTextColor = Color.fromRGBO(51, 51, 51, 1);

@@ -76,7 +76,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                 ),
                 Center(
                     child: AppText(
-                  text: AppString.comments,
+                  text: AppString().comments,
                   fontSize: 16.dp,
                   color: Colors.black,
                   fontWeight: FontWeight.w700,
@@ -207,9 +207,9 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                         colorClickableText:
                                                             Colors.pink,
                                                         trimCollapsedText:
-                                                            ' ${AppString.showMore}',
+                                                            ' ${AppString().showMore}',
                                                         trimExpandedText:
-                                                            ' ${AppString.showLess}',
+                                                            ' ${AppString().showLess}',
                                                         moreStyle: TextStyle(
                                                           fontSize: 11.dp,
                                                           fontWeight:
@@ -254,8 +254,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                               ?.data?[index]
                                                                               .isTranslated ??
                                                                           false)
-                                                                      ? AppString.showOriginal
-                                                                      : AppString.translate,
+                                                                      ? AppString().showOriginal
+                                                                      : AppString().translate,
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w400,
@@ -407,7 +407,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                   CustomTextField(
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 14, horizontal: 16),
-                    hintText: AppString.comments,
+                    hintText: AppString().comments,
                     controller: homeController.commentText,
                   ),
                   MyRippleEffectWidget(

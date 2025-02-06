@@ -1,9 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_task_form_screen_v2.dart';
 import 'package:mark_app/module/mit/widget/exit_team_bottom_sheet.dart';
 import 'package:mark_app/module/mit/widget/large_qr_code.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -139,7 +139,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         ? const SizedBox()
                         : AppText(
                             text:
-                                '${AppString.teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                                '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
                             fontSize: 10,
                             fontWeight: FontWeight.w400,
                             color: AppColors.lightTextColor,
@@ -177,7 +177,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       const SizedBox(height: 2),
                       FittedBox(
                         child: AppText(
-                          text: AppString.clickToEnlarge,
+                          text: AppString().clickToEnlarge,
                           fontSize: 4,
                           // Slightly bigger text
                           fontWeight: FontWeight.w500,
@@ -240,7 +240,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.outlets,
+                                    text: AppString().outlets,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w600,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -248,7 +248,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.covered,
+                                    text: AppString().covered,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -290,7 +290,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.tasks,
+                                    text: AppString().tasks,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w600,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -298,7 +298,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.completed,
+                                    text: AppString().completed,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -340,7 +340,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.executionsCaps,
+                                    text: AppString().executionsCaps,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w600,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -348,7 +348,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   ),
                                   AppText(
                                     textAlign: TextAlign.center,
-                                    text: AppString.achieved,
+                                    text: AppString().achieved,
                                     fontSize: 9.dp,
                                     fontWeight: FontWeight.w400,
                                     fontFamily: AppString.tcccFontFamilyName,
@@ -370,7 +370,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                           AppText(
                             key: _teamMembersKey,
 
-                            text: AppString.teamMembers,
+                            text: AppString().teamMembers,
                             // color: AppColors.white,
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -387,7 +387,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               child: Row(
                                 children: [
                                   AppText(
-                                    text: AppString.exitTeam,
+                                    text: AppString().exitTeam,
                                     // color: AppColors.white,
                                     fontSize: 12.dp,
                                     fontWeight: FontWeight.w600,
@@ -465,7 +465,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: AppText(
                         key: _ordersKey,
-                        text: AppString.summary,
+                        text: AppString().summary,
                         fontSize: 18,
                         fontWeight: FontWeight.w400,
                         fontFamily: AppString.tcccFontFamilyName,
@@ -478,9 +478,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       .orderHistoryModel.value.data?.data ??
                                   [])
                               .isEmpty
-                          ? const Center(
+                          ? Center(
                               child: AppText(
-                                text: AppString.noOrderFound,
+                                text: AppString().noOrderFound,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w400,
                                 fontFamily: AppString.tcccFontFamilyName,
@@ -530,8 +530,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
                                               .contains('0')
-                                          ? AppString.inProgress
-                                          : AppString.completedCaps,
+                                          ? AppString().inProgress
+                                          : AppString().completedCaps,
                                   bgColor: getRandomColorForIndex(index, [
                                     AppColors.orderCardColorF1,
                                     AppColors.orderCardColorF2,
@@ -588,7 +588,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const SizedBox(width: 4), // Space between icon and text
                   AppText(
                     key: _addNewKey,
-                    text: AppString.addNew,
+                    text: AppString().addNew,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.white,
@@ -671,14 +671,23 @@ class TeamMemberAvatarForTutorial extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: roundNetworkCacheImgWidget(
-        imageUrl: imageUrl ?? '',
-        height: 35.dp,
-        width: 35.dp,
-        errorWidget: (p0, p1, p2) => SizedBox(
-          height: 35.dp,
-          width: 35.dp,
-          child: Image.asset('assets/icons/person.png'),
+      child: CircleAvatar(
+        radius: 35.dp / 2, // Half of height/width for proper circular shape
+        backgroundColor: Colors.transparent, // Optional: remove any background
+        child: ClipOval(
+          child: roundNetworkCacheImgWidget(
+            imageUrl: imageUrl ?? '',
+            height: 35.dp,
+            width: 35.dp,
+            fit: BoxFit.cover,
+            // Ensures the image fills the circle
+            errorWidget: (context, url, error) => Image.asset(
+              'assets/icons/person.png',
+              fit: BoxFit.cover, // Ensures it fills the circular area
+              height: 35.dp,
+              width: 35.dp,
+            ),
+          ),
         ),
       ),
     );
@@ -746,12 +755,10 @@ class OrderItem extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  status.toUpperCase(),
-                  style: TextStyle(
-                    color: statusColor,
-                    fontWeight: FontWeight.bold,
-                  ),
+                AppText(
+                  text: status.toUpperCase(),
+                  color: statusColor,
+                  fontWeight: FontWeight.bold,
                 ),
               ],
             ),
@@ -769,7 +776,7 @@ class OrderItem extends StatelessWidget {
                 Row(
                   children: [
                     AppText(
-                      text: 'Tasks:',
+                      text: AppString().tasksWithColon,
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w400,
                     ),
@@ -819,7 +826,7 @@ class OrderItem extends StatelessWidget {
                                 color: AppColors.redColor,
                               ),
                               AppText(
-                                text: ' Edit ',
+                                text: AppString().editWithSpace,
                                 color: AppColors.redColor,
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12.dp,
@@ -884,7 +891,7 @@ class TutorialHelper {
       hideSkip: true,
       // skipWidget: Container(
       //   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      //   child: const Text(
+      //   child: const AppText(
       //     'Skip',
       //     style: TextStyle(
       //       color: Colors.grey,
@@ -900,16 +907,22 @@ class TutorialHelper {
       onFinish: () {
         AppSharedPreference.setTutorialDone(true);
 
-        print("Tutorial finished");
+        if (kDebugMode) {
+          print("Tutorial finished");
+        }
         _activeTutorial = null;
       },
       onClickTarget: (target) {
-        print('${target.identify} clicked');
+        if (kDebugMode) {
+          print('${target.identify} clicked');
+        }
       },
       onSkip: () {
         AppSharedPreference.setTutorialDone(true);
 
-        print("Tutorial skipped");
+        if (kDebugMode) {
+          print("Tutorial skipped");
+        }
         _activeTutorial = null;
 
         return true;
@@ -952,20 +965,18 @@ class TutorialHelper {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      "1/4",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 12,
-                      ),
+                    AppText(
+                      text: AppString().oneByFour,
+                      color: AppColors.blackTextColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      "Join now",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    AppText(
+                      text: AppString().joinNow,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: 'Source Sans Pro',
                     ),
                     const SizedBox(height: 12),
                     QrImageView(
@@ -983,40 +994,50 @@ class TutorialHelper {
                       size: 60,
                     ),
                     const SizedBox(height: 12),
-                    Text(
-                      AppSharedPreference.getRoleId == 2
-                          ? 'Share this Bar code for participants to join your team '
-                          : 'Bar code to join new team members',
-                      style: const TextStyle(
-                        color: Colors.grey,
-                        fontSize: 14,
-                      ),
+                    AppText(
+                      text: AppSharedPreference.getRoleId == 2
+                          ? AppString().showQrcodeToTeamMembers
+                          : AppString().barcodeToTeamMembers,
+                      color: AppColors.unselectedTextColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Source Sans Pro',
                     ),
                     const SizedBox(height: 16),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width / 4,
+                        ),
                         TextButton(
                           onPressed: () {
                             controller.skip();
                           },
-                          child: const Text(
-                            'Skip',
-                            style: TextStyle(color: Colors.grey),
+                          child: AppText(
+                            text: AppString().skip,
+                            color: AppColors.blackTextColor,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
                           ),
+                        ),
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width / 9,
                         ),
                         ElevatedButton(
                           onPressed: () {
                             controller.next();
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
+                            backgroundColor: AppColors.red,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: const Text('Next'),
+                          child: AppText(
+                            text: AppString().next,
+                            color: AppColors.white,
+                          ),
                         ),
                       ],
                     ),
@@ -1041,87 +1062,99 @@ class TutorialHelper {
               //   description: "Your team members....",
               //   controller: controller,
               // );
-              return Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "2/4",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 12,
+              return Padding(
+                padding: const EdgeInsets.only(top: 58.0),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.1),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      "Team Members",
-                      style: TextStyle(
+                    ],
+                  ),
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text: AppString().twoByFour,
+                        color: AppColors.blackTextColor,
                         fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w400,
                       ),
-                    ),
-                    SizedBox(
-                      height: 90,
-                      child: ListView.builder(
-                        padding: EdgeInsets.zero,
-                        scrollDirection: Axis.horizontal,
-                        itemCount: 4,
-                        itemBuilder: (context, index) {
-                          return const TeamMemberAvatarForTutorial(
-                              imageUrl: '');
-                        },
+                      const SizedBox(height: 8),
+                      AppText(
+                        text: AppString().teamMembers,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'Source Sans Pro',
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      "Your team members....",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 14,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        TextButton(
-                          onPressed: () {
-                            controller.skip();
+                      SizedBox(
+                        height: 90,
+                        child: ListView.builder(
+                          padding: EdgeInsets.zero,
+                          scrollDirection: Axis.horizontal,
+                          itemCount: 4,
+                          itemBuilder: (context, index) {
+                            return const TeamMemberAvatarForTutorial(
+                                imageUrl: '');
                           },
-                          child: const Text(
-                            'Skip',
-                            style: TextStyle(color: Colors.grey),
-                          ),
                         ),
-                        ElevatedButton(
-                          onPressed: () {
-                            controller.next();
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
+                      ),
+                      const SizedBox(height: 12),
+                      AppText(
+                        text: AppString().yourTeamMembers,
+                        color: AppColors.unselectedTextColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: 'Source Sans Pro',
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(
+                            width: MediaQuery.sizeOf(context).width / 4,
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              controller.skip();
+                            },
+                            child: AppText(
+                              text: AppString().skip,
+                              color: AppColors.blackTextColor,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          child: const Text('Next'),
-                        ),
-                      ],
-                    ),
-                  ],
+                          SizedBox(
+                            width: MediaQuery.sizeOf(context).width / 9,
+                          ),
+                          ElevatedButton(
+                            onPressed: () {
+                              controller.next();
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.red,
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            child: AppText(
+                              text: AppString().next,
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
@@ -1139,12 +1172,11 @@ class TutorialHelper {
               return Padding(
                 padding: const EdgeInsets.only(top: 50),
                 child: _buildStandardTooltip(
-                  stepNumber: "3/4",
-                  title: "Your activity summary",
-                  description:
-                      "Check your in-progress and completed executions here....",
-                  controller: controller,
-                ),
+                    stepNumber: AppString().threeByFour,
+                    title: AppString().yourActivitySummary,
+                    description: AppString().orderDescription,
+                    controller: controller,
+                    context: context),
               );
             },
           ),
@@ -1161,11 +1193,12 @@ class TutorialHelper {
               return Padding(
                 padding: const EdgeInsets.only(bottom: 48.0),
                 child: _buildStandardTooltip(
-                  stepNumber: "4/4",
-                  title: "Add New",
-                  description: "Add new Outlet from here",
+                  stepNumber: AppString().fourByFour,
+                  title: AppString().addNew,
+                  description: AppString().addNewOutlet,
                   controller: controller,
                   isLast: true,
+                  context: context,
                 ),
               );
             },
@@ -1181,6 +1214,7 @@ class TutorialHelper {
     required String description,
     required TutorialCoachMarkController controller,
     bool isLast = false,
+    required BuildContext context,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -1201,33 +1235,45 @@ class TutorialHelper {
         children: [
           AppText(
             text: stepNumber,
-            color: AppColors.unselectedLikeColor,
-            fontSize: 12.dp,
+            color: AppColors.blackTextColor,
+            fontSize: 16,
+            fontWeight: FontWeight.w400,
           ),
           const SizedBox(height: 8),
           AppText(
             text: title,
-            fontSize: 16,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
+            fontFamily: 'Source Sans Pro',
           ),
           const SizedBox(height: 8),
           AppText(
             text: description,
             color: AppColors.unselectedTextColor,
-            fontSize: 14,
+            fontSize: 16,
+            fontWeight: FontWeight.w400,
+            fontFamily: 'Source Sans Pro',
           ),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              SizedBox(
+                width: MediaQuery.sizeOf(context).width / 4,
+              ),
               TextButton(
                 onPressed: () {
                   controller.skip();
                 },
                 child: AppText(
-                  text: 'Skip',
-                  color: AppColors.grey,
+                  text: AppString().skip,
+                  color: AppColors.blackTextColor,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
                 ),
+              ),
+              SizedBox(
+                width: MediaQuery.sizeOf(context).width / 9,
               ),
               ElevatedButton(
                 onPressed: () {
@@ -1238,13 +1284,14 @@ class TutorialHelper {
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
+                  backgroundColor: AppColors.red,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: Text(isLast ? 'Finish' : 'Next'),
+                child: AppText(
+                    text: isLast ? AppString().finish : AppString().next),
               ),
             ],
           ),
