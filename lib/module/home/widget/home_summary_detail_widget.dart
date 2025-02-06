@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
@@ -14,6 +15,7 @@ import '../../../utils/assets.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/dot_wave.dart';
 import '../../../widgets/icon_widget.dart';
+import '../controller/card_expansion_controller.dart';
 import '../controller/home_controller.dart';
 
 class HomeScoreCardDetail extends StatefulWidget {
@@ -85,17 +87,29 @@ class DataHomeWidget extends StatefulWidget {
 
 class _DataHomeWidgetState extends State<DataHomeWidget> {
   final HomeController homeController = Get.find();
+  final CardExpansionController cardExpansionController = Get.put(CardExpansionController());
+
+
+
+
 
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
 
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+    cardExpansionController.currentIndex.value=-1;
+    cardExpansionController.isExpanded.value=false;
+    cardExpansionController.shouldHideOthers.value=false;
+    cardExpansionController.expandAndCollapseContainers();
     super.initState();
   }
 
   apiCall() async {
     await homeController.getScoreCardController(0, '');
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +154,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
 
       Center(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 0),
                 child: MyRippleEffectWidget(
                   onTap: () {
                     selectedTab.value = 1;
@@ -151,19 +165,19 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     children: [
                       _buildIconWithData(
                           AppString().activeUsers,
-                          NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers ?? 0),
+                        homeController.scoreCardModel.value.totalUsers ?? 0,
                           IconsAsset.usersTeam,
-                          homeController.isScoreCardLoading.value),
+                          homeController.isScoreCardLoading.value,0),
                       _buildIconWithLiveExecutionData(
                           '',
-                          NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions ?? 0),
+                        homeController.scoreCardModel.value.noOfExecutions ?? 0,
                           IconsAsset.totalExecution,
-                          homeController.isScoreCardLoading.value),
+                          homeController.isScoreCardLoading.value,1),
                       _buildIconWithData(
                           AppString().activeTeams,
-                          NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams ?? 0),
+                         homeController.scoreCardModel.value.noOfTeams ?? 0,
                           IconsAsset.activeTeam,
-                          homeController.isScoreCardLoading.value),
+                          homeController.isScoreCardLoading.value,2),
                     ],
                   ),
                 ),
@@ -172,97 +186,147 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
     );
   }
 
-  Padding _buildIconWithData(String title, String data, String icon, bool loading) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        children: [
-          IconWidget(image: icon),
-          SizedBox(
-            height: 2.dp,
-          ),
-          AppText(
-            text: title,
-            fontSize: 10.dp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.blackTextColor,
-          ),
-          loading
-              ? const Padding(
+  Widget _buildIconWithData(String title, int data, String icon, bool loading, int index) {
+    return  Obx((){
+    bool isCurrentExpanded = cardExpansionController.currentIndex.value == index && cardExpansionController.isExpanded.value;
+    bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 2000), // Slower animation
+      curve: Curves.easeInOut,
+      decoration: BoxDecoration(
+        borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
+      ),
+      width: isCurrentExpanded
+          ? MediaQuery.of(context).size.width * 0.6
+          : null,
+      padding: isCurrentExpanded && index == 0
+          ? EdgeInsets.only(left: 0) // Space on the left when child 1 is expanded
+          : null,
+      child: Visibility(
+        visible: !isHidden,
+        child: CustomPaint(
+          painter: isCurrentExpanded ? BorderPainter(2) : null,
+          child: Padding(
+            padding:  EdgeInsets.only(top: 8,left: index==0?16:0,right:index==2? 16:0),
+            child: Column(
+              children: [
+                IconWidget(image: icon),
+                SizedBox(
+                  height: 2.dp,
+                ),
+                AppText(
+                  text: title,
+                  fontSize:isCurrentExpanded?13.dp: 10.dp,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.blackTextColor,
+                ),
+                loading
+                    ? const Padding(
                   padding: EdgeInsets.only(top: 2),
                   child: WaveDots(),
                 )
-              : AppText(
-                  text: data,
+                    :
+
+                isCurrentExpanded?
+                AppText(text: '$data',
+                  fontSize: 18.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.primaryColor1,
+                  fontFamily: AppString.tcccFontFamilyName,
+                ):
+                AppText(
+                  text: NumberFormatter().formatNumber(data),
                   fontSize: 18.dp,
                   fontWeight: FontWeight.w400,
                   color: AppColors.blackTextColor,
                   fontFamily: AppString.tcccFontFamilyName,
                 ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildIconWithLiveExecutionData(String title, String data, String icon, bool loading) {
-    return Container(
-        // height: widget.animatedContainer
-        //     ? MediaQuery.of(context).size.height * 0.06
-        //     : MediaQuery.of(context).size.height * 0.09,
-        // width: 140,
-        decoration: BoxDecoration(
-          borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
-        ),
-        child: CustomPaint(
-          painter: BorderPainter(2),
-          child: Padding(
-            padding: const EdgeInsets.only(top: 1, left: 8, right: 8),
-            child: Column(
-              children: [
-                Opacity(opacity: 0, child: IconWidget(image: icon)),
-                // SizedBox(
-                //   height: 2.dp,
-                // ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset(IconsAsset.dot),
-                    AppText(
-                      text: ' ${AppString().live}  ',
-                      fontSize: 14.dp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.red,
-                    ),
-                    AppText(
-                      text: AppString().executionCaps,
-                      fontSize: 13.dp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.blackTextColor,
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 4.dp,
-                ),
-                loading
-                    ? const Padding(
-                        padding: EdgeInsets.only(top: 2),
-                        child: WaveDots(),
-                      )
-                    : AppText(
-                        text: data,
-                        fontSize: 18.dp,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.blackTextColor,
-                        fontFamily: AppString.tcccFontFamilyName,
-                      ),
               ],
             ),
           ),
-        ));
+        ),
+      ),
+    );
+  });
   }
-}
+
+// For the icon container with live execution data
+  Widget _buildIconWithLiveExecutionData(String title, int data, String icon, bool loading, int index) {
+    return  Obx((){
+     bool isCurrentExpanded = cardExpansionController.currentIndex.value == index && cardExpansionController.isExpanded.value;
+     bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
+
+     return AnimatedContainer(
+       duration: const Duration(milliseconds: 2000), // Slower animation
+       curve: Curves.easeInOut, // Slower animation
+       decoration: BoxDecoration(
+         borderRadius: BorderRadius.circular(20),
+       ),
+       width: isCurrentExpanded
+           ? MediaQuery.of(context).size.width * 0.6
+           : null,
+       padding: index == 2 && isCurrentExpanded
+           ? EdgeInsets.only(right: 0) // No space on the right when child 3 is expanded
+           : null,
+       child: Visibility(
+         visible: !isHidden,
+         child: CustomPaint(
+           painter: isCurrentExpanded ? BorderPainter(2) : null,
+           child: Padding(
+             padding: const EdgeInsets.only(top: 1, left: 8, right: 8),
+             child: Column(
+               children: [
+                 Opacity(opacity: 0, child: IconWidget(image: icon)),
+                 Row(
+                   mainAxisAlignment: MainAxisAlignment.center,
+                   crossAxisAlignment: CrossAxisAlignment.center,
+                   children: [
+                     Image.asset(IconsAsset.dot),
+                     AppText(
+                       text: ' ${AppString().live}  ',
+                       fontSize:isCurrentExpanded?16.dp: 14.dp,
+                       fontWeight: FontWeight.w600,
+                       color: AppColors.red,
+                     ),
+                     AppText(
+                       text: AppString().executionCaps,
+                       fontSize:isCurrentExpanded?15.dp: 13.dp,
+                       fontWeight: FontWeight.w600,
+                       color: AppColors.blackTextColor,
+                     ),
+                   ],
+                 ),
+                 SizedBox(
+                   height: 4.dp,
+                 ),
+                 loading
+                     ? const Padding(
+                   padding: EdgeInsets.only(top: 2),
+                   child: WaveDots(),
+                 )
+                     :  isCurrentExpanded?
+                 AppText(text: '$data',
+                   fontSize: 18.dp,
+                   fontWeight: FontWeight.w400,
+                   color: AppColors.primaryColor1,
+                   fontFamily: AppString.tcccFontFamilyName,
+                 ):
+                 AppText(
+                   text: NumberFormatter().formatNumber(data),
+                   fontSize: 18.dp,
+                   fontWeight: FontWeight.w400,
+                   color: AppColors.blackTextColor,
+                   fontFamily: AppString.tcccFontFamilyName,
+                 ),
+               ],
+             ),
+           ),
+         ),
+       ),
+     );
+   });
+  }}
 
 class NumberAnimation extends StatefulWidget {
   const NumberAnimation({super.key});

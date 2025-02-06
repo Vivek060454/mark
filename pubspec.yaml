@@ -170,7 +170,7 @@ flutter:
 
      - family: inter
        fonts:
-         - asset: assets/fonts/Inter-Regular.ttf.ttf
+         - asset: assets/fonts/Inter-Regular.ttf
 
 
      - family: ABeeZee
