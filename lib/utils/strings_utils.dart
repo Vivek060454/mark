@@ -50,10 +50,10 @@ class AppString {
   var mobileNumberAllCaps = 'Mobile Number';
   var email = 'Email';
   var enterYourEmail = 'Enter your email';
-  var wrongEmail = 'Wrong email address';
+  var wrongEmail = 'Email ID not registered with us';
   var validEmail = 'Email address verified ';
   var enterYourMobileNumber = 'Enter your mobile number';
-  var wrongMobileNumber = 'Wrong mobile number';
+  var wrongMobileNumber = 'Phone number not registered with us';
   var validMobileNumber = 'Mobile number verified';
   var iAgreeToThe = 'I agree to the ';
   var termsAndConditions = 'Terms and Conditions';
