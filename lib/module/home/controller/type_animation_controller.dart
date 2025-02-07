@@ -18,21 +18,17 @@ class TypingController extends GetxController {
   void startTypingEffect() async {
     while (true) {
       for (currentHintIndex = 0; currentHintIndex < hintTexts.length; currentHintIndex++) {
-        // Typing animation
         for (charIndex = 0; charIndex <= hintTexts[currentHintIndex].length; charIndex++) {
           displayedText.value = hintTexts[currentHintIndex].substring(0, charIndex);
-          await Future.delayed(Duration(milliseconds: 100)); // Typing speed
+          await Future.delayed(const Duration(milliseconds: 100));
         }
 
-        // Wait before erasing
-        await Future.delayed(Duration(seconds: 1));
+        await Future.delayed(const Duration(seconds: 1));
 
-        // **Fast Erasing (almost instant)**
         displayedText.value = "";
-        await Future.delayed(Duration(milliseconds: 50)); // Fast clear
+        await Future.delayed(const Duration(milliseconds: 50));
 
-        // Wait before starting next text
-        await Future.delayed(Duration(milliseconds: 500));
+        await Future.delayed(const Duration(milliseconds: 500));
       }
     }
   }

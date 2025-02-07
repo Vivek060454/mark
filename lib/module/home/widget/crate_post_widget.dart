@@ -480,9 +480,9 @@ class _DialogPostState extends State<DialogPost> {
                   : () async {
                 if (homeController.mediaFiles.isNotEmpty) {
                   if (isEditing) {
-                    // await homeController.updatePost(widget.existingPost!.id);
+                    await homeController.compressAndProceed(isEditing,widget.existingPost!.id);
                   } else {
-                    await homeController.compressAndProceed();
+                    await homeController.compressAndProceed(isEditing,0);
                   }
                 } else {
                   AppSnackBar.showSnackBar(

@@ -63,7 +63,7 @@ class _PostGalleryScreenState extends State<PostGalleryScreen> {
                             ? null
                             : () async {
                                 if (controller.selectedMediaIndices.isNotEmpty) {
-                                  await controller.compressAndProceed();
+                                  // await controller.compressAndProceed();
                                 } else {
                                   AppSnackBar.showSnackBar(
                                     title: AppString().noMediaSelected,

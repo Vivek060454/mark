@@ -168,6 +168,12 @@ flutter:
          - asset: assets/fonts/AmbridgeDemoRegular.ttf
            weight: 400
 
+
+     - family: inter
+       fonts:
+         - asset: assets/fonts/Inter-Regular.ttf
+
+
      - family: ABeeZee
        fonts:
          - asset: assets/fonts/abeezee/ABeeZee-Regular.ttf

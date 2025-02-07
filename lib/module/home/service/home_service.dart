@@ -307,6 +307,89 @@ class HomeService {
       rethrow;
     }
   }
+
+  static Future<http.Response> editPost({
+    required int postId,
+    required String caption,
+    required List<XFile> mediaFiles,
+  })
+  async {
+    try {
+      log('//////media${mediaFiles.length}');
+
+      var headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      var request = http.MultipartRequest(
+        'POST',
+        Uri.parse('${AppConfig.BASE_URL}${AppConfig.editPostUrl}'),
+      );
+
+      int mediaType = 1;
+
+      // Determine media type based on file type and other factors
+      if (mediaFiles.isEmpty) {
+        mediaType = 1;
+      } else if (mediaFiles.length == 1) {
+        if (caption.isNotEmpty) {
+          mediaType = 5;
+        } else if (mediaFiles[0].path.endsWith('.jpg') || mediaFiles[0].path.endsWith('.jpeg')) {
+          mediaType = 2;
+        } else if (mediaFiles[0].path.endsWith('.mp4')) {
+          mediaType = 3;
+        } else if (mediaFiles[0].path.endsWith('.pdf')) {
+          mediaType = 4;
+        }
+      } else {
+        mediaType = 5;
+      }
+
+      // Add fields to request
+      request.fields.addAll({
+        'caption': caption,
+        'post_id': postId.toString(),
+        'media_type': mediaType.toString(),
+      });
+
+      log('Media////: ${mediaFiles.isNotEmpty ? mediaFiles[0].path : 'No media'}, Media Type:${mediaFiles.length} $mediaType');
+
+      // Add media files to request
+      if (mediaFiles.isNotEmpty) {
+        if (mediaFiles.length == 1) {
+          if (caption.isNotEmpty) {
+            request.files.add(await http.MultipartFile.fromPath('media[]', mediaFiles[0].path));
+          } else {
+            request.files.add(await http.MultipartFile.fromPath('media', mediaFiles[0].path));
+          }
+        } else {
+          for (var file in mediaFiles) {
+            request.files.add(await http.MultipartFile.fromPath('media[]', file.path));
+          }
+        }
+      }
+
+      // Log the request details for debugging
+      log('Request fields: ${request.fields}');
+      log('Request files: ${request.files}');
+
+      // Add headers to request
+      request.headers.addAll(headers);
+
+      // Send the request
+      final http.StreamedResponse response = await request.send();
+
+      if (response.statusCode == 200) {
+        return http.Response.fromStream(response);
+      } else {
+        return http.Response(response.reasonPhrase ?? 'Unknown Error', response.statusCode);
+      }
+    } catch (e, st) {
+      log('editPost error: $e, $st');
+      rethrow;
+    }
+  }
   static Future<String> translateText(String text, String language) async {
     final String apiKey = 'AIzaSyC9XsuYoCx8Otqekagl-RHbmMCwyX2d6c0';
     final url = Uri.parse(

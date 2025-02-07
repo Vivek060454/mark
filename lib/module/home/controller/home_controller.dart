@@ -575,8 +575,8 @@ class HomeController extends GetxController {
             if (json['message'] != 'Post already liked.') {
               AppSnackBar.showSnackBar(
                 title: AppString().errorWord,
-              message: json["message"],
-            );
+                message: json["message"],
+              );
             }
           }
         } else if (response.statusCode == 500) {
@@ -754,15 +754,15 @@ class HomeController extends GetxController {
     required int id,
   }) async {
     try {
-      isChangeOuLoading.value =true;
+      isChangeOuLoading.value = true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
-        isChangeOuLoading.value =false;
+        isChangeOuLoading.value = false;
       } else {
         final response = await HomeService.ouChangeApi(id: id);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("reportPostController json:--> $json");
+          log("ouChangeController json:--> $json");
           if (json['status'] == 'success') {
             ouChangesModel.value = OuChangesModel.fromJson(json);
             AppSharedPreference.setOuShortName(
@@ -774,13 +774,12 @@ class HomeController extends GetxController {
             AppSharedPreference.setOnlineOuImage(
                 ouChangesModel.value.ouData?.image ?? '');
 
-            isChangeOuLoading.value =false;
+            isChangeOuLoading.value = false;
           } else {
             AppSnackBar.showSnackBar(
               title: AppString().errorWord,
               message: json["message"],
             );
-
           }
         } else if (response.statusCode == 500) {
           AppSnackBar.serverErrorSnackBar();
@@ -803,12 +802,11 @@ class HomeController extends GetxController {
       AppSnackBar.showSnackBar(
         title: AppString().errorWord,
         message: e.toString(),
-
       );
-      isChangeOuLoading.value =false;
+      isChangeOuLoading.value = false;
       log("ouChangeController e:- $e st:- $st");
     } finally {
-      isChangeOuLoading.value =false;
+      isChangeOuLoading.value = false;
     }
   }
 
@@ -906,7 +904,7 @@ class HomeController extends GetxController {
       }
     } catch (e, st) {
       AppSnackBar.showSnackBar(
-          title: AppString().errorWord,
+        title: AppString().errorWord,
         message: e.toString(),
       );
       log("likeCommentController e:- $e st:- $st");
@@ -1144,7 +1142,8 @@ class HomeController extends GetxController {
       // }
       // Prevent selecting more than 20 files
       if (mediaFiles.length >= 20) {
-        Get.snackbar(AppString().limitReached,AppString().youCanOnlyPickUpTo20MediaFiles);
+        Get.snackbar(AppString().limitReached,
+            AppString().youCanOnlyPickUpTo20MediaFiles);
         return;
       }
 
@@ -1196,7 +1195,8 @@ class HomeController extends GetxController {
 
       update(); // Update UI
     } catch (e) {
-      Get.snackbar(AppString().errorWord, AppString().failedToPickMediaPleaseTryAgain);
+      Get.snackbar(
+          AppString().errorWord, AppString().failedToPickMediaPleaseTryAgain);
     }
   }
 
@@ -1231,7 +1231,8 @@ class HomeController extends GetxController {
         pickedFile.path.endsWith('.webm')) {
       // Validate file size
       if (fileSize > 20 * 1024 * 1024) {
-        Get.snackbar(AppString().fileTooLarge, AppString().videosMustBeLessThan20MB);
+        Get.snackbar(
+            AppString().fileTooLarge, AppString().videosMustBeLessThan20MB);
         return false;
       }
 
@@ -1301,7 +1302,7 @@ class HomeController extends GetxController {
 
         AppSnackBar.showSnackBar(
           title: AppString().offlineMode,
-          message:  AppString().postSavedLocallyAndWillBeUploadedWhenOnline,
+          message: AppString().postSavedLocallyAndWillBeUploadedWhenOnline,
           backgroundColor: AppColors.primaryColor1,
         );
 
@@ -1360,6 +1361,88 @@ class HomeController extends GetxController {
     }
   }
 
+  Future<void> postEditContentController(int postId) async {
+    if (caption.text.isEmpty && mediaFiles.isEmpty) {
+      AppSnackBar.showSnackBar(
+        title: AppString().errorWord,
+        message: AppString().pleaseAddACaptionOrMediaToPost,
+      );
+      return;
+    }
+
+    try {
+      isLoadingPost.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        await _databaseHelper.saveEditPendingPost({
+          'post_id': postId,
+          'caption': caption.text,
+          'mediaFiles': mediaFiles.map((file) => file.path).toList(),
+        });
+        Get.toNamed(Routes.bottomNavigationScreen);
+
+        AppSnackBar.showSnackBar(
+          title: AppString().offlineMode,
+          message: AppString().postSavedLocallyAndWillBeUploadedWhenOnline,
+          backgroundColor: AppColors.primaryColor1,
+        );
+
+        isLoadingPost.value = false;
+        return;
+      }
+
+      final response = await HomeService.editPost(
+        postId: postId,
+        caption: caption.text,
+        mediaFiles: mediaFiles,
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        log("postEditContentController json:--> $json");
+
+        if (json['status'] == 'success') {
+          AppSnackBar.showSnackBar(
+            title: AppString().success,
+            message: json["message"],
+            backgroundColor: AppColors.green,
+          );
+          clearFields();
+          selectedTab.value = 0;
+          Get.offAllNamed(Routes.bottomNavigationScreen);
+        } else {
+          AppSnackBar.showSnackBar(
+            title: AppString().errorWord,
+            message: json["message"],
+          );
+        }
+      } else if (response.statusCode == 500) {
+        AppSnackBar.serverErrorSnackBar();
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: json["message"],
+        );
+      } else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      } else {
+        AppSnackBar.showSnackBar(
+          title: '${AppString().errorStatusCode} ${response.statusCode}',
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: AppString().errorWord,
+        message: 'Something went wrong. Please try again.',
+      );
+      log("postEditContentController error: $e $st");
+    } finally {
+      isLoadingPost.value = false;
+    }
+  }
+
   Future<void> syncOfflinePosts() async {
     if (!await CheckInternetConnection().internetAvailable()) return;
 
@@ -1378,6 +1461,35 @@ class HomeController extends GetxController {
         final json = jsonDecode(response.body);
         if (json['status'] == 'success') {
           await _databaseHelper.removePendingPost(post['caption']);
+          AppSnackBar.showSnackBar(
+            title: AppString().success,
+            message: AppString().offlinePostUploadedSuccessfully,
+            backgroundColor: AppColors.green,
+          );
+        }
+      }
+    }
+  }
+
+  Future<void> syncOfflineEditPosts() async {
+    if (!await CheckInternetConnection().internetAvailable()) return;
+
+    List<Map<String, dynamic>> pendingEditPosts =
+        await _databaseHelper.getEditPendingPosts();
+
+    for (var post in pendingEditPosts) {
+      final response = await HomeService.editPost(
+        postId: post['post_id'],
+        caption: post['caption'],
+        mediaFiles: (post['mediaFiles'] as List<dynamic>)
+            .map((path) => XFile(path))
+            .toList(),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        if (json['status'] == 'success') {
+          await _databaseHelper.removeEditPendingPost(post['caption']);
           AppSnackBar.showSnackBar(
             title: AppString().success,
             message: AppString().offlinePostUploadedSuccessfully,
@@ -1589,7 +1701,6 @@ class HomeController extends GetxController {
                       const FaceDetectCameraScreen(checkRoutes: 2)));
           // Get.to(() => const FaceDetectCameraScreen(checkRoutes: 2));
         } catch (e) {
-
           log('$e');
         }
         // pickImageFromCamera();
@@ -1649,7 +1760,7 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> compressAndProceed() async {
+  Future<void> compressAndProceed(bool edit, int? postId) async {
     isCompressing.value = true;
     compressionProgress.value = 0.0; // Reset progress
 
@@ -1678,7 +1789,11 @@ class HomeController extends GetxController {
       }
 
       log("Compression completed. Total compressed files: ${compressedFiles.length}");
-      postContentController();
+      if (edit) {
+        postEditContentController(postId ?? 0);
+      } else {
+        postContentController();
+      }
       // Get.toNamed(Routes.createPostBottomSheet, arguments: compressedFiles);
     } catch (e) {
       log("Compression error: $e");
@@ -1744,20 +1859,23 @@ class HomeController extends GetxController {
           log("getOuApi json:--> $json");
           if (json['status'] == 'success') {
             ouModel.value = OuModel.fromJson(json);
-            if (AppSharedPreference.getOuShortName != null &&
-                ouModel.value.data != null) {
-              final matchingOu = ouModel.value.data!.firstWhere(
-                (ou) => ou.acronyms == AppSharedPreference.getOuShortName,
-                orElse: () => OuList(),
+            if (ouModel.value.data != null && ouModel.value.data!.isNotEmpty) {
+              final String? savedOu = AppSharedPreference.getOuShortName;
+
+              OuList matchingOu = ouModel.value.data!.firstWhere(
+                (ou) => ou.acronyms == savedOu,
+                orElse: () => ouModel.value.data!.first,
               );
 
-              if (matchingOu.acronyms != null) {
-                selectedOu.value = matchingOu.acronyms!;
-                ouId.value=matchingOu.id!;
-              } else {
-                selectedOu.value = "";
-                ouId.value=0;
-              }
+              AppSharedPreference.setOuShortName(matchingOu.acronyms ?? '');
+
+              AppSharedPreference.setOnlineOuImage(matchingOu.image ?? '');
+
+              selectedOu.value = matchingOu.acronyms ?? '';
+              ouId.value = matchingOu.id ?? 0;
+            } else {
+              selectedOu.value = "";
+              ouId.value = 0;
             }
           } else {
             AppSnackBar.showSnackBar(

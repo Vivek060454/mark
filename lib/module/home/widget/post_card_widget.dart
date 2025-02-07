@@ -327,6 +327,7 @@ class PostCard extends StatelessWidget {
   }
 
   Widget _buildActions(BuildContext context) {
+    likesCount.value = isLiked.value ? likesCount.value + 1 : likesCount.value - 1;
     return Row(
       children: [
         Obx(
@@ -347,12 +348,12 @@ class PostCard extends StatelessWidget {
                   }
                   if (isLiked.value) {
                     isLiked.value = false;
-                    likesCount.value--;
+                    // likesCount.value--;
                     post.isLikesByAuthUser = 0;
                     onDislike(post.id ?? 0);
                   } else {
                     isLiked.value = true;
-                    likesCount.value++;
+                    // likesCount.value++;
                     post.isLikesByAuthUser = 1;
                     onLike(post.id ?? 0);
                   }
@@ -450,7 +451,7 @@ class CommentAnimation extends StatefulWidget {
 
 class _CommentAnimationState extends State<CommentAnimation> {
   final ScrollController _scrollController = ScrollController();
-  late Timer _timer;
+  Timer? _timer;
   int _currentIndex = 0;
 
   @override
@@ -482,34 +483,39 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return widget.comments.isEmpty ? Container() : Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppText(text: 'Top comments',
-          fontSize: 11.dp,
-          fontWeight: FontWeight.w400,
-          color: AppColors.black1TextColor,),
-        SizedBox(height: 8.dp),
-        SizedBox(
-          height: 45, // Single comment height
-          child: ListView.builder(
-            controller: _scrollController,
-            itemCount: widget.comments.length,
-            scrollDirection: Axis.vertical,
-            itemBuilder: (context, index) {
-              return _buildCommentItem(widget.comments[index]);
-            },
-          ),
-        ),
-      ],
-    );
+
+    return widget.comments.isEmpty
+        ? Container()
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(
+                text: 'Top comments',
+                fontSize: 11.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.black1TextColor,
+              ),
+              SizedBox(height: 8.dp),
+              SizedBox(
+                height: 45, // Single comment height
+                child: ListView.builder(
+                  controller: _scrollController,
+                  itemCount: widget.comments.length,
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (context, index) {
+                    return _buildCommentItem(widget.comments[index]);
+                  },
+                ),
+              ),
+            ],
+          );
   }
 
   Widget _buildCommentItem(PostComment comment) {
@@ -537,7 +543,8 @@ class _CommentAnimationState extends State<CommentAnimation> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppText(text: comment.text ?? '',
+              AppText(
+                text: comment.name ?? '',
                 fontWeight: FontWeight.w400,
                 fontSize: 11.dp,
                 color: AppColors.blackTextColor,),
