@@ -250,8 +250,8 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
                     ),
                     Image.asset(
                       IconsAsset.activation1,
-                      height: 30.dp,
-                      width: 30.dp,
+                      height: 45.dp,
+                      width: 45.dp,
                     )
                     // IconWidget(image: IconsAsset.activation),
                   ],
