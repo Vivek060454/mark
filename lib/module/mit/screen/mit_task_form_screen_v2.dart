@@ -443,7 +443,7 @@ viewportFraction: 0.6,
                                           ),
                                           foregroundDecoration: BoxDecoration(
                                             image: DecorationImage(
-                                              image: NetworkImage(data?.image),
+                                              image: NetworkImage(data?.image??''),
                                               fit: BoxFit.fill,
                                             ),
                                           ),
