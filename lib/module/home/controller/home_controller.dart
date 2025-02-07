@@ -1360,6 +1360,89 @@ class HomeController extends GetxController {
     }
   }
 
+
+  Future<void> postEditContentController(int postId) async {
+    if (caption.text.isEmpty && mediaFiles.isEmpty) {
+      AppSnackBar.showSnackBar(
+        title: AppString().errorWord,
+        message: AppString().pleaseAddACaptionOrMediaToPost,
+      );
+      return;
+    }
+
+    try {
+      isLoadingPost.value = true;
+
+      if (!await CheckInternetConnection().internetAvailable()) {
+        await _databaseHelper.saveEditPendingPost({
+          'post_id': postId,
+          'caption': caption.text,
+          'mediaFiles': mediaFiles.map((file) => file.path).toList(),
+        });
+        Get.toNamed(Routes.bottomNavigationScreen);
+
+        AppSnackBar.showSnackBar(
+          title: AppString().offlineMode,
+          message:  AppString().postSavedLocallyAndWillBeUploadedWhenOnline,
+          backgroundColor: AppColors.primaryColor1,
+        );
+
+        isLoadingPost.value = false;
+        return;
+      }
+
+      final response = await HomeService.editPost(
+        postId: postId,
+        caption: caption.text,
+        mediaFiles: mediaFiles,
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        log("postEditContentController json:--> $json");
+
+        if (json['status'] == 'success') {
+          AppSnackBar.showSnackBar(
+            title: AppString().success,
+            message: json["message"],
+            backgroundColor: AppColors.green,
+          );
+          clearFields();
+          selectedTab.value = 0;
+          Get.offAllNamed(Routes.bottomNavigationScreen);
+        } else {
+          AppSnackBar.showSnackBar(
+            title: AppString().errorWord,
+            message: json["message"],
+          );
+        }
+      } else if (response.statusCode == 500) {
+        AppSnackBar.serverErrorSnackBar();
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: json["message"],
+        );
+      } else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      } else {
+        AppSnackBar.showSnackBar(
+          title: '${AppString().errorStatusCode} ${response.statusCode}',
+          message: response.body,
+        );
+      }
+    } catch (e, st) {
+      AppSnackBar.showSnackBar(
+        title: AppString().errorWord,
+        message: 'Something went wrong. Please try again.',
+      );
+      log("postEditContentController error: $e $st");
+    } finally {
+      isLoadingPost.value = false;
+    }
+  }
+
   Future<void> syncOfflinePosts() async {
     if (!await CheckInternetConnection().internetAvailable()) return;
 
@@ -1387,6 +1470,35 @@ class HomeController extends GetxController {
       }
     }
   }
+  Future<void> syncOfflineEditPosts() async {
+    if (!await CheckInternetConnection().internetAvailable()) return;
+
+    List<Map<String, dynamic>> pendingEditPosts =
+    await _databaseHelper.getEditPendingPosts();
+
+    for (var post in pendingEditPosts) {
+      final response = await HomeService.editPost(
+        postId: post['post_id'],
+        caption: post['caption'],
+        mediaFiles: (post['mediaFiles'] as List<dynamic>)
+            .map((path) => XFile(path))
+            .toList(),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        if (json['status'] == 'success') {
+          await _databaseHelper.removeEditPendingPost(post['caption']);
+          AppSnackBar.showSnackBar(
+            title: AppString().success,
+            message: AppString().offlinePostUploadedSuccessfully,
+            backgroundColor: AppColors.green,
+          );
+        }
+      }
+    }
+  }
+
 
   Future<void> translateComment(int index) async {
     try {
@@ -1649,7 +1761,7 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> compressAndProceed() async {
+  Future<void> compressAndProceed(bool edit,int? postId) async {
     isCompressing.value = true;
     compressionProgress.value = 0.0; // Reset progress
 
@@ -1678,7 +1790,14 @@ class HomeController extends GetxController {
       }
 
       log("Compression completed. Total compressed files: ${compressedFiles.length}");
-      postContentController();
+      if(edit){
+        postEditContentController(postId??0);
+
+      }
+      else{
+        postContentController();
+
+      }
       // Get.toNamed(Routes.createPostBottomSheet, arguments: compressedFiles);
     } catch (e) {
       log("Compression error: $e");

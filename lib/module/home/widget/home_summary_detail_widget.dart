@@ -97,15 +97,19 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
   void initState() {
 
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
-    cardExpansionController.currentIndex.value=-1;
-    cardExpansionController.isExpanded.value=false;
-    cardExpansionController.shouldHideOthers.value=false;
-    cardExpansionController.expandAndCollapseContainers();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      cardExpansionController.currentIndex.value = -1;
+      cardExpansionController.isExpanded.value = false;
+      cardExpansionController.shouldHideOthers.value = false;
+      cardExpansionController.expandAndCollapseContainers();
+      apiCall();
+    });
+
+
     super.initState();
   }
 
-  apiCall() async {
+  Future<void>  apiCall() async {
     await homeController.getScoreCardController(0, '');
   }
 
@@ -147,7 +151,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                 // ),
                 homeController.isScoreCardLoading.value
                     ? const WaveDots() // Show loading indicator when loading
-                    : const NumberAnimation(),
+                    :
+                const NumberAnimation(),
               ],
             )
           :
@@ -192,8 +197,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
     bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
 
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 2000), // Slower animation
-      curve: Curves.easeInOut,
+      duration: const Duration(milliseconds: 100), // Slower animation
+        curve: Curves.easeInOutCubic,
       decoration: BoxDecoration(
         borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
       ),
@@ -258,8 +263,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
      bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
 
      return AnimatedContainer(
-       duration: const Duration(milliseconds: 2000), // Slower animation
-       curve: Curves.easeInOut, // Slower animation
+       duration: const Duration(milliseconds: 10), // Slower animation
+       curve: Curves.easeInOutCubic, // Slower animation
        decoration: BoxDecoration(
          borderRadius: BorderRadius.circular(20),
        ),
@@ -339,13 +344,16 @@ class _NumberAnimationState extends State<NumberAnimation> {
   final HomeController homeController = Get.find();
 
   late Timer _timer;
-  int _displayedNumber = 0; // The random number to display
-  int _finalNumber = 0; // The actual number to show at the end
+  RxInt _displayedNumber = 0.obs; // The random number to display
+  RxInt _finalNumber = 0.obs; // The actual number to show at the end
 
   @override
   void initState() {
     super.initState();
-    _finalNumber = homeController.scoreCardModel.value.noOfExecutions ?? 0;
+    _displayedNumber.value=0;
+    _finalNumber.value=0;
+    _finalNumber.value = homeController.scoreCardModel.value.noOfExecutions ?? 0;
+    _finalNumber.value = homeController.scoreCardModel.value.noOfExecutions ?? 0;
     _showRandomNumbers();
   }
 
@@ -354,14 +362,14 @@ class _NumberAnimationState extends State<NumberAnimation> {
     _timer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
       if (timer.tick < duration.inMilliseconds / 100) {
         // Generate and show a random number
-        setState(() {
-          _displayedNumber = Random().nextInt(99999);
-        });
+        // setState(() {
+          _displayedNumber.value = Random().nextInt(99999);
+        // });
       } else {
         // After the duration, stop showing random numbers and display the final number
-        setState(() {
-          _displayedNumber = _finalNumber;
-        });
+        // setState(() {
+          _displayedNumber.value = _finalNumber.value;
+        // });
         _timer.cancel();
       }
     });
@@ -387,13 +395,13 @@ class _NumberAnimationState extends State<NumberAnimation> {
         // ),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 100),
-          child: AppText(
-            key: ValueKey<int>(_displayedNumber),
+          child:Obx(()=> AppText(
+            key: ValueKey<int>(_displayedNumber.value),
             text: '$_displayedNumber',
             fontSize: 14.dp,
             fontWeight: FontWeight.w600,
             color: AppColors.primaryColor1,
-          ),
+          ),)
         ),
       ],
     );

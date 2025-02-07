@@ -46,7 +46,7 @@ class DatabaseHelperV2 {
           )
         ''');
 
-        await db.execute(''' 
+        await db.execute('''
           CREATE TABLE privacy_policy (
             id INTEGER PRIMARY KEY,
             json TEXT
@@ -59,6 +59,14 @@ class DatabaseHelperV2 {
             mediaFiles TEXT NOT NULL
           )
         ''');
+        await db.execute('''
+  CREATE TABLE pending_edit_posts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    post_id INT NOT NULL,
+    caption TEXT NOT NULL,
+    mediaFiles TEXT NOT NULL
+  )
+''');
       },
       version: 1,
     );
@@ -179,23 +187,70 @@ class DatabaseHelperV2 {
     final db = await database;
     final result = await db.query('pending_posts');
 
-    return result.map((post) => {
-      'caption': post['caption'] as String? ?? '',
-      'mediaFiles': post['mediaFiles'] != null
-          ? jsonDecode(post['mediaFiles'] as String)
-          : [],
-    }).toList();
+    return result
+        .map((post) => {
+              'caption': post['caption'] as String? ?? '',
+              'mediaFiles': post['mediaFiles'] != null
+                  ? jsonDecode(post['mediaFiles'] as String)
+                  : [],
+            })
+        .toList();
   }
 
   // Remove pending post by caption
   Future<void> removePendingPost(String caption) async {
     final db = await database;
-    await db.delete('pending_posts', where: 'caption = ?', whereArgs: [caption]);
+    await db
+        .delete('pending_posts', where: 'caption = ?', whereArgs: [caption]);
   }
 
   // Clear all pending posts
   Future<void> clearPendingPosts() async {
     final db = await database;
-    await db.delete('pending_posts');
+    await db.delete('pending_edit_posts');
+  }
+
+  Future<void> saveEditPendingPost(Map<String, dynamic> post) async {
+    final db = await database;
+    await db.insert('pending_edit_posts', {
+      'post_id': post['post_id'],
+      'caption': post['caption'],
+      'mediaFiles': post['mediaFiles'] != null
+          ? jsonEncode(post['mediaFiles'])
+          : jsonEncode([]), // Ensure valid JSON
+    });
+  }
+
+
+  Future<List<Map<String, dynamic>>> getEditPendingPosts() async {
+    final db = await database;
+    final result = await db.query('pending_edit_posts');
+
+    return result.map((post) {
+      List<dynamic> mediaList = [];
+      try {
+        mediaList = jsonDecode(post['mediaFiles'] as String? ?? '[]');
+      } catch (e) {
+        mediaList = [];
+      }
+      return {
+        'post_id': post['post_id'] as int? ?? 0,
+        'caption': post['caption'] as String? ?? '',
+        'mediaFiles': mediaList,
+      };
+    }).toList();
+  }
+
+  // Remove pending post by caption
+  Future<void> removeEditPendingPost(String caption) async {
+    final db = await database;
+    await db.delete('pending_edit_posts',
+        where: 'caption = ?', whereArgs: [caption]);
+  }
+
+  // Clear all pending posts
+  Future<void> clearEditPendingPosts() async {
+    final db = await database;
+    await db.delete('pending_edit_posts');
   }
 }

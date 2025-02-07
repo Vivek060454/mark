@@ -449,7 +449,7 @@ class CommentAnimation extends StatefulWidget {
 
 class _CommentAnimationState extends State<CommentAnimation> {
   final ScrollController _scrollController = ScrollController();
-  late Timer _timer;
+  Timer? _timer;
   int _currentIndex = 0;
 
   @override
@@ -481,7 +481,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
