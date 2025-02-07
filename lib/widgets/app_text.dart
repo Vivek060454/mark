@@ -18,24 +18,25 @@ class AppText extends StatelessWidget {
   final bool? softWrap;
   final TextDecoration? decoration;
   final List<Shadow>? shadow;
+  final FontStyle? fontStyle;
 
-  const AppText({
-    super.key,
-    required this.text,
-    this.color,
-    this.fontWeight,
-    this.fontSize,
-    this.textAlign,
-    this.softWrap,
-    this.height,
-    this.maxLines,
-    this.overflow,
-    this.letterSpacing,
-    this.wordSpacing,
-    this.fontFamily,
-    this.decoration,
-    this.shadow
-  });
+  const AppText(
+      {super.key,
+      required this.text,
+      this.color,
+      this.fontWeight,
+      this.fontSize,
+      this.textAlign,
+      this.softWrap,
+      this.height,
+      this.maxLines,
+      this.overflow,
+      this.letterSpacing,
+      this.wordSpacing,
+      this.fontFamily,
+      this.decoration,
+      this.shadow,
+      this.fontStyle});
 
   @override
   Widget build(BuildContext context) {
@@ -46,16 +47,16 @@ class AppText extends StatelessWidget {
       maxLines: maxLines,
       overflow: overflow,
       style: TextStyle(
-        shadows: shadow,
-        fontFamily: fontFamily ?? AppString.fontFamilyName,
-        color: color ?? AppColors.black,
-        fontWeight: fontWeight ?? FontWeight.w400,
-        fontSize: fontSize ?? 14.dp,
-        height: height,
-        letterSpacing: letterSpacing,
-        wordSpacing: wordSpacing,
-        decoration: decoration,
-      ),
+          shadows: shadow,
+          fontFamily: fontFamily ?? AppString.fontFamilyName,
+          color: color ?? AppColors.black,
+          fontWeight: fontWeight ?? FontWeight.w400,
+          fontSize: fontSize ?? 14.dp,
+          height: height,
+          letterSpacing: letterSpacing,
+          wordSpacing: wordSpacing,
+          decoration: decoration,
+          fontStyle: fontStyle),
     );
   }
 }

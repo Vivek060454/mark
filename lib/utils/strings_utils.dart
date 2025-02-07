@@ -38,7 +38,7 @@ class AppString {
   var loading = 'Loading';
   var pleaseWait = 'Please wait';
   var uploadingYouPost = 'Uploading your post...';
-  var verifyingYou = 'we are verifying you....';
+  var verifyingYou = 'we are verifying your details...';
   var continueText = 'Continue';
   var saveChanges = 'Save changes';
 
@@ -50,10 +50,10 @@ class AppString {
   var mobileNumberAllCaps = 'Mobile Number';
   var email = 'Email';
   var enterYourEmail = 'Enter your email';
-  var wrongEmail = 'Wrong email address';
+  var wrongEmail = 'Email ID not registered with us';
   var validEmail = 'Email address verified ';
   var enterYourMobileNumber = 'Enter your mobile number';
-  var wrongMobileNumber = 'Wrong mobile number';
+  var wrongMobileNumber = 'Phone number not registered with us';
   var validMobileNumber = 'Mobile number verified';
   var iAgreeToThe = 'I agree to the ';
   var termsAndConditions = 'Terms and Conditions';
@@ -64,6 +64,7 @@ class AppString {
   var pleaseAcceptPrivacyPolicy = 'Please accept Privacy Policy';
   var signIn = 'Sign In';
   var emailAddress = 'email address';
+  var resendOtp = 'Resend OTP';
   var mobileNumber = 'mobile number';
   var enterVerificationCode = 'Enter verification code';
   var codeSentTO = 'The 6-digit code is send to your registered';
@@ -90,7 +91,7 @@ class AppString {
   var search = 'Search';
   var pleaseSelectLanguage = 'Please select Language';
   var selectYourFavoriteAvatar = 'Select your favorite profile icons';
-  var chooseFromLibrary = 'Choose from library';
+  var chooseFromLibrary = 'Upload from Library';
   var saveAndContinue = 'Save and continue';
   var pleaseSelectAvatar = 'Please select Avatar';
   var gallery = 'Gallery';
@@ -125,7 +126,7 @@ class AppString {
   var comments = 'Comments';
   var newPost = 'New post';
   var editPost = 'Edit post';
-  var writeWhatOnYourMind = 'Write what’s on your mind';
+  var writeWhatOnYourMind = 'Start typing here....';
   var connectNow = 'Connect Now';
   var marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
   var showMore = 'Show more';

@@ -46,7 +46,7 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
     )..repeat(reverse: true);
 
     _colorAnimation1 = ColorTween(
-      begin: AppColors.redGradient1.withOpacity(0.7),
+      begin: AppColors.redGradient1,
       end: AppColors.lightOrangeGradient3,
     ).animate(_controller);
 
