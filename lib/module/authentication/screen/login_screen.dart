@@ -63,8 +63,8 @@ class _LoginScreenState extends State<LoginScreen>
     authController.tabIndex.value = 0;
     authController.isEmailValid.value = 0;
     authController.isPhoneValid.value = 0;
-    authController.privacyAgree.value = true;
-    authController.termsAgree.value = true;
+    authController.privacyAgree.value = false;
+    authController.termsAgree.value = false;
     authController.ISOCode.value = 'IN';
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     if (kDebugMode) {
@@ -430,15 +430,63 @@ class _LoginScreenState extends State<LoginScreen>
                         SizedBox(height: 4.h),
                         Padding(
                           padding: const EdgeInsets.only(left: 12.0),
-                          child: Row(
-                            children: [
-                              MyRippleEffectWidget(
-                                onTap: () {
-                                  authController.termsAgree.value =
-                                      !authController.termsAgree.value;
-                                },
-                                splashColor: AppColors.grey.withOpacity(0.2),
-                                child: Padding(
+                          child: MyRippleEffectWidget(
+                            onTap: authController.termsAgree.value
+                                ? () {
+                                    authController.termsAgree.value = false;
+                                  }
+                                : () {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      isScrollControlled: true,
+                                      backgroundColor: AppColors.transparent,
+                                      builder: (context) => ClipRRect(
+                                        borderRadius: const BorderRadius.only(
+                                          topLeft: Radius.circular(30),
+                                          topRight: Radius.circular(30),
+                                        ),
+                                        child: Container(
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.7,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                AppColors.lightShadeGreyColor,
+                                            borderRadius:
+                                                const BorderRadius.only(
+                                              topLeft: Radius.circular(15),
+                                              topRight: Radius.circular(15),
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: AppColors.black
+                                                    .withOpacity(0.2),
+                                                spreadRadius: 1,
+                                                blurRadius: 8,
+                                                offset: const Offset(0, -1),
+                                              ),
+                                            ],
+                                          ),
+                                          child: const TermsScreen(
+                                            data: 'terms',
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                            splashColor: AppColors.grey.withOpacity(0.2),
+                            child: Row(
+                              children: [
+                                // MyRippleEffectWidget(
+                                // onTap: () {
+                                //   authController.termsAgree.value =
+                                //       !authController.termsAgree.value;
+                                // },
+
+                                // splashColor: AppColors.grey.withOpacity(0.2),
+                                // child:
+                                Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Container(
                                     height: 18,
@@ -464,73 +512,121 @@ class _LoginScreenState extends State<LoginScreen>
                                     ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 2),
-                              AppText(
-                                text: AppString().iAgreeToThe,
-                                fontSize: 13.dp,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.grey,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    backgroundColor: AppColors.transparent,
-                                    builder: (context) => ClipRRect(
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(30),
-                                        topRight: Radius.circular(30),
-                                      ),
-                                      child: Container(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.7,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.lightShadeGreyColor,
-                                          borderRadius: const BorderRadius.only(
-                                            topLeft: Radius.circular(15),
-                                            topRight: Radius.circular(15),
-                                          ),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: AppColors.black
-                                                  .withOpacity(0.2),
-                                              spreadRadius: 1,
-                                              blurRadius: 8,
-                                              offset: const Offset(0, -1),
-                                            ),
-                                          ],
-                                        ),
-                                        child: const TermsScreen(
-                                          data: 'terms',
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: AppText(
+                                // ),
+                                const SizedBox(width: 2),
+                                AppText(
+                                  text: AppString().iAgreeToThe,
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.grey,
+                                ),
+                                // InkWell(
+                                // onTap: () {
+                                //   showModalBottomSheet(
+                                //     context: context,
+                                //     isScrollControlled: true,
+                                //     backgroundColor: AppColors.transparent,
+                                //     builder: (context) => ClipRRect(
+                                //       borderRadius: const BorderRadius.only(
+                                //         topLeft: Radius.circular(30),
+                                //         topRight: Radius.circular(30),
+                                //       ),
+                                //       child: Container(
+                                //         height:
+                                //             MediaQuery.of(context).size.height *
+                                //                 0.7,
+                                //         decoration: BoxDecoration(
+                                //           color: AppColors.lightShadeGreyColor,
+                                //           borderRadius: const BorderRadius.only(
+                                //             topLeft: Radius.circular(15),
+                                //             topRight: Radius.circular(15),
+                                //           ),
+                                //           boxShadow: [
+                                //             BoxShadow(
+                                //               color: AppColors.black
+                                //                   .withOpacity(0.2),
+                                //               spreadRadius: 1,
+                                //               blurRadius: 8,
+                                //               offset: const Offset(0, -1),
+                                //             ),
+                                //           ],
+                                //         ),
+                                //         child: const TermsScreen(
+                                //           data: 'terms',
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   );
+                                // },
+                                // child:
+                                AppText(
                                   text: AppString().endUserLicenseAgreement,
                                   fontSize: 13.dp,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.blackTF,
+                                  // ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(left: 12.0),
-                          child: Row(
-                            children: [
-                              MyRippleEffectWidget(
-                                onTap: () {
-                                  authController.privacyAgree.value =
-                                      !authController.privacyAgree.value;
-                                },
-                                splashColor: AppColors.grey.withOpacity(0.2),
-                                child: Padding(
+                          child: MyRippleEffectWidget(
+                            onTap: authController.privacyAgree.value
+                                ? () {
+                                    authController.privacyAgree.value = false;
+                                  }
+                                : () {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      isScrollControlled: true,
+                                      backgroundColor: AppColors.transparent,
+                                      builder: (context) => ClipRRect(
+                                        borderRadius: const BorderRadius.only(
+                                          topLeft: Radius.circular(30),
+                                          topRight: Radius.circular(30),
+                                        ),
+                                        child: Container(
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.7,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                AppColors.lightShadeGreyColor,
+                                            borderRadius:
+                                                const BorderRadius.only(
+                                              topLeft: Radius.circular(15),
+                                              topRight: Radius.circular(15),
+                                            ),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: AppColors.black
+                                                    .withOpacity(0.2),
+                                                spreadRadius: 1,
+                                                blurRadius: 8,
+                                                offset: const Offset(0, -1),
+                                              ),
+                                            ],
+                                          ),
+                                          child: const TermsScreen(
+                                            data: 'privacy',
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                            child: Row(
+                              children: [
+                                // MyRippleEffectWidget(
+                                // onTap: () {
+                                //   authController.privacyAgree.value =
+                                //       !authController.privacyAgree.value;
+                                // },
+                                // splashColor: AppColors.grey.withOpacity(0.2),
+                                // child:
+                                Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Container(
                                     height: 18,
@@ -556,61 +652,63 @@ class _LoginScreenState extends State<LoginScreen>
                                       ),
                                     ),
                                   ),
+                                  // ),
                                 ),
-                              ),
-                              const SizedBox(width: 2),
-                              AppText(
-                                text: AppString().iHaveReadAndUnderstoodThe,
-                                fontSize: 13.dp,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.grey,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    backgroundColor: AppColors.transparent,
-                                    builder: (context) => ClipRRect(
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(30),
-                                        topRight: Radius.circular(30),
-                                      ),
-                                      child: Container(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.7,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.lightShadeGreyColor,
-                                          borderRadius: const BorderRadius.only(
-                                            topLeft: Radius.circular(15),
-                                            topRight: Radius.circular(15),
-                                          ),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: AppColors.black
-                                                  .withOpacity(0.2),
-                                              spreadRadius: 1,
-                                              blurRadius: 8,
-                                              offset: const Offset(0, -1),
-                                            ),
-                                          ],
-                                        ),
-                                        child: const TermsScreen(
-                                          data: 'privacy',
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: AppText(
+                                const SizedBox(width: 2),
+                                AppText(
+                                  text: AppString().iHaveReadAndUnderstoodThe,
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.grey,
+                                ),
+                                // InkWell(
+                                // onTap: () {
+                                //   showModalBottomSheet(
+                                //     context: context,
+                                //     isScrollControlled: true,
+                                //     backgroundColor: AppColors.transparent,
+                                //     builder: (context) => ClipRRect(
+                                //       borderRadius: const BorderRadius.only(
+                                //         topLeft: Radius.circular(30),
+                                //         topRight: Radius.circular(30),
+                                //       ),
+                                //       child: Container(
+                                //         height:
+                                //             MediaQuery.of(context).size.height *
+                                //                 0.7,
+                                //         decoration: BoxDecoration(
+                                //           color: AppColors.lightShadeGreyColor,
+                                //           borderRadius: const BorderRadius.only(
+                                //             topLeft: Radius.circular(15),
+                                //             topRight: Radius.circular(15),
+                                //           ),
+                                //           boxShadow: [
+                                //             BoxShadow(
+                                //               color: AppColors.black
+                                //                   .withOpacity(0.2),
+                                //               spreadRadius: 1,
+                                //               blurRadius: 8,
+                                //               offset: const Offset(0, -1),
+                                //             ),
+                                //           ],
+                                //         ),
+                                //         child: const TermsScreen(
+                                //           data: 'privacy',
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   );
+                                // },
+                                // child:
+                                AppText(
                                   text: AppString().privacyPolicy,
                                   fontSize: 13.dp,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.blackTF,
+                                  // ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         SizedBox(height: 4.h),
