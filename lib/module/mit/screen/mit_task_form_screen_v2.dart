@@ -392,8 +392,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         ),
                       ),*/
                       Container(
-                        height: 450,
-                        width: 500,
+                        height: 400,
+                        width: 400,
                         child: Swiper(
                           controller: _swiperController,
                           itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??0,
@@ -414,16 +414,16 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 child: Stack(
                                   children: [
                                     Container(
-                                      height: 450,
+                                      height: 410,
                                       width: 400,
                                       decoration: BoxDecoration(
-                                        border: Border.all(color: AppColors.black),
+                                        // border: Border.all(color: AppColors.black),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: Colors.black.withOpacity(0.1),
-                                            offset: Offset(1, 4),
-                                            blurRadius: 1,
-                                            spreadRadius: 1,
+                                            color: Colors.black.withOpacity(0.3),
+                                            offset: Offset(0, 0),
+                                            blurRadius: 10,
+                                            spreadRadius: 5,
                                           )
                                         ],
                                       ),
@@ -491,18 +491,19 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 ),
                               ),
                               backWidget: Container(
-                                height: 440,
-                                width: 500,
+                                height: 400,
+                                width: 400,
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: AppColors.black),
+                                  // border: Border.all(color: AppColors.black),
                                   boxShadow: [
+
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.1),
-                                      offset: Offset(1, 4),
-                                      blurRadius: 1,
-                                      spreadRadius: 1,
+                                      color: Colors.black.withOpacity(0.3),
+                                      offset: Offset(0, 0),
+                                      blurRadius: 10,
+                                      spreadRadius: 5,
                                     )
                                   ],
                                 ),

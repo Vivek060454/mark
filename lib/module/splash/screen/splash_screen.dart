@@ -37,8 +37,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     );
     // _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
     _controller.addListener(() {
-      print("Posotion. ${AnimationStatus.completed.isCompleted}");
-      if (AnimationStatus.completed.isCompleted) {
+      print("Posotion. ${_controller.isCompleted}");
+      if (_controller.isCompleted) {
         splashController.openScreen();
       }
     });
@@ -109,16 +109,16 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     child: Lottie.asset(
                       // frameRate: FrameRate(25),
                       'assets/lottie/welcome_lottie_v2.json',
-                      animate: true,
-                      repeat: true,
+                      animate: false,
+                      repeat: false,
                       controller: _controller,
 
                       onLoaded: (composition) {
                         // Play Lottie animation 2x faster
-                        //  composition.duration * 2;
+                        //  composition.duration * 0.3;
                         _controller
-                          ..duration = composition.duration * 0.3
-                          ..repeat();
+                          ..duration = composition.duration*0.8
+                          ..forward();
                         print("Posotion ${composition.duration}. and ${_controller.isCompleted}");
                       },
                     ),
