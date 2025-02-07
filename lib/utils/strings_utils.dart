@@ -38,7 +38,7 @@ class AppString {
   var loading = 'Loading';
   var pleaseWait = 'Please wait';
   var uploadingYouPost = 'Uploading your post...';
-  var verifyingYou = 'we are verifying you....';
+  var verifyingYou = 'we are verifying your details...';
   var continueText = 'Continue';
   var saveChanges = 'Save changes';
 
