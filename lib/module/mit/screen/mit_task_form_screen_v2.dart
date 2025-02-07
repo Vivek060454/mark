@@ -434,6 +434,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         ),
                                       ),
                                     ),
+                                    Positioned(
+                                        bottom: 1,
+                                        child: SvgPicture.asset(IconsAsset.taskBackground)),
                                     Padding(
                                       padding: const EdgeInsets.all(16.0),
                                       child: Row(
@@ -487,6 +490,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         ],
                                       ),
                                     ),
+
                                   ],
                                 ),
                               ),

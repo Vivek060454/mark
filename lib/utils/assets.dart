@@ -104,6 +104,8 @@ class IconsAsset {
   static const String image = '$icons/image.svg';
   static const String video = '$icons/video.svg';
   static const String rightArrow = '$icons/right_arrow.svg';
+  static const String taskBackground = '$icons/task_background.svg';
+
 
 }
 
