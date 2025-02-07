@@ -91,7 +91,7 @@ class AppString {
   var search = 'Search';
   var pleaseSelectLanguage = 'Please select Language';
   var selectYourFavoriteAvatar = 'Select your favorite profile icons';
-  var chooseFromLibrary = 'Choose from library';
+  var chooseFromLibrary = 'Upload from Library';
   var saveAndContinue = 'Save and continue';
   var pleaseSelectAvatar = 'Please select Avatar';
   var gallery = 'Gallery';
