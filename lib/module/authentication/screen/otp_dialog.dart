@@ -62,100 +62,118 @@ Future<void> enterOTP() async {
                         ],
                       )
                     : Column(
-                        children: [
-                          SizedBox(height: 4.h),
-                          AppText(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      // mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(height: 4.h),
+                        Center(
+                          child: AppText(
+                            textAlign: TextAlign.center,
+
                             text: AppString().enterVerificationCode,
                             fontSize: 18.dp,
                             fontWeight: FontWeight.w600,
                             fontFamily: AppString.tcccFontFamilyName,
                             color: AppColors.blackTF,
                           ),
-                          SizedBox(height: 2.h),
-                          AppText(
+                        ),
+                        SizedBox(height: 2.h),
+                        Center(
+                          child: AppText(
+                            textAlign: TextAlign.center,
                             text: AppString().codeSentTO,
                             fontSize: 14.dp,
                             fontWeight: FontWeight.w400,
                             color: AppColors.grey,
                           ),
-                          authController.tabIndex.value == 0
-                              ? AppText(
+                        ),
+                        authController.tabIndex.value == 0
+                            ? Center(
+                              child: AppText(
                                   text: AppString().mobileNumber,
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
-                                )
-                              : AppText(
+                                ),
+                            )
+                            : Center(
+                              child: AppText(
                                   text: AppString().emailAddress,
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
                                 ),
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width - 70,
-                            child: Center(
-                              child: AppText(
-                                text: authController.tabIndex.value == 0
-                                    ? '${authController.dialCode}-${authController.loginIdPhone.text}'
-                                    : authController.loginIdEmail.text,
-                                fontSize: 13.dp,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.blackTF,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                            ),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width - 70,
+                          child: Center(
+                            child: AppText(
+                              text: authController.tabIndex.value == 0
+                                  ? '${authController.dialCode}-${authController.loginIdPhone.text}'
+                                  : authController.loginIdEmail.text,
+                              fontSize: 13.dp,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.blackTF,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SizedBox(height: 4.h),
-                          Pinput(
-                            length: 6,
-                            onCompleted: (pin) =>
-                                authController.isOTPFilled.value = true,
-                            onChanged: (pin) {
-                              if (pin.length == 6) {
-                                authController.isOTPFilled.value = true;
-                              } else {
-                                authController.isOTPFilled.value = false;
-                              }
-                            },
-                            controller: authController.otpCon,
-                            defaultPinTheme: PinTheme(
-                              width: 42,
-                              height: 50,
-                              textStyle: TextStyle(
-                                fontSize: 20,
-                                color: AppColors.blackTabHeading,
-                                fontWeight: FontWeight.w600,
+                        ),
+                        SizedBox(height: 4.h),
+                        Pinput(
+                          length: 6,
+                          onCompleted: (pin) =>
+                              authController.isOTPFilled.value = true,
+                          onChanged: (pin) {
+                            if (pin.length == 6) {
+                              authController.isOTPFilled.value = true;
+                            } else {
+                              authController.isOTPFilled.value = false;
+                            }
+                          },
+                          controller: authController.otpCon,
+                          defaultPinTheme: PinTheme(
+                            width: 42,
+                            height: 50,
+                            textStyle: TextStyle(
+                              fontSize: 20,
+                              color: AppColors.blackTabHeading,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AppColors.textFieldBorderColor,
+                                width: 1,
                               ),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: AppColors.textFieldBorderColor,
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          SizedBox(height: 4.h),
-                          CustomButton(
+                        ),
+                        SizedBox(height: 4.h),
+                        Center(
+                          child: CustomButton(
                             onTap: authController.isOTPFilled.value
                                 ? () async {
                                     authController.hasError.value = false;
                                     if (authController.tabIndex.value == 0) {
-                                      await authController.verifyOtpController(
+                                      await authController
+                                          .verifyOtpController(
                                         loginId: authController
                                             .loginIdPhone.text
                                             .trim(),
                                         emailOrNot: false,
-                                        otp: authController.otpCon.text.trim(),
+                                        otp:
+                                            authController.otpCon.text.trim(),
                                       );
                                     } else {
-                                      await authController.verifyOtpController(
+                                      await authController
+                                          .verifyOtpController(
                                         loginId: authController
                                             .loginIdEmail.text
                                             .trim(),
                                         emailOrNot: true,
-                                        otp: authController.otpCon.text.trim(),
+                                        otp:
+                                            authController.otpCon.text.trim(),
                                       );
                                     }
                                   }
@@ -170,50 +188,51 @@ Future<void> enterOTP() async {
                                 ? AppColors.white
                                 : AppColors.disableText,
                           ),
-                          SizedBox(height: 2.h),
-                          Row(
-                            children: [
-                              const Spacer(),
-                              MyRippleEffectWidget(
-                                onTap: () {
-                                  Get.back();
-                                },
-                                child: Row(
-                                  children: [
-                                    AppText(
-                                      text: '${AppString().change} ',
-                                      fontSize: 13.dp,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.redGradient1,
-                                    ),
-                                    authController.tabIndex.value == 0
-                                        ? AppText(
-                                            text: AppString().mobileNumber,
-                                            fontSize: 14.dp,
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.redGradient1,
-                                          )
-                                        : AppText(
-                                            text: AppString().emailAddress,
-                                            fontSize: 14.dp,
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.redGradient1,
-                                          ),
-                                    AppText(
-                                      text: ' ?',
-                                      fontSize: 13.dp,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.redGradient1,
-                                    ),
-                                  ],
-                                ),
+                        ),
+                        SizedBox(height: 2.h),
+                        Row(
+                          children: [
+                            const Spacer(),
+                            MyRippleEffectWidget(
+                              onTap: () {
+                                Get.back();
+                              },
+                              child: Row(
+                                children: [
+                                  AppText(
+                                    text: '${AppString().change} ',
+                                    fontSize: 13.dp,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.redGradient1,
+                                  ),
+                                  authController.tabIndex.value == 0
+                                      ? AppText(
+                                          text: AppString().mobileNumber,
+                                          fontSize: 14.dp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.redGradient1,
+                                        )
+                                      : AppText(
+                                          text: AppString().emailAddress,
+                                          fontSize: 14.dp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.redGradient1,
+                                        ),
+                                  AppText(
+                                    text: ' ?',
+                                    fontSize: 13.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.redGradient1,
+                                  ),
+                                ],
                               ),
-                              const Spacer(),
-                            ],
-                          ),
-                          SizedBox(height: 2.h),
-                        ],
-                      ),
+                            ),
+                            const Spacer(),
+                          ],
+                        ),
+                        SizedBox(height: 2.h),
+                      ],
+                    ),
               ),
             ),
           ),
