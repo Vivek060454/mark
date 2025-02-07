@@ -67,6 +67,8 @@ class ProfileController extends GetxController {
               AppSharedPreference.setAllTabPassed(true);
               AppSharedPreference.setLanguagePassed(true);
               AppSharedPreference.setAvatarPassed(true);
+
+
             }
             try {
               if (saveProfileImage == true) {
