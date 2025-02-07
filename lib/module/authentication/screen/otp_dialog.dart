@@ -201,7 +201,7 @@ Future<void> enterOTP() async {
                                 children: [
                                   AppText(
                                     text: '${AppString().change} ',
-                                    fontSize: 13.dp,
+                                    fontSize: 14.dp,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.redGradient1,
                                   ),
@@ -220,8 +220,8 @@ Future<void> enterOTP() async {
                                         ),
                                   AppText(
                                     text: ' ?',
-                                    fontSize: 13.dp,
-                                    fontWeight: FontWeight.w400,
+                                    fontSize: 14.dp,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.redGradient1,
                                   ),
                                 ],

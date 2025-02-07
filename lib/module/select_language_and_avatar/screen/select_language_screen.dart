@@ -100,10 +100,10 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                   SizedBox(height: 2.h),
                   AppText(
                     text: AppString().youCanUpdateThisLaterInProfileSettings,
-                    fontSize: 12.dp,
+                    fontSize: 14.dp,
                     fontWeight: FontWeight.w400,
-                    fontFamily: AppString.tcccFontFamilyName,
                     color: AppColors.disableText,
+                    fontStyle: FontStyle.italic,
                   ),
                   const Spacer(),
                   Obx(
