@@ -57,13 +57,15 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     // });
     int channelIndex = mitController.channelIndex.value;
 
-// Ensure index is within valid range
+// Ensure index is valid
     if (channelIndex < 0 || channelIndex >= (mitController.channelDataModel.value.data?.length ?? 0)) {
-      channelIndex = 0; // Default to first item if invalid
+      channelIndex = 0; // Default to first item
     }
 
-// Ensure milestones exist
+// Fetch milestones safely
     var milestones = mitController.channelDataModel.value.data?[channelIndex].milestones ?? [];
+
+// Ensure isExpand is initialized with correct length
 
     if (widget.isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -72,6 +74,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     }
     print("edit. ${widget.isEdit}");
     isExpand = List.generate(milestones.length, (index) => false);
+
   }
 
   @override
@@ -955,43 +958,56 @@ viewportFraction: 0.6,
                                 color: AppColors.redColor,
                               )),
                         // if (currentPage > 0) const SizedBox(width: 16),
-                        ...List.generate(widget.submittedAns != null ? widget.submittedAns?.length ?? 0 : mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
-                            (index) {
-                          // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: TweenAnimationBuilder<double>(
-                              duration: const Duration(milliseconds: 300),
-                              tween: Tween<double>(
-                                begin: 1.0,
-                                end: index == currentPage ? 1.3 : 1.0,
-                              ),
-                              builder: (context, scale, child) {
-                                return Transform.scale(
-                                  scale: scale,
-                                  child: Container(
-                                    width:  index == currentPage ? 30:22,
-                                    height:  index == currentPage ?30:22,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: ( widget.submittedAns != null && widget.submittedAns?[index] ==1)
-                                    ? Colors.green
-                                    : Colors.grey.shade300,
-                                    ),
-                                    child: Center(
-                                      child: Icon((widget.submittedAns != null  && widget.submittedAns?[index] ==1)
-                                      ? Icons.check
-                                      : Icons.close,
-                                        color: Colors.white,
-                                        size: 18,
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                        }),
+                     Expanded(
+                       child: Center(
+                         child: SingleChildScrollView(
+                           scrollDirection: Axis.horizontal,
+                           child: Row(
+                             mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                             children: [
+                               ...List.generate(widget.submittedAns != null ? widget.submittedAns?.length ?? 0 : mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
+                                       (index) {
+                                     // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                                     return Padding(
+                                       padding: const EdgeInsets.symmetric(horizontal: 4),
+                                       child: TweenAnimationBuilder<double>(
+                                         duration: const Duration(milliseconds: 300),
+                                         tween: Tween<double>(
+                                           begin: 1.0,
+                                           end: index == currentPage ? 1.3 : 1.0,
+                                         ),
+                                         builder: (context, scale, child) {
+                                           return Transform.scale(
+                                             scale: scale,
+                                             child: Container(
+                                               width:  index == currentPage ? 30:22,
+                                               height:  index == currentPage ?30:22,
+                                               decoration: BoxDecoration(
+                                                 shape: BoxShape.circle,
+                                                 color: ( widget.submittedAns != null && widget.submittedAns?[index] ==1)
+                                                     ? Colors.green
+                                                     : Colors.grey.shade300,
+                                               ),
+                                               child: Center(
+                                                 child: Icon((widget.submittedAns != null  && widget.submittedAns?[index] ==1)
+                                                     ? Icons.check
+                                                     : Icons.close,
+                                                   color: Colors.white,
+                                                   size: 18,
+                                                 ),
+                                               ),
+                                             ),
+                                           );
+                                         },
+                                       ),
+                                     );
+                                   }),
+                             ],
+                           ),
+                         ),
+                       ),
+                     ),
                         // if (currentPage < mitController.channelDataModel.value.data![mitController.channelIndex.value].milestones!.length - 1)
                           GestureDetector(
                               onTap: () {
