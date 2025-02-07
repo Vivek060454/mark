@@ -64,6 +64,7 @@ class AppString {
   var pleaseAcceptPrivacyPolicy = 'Please accept Privacy Policy';
   var signIn = 'Sign In';
   var emailAddress = 'email address';
+  var resendOtp = 'Resend OTP';
   var mobileNumber = 'mobile number';
   var enterVerificationCode = 'Enter verification code';
   var codeSentTO = 'The 6-digit code is send to your registered';

@@ -52,7 +52,8 @@ class AuthController extends GetxController {
   Future<void> getOtpController({
     required String loginId,
     required bool emailOrNot,
-  }) async {
+  })
+  async {
     try {
       isLoading.value = true;
       Get.closeAllSnackbars();
@@ -123,7 +124,8 @@ class AuthController extends GetxController {
     required String loginId,
     required String otp,
     required bool emailOrNot,
-  }) async {
+  })
+  async {
     try {
       isLoading.value = true;
       hasError.value = false;
