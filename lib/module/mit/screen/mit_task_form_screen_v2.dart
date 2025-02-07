@@ -55,14 +55,23 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     //     currentPage = _pageController.page?.round() ?? 0;
     //   });
     // });
+    int channelIndex = mitController.channelIndex.value;
+
+// Ensure index is within valid range
+    if (channelIndex < 0 || channelIndex >= (mitController.channelDataModel.value.data?.length ?? 0)) {
+      channelIndex = 0; // Default to first item if invalid
+    }
+
+// Ensure milestones exist
+    var milestones = mitController.channelDataModel.value.data?[channelIndex].milestones ?? [];
+
     if (widget.isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         getEditApiCall();
       });
     }
     print("edit. ${widget.isEdit}");
-    List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length??0, ((index)=>isExpand?.add(false)));
-
+    isExpand = List.generate(milestones.length, (index) => false);
   }
 
   @override
@@ -398,6 +407,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           controller: _swiperController,
                           itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??0,
                           index: currentPage,
+viewportFraction: 0.6,
+                          scale: 0.9,
                           onIndexChanged: (int index) {
                             setState(() {
                               currentPage = index;  // Update the currentPage or use it directly
@@ -413,30 +424,46 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 borderRadius: BorderRadius.circular(16),
                                 child: Stack(
                                   children: [
-                                    Container(
-                                      height: 410,
-                                      width: 400,
-                                      decoration: BoxDecoration(
-                                        // border: Border.all(color: AppColors.black),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black.withOpacity(0.3),
-                                            offset: Offset(0, 0),
-                                            blurRadius: 10,
-                                            spreadRadius: 5,
-                                          )
-                                        ],
-                                      ),
-                                      foregroundDecoration: BoxDecoration(
-                                        image: DecorationImage(
-                                          image: NetworkImage(data?.image),
-                                          fit: BoxFit.fill,
+                                    Row(
+                                      children: [
+
+                                        Container(
+                                          height: 410,
+                                          width: 290,
+                                          decoration: BoxDecoration(
+                                            // border: Border.all(color: AppColors.black),
+                                            // boxShadow: [
+                                            //   BoxShadow(
+                                            //     color: Colors.black.withOpacity(0.3),
+                                            //     offset: Offset(0, 0),
+                                            //     blurRadius: 10,
+                                            //     spreadRadius: 5,
+                                            //   )
+                                            // ],
+                                          ),
+                                          foregroundDecoration: BoxDecoration(
+                                            image: DecorationImage(
+                                              image: NetworkImage(data?.image),
+                                              fit: BoxFit.fill,
+                                            ),
+                                          ),
                                         ),
-                                      ),
+                                        Container(
+                                          height: 400,
+                                          width: 10,
+                                          color: ( widget.submittedAns != null && widget.submittedAns?[index] ==1)?AppColors.green:( currentPage==index)?Colors.white: AppColors.red,
+                                        )
+                                      ],
                                     ),
                                     Positioned(
                                         bottom: 1,
-                                        child: SvgPicture.asset(IconsAsset.taskBackground)),
+                                        child: MyRippleEffectWidget(
+                                            onTap: (){
+                                              setState(() {
+                                                isExpand?[index] = true;
+                                              });
+                                            },
+                                            child: SvgPicture.asset(IconsAsset.taskBackground))),
                                     Padding(
                                       padding: const EdgeInsets.all(16.0),
                                       child: Row(
@@ -495,21 +522,22 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 ),
                               ),
                               backWidget: Container(
+                                margin: EdgeInsets.all(2),
                                 height: 400,
                                 width: 400,
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(10),
-                                  // border: Border.all(color: AppColors.black),
-                                  boxShadow: [
-
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.3),
-                                      offset: Offset(0, 0),
-                                      blurRadius: 10,
-                                      spreadRadius: 5,
-                                    )
-                                  ],
+                                  border: Border.all(color:(mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty) ?AppColors.green: AppColors.red),
+                                  // boxShadow: [
+                                  //
+                                  //   BoxShadow(
+                                  //     color: Colors.black.withOpacity(0.3),
+                                  //     offset: Offset(0, 0),
+                                  //     blurRadius: 10,
+                                  //     spreadRadius: 5,
+                                  //   )
+                                  // ],
                                 ),
                                 padding: EdgeInsets.all(15),
                                 child: Column(
@@ -647,7 +675,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     SizedBox(height: 15,),
                                     Center(
                                       child: AppText(
-                                          text:  (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty) ? "Completed".toUpperCase():"INCOMPLETE".toUpperCase(),
+                                          text:  (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty) ? AppString().completed1.toUpperCase():AppString().inCompleted.toUpperCase(),
                                         color: (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty) ? AppColors.green:AppColors.selectedYellow,
                                         fontSize: 14.dp,
                                         fontWeight: FontWeight.w600,
