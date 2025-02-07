@@ -105,8 +105,8 @@ class AppString {
   /// home
   var live = 'LIVE';
   var takeActionNow = 'Take action now';
-  var executionCaps = 'EXECUTION';
-  var execution = 'Execution';
+  var executionCaps = 'EXECUTIONS';
+  var execution = 'Executions';
   var bePartOfTheJourney = 'Be part of the journey';
   var joinNow = 'Join now';
   var getLatestUpdates = 'Get Latest Updates';

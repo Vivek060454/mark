@@ -418,7 +418,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                               return PostCard(
                                                 post: post,
                                                 isLiked: isLiked,
-                                                likesCount: likesCount,
+                                                likesCount:isLiked.value? likesCount-1:likesCount,
                                                 onLike: (postId) {
                                                   homeController.likePostController(postId: postId);
                                                 },

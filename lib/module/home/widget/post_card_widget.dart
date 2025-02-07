@@ -328,6 +328,7 @@ class PostCard extends StatelessWidget {
   }
 
   Widget _buildActions(BuildContext context) {
+    likesCount.value = isLiked.value ? likesCount.value + 1 : likesCount.value - 1;
     return Row(
       children: [
         Obx(
@@ -348,12 +349,12 @@ class PostCard extends StatelessWidget {
                   }
                   if (isLiked.value) {
                     isLiked.value = false;
-                    likesCount.value--;
+                    // likesCount.value--;
                     post.isLikesByAuthUser = 0;
                     onDislike(post.id ?? 0);
                   } else {
                     isLiked.value = true;
-                    likesCount.value++;
+                    // likesCount.value++;
                     post.isLikesByAuthUser = 1;
                     onLike(post.id ?? 0);
                   }
@@ -488,6 +489,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   @override
   Widget build(BuildContext context) {
+
     return widget.comments.isEmpty
         ? Container()
         : Column(
