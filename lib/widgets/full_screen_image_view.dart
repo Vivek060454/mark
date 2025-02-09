@@ -28,14 +28,18 @@ class FullScreenImageViewer extends StatelessWidget {
           children: [
             isReferenceImage ?? false
                 ? Center(
-                    child: SizedBox(
-                      height: MediaQuery.sizeOf(context).height / 2,
-                      width: MediaQuery.sizeOf(context).width / 2,
-                      child: squareNetworkCacheImgWidget(
-                        imageUrl: imageUrl,
-                        fit: BoxFit.cover,
-                        errorWidget: (context, error, stackTrace) =>
-                            const Icon(Icons.broken_image, color: Colors.white),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: SizedBox(
+                        height: MediaQuery.sizeOf(context).height / 2,
+                        width: MediaQuery.sizeOf(context).width / 1.1,
+                        child: squareNetworkCacheImgWidget(
+                          imageUrl: imageUrl,
+                          fit: BoxFit.contain,
+                          errorWidget: (context, error, stackTrace) =>
+                              const Icon(Icons.broken_image,
+                                  color: Colors.white),
+                        ),
                       ),
                     ),
                   )
@@ -53,7 +57,7 @@ class FullScreenImageViewer extends StatelessWidget {
                   ),
             // Close Button
             Positioned(
-              top: 40,
+              top: 100,
               right: 20,
               child: GestureDetector(
                 onTap: () {

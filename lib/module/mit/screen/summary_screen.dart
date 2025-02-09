@@ -1297,7 +1297,7 @@ class TutorialHelper {
                   ),
                 ),
                 child: AppText(
-                    text: isLast ? AppString().finish : AppString().next),
+                    text: isLast ? AppString().finish : AppString().next,color: AppColors.white,),
               ),
             ],
           ),
