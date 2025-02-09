@@ -27,7 +27,8 @@ class HomeScoreCardDetail extends StatefulWidget {
   _HomeScoreCardDetailState createState() => _HomeScoreCardDetailState();
 }
 
-class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTickerProviderStateMixin {
+class _HomeScoreCardDetailState extends State<HomeScoreCardDetail>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _gradientAnimation;
 
@@ -54,13 +55,18 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTi
           height: widget.animatedContainer
               ? MediaQuery.of(context).size.height * 0.06
               : MediaQuery.of(context).size.height * 0.09,
-          width: widget.animatedContainer ? MediaQuery.of(context).size.width * 0.6 : MediaQuery.of(context).size.width,
+          width: widget.animatedContainer
+              ? MediaQuery.of(context).size.width * 0.6
+              : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
+            borderRadius: widget.animatedContainer
+                ? BorderRadius.circular(90)
+                : BorderRadius.circular(20),
           ),
           child: CustomPaint(
               painter: BorderPainter(_gradientAnimation.value),
-              child: DataHomeWidget(animatedContainer: widget.animatedContainer)),
+              child:
+                  DataHomeWidget(animatedContainer: widget.animatedContainer)),
         );
       },
     );
@@ -87,16 +93,11 @@ class DataHomeWidget extends StatefulWidget {
 
 class _DataHomeWidgetState extends State<DataHomeWidget> {
   final HomeController homeController = Get.find();
-  final CardExpansionController cardExpansionController = Get.put(CardExpansionController());
-
-
-
-
+  final CardExpansionController cardExpansionController =
+      Get.put(CardExpansionController());
 
   @override
   void initState() {
-
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       cardExpansionController.currentIndex.value = -1;
       cardExpansionController.isExpanded.value = false;
@@ -105,115 +106,123 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
       apiCall();
     });
 
-
     super.initState();
   }
 
-  Future<void>  apiCall() async {
+  Future<void> apiCall() async {
     await homeController.getScoreCardController(0, '');
   }
-
-
 
   @override
   Widget build(BuildContext context) {
     return Obx(
-          () => widget.animatedContainer
+      () => widget.animatedContainer
           ? Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Image.asset(IconsAsset.dot),
-              AppText(
-                text: ' ${AppString().live}  ',
-                fontSize: 14.dp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.red,
-              ),
-              AppText(
-                text: AppString().execution,
-                fontSize: 13.dp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.blackTextColor,
-              ),
-            ],
-          ),
-
-          // AppText(
-          //   text: 'Total Execution',
-          //   fontSize: 10.dp,
-          //   fontWeight: FontWeight.w400,
-          //   color: AppColors.blackTextColor,
-          // ),
-          homeController.isScoreCardLoading.value
-              ? const WaveDots() // Show loading indicator when loading
-              :
-          const NumberAnimation(),
-        ],
-      )
-          :
-
-      Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 0),
-          child: MyRippleEffectWidget(
-            onTap: () {
-              selectedTab.value = 1;
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              // Center the row horizontally
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildIconWithData(
-                    AppString().activeUsers,
-                    homeController.scoreCardModel.value.totalUsers ?? 0,
-                    IconsAsset.usersTeam,
-                    homeController.isScoreCardLoading.value,0),
-                _buildIconWithLiveExecutionData(
-                    '',
-                    homeController.scoreCardModel.value.noOfExecutions ?? 0,
-                    IconsAsset.totalExecution,
-                    homeController.isScoreCardLoading.value,1),
-                _buildIconWithData(
-                    AppString().activeTeams,
-                    homeController.scoreCardModel.value.noOfTeams ?? 0,
-                    IconsAsset.activeTeam,
-                    homeController.isScoreCardLoading.value,2),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(IconsAsset.dot),
+                    AppText(
+                      text: ' ${AppString().live}  ',
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.red,
+                    ),
+                    AppText(
+                      text: AppString().execution,
+                      fontSize: 13.dp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.blackTextColor,
+                    ),
+                  ],
+                ),
+
+                // AppText(
+                //   text: 'Total Execution',
+                //   fontSize: 10.dp,
+                //   fontWeight: FontWeight.w400,
+                //   color: AppColors.blackTextColor,
+                // ),
+                homeController.isScoreCardLoading.value
+                    ? const WaveDots() // Show loading indicator when loading
+                    : const NumberAnimation(),
               ],
+            )
+          : Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 0),
+                child: MyRippleEffectWidget(
+                  onTap: () {
+                    selectedTab.value = 1;
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // Center the row horizontally
+                    children: [
+                      _buildIconWithData(
+                          AppString().activeUsers,
+                          homeController.scoreCardModel.value.totalUsers ?? 0,
+                          IconsAsset.usersTeam,
+                          homeController.isScoreCardLoading.value,
+                          0),
+                      _buildIconWithLiveExecutionData(
+                          '',
+                          homeController.scoreCardModel.value.noOfExecutions ??
+                              0,
+                          IconsAsset.totalExecution,
+                          homeController.isScoreCardLoading.value,
+                          1),
+                      _buildIconWithData(
+                          AppString().activeTeams,
+                          homeController.scoreCardModel.value.noOfTeams ?? 0,
+                          IconsAsset.activeTeam,
+                          homeController.isScoreCardLoading.value,
+                          2),
+                    ],
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
     );
   }
 
-  Widget _buildIconWithData(String title, int data, String icon, bool loading, int index) {
-    return  Obx((){
-      bool isCurrentExpanded = cardExpansionController.currentIndex.value == index && cardExpansionController.isExpanded.value;
-      bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
+  Widget _buildIconWithData(
+      String title, int data, String icon, bool loading, int index) {
+    return Obx(() {
+      bool isCurrentExpanded =
+          cardExpansionController.currentIndex.value == index &&
+              cardExpansionController.isExpanded.value;
+      bool isHidden = cardExpansionController.shouldHideOthers.value &&
+          cardExpansionController.currentIndex.value != index;
 
       return AnimatedContainer(
-        duration: const Duration(milliseconds: 100), // Slower animation
+        duration: const Duration(milliseconds: 100),
+        // Slower animation
         curve: Curves.easeInOutCubic,
         decoration: BoxDecoration(
-          borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
+          borderRadius: widget.animatedContainer
+              ? BorderRadius.circular(90)
+              : BorderRadius.circular(20),
         ),
-        width: isCurrentExpanded
-            ? MediaQuery.of(context).size.width * 0.6
-            : null,
+        width:
+            isCurrentExpanded ? MediaQuery.of(context).size.width * 0.6 : null,
         padding: isCurrentExpanded && index == 0
-            ? EdgeInsets.only(left: 0) // Space on the left when child 1 is expanded
+            ? EdgeInsets.only(
+                left: 0) // Space on the left when child 1 is expanded
             : null,
         child: Visibility(
           visible: !isHidden,
           child: CustomPaint(
             painter: isCurrentExpanded ? BorderPainter(2) : null,
             child: Padding(
-              padding:  EdgeInsets.only(top: 8,left: index==0?16:0,right:index==2? 16:0),
+              padding: EdgeInsets.only(
+                  top: 8,
+                  left: index == 0 ? 16 : 0,
+                  right: index == 2 ? 16 : 0),
               child: Column(
                 children: [
                   IconWidget(image: icon),
@@ -222,31 +231,30 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                   ),
                   AppText(
                     text: title,
-                    fontSize:isCurrentExpanded?13.dp: 10.dp,
+                    fontSize: isCurrentExpanded ? 13.dp : 10.dp,
                     fontWeight: FontWeight.w600,
                     color: AppColors.blackTextColor,
                   ),
                   loading
                       ? const Padding(
-                    padding: EdgeInsets.only(top: 2),
-                    child: WaveDots(),
-                  )
-                      :
-
-                  isCurrentExpanded?
-                  AppText(text: '$data',
-                    fontSize: 18.dp,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.primaryColor1,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ):
-                  AppText(
-                    text: NumberFormatter().formatNumber(data),
-                    fontSize: 18.dp,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.blackTextColor,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ),
+                          padding: EdgeInsets.only(top: 2),
+                          child: WaveDots(),
+                        )
+                      : isCurrentExpanded
+                          ? AppText(
+                              text: '$data',
+                              fontSize: 18.dp,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.primaryColor1,
+                              fontFamily: AppString.tcccFontFamilyName,
+                            )
+                          : AppText(
+                              text: NumberFormatter().formatNumber(data),
+                              fontSize: 18.dp,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.blackTextColor,
+                              fontFamily: AppString.tcccFontFamilyName,
+                            ),
                 ],
               ),
             ),
@@ -257,22 +265,28 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
   }
 
 // For the icon container with live execution data
-  Widget _buildIconWithLiveExecutionData(String title, int data, String icon, bool loading, int index) {
-    return  Obx((){
-      bool isCurrentExpanded = cardExpansionController.currentIndex.value == index && cardExpansionController.isExpanded.value;
-      bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
+  Widget _buildIconWithLiveExecutionData(
+      String title, int data, String icon, bool loading, int index) {
+    return Obx(() {
+      bool isCurrentExpanded =
+          cardExpansionController.currentIndex.value == index &&
+              cardExpansionController.isExpanded.value;
+      bool isHidden = cardExpansionController.shouldHideOthers.value &&
+          cardExpansionController.currentIndex.value != index;
 
       return AnimatedContainer(
-        duration: const Duration(milliseconds: 10), // Slower animation
-        curve: Curves.easeInOutCubic, // Slower animation
+        duration: const Duration(milliseconds: 10),
+        // Slower animation
+        curve: Curves.easeInOutCubic,
+        // Slower animation
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
         ),
-        width: isCurrentExpanded
-            ? MediaQuery.of(context).size.width * 0.6
-            : null,
+        width:
+            isCurrentExpanded ? MediaQuery.of(context).size.width * 0.6 : null,
         padding: index == 2 && isCurrentExpanded
-            ? EdgeInsets.only(right: 0) // No space on the right when child 3 is expanded
+            ? EdgeInsets.only(
+                right: 0) // No space on the right when child 3 is expanded
             : null,
         child: Visibility(
           visible: !isHidden,
@@ -290,13 +304,13 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                       Image.asset(IconsAsset.dot),
                       AppText(
                         text: ' ${AppString().live}  ',
-                        fontSize:isCurrentExpanded?16.dp: 14.dp,
+                        fontSize: isCurrentExpanded ? 16.dp : 14.dp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.red,
                       ),
                       AppText(
                         text: AppString().executionCaps,
-                        fontSize:isCurrentExpanded?15.dp: 13.dp,
+                        fontSize: isCurrentExpanded ? 15.dp : 13.dp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.blackTextColor,
                       ),
@@ -307,23 +321,24 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                   ),
                   loading
                       ? const Padding(
-                    padding: EdgeInsets.only(top: 2),
-                    child: WaveDots(),
-                  )
-                      :  isCurrentExpanded?
-                  AppText(text: '$data',
-                    fontSize: 18.dp,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.primaryColor1,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ):
-                  AppText(
-                    text: NumberFormatter().formatNumber(data),
-                    fontSize: 18.dp,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.blackTextColor,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ),
+                          padding: EdgeInsets.only(top: 2),
+                          child: WaveDots(),
+                        )
+                      : isCurrentExpanded
+                          ? AppText(
+                              text: '$data',
+                              fontSize: 18.dp,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.primaryColor1,
+                              fontFamily: AppString.tcccFontFamilyName,
+                            )
+                          : AppText(
+                              text: NumberFormatter().formatNumber(data),
+                              fontSize: 18.dp,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.blackTextColor,
+                              fontFamily: AppString.tcccFontFamilyName,
+                            ),
                 ],
               ),
             ),
@@ -331,7 +346,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
         ),
       );
     });
-  }}
+  }
+}
 
 class NumberAnimation extends StatefulWidget {
   const NumberAnimation({super.key});
@@ -350,10 +366,12 @@ class _NumberAnimationState extends State<NumberAnimation> {
   @override
   void initState() {
     super.initState();
-    _displayedNumber.value=0;
-    _finalNumber.value=0;
-    _finalNumber.value = homeController.scoreCardModel.value.noOfExecutions ?? 0;
-    _finalNumber.value = homeController.scoreCardModel.value.noOfExecutions ?? 0;
+    _displayedNumber.value = 0;
+    _finalNumber.value = 0;
+    _finalNumber.value =
+        homeController.scoreCardModel.value.noOfExecutions ?? 0;
+    _finalNumber.value =
+        homeController.scoreCardModel.value.noOfExecutions ?? 0;
     _showRandomNumbers();
   }
 
@@ -395,14 +413,15 @@ class _NumberAnimationState extends State<NumberAnimation> {
         // ),
         AnimatedSwitcher(
             duration: const Duration(milliseconds: 100),
-            child:Obx(()=> AppText(
-              key: ValueKey<int>(_displayedNumber.value),
-              text: '$_displayedNumber',
-              fontSize: 14.dp,
-              fontWeight: FontWeight.w600,
-              color: AppColors.primaryColor1,
-            ),)
-        ),
+            child: Obx(
+              () => AppText(
+                key: ValueKey<int>(_displayedNumber.value),
+                text: '$_displayedNumber',
+                fontSize: 14.dp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.primaryColor1,
+              ),
+            )),
       ],
     );
   }
