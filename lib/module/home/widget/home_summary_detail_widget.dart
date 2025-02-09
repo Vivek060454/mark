@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
@@ -14,6 +15,7 @@ import '../../../utils/assets.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/dot_wave.dart';
 import '../../../widgets/icon_widget.dart';
+import '../controller/card_expansion_controller.dart';
 import '../controller/home_controller.dart';
 
 class HomeScoreCardDetail extends StatefulWidget {
@@ -49,13 +51,12 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTi
       animation: _controller,
       builder: (context, child) {
         return Container(
-          margin: widget.animatedContainer? EdgeInsets.only(top: 6,bottom: 6):EdgeInsets.zero,
           height: widget.animatedContainer
-              ? 42.dp
+              ? MediaQuery.of(context).size.height * 0.06
               : MediaQuery.of(context).size.height * 0.09,
           width: widget.animatedContainer ? MediaQuery.of(context).size.width * 0.6 : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(30),
+            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
           ),
           child: CustomPaint(
               painter: BorderPainter(_gradientAnimation.value),
@@ -86,33 +87,30 @@ class DataHomeWidget extends StatefulWidget {
 
 class _DataHomeWidgetState extends State<DataHomeWidget> {
   final HomeController homeController = Get.find();
-  RxInt expandedIndex = (-1).obs;
+  final CardExpansionController cardExpansionController = Get.put(CardExpansionController());
+
+
+
+
+
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
-    _startAutoAnimation();
+
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      cardExpansionController.currentIndex.value = -1;
+      cardExpansionController.isExpanded.value = false;
+      cardExpansionController.shouldHideOthers.value = false;
+      cardExpansionController.expandAndCollapseContainers();
+      apiCall();
+    });
+
+
     super.initState();
   }
 
-  apiCall() async {
+  Future<void>  apiCall() async {
     await homeController.getScoreCardController(0, '');
-  }
-  void _startAutoAnimation() async {
-    while (mounted) {
-      for (int i = 0; i < 3; i++) {
-        expandedIndex.value = -2; // First, hide all
-        await Future.delayed(Duration(milliseconds: 200)); // Short hiding delay
-
-        expandedIndex.value = i; // Now expand the active child
-        await Future.delayed(Duration(milliseconds: 2000)); // Keep expanded
-
-        expandedIndex.value = -2; // Hide all again before showing all
-        await Future.delayed(Duration(milliseconds: 200)); // Short hiding delay
-
-        expandedIndex.value = -1; // Show all children
-        await Future.delayed(Duration(milliseconds: 800)); // Smooth transition
-      }
-    }
   }
 
 
@@ -132,13 +130,13 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
               Image.asset(IconsAsset.dot),
               AppText(
                 text: ' ${AppString().live}  ',
-                fontSize: 12.dp,
+                fontSize: 14.dp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.red,
               ),
               AppText(
                 text: AppString().execution,
-                fontSize: 11.dp,
+                fontSize: 13.dp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.blackTextColor,
               ),
@@ -153,34 +151,36 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
           // ),
           homeController.isScoreCardLoading.value
               ? const WaveDots() // Show loading indicator when loading
-              : const NumberAnimation(),
+              :
+          const NumberAnimation(),
         ],
       )
-          : Center(
+          :
+
+      Center(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 0),
           child: MyRippleEffectWidget(
             onTap: () {
               selectedTab.value = 1;
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
               // Center the row horizontally
               children: [
                 _buildIconWithData(
                     AppString().activeUsers,
-                    NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers ?? 0),
+                    homeController.scoreCardModel.value.totalUsers ?? 0,
                     IconsAsset.usersTeam,
                     homeController.isScoreCardLoading.value,0),
                 _buildIconWithLiveExecutionData(
                     '',
-                    NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions ?? 0),
+                    homeController.scoreCardModel.value.noOfExecutions ?? 0,
                     IconsAsset.totalExecution,
                     homeController.isScoreCardLoading.value,1),
                 _buildIconWithData(
                     AppString().activeTeams,
-                    NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams ?? 0),
+                    homeController.scoreCardModel.value.noOfTeams ?? 0,
                     IconsAsset.activeTeam,
                     homeController.isScoreCardLoading.value,2),
               ],
@@ -191,88 +191,98 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
     );
   }
 
-  Visibility _buildIconWithData(String title, String data, String icon, bool loading ,int index) {
-    bool isExpanded = expandedIndex.value == index;
-    bool isCollapsing = expandedIndex.value == -2;
-    bool isAllVisible = expandedIndex.value == -1;
-    return   Visibility(
-      visible: isExpanded || isAllVisible ? true:false ,
+  Widget _buildIconWithData(String title, int data, String icon, bool loading, int index) {
+    return  Obx((){
+      bool isCurrentExpanded = cardExpansionController.currentIndex.value == index && cardExpansionController.isExpanded.value;
+      bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
 
-      child: AnimatedContainer(
-        duration: Duration(milliseconds: 1000),
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 100), // Slower animation
         curve: Curves.easeInOutCubic,
-          // height: widget.animatedContainer
-          //     ? MediaQuery.of(context).size.height * 0.06
-          //     : MediaQuery.of(context).size.height * 0.09,
-          width:isExpanded ?MediaQuery.of(context).size.width * 0.6:MediaQuery.of(context).size.width * 0.2 ,
-          decoration: BoxDecoration(
-          borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(30),),
+        decoration: BoxDecoration(
+          borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
+        ),
+        width: isCurrentExpanded
+            ? MediaQuery.of(context).size.width * 0.6
+            : null,
+        padding: isCurrentExpanded && index == 0
+            ? EdgeInsets.only(left: 0) // Space on the left when child 1 is expanded
+            : null,
+        child: Visibility(
+          visible: !isHidden,
+          child: CustomPaint(
+            painter: isCurrentExpanded ? BorderPainter(2) : null,
+            child: Padding(
+              padding:  EdgeInsets.only(top: 8,left: index==0?16:0,right:index==2? 16:0),
+              child: Column(
+                children: [
+                  IconWidget(image: icon),
+                  SizedBox(
+                    height: 2.dp,
+                  ),
+                  AppText(
+                    text: title,
+                    fontSize:isCurrentExpanded?13.dp: 10.dp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackTextColor,
+                  ),
+                  loading
+                      ? const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: WaveDots(),
+                  )
+                      :
 
-        child:CustomPaint(
-          painter:isAllVisible?null:BorderPainter(2),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-
-            children: [
-              IconWidget(image: icon),
-              SizedBox(
-                height: 2.dp,
+                  isCurrentExpanded?
+                  AppText(text: '$data',
+                    fontSize: 18.dp,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.primaryColor1,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ):
+                  AppText(
+                    text: NumberFormatter().formatNumber(data),
+                    fontSize: 18.dp,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.blackTextColor,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                ],
               ),
-              AppText(
-                text: title,
-                fontSize: 10.dp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.blackTextColor,
-              ),
-              loading
-                  ? const Padding(
-                padding: EdgeInsets.only(top: 2),
-                child: WaveDots(),
-              )
-                  : AppText(
-                text: data,
-                fontSize: 18.dp,
-                fontWeight: FontWeight.w400,
-                color: AppColors.blackTextColor,
-                fontFamily: AppString.tcccFontFamilyName,
-              ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
-  Widget _buildIconWithLiveExecutionData(String title, String data, String icon, bool loading,int index) {
-    bool isExpanded = expandedIndex.value == index;
-    bool isCollapsing = expandedIndex.value == -2;
-    bool isAllVisible = expandedIndex.value == -1;
-    return  Visibility(
-      visible: isExpanded || isAllVisible ? true:false ,
-      // Smooth fade-in and fade-out
-      child: AnimatedContainer(
-          duration: Duration(milliseconds: 1000),// Slower and smoother expansion
-          curve: Curves.easeInOutCubic,
-          // height: widget.animatedContainer
-        //     ? MediaQuery.of(context).size.height * 0.06
-        //     : MediaQuery.of(context).size.height * 0.09,
-          width:isExpanded ?MediaQuery.of(context).size.width * 0.6:MediaQuery.of(context).size.width * 0.4 ,
+// For the icon container with live execution data
+  Widget _buildIconWithLiveExecutionData(String title, int data, String icon, bool loading, int index) {
+    return  Obx((){
+      bool isCurrentExpanded = cardExpansionController.currentIndex.value == index && cardExpansionController.isExpanded.value;
+      bool isHidden = cardExpansionController.shouldHideOthers.value && cardExpansionController.currentIndex.value != index;
 
-          decoration: BoxDecoration(
-            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(30),
-          ),
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 10), // Slower animation
+        curve: Curves.easeInOutCubic, // Slower animation
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        width: isCurrentExpanded
+            ? MediaQuery.of(context).size.width * 0.6
+            : null,
+        padding: index == 2 && isCurrentExpanded
+            ? EdgeInsets.only(right: 0) // No space on the right when child 3 is expanded
+            : null,
+        child: Visibility(
+          visible: !isHidden,
           child: CustomPaint(
-            painter: BorderPainter(2),
+            painter: isCurrentExpanded ? BorderPainter(2) : null,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8),
-
+              padding: const EdgeInsets.only(top: 1, left: 8, right: 8),
               child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Opacity(opacity: 0, child: IconWidget(image: icon)),
-                  // SizedBox(
-                  //   height: 2.dp,
-                  // ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -280,13 +290,13 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                       Image.asset(IconsAsset.dot),
                       AppText(
                         text: ' ${AppString().live}  ',
-                        fontSize: 14.dp,
+                        fontSize:isCurrentExpanded?16.dp: 14.dp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.red,
                       ),
                       AppText(
                         text: AppString().executionCaps,
-                        fontSize: 13.dp,
+                        fontSize:isCurrentExpanded?15.dp: 13.dp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.blackTextColor,
                       ),
@@ -300,8 +310,15 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     padding: EdgeInsets.only(top: 2),
                     child: WaveDots(),
                   )
-                      : AppText(
-                    text: data,
+                      :  isCurrentExpanded?
+                  AppText(text: '$data',
+                    fontSize: 18.dp,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.primaryColor1,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ):
+                  AppText(
+                    text: NumberFormatter().formatNumber(data),
                     fontSize: 18.dp,
                     fontWeight: FontWeight.w400,
                     color: AppColors.blackTextColor,
@@ -310,10 +327,11 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                 ],
               ),
             ),
-          )),
-    );
-  }
-}
+          ),
+        ),
+      );
+    });
+  }}
 
 class NumberAnimation extends StatefulWidget {
   const NumberAnimation({super.key});
@@ -326,13 +344,16 @@ class _NumberAnimationState extends State<NumberAnimation> {
   final HomeController homeController = Get.find();
 
   late Timer _timer;
-  int _displayedNumber = 0; // The random number to display
-  int _finalNumber = 0; // The actual number to show at the end
+  RxInt _displayedNumber = 0.obs; // The random number to display
+  RxInt _finalNumber = 0.obs; // The actual number to show at the end
 
   @override
   void initState() {
     super.initState();
-    _finalNumber = homeController.scoreCardModel.value.noOfExecutions ?? 0;
+    _displayedNumber.value=0;
+    _finalNumber.value=0;
+    _finalNumber.value = homeController.scoreCardModel.value.noOfExecutions ?? 0;
+    _finalNumber.value = homeController.scoreCardModel.value.noOfExecutions ?? 0;
     _showRandomNumbers();
   }
 
@@ -341,14 +362,14 @@ class _NumberAnimationState extends State<NumberAnimation> {
     _timer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
       if (timer.tick < duration.inMilliseconds / 100) {
         // Generate and show a random number
-        setState(() {
-          _displayedNumber = Random().nextInt(99999);
-        });
+        // setState(() {
+        _displayedNumber.value = Random().nextInt(99999);
+        // });
       } else {
         // After the duration, stop showing random numbers and display the final number
-        setState(() {
-          _displayedNumber = _finalNumber;
-        });
+        // setState(() {
+        _displayedNumber.value = _finalNumber.value;
+        // });
         _timer.cancel();
       }
     });
@@ -373,14 +394,14 @@ class _NumberAnimationState extends State<NumberAnimation> {
         //   color: AppColors.blackTextColor,
         // ),
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 100),
-          child: AppText(
-            key: ValueKey<int>(_displayedNumber),
-            text: '$_displayedNumber',
-            fontSize: 14.dp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.primaryColor1,
-          ),
+            duration: const Duration(milliseconds: 100),
+            child:Obx(()=> AppText(
+              key: ValueKey<int>(_displayedNumber.value),
+              text: '$_displayedNumber',
+              fontSize: 14.dp,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primaryColor1,
+            ),)
         ),
       ],
     );
@@ -416,7 +437,7 @@ class BorderPainter extends CustomPainter {
         radius: size.shortestSide / 2,
       ))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 3; // Increased border width for better visibility
+      ..strokeWidth = 2; // Increased border width for better visibility
 
     final Rect rect = Rect.fromLTWH(
       1, // Adjust for border width
