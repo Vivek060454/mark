@@ -66,6 +66,8 @@ class AppColors {
 
 
   static const Color black1TextColor = Color.fromRGBO(112, 112, 112, 1);
+  static const Color shadeGreyColor = Color.fromRGBO(196, 196, 196, 1);
+  static const Color shadeGrey1Color = Color.fromRGBO(94, 94, 94, 1);
   /// actual colors add from below
   // static Color white = const Color(0xFFFFFFFF);
   // static Color black = const Color(0xFF000000);

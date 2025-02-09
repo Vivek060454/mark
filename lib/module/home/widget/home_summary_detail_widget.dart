@@ -49,12 +49,13 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTi
       animation: _controller,
       builder: (context, child) {
         return Container(
+          margin: widget.animatedContainer? EdgeInsets.only(top: 6,bottom: 6):EdgeInsets.zero,
           height: widget.animatedContainer
-              ? MediaQuery.of(context).size.height * 0.06
+              ? 42.dp
               : MediaQuery.of(context).size.height * 0.09,
           width: widget.animatedContainer ? MediaQuery.of(context).size.width * 0.6 : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
+            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(30),
           ),
           child: CustomPaint(
               painter: BorderPainter(_gradientAnimation.value),
@@ -85,17 +86,36 @@ class DataHomeWidget extends StatefulWidget {
 
 class _DataHomeWidgetState extends State<DataHomeWidget> {
   final HomeController homeController = Get.find();
-
+  RxInt expandedIndex = (-1).obs;
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
-
+    _startAutoAnimation();
     super.initState();
   }
 
   apiCall() async {
     await homeController.getScoreCardController(0, '');
   }
+  void _startAutoAnimation() async {
+    while (mounted) {
+      for (int i = 0; i < 3; i++) {
+        expandedIndex.value = -2; // First, hide all
+        await Future.delayed(Duration(milliseconds: 200)); // Short hiding delay
+
+        expandedIndex.value = i; // Now expand the active child
+        await Future.delayed(Duration(milliseconds: 2000)); // Keep expanded
+
+        expandedIndex.value = -2; // Hide all again before showing all
+        await Future.delayed(Duration(milliseconds: 200)); // Short hiding delay
+
+        expandedIndex.value = -1; // Show all children
+        await Future.delayed(Duration(milliseconds: 800)); // Smooth transition
+      }
+    }
+  }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -112,13 +132,13 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
               Image.asset(IconsAsset.dot),
               AppText(
                 text: ' ${AppString().live}  ',
-                fontSize: 14.dp,
+                fontSize: 12.dp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.red,
               ),
               AppText(
                 text: AppString().execution,
-                fontSize: 13.dp,
+                fontSize: 11.dp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.blackTextColor,
               ),
@@ -145,23 +165,24 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
               // Center the row horizontally
               children: [
                 _buildIconWithData(
                     AppString().activeUsers,
                     NumberFormatter().formatNumber(homeController.scoreCardModel.value.totalUsers ?? 0),
                     IconsAsset.usersTeam,
-                    homeController.isScoreCardLoading.value),
+                    homeController.isScoreCardLoading.value,0),
                 _buildIconWithLiveExecutionData(
                     '',
                     NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfExecutions ?? 0),
                     IconsAsset.totalExecution,
-                    homeController.isScoreCardLoading.value),
+                    homeController.isScoreCardLoading.value,1),
                 _buildIconWithData(
                     AppString().activeTeams,
                     NumberFormatter().formatNumber(homeController.scoreCardModel.value.noOfTeams ?? 0),
                     IconsAsset.activeTeam,
-                    homeController.isScoreCardLoading.value),
+                    homeController.isScoreCardLoading.value,2),
               ],
             ),
           ),
@@ -170,95 +191,127 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
     );
   }
 
-  Padding _buildIconWithData(String title, String data, String icon, bool loading) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        children: [
-          IconWidget(image: icon),
-          SizedBox(
-            height: 2.dp,
+  Visibility _buildIconWithData(String title, String data, String icon, bool loading ,int index) {
+    bool isExpanded = expandedIndex.value == index;
+    bool isCollapsing = expandedIndex.value == -2;
+    bool isAllVisible = expandedIndex.value == -1;
+    return   Visibility(
+      visible: isExpanded || isAllVisible ? true:false ,
+
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 1000),
+        curve: Curves.easeInOutCubic,
+          // height: widget.animatedContainer
+          //     ? MediaQuery.of(context).size.height * 0.06
+          //     : MediaQuery.of(context).size.height * 0.09,
+          width:isExpanded ?MediaQuery.of(context).size.width * 0.6:MediaQuery.of(context).size.width * 0.2 ,
+          decoration: BoxDecoration(
+          borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(30),),
+
+        child:CustomPaint(
+          painter:isAllVisible?null:BorderPainter(2),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+
+            children: [
+              IconWidget(image: icon),
+              SizedBox(
+                height: 2.dp,
+              ),
+              AppText(
+                text: title,
+                fontSize: 10.dp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.blackTextColor,
+              ),
+              loading
+                  ? const Padding(
+                padding: EdgeInsets.only(top: 2),
+                child: WaveDots(),
+              )
+                  : AppText(
+                text: data,
+                fontSize: 18.dp,
+                fontWeight: FontWeight.w400,
+                color: AppColors.blackTextColor,
+                fontFamily: AppString.tcccFontFamilyName,
+              ),
+            ],
           ),
-          AppText(
-            text: title,
-            fontSize: 10.dp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.blackTextColor,
-          ),
-          loading
-              ? const Padding(
-            padding: EdgeInsets.only(top: 2),
-            child: WaveDots(),
-          )
-              : AppText(
-            text: data,
-            fontSize: 18.dp,
-            fontWeight: FontWeight.w400,
-            color: AppColors.blackTextColor,
-            fontFamily: AppString.tcccFontFamilyName,
-          ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildIconWithLiveExecutionData(String title, String data, String icon, bool loading) {
-    return Container(
-      // height: widget.animatedContainer
-      //     ? MediaQuery.of(context).size.height * 0.06
-      //     : MediaQuery.of(context).size.height * 0.09,
-      // width: 140,
-        decoration: BoxDecoration(
-          borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
-        ),
-        child: CustomPaint(
-          painter: BorderPainter(2),
-          child: Padding(
-            padding: const EdgeInsets.only(top: 1, left: 8, right: 8),
-            child: Column(
-              children: [
-                Opacity(opacity: 0, child: IconWidget(image: icon)),
-                // SizedBox(
-                //   height: 2.dp,
-                // ),
-                Row(
+  Widget _buildIconWithLiveExecutionData(String title, String data, String icon, bool loading,int index) {
+    bool isExpanded = expandedIndex.value == index;
+    bool isCollapsing = expandedIndex.value == -2;
+    bool isAllVisible = expandedIndex.value == -1;
+    return  Visibility(
+      visible: isExpanded || isAllVisible ? true:false ,
+      // Smooth fade-in and fade-out
+      child: AnimatedContainer(
+          duration: Duration(milliseconds: 1000),// Slower and smoother expansion
+          curve: Curves.easeInOutCubic,
+          // height: widget.animatedContainer
+        //     ? MediaQuery.of(context).size.height * 0.06
+        //     : MediaQuery.of(context).size.height * 0.09,
+          width:isExpanded ?MediaQuery.of(context).size.width * 0.6:MediaQuery.of(context).size.width * 0.4 ,
+
+          decoration: BoxDecoration(
+            borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(30),
+          ),
+          child: CustomPaint(
+            painter: BorderPainter(2),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8),
+
+              child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset(IconsAsset.dot),
-                    AppText(
-                      text: ' ${AppString().live}  ',
-                      fontSize: 14.dp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.red,
-                    ),
-                    AppText(
-                      text: AppString().executionCaps,
-                      fontSize: 13.dp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.blackTextColor,
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 4.dp,
-                ),
-                loading
-                    ? const Padding(
-                  padding: EdgeInsets.only(top: 2),
-                  child: WaveDots(),
-                )
-                    : AppText(
-                  text: data,
-                  fontSize: 18.dp,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.blackTextColor,
-                  fontFamily: AppString.tcccFontFamilyName,
-                ),
-              ],
+                children: [
+                  Opacity(opacity: 0, child: IconWidget(image: icon)),
+                  // SizedBox(
+                  //   height: 2.dp,
+                  // ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Image.asset(IconsAsset.dot),
+                      AppText(
+                        text: ' ${AppString().live}  ',
+                        fontSize: 14.dp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.red,
+                      ),
+                      AppText(
+                        text: AppString().executionCaps,
+                        fontSize: 13.dp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.blackTextColor,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 4.dp,
+                  ),
+                  loading
+                      ? const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: WaveDots(),
+                  )
+                      : AppText(
+                    text: data,
+                    fontSize: 18.dp,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.blackTextColor,
+                    fontFamily: AppString.tcccFontFamilyName,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ));
+          )),
+    );
   }
 }
 
@@ -363,7 +416,7 @@ class BorderPainter extends CustomPainter {
         radius: size.shortestSide / 2,
       ))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 4; // Increased border width for better visibility
+      ..strokeWidth = 3; // Increased border width for better visibility
 
     final Rect rect = Rect.fromLTWH(
       1, // Adjust for border width
@@ -374,7 +427,7 @@ class BorderPainter extends CustomPainter {
 
     final RRect roundedRect = RRect.fromRectAndRadius(
       rect,
-      const Radius.circular(20),
+      const Radius.circular(25),
     );
 
     canvas.drawRRect(roundedRect, paint);

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/module/home/widget/rotated_dotted_circular_image.dart';
+import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
@@ -55,17 +56,31 @@ class _MenuOptionState extends State<MenuOption> {
         return Stack(
           children: [
             Positioned(
-              top: -110,
-              right: -50,
+              // top: -0,
+              // right: -0,
               child: MyRippleEffectWidget(
                 onTap: _toggleMenu,
-                child: SizedBox(
-                  width: 300,
-                  height: 300,
-                  child: CustomPaint(
-                    painter: QuarterCirclePainter(),
+                child: Container(
+                  height: MediaQuery.of(context).size.height,
+                  width:  MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,  // Start of the gradient
+                        end: Alignment.bottomRight, // End of the gradient
+                        colors: [
+                         AppColors.shadeGreyColor.withOpacity(0.3) ,// First color
+                          AppColors.shadeGrey1Color.withOpacity(0.3) // First color
+                        ],
+                      ),
                   ),
                 ),
+                // child: SizedBox(
+                //   width: 300,
+                //   height: 300,
+                //   child: CustomPaint(
+                //     painter: QuarterCirclePainter(),
+                //   ),
+                // ),
               ),
             ),
 

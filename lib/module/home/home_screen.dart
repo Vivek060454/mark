@@ -135,6 +135,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               () => homeController.isOuLoading.value
                                   ? const SizedBox()
                                   : Container(
+                                height: 36.dp,
                                       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
@@ -159,9 +160,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                               ),
                                             ),
                                           ),
-                                          // SizedBox(
-                                          //   width: 6.dp,
-                                          // ),
+                                          SizedBox(
+                                            width: 4.dp,
+                                          ),
                                           AppText(
                                             text: AppSharedPreference.getOuShortName ?? '',
                                             fontWeight: FontWeight.w600,

@@ -38,7 +38,7 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.only(right: 11,top: 4),
       child: Center(
         child: AnimatedBuilder(
           animation: _controller,
@@ -53,18 +53,18 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
           child: Badge.count(
             count: 1,
             child: SizedBox(
-              width: 40, // Slightly larger to accommodate the rotating border
-              height: 40,
+              width: 44, // Slightly larger to accommodate the rotating border
+              height: 44,
               child: Center(
                 child: ClipOval(
                   child: roundNetworkCacheImgWidget(
                     imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                    height: 32,
-                    width: 32,
+                    height: 36,
+                    width: 36,
                     errorWidget: (p0, p1, p2) => Image.file(
                       File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                      height: 32,
-                      width: 32,
+                      height: 36,
+                      width: 36,
                       fit: BoxFit.cover,),
                   ),
                 ),
