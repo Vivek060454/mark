@@ -108,12 +108,14 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          SizedBox(height: 8.dp),
+
                           if ((argument ?? '') == 'profile')
                             GestureDetector(
                                 onTap: () => Navigator.pop(context),
                                 child: Icon(
                                   Icons.arrow_back,
-                                  size: 40.dp,
+                                  // size: 40.dp,
                                 )),
                           SizedBox(height: 8.h),
                           // AppText(
