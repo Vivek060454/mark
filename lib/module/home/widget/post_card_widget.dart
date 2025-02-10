@@ -245,6 +245,8 @@ class PostCard extends StatelessWidget {
                 message: AppString().moreOptions, // Tooltip message
                 child: post.isUserPost == 1
                     ? PopupMenuButton<String>(
+                  shape: CustomPopupShape(),
+                  offset: Offset(0, 44),
                   onSelected: (option) => _onMenuOptionSelected(option,context),
                   itemBuilder: (BuildContext context) {
                     return [
@@ -289,6 +291,8 @@ class PostCard extends StatelessWidget {
                   },
                   icon: const Icon(Icons.more_vert), // Menu icon
                 ) : PopupMenuButton<String>(
+                  shape: CustomPopupShape(),
+                  offset: Offset(0, 44),
                   onSelected: (option) => _onMenuOptionSelected(option,context),
                   itemBuilder: (BuildContext context) {
                     return [
@@ -607,5 +611,72 @@ class MediaGrid extends StatelessWidget {
           ),
       ],
     );
+  }
+}
+
+
+class CustomPopupShape extends ShapeBorder {
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
+    const double radius = 12.0;
+    const double arrowWidth = 24.0;
+    const double arrowHeight = 15.0;
+    const double arrowShift = 32.0;
+
+    Path path = Path()
+      ..moveTo(rect.left + radius, rect.top)
+      ..lineTo(rect.center.dx - arrowWidth / 2 + arrowShift, rect.top)
+      ..lineTo(rect.center.dx + arrowShift, rect.top - arrowHeight)
+      ..lineTo(rect.center.dx + arrowWidth / 2 + arrowShift, rect.top)
+      ..lineTo(rect.right - radius, rect.top)
+      ..arcToPoint(Offset(rect.right, rect.top + radius), radius: Radius.circular(radius))
+      ..lineTo(rect.right, rect.bottom - radius)
+      ..arcToPoint(Offset(rect.right - radius, rect.bottom), radius: Radius.circular(radius))
+      ..lineTo(rect.left + radius, rect.bottom)
+      ..arcToPoint(Offset(rect.left, rect.bottom - radius), radius: Radius.circular(radius))
+      ..lineTo(rect.left, rect.top + radius)
+      ..arcToPoint(Offset(rect.left + radius, rect.top), radius: Radius.circular(radius))
+      ..close();
+    return path;
+  }
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    // Shadow paint
+    final Paint shadowPaint = Paint()
+      ..color = Colors.transparent // Adjust shadow opacity
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8); // Blur effect
+
+    // Inflate the rect more at the top to shift the shadow upward
+    final Rect inflatedRect = Rect.fromLTRB(
+      rect.left - 4, // Inflate left
+      rect.top - 15,  // Inflate top more to shift shadow upward
+      rect.right + 8, // Inflate right
+      rect.bottom + 8, // Inflate bottom
+    );
+
+    // Draw the shadow
+    final Path shadowPath = getOuterPath(inflatedRect); // Use the inflated rect
+    canvas.drawPath(shadowPath, shadowPaint);
+
+    // Main shape paint
+    final Paint shapePaint = Paint()
+      ..color = Colors.transparent // Background color of the popup
+      ..style = PaintingStyle.fill;
+
+    // Draw the main shape
+    final Path shapePath = getOuterPath(rect);
+    canvas.drawPath(shapePath, shapePaint);
+  }
+
+  @override
+  ShapeBorder scale(double t) => this;
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) {
+    return getOuterPath(rect, textDirection: textDirection);
   }
 }
