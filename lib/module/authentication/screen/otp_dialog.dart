@@ -79,7 +79,7 @@ Future<void> enterOTP() async {
                           SizedBox(height: 2.h),
                           Center(
                             child: AppText(
-                              textAlign: TextAlign.center,
+                              // textAlign: TextAlign.center,
                               text: AppString().codeSentTO,
                               fontSize: 14.dp,
                               fontWeight: FontWeight.w400,
@@ -89,7 +89,7 @@ Future<void> enterOTP() async {
                           authController.tabIndex.value == 0
                               ? Center(
                                   child: AppText(
-                                    text: AppString().mobileNumber,
+                                    text: '${AppString().registered} ${AppString().mobileNumber}',
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.grey,
@@ -97,7 +97,7 @@ Future<void> enterOTP() async {
                                 )
                               : Center(
                                   child: AppText(
-                                    text: AppString().emailAddress,
+                                    text: '${AppString().registered} ${AppString().emailAddress}',
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.grey,
@@ -119,32 +119,34 @@ Future<void> enterOTP() async {
                             ),
                           ),
                           SizedBox(height: 4.h),
-                          Pinput(
-                            length: 6,
-                            onCompleted: (pin) =>
-                                authController.isOTPFilled.value = true,
-                            onChanged: (pin) {
-                              if (pin.length == 6) {
-                                authController.isOTPFilled.value = true;
-                              } else {
-                                authController.isOTPFilled.value = false;
-                              }
-                            },
-                            controller: authController.otpCon,
-                            defaultPinTheme: PinTheme(
-                              width: 42,
-                              height: 50,
-                              textStyle: TextStyle(
-                                fontSize: 20,
-                                color: AppColors.blackTabHeading,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: AppColors.textFieldBorderColor,
-                                  width: 1,
+                          Center(
+                            child: Pinput(
+                              length: 6,
+                              onCompleted: (pin) =>
+                                  authController.isOTPFilled.value = true,
+                              onChanged: (pin) {
+                                if (pin.length == 6) {
+                                  authController.isOTPFilled.value = true;
+                                } else {
+                                  authController.isOTPFilled.value = false;
+                                }
+                              },
+                              controller: authController.otpCon,
+                              defaultPinTheme: PinTheme(
+                                width: 42,
+                                height: 50,
+                                textStyle: TextStyle(
+                                  fontSize: 20,
+                                  color: AppColors.blackTabHeading,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                borderRadius: BorderRadius.circular(10),
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: AppColors.textFieldBorderColor,
+                                    width: 1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
                               ),
                             ),
                           ),

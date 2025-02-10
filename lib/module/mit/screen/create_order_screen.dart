@@ -114,214 +114,196 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: ClipRRect(
         borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(30), topRight: Radius.circular(30)),
         child: Obx(
-          () => mitController.isChannelLoading.value
+              () => mitController.isChannelLoading.value
               ? SizedBox(
-                  height: MediaQuery.of(context).size.height / 2.4,
-                  child: loadingWidget(),
-                )
+            height: MediaQuery.of(context).size.height / 2.4,
+            child: loadingWidget(),
+          )
               : (mitController.channelDataModel.value.data ?? []).isEmpty
-                  ? SizedBox(
-                      height: MediaQuery.of(context).size.height / 2.4,
-                      child: Center(
-                        child: AppText(
-                          text: AppString().noDataFound,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 17.dp,
-                          textAlign: TextAlign.center,
-                          letterSpacing: 0.5,
+              ? SizedBox(
+            height: MediaQuery.of(context).size.height / 2.4,
+            child: Center(
+              child: AppText(
+                text: AppString().noDataFound,
+                fontWeight: FontWeight.w400,
+                fontSize: 17.dp,
+                textAlign: TextAlign.center,
+                letterSpacing: 0.5,
+              ),
+            ),
+          )
+              : ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(context).size.height * 0.75,
+            ),
+            child: IntrinsicHeight(
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: AppColors.lightShadeGreyColor,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: IconButton(
+                          onPressed: () {
+                            Get.back();
+                          },
+                          icon: Icon(
+                            Icons.close,
+                            color: AppColors.redGradient1,
+                          ),
                         ),
                       ),
-                    )
-                  : ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight: MediaQuery.of(context).size.height * 0.75,
-                      ),
-                      child: IntrinsicHeight(
-                        child: Container(
-                          decoration: const BoxDecoration(
-                            color: AppColors.lightShadeGreyColor,
-                            // borderRadius: BorderRadius.only(
-                            //     topLeft: Radius.circular(30), topRight: Radius.circular(30))
+                      const SizedBox(height: 5),
+                      Row(
+                        children: [
+                          AppText(
+                            text: AppString().enterOutletName,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blackTabHeading,
+                            fontFamily:
+                            AppString.tcccFontFamilyName,
                           ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: Form(
-                              key: _formKey,
-                              child: SingleChildScrollView(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Align(
-                                      alignment: Alignment.topRight,
-                                      child: IconButton(
-                                        onPressed: () {
-                                          Get.back();
-                                        },
-                                        icon: Icon(
-                                          Icons.close,
-                                          color: AppColors.redGradient1,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 5),
-                                    Row(
-                                      children: [
-                                        AppText(
-                                          text: AppString().enterOutletName,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.blackTabHeading,
-                                          fontFamily:
-                                              AppString.tcccFontFamilyName,
-                                        ),
-                                        // AppText(
-                                        //   text: ' *',
-                                        //   fontSize: 16,
-                                        //   fontWeight: FontWeight.w400,
-                                        //   color: AppColors.red,
-                                        // ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 12),
-                                    CustomTextField(
-                                      controller: mitController.outletNameCon,
-                                      textCapitalization:
-                                          TextCapitalization.sentences,
-                                      validator: (value) {
-                                        if (value == null || value.isEmpty) {
-                                          return AppString().pleaseEnterOutlet;
-                                        }
-                                        // Check if value contains only alphanumeric characters and spaces
-                                        if (!RegExp(r'^[a-zA-Z0-9\s]+$')
-                                            .hasMatch(value)) {
-                                          return AppString().onlyNumberLetter;
-                                        }
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      CustomTextField(
+                        controller: mitController.outletNameCon,
+                        textCapitalization:
+                        TextCapitalization.sentences,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return AppString().pleaseEnterOutlet;
+                          }
+                          if (!RegExp(r'^[a-zA-Z0-9\s]+$')
+                              .hasMatch(value)) {
+                            return AppString().onlyNumberLetter;
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 20),
+                      Row(
+                        children: [
+                          AppText(
+                            text: AppString().selectChannel,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blackTabHeading,
+                            fontFamily:
+                            AppString.tcccFontFamilyName,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
 
-                                        return null;
-                                      },
-                                    ),
-                                    const SizedBox(height: 20),
-                                    Row(
-                                      children: [
-                                        AppText(
-                                          text: AppString().selectChannel,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.blackTabHeading,
-                                          fontFamily:
-                                              AppString.tcccFontFamilyName,
-                                        ),
-                                        // AppText(
-                                        //   text: ' *',
-                                        //   fontSize: 16,
-                                        //   fontWeight: FontWeight.w400,
-                                        //   color: AppColors.red,
-                                        // ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 12),
-                                    mitController.channelList.isEmpty
-                                        ? const Center(
-                                            child: CircularProgressIndicator())
-                                        : Wrap(
-                                            spacing: 8,
-                                            runSpacing: 8,
-                                            children: mitController.channelList
-                                                .map(
-                                                  (channel) =>
-                                                      _buildChannelButton(
-                                                          channel),
-                                                )
-                                                .toList(),
-                                          ),
-                                    const SizedBox(height: 40),
-                                    SizedBox(
-                                      width: double.infinity,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 58.0),
-                                        child: ElevatedButton(
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: AppColors.redColor,
-                                            padding: const EdgeInsets.symmetric(
-                                                vertical: 16),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                            ),
-                                          ),
-                                          onPressed: () {
-                                            log('onPressed message');
-                                            if (_formKey.currentState!
-                                                .validate()) {
-                                              log('validate message');
-
-                                              if (mitController.selectChannelId
-                                                      .value.isNotEmpty &&
-                                                  mitController
-                                                          .channelIndex.value !=
-                                                      -1) {
-                                                //TODO add capital letter
-                                                if (widget.isEdit) {
-                                                  Get.back();
-                                                  if (mitController
-                                                          .editFormDataModel
-                                                          .value
-                                                          .orders!
-                                                          .channelId
-                                                          .toString() ==
-                                                      mitController
-                                                          .selectChannelId
-                                                          .value) {
-                                                    getEditApiCall();
-                                                  }
-                                                } else {
-                                                  Get.back();
-
-                                                  Get.to(TaskFormScreenV2(
-                                                    isEdit: widget.isEdit,
-                                                  ));
-                                                }
-                                              } else if (mitController
-                                                      .selectChannel
-                                                      .value
-                                                      .isEmpty ||
-                                                  mitController.selectChannelId
-                                                      .value.isEmpty) {
-                                                AppSnackBar.showSnackBar(
-                                                  title: AppString().errorWord,
-                                                  message: AppString()
-                                                      .pleaseSelectChannel,
-                                                );
-                                              }
-                                            }
-                                          },
-                                          child:  Text(
-                                            AppString().moveToTask,
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 20),
-                                  ],
+                                mitController.channelList.isEmpty
+                                    ? const Center(
+                                    child: CircularProgressIndicator())
+                                    : Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: mitController.channelList
+                                      .map(
+                                        (channel) =>
+                                        _buildChannelButton(
+                                            channel),
+                                  )
+                                      .toList(),
                                 ),
+                                const SizedBox(height: 20),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      // Sticky Button at Bottom
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16.0, vertical: 12),
+                        child: Center(
+                          child: SizedBox(
+                            width: MediaQuery.sizeOf(context).width/2,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.redColor,
+                                padding:
+                                const EdgeInsets.symmetric(vertical: 16),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                              onPressed: () {
+                                log('onPressed message');
+                                if (_formKey.currentState!.validate()) {
+                                  log('validate message');
+                                  if (mitController.selectChannelId.value
+                                      .isNotEmpty &&
+                                      mitController.channelIndex.value !=
+                                          -1) {
+                                    if (widget.isEdit) {
+                                      Get.back();
+                                      if (mitController.editFormDataModel
+                                          .value.orders!.channelId
+                                          .toString() ==
+                                          mitController
+                                              .selectChannelId.value) {
+                                        getEditApiCall();
+                                      }
+                                    } else {
+                                      Get.back();
+                                      Get.to(TaskFormScreenV2(
+                                        isEdit: widget.isEdit,
+                                      ));
+                                    }
+                                  } else if (mitController
+                                      .selectChannel.value.isEmpty ||
+                                      mitController
+                                          .selectChannelId.value.isEmpty) {
+                                    AppSnackBar.showSnackBar(
+                                      title: AppString().errorWord,
+                                      message:
+                                      AppString().pleaseSelectChannel,
+                                    );
+                                  }
+                                }
+                              },
+                              child: AppText(
+                               text:  AppString().moveToTask,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                color: AppColors.white,
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
