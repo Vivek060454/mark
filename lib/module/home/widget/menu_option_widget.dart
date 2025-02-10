@@ -68,8 +68,8 @@ class _MenuOptionState extends State<MenuOption> {
                         begin: Alignment.topLeft,  // Start of the gradient
                         end: Alignment.bottomRight, // End of the gradient
                         colors: [
-                         AppColors.shadeGreyColor.withOpacity(0.3) ,// First color
-                          AppColors.shadeGrey1Color.withOpacity(0.3) // First color
+                         AppColors.shadeGreyColor.withOpacity(0.6) ,// First color
+                          AppColors.shadeGrey1Color.withOpacity(0.6) // First color
                         ],
                       ),
                   ),
