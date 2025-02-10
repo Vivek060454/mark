@@ -268,7 +268,7 @@ class AppString {
 
   /// profile
   var edit = 'Edit';
-  var tnc = 'TNC';
+  var tnc = 'End-User License Agreement';
   var privacyPolicyCaps = 'Privacy policy';
   var disclaimer = 'Disclaimer';
   var support = 'Support';
