@@ -392,7 +392,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             }
             if (fromWhere == 'profile') {
               ProfileController controller = Get.find();
-              // Navigator.pop(Get.context!);
+              Navigator.pop(Get.context!);
               await controller.getUserProfileApi(
                 saveProfileImage: true,
               );
