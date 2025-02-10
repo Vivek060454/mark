@@ -317,7 +317,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             }
             if (fromWhere == 'profile') {
               Navigator.pop(Get.context!);
-              Get.forceAppUpdate();
+            await  Get.forceAppUpdate();
             } else {
               Get.offAllNamed(Routes.welcomeSplashScreen);
             }
@@ -396,7 +396,7 @@ class SelectLanguageAndAvatarController extends GetxController {
               await controller.getUserProfileApi(
                 saveProfileImage: true,
               );
-              Get.forceAppUpdate();
+             await Get.forceAppUpdate();
             } else {
               Get.offAllNamed(Routes.welcomeSplashScreen);
             }
