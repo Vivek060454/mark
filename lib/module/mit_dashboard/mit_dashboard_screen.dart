@@ -22,6 +22,7 @@ class MitDashboardScreen extends StatefulWidget {
 
 class _MitDashboardScreenState extends State<MitDashboardScreen> {
   final MitDashboardController mitDashboardController = Get.find();
+  final ScrollController _scrollController = ScrollController();
 
   // int _currentIndex = 0;
   // int _currentStep = 0;
@@ -33,7 +34,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
 
       mitDashboardController.currentHeight.value =
-          MediaQuery.of(context).size.height * 0.38;
+          MediaQuery.of(context).size.height * 0.30;
       fetchInitialData();
     });
   }
@@ -48,8 +49,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double minHeight = MediaQuery.of(context).size.height * 0.38;
-    final double maxHeight = MediaQuery.of(context).size.height * 0.88;
+    final double minHeight = MediaQuery.of(context).size.height * 0.30;
+    final double maxHeight = MediaQuery.of(context).size.height * 0.80;
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -73,17 +74,13 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
       ),
       body: GestureDetector(
         onVerticalDragUpdate: (details) {
-          mitDashboardController.currentHeight.value -= details.delta.dy;
-          if (mitDashboardController.currentHeight.value < minHeight) {
-            mitDashboardController.currentHeight.value = minHeight;
-          }
-          if (mitDashboardController.currentHeight.value > maxHeight) {
-            mitDashboardController.currentHeight.value = maxHeight;
-          }
+          mitDashboardController.currentHeight.value -= details.delta.dy * 20; // More sensitive to small drags
+          mitDashboardController.currentHeight.value = mitDashboardController.currentHeight.value.clamp(minHeight, maxHeight);
+          _scrollController.jumpTo(1.0);
         },
         onVerticalDragEnd: (details) {
-          if (mitDashboardController.currentHeight.value <
-              (maxHeight + minHeight) / 2) {
+          double midPoint = minHeight + (maxHeight - minHeight) * 0.1;
+          if (mitDashboardController.currentHeight.value < midPoint) {
             mitDashboardController.currentHeight.value = minHeight;
           } else {
             mitDashboardController.currentHeight.value = maxHeight;
@@ -148,20 +145,13 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
               child: Obx(
                 () => GestureDetector(
                   onVerticalDragUpdate: (details) {
-                    mitDashboardController.currentHeight.value -=
-                        details.delta.dy;
-                    if (mitDashboardController.currentHeight.value <
-                        minHeight) {
-                      mitDashboardController.currentHeight.value = minHeight;
-                    }
-                    if (mitDashboardController.currentHeight.value >
-                        maxHeight) {
-                      mitDashboardController.currentHeight.value = maxHeight;
-                    }
+                    mitDashboardController.currentHeight.value -= details.delta.dy * 20; // More sensitive to small drags
+                    mitDashboardController.currentHeight.value = mitDashboardController.currentHeight.value.clamp(minHeight, maxHeight);
+                    _scrollController.jumpTo(1.0);
                   },
                   onVerticalDragEnd: (details) {
-                    if (mitDashboardController.currentHeight.value <
-                        (maxHeight + minHeight) / 2) {
+                    double midPoint = minHeight + (maxHeight - minHeight) * 0.1;
+                    if (mitDashboardController.currentHeight.value < midPoint) {
                       mitDashboardController.currentHeight.value = minHeight;
                     } else {
                       mitDashboardController.currentHeight.value = maxHeight;
@@ -224,6 +214,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                         padding:
                                             const EdgeInsets.only(bottom: 0),
                                         child: ListView.builder(
+                                          physics: mitDashboardController.currentHeight.value ==
+                                              MediaQuery.of(context).size.height * 0.30
+                                              ? NeverScrollableScrollPhysics()
+                                              : ScrollPhysics(),
                                           scrollDirection: Axis.vertical,
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 2),
