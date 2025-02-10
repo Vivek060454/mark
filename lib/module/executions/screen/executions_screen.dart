@@ -292,7 +292,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                       child: CustomListView<OuList>(
                                         scrollDirection: Axis.horizontal,
                                         padding: EdgeInsets.zero,
-                                        controller: executionsController.scrollControllerOu,
                                         listOfData:
                                             executionsController.ouModel.value.data ??
                                                 [],
@@ -310,31 +309,44 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         .getHashTagApi(ou.id ?? 1);
                                                   },
                                                   child: Opacity(
-                                                    opacity:executionsController.selectedIndexOu.value ==ou.id?1.0: 0.3,
+                                                    opacity: executionsController
+                                                                .selectedIndexOu
+                                                                .value ==
+                                                            ou.id
+                                                        ? 1.0
+                                                        : 0.3,
                                                     child: Container(
-                                                      padding: const EdgeInsets.all(4),
-                                                                                            //       decoration: BoxDecoration(
-                                                                                            //           borderRadius:
-                                                                                            //               BorderRadius.circular(8),
-                                                                                            //           // border: executionsController.selectedIndexOu.value ==ou.id
-                                                                                            //           //     ? Border.all(
-                                                                                            //           //         color: AppColors
-                                                                                            //           //             .outlineColor)
-                                                                                            //           //     : null
-                                                                                            // ),
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              4),
+                                                      //       decoration: BoxDecoration(
+                                                      //           borderRadius:
+                                                      //               BorderRadius.circular(8),
+                                                      //           // border: executionsController.selectedIndexOu.value ==ou.id
+                                                      //           //     ? Border.all(
+                                                      //           //         color: AppColors
+                                                      //           //             .outlineColor)
+                                                      //           //     : null
+                                                      // ),
                                                       child: Column(
                                                         children: [
                                                           squareNetworkCacheImgWidget(
-                                                              fit: BoxFit.contain,
-                                                              imageUrl: ou.image ?? '',
+                                                              fit: BoxFit
+                                                                  .contain,
+                                                              imageUrl:
+                                                                  ou.image ??
+                                                                      '',
                                                               height: 50.dp),
                                                           SizedBox(
                                                             height: 4.dp,
                                                           ),
                                                           AppText(
-                                                              text: ou.acronyms ?? '',
+                                                              text:
+                                                                  ou.acronyms ??
+                                                                      '',
                                                               fontWeight:
-                                                                  FontWeight.w600,
+                                                                  FontWeight
+                                                                      .w600,
                                                               fontSize: 12.dp,
                                                               color: ou.colorCode !=
                                                                           null &&
@@ -374,7 +386,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(
-                                  right: 16.0,),
+                                  right: 16.0,
+                                ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
@@ -423,30 +436,35 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           // bool isSelected = executionsController
                                           //         .selectedHashtagIndexOu.value ==
                                           //     (isDay ? index : index);
-                                      
+
                                           return MyRippleEffectWidget(
                                             onTap: () {
                                               if (!isDay) {
                                                 executionsController
                                                     .selectedHashtagIndexOu
                                                     .value = index;
-                                                executionsController.getGalleryApi(
-                                                    selectedHashtag: item.id ?? 0,
-                                                    selectedIndexOfOu:
-                                                        executionsController
-                                                            .selectedIndexOu.value,
-                                                    page: 1,
-                                                    type: 'days');
+                                                executionsController
+                                                    .getGalleryApi(
+                                                        selectedHashtag:
+                                                            item.id ?? 0,
+                                                        selectedIndexOfOu:
+                                                            executionsController
+                                                                .selectedIndexOu
+                                                                .value,
+                                                        page: 1,
+                                                        type: 'days');
                                               } else {
                                                 // Handle Hashtag selection logic
                                                 executionsController
                                                     .selectedHashtagIndexOu
                                                     .value = index;
-                                                executionsController.getGalleryApi(
+                                                executionsController
+                                                    .getGalleryApi(
                                                   selectedHashtag: item.id ?? 0,
                                                   selectedIndexOfOu:
                                                       executionsController
-                                                          .selectedIndexOu.value,
+                                                          .selectedIndexOu
+                                                          .value,
                                                   type: 'hashtag',
                                                   page: 1,
                                                 );
@@ -454,20 +472,24 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               log('${executionsController.selectedHashtagIndexOu.value}');
                                             },
                                             child: !isDay
-                                                ? item.name == 'Live'//AppString.live
+                                                ? item.name ==
+                                                        'Live' //AppString.live
                                                     ? Padding(
                                                         padding:
-                                                            const EdgeInsets.only(
+                                                            const EdgeInsets
+                                                                .only(
                                                                 right: 8,
                                                                 top: 4,
                                                                 bottom: 4),
                                                         child: Obx(
                                                           () => Container(
                                                             padding:
-                                                                const EdgeInsets.all(
-                                                                    8),
-                                                            decoration: BoxDecoration(
-                                                              shape: BoxShape.circle,
+                                                                const EdgeInsets
+                                                                    .all(8),
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              shape: BoxShape
+                                                                  .circle,
                                                               border: Border.all(
                                                                   color: AppColors
                                                                       .outlineColor),
@@ -483,7 +505,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                       ? 14.dp
                                                                       : 12.dp,
                                                                   fontWeight:
-                                                                      FontWeight.w700,
+                                                                      FontWeight
+                                                                          .w700,
                                                                   color: AppColors
                                                                       .primaryColor1),
                                                             ),
@@ -491,21 +514,24 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         ))
                                                     : Padding(
                                                         padding:
-                                                            const EdgeInsets.only(
+                                                            const EdgeInsets
+                                                                .only(
                                                                 right: 8,
                                                                 top: 4,
                                                                 bottom: 4),
-                                                        child: Obx(() => AnimatedDays(
-                                                              name: item.name ?? ' ',
-                                                              fontSize:
-                                                                  executionsController
+                                                        child: Obx(
+                                                            () => AnimatedDays(
+                                                                  name:
+                                                                      item.name ??
+                                                                          ' ',
+                                                                  fontSize: executionsController
                                                                               .selectedHashtagIndexOu
                                                                               .value ==
                                                                           index
                                                                       ? 13.dp
                                                                       : 11.dp,
-                                                            ))
-                                      
+                                                                ))
+
                                                         // Container(
                                                         //   padding: const EdgeInsets
                                                         //       .all(8),
@@ -529,15 +555,19 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         // ),
                                                         )
                                                 : Padding(
-                                                    padding: const EdgeInsets.only(
-                                                        right: 16,
-                                                        top: 10,
-                                                        bottom: 10),
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            right: 16,
+                                                            top: 10,
+                                                            bottom: 10),
                                                     child: Obx(
                                                       () => Container(
-                                                        padding: const EdgeInsets
-                                                            .symmetric(horizontal: 8),
-                                                        decoration: BoxDecoration(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
+                                                                horizontal: 8),
+                                                        decoration:
+                                                            BoxDecoration(
                                                           color: executionsController
                                                                       .selectedHashtagIndexOu
                                                                       .value ==
@@ -546,8 +576,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                   .primaryColor1
                                                               : AppColors.white,
                                                           borderRadius:
-                                                              BorderRadius.circular(
-                                                                  15),
+                                                              BorderRadius
+                                                                  .circular(15),
                                                           border: Border.all(
                                                               color: AppColors
                                                                   .outlineColor),
@@ -563,7 +593,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                         .selectedHashtagIndexOu
                                                                         .value ==
                                                                     index
-                                                                ? AppColors.white
+                                                                ? AppColors
+                                                                    .white
                                                                 : AppColors
                                                                     .containerShadesColor,
                                                           ),
@@ -599,7 +630,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                     : Expanded(
                         child: Padding(
                           padding: const EdgeInsets.only(
-                            right: 16.0,),
+                            right: 16.0,
+                          ),
                           child: CustomGridView<GalleryList>(
                               listOfData: executionsController
                                       .galleryModel.value.data?.data ??
@@ -611,6 +643,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                               // listOfData: data ?? [],
                               controller: _scrollController,
                               itemBuilder: (context, gallery, index) {
+                                int localIndex = -1;
+                                if (index == 1) {
+                                  localIndex = index;
+                                }
                                 RxBool isLiked =
                                     (gallery.isLikesByAuthUser == 1).obs;
                                 RxInt likesCount = (gallery.likes ?? 0).obs;
@@ -623,9 +659,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           : EdgeInsets.zero,
                                       child: MyRippleEffectWidget(
                                         onTap: () async {
-                                          if (!await CheckInternetConnection().internetAvailable()) {
-                                          AppSnackBar.noInterNetSnackBar();
-                                          return;
+                                          if (!await CheckInternetConnection()
+                                              .internetAvailable()) {
+                                            AppSnackBar.noInterNetSnackBar();
+                                            return;
                                           }
                                           Get.to(
                                             PostDetailScreen(
@@ -633,276 +670,258 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               postId: gallery.id ?? 0,
                                             ),
                                           );
-                                          // showDialog(
-                                          //     context: context,
-                                          //     builder: (BuildContext context) {
-                                          //       return AlertDialog(
-                                          //           // backgroundColor: AppColors.black.withOpacity(0.8),
-                                          //           shape: RoundedRectangleBorder(
-                                          //             borderRadius:
-                                          //                 BorderRadius.circular(
-                                          //                     16.0),
-                                          //           ),
-                                          //           title: SizedBox(
-                                          //             width:
-                                          //                 MediaQuery.of(context)
-                                          //                     .size
-                                          //                     .width,
-                                          //             // Make dialog full width
-                                          //             height:
-                                          //                 MediaQuery.of(context)
-                                          //                         .size
-                                          //                         .height *
-                                          //                     0.7,
-                                          //             child: Column(
-                                          //               mainAxisAlignment:
-                                          //                   MainAxisAlignment
-                                          //                       .center,
-                                          //               children: [
-                                          //                 Align(
-                                          //                     alignment: Alignment
-                                          //                         .topRight,
-                                          //                     child: GestureDetector(
-                                          //                         onTap: () =>
-                                          //                             Navigator.pop(
-                                          //                                 context),
-                                          //                         child: const IconWidget(
-                                          //                             image: IconsAsset
-                                          //                                 .cancel))),
-                                          //                 SizedBox(
-                                          //                   height: 10.dp,
-                                          //                 ),
-                                          //                 ProductDetailCoursel<
-                                          //                     String?>(
-                                          //                   aspectRatio: 6 / 9,
-                                          //                   items:
-                                          //                       gallery.media ??
-                                          //                           [],
-                                          //                   itemBuilder: (context,
-                                          //                       image, index) {
-                                          //                     return ImageView(
-                                          //                       // height: 400.dp,
-                                          //                       size: size,
-                                          //                       image:
-                                          //                           image ?? '',
-                                          //                     );
-                                          //                   },
-                                          //                 ),
-                                          //               ],
-                                          //             ),
-                                          //           ));
-                                          //     });
                                         },
-                                        child: Stack(
+                                        child: Column(
                                           children: [
-                                            // Background image
-
-                                            squareNetworkCacheImgWidget(
-                                              height: 200.dp,
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              imageUrl: gallery.media?[0] ?? '',
-                                              radius: 8,
-                                            ),
-                                            // Comment icon
-                                            Positioned(
-                                              bottom: 5,
-                                              right: 5,
-                                              child: Column(
-                                                children: [
-                                                  MyRippleEffectWidget(
-                                                    onTap: () async {
-                                                      if (!await CheckInternetConnection()
-                                                          .internetAvailable()) {
-                                                        AppSnackBar
-                                                            .noInterNetSnackBar();
-                                                        return;
-                                                      }
-                                                      homeController
-                                                          .sharePostController(
-                                                              postId:
-                                                                  gallery.id ??
-                                                                      0);
-                                                      downloadAndShareImage(
-                                                          gallery.media?[0] ?? '',
-                                                          gallery.caption ?? '',
-                                                          '');
-                                                    },
-                                                    child: Container(
-                                                        padding:
-                                                            const EdgeInsets.all(
-                                                                13),
-                                                        decoration: BoxDecoration(
-                                                            shape:
-                                                                BoxShape.circle,
-                                                            color:
-                                                                AppColors.white),
-                                                        child: SvgPicture.asset(
-                                                            IconsAsset.share1)),
+                                            // Add static image above the second image
+                                            if (localIndex == 1)
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                  bottom: 5,
+                                                  right: 5,
+                                                ),
+                                                child: ClipRRect(
+                                                  borderRadius: BorderRadius.circular(15),
+                                                  child: SvgPicture.asset(
+                                                    IconsAsset.image,
+                                                    // Replace with your static image asset
+                                                    height: 100.dp,
+                                                    width: MediaQuery.of(context)
+                                                        .size
+                                                        .width,
+                                                    // Adjust the height as needed
+                                                    fit: BoxFit.contain,
                                                   ),
-                                                  SizedBox(height: 11.dp),
-                                                  MyRippleEffectWidget(
-                                                    onTap: () {
-                                                      homeController
-                                                          .getCommentController(
-                                                          page: 1,
-                                                          postId:
-                                                          gallery.id ??
-                                                              0);
-                                                      _buildBottomCommentSheet(
-                                                          gallery.id ?? 0);
-                                                    },
-                                                    child: Column(
-                                                      children: [
-                                                        Container(
+                                                ),
+                                              ),
+                                            Stack(
+                                              children: [
+                                                // Background image
+
+                                                squareNetworkCacheImgWidget(
+                                                  height: 200.dp,
+                                                  width: MediaQuery.of(context)
+                                                      .size
+                                                      .width,
+                                                  imageUrl:
+                                                      gallery.media?[0] ?? '',
+                                                  radius: 8,
+                                                ),
+                                                // Comment icon
+                                                Positioned(
+                                                  bottom: 5,
+                                                  right: 5,
+                                                  child: Column(
+                                                    children: [
+                                                      MyRippleEffectWidget(
+                                                        onTap: () async {
+                                                          if (!await CheckInternetConnection()
+                                                              .internetAvailable()) {
+                                                            AppSnackBar
+                                                                .noInterNetSnackBar();
+                                                            return;
+                                                          }
+                                                          homeController
+                                                              .sharePostController(
+                                                                  postId: gallery
+                                                                          .id ??
+                                                                      0);
+                                                          downloadAndShareImage(
+                                                              gallery.media?[
+                                                                      0] ??
+                                                                  '',
+                                                              gallery.caption ??
+                                                                  '',
+                                                              '');
+                                                        },
+                                                        child: Container(
                                                             padding:
-                                                            const EdgeInsets
-                                                                .all(6),
-                                                            decoration:
-                                                            BoxDecoration(
+                                                                const EdgeInsets
+                                                                    .all(13),
+                                                            decoration: BoxDecoration(
                                                                 shape: BoxShape
                                                                     .circle,
                                                                 color: AppColors
                                                                     .white),
-                                                            child:
-                                                            SvgPicture.asset(
-                                                              IconsAsset.comment1,
-                                                              height: 24.dp,
-                                                              width: 24.dp,
-                                                            )),
-                                                        SizedBox(height: 2.dp),
-                                                        AppText(
-                                                          text: NumberFormatter()
-                                                              .formatNumber(gallery
-                                                              .comments ??
-                                                              0),
-                                                          fontWeight:
-                                                          FontWeight.w400,
-                                                          fontSize: 12.dp,
-                                                          color: AppColors.white,
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  SizedBox(height: 2.dp),
-
-                                                  Obx(
-                                                    () => MyRippleEffectWidget(
-                                                      onTap: () async {
-                                                        if (!await CheckInternetConnection()
-                                                            .internetAvailable()) {
-                                                          AppSnackBar
-                                                              .noInterNetSnackBar();
-                                                          return;
-                                                        }
-                                                        if (isLiked.value) {
-                                                          isLiked.value =
-                                                              false; // Dislike
-                                                          likesCount.value--;
-                                                          gallery.isLikesByAuthUser =
-                                                              0;
+                                                            child: SvgPicture
+                                                                .asset(IconsAsset
+                                                                    .share1)),
+                                                      ),
+                                                      SizedBox(height: 11.dp),
+                                                      MyRippleEffectWidget(
+                                                        onTap: () {
                                                           homeController
-                                                              .disLikePostController(
+                                                              .getCommentController(
+                                                                  page: 1,
                                                                   postId: gallery
                                                                           .id ??
                                                                       0);
-                                                        } else {
-                                                          isLiked.value =
-                                                              true; // Like
-                                                          likesCount.value++;
-                                                          gallery.isLikesByAuthUser =
-                                                              1;
-                                                          homeController
-                                                              .likePostController(
-                                                                  postId: gallery
-                                                                          .id ??
-                                                                      0);
-                                                        }
-                                                      },
-                                                      child: Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                  .all(11),
-                                                          decoration:
-                                                              BoxDecoration(
+                                                          _buildBottomCommentSheet(
+                                                              gallery.id ?? 0);
+                                                        },
+                                                        child: Column(
+                                                          children: [
+                                                            Container(
+                                                                padding:
+                                                                    const EdgeInsets
+                                                                        .all(6),
+                                                                decoration: BoxDecoration(
+                                                                    shape: BoxShape
+                                                                        .circle,
+                                                                    color: AppColors
+                                                                        .white),
+                                                                child:
+                                                                    SvgPicture
+                                                                        .asset(
+                                                                  IconsAsset
+                                                                      .comment1,
+                                                                  height: 24.dp,
+                                                                  width: 24.dp,
+                                                                )),
+                                                            SizedBox(
+                                                                height: 2.dp),
+                                                            AppText(
+                                                              text: NumberFormatter()
+                                                                  .formatNumber(
+                                                                      gallery.comments ??
+                                                                          0),
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w400,
+                                                              fontSize: 12.dp,
+                                                              color: AppColors
+                                                                  .white,
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      SizedBox(height: 2.dp),
+                                                      Obx(
+                                                        () =>
+                                                            MyRippleEffectWidget(
+                                                          onTap: () async {
+                                                            if (!await CheckInternetConnection()
+                                                                .internetAvailable()) {
+                                                              AppSnackBar
+                                                                  .noInterNetSnackBar();
+                                                              return;
+                                                            }
+                                                            if (isLiked.value) {
+                                                              isLiked.value =
+                                                                  false; // Dislike
+                                                              likesCount
+                                                                  .value--;
+                                                              gallery.isLikesByAuthUser =
+                                                                  0;
+                                                              homeController
+                                                                  .disLikePostController(
+                                                                      postId:
+                                                                          gallery.id ??
+                                                                              0);
+                                                            } else {
+                                                              isLiked.value =
+                                                                  true; // Like
+                                                              likesCount
+                                                                  .value++;
+                                                              gallery.isLikesByAuthUser =
+                                                                  1;
+                                                              homeController
+                                                                  .likePostController(
+                                                                      postId:
+                                                                          gallery.id ??
+                                                                              0);
+                                                            }
+                                                          },
+                                                          child: Container(
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(11),
+                                                              decoration: BoxDecoration(
                                                                   shape: BoxShape
                                                                       .circle,
                                                                   color: AppColors
                                                                       .white),
-                                                          child: SvgPicture.asset(
-                                                            isLiked.value
-                                                                ? IconsAsset
-                                                                    .favorite // Show liked icon
-                                                                : IconsAsset
-                                                                    .favoriteIcon,
-                                                            height: 16.dp,
-                                                            width: 16.dp,
-                                                          )),
-                                                    ),
-                                                  ),
-                                                  SizedBox(height: 2.dp),
-                                                  Obx(
-                                                    () => MyRippleEffectWidget(
-                                                      onTap: () {
-                                                        homeController
-                                                            .getPostLikeListController(
-                                                                page: 1,
-                                                                postId:
-                                                                    gallery.id ??
-                                                                        0);
-                                                        _buildBottomLikeSheet(
-                                                            gallery.id ?? 0);
-                                                      },
-                                                      child: AppText(
-                                                        text: NumberFormatter()
-                                                            .formatNumber(
-                                                                likesCount.value),
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        fontSize: 12.dp,
-                                                        color: AppColors.white,
+                                                              child: SvgPicture
+                                                                  .asset(
+                                                                isLiked.value
+                                                                    ? IconsAsset
+                                                                        .favorite // Show liked icon
+                                                                    : IconsAsset
+                                                                        .favoriteIcon,
+                                                                height: 16.dp,
+                                                                width: 16.dp,
+                                                              )),
+                                                        ),
                                                       ),
-                                                    ),
+                                                      SizedBox(height: 2.dp),
+                                                      Obx(
+                                                        () =>
+                                                            MyRippleEffectWidget(
+                                                          onTap: () {
+                                                            homeController
+                                                                .getPostLikeListController(
+                                                                    page: 1,
+                                                                    postId:
+                                                                        gallery.id ??
+                                                                            0);
+                                                            _buildBottomLikeSheet(
+                                                                gallery.id ??
+                                                                    0);
+                                                          },
+                                                          child: AppText(
+                                                            text: NumberFormatter()
+                                                                .formatNumber(
+                                                                    likesCount
+                                                                        .value),
+                                                            fontWeight:
+                                                                FontWeight.w400,
+                                                            fontSize: 12.dp,
+                                                            color:
+                                                                AppColors.white,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      SizedBox(height: 6.dp),
+                                                    ],
                                                   ),
-                                                  SizedBox(height: 6.dp),
-
-                                                ],
-                                              ),
-                                            ),
-                                            // Text container on the left
-                                            Positioned(
-                                              bottom: 5,
-                                              left: 5,
-                                              child: Row(
-                                                children: [
-                                                  // Profile image
-                                                  roundNetworkCacheImgWidget(
-                                                    imageUrl: gallery
-                                                            .postUserProfileImage ??
-                                                        '',
-                                                    height: 22.dp,
-                                                    width: 22.dp,
-                                                  ),
-                                                  // Text details
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            left: 5),
-                                                    child: AppText(
-                                                      text:
-                                                          gallery.postUserName ??
+                                                ),
+                                                // Text container on the left
+                                                Positioned(
+                                                  bottom: 5,
+                                                  left: 5,
+                                                  child: Row(
+                                                    children: [
+                                                      // Profile image
+                                                      roundNetworkCacheImgWidget(
+                                                        imageUrl: gallery
+                                                                .postUserProfileImage ??
+                                                            '',
+                                                        height: 22.dp,
+                                                        width: 22.dp,
+                                                      ),
+                                                      // Text details
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(left: 5),
+                                                        child: AppText(
+                                                          text: gallery
+                                                                  .postUserName ??
                                                               '',
-                                                      fontSize: 11.dp,
-                                                      fontWeight: FontWeight.w700,
-                                                      color: AppColors.white,
-                                                      maxLines: 1,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
+                                                          fontSize: 11.dp,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color:
+                                                              AppColors.white,
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
-                                                ],
-                                              ),
+                                                ),
+                                              ],
                                             ),
                                           ],
                                         ),
@@ -911,7 +930,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                               }),
                         ),
                       )),
-
                 SizedBox(
                   height: 20.dp,
                 )
@@ -925,20 +943,24 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
   Container arrowRight() {
     return Container(
-margin: const EdgeInsets.only(right: 6),
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: AppColors.white,
-                                        boxShadow: const [
-                                          BoxShadow(
-                                            color: AppColors.grey1TextColor,
-                                            blurRadius: 2.0,
-                                            offset: Offset(0, 2),
-                                            spreadRadius: 0,
-                                          ),
-                                        ],
-                                      ),
-                                      child: IconWidget(image: IconsAsset.rightArrow,height: 11.dp,padding: EdgeInsets.all(4),));
+        margin: const EdgeInsets.only(right: 6),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppColors.white,
+          boxShadow: const [
+            BoxShadow(
+              color: AppColors.grey1TextColor,
+              blurRadius: 2.0,
+              offset: Offset(0, 2),
+              spreadRadius: 0,
+            ),
+          ],
+        ),
+        child: IconWidget(
+          image: IconsAsset.rightArrow,
+          height: 11.dp,
+          padding: EdgeInsets.all(4),
+        ));
   }
 
   _buildBottomCommentSheet(int postId) {
