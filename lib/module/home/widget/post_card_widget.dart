@@ -252,24 +252,7 @@ class PostCard extends StatelessWidget {
                     return [
 
 
-                     PopupMenuItem<String>(
-                        value: AppString().delete,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            const IconWidget(image: IconsAsset.delete),
-                            SizedBox(
-                              width: 5.dp,
-                            ),
-                            AppText(
-                              text: AppString().delete,
-                              fontSize: 12.dp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.bottomTextColor,
-                            ),
-                          ],
-                        ),
-                      ),
+
                       PopupMenuItem<String>(
                         value: AppString().edit,
                         child: Row(
@@ -277,13 +260,31 @@ class PostCard extends StatelessWidget {
                           children: [
                             const IconWidget(image: IconsAsset.edit1),
                             SizedBox(
-                              width: 5.dp,
+                              width: 15.dp,
                             ),
                             AppText(
                                 text: AppString().edit,
                                 fontSize: 12.dp,
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.bottomTextColor),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: AppString().delete,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const IconWidget(image: IconsAsset.delete),
+                            SizedBox(
+                              width: 15.dp,
+                            ),
+                            AppText(
+                              text: AppString().delete,
+                              fontSize: 12.dp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bottomTextColor,
+                            ),
                           ],
                         ),
                       ),
@@ -305,12 +306,12 @@ class PostCard extends StatelessWidget {
                           children: [
                             const IconWidget(image: IconsAsset.report),
                             SizedBox(
-                              width: 5.dp,
+                              width: 15.dp,
                             ),
                             AppText(
                                 text: AppString().report,
                                 fontSize: 12.dp,
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.bottomTextColor),
                           ],
                         ),
@@ -504,7 +505,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
                 text: 'Top comments',
                 fontSize: 11.dp,
                 fontWeight: FontWeight.w400,
-                color: AppColors.black1TextColor,
+                color: AppColors.textHintColor,
               ),
               SizedBox(height: 8.dp),
               SizedBox(
@@ -544,19 +545,22 @@ class _CommentAnimationState extends State<CommentAnimation> {
               ),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppText(
-                text: comment.name ?? '',
-                fontWeight: FontWeight.w400,
-                fontSize: 11.dp,
-                color: AppColors.blackTextColor,),
-              AppText(text: comment.text ?? '',
-                fontWeight: FontWeight.w400,
-                fontSize: 11.dp,
-                color: AppColors.bottomTextColor,),
-            ],
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: comment.name ?? '',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 11.dp,
+                  color: AppColors.blackTextColor,),
+                AppText(text: comment.text ?? '',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 11.dp,
+                  color: AppColors.bottomTextColor,),
+              ],
+            ),
           ),
         ],
       ),

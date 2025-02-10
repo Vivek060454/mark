@@ -478,18 +478,20 @@ class _DialogPostState extends State<DialogPost> {
               onTap: homeController.isCompressing.value
                   ? null
                   : () async {
-                if (homeController.mediaFiles.isNotEmpty) {
-                  if (isEditing) {
-                    await homeController.compressAndProceed(isEditing,widget.existingPost!.id);
-                  } else {
-                    await homeController.compressAndProceed(isEditing,0);
-                  }
-                } else {
+
+                if (homeController.caption.text.isEmpty && homeController.mediaFiles.isEmpty) {
                   AppSnackBar.showSnackBar(
                     title: AppString().noMediaSelected,
                     message: AppString().pleaseSelectMediaBeforeSharing,
                     backgroundColor: AppColors.red,
                   );
+
+                } else {
+                  if (isEditing) {
+                    await homeController.compressAndProceed(isEditing,widget.existingPost!.id);
+                  } else {
+                    await homeController.compressAndProceed(isEditing,0);
+                  }
                 }
               },
               child: Container(
@@ -497,7 +499,11 @@ class _DialogPostState extends State<DialogPost> {
                 height: 40,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: homeController.mediaFiles.isNotEmpty ? AppColors.primaryColor1 : AppColors.containerGreyColor,
+                  color:
+                  // homeController.mediaFiles.isNotEmpty ?
+                  AppColors.primaryColor1 ,
+                        // :
+                  // AppColors.containerGreyColor,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -508,7 +514,10 @@ class _DialogPostState extends State<DialogPost> {
                       text: isEditing ? AppString().update : AppString().share,
                       fontSize: 14.dp,
                       fontWeight: FontWeight.w400,
-                      color: homeController.mediaFiles.isNotEmpty ? AppColors.white : AppColors.containerShadesColor,
+                      color:
+                      // homeController.mediaFiles.isNotEmpty ?
+                      AppColors.white,
+                          // : AppColors.containerShadesColor,
                     ),
                     const Spacer(),
                   ],

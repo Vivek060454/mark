@@ -112,6 +112,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                 homeController.caption.clear();
                                 homeController.mediaFiles.clear();
                                 showDialog(
+                                    barrierColor: AppColors.white.withOpacity(0.8),
+
                                     context: context,
                                     builder: (BuildContext context) {
                                       return AlertDialog(
@@ -332,6 +334,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                         homeController.mediaFiles.clear();
 
                                         showDialog(
+                                            barrierColor: AppColors.white.withOpacity(0.8),
+
                                             context: context,
                                             builder: (BuildContext context) {
                                               return AlertDialog(
