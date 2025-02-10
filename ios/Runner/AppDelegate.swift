@@ -10,7 +10,10 @@ import Firebase
   ) -> Bool {
     FirebaseApp.configure()
     GeneratedPluginRegistrant.register(with: self)
-
+   //below code to prevent screenshots
+        if let window = self.window {
+            window.isSecure = true
+        }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }

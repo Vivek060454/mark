@@ -7,6 +7,7 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../controller/profile_controller.dart';
@@ -48,8 +49,8 @@ apiCall()async{
         appBar: AppBar(
           backgroundColor: AppColors.white,
           elevation: 0,
-          centerTitle: true,
-          title: AppText(text: profileController.policyName.value,fontWeight: FontWeight.bold,fontSize: 16.dp,),
+          // centerTitle: true,
+          title: AppText(text: profileController.policyName.value.capitalize??'',fontWeight: FontWeight.bold,fontSize: 16.dp,),
           leading: MyRippleEffectWidget(
             onTap: () {
               Get.back();
@@ -82,7 +83,13 @@ apiCall()async{
 
           return Padding(
             padding: const EdgeInsets.all(16.0),
-            child: SingleChildScrollView(child: Html(data: contentToShow)),
+            child: SingleChildScrollView(child: Html(data: contentToShow,
+              onLinkTap: (url, _, __) {
+                if (url != null) {
+                  launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                }
+              },
+            )),
           );
         }),
       ),
