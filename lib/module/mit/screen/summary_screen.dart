@@ -555,9 +555,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ),
         ),
         floatingActionButton: SizedBox(
-          width: MediaQuery.sizeOf(context).width / 2.6,
+          width: MediaQuery.sizeOf(context).width /2.7,
+          height: MediaQuery.sizeOf(context).height*0.09,
           child: Padding(
-            padding: EdgeInsets.only(bottom: 60.dp),
+            padding: EdgeInsets.only(bottom: 24.dp),
             child: ElevatedButton(
               onPressed: () {
                 mitController.clearCons();
@@ -583,6 +584,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 elevation: 0, // Flat design
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
