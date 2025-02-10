@@ -174,6 +174,159 @@ class _ImageViewState extends State<ImageView> {
   }
 }
 
+
+
+
+class ImageViewV2 extends StatefulWidget {
+  const ImageViewV2({
+    super.key,
+    required this.size,
+    required this.image,
+    this.height,
+    this.borderRadius,
+  });
+
+  final Size size;
+  final String image;
+  final double? height;
+  final double? borderRadius;
+
+  @override
+  State<ImageViewV2> createState() => _ImageViewV2State();
+}
+
+class _ImageViewV2State extends State<ImageViewV2> {
+  VideoPlayerController? _videoController;
+  bool isVideoInitialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final trimmedUrl = widget.image.trim();
+    final isVideo = _isVideoFormat(trimmedUrl);
+
+    if (isVideo) {
+      _initializeVideo(trimmedUrl);
+    }
+  }
+
+  bool _isVideoFormat(String url) {
+    return url.toLowerCase().endsWith('.mp4') ||
+        url.toLowerCase().endsWith('.mkv') ||
+        url.toLowerCase().endsWith('.webm');
+  }
+
+  bool _isImageFormat(String url) {
+    return url.toLowerCase().endsWith('.png') ||
+        url.toLowerCase().endsWith('.jpg') ||
+        url.toLowerCase().endsWith('.jpeg') ||
+        url.toLowerCase().endsWith('.svg') ||
+        url.toLowerCase().endsWith('.jfif');
+  }
+
+  Future<void> _initializeVideo(String url) async {
+    final directory = await getApplicationDocumentsDirectory();
+    final filePath = '${directory.path}/${url.split('/').last}';
+
+    final file = File(filePath);
+    if (await file.exists()) {
+      _setupVideoPlayer(filePath);
+    } else {
+      // Assuming `FileStorageHelper` is implemented correctly
+      final storageHelper = FileStorageHelper();
+      final localPath = await storageHelper.downloadFile(url, url.split('/').last);
+      _setupVideoPlayer(localPath);
+    }
+  }
+
+  void _setupVideoPlayer(String filePath) {
+    _videoController = VideoPlayerController.file(File(filePath))
+      ..initialize().then((_) {
+        setState(() {
+          isVideoInitialized = true;
+          _videoController!.pause();
+        });
+      }).catchError((error) {
+        print('Error during video initialization: $error');
+      });
+  }
+
+  @override
+  void dispose() {
+    _videoController?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isImage = _isImageFormat(widget.image);
+    final bool isVideo = _isVideoFormat(widget.image);
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(widget.borderRadius ?? 16),
+      child: Container(
+        height: widget.height ?? 320,
+        width: widget.size.width,
+        color: Colors.grey[200],
+        child: isImage
+            ? Image.network(
+          widget.image,
+          fit: BoxFit.contain, // Ensures the image fills the space without distortion
+          width: widget.size.width,
+          height: widget.height ?? 320,
+        )
+            : isVideo && isVideoInitialized && _videoController != null
+            ? Stack(
+          children: [
+            AspectRatio(
+              aspectRatio: _videoController!.value.aspectRatio,
+              child: VideoPlayer(_videoController!),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: VideoProgressIndicator(
+                _videoController!,
+                allowScrubbing: true,
+                colors: VideoProgressColors(
+                  playedColor: Colors.red,
+                  bufferedColor: Colors.white,
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.center,
+              child: IconButton(
+                iconSize: 64,
+                icon: Icon(
+                  _videoController!.value.isPlaying
+                      ? Icons.pause_circle_filled
+                      : Icons.play_circle_filled,
+                  color: Colors.white,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _videoController!.value.isPlaying
+                        ? _videoController!.pause()
+                        : _videoController!.play();
+                  });
+                },
+              ),
+            ),
+          ],
+        )
+            : Center(
+          child: Text(
+            "Invalid or unsupported format",
+            style: TextStyle(fontSize: 14, color: Colors.black),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
 class FileStorageHelper {
   // Method to save image or video locally
   Future<String> downloadFile(String url, String fileName) async {

@@ -1,6 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
-
+import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -21,6 +21,7 @@ import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
@@ -47,7 +48,8 @@ class BottomNavigationScreen extends StatefulWidget {
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
-  final NotificationController _notificationController = Get.put(NotificationController());
+  final NotificationController _notificationController =
+      Get.put(NotificationController());
   final MitDashboardController mitDashboardController =
       Get.put(MitDashboardController());
   final HomeController homeController = Get.put(HomeController());
@@ -138,9 +140,37 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
             child: Scaffold(
                 resizeToAvoidBottomInset: false,
                 backgroundColor: AppColors.white,
+                bottomNavigationBar: buildMyNavBar(context),
+                floatingActionButton: MyRippleEffectWidget(
+                  onTap: () {
+                    selectedTab.value = 2; // Switch tab without overriding the notch
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.white,
+                          blurRadius: 5,
+                          spreadRadius: 2,
+                        )
+                      ],
+                    ),
+                    child: IconWidget(
+                      image: IconsAsset.global ,
+                      height: 56.dp, // Increased size for better notch fit
+                      width: 56.dp,
+                    ),
+                  ),
+                ),
+                floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+
                 body: UpgradeAlert(
-                  upgrader: Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
-                  dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
+                  upgrader:
+                      Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+                  dialogStyle: Platform.isIOS
+                      ? UpgradeDialogStyle.cupertino
+                      : UpgradeDialogStyle.material,
                   barrierDismissible: false,
                   showIgnore: false,
                   showLater: false,
@@ -162,158 +192,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                     : selectedTab.value == 3
                                         ? const ExecutionsScreen()
                                         : const ConnectHubScreen(),
-                        Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(bottom: 5),
-                              height: 70.dp,
-                              padding: EdgeInsets.symmetric(horizontal: 10.dp),
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                // borderRadius: BorderRadius.circular(15),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                children: List.generate(
-                                  bottomNavController.bottomTabName.length,
-                                  (index) {
-                                    return Expanded(
-                                      child: Column(
-                                        children: [
-                                          Container(
-                                            height: 3.dp,
-                                            decoration: BoxDecoration(
-                                                color: index == selectedTab.value
-                                                    ? _getColorForTab(index)
-                                                    : AppColors.white,
-                                                borderRadius:
-                                                    const BorderRadius.only(
-                                                        bottomRight:
-                                                            Radius.circular(8),
-                                                        bottomLeft:
-                                                            Radius.circular(8))),
-                                          ),
-                                          Container(
-                                            height: 60.dp,
-                                            // width: 60.dp,
-                                            margin: EdgeInsets.only(
-                                              right: index ==
-                                                      bottomNavController
-                                                              .bottomTabName
-                                                              .length -
-                                                          1
-                                                  ? 0
-                                                  : 8.dp,
-                                            ),
 
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                              // border: Border(
-                                              //     top: BorderSide(
-                                              //       color: index == selectedTab.value
-                                              //           ? Colors.blue
-                                              //           : AppColors.white,
-                                              //       width: 2.0,
-                                              //     ),
-                                              //     bottom: BorderSide.none,
-                                              //     left: BorderSide.none,
-                                              //     right: BorderSide.none),
-                                              // color: index == selectedTab.value ? AppColors.primaryColor : AppColors.white,
-                                            ),
-                                            child: MyRippleEffectWidget(
-                                              borderRadius: 10,
-                                              splashColor: AppColors.hintTextColor
-                                                  .withOpacity(0.2),
-                                              onTap: () {
-                                                selectedTab.value = index;
-                                              },
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                children: [
-                                                  IconWidget(
-                                                    image: bottomNavController
-                                                        .bottomImage[index],
-                                                    height: 24.dp,
-                                                    width: 24.dp,
-                                                  ),
-                                                  SizedBox(height: 5.dp),
-                                                  AppText(
-                                                    text: bottomNavController
-                                                        .bottomTabName[index],
-                                                    fontSize:
-                                                        selectedTab.value == index
-                                                            ? 12.dp
-                                                            : 10.dp,
-                                                    maxLines: 1,
-                                                    decoration:
-                                                        TextDecoration.none,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    color:
-                                                        AppColors.bottomTextColor,
-                                                  ),
-                                                  const SizedBox(height: 3),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              bottom: 0,
-                              child: Obx(() {
-                                if (!networkController.isConnected.value) {
-                                  return Container(
-                                    height: 15.dp,
-                                    width: MediaQuery.of(context).size.width,
-                                    decoration: BoxDecoration(
-                                        color: AppColors.primaryColor1),
-                                    child: Center(
-                                      child: AppText(
-                                        text: 'No connection',
-                                        fontSize: 11.dp,
-                                        color: AppColors.white,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  );
-                                } else if (networkController
-                                    .showBackOnline.value) {
-                                  Future.delayed(Duration(seconds: 3), () {
-                                    networkController.showBackOnline.value =
-                                        false;
-                                  });
-                                  return Container(
-                                    height: 15.dp,
-                                    width: MediaQuery.of(context).size.width,
-                                    decoration:
-                                        BoxDecoration(color: Colors.green),
-                                    child: Center(
-                                      child: AppText(
-                                        text: 'Back online',
-                                        fontSize: 11.dp,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  );
-                                } else {
-                                  return SizedBox.shrink(); // Hide the message
-                                }
-                              }),
-                            )
-                          ],
-                        ),
                       ],
                     ),
                   ),
@@ -321,6 +200,271 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  // Widget buildMyNavBar(BuildContext context) {
+  //   return  Stack(
+  //     alignment: Alignment.center,
+  //     children: [
+  //       Container(
+  //         margin: EdgeInsets.only(bottom: 5),
+  //         height: 70.dp,
+  //         padding: EdgeInsets.symmetric(horizontal: 10.dp),
+  //         decoration: BoxDecoration(
+  //           color: AppColors.white,
+  //           // borderRadius: BorderRadius.circular(15),
+  //         ),
+  //         child: Row(
+  //           mainAxisAlignment: MainAxisAlignment.spaceAround,
+  //           children: List.generate(
+  //             bottomNavController.bottomTabName.length,
+  //                 (index) {
+  //               return Expanded(
+  //                 child: Column(
+  //                   children: [
+  //                     Container(
+  //                       height: 3.dp,
+  //                       decoration: BoxDecoration(
+  //                           color: index == selectedTab.value
+  //                               ? _getColorForTab(index)
+  //                               : AppColors.white,
+  //                           borderRadius:
+  //                           const BorderRadius.only(
+  //                               bottomRight:
+  //                               Radius.circular(8),
+  //                               bottomLeft:
+  //                               Radius.circular(8))),
+  //                     ),
+  //                     Container(
+  //                       height: 60.dp,
+  //                       // width: 60.dp,
+  //                       margin: EdgeInsets.only(
+  //                         right: index ==
+  //                             bottomNavController
+  //                                 .bottomTabName
+  //                                 .length -
+  //                                 1
+  //                             ? 0
+  //                             : 8.dp,
+  //                       ),
+  //
+  //                       decoration: BoxDecoration(
+  //                         borderRadius:
+  //                         BorderRadius.circular(10),
+  //                         // border: Border(
+  //                         //     top: BorderSide(
+  //                         //       color: index == selectedTab.value
+  //                         //           ? Colors.blue
+  //                         //           : AppColors.white,
+  //                         //       width: 2.0,
+  //                         //     ),
+  //                         //     bottom: BorderSide.none,
+  //                         //     left: BorderSide.none,
+  //                         //     right: BorderSide.none),
+  //                         // color: index == selectedTab.value ? AppColors.primaryColor : AppColors.white,
+  //                       ),
+  //                       child: MyRippleEffectWidget(
+  //                         borderRadius: 10,
+  //                         splashColor: AppColors.hintTextColor
+  //                             .withOpacity(0.2),
+  //                         onTap: () {
+  //                           selectedTab.value = index;
+  //                         },
+  //                         child: Column(
+  //                           mainAxisAlignment:
+  //                           MainAxisAlignment.end,
+  //                           crossAxisAlignment:
+  //                           CrossAxisAlignment.center,
+  //                           children: [
+  //                             IconWidget(
+  //                               image: bottomNavController
+  //                                   .bottomImage[index],
+  //                               height: 24.dp,
+  //                               width: 24.dp,
+  //                             ),
+  //                             SizedBox(height: 5.dp),
+  //                             AppText(
+  //                               text: bottomNavController
+  //                                   .bottomTabName[index],
+  //                               fontSize:
+  //                               selectedTab.value == index
+  //                                   ? 12.dp
+  //                                   : 10.dp,
+  //                               maxLines: 1,
+  //                               decoration:
+  //                               TextDecoration.none,
+  //                               overflow:
+  //                               TextOverflow.ellipsis,
+  //                               color:
+  //                               AppColors.bottomTextColor,
+  //                             ),
+  //                             const SizedBox(height: 3),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //               );
+  //             },
+  //           ),
+  //         ),
+  //       ),
+  //       Positioned(
+  //         bottom: 0,
+  //         child: Obx(() {
+  //           if (!networkController.isConnected.value) {
+  //             return Container(
+  //               height: 15.dp,
+  //               width: MediaQuery.of(context).size.width,
+  //               decoration: BoxDecoration(
+  //                   color: AppColors.primaryColor1),
+  //               child: Center(
+  //                 child: AppText(
+  //                   text: 'No connection',
+  //                   fontSize: 11.dp,
+  //                   color: AppColors.white,
+  //                   fontWeight: FontWeight.w600,
+  //                 ),
+  //               ),
+  //             );
+  //           } else if (networkController
+  //               .showBackOnline.value) {
+  //             Future.delayed(Duration(seconds: 3), () {
+  //               networkController.showBackOnline.value =
+  //               false;
+  //             });
+  //             return Container(
+  //               height: 15.dp,
+  //               width: MediaQuery.of(context).size.width,
+  //               decoration:
+  //               BoxDecoration(color: Colors.green),
+  //               child: Center(
+  //                 child: AppText(
+  //                   text: 'Back online',
+  //                   fontSize: 11.dp,
+  //                   color: Colors.white,
+  //                   fontWeight: FontWeight.w600,
+  //                 ),
+  //               ),
+  //             );
+  //           } else {
+  //             return SizedBox.shrink(); // Hide the message
+  //           }
+  //         }),
+  //       )
+  //     ],
+  //   );
+  // }
+  Widget buildMyNavBar(BuildContext context) {
+    List<int> tabKeys = bottomNavController.bottomTabName.keys.toList(); // Extract custom indices
+
+    return Stack(
+      children: [
+        AnimatedBottomNavigationBar.builder(
+          itemCount: tabKeys.length,
+          tabBuilder: (int index, bool isActive) {
+            int actualIndex = tabKeys[index]; // Map to actual custom index
+            final color = isActive ? Colors.blue : AppColors.bottomTextColor;
+
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconWidget(
+                  image: bottomNavController.bottomImage[actualIndex]??'',
+                  height: 24.dp,
+                  width: 24.dp,
+                ),
+                // SizedBox(height: 5.dp),
+                AppText(
+                  text: bottomNavController.bottomTabName[actualIndex]??'',
+                  fontSize: selectedTab.value == index ? 12.dp : 10.dp,
+                  maxLines: 1,
+                  decoration: TextDecoration.none,
+                  overflow: TextOverflow.ellipsis,
+                  color: AppColors.bottomTextColor,
+                ),
+                const SizedBox(height: 3),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 4),
+                  height: 3.dp,
+                  decoration: BoxDecoration(
+                      color: actualIndex == selectedTab.value
+                          ? _getColorForTab(actualIndex)
+                          : AppColors.white,
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(8),
+                          topRight: Radius.circular(8))),
+                ),
+              ],
+            );
+          },
+          backgroundColor: AppColors.white,
+          activeIndex: tabKeys.indexOf(selectedTab.value),
+          gapLocation: GapLocation.center,
+          leftCornerRadius: 32,
+          rightCornerRadius: 32,
+
+          // Ensures correct FAB placement
+          notchSmoothness: NotchSmoothness.smoothEdge,
+          // leftCornerRadius: 0,
+          // // Prevents rightCornerRadius issue
+          // rightCornerRadius: 0,
+          onTap: (index) {
+
+              int actualIndex = tabKeys[index]; // Get actual custom index
+              log('//$actualIndex');
+              selectedTab.value = actualIndex;
+              log('message//${selectedTab.value}');
+
+          },
+        ),
+
+    Positioned(
+            bottom: 0,
+            child: Obx(() {
+              if (!networkController.isConnected.value) {
+                return Container(
+                  height: 11.dp,
+                  width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                      color: AppColors.primaryColor1),
+                  child: Center(
+                    child: AppText(
+                      text: 'No connection',
+                      fontSize: 11.dp,
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                );
+              } else if (networkController
+                  .showBackOnline.value) {
+                Future.delayed(Duration(seconds: 3), () {
+                  networkController.showBackOnline.value =
+                  false;
+                });
+                return Container(
+                  height: 15.dp,
+                  width: MediaQuery.of(context).size.width,
+                  decoration:
+                  BoxDecoration(color: Colors.green),
+                  child: Center(
+                    child: AppText(
+                      text: 'Back online',
+                      fontSize: 11.dp,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                );
+              } else {
+                return SizedBox.shrink(); // Hide the message
+              }
+            }),
+          )
+      ],
     );
   }
 }

@@ -8,18 +8,18 @@ class BottomNavController extends GetxController {
   RxBool isCameraScreenOpen = false.obs;
   late PageController pageController;
 
-  RxList<String> bottomImage = <String>[
-    IconsAsset.home,
-    IconsAsset.myMarkNew,
-    IconsAsset.dashboardNew,
-    IconsAsset.photos,
-    IconsAsset.profileNew,
-  ].obs;
-  RxList<String> bottomTabName = <String>[
-    AppString().home,
-    AppString().myMark,
-    AppString().dashboard,
-    AppString().photos,
-    AppString().explore,
-  ].obs;
+  Map<int, String> bottomImage = {
+    0: IconsAsset.home,
+    1: IconsAsset.myMarkNew,
+    3: IconsAsset.photos,   // Custom index
+    4: IconsAsset.profileNew, // Custom index
+  };
+
+  Map<int, String> bottomTabName = {
+    0: AppString().home,
+    1: AppString().myMark,
+    3: AppString().photos,  // Custom index
+    4: AppString().explore, // Custom index
+  };
+
 }

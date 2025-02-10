@@ -219,157 +219,159 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       ],
                     ),
                   )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ProductDetailCoursel<String?>(
-                        aspectRatio: 14 / 9,
-                        items: homeController.postDetailModel.value.data?.media ?? [],
-                        itemBuilder: (context, image, index) {
-                          return MyRippleEffectWidget(
-                            onTap: () {
-                              _showImageDialog(context, homeController.postDetailModel.value.data?.media ?? [], index,
-                                  widget.isNavigatedFromExecution);
-                            },
-                            child: ImageView(
-                              // height: 400.h,
-                              size: size,
-                              image: image ?? '',
-                            ),
-                          );
-                        },
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (homeController.postDetailModel.value.data?.caption != null)
-                              ReadMoreText(
-                                homeController.postDetailModel.value.data?.caption ?? '',
-                                trimMode: TrimMode.Line,
-                                trimLines: 2,
-                                postDataTextStyle: TextStyle(
-                                    fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
-                                preDataTextStyle: TextStyle(
-                                    fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
-                                colorClickableText: Colors.pink,
-                                trimCollapsedText: AppString().showMore,
-                                trimExpandedText: AppString().showLess,
-                                moreStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
-                                lessStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+                : SingleChildScrollView(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ProductDetailCoursel<String?>(
+                          aspectRatio: 14 / 9,
+                          items: homeController.postDetailModel.value.data?.media ?? [],
+                          itemBuilder: (context, image, index) {
+                            return MyRippleEffectWidget(
+                              onTap: () {
+                                _showImageDialog(context, homeController.postDetailModel.value.data?.media ?? [], index,
+                                    widget.isNavigatedFromExecution);
+                              },
+                              child: ImageViewV2(
+                                 height: 400.h,
+                                size: size,
+                                image: image ?? '',
                               ),
-                            SizedBox(
-                              height: 8.dp,
-                            ),
-                            Obx(
-                              () => Row(
-                                children: [
-                                  MyRippleEffectWidget(
-                                    onTap: () async {
-                                      if (!await CheckInternetConnection().internetAvailable()) {
-                                        AppSnackBar.noInterNetSnackBar();
-                                        return;
-                                      }
-
-                                      // final isLiked = homeController.postDetailModel.value.data?.isLikesByAuthUser == 1;
-
-                                      if (isLiked.value) {
-                                        homeController.disLikePostController(
-                                            postId: homeController.postDetailModel.value.data?.id ?? 0);
-                                        isLiked.value = false;
-                                        likesCount.value--;
-                                        homeController.postDetailModel.value.data?.isLikesByAuthUser = 0;
-                                      } else {
-                                        homeController.likePostController(
-                                            postId: homeController.postDetailModel.value.data?.id ?? 0);
-                                        isLiked.value = true;
-                                        likesCount.value++;
-                                        homeController.postDetailModel.value.data?.isLikesByAuthUser = 1;
-                                      }
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
-                                          border: Border.all(color: AppColors.outlineColor)),
-                                      child: Row(
-                                        children: [
-                                          IconWidget(
-                                            image: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
-                                            height: 16.dp,
-                                            width: 16.dp,
-                                          ),
-                                          SizedBox(
-                                            width: 6.dp,
-                                          ),
-                                          AppText(
-                                            text: NumberFormatter().formatNumber(likesCount.value),
-                                            fontSize: 14.dp,
-                                            fontWeight: FontWeight.w400,
-                                            color: AppColors.bottomTextColor,
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 16.dp,
-                                  ),
-                                  MyRippleEffectWidget(
-                                    onTap: () async {
-                                      if (!await CheckInternetConnection().internetAvailable()) {
-                                        AppSnackBar.noInterNetSnackBar();
-                                        return;
-                                      }
-                                      homeController.sharePostController(
-                                          postId: homeController.postDetailModel.value.data?.id ?? 0);
-                                      downloadAndShareImage(
-                                          homeController.postDetailModel.value.data?.media?[0] ?? '',
-                                          homeController.postDetailModel.value.data?.caption ?? '',
-                                          homeController.postDetailModel.value.data?.postUrl ?? '');
-                                      shareCount.value++;
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
-                                          border: Border.all(color: AppColors.outlineColor)),
-                                      child: Row(
-                                        children: [
-                                          IconWidget(
-                                            image: IconsAsset.share1,
-                                            height: 14.dp,
-                                            width: 14.dp,
-                                            imageColor: AppColors.containerShadesColor,
-                                          ),
-                                          SizedBox(
-                                            width: 6.dp,
-                                          ),
-                                          AppText(
-                                            text: NumberFormatter().formatNumber(shareCount.value),
-                                            fontSize: 14.dp,
-                                            fontWeight: FontWeight.w400,
-                                            color: AppColors.bottomTextColor,
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
-                            SizedBox(
-                              height: 10.dp,
-                            ),
-                            Divider(
-                              height: 1.dp,
-                            )
-                          ],
+                            );
+                          },
                         ),
-                      ),
-                    ],
-                  );
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (homeController.postDetailModel.value.data?.caption != null)
+                                ReadMoreText(
+                                  homeController.postDetailModel.value.data?.caption ?? '',
+                                  trimMode: TrimMode.Line,
+                                  trimLines: 2,
+                                  postDataTextStyle: TextStyle(
+                                      fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+                                  preDataTextStyle: TextStyle(
+                                      fontSize: 14.dp, fontWeight: FontWeight.w400, color: AppColors.blackTextColor),
+                                  colorClickableText: Colors.pink,
+                                  trimCollapsedText: AppString().showMore,
+                                  trimExpandedText: AppString().showLess,
+                                  moreStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+                                  lessStyle: TextStyle(fontSize: 11.dp, fontWeight: FontWeight.w400, color: Colors.blue),
+                                ),
+                              SizedBox(
+                                height: 8.dp,
+                              ),
+                              Obx(
+                                () => Row(
+                                  children: [
+                                    MyRippleEffectWidget(
+                                      onTap: () async {
+                                        if (!await CheckInternetConnection().internetAvailable()) {
+                                          AppSnackBar.noInterNetSnackBar();
+                                          return;
+                                        }
+
+                                        // final isLiked = homeController.postDetailModel.value.data?.isLikesByAuthUser == 1;
+
+                                        if (isLiked.value) {
+                                          homeController.disLikePostController(
+                                              postId: homeController.postDetailModel.value.data?.id ?? 0);
+                                          isLiked.value = false;
+                                          likesCount.value--;
+                                          homeController.postDetailModel.value.data?.isLikesByAuthUser = 0;
+                                        } else {
+                                          homeController.likePostController(
+                                              postId: homeController.postDetailModel.value.data?.id ?? 0);
+                                          isLiked.value = true;
+                                          likesCount.value++;
+                                          homeController.postDetailModel.value.data?.isLikesByAuthUser = 1;
+                                        }
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(8),
+                                            border: Border.all(color: AppColors.outlineColor)),
+                                        child: Row(
+                                          children: [
+                                            IconWidget(
+                                              image: isLiked.value ? IconsAsset.favorite : IconsAsset.favoriteIcon,
+                                              height: 16.dp,
+                                              width: 16.dp,
+                                            ),
+                                            SizedBox(
+                                              width: 6.dp,
+                                            ),
+                                            AppText(
+                                              text: NumberFormatter().formatNumber(likesCount.value),
+                                              fontSize: 14.dp,
+                                              fontWeight: FontWeight.w400,
+                                              color: AppColors.bottomTextColor,
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 16.dp,
+                                    ),
+                                    MyRippleEffectWidget(
+                                      onTap: () async {
+                                        if (!await CheckInternetConnection().internetAvailable()) {
+                                          AppSnackBar.noInterNetSnackBar();
+                                          return;
+                                        }
+                                        homeController.sharePostController(
+                                            postId: homeController.postDetailModel.value.data?.id ?? 0);
+                                        downloadAndShareImage(
+                                            homeController.postDetailModel.value.data?.media?[0] ?? '',
+                                            homeController.postDetailModel.value.data?.caption ?? '',
+                                            homeController.postDetailModel.value.data?.postUrl ?? '');
+                                        shareCount.value++;
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(8),
+                                            border: Border.all(color: AppColors.outlineColor)),
+                                        child: Row(
+                                          children: [
+                                            IconWidget(
+                                              image: IconsAsset.share1,
+                                              height: 14.dp,
+                                              width: 14.dp,
+                                              imageColor: AppColors.containerShadesColor,
+                                            ),
+                                            SizedBox(
+                                              width: 6.dp,
+                                            ),
+                                            AppText(
+                                              text: NumberFormatter().formatNumber(shareCount.value),
+                                              fontSize: 14.dp,
+                                              fontWeight: FontWeight.w400,
+                                              color: AppColors.bottomTextColor,
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                height: 10.dp,
+                              ),
+                              Divider(
+                                height: 1.dp,
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                );
           }),
           Expanded(
             child: CommentWidgetV2(
