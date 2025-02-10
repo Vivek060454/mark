@@ -360,112 +360,124 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   Widget buildMyNavBar(BuildContext context) {
     List<int> tabKeys = bottomNavController.bottomTabName.keys.toList(); // Extract custom indices
 
-    return Stack(
-      children: [
-        AnimatedBottomNavigationBar.builder(
-          height: 60.dp,
-          itemCount: tabKeys.length,
-          tabBuilder: (int index, bool isActive) {
-            int actualIndex = tabKeys[index]; // Map to actual custom index
-            final color = isActive ? Colors.blue : AppColors.bottomTextColor;
-
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconWidget(
-                  image: bottomNavController.bottomImage[actualIndex]??'',
-                  height: 24.dp,
-                  width: 24.dp,
-                ),
-                // SizedBox(height: 5.dp),
-                AppText(
-                  text: bottomNavController.bottomTabName[actualIndex]??'',
-                  fontSize: selectedTab.value == index ? 12.dp : 10.dp,
-                  maxLines: 1,
-                  decoration: TextDecoration.none,
-                  overflow: TextOverflow.ellipsis,
-                  color: AppColors.bottomTextColor,
-                ),
-                const SizedBox(height: 3),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4),
-                  height: 3.dp,
-                  decoration: BoxDecoration(
-                      color: actualIndex == selectedTab.value
-                          ? _getColorForTab(actualIndex)
-                          : AppColors.white,
-                      borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(8),
-                          topRight: Radius.circular(8))),
-                ),
-              ],
-            );
-          },
-          backgroundColor: AppColors.white,
-          activeIndex: tabKeys.indexOf(selectedTab.value),
-          gapLocation: GapLocation.center,
-          leftCornerRadius: 32,
-          rightCornerRadius: 32,
-
-          // Ensures correct FAB placement
-          notchSmoothness: NotchSmoothness.smoothEdge,
-          // leftCornerRadius: 0,
-          // // Prevents rightCornerRadius issue
-          // rightCornerRadius: 0,
-          onTap: (index) {
-
-              int actualIndex = tabKeys[index]; // Get actual custom index
-              log('//$actualIndex');
-              selectedTab.value = actualIndex;
-              log('message//${selectedTab.value}');
-
-          },
-        ),
-
-    Positioned(
-            bottom: 0,
-            child: Obx(() {
-              if (!networkController.isConnected.value) {
-                return Container(
-                  height: 11.dp,
-                  width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
-                      color: AppColors.primaryColor1),
-                  child: Center(
-                    child: AppText(
-                      text: 'No connection',
-                      fontSize: 11.dp,
-                      color: AppColors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                );
-              } else if (networkController
-                  .showBackOnline.value) {
-                Future.delayed(Duration(seconds: 3), () {
-                  networkController.showBackOnline.value =
-                  false;
-                });
-                return Container(
-                  height: 15.dp,
-                  width: MediaQuery.of(context).size.width,
-                  decoration:
-                  BoxDecoration(color: Colors.green),
-                  child: Center(
-                    child: AppText(
-                      text: 'Back online',
-                      fontSize: 11.dp,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                );
-              } else {
-                return SizedBox.shrink(); // Hide the message
-              }
-            }),
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.2), // Semi-transparent background
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.outlineColor.withOpacity(0.1),
+            blurRadius: 3,
+            spreadRadius: 3,
           )
-      ],
+        ],
+      ),
+      child: Stack(
+        children: [
+          AnimatedBottomNavigationBar.builder(
+            // height: 60.dp,
+            itemCount: tabKeys.length,
+            tabBuilder: (int index, bool isActive) {
+              int actualIndex = tabKeys[index]; // Map to actual custom index
+              final color = isActive ? Colors.blue : AppColors.bottomTextColor;
+
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconWidget(
+                    image: bottomNavController.bottomImage[actualIndex]??'',
+                    height: 24.dp,
+                    width: 24.dp,
+                  ),
+                  // SizedBox(height: 5.dp),
+                  AppText(
+                    text: bottomNavController.bottomTabName[actualIndex]??'',
+                    fontSize: selectedTab.value == index ? 12.dp : 10.dp,
+                    maxLines: 1,
+                    decoration: TextDecoration.none,
+                    overflow: TextOverflow.ellipsis,
+                    color: AppColors.bottomTextColor,
+                  ),
+                  const SizedBox(height: 3),
+                  Container(
+                    margin: EdgeInsets.symmetric(horizontal: 4),
+                    height: 3.dp,
+                    decoration: BoxDecoration(
+                        color: actualIndex == selectedTab.value
+                            ? _getColorForTab(actualIndex)
+                            : AppColors.white,
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(8),
+                            topRight: Radius.circular(8))),
+                  ),
+                ],
+              );
+            },
+            // backgroundColor: Colors.white,
+            activeIndex: tabKeys.indexOf(selectedTab.value),
+            gapLocation: GapLocation.center,
+            leftCornerRadius: 32,
+            rightCornerRadius: 32,
+
+            // Ensures correct FAB placement
+            notchSmoothness: NotchSmoothness.smoothEdge,
+            // leftCornerRadius: 0,
+            // // Prevents rightCornerRadius issue
+            // rightCornerRadius: 0,
+            onTap: (index) {
+
+                int actualIndex = tabKeys[index]; // Get actual custom index
+                log('//$actualIndex');
+                selectedTab.value = actualIndex;
+                log('message//${selectedTab.value}');
+
+            },
+          ),
+
+      Positioned(
+              bottom: 0,
+              child: Obx(() {
+                if (!networkController.isConnected.value) {
+                  return Container(
+                    height: 11.dp,
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                        color: AppColors.primaryColor1),
+                    child: Center(
+                      child: AppText(
+                        text: 'No connection',
+                        fontSize: 11.dp,
+                        color: AppColors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  );
+                } else if (networkController
+                    .showBackOnline.value) {
+                  Future.delayed(Duration(seconds: 3), () {
+                    networkController.showBackOnline.value =
+                    false;
+                  });
+                  return Container(
+                    height: 15.dp,
+                    width: MediaQuery.of(context).size.width,
+                    decoration:
+                    BoxDecoration(color: Colors.green),
+                    child: Center(
+                      child: AppText(
+                        text: 'Back online',
+                        fontSize: 11.dp,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  );
+                } else {
+                  return SizedBox.shrink(); // Hide the message
+                }
+              }),
+            )
+        ],
+      ),
     );
   }
 }

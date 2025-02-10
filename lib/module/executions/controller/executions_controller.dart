@@ -31,12 +31,23 @@ class ExecutionsController extends GetxController {
   Rx<data.GalleryModel> galleryModel = data.GalleryModel().obs;
   Rx<OuModel> ouModel = OuModel().obs;
   ScrollController scrollControllerOu = ScrollController();
+  ScrollController scrollControllerHashtag = ScrollController();
 
 
   void scrollList() {
     if (scrollControllerOu.hasClients) {
       scrollControllerOu.animateTo(
         scrollControllerOu.offset + 100, // Adjust as needed
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  void scrollHashtagList() {
+    if (scrollControllerHashtag.hasClients) {
+      scrollControllerHashtag.animateTo(
+        scrollControllerHashtag.offset + 100, // Adjust as needed
         duration: Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
