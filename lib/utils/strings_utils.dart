@@ -178,8 +178,8 @@ class AppString {
   var spottedGreatExecution = "Spotted a great execution? Share it with everyone!";
   var uploadAPic = 'Upload a Pic';
   var onTheGo = 'On The Go';
-  var askYourRouteLeader = 'Ask your Route Leader to share QR code available in “My MARK” section.';
-  var myMarkInDoubleQuotes = '“My MARK”';
+  var askYourRouteLeader = 'Ask your Route Leader to share QR code available in';
+  var myMarkInDoubleQuotes = '“My MARK” ';
   var section = 'section.';
   var joinTeam = 'Join a Team';
   var toParticipate = 'To Participate';

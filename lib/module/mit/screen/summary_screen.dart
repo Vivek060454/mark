@@ -120,77 +120,73 @@ class _SummaryScreenState extends State<SummaryScreen> {
       child: Scaffold(
         backgroundColor: AppColors.white,
         resizeToAvoidBottomInset: false,
-        appBar: PreferredSize(
-          preferredSize: Size.fromHeight(65.dp),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: AppBar(
-              elevation: 0,
-              actions: const [MenuOption()],
-              backgroundColor: AppColors.white,
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: AppSharedPreference.getUserName ?? '',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.redColor,
-                  ),
-                  Obx(
-                    () => mitController.orderHistoryLoading.value
-                        ? const SizedBox()
-                        : AppText(
-                            text:
-                                '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.lightTextColor,
-                          ),
-                  ),
-                  // ),
-                ],
+        appBar: AppBar(
+          toolbarHeight: 70.dp, // Ensure height is applied
+          elevation: 0,
+          actions: const [MenuOption()],
+          backgroundColor: AppColors.white,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min, // Prevent stretching
+            children: [
+              AppText(
+                text: AppSharedPreference.getUserName ?? '',
+                fontSize: 18,
+                fontWeight: FontWeight.w400,
+                color: AppColors.redColor,
               ),
-              centerTitle: true,
-              leading: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: GestureDetector(
-                  onTap: () {
-                    enLargeQr(); // Show full-screen QR
-                  },
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      QrImageView(
-                        key: _qrButtonKey,
-                        padding: EdgeInsets.zero,
-                        dataModuleStyle: const QrDataModuleStyle(
-                          dataModuleShape: QrDataModuleShape.square,
-                          color: AppColors.primaryColor1,
-                        ),
-                        eyeStyle: const QrEyeStyle(
-                          eyeShape: QrEyeShape.square,
-                          color: AppColors.primaryColor1,
-                        ),
-                        data: AppSharedPreference.getRlId ?? '',
-                        version: QrVersions.auto,
-                        size: 44, // Small QR code inside AppBar
-                      ),
-                      const SizedBox(height: 2),
-                      FittedBox(
-                        child: AppText(
-                          text: AppString().clickToEnlarge,
-                          fontSize: 4,
-                          // Slightly bigger text
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.lightTextColor,
-                          fontFamily: AppString.tcccFontFamilyName,
-                        ),
-                      ),
-                    ],
-                  ),
+              const SizedBox(height: 4), // Added spacing for better visibility
+              Obx(
+                    () => mitController.orderHistoryLoading.value
+                    ? const SizedBox()
+                    : AppText(
+                  text:
+                  '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                  fontSize: 10,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.lightTextColor,
                 ),
+              ),
+            ],
+          ),
+          // centerTitle: true,
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 8.0),
+            child: GestureDetector(
+              onTap: () {
+                enLargeQr(); // Show full-screen QR
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  QrImageView(
+                    key: _qrButtonKey,
+                    padding: EdgeInsets.zero,
+                    dataModuleStyle: const QrDataModuleStyle(
+                      dataModuleShape: QrDataModuleShape.square,
+                      color: AppColors.primaryColor1,
+                    ),
+                    eyeStyle: const QrEyeStyle(
+                      eyeShape: QrEyeShape.square,
+                      color: AppColors.primaryColor1,
+                    ),
+                    data: AppSharedPreference.getRlId ?? '',
+                    version: QrVersions.auto,
+                    size: 50.dp, // Slightly larger QR code for better visibility
+                  ),
+                  SizedBox(height: 4.dp), // Added spacing
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: AppText(
+                      text: AppString().clickToEnlarge,
+                      fontSize: 10.dp, // Slightly bigger text
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.lightTextColor,
+                      fontFamily: AppString.tcccFontFamilyName,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
