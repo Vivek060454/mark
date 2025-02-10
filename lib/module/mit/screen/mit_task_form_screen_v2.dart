@@ -1077,7 +1077,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
                                     return Padding(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 4),
+                                          horizontal: 4, vertical: 4),
                                       child: TweenAnimationBuilder<double>(
                                         duration:
                                             const Duration(milliseconds: 300),
@@ -1090,28 +1090,33 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             scale: scale,
                                             child: Container(
                                               width: index == currentPage
-                                                  ? 30
+                                                  ? 25
                                                   : 22,
                                               height: index == currentPage
-                                                  ? 30
+                                                  ? 25
                                                   : 22,
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
-                                                color: (widget.submittedAns !=
-                                                            null &&
-                                                        widget.submittedAns?[
-                                                                index] ==
-                                                            1)
+                                                color: (mitController
+                                                            .answerList[index]
+                                                            .value
+                                                            .isNotEmpty &&
+                                                        mitController
+                                                            .argDataList[index]
+                                                            .isNotEmpty)
                                                     ? Colors.green
                                                     : Colors.grey.shade300,
                                               ),
                                               child: Center(
                                                 child: Icon(
-                                                  (widget.submittedAns !=
-                                                              null &&
-                                                          widget.submittedAns?[
-                                                                  index] ==
-                                                              1)
+                                                  (mitController
+                                                              .answerList[index]
+                                                              .value
+                                                              .isNotEmpty &&
+                                                          mitController
+                                                              .argDataList[
+                                                                  index]
+                                                              .isNotEmpty)
                                                       ? Icons.check
                                                       : Icons.close,
                                                   color: Colors.white,

@@ -306,7 +306,7 @@ class AppString {
   var pinnedChat = "Pinned chat";
   var allChats = "All chats";
   var inCompleted="InComplete";
-  var completed1="Completed";
+  var completed1="Complete";
 
 
 
