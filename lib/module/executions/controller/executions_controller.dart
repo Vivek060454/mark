@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
@@ -29,7 +30,18 @@ class ExecutionsController extends GetxController {
 
   Rx<data.GalleryModel> galleryModel = data.GalleryModel().obs;
   Rx<OuModel> ouModel = OuModel().obs;
+  ScrollController scrollControllerOu = ScrollController();
 
+
+  void scrollList() {
+    if (scrollControllerOu.hasClients) {
+      scrollControllerOu.animateTo(
+        scrollControllerOu.offset + 100, // Adjust as needed
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
   Future<void> getOuApi() async {
     try {
       if (!await CheckInternetConnection().internetAvailable()) {

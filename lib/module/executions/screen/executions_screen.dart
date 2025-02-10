@@ -77,8 +77,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         _isListening = true;
       });
 
-      _showListeningDialog(
-          AppString().listening, AppString().yourMicrophoneIsNowActive);
+      _showListeningDialog(AppString().listening, AppString().yourMicrophoneIsNowActive);
 
       _speechToText.listen(
         onResult: (result) {
@@ -92,8 +91,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         },
       );
     } else {
-      _showListeningDialog(AppString().microphoneDisabled,
-          AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice);
+      _showListeningDialog(AppString().microphoneDisabled,AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice
+         );
     }
   }
 
@@ -103,8 +102,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
     });
     _speechToText.stop();
 
-    _showListeningDialog(
-        AppString().speechStopped, AppString().theMicrophoneIsNowTurnedOff);
+    _showListeningDialog(AppString().speechStopped,AppString().theMicrophoneIsNowTurnedOff );
 
     Future.delayed(const Duration(seconds: 2), () {
       _closeListeningDialog();
@@ -246,7 +244,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               left: 16.0,
               right: 0,
               top: 8,
-              bottom: 70.dp,
+              bottom: 0.dp,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -260,8 +258,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(
-                                  right: 16.0,
-                                ),
+                                  right: 16.0,),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
@@ -295,15 +292,13 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                       child: CustomListView<OuList>(
                                         scrollDirection: Axis.horizontal,
                                         padding: EdgeInsets.zero,
-                                        listOfData: executionsController
-                                                .ouModel.value.data ??
-                                            [],
+                                        listOfData:
+                                            executionsController.ouModel.value.data ??
+                                                [],
                                         itemBuilder: (context, ou, int index) {
                                           return Padding(
                                               padding: const EdgeInsets.only(
-                                                  right: 16,
-                                                  top: 10,
-                                                  bottom: 10),
+                                                  right: 16, top: 10, bottom: 10),
                                               child: Obx(
                                                 () => MyRippleEffectWidget(
                                                   onTap: () {
@@ -311,8 +306,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         .selectedIndexOu
                                                         .value = ou.id ?? 0;
                                                     executionsController
-                                                        .getHashTagApi(
-                                                            ou.id ?? 1);
+                                                        .getHashTagApi(ou.id ?? 1);
                                                   },
                                                   child: Opacity(
                                                     opacity: executionsController
@@ -372,7 +366,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         },
                                       ),
                                     ),
-                                    arrowRight()
+                                    MyRippleEffectWidget(
+                                        onTap: (){
+                                          executionsController.scrollList();
+                                        },
+                                        child: arrowRight())
                                   ],
                                 ),
                               )
@@ -421,9 +419,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                   children: [
                                     Expanded(
                                       child: CustomListView<HashtagList>(
+
                                         // Using dynamic type as it's a mix of Day and HashtagList
                                         scrollDirection: Axis.horizontal,
                                         padding: EdgeInsets.zero,
+                                        controller: executionsController.scrollControllerOu,
                                         listOfData: [
                                           ...?executionsController
                                               .hashtagModel.value.days,
@@ -605,7 +605,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         },
                                       ),
                                     ),
-                                    arrowRight()
+                                    MyRippleEffectWidget(
+                                        onTap: (){
+                                          executionsController.scrollList();
+                                        },
+                                        child: arrowRight())
                                   ],
                                 ),
                               )

@@ -114,7 +114,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 56),
+                padding: const EdgeInsets.only(bottom: 0),
                 child: ConnectHubListWidget(
                   type: connectHubController.selectedIndexType.value,
                 ),

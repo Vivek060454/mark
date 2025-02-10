@@ -151,8 +151,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       boxShadow: [
                         BoxShadow(
                           color: Colors.white,
-                          blurRadius: 5,
-                          spreadRadius: 2,
+                          blurRadius: 0,
+                          spreadRadius: 0,
                         )
                       ],
                     ),
@@ -358,14 +358,15 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   //   );
   // }
   Widget buildMyNavBar(BuildContext context) {
-    List<int> tabKeys = bottomNavController.bottomTabName.keys.toList();
+    List<int> tabKeys = bottomNavController.bottomTabName.keys.toList(); // Extract custom indices
 
     return Stack(
       children: [
         AnimatedBottomNavigationBar.builder(
+          height: 60.dp,
           itemCount: tabKeys.length,
           tabBuilder: (int index, bool isActive) {
-            int actualIndex = tabKeys[index]; 
+            int actualIndex = tabKeys[index]; // Map to actual custom index
             final color = isActive ? Colors.blue : AppColors.bottomTextColor;
 
             return Column(
@@ -386,17 +387,17 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                   color: AppColors.bottomTextColor,
                 ),
                 const SizedBox(height: 3),
-                Obx(()=>Container(
-            margin: EdgeInsets.symmetric(horizontal: 4),
-            height: 3.dp,
-            decoration: BoxDecoration(
-            color: actualIndex == selectedTab.value
-            ? _getColorForTab(actualIndex)
-                : AppColors.white,
-            borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(8),
-            topRight: Radius.circular(8))),
-            ),)
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 4),
+                  height: 3.dp,
+                  decoration: BoxDecoration(
+                      color: actualIndex == selectedTab.value
+                          ? _getColorForTab(actualIndex)
+                          : AppColors.white,
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(8),
+                          topRight: Radius.circular(8))),
+                ),
               ],
             );
           },
