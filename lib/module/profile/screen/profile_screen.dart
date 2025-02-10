@@ -307,7 +307,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                             SizedBox(height: 6.dp),
-                            SizedBox(
+                            AppSharedPreference.getMobileNumber==''?Container():     SizedBox(
                               width: 90.w,
                               child: Center(
                                 child: AppText(

@@ -675,22 +675,27 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           children: [
                                             // Add static image above the second image
                                             if (localIndex == 1)
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                  bottom: 5,
-                                                  right: 5,
-                                                ),
-                                                child: ClipRRect(
-                                                  borderRadius: BorderRadius.circular(15),
-                                                  child: Image.asset(
-                                                    IconsAsset.executionStatic,
-                                                    // Replace with your static image asset
-                                                    height: 100.dp,
-                                                    width: MediaQuery.of(context)
-                                                        .size
-                                                        .width,
-                                                    // Adjust the height as needed
-                                                    fit: BoxFit.contain,
+                                              MyRippleEffectWidget(
+                                                onTap:(){
+                                              return;
+                                                },
+                                                child: Padding(
+                                                  padding: const EdgeInsets.only(
+                                                    bottom: 5,
+                                                    right: 5,
+                                                  ),
+                                                  child: ClipRRect(
+                                                    borderRadius: BorderRadius.circular(15),
+                                                    child: Image.asset(
+                                                      IconsAsset.executionStatic,
+                                                      // Replace with your static image asset
+                                                      height: 100.dp,
+                                                      width: MediaQuery.of(context)
+                                                          .size
+                                                          .width,
+                                                      // Adjust the height as needed
+                                                      fit: BoxFit.contain,
+                                                    ),
                                                   ),
                                                 ),
                                               ),
