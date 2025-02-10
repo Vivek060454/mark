@@ -407,7 +407,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                         padding: const EdgeInsets.only(bottom: 0),
                                         child: CustomListView<PostListData>(
                                             scrollController: homeController.currentHeight.value ==
-                                                    MediaQuery.of(context).size.height * 0.38
+                                                    MediaQuery.of(context).size.height * 0.30
                                                 ? true
                                                 : false,
                                             padding: const EdgeInsets.symmetric(horizontal: 2),
