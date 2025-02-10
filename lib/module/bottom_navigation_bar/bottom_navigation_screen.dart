@@ -151,8 +151,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                       boxShadow: [
                         BoxShadow(
                           color: Colors.white,
-                          blurRadius: 5,
-                          spreadRadius: 2,
+                          blurRadius: 0,
+                          spreadRadius: 0,
                         )
                       ],
                     ),
@@ -363,6 +363,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
     return Stack(
       children: [
         AnimatedBottomNavigationBar.builder(
+          height: 60.dp,
           itemCount: tabKeys.length,
           tabBuilder: (int index, bool isActive) {
             int actualIndex = tabKeys[index]; // Map to actual custom index

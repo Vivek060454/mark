@@ -222,7 +222,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                     Expanded(
                                       child: Padding(
                                         padding:
-                                            const EdgeInsets.only(bottom: 55),
+                                            const EdgeInsets.only(bottom: 0),
                                         child: ListView.builder(
                                           scrollDirection: Axis.vertical,
                                           padding: const EdgeInsets.symmetric(

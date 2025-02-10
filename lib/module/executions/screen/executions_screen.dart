@@ -244,7 +244,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               left: 16.0,
               right: 0,
               top: 8,
-              bottom: 70.dp,
+              bottom: 0.dp,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -292,6 +292,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                       child: CustomListView<OuList>(
                                         scrollDirection: Axis.horizontal,
                                         padding: EdgeInsets.zero,
+                                        controller: executionsController.scrollControllerOu,
                                         listOfData:
                                             executionsController.ouModel.value.data ??
                                                 [],
@@ -353,7 +354,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         },
                                       ),
                                     ),
-                                    arrowRight()
+                                    MyRippleEffectWidget(
+                                        onTap: (){
+                                          executionsController.scrollList();
+                                        },
+                                        child: arrowRight())
                                   ],
                                 ),
                               )
@@ -401,9 +406,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                   children: [
                                     Expanded(
                                       child: CustomListView<HashtagList>(
+
                                         // Using dynamic type as it's a mix of Day and HashtagList
                                         scrollDirection: Axis.horizontal,
                                         padding: EdgeInsets.zero,
+                                        controller: executionsController.scrollControllerOu,
                                         listOfData: [
                                           ...?executionsController
                                               .hashtagModel.value.days,
@@ -567,7 +574,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         },
                                       ),
                                     ),
-                                    arrowRight()
+                                    MyRippleEffectWidget(
+                                        onTap: (){
+                                          executionsController.scrollList();
+                                        },
+                                        child: arrowRight())
                                   ],
                                 ),
                               )
