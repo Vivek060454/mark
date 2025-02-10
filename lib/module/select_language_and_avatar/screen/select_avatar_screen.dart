@@ -61,10 +61,11 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                 Icons.photo_library,
                 color: AppColors.redGradient1,
               ),
-              title:  AppText(text: AppString().gallery),
+              title: AppText(text: AppString().gallery),
               onTap: () {
                 Navigator.pop(context);
-                _avatarController.pickProfileImage(ImageSource.gallery, callApi: false);
+                _avatarController.pickProfileImage(ImageSource.gallery,
+                    callApi: false);
               },
             ),
             ListTile(
@@ -72,16 +73,17 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                 Icons.camera_alt,
                 color: AppColors.redGradient1,
               ),
-              title:  AppText(text: AppString().camera),
+              title: AppText(text: AppString().camera),
               onTap: () {
                 Navigator.pop(context);
-                _avatarController.pickProfileImage(ImageSource.camera, callApi: false);
+                _avatarController.pickProfileImage(ImageSource.camera,
+                    callApi: false);
               },
             ),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.cancel),
-              title:  AppText(text: AppString().cancel),
+              title: AppText(text: AppString().cancel),
               onTap: () => Navigator.pop(context),
             ),
           ],
@@ -101,7 +103,8 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
               : Stack(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -123,9 +126,11 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                 ),
                                 shape: BoxShape.circle,
                               ),
-                              child:  _avatarController.imagePath.value.isNotEmpty
+                              child: _avatarController
+                                      .imagePath.value.isNotEmpty
                                   ? squareFileImage(
-                                      imageUrl: _avatarController.imagePath.value,
+                                      imageUrl:
+                                          _avatarController.imagePath.value,
                                       height: 100,
                                       width: 100,
                                       borderRadius: BorderRadius.circular(100),
@@ -133,8 +138,12 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                   : roundNetworkCacheImgWidget(
                                       height: 100,
                                       width: 100,
-                                      imageUrl: _avatarController.avatarModel.value
-                                              .data?[_avatarController.selectedAvatarIndex.value].image ??
+                                      imageUrl: _avatarController
+                                              .avatarModel
+                                              .value
+                                              .data?[_avatarController
+                                                  .selectedAvatarIndex.value]
+                                              .image ??
                                           '',
                                     ),
                             ),
@@ -160,21 +169,28 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                           Expanded(
                             child: SingleChildScrollView(
                               child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 20.dp),
+                                padding:
+                                    EdgeInsets.symmetric(horizontal: 20.dp),
                                 child: GridView.builder(
                                   shrinkWrap: true,
                                   physics: const NeverScrollableScrollPhysics(),
-                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 3,
                                     crossAxisSpacing: 20.dp,
                                     mainAxisSpacing: 8.dp,
                                   ),
-                                  itemCount: _avatarController.avatarModel.value.data?.length ?? 0,
+                                  itemCount: _avatarController
+                                          .avatarModel.value.data?.length ??
+                                      0,
                                   itemBuilder: (context, index) => Container(
                                     decoration: BoxDecoration(
                                       border: Border.all(
                                         width: 3,
-                                        color: _avatarController.selectedId.value == _avatarController.avatarModel.value.data?[index].id
+                                        color: _avatarController
+                                                    .selectedId.value ==
+                                                _avatarController.avatarModel
+                                                    .value.data?[index].id
                                             ? AppColors.redGradient1
                                             : AppColors.transparent,
                                       ),
@@ -186,13 +202,18 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                       onTap: () {
                                         _avatarController.imagePath.value = '';
                                         _avatarController.selectedId.value =
-                                            _avatarController.avatarModel.value.data?[index].id ?? 0;
-                                        _avatarController.selectedAvatarIndex.value = index;
+                                            _avatarController.avatarModel.value
+                                                    .data?[index].id ??
+                                                0;
+                                        _avatarController
+                                            .selectedAvatarIndex.value = index;
                                       },
                                       child: roundNetworkCacheImgWidget(
                                         height: 70,
                                         width: 70,
-                                        imageUrl: _avatarController.avatarModel.value.data?[index].image ?? '',
+                                        imageUrl: _avatarController.avatarModel
+                                                .value.data?[index].image ??
+                                            '',
                                       ),
                                     ),
                                   ),
@@ -205,7 +226,8 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                               if ((argument ?? '') != 'profile')
                                 MyRippleEffectWidget(
                                   onTap: () async {
-                                    await FlutterCrispChat.openCrispChat(config: config);
+                                    await FlutterCrispChat.openCrispChat(
+                                        config: config);
                                   },
                                   borderRadius: 100,
                                   child: Image.asset(
@@ -215,25 +237,50 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                 ),
                               Expanded(
                                 child: CustomButtonWithNextIcon(
-                                  onTap: _avatarController.isUploadLoading.value ||
-                                          (_avatarController.imagePath.value.isEmpty &&
-                                              _avatarController.selectedAvatarIndex.value == -1 &&
-                                              _avatarController.selectedId.value == -1)
+                                  onTap: _avatarController
+                                              .isUploadLoading.value ||
+                                          (_avatarController
+                                                  .imagePath.value.isEmpty &&
+                                              _avatarController
+                                                      .selectedAvatarIndex
+                                                      .value ==
+                                                  -1 &&
+                                              _avatarController
+                                                      .selectedId.value ==
+                                                  -1)
                                       ? () {}
                                       : () async {
-                                          if (_avatarController.selectedId.value == -1 &&
-                                              _avatarController.imagePath.value.isEmpty) {
-                                            AppSnackBar.showSnackBar(message: AppString().pleaseSelectAvatar, title:AppString().errorWord);
+                                          if (_avatarController
+                                                      .selectedId.value ==
+                                                  -1 &&
+                                              _avatarController
+                                                  .imagePath.value.isEmpty) {
+                                            AppSnackBar.showSnackBar(
+                                                message: AppString()
+                                                    .pleaseSelectAvatar,
+                                                title: AppString().errorWord);
                                           } else {
-                                            if (_avatarController.imagePath.value.isNotEmpty) {
-                                              await _avatarController.setUserProfileController(
-                                                imagePath: _avatarController.imagePath.value,
-                                                fromWhere: 'on-board',
+                                            if (_avatarController
+                                                .imagePath.value.isNotEmpty) {
+                                              await _avatarController
+                                                  .setUserProfileController(
+                                                imagePath: _avatarController
+                                                    .imagePath.value,
+                                                fromWhere: ((argument ?? '') ==
+                                                        'profile')
+                                                    ? 'profile'
+                                                    : 'on-board',
                                               );
                                             } else {
-                                              await _avatarController.setUserAvatarController(
-                                                avatarId: _avatarController.selectedId.value.toString(),
-                                                fromWhere: 'on-board',
+                                              await _avatarController
+                                                  .setUserAvatarController(
+                                                avatarId: _avatarController
+                                                    .selectedId.value
+                                                    .toString(),
+                                                fromWhere: ((argument ?? '') ==
+                                                        'profile')
+                                                    ? 'profile'
+                                                    : 'on-board',
                                               );
                                             }
                                           }
@@ -244,21 +291,30 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                           ? AppString().saveChanges
                                           : AppString().saveAndContinue,
                                   height: 42.dp,
-                                  color: _avatarController.imagePath.value.isEmpty &&
-                                          _avatarController.selectedAvatarIndex.value == -1 &&
-                                          _avatarController.selectedId.value == -1
+                                  color: _avatarController
+                                              .imagePath.value.isEmpty &&
+                                          _avatarController
+                                                  .selectedAvatarIndex.value ==
+                                              -1 &&
+                                          _avatarController.selectedId.value ==
+                                              -1
                                       ? AppColors.disableButton
                                       : AppColors.redGradient1,
-                                  textColor: _avatarController.imagePath.value.isEmpty &&
-                                          _avatarController.selectedAvatarIndex.value == -1 &&
-                                          _avatarController.selectedId.value == -1
+                                  textColor: _avatarController
+                                              .imagePath.value.isEmpty &&
+                                          _avatarController
+                                                  .selectedAvatarIndex.value ==
+                                              -1 &&
+                                          _avatarController.selectedId.value ==
+                                              -1
                                       ? AppColors.disableText
                                       : AppColors.white,
                                 ),
                               ),
                             ],
                           ),
-                          if ((argument ?? '') == 'profile') const SizedBox(height: 10),
+                          if ((argument ?? '') == 'profile')
+                            const SizedBox(height: 10),
                         ],
                       ),
                     ),

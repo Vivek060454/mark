@@ -36,7 +36,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final ProfileController profileController = Get.find();
-  final SelectLanguageAndAvatarController selectLanguageAndAvatarController = Get.find();
+  final SelectLanguageAndAvatarController selectLanguageAndAvatarController =
+      Get.find();
   final HomeController homeController = Get.find();
 
   final GlobalKey appBarKey = GlobalKey();
@@ -76,10 +77,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Align(
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
-                      onTap: () => Navigator.pop(context), child: Image.asset('assets/icons/cancel.png'))),
+                      onTap: () => Navigator.pop(context),
+                      child: Image.asset('assets/icons/cancel.png'))),
               const SizedBox(height: 20),
               AppText(
-                text: "${AppString().areYouSureYouWantTo}\n${AppString().logOut1}",
+                text:
+                    "${AppString().areYouSureYouWantTo}\n${AppString().logOut1}",
                 fontSize: 18.dp,
                 fontWeight: FontWeight.w400,
                 textAlign: TextAlign.center,
@@ -125,48 +128,48 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  void _showImageSourceOptions() {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (context) => SafeArea(
-        child: Wrap(
-          children: [
-            ListTile(
-              leading: Icon(
-                Icons.photo_library,
-                color: AppColors.redGradient1,
-              ),
-              title: AppText(text: AppString().gallery),
-              onTap: () {
-                Navigator.pop(context);
-                selectLanguageAndAvatarController.pickProfileImage(ImageSource.gallery, callApi: true);
-              },
-            ),
-            ListTile(
-              leading: Icon(
-                Icons.camera_alt,
-                color: AppColors.redGradient1,
-              ),
-              title: AppText(text: AppString().camera),
-              onTap: () {
-                Navigator.pop(context);
-                selectLanguageAndAvatarController.pickProfileImage(ImageSource.camera, callApi: true);
-              },
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.cancel),
-              title: AppText(text: AppString().cancel),
-              onTap: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  // void _showImageSourceOptions() {
+  //   showModalBottomSheet(
+  //     context: context,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+  //     ),
+  //     builder: (context) => SafeArea(
+  //       child: Wrap(
+  //         children: [
+  //           ListTile(
+  //             leading: Icon(
+  //               Icons.photo_library,
+  //               color: AppColors.redGradient1,
+  //             ),
+  //             title: AppText(text: AppString().gallery),
+  //             onTap: () {
+  //               Navigator.pop(context);
+  //               selectLanguageAndAvatarController.pickProfileImage(ImageSource.gallery, callApi: true);
+  //             },
+  //           ),
+  //           ListTile(
+  //             leading: Icon(
+  //               Icons.camera_alt,
+  //               color: AppColors.redGradient1,
+  //             ),
+  //             title: AppText(text: AppString().camera),
+  //             onTap: () {
+  //               Navigator.pop(context);
+  //               selectLanguageAndAvatarController.pickProfileImage(ImageSource.camera, callApi: true);
+  //             },
+  //           ),
+  //           const Divider(),
+  //           ListTile(
+  //             leading: const Icon(Icons.cancel),
+  //             title: AppText(text: AppString().cancel),
+  //             onTap: () => Navigator.pop(context),
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -184,7 +187,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: IconWidget(
                 onTap: () => Navigator.pop(context),
                 image: IconsAsset.back,
-                padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
               ),
             ),
             title: AppText(
@@ -219,19 +223,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 children: [
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(130),
-                                    child: selectLanguageAndAvatarController.imagePath.value.isNotEmpty
+                                    child: selectLanguageAndAvatarController
+                                            .imagePath.value.isNotEmpty
                                         ? Image.file(
-                                            File(selectLanguageAndAvatarController.imagePath.value),
+                                            File(
+                                                selectLanguageAndAvatarController
+                                                    .imagePath.value),
                                             height: 130.dp,
                                             width: 130.dp,
                                             fit: BoxFit.cover,
                                           )
                                         : roundNetworkCacheImgWidget(
-                                            imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                                            imageUrl: AppSharedPreference
+                                                    .getOnlineProfileImage ??
+                                                '',
                                             height: 130.dp,
                                             width: 130.dp,
-                                            errorWidget: (p0, p1, p2) => Image.file(
-                                              File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                                            errorWidget: (p0, p1, p2) =>
+                                                Image.file(
+                                              File(AppSharedPreference
+                                                      .getOfflineProfileImage ??
+                                                  ''),
                                               height: 130.dp,
                                               width: 130.dp,
                                             ),
@@ -241,14 +253,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     bottom: 8,
                                     right: 8,
                                     child: GestureDetector(
-                                      onTap: _showImageSourceOptions,
+                                      // onTap: _showImageSourceOptions,
+                                      onTap: () => Get.toNamed(
+                                          Routes.selectAvatarScreen,
+                                          arguments: 'profile'),
                                       child: Container(
                                         height: 36,
                                         width: 36,
                                         decoration: BoxDecoration(
                                           color: AppColors.red,
                                           shape: BoxShape.circle,
-                                          border: Border.all(color: AppColors.red, width: 2),
+                                          border: Border.all(
+                                              color: AppColors.red, width: 2),
                                         ),
                                         child: const Icon(
                                           Icons.edit,
@@ -404,7 +420,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
-                            profileController.policyName.value = 'terms and condition';
+                            profileController.policyName.value =
+                                'terms and condition';
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
                           title: AppString().tnc,
@@ -415,7 +432,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value = 'privacy policy';
+                            profileController.policyName.value =
+                                'privacy policy';
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
@@ -437,7 +455,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () async {
-                            await FlutterCrispChat.openCrispChat(config: config);
+                            await FlutterCrispChat.openCrispChat(
+                                config: config);
                           },
                           title: AppString().support,
                           imagePath: IconsAsset.support,
