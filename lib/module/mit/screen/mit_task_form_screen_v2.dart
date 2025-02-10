@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -160,956 +162,1676 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     final double cardWidth = screenWidth * 0.5; // 50% of screen width
     final double cardHeight = screenHeight * 0.3; // 30% of screen height
 
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: AppBar(
-        bottom: PreferredSize(
-            preferredSize: Size(screenWidth, screenHeight * 0.03),
-            child: Container()),
-        actions: const [MenuOption()],
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        // leadingWidth: MediaQuery.of(context).size.width * 0.3,
-        leading: IconButton(
-          onPressed: () {
-            Get.back();
-          },
-          icon: Icon(
-            Icons.close,
-            color: AppColors.redGradient1,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (!didPop) {
+          if (mitController.outletNameCon.text.trim().isEmpty) {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: 'Please add outlet name',
+            );
+          } else if (
+              // Check if value contains only alphanumeric characters and spaces
+              !RegExp(r'^[a-zA-Z0-9\s]+$')
+                  .hasMatch(mitController.outletNameCon.text)) {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: 'Only letters, numbers, and spaces are allowed',
+            );
+          } else if (mitController.selectChannel.value.isEmpty ||
+              mitController.selectChannelId.value.isEmpty) {
+            AppSnackBar.showSnackBar(
+              title: 'Error',
+              message: 'Please select channel',
+            );
+          } else {
+            bool answerListValidation =
+                mitController.answerList.any((item) => item.isNotEmpty);
+            bool allAnswerListFilledUpValidation =
+                mitController.answerList.any((item) => item.isEmpty);
+            bool imageListValidation =
+                mitController.argDataList.any((item) => item.isNotEmpty);
+            // bool mismatchedAnswerImage = false;
+            // bool validPairFound = false;
+
+            // int maxLength = mitController.answerList.length;
+            // if (mitController.argDataList.length > maxLength) {
+            //   maxLength = mitController.argDataList.length;
+            // }
+            //
+            // for (int i = 0; i < maxLength; i++) {
+            //   bool hasAnswer =
+            //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+            //   bool hasImage =
+            //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+            //
+            //   if (hasImage && !hasAnswer) {
+            //     mismatchedAnswerImage = true;
+            //     break;
+            //   }
+            //
+            //   if (hasAnswer && hasImage) {
+            //     validPairFound = true;
+            //   }
+            // }
+
+            // if (!validPairFound) {
+            //   AppSnackBar.showSnackBar(
+            //     title: 'Error',
+            //     message: 'Please answer at least one question and upload an image for it',
+            //   );
+            // } else
+            if (true) {
+              final newOutlet = Outlet(
+                orderId: widget.isEdit ? widget.id : '',
+                outletName: mitController.outletNameCon.text,
+                channelName: mitController.selectChannel.value,
+                channelId: mitController.selectChannelId.value,
+                // ml1Que: mitController
+                //     .channelDataModel
+                //     .value
+                //     .data?[mitController.channelIndex.value]
+                //     .milestones?[0]
+                //     .id
+                //     .toString() ??
+                //     '',
+                // ml1Ans: mitController.answerList[0].value,
+                // ml1Img: mitController.argDataList[0],
+                // ml2Que: mitController
+                //     .channelDataModel
+                //     .value
+                //     .data?[mitController.channelIndex.value]
+                //     .milestones?[1]
+                //     .id
+                //     .toString() ??
+                //     '',
+                // ml2Ans: mitController.answerList[1].value,
+                // ml2Img: mitController.argDataList[1],
+                // ml3Que: mitController
+                //     .channelDataModel
+                //     .value
+                //     .data?[mitController.channelIndex.value]
+                //     .milestones?[2]
+                //     .id
+                //     .toString() ??
+                //     '',
+                // ml3Ans: mitController.answerList[2].value,
+                // ml3Img: mitController.argDataList[2],
+                isApproved1:
+                    mitController.imageSelected.value.split('+').first == '0'
+                        ? '1'
+                        : '0',
+                isApproved2:
+                    mitController.imageSelected.value.split('+').first == '1'
+                        ? '1'
+                        : '0',
+                isApproved3:
+                    mitController.imageSelected.value.split('+').first == '2'
+                        ? '1'
+                        : '0',
+                isApproved4:
+                    mitController.imageSelected.value.split('+').first == '3'
+                        ? '1'
+                        : '0',
+                isApproved5:
+                    mitController.imageSelected.value.split('+').first == '4'
+                        ? '1'
+                        : '0',
+                createdAt: DateTime.now().toString().split('.').first,
+                isSynced: false,
+                userId: AppSharedPreference.getRlId.toString(),
+              );
+
+              await mitController.addOutlet(newOutlet);
+              // AppSnackBar.showSnackBar(
+              //   title: 'Error',
+              //   message: 'Please answer at least one question',
+              // );
+            }
+            //   else if (mismatchedAnswerImage) {
+            //   AppSnackBar.showSnackBar(
+            //     title: 'Error',
+            //     message: 'For each image clicked, you must answer that question',
+            //   );
+            // }
+            else {
+              if (!imageListValidation && !allAnswerListFilledUpValidation) {
+                AppSnackBar.showSnackBar(
+                  title: 'Error',
+                  message: 'Please upload at least one image',
+                );
+              } else {
+                ///
+                if (mitController.answerList.length == 3) {
+                  final newOutlet = Outlet(
+                    orderId: widget.isEdit ? widget.id : '',
+                    outletName: mitController.outletNameCon.text,
+                    channelName: mitController.selectChannel.value,
+                    channelId: mitController.selectChannelId.value,
+                    ml1Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[0]
+                            .id
+                            .toString() ??
+                        '',
+                    ml1Ans: mitController.answerList[0].value,
+                    ml1Img: mitController.argDataList[0],
+                    ml2Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[1]
+                            .id
+                            .toString() ??
+                        '',
+                    ml2Ans: mitController.answerList[1].value,
+                    ml2Img: mitController.argDataList[1],
+                    ml3Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[2]
+                            .id
+                            .toString() ??
+                        '',
+                    ml3Ans: mitController.answerList[2].value,
+                    ml3Img: mitController.argDataList[2],
+                    isApproved1:
+                        mitController.imageSelected.value.split('+').first ==
+                                '0'
+                            ? '1'
+                            : '0',
+                    isApproved2:
+                        mitController.imageSelected.value.split('+').first ==
+                                '1'
+                            ? '1'
+                            : '0',
+                    isApproved3:
+                        mitController.imageSelected.value.split('+').first ==
+                                '2'
+                            ? '1'
+                            : '0',
+                    isApproved4:
+                        mitController.imageSelected.value.split('+').first ==
+                                '3'
+                            ? '1'
+                            : '0',
+                    isApproved5:
+                        mitController.imageSelected.value.split('+').first ==
+                                '4'
+                            ? '1'
+                            : '0',
+                    createdAt: DateTime.now().toString().split('.').first,
+                    isSynced: false,
+                    userId: AppSharedPreference.getRlId.toString(),
+                  );
+
+                  await mitController.addOutlet(newOutlet);
+                } else if (mitController.answerList.length == 4) {
+                  final newOutlet = Outlet(
+                    orderId: widget.isEdit ? widget.id : '',
+                    outletName: mitController.outletNameCon.text,
+                    channelName: mitController.selectChannel.value,
+                    channelId: mitController.selectChannelId.value,
+                    ml1Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[0]
+                            .id
+                            .toString() ??
+                        '',
+                    ml1Ans: mitController.answerList[0].value,
+                    ml1Img: mitController.argDataList[0],
+                    ml2Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[1]
+                            .id
+                            .toString() ??
+                        '',
+                    ml2Ans: mitController.answerList[1].value,
+                    ml2Img: mitController.argDataList[1],
+                    ml3Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[2]
+                            .id
+                            .toString() ??
+                        '',
+                    ml3Ans: mitController.answerList[2].value,
+                    ml3Img: mitController.argDataList[2],
+                    ml4Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[3]
+                            .id
+                            .toString() ??
+                        '',
+                    ml4Ans: mitController.answerList[3].value,
+                    ml4Img: mitController.argDataList[3],
+                    isApproved1:
+                        mitController.imageSelected.value.split('+').first ==
+                                '0'
+                            ? '1'
+                            : '0',
+                    isApproved2:
+                        mitController.imageSelected.value.split('+').first ==
+                                '1'
+                            ? '1'
+                            : '0',
+                    isApproved3:
+                        mitController.imageSelected.value.split('+').first ==
+                                '2'
+                            ? '1'
+                            : '0',
+                    isApproved4:
+                        mitController.imageSelected.value.split('+').first ==
+                                '3'
+                            ? '1'
+                            : '0',
+                    isApproved5:
+                        mitController.imageSelected.value.split('+').first ==
+                                '4'
+                            ? '1'
+                            : '0',
+                    createdAt: DateTime.now().toString().split('.').first,
+                    isSynced: false,
+                    userId: AppSharedPreference.getRlId.toString(),
+                  );
+                  await mitController.addOutlet(newOutlet);
+                } else if (mitController.answerList.length == 5) {
+                  final newOutlet = Outlet(
+                    orderId: widget.isEdit ? widget.id : '',
+                    outletName: mitController.outletNameCon.text,
+                    channelName: mitController.selectChannel.value,
+                    channelId: mitController.selectChannelId.value,
+                    ml1Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[0]
+                            .id
+                            .toString() ??
+                        '',
+                    ml1Ans: mitController.answerList[0].value,
+                    ml1Img: mitController.argDataList[0],
+                    ml2Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[1]
+                            .id
+                            .toString() ??
+                        '',
+                    ml2Ans: mitController.answerList[1].value,
+                    ml2Img: mitController.argDataList[1],
+                    ml3Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[2]
+                            .id
+                            .toString() ??
+                        '',
+                    ml3Ans: mitController.answerList[2].value,
+                    ml3Img: mitController.argDataList[2],
+                    ml4Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[3]
+                            .id
+                            .toString() ??
+                        '',
+                    ml4Ans: mitController.answerList[3].value,
+                    ml4Img: mitController.argDataList[3],
+                    ml5Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[4]
+                            .id
+                            .toString() ??
+                        '',
+                    ml5Ans: mitController.answerList[4].value,
+                    ml5Img: mitController.argDataList[4],
+                    isApproved1:
+                        mitController.imageSelected.value.split('+').first ==
+                                '0'
+                            ? '1'
+                            : '0',
+                    isApproved2:
+                        mitController.imageSelected.value.split('+').first ==
+                                '1'
+                            ? '1'
+                            : '0',
+                    isApproved3:
+                        mitController.imageSelected.value.split('+').first ==
+                                '2'
+                            ? '1'
+                            : '0',
+                    isApproved4:
+                        mitController.imageSelected.value.split('+').first ==
+                                '3'
+                            ? '1'
+                            : '0',
+                    isApproved5:
+                        mitController.imageSelected.value.split('+').first ==
+                                '4'
+                            ? '1'
+                            : '0',
+                    createdAt: DateTime.now().toString().split('.').first,
+                    isSynced: false,
+                    userId: AppSharedPreference.getRlId.toString(),
+                  );
+                  await mitController.addOutlet(newOutlet);
+                }
+              }
+            }
+          }
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.white,
+        appBar: AppBar(
+          bottom: PreferredSize(
+              preferredSize: Size(screenWidth, screenHeight * 0.03),
+              child: Container()),
+          actions: const [MenuOption()],
+          automaticallyImplyLeading: false,
+          backgroundColor: Colors.white,
+          elevation: 0,
+          // leadingWidth: MediaQuery.of(context).size.width * 0.3,
+          leading: IconButton(
+            onPressed: mitController.isSubmitLoading.value
+                ? () {}
+                : () async {
+                    if (mitController.outletNameCon.text.trim().isEmpty) {
+                      AppSnackBar.showSnackBar(
+                        title: 'Error',
+                        message: 'Please add outlet name',
+                      );
+                      log('first');
+                    } else if (!RegExp(r'^[a-zA-Z0-9\s]+$')
+                        .hasMatch(mitController.outletNameCon.text)) {
+                      log('second');
+
+                      AppSnackBar.showSnackBar(
+                        title: 'Error',
+                        message:
+                            'Only letters, numbers, and spaces are allowed',
+                      );
+                    } else if (mitController.selectChannel.value.isEmpty ||
+                        mitController.selectChannelId.value.isEmpty) {
+                      log('third');
+
+                      AppSnackBar.showSnackBar(
+                        title: 'Error',
+                        message: 'Please select channel',
+                      );
+                    } else {
+                      log('four');
+
+                      bool answerListValidation = mitController.answerList
+                          .any((item) => item.isNotEmpty);
+                      bool allAnswerListFilledUpValidation =
+                          mitController.answerList.any((item) => item.isEmpty);
+                      bool imageListValidation = mitController.argDataList
+                          .any((item) => item.isNotEmpty);
+                      if (true) {
+                        log('five');
+
+                        final newOutlet = Outlet(
+                          orderId: widget.isEdit ? widget.id : '',
+                          outletName: mitController.outletNameCon.text,
+                          channelName: mitController.selectChannel.value,
+                          channelId: mitController.selectChannelId.value,
+                          isApproved1: mitController.imageSelected.value
+                                      .split('+')
+                                      .first ==
+                                  '0'
+                              ? '1'
+                              : '0',
+                          isApproved2: mitController.imageSelected.value
+                                      .split('+')
+                                      .first ==
+                                  '1'
+                              ? '1'
+                              : '0',
+                          isApproved3: mitController.imageSelected.value
+                                      .split('+')
+                                      .first ==
+                                  '2'
+                              ? '1'
+                              : '0',
+                          isApproved4: mitController.imageSelected.value
+                                      .split('+')
+                                      .first ==
+                                  '3'
+                              ? '1'
+                              : '0',
+                          isApproved5: mitController.imageSelected.value
+                                      .split('+')
+                                      .first ==
+                                  '4'
+                              ? '1'
+                              : '0',
+                          createdAt: DateTime.now().toString().split('.').first,
+                          isSynced: false,
+                          userId: AppSharedPreference.getRlId.toString(),
+                        );
+
+                        await mitController.addOutlet(newOutlet);
+                      } else {
+                        log('six');
+
+                        if (!imageListValidation &&
+                            !allAnswerListFilledUpValidation) {
+                          log('seven');
+
+                          AppSnackBar.showSnackBar(
+                            title: 'Error',
+                            message: 'Please upload at least one image',
+                          );
+                        } else {
+                          log('eight');
+
+                          ///
+                          if (mitController.answerList.length == 3) {
+                            log('nine');
+
+                            final newOutlet = Outlet(
+                              orderId: widget.isEdit ? widget.id : '',
+                              outletName: mitController.outletNameCon.text,
+                              channelName: mitController.selectChannel.value,
+                              channelId: mitController.selectChannelId.value,
+                              ml1Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[0]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml1Ans: mitController.answerList[0].value,
+                              ml1Img: mitController.argDataList[0],
+                              ml2Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[1]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml2Ans: mitController.answerList[1].value,
+                              ml2Img: mitController.argDataList[1],
+                              ml3Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[2]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml3Ans: mitController.answerList[2].value,
+                              ml3Img: mitController.argDataList[2],
+                              isApproved1: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '0'
+                                  ? '1'
+                                  : '0',
+                              isApproved2: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '1'
+                                  ? '1'
+                                  : '0',
+                              isApproved3: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '2'
+                                  ? '1'
+                                  : '0',
+                              isApproved4: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '3'
+                                  ? '1'
+                                  : '0',
+                              isApproved5: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '4'
+                                  ? '1'
+                                  : '0',
+                              createdAt:
+                                  DateTime.now().toString().split('.').first,
+                              isSynced: false,
+                              userId: AppSharedPreference.getRlId.toString(),
+                            );
+
+                            await mitController.addOutlet(newOutlet);
+                          } else if (mitController.answerList.length == 4) {
+                            log('ten');
+
+                            final newOutlet = Outlet(
+                              orderId: widget.isEdit ? widget.id : '',
+                              outletName: mitController.outletNameCon.text,
+                              channelName: mitController.selectChannel.value,
+                              channelId: mitController.selectChannelId.value,
+                              ml1Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[0]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml1Ans: mitController.answerList[0].value,
+                              ml1Img: mitController.argDataList[0],
+                              ml2Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[1]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml2Ans: mitController.answerList[1].value,
+                              ml2Img: mitController.argDataList[1],
+                              ml3Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[2]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml3Ans: mitController.answerList[2].value,
+                              ml3Img: mitController.argDataList[2],
+                              ml4Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[3]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml4Ans: mitController.answerList[3].value,
+                              ml4Img: mitController.argDataList[3],
+                              isApproved1: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '0'
+                                  ? '1'
+                                  : '0',
+                              isApproved2: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '1'
+                                  ? '1'
+                                  : '0',
+                              isApproved3: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '2'
+                                  ? '1'
+                                  : '0',
+                              isApproved4: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '3'
+                                  ? '1'
+                                  : '0',
+                              isApproved5: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '4'
+                                  ? '1'
+                                  : '0',
+                              createdAt:
+                                  DateTime.now().toString().split('.').first,
+                              isSynced: false,
+                              userId: AppSharedPreference.getRlId.toString(),
+                            );
+                            await mitController.addOutlet(newOutlet);
+                          } else if (mitController.answerList.length == 5) {
+                            final newOutlet = Outlet(
+                              orderId: widget.isEdit ? widget.id : '',
+                              outletName: mitController.outletNameCon.text,
+                              channelName: mitController.selectChannel.value,
+                              channelId: mitController.selectChannelId.value,
+                              ml1Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[0]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml1Ans: mitController.answerList[0].value,
+                              ml1Img: mitController.argDataList[0],
+                              ml2Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[1]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml2Ans: mitController.answerList[1].value,
+                              ml2Img: mitController.argDataList[1],
+                              ml3Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[2]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml3Ans: mitController.answerList[2].value,
+                              ml3Img: mitController.argDataList[2],
+                              ml4Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[3]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml4Ans: mitController.answerList[3].value,
+                              ml4Img: mitController.argDataList[3],
+                              ml5Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[4]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml5Ans: mitController.answerList[4].value,
+                              ml5Img: mitController.argDataList[4],
+                              isApproved1: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '0'
+                                  ? '1'
+                                  : '0',
+                              isApproved2: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '1'
+                                  ? '1'
+                                  : '0',
+                              isApproved3: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '2'
+                                  ? '1'
+                                  : '0',
+                              isApproved4: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '3'
+                                  ? '1'
+                                  : '0',
+                              isApproved5: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '4'
+                                  ? '1'
+                                  : '0',
+                              createdAt:
+                                  DateTime.now().toString().split('.').first,
+                              isSynced: false,
+                              userId: AppSharedPreference.getRlId.toString(),
+                            );
+                            await mitController.addOutlet(newOutlet);
+                            log('eleven');
+                          }
+                        }
+                      }
+                    }
+                  },
+            icon: Icon(
+              Icons.close,
+              color: AppColors.redGradient1,
+            ),
           ),
         ),
-      ),
-      body: Obx(
-        () => mitController.isEditDataLoading.value ||
-                mitController.isChannelLoading.value ||
-                mitController.isLoadingImages.value
-            ? loadingWidget()
-            : Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        body: Obx(
+          () => mitController.isEditDataLoading.value ||
+                  mitController.isChannelLoading.value ||
+                  mitController.isLoadingImages.value
+              ? loadingWidget()
+              : Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // SizedBox(height: screenHeight*0.03,),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: AppText(
+                              text: mitController.outletNameCon.text,
+                              fontSize: 18.dp,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppString.tcccFontFamilyName,
+                              color: AppColors.blackTextColor,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          MyRippleEffectWidget(
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                backgroundColor: AppColors.lightShadeGreyColor,
+                                builder: (context) => CreateOrderScreen(
+                                  isEdit: widget.isEdit,
+                                ),
+                              );
+                            },
+                            child: Image.asset(
+                              IconsAsset.edit,
+                              scale: 5,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      AppText(
+                        text: mitController.selectChannel.value,
+                        fontSize: 16.dp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.black1TextColor,
+                      ),
+                      const SizedBox(height: 2),
+                      const Divider(
+                        thickness: 0.5,
+                      ),
+                      /* Row(
                   children: [
-                    // SizedBox(height: screenHeight*0.03,),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: AppText(
-                            text: mitController.outletNameCon.text,
-                            fontSize: 18.dp,
-                            fontWeight: FontWeight.w400,
-                            fontFamily: AppString.tcccFontFamilyName,
-                            color: AppColors.blackTextColor,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        MyRippleEffectWidget(
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              backgroundColor: AppColors.lightShadeGreyColor,
-                              builder: (context) => CreateOrderScreen(
-                                isEdit: widget.isEdit,
-                              ),
-                            );
-                          },
-                          child: Image.asset(
-                            IconsAsset.edit,
-                            scale: 5,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    AppText(
-                      text: mitController.selectChannel.value,
-                      fontSize: 16.dp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.black1TextColor,
-                    ),
-                    const SizedBox(height: 2),
-                    const Divider(
-                      thickness: 0.5,
-                    ),
-                    /* Row(
-                children: [
-                  const AppText(
-                    text: "You have ",
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.blackTextColor,
-                  ),
-                  Text(
-                    "total ${mitController.channelDataModel.value.data?.first.milestones?.length ?? 0} tasks",
-                    style: const TextStyle(
+                    const AppText(
+                      text: "You have ",
                       fontSize: 24,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.redColor,
+                      color: AppColors.blackTextColor,
                     ),
-                  ),
-                ],
-              ),*/
-                    SizedBox(height: screenHeight * 0.04),
-                    if (mitController.selectChannelId.value.isNotEmpty &&
-                        mitController.channelIndex.value != -1)
-                      /*Expanded(
-                        child: ListView.builder(
-                          itemCount: mitController
-                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??
-                              0,
-                          itemBuilder: (context, index) {
-                            var data = mitController
-                                .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                            return Card(
-                              margin: const EdgeInsets.symmetric(vertical: 8),
-                              color: getRandomColorForIndex(index, [
-                                AppColors.orangeColorLight,
-                                AppColors.orangeColorDark,
-                                AppColors.tealColor,
-                              ]),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                              child: IntrinsicHeight(
-                                // Add this to ensure proper height constraints
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                                  // Change this to stretch
-                                  children: [
-                                    // Left section: Task text details
-                                    Expanded(
-                                      flex: 2,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(16.0),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            AppText(
-                                              text: '${AppString.task} ${index + 1}',
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.white,
+                    Text(
+                      "total ${mitController.channelDataModel.value.data?.first.milestones?.length ?? 0} tasks",
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.redColor,
+                      ),
+                    ),
+                  ],
+                ),*/
+                      SizedBox(height: screenHeight * 0.04),
+                      if (mitController.selectChannelId.value.isNotEmpty &&
+                          mitController.channelIndex.value != -1)
+                        /*Expanded(
+                          child: ListView.builder(
+                            itemCount: mitController
+                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??
+                                0,
+                            itemBuilder: (context, index) {
+                              var data = mitController
+                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                              return Card(
+                                margin: const EdgeInsets.symmetric(vertical: 8),
+                                color: getRandomColorForIndex(index, [
+                                  AppColors.orangeColorLight,
+                                  AppColors.orangeColorDark,
+                                  AppColors.tealColor,
+                                ]),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                child: IntrinsicHeight(
+                                  // Add this to ensure proper height constraints
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    // Change this to stretch
+                                    children: [
+                                      // Left section: Task text details
+                                      Expanded(
+                                        flex: 2,
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(16.0),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              AppText(
+                                                text: '${AppString.task} ${index + 1}',
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.white,
+                                              ),
+                                              const SizedBox(height: 8),
+                                              Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                // Ensure text is aligned properly
+                                                children: [
+                                                  AppText(
+                                                    text: '${data?.title} ',
+                                                    // Title part
+                                                    fontSize: 14,
+                                                    color: AppColors.white,
+                                                    // Title text color
+                                                    fontWeight: FontWeight.w600,
+                                                    softWrap: true, // Allow text to wrap
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      MyRippleEffectWidget(
+                                                        onTap: () async => await launchURL(data?.link ?? ''),
+                                                        child: const AppText(
+                                                          text: 'link',
+                                                          // Link part
+                                                          fontSize: 14,
+                                                          color: Colors.blue,
+                                                          // Link text color
+                                                          fontWeight: FontWeight.w600,
+                                                          decoration: TextDecoration.underline, // Underline the link
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 10),
+                                                      AppText(
+                                                        text: '#${data?.hashtag ?? ''}',
+                                                        fontSize: 12,
+                                                        fontWeight: FontWeight.w600,
+                                                        color: AppColors.white,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 16),
+                                              Wrap(
+                                                children: List.generate(
+                                                  data?.milestoneoptions?.length ?? 0,
+                                                  (optionIndex) {
+                                                    return selectOptionRadio(
+                                                      title: data?.milestoneoptions?[optionIndex].option ?? '-',
+                                                      onTap: () {
+                                                        mitController.answerList[index].value =
+                                                            (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
+                                                        Get.forceAppUpdate();
+                                                      },
+                                                      isSelected: RxBool(
+                                                        mitController.answerList[index].value ==
+                                                            data?.milestoneoptions?[optionIndex].id.toString(),
+                                                      ),
+                                                      onDoubleTap: () {
+                                                        mitController.answerList[index].value = '';
+                                                        Get.forceAppUpdate();
+                                                      },
+                                                    );
+                                                  },
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            Get.dialog(
+                                              FullScreenImageViewer(
+                                                isReferenceImage: true,
+                                                imageUrl: data?.image ?? '',
+                                              ),
+                                            );
+                                          },
+                                          child: squareNetworkCacheImgWidget(
+                                            imageUrl: data?.image ?? '',
+                                            fit: BoxFit.cover,
+                                            errorWidget: (p0, p1, p2) => squareFileImage(
+                                              imageUrl: data?.image ?? '',
+                                              radius: 8,
                                             ),
-                                            const SizedBox(height: 8),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      // Right section: Image upload button
+                                      takeAPhotoRow(
+                                        data: data,
+                                        takeAPhotoOnTap: () async {
+                                          // mitController.argDataList[index].clear();
+
+                                          Get.to(() => FaceDetectCameraScreen(
+                                                index: index,
+                                              ));
+                                        },
+                                        argData: mitController.argDataList[index],
+                                        clearFile: () {
+                                          mitController.argDataList[index].clear();
+                                          Get.forceAppUpdate();
+                                        },
+                                        noFileChosenOnTap: () {
+                                          if (mitController.argDataList[index].isNotEmpty) {
+                                            Get.dialog(
+                                              FullScreenImageViewer(
+                                                imageUrl: mitController.argDataList[index][0] ?? '',
+                                              ),
+                                            );
+                                          }
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),*/
+                        Container(
+                          height: 400,
+                          width: 400,
+                          child: Swiper(
+                            controller: _swiperController,
+                            itemCount: mitController
+                                    .channelDataModel
+                                    .value
+                                    .data?[mitController.channelIndex.value]
+                                    .milestones
+                                    ?.length ??
+                                0,
+                            index: currentPage,
+                            viewportFraction: 0.6,
+                            scale: 0.9,
+                            onIndexChanged: (int index) {
+                              isExpand?[index] = false;
+
+                              setState(() {
+                                currentPage =
+                                    index; // Update the currentPage or use it directly
+                              });
+                              print(
+                                  "Current index: $index"); // Or perform any logic with the current index
+                            },
+                            itemBuilder: (BuildContext context, int index) {
+                              var data = mitController
+                                  .channelDataModel
+                                  .value
+                                  .data?[mitController.channelIndex.value]
+                                  .milestones?[index];
+                              var itemCount = mitController
+                                  .channelDataModel
+                                  .value
+                                  .data?[mitController.channelIndex.value]
+                                  .milestones
+                                  ?.length;
+                              return FlipCard(
+                                isExpanded: isExpand?[index] ?? false,
+                                frontWidget: ClipRRect(
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: Stack(
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Container(
+                                            height: 410,
+                                            width: 290,
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                            ),
+                                            foregroundDecoration: BoxDecoration(
+                                              image: DecorationImage(
+                                                image: NetworkImage(
+                                                    data?.image ?? ''),
+                                                fit: BoxFit.contain,
+                                              ),
+                                            ),
+                                          ),
+                                          Container(
+                                              height: 400,
+                                              width: 10,
+                                              color: (mitController
+                                                          .answerList[index]
+                                                          .value
+                                                          .isNotEmpty &&
+                                                      mitController
+                                                          .argDataList[index]
+                                                          .isNotEmpty)
+                                                  ? AppColors.green
+                                                  : AppColors.red),
+                                          // (widget.submittedAns != null &&
+                                          //         widget.submittedAns?[index] ==
+                                          //             1)
+                                          //     ? AppColors.green
+                                          //     : (currentPage == index)
+                                          //         ? Colors.transparent
+                                          //         : AppColors.red,
+                                          // )
+                                        ],
+                                      ),
+                                      Positioned(
+                                          bottom: 1,
+                                          child: MyRippleEffectWidget(
+                                              onTap: () {
+                                                setState(() {
+                                                  isExpand?[index] = true;
+                                                });
+                                              },
+                                              child: SvgPicture.asset(
+                                                  IconsAsset.taskBackground))),
+                                      Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
                                             Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              // Ensure text is aligned properly
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
                                               children: [
                                                 AppText(
-                                                  text: '${data?.title} ',
-                                                  // Title part
-                                                  fontSize: 14,
+                                                  text: 'Task ${index + 1}',
                                                   color: AppColors.white,
-                                                  // Title text color
                                                   fontWeight: FontWeight.w600,
-                                                  softWrap: true, // Allow text to wrap
+                                                  fontSize: 30.dp,
                                                 ),
-                                                Row(
-                                                  children: [
-                                                    MyRippleEffectWidget(
-                                                      onTap: () async => await launchURL(data?.link ?? ''),
-                                                      child: const AppText(
-                                                        text: 'link',
-                                                        // Link part
-                                                        fontSize: 14,
-                                                        color: Colors.blue,
-                                                        // Link text color
-                                                        fontWeight: FontWeight.w600,
-                                                        decoration: TextDecoration.underline, // Underline the link
-                                                      ),
-                                                    ),
-                                                    const SizedBox(width: 10),
-                                                    AppText(
-                                                      text: '#${data?.hashtag ?? ''}',
-                                                      fontSize: 12,
-                                                      fontWeight: FontWeight.w600,
-                                                      color: AppColors.white,
-                                                    ),
-                                                  ],
+                                                AppText(
+                                                  text: 'Tap to view',
+                                                  fontSize: 15.dp,
+                                                  color: AppColors.white,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               ],
                                             ),
-                                            const SizedBox(height: 16),
-                                            Wrap(
-                                              children: List.generate(
-                                                data?.milestoneoptions?.length ?? 0,
-                                                (optionIndex) {
-                                                  return selectOptionRadio(
-                                                    title: data?.milestoneoptions?[optionIndex].option ?? '-',
-                                                    onTap: () {
-                                                      mitController.answerList[index].value =
-                                                          (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
-                                                      Get.forceAppUpdate();
-                                                    },
-                                                    isSelected: RxBool(
-                                                      mitController.answerList[index].value ==
-                                                          data?.milestoneoptions?[optionIndex].id.toString(),
+                                            Spacer(),
+                                            GestureDetector(
+                                              onTap: () {
+                                                setState(() {
+                                                  isExpand?[index] = true;
+                                                });
+                                              },
+                                              child: Container(
+                                                padding: EdgeInsets.all(10),
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: AppColors.black
+                                                          .withOpacity(0.2),
+                                                      offset: Offset(0, 2),
+                                                      spreadRadius: 3,
+                                                      blurRadius: 2,
                                                     ),
-                                                    onDoubleTap: () {
-                                                      mitController.answerList[index].value = '';
-                                                      Get.forceAppUpdate();
-                                                    },
-                                                  );
-                                                },
+                                                  ],
+                                                ),
+                                                child: Icon(
+                                                  Icons.open_in_full,
+                                                  color: Colors.black,
+                                                  size: 24,
+                                                ),
                                               ),
                                             ),
                                           ],
                                         ),
                                       ),
-                                    ),
-                                    Expanded(
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          Get.dialog(
-                                            FullScreenImageViewer(
-                                              isReferenceImage: true,
-                                              imageUrl: data?.image ?? '',
-                                            ),
-                                          );
-                                        },
-                                        child: squareNetworkCacheImgWidget(
-                                          imageUrl: data?.image ?? '',
-                                          fit: BoxFit.cover,
-                                          errorWidget: (p0, p1, p2) => squareFileImage(
-                                            imageUrl: data?.image ?? '',
-                                            radius: 8,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    // Right section: Image upload button
-                                    takeAPhotoRow(
-                                      data: data,
-                                      takeAPhotoOnTap: () async {
-                                        // mitController.argDataList[index].clear();
-
-                                        Get.to(() => FaceDetectCameraScreen(
-                                              index: index,
-                                            ));
-                                      },
-                                      argData: mitController.argDataList[index],
-                                      clearFile: () {
-                                        mitController.argDataList[index].clear();
-                                        Get.forceAppUpdate();
-                                      },
-                                      noFileChosenOnTap: () {
-                                        if (mitController.argDataList[index].isNotEmpty) {
-                                          Get.dialog(
-                                            FullScreenImageViewer(
-                                              imageUrl: mitController.argDataList[index][0] ?? '',
-                                            ),
-                                          );
-                                        }
-                                      },
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),*/
-                      Container(
-                        height: 400,
-                        width: 400,
-                        child: Swiper(
-                          controller: _swiperController,
-                          itemCount: mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones
-                                  ?.length ??
-                              0,
-                          index: currentPage,
-                          viewportFraction: 0.6,
-                          scale: 0.9,
-                          onIndexChanged: (int index) {
-                            isExpand?[index] = false;
-
-                            setState(() {
-                              currentPage =
-                                  index; // Update the currentPage or use it directly
-                            });
-                            print(
-                                "Current index: $index"); // Or perform any logic with the current index
-                          },
-                          itemBuilder: (BuildContext context, int index) {
-                            var data = mitController
-                                .channelDataModel
-                                .value
-                                .data?[mitController.channelIndex.value]
-                                .milestones?[index];
-                            var itemCount = mitController
-                                .channelDataModel
-                                .value
-                                .data?[mitController.channelIndex.value]
-                                .milestones
-                                ?.length;
-                            return FlipCard(
-                              isExpanded: isExpand?[index] ?? false,
-                              frontWidget: ClipRRect(
-                                borderRadius: BorderRadius.circular(16),
-                                child: Stack(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Container(
-                                          height: 410,
-                                          width: 290,
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                          ),
-                                          foregroundDecoration: BoxDecoration(
-                                            image: DecorationImage(
-                                              image: NetworkImage(
-                                                  data?.image ?? ''),
-                                              fit: BoxFit.contain,
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                            height: 400,
-                                            width: 10,
-                                            color: (mitController
-                                                        .answerList[index]
-                                                        .value
-                                                        .isNotEmpty &&
-                                                    mitController
-                                                        .argDataList[index]
-                                                        .isNotEmpty)
-                                                ? AppColors.green
-                                                : AppColors.red),
-                                        // (widget.submittedAns != null &&
-                                        //         widget.submittedAns?[index] ==
-                                        //             1)
-                                        //     ? AppColors.green
-                                        //     : (currentPage == index)
-                                        //         ? Colors.transparent
-                                        //         : AppColors.red,
-                                        // )
-                                      ],
-                                    ),
-                                    Positioned(
-                                        bottom: 1,
-                                        child: MyRippleEffectWidget(
-                                            onTap: () {
-                                              setState(() {
-                                                isExpand?[index] = true;
-                                              });
-                                            },
-                                            child: SvgPicture.asset(
-                                                IconsAsset.taskBackground))),
-                                    Padding(
-                                      padding: const EdgeInsets.all(16.0),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.end,
-                                            children: [
-                                              AppText(
-                                                text: 'Task ${index + 1}',
-                                                color: AppColors.white,
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 30.dp,
-                                              ),
-                                              AppText(
-                                                text: 'Tap to view',
-                                                fontSize: 15.dp,
-                                                color: AppColors.white,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ],
-                                          ),
-                                          Spacer(),
-                                          GestureDetector(
-                                            onTap: () {
-                                              setState(() {
-                                                isExpand?[index] = true;
-                                              });
-                                            },
-                                            child: Container(
-                                              padding: EdgeInsets.all(10),
-                                              decoration: BoxDecoration(
-                                                color: AppColors.white,
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: AppColors.black
-                                                        .withOpacity(0.2),
-                                                    offset: Offset(0, 2),
-                                                    spreadRadius: 3,
-                                                    blurRadius: 2,
-                                                  ),
-                                                ],
-                                              ),
-                                              child: Icon(
-                                                Icons.open_in_full,
-                                                color: Colors.black,
-                                                size: 24,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              backWidget: Container(
-                                margin: EdgeInsets.all(2),
-                                height: 400,
-                                width: 400,
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                      color: (mitController.answerList[index]
-                                                  .value.isNotEmpty &&
-                                              mitController.argDataList[index]
-                                                  .isNotEmpty)
-                                          ? AppColors.green
-                                          : AppColors.red),
-                                  // boxShadow: [
-                                  //
-                                  //   BoxShadow(
-                                  //     color: Colors.black.withOpacity(0.3),
-                                  //     offset: Offset(0, 0),
-                                  //     blurRadius: 10,
-                                  //     spreadRadius: 5,
-                                  //   )
-                                  // ],
-                                ),
-                                padding: EdgeInsets.all(15),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        AppText(
-                                          text: "Task ${index + 1}",
-                                          color: AppColors.red,
-                                          fontSize: 20.dp,
-                                        ),
-                                        AppText(
-                                          text: " of ${itemCount}",
-                                          color: AppColors.grey,
-                                          fontSize: 14.dp,
-                                        ),
-                                        Spacer(),
-                                        GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              isExpand?[index] = false;
-                                            });
-                                          },
-                                          child: SvgPicture.asset(
-                                              "assets/icons/cancel.svg"),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 10),
-                                    AppText(text: data?.title ?? ""),
-                                    SizedBox(height: 10),
-                                    Row(
-                                      children: [
-                                        MyRippleEffectWidget(
-                                          onTap: () async =>
-                                              await launchURL(data?.link ?? ''),
-                                          child: const AppText(
-                                            text: 'link',
-                                            fontSize: 14,
-                                            color: Colors.blue,
-                                            fontWeight: FontWeight.w600,
-                                            decoration:
-                                                TextDecoration.underline,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 10),
-                                        AppText(
-                                          text: '#${data?.hashtag ?? ''}',
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.white,
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 10),
-                                    ...List.generate(
-                                      data?.milestoneoptions?.length ?? 0,
-                                      (optionIndex) {
-                                        return selectOptionRadio(
-                                          title: data
-                                                  ?.milestoneoptions?[
-                                                      optionIndex]
-                                                  .option ??
-                                              '-',
-                                          onTap: () {
-                                            mitController
-                                                .answerList[index].value = (data
-                                                        ?.milestoneoptions?[
-                                                            optionIndex]
-                                                        .id ??
-                                                    0)
-                                                .toString();
-                                            Get.forceAppUpdate();
-                                          },
-                                          isSelected: RxBool(
-                                            mitController
-                                                    .answerList[index].value ==
-                                                data
-                                                    ?.milestoneoptions?[
-                                                        optionIndex]
-                                                    .id
-                                                    .toString(),
-                                          ),
-                                          onDoubleTap: () {
-                                            mitController
-                                                .answerList[index].value = '';
-                                            Get.forceAppUpdate();
-                                          },
-                                        );
-                                      },
-                                    ),
-                                    Spacer(),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          flex: 1,
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              Get.dialog(
-                                                FullScreenImageViewer(
-                                                  isReferenceImage: true,
-                                                  imageUrl: data?.image ?? '',
-                                                ),
-                                              );
-                                            },
-                                            child: Container(
-                                              height: 100,
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                              child:
-                                                  squareNetworkCacheImgWidget(
-                                                radius: 10,
-                                                imageUrl: data?.image ?? '',
-                                                fit: BoxFit.cover,
-                                                errorWidget: (p0, p1, p2) =>
-                                                    squareFileImage(
-                                                  imageUrl: data?.image ?? '',
-                                                  radius: 8,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 10),
-                                        Expanded(
-                                          child: Container(
-                                            height: 100,
-                                            child: takeAPhotoRow(
-                                              data: data,
-                                              takeAPhotoOnTap: () async {
-                                                Get.to(() =>
-                                                    FaceDetectCameraScreen(
-                                                        index: index));
-                                              },
-                                              argData: mitController
-                                                  .argDataList[index],
-                                              clearFile: () {
-                                                mitController.argDataList[index]
-                                                    .clear();
-                                                Get.forceAppUpdate();
-                                              },
-                                              noFileChosenOnTap: () {
-                                                if (mitController
-                                                    .argDataList[index]
-                                                    .isNotEmpty) {
-                                                  Get.dialog(
-                                                    FullScreenImageViewer(
-                                                      imageUrl: mitController
-                                                                  .argDataList[
-                                                              index][0] ??
-                                                          '',
-                                                    ),
-                                                  );
-                                                }
-                                              },
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(
-                                      height: 15,
-                                    ),
-                                    Center(
-                                      child: AppText(
-                                        text: (mitController.answerList[index]
-                                                    .value.isNotEmpty &&
-                                                mitController.argDataList[index]
-                                                    .isNotEmpty)
-                                            ? AppString()
-                                                .completed1
-                                                .toUpperCase()
-                                            : AppString()
-                                                .inCompleted
-                                                .toUpperCase(),
+                                backWidget: Container(
+                                  margin: EdgeInsets.all(2),
+                                  height: 400,
+                                  width: 400,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
                                         color: (mitController.answerList[index]
                                                     .value.isNotEmpty &&
                                                 mitController.argDataList[index]
                                                     .isNotEmpty)
                                             ? AppColors.green
-                                            : AppColors.selectedYellow,
-                                        fontSize: 14.dp,
-                                        fontWeight: FontWeight.w600,
+                                            : AppColors.red),
+                                    // boxShadow: [
+                                    //
+                                    //   BoxShadow(
+                                    //     color: Colors.black.withOpacity(0.3),
+                                    //     offset: Offset(0, 0),
+                                    //     blurRadius: 10,
+                                    //     spreadRadius: 5,
+                                    //   )
+                                    // ],
+                                  ),
+                                  padding: EdgeInsets.all(15),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          AppText(
+                                            text: "Task ${index + 1}",
+                                            color: AppColors.red,
+                                            fontSize: 20.dp,
+                                          ),
+                                          AppText(
+                                            text: " of ${itemCount}",
+                                            color: AppColors.grey,
+                                            fontSize: 14.dp,
+                                          ),
+                                          Spacer(),
+                                          GestureDetector(
+                                            onTap: () {
+                                              setState(() {
+                                                isExpand?[index] = false;
+                                              });
+                                            },
+                                            child: SvgPicture.asset(
+                                                "assets/icons/cancel.svg"),
+                                          ),
+                                        ],
                                       ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
-                          itemWidth: 300.0,
-                          curve: Curves.fastEaseInToSlowEaseOut,
-                          layout: SwiperLayout.STACK,
-                          axisDirection: AxisDirection.right,
-                        ),
-                      ),
-
-                    //   PageView.builder(
-                    //     pageSnapping: false,
-                    //     physics: NeverScrollableScrollPhysics(),
-                    //     controller: _pageController,
-                    //     itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
-                    //     itemBuilder: (context, index) {
-                    //       var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                    //       var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
-                    //       return FlipCard(
-                    //         isExpanded: isExpand,
-                    //         frontWidget: ClipRRect(
-                    //           borderRadius: BorderRadius.circular(16),
-                    //           child: Stack(
-                    //             children: [
-                    //               Container(
-                    //                 height: 400,
-                    //                 width: 480,
-                    //                 decoration: BoxDecoration(
-                    //                   boxShadow: [
-                    //                     BoxShadow(
-                    //                       color: Colors.black.withOpacity(0.1),
-                    //                       offset: Offset(1, 4),
-                    //                       blurRadius: 1,
-                    //                       spreadRadius: 1,
-                    //                     )
-                    //                   ],
-                    //                 ),
-                    //                 foregroundDecoration: BoxDecoration(
-                    //                   image: DecorationImage(
-                    //                     image: NetworkImage(data?.image),
-                    //                     fit: BoxFit.fill,
-                    //                   ),
-                    //                 ),
-                    //               ),
-                    //               Padding(
-                    //                 padding: const EdgeInsets.all(16.0),
-                    //                 child: Row(
-                    //                   crossAxisAlignment: CrossAxisAlignment.end,
-                    //                   children: [
-                    //                     Column(
-                    //                       mainAxisAlignment: MainAxisAlignment.end,
-                    //                       children: [
-                    //                         AppText(
-                    //                           text: 'Task ${index + 1}',
-                    //                           color: AppColors.black,
-                    //                           fontWeight: FontWeight.w600,
-                    //                           fontSize: 30.dp,
-                    //                         ),
-                    //                         AppText(
-                    //                           text: 'Tap to view',
-                    //                           fontSize: 15.dp,
-                    //                           color: AppColors.black,
-                    //                           fontWeight: FontWeight.w600,
-                    //                         ),
-                    //                       ],
-                    //                     ),
-                    //                     Spacer(),
-                    //                     GestureDetector(
-                    //                       onTap: () {
-                    //                         setState(() {
-                    //                           isExpand = true;
-                    //                         });
-                    //                       },
-                    //                       child: Container(
-                    //                         padding: EdgeInsets.all(10),
-                    //                         decoration: BoxDecoration(
-                    //                           color: AppColors.white,
-                    //                           borderRadius: BorderRadius.circular(10),
-                    //                           boxShadow: [
-                    //                             BoxShadow(
-                    //                               color: AppColors.black.withOpacity(0.2),
-                    //                               offset: Offset(0, 2),
-                    //                               spreadRadius: 3,
-                    //                               blurRadius: 2,
-                    //                             ),
-                    //                           ],
-                    //                         ),
-                    //                         child: Icon(
-                    //                           Icons.open_in_full,
-                    //                           color: Colors.black,
-                    //                           size: 24,
-                    //                         ),
-                    //                       ),
-                    //                     ),
-                    //                   ],
-                    //                 ),
-                    //               ),
-                    //             ],
-                    //           ),
-                    //         ),
-                    //         backWidget: Container(
-                    //           height: 400,
-                    //           width: 480,
-                    //           decoration: BoxDecoration(
-                    //             color: Colors.white,
-                    //             borderRadius: BorderRadius.circular(10),
-                    //           ),
-                    //           padding: EdgeInsets.all(15),
-                    //           child: Column(
-                    //             children: [
-                    //               Row(
-                    //                 children: [
-                    //                   AppText(
-                    //                     text: "Task ${index + 1}",
-                    //                     color: AppColors.red,
-                    //                     fontSize: 20.dp,
-                    //                   ),
-                    //                   AppText(
-                    //                     text: " of ${itemCount}",
-                    //                     color: AppColors.grey,
-                    //                     fontSize: 14.dp,
-                    //                   ),
-                    //                   Spacer(),
-                    //                   GestureDetector(
-                    //                     onTap: () {
-                    //                       setState(() {
-                    //                         isExpand = false;
-                    //                       });
-                    //                     },
-                    //                     child: SvgPicture.asset("assets/icons/cancel.svg"),
-                    //                   ),
-                    //                 ],
-                    //               ),
-                    //               SizedBox(height: 10),
-                    //               AppText(text: data?.title ?? ""),
-                    //               SizedBox(height: 10),
-                    //               Row(
-                    //                 children: [
-                    //                   MyRippleEffectWidget(
-                    //                     onTap: () async => await launchURL(data?.link ?? ''),
-                    //                     child: const AppText(
-                    //                       text: 'link',
-                    //                       fontSize: 14,
-                    //                       color: Colors.blue,
-                    //                       fontWeight: FontWeight.w600,
-                    //                       decoration: TextDecoration.underline,
-                    //                     ),
-                    //                   ),
-                    //                   const SizedBox(width: 10),
-                    //                   AppText(
-                    //                     text: '#${data?.hashtag ?? ''}',
-                    //                     fontSize: 12,
-                    //                     fontWeight: FontWeight.w600,
-                    //                     color: AppColors.white,
-                    //                   ),
-                    //                 ],
-                    //               ),
-                    //               SizedBox(height: 10),
-                    //               ...List.generate(
-                    //                 data?.milestoneoptions?.length ?? 0,
-                    //                     (optionIndex) {
-                    //                   return selectOptionRadio(
-                    //                     title: data?.milestoneoptions?[optionIndex].option ?? '-',
-                    //                     onTap: () {
-                    //                       mitController.answerList[index].value =
-                    //                           (data?.milestoneoptions?[optionIndex].id ?? 0)
-                    //                               .toString();
-                    //                       Get.forceAppUpdate();
-                    //                     },
-                    //                     isSelected: RxBool(
-                    //                       mitController.answerList[index].value ==
-                    //                           data?.milestoneoptions?[optionIndex].id.toString(),
-                    //                     ),
-                    //                     onDoubleTap: () {
-                    //                       mitController.answerList[index].value = '';
-                    //                       Get.forceAppUpdate();
-                    //                     },
-                    //                   );
-                    //                 },
-                    //               ),
-                    //               Spacer(),
-                    //               Row(
-                    //                 children: [
-                    //                   Expanded(
-                    //                     flex:1,
-                    //                     child: GestureDetector(
-                    //                       onTap: () {
-                    //                         Get.dialog(
-                    //                           FullScreenImageViewer(
-                    //                             isReferenceImage: true,
-                    //                             imageUrl: data?.image ?? '',
-                    //                           ),
-                    //                         );
-                    //                       },
-                    //                       child: Container(
-                    //                         height: 100,
-                    //                         decoration: BoxDecoration(
-                    //                           borderRadius: BorderRadius.circular(10),
-                    //                         ),
-                    //                         child: squareNetworkCacheImgWidget(
-                    //                           radius: 10,
-                    //                           imageUrl: data?.image ?? '',
-                    //                           fit: BoxFit.cover,
-                    //                           errorWidget: (p0, p1, p2) => squareFileImage(
-                    //                             imageUrl: data?.image ?? '',
-                    //                             radius: 8,
-                    //                           ),
-                    //                         ),
-                    //                       ),
-                    //                     ),
-                    //                   ),
-                    //                   SizedBox(width: 10),
-                    //                   Expanded(
-                    //                     child: Container(
-                    //                       height: 100,
-                    //                       child: takeAPhotoRow(
-                    //                         data: data,
-                    //                         takeAPhotoOnTap: () async {
-                    //                           Get.to(() => FaceDetectCameraScreen(index: index));
-                    //                         },
-                    //                         argData: mitController.argDataList[index],
-                    //                         clearFile: () {
-                    //                           mitController.argDataList[index].clear();
-                    //                           Get.forceAppUpdate();
-                    //                         },
-                    //                         noFileChosenOnTap: () {
-                    //                           if (mitController.argDataList[index].isNotEmpty) {
-                    //                             Get.dialog(
-                    //                               FullScreenImageViewer(
-                    //                                 imageUrl: mitController.argDataList[index][0] ?? '',
-                    //                               ),
-                    //                             );
-                    //                           }
-                    //                         },
-                    //                       ),
-                    //                     ),
-                    //                   ),
-                    //                 ],
-                    //               ),
-                    //             ],
-                    //           ),
-                    //         ),
-                    //       );
-                    //
-                    //     },
-                    //   ),
-                    // ),
-                    Spacer(),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Previous Button
-                        // if (currentPage > 0)
-                        GestureDetector(
-                            onTap: () {
-                              _swiperController.previous();
-                              // _pageController.previousPage(
-                              //   duration: const Duration(milliseconds: 300),
-                              //   curve: Curves.fastLinearToSlowEaseIn,
-                              // );
-                              isExpand?.clear();
-                              List.generate(
-                                  mitController
-                                          .channelDataModel
-                                          .value
-                                          .data?[
-                                              mitController.channelIndex.value]
-                                          .milestones
-                                          ?.length ??
-                                      0,
-                                  ((index) => isExpand?.add(false)));
-
-                              setState(() {});
-                            },
-                            child: const Icon(
-                              Icons.arrow_back_ios,
-                              color: AppColors.redColor,
-                            )),
-                        // if (currentPage > 0) const SizedBox(width: 16),
-                        Expanded(
-                          child: Center(
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  ...List.generate(
-                                      widget.submittedAns != null
-                                          ? widget.submittedAns?.length ?? 0
-                                          : mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones
-                                                  ?.length ??
-                                              0, (index) {
-                                    // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                                    return Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 4, vertical: 4),
-                                      child: TweenAnimationBuilder<double>(
-                                        duration:
-                                            const Duration(milliseconds: 300),
-                                        tween: Tween<double>(
-                                          begin: 1.0,
-                                          end: index == currentPage ? 1.3 : 1.0,
-                                        ),
-                                        builder: (context, scale, child) {
-                                          return Transform.scale(
-                                            scale: scale,
-                                            child: Container(
-                                              width: index == currentPage
-                                                  ? 25
-                                                  : 22,
-                                              height: index == currentPage
-                                                  ? 25
-                                                  : 22,
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: (mitController
-                                                            .answerList[index]
-                                                            .value
-                                                            .isNotEmpty &&
-                                                        mitController
-                                                            .argDataList[index]
-                                                            .isNotEmpty)
-                                                    ? Colors.green
-                                                    : Colors.grey.shade300,
+                                      SizedBox(height: 10),
+                                      AppText(text: data?.title ?? ""),
+                                      SizedBox(height: 10),
+                                      Row(
+                                        children: [
+                                          MyRippleEffectWidget(
+                                            onTap: () async => await launchURL(
+                                                data?.link ?? ''),
+                                            child: const AppText(
+                                              text: 'link',
+                                              fontSize: 14,
+                                              color: Colors.blue,
+                                              fontWeight: FontWeight.w600,
+                                              decoration:
+                                                  TextDecoration.underline,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 10),
+                                          AppText(
+                                            text: '#${data?.hashtag ?? ''}',
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.white,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 10),
+                                      ...List.generate(
+                                        data?.milestoneoptions?.length ?? 0,
+                                        (optionIndex) {
+                                          return selectOptionRadio(
+                                            title: data
+                                                    ?.milestoneoptions?[
+                                                        optionIndex]
+                                                    .option ??
+                                                '-',
+                                            onTap: () {
+                                              mitController.answerList[index]
+                                                  .value = (data
+                                                          ?.milestoneoptions?[
+                                                              optionIndex]
+                                                          .id ??
+                                                      0)
+                                                  .toString();
+                                              Get.forceAppUpdate();
+                                            },
+                                            isSelected: RxBool(
+                                              mitController.answerList[index]
+                                                      .value ==
+                                                  data
+                                                      ?.milestoneoptions?[
+                                                          optionIndex]
+                                                      .id
+                                                      .toString(),
+                                            ),
+                                            onDoubleTap: () {
+                                              mitController
+                                                  .answerList[index].value = '';
+                                              Get.forceAppUpdate();
+                                            },
+                                          );
+                                        },
+                                      ),
+                                      Spacer(),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            flex: 1,
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                Get.dialog(
+                                                  FullScreenImageViewer(
+                                                    isReferenceImage: true,
+                                                    imageUrl: data?.image ?? '',
+                                                  ),
+                                                );
+                                              },
+                                              child: Container(
+                                                height: 100,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                ),
+                                                child:
+                                                    squareNetworkCacheImgWidget(
+                                                  radius: 10,
+                                                  imageUrl: data?.image ?? '',
+                                                  fit: BoxFit.cover,
+                                                  errorWidget: (p0, p1, p2) =>
+                                                      squareFileImage(
+                                                    imageUrl: data?.image ?? '',
+                                                    radius: 8,
+                                                  ),
+                                                ),
                                               ),
-                                              child: Center(
-                                                child: Icon(
-                                                  (mitController
+                                            ),
+                                          ),
+                                          SizedBox(width: 10),
+                                          Expanded(
+                                            child: Container(
+                                              height: 100,
+                                              child: takeAPhotoRow(
+                                                data: data,
+                                                takeAPhotoOnTap: () async {
+                                                  Get.to(() =>
+                                                      FaceDetectCameraScreen(
+                                                          index: index));
+                                                },
+                                                argData: mitController
+                                                    .argDataList[index],
+                                                clearFile: () {
+                                                  mitController
+                                                      .argDataList[index]
+                                                      .clear();
+                                                  Get.forceAppUpdate();
+                                                },
+                                                noFileChosenOnTap: () {
+                                                  if (mitController
+                                                      .argDataList[index]
+                                                      .isNotEmpty) {
+                                                    Get.dialog(
+                                                      FullScreenImageViewer(
+                                                        imageUrl: mitController
+                                                                    .argDataList[
+                                                                index][0] ??
+                                                            '',
+                                                      ),
+                                                    );
+                                                  }
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        height: 15,
+                                      ),
+                                      Center(
+                                        child: AppText(
+                                          text: (mitController.answerList[index]
+                                                      .value.isNotEmpty &&
+                                                  mitController
+                                                      .argDataList[index]
+                                                      .isNotEmpty)
+                                              ? AppString()
+                                                  .completed1
+                                                  .toUpperCase()
+                                              : AppString()
+                                                  .inCompleted
+                                                  .toUpperCase(),
+                                          color: (mitController
+                                                      .answerList[index]
+                                                      .value
+                                                      .isNotEmpty &&
+                                                  mitController
+                                                      .argDataList[index]
+                                                      .isNotEmpty)
+                                              ? AppColors.green
+                                              : AppColors.selectedYellow,
+                                          fontSize: 14.dp,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                            itemWidth: 300.0,
+                            curve: Curves.fastEaseInToSlowEaseOut,
+                            layout: SwiperLayout.STACK,
+                            axisDirection: AxisDirection.right,
+                          ),
+                        ),
+
+                      //   PageView.builder(
+                      //     pageSnapping: false,
+                      //     physics: NeverScrollableScrollPhysics(),
+                      //     controller: _pageController,
+                      //     itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
+                      //     itemBuilder: (context, index) {
+                      //       var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                      //       var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
+                      //       return FlipCard(
+                      //         isExpanded: isExpand,
+                      //         frontWidget: ClipRRect(
+                      //           borderRadius: BorderRadius.circular(16),
+                      //           child: Stack(
+                      //             children: [
+                      //               Container(
+                      //                 height: 400,
+                      //                 width: 480,
+                      //                 decoration: BoxDecoration(
+                      //                   boxShadow: [
+                      //                     BoxShadow(
+                      //                       color: Colors.black.withOpacity(0.1),
+                      //                       offset: Offset(1, 4),
+                      //                       blurRadius: 1,
+                      //                       spreadRadius: 1,
+                      //                     )
+                      //                   ],
+                      //                 ),
+                      //                 foregroundDecoration: BoxDecoration(
+                      //                   image: DecorationImage(
+                      //                     image: NetworkImage(data?.image),
+                      //                     fit: BoxFit.fill,
+                      //                   ),
+                      //                 ),
+                      //               ),
+                      //               Padding(
+                      //                 padding: const EdgeInsets.all(16.0),
+                      //                 child: Row(
+                      //                   crossAxisAlignment: CrossAxisAlignment.end,
+                      //                   children: [
+                      //                     Column(
+                      //                       mainAxisAlignment: MainAxisAlignment.end,
+                      //                       children: [
+                      //                         AppText(
+                      //                           text: 'Task ${index + 1}',
+                      //                           color: AppColors.black,
+                      //                           fontWeight: FontWeight.w600,
+                      //                           fontSize: 30.dp,
+                      //                         ),
+                      //                         AppText(
+                      //                           text: 'Tap to view',
+                      //                           fontSize: 15.dp,
+                      //                           color: AppColors.black,
+                      //                           fontWeight: FontWeight.w600,
+                      //                         ),
+                      //                       ],
+                      //                     ),
+                      //                     Spacer(),
+                      //                     GestureDetector(
+                      //                       onTap: () {
+                      //                         setState(() {
+                      //                           isExpand = true;
+                      //                         });
+                      //                       },
+                      //                       child: Container(
+                      //                         padding: EdgeInsets.all(10),
+                      //                         decoration: BoxDecoration(
+                      //                           color: AppColors.white,
+                      //                           borderRadius: BorderRadius.circular(10),
+                      //                           boxShadow: [
+                      //                             BoxShadow(
+                      //                               color: AppColors.black.withOpacity(0.2),
+                      //                               offset: Offset(0, 2),
+                      //                               spreadRadius: 3,
+                      //                               blurRadius: 2,
+                      //                             ),
+                      //                           ],
+                      //                         ),
+                      //                         child: Icon(
+                      //                           Icons.open_in_full,
+                      //                           color: Colors.black,
+                      //                           size: 24,
+                      //                         ),
+                      //                       ),
+                      //                     ),
+                      //                   ],
+                      //                 ),
+                      //               ),
+                      //             ],
+                      //           ),
+                      //         ),
+                      //         backWidget: Container(
+                      //           height: 400,
+                      //           width: 480,
+                      //           decoration: BoxDecoration(
+                      //             color: Colors.white,
+                      //             borderRadius: BorderRadius.circular(10),
+                      //           ),
+                      //           padding: EdgeInsets.all(15),
+                      //           child: Column(
+                      //             children: [
+                      //               Row(
+                      //                 children: [
+                      //                   AppText(
+                      //                     text: "Task ${index + 1}",
+                      //                     color: AppColors.red,
+                      //                     fontSize: 20.dp,
+                      //                   ),
+                      //                   AppText(
+                      //                     text: " of ${itemCount}",
+                      //                     color: AppColors.grey,
+                      //                     fontSize: 14.dp,
+                      //                   ),
+                      //                   Spacer(),
+                      //                   GestureDetector(
+                      //                     onTap: () {
+                      //                       setState(() {
+                      //                         isExpand = false;
+                      //                       });
+                      //                     },
+                      //                     child: SvgPicture.asset("assets/icons/cancel.svg"),
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //               SizedBox(height: 10),
+                      //               AppText(text: data?.title ?? ""),
+                      //               SizedBox(height: 10),
+                      //               Row(
+                      //                 children: [
+                      //                   MyRippleEffectWidget(
+                      //                     onTap: () async => await launchURL(data?.link ?? ''),
+                      //                     child: const AppText(
+                      //                       text: 'link',
+                      //                       fontSize: 14,
+                      //                       color: Colors.blue,
+                      //                       fontWeight: FontWeight.w600,
+                      //                       decoration: TextDecoration.underline,
+                      //                     ),
+                      //                   ),
+                      //                   const SizedBox(width: 10),
+                      //                   AppText(
+                      //                     text: '#${data?.hashtag ?? ''}',
+                      //                     fontSize: 12,
+                      //                     fontWeight: FontWeight.w600,
+                      //                     color: AppColors.white,
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //               SizedBox(height: 10),
+                      //               ...List.generate(
+                      //                 data?.milestoneoptions?.length ?? 0,
+                      //                     (optionIndex) {
+                      //                   return selectOptionRadio(
+                      //                     title: data?.milestoneoptions?[optionIndex].option ?? '-',
+                      //                     onTap: () {
+                      //                       mitController.answerList[index].value =
+                      //                           (data?.milestoneoptions?[optionIndex].id ?? 0)
+                      //                               .toString();
+                      //                       Get.forceAppUpdate();
+                      //                     },
+                      //                     isSelected: RxBool(
+                      //                       mitController.answerList[index].value ==
+                      //                           data?.milestoneoptions?[optionIndex].id.toString(),
+                      //                     ),
+                      //                     onDoubleTap: () {
+                      //                       mitController.answerList[index].value = '';
+                      //                       Get.forceAppUpdate();
+                      //                     },
+                      //                   );
+                      //                 },
+                      //               ),
+                      //               Spacer(),
+                      //               Row(
+                      //                 children: [
+                      //                   Expanded(
+                      //                     flex:1,
+                      //                     child: GestureDetector(
+                      //                       onTap: () {
+                      //                         Get.dialog(
+                      //                           FullScreenImageViewer(
+                      //                             isReferenceImage: true,
+                      //                             imageUrl: data?.image ?? '',
+                      //                           ),
+                      //                         );
+                      //                       },
+                      //                       child: Container(
+                      //                         height: 100,
+                      //                         decoration: BoxDecoration(
+                      //                           borderRadius: BorderRadius.circular(10),
+                      //                         ),
+                      //                         child: squareNetworkCacheImgWidget(
+                      //                           radius: 10,
+                      //                           imageUrl: data?.image ?? '',
+                      //                           fit: BoxFit.cover,
+                      //                           errorWidget: (p0, p1, p2) => squareFileImage(
+                      //                             imageUrl: data?.image ?? '',
+                      //                             radius: 8,
+                      //                           ),
+                      //                         ),
+                      //                       ),
+                      //                     ),
+                      //                   ),
+                      //                   SizedBox(width: 10),
+                      //                   Expanded(
+                      //                     child: Container(
+                      //                       height: 100,
+                      //                       child: takeAPhotoRow(
+                      //                         data: data,
+                      //                         takeAPhotoOnTap: () async {
+                      //                           Get.to(() => FaceDetectCameraScreen(index: index));
+                      //                         },
+                      //                         argData: mitController.argDataList[index],
+                      //                         clearFile: () {
+                      //                           mitController.argDataList[index].clear();
+                      //                           Get.forceAppUpdate();
+                      //                         },
+                      //                         noFileChosenOnTap: () {
+                      //                           if (mitController.argDataList[index].isNotEmpty) {
+                      //                             Get.dialog(
+                      //                               FullScreenImageViewer(
+                      //                                 imageUrl: mitController.argDataList[index][0] ?? '',
+                      //                               ),
+                      //                             );
+                      //                           }
+                      //                         },
+                      //                       ),
+                      //                     ),
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //             ],
+                      //           ),
+                      //         ),
+                      //       );
+                      //
+                      //     },
+                      //   ),
+                      // ),
+                      Spacer(),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // Previous Button
+                          // if (currentPage > 0)
+                          GestureDetector(
+                              onTap: () {
+                                _swiperController.previous();
+                                // _pageController.previousPage(
+                                //   duration: const Duration(milliseconds: 300),
+                                //   curve: Curves.fastLinearToSlowEaseIn,
+                                // );
+                                isExpand?.clear();
+                                List.generate(
+                                    mitController
+                                            .channelDataModel
+                                            .value
+                                            .data?[mitController
+                                                .channelIndex.value]
+                                            .milestones
+                                            ?.length ??
+                                        0,
+                                    ((index) => isExpand?.add(false)));
+
+                                setState(() {});
+                              },
+                              child: const Icon(
+                                Icons.arrow_back_ios,
+                                color: AppColors.redColor,
+                              )),
+                          // if (currentPage > 0) const SizedBox(width: 16),
+                          Expanded(
+                            child: Center(
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    ...List.generate(
+                                        widget.submittedAns != null
+                                            ? widget.submittedAns?.length ?? 0
+                                            : mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones
+                                                    ?.length ??
+                                                0, (index) {
+                                      // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                                      return Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 4, vertical: 4),
+                                        child: TweenAnimationBuilder<double>(
+                                          duration:
+                                              const Duration(milliseconds: 300),
+                                          tween: Tween<double>(
+                                            begin: 1.0,
+                                            end: index == currentPage
+                                                ? 1.3
+                                                : 1.0,
+                                          ),
+                                          builder: (context, scale, child) {
+                                            return Transform.scale(
+                                              scale: scale,
+                                              child: Container(
+                                                width: index == currentPage
+                                                    ? 25
+                                                    : 22,
+                                                height: index == currentPage
+                                                    ? 25
+                                                    : 22,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: (mitController
                                                               .answerList[index]
                                                               .value
                                                               .isNotEmpty &&
@@ -1117,483 +1839,510 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                               .argDataList[
                                                                   index]
                                                               .isNotEmpty)
-                                                      ? Icons.check
-                                                      : Icons.close,
-                                                  color: Colors.white,
-                                                  size: 18,
+                                                      ? Colors.green
+                                                      : Colors.grey.shade300,
+                                                ),
+                                                child: Center(
+                                                  child: Icon(
+                                                    (mitController
+                                                                .answerList[
+                                                                    index]
+                                                                .value
+                                                                .isNotEmpty &&
+                                                            mitController
+                                                                .argDataList[
+                                                                    index]
+                                                                .isNotEmpty)
+                                                        ? Icons.check
+                                                        : Icons.close,
+                                                    color: Colors.white,
+                                                    size: 18,
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  }),
-                                ],
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    }),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        // if (currentPage < mitController.channelDataModel.value.data![mitController.channelIndex.value].milestones!.length - 1)
-                        GestureDetector(
-                            onTap: () {
-                              _swiperController.next();
-                              print("object ${_swiperController.index}");
-                              // _pageController.nextPage(
-                              //   duration: const Duration(milliseconds: 300),
-                              //   curve: Curves.fastLinearToSlowEaseIn,
-                              // );
-                              isExpand?.clear();
-                              List.generate(
-                                  mitController
-                                          .channelDataModel
-                                          .value
-                                          .data?[
-                                              mitController.channelIndex.value]
-                                          .milestones
-                                          ?.length ??
-                                      0,
-                                  ((index) => isExpand?.add(false)));
-                              setState(() {});
-                            },
-                            child: const Icon(
-                              Icons.arrow_forward_ios,
-                              color: AppColors.redColor,
-                            )),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Center(
-                      child: ElevatedButton(
-                        onPressed: mitController.isSubmitLoading.value
-                            ? () {}
-                            : () async {
-                                if (mitController.outletNameCon.text
-                                    .trim()
-                                    .isEmpty) {
-                                  AppSnackBar.showSnackBar(
-                                    title: 'Error',
-                                    message: 'Please add outlet name',
-                                  );
-                                } else if (
-                                    // Check if value contains only alphanumeric characters and spaces
-                                    !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(
-                                        mitController.outletNameCon.text)) {
-                                  AppSnackBar.showSnackBar(
-                                    title: 'Error',
-                                    message:
-                                        'Only letters, numbers, and spaces are allowed',
-                                  );
-                                } else if (mitController
-                                        .selectChannel.value.isEmpty ||
+                          // if (currentPage < mitController.channelDataModel.value.data![mitController.channelIndex.value].milestones!.length - 1)
+                          GestureDetector(
+                              onTap: () {
+                                _swiperController.next();
+                                print("object ${_swiperController.index}");
+                                // _pageController.nextPage(
+                                //   duration: const Duration(milliseconds: 300),
+                                //   curve: Curves.fastLinearToSlowEaseIn,
+                                // );
+                                isExpand?.clear();
+                                List.generate(
                                     mitController
-                                        .selectChannelId.value.isEmpty) {
-                                  AppSnackBar.showSnackBar(
-                                    title: 'Error',
-                                    message: 'Please select channel',
-                                  );
-                                } else {
-                                  bool answerListValidation = mitController
-                                      .answerList
-                                      .any((item) => item.isNotEmpty);
-                                  bool allAnswerListFilledUpValidation =
-                                      mitController.answerList
-                                          .any((item) => item.isEmpty);
-                                  bool imageListValidation = mitController
-                                      .argDataList
-                                      .any((item) => item.isNotEmpty);
-                                  // bool mismatchedAnswerImage = false;
-                                  // bool validPairFound = false;
-
-                                  // int maxLength = mitController.answerList.length;
-                                  // if (mitController.argDataList.length > maxLength) {
-                                  //   maxLength = mitController.argDataList.length;
-                                  // }
-                                  //
-                                  // for (int i = 0; i < maxLength; i++) {
-                                  //   bool hasAnswer =
-                                  //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
-                                  //   bool hasImage =
-                                  //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
-                                  //
-                                  //   if (hasImage && !hasAnswer) {
-                                  //     mismatchedAnswerImage = true;
-                                  //     break;
-                                  //   }
-                                  //
-                                  //   if (hasAnswer && hasImage) {
-                                  //     validPairFound = true;
-                                  //   }
-                                  // }
-
-                                  // if (!validPairFound) {
-                                  //   AppSnackBar.showSnackBar(
-                                  //     title: 'Error',
-                                  //     message: 'Please answer at least one question and upload an image for it',
-                                  //   );
-                                  // } else
-                                  if (!answerListValidation) {
+                                            .channelDataModel
+                                            .value
+                                            .data?[mitController
+                                                .channelIndex.value]
+                                            .milestones
+                                            ?.length ??
+                                        0,
+                                    ((index) => isExpand?.add(false)));
+                                setState(() {});
+                              },
+                              child: const Icon(
+                                Icons.arrow_forward_ios,
+                                color: AppColors.redColor,
+                              )),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Center(
+                        child: ElevatedButton(
+                          onPressed: mitController.isSubmitLoading.value
+                              ? () {}
+                              : () async {
+                                  if (mitController.outletNameCon.text
+                                      .trim()
+                                      .isEmpty) {
+                                    AppSnackBar.showSnackBar(
+                                      title: 'Error',
+                                      message: 'Please add outlet name',
+                                    );
+                                  } else if (
+                                      // Check if value contains only alphanumeric characters and spaces
+                                      !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(
+                                          mitController.outletNameCon.text)) {
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
                                       message:
-                                          'Please answer at least one question',
+                                          'Only letters, numbers, and spaces are allowed',
                                     );
-                                  }
-                                  //   else if (mismatchedAnswerImage) {
-                                  //   AppSnackBar.showSnackBar(
-                                  //     title: 'Error',
-                                  //     message: 'For each image clicked, you must answer that question',
-                                  //   );
-                                  // }
-                                  else {
-                                    if (!imageListValidation &&
-                                        !allAnswerListFilledUpValidation) {
+                                  } else if (mitController
+                                          .selectChannel.value.isEmpty ||
+                                      mitController
+                                          .selectChannelId.value.isEmpty) {
+                                    AppSnackBar.showSnackBar(
+                                      title: 'Error',
+                                      message: 'Please select channel',
+                                    );
+                                  } else {
+                                    bool answerListValidation = mitController
+                                        .answerList
+                                        .any((item) => item.isNotEmpty);
+                                    bool allAnswerListFilledUpValidation =
+                                        mitController.answerList
+                                            .any((item) => item.isEmpty);
+                                    bool imageListValidation = mitController
+                                        .argDataList
+                                        .any((item) => item.isNotEmpty);
+                                    // bool mismatchedAnswerImage = false;
+                                    // bool validPairFound = false;
+
+                                    // int maxLength = mitController.answerList.length;
+                                    // if (mitController.argDataList.length > maxLength) {
+                                    //   maxLength = mitController.argDataList.length;
+                                    // }
+                                    //
+                                    // for (int i = 0; i < maxLength; i++) {
+                                    //   bool hasAnswer =
+                                    //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                                    //   bool hasImage =
+                                    //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                                    //
+                                    //   if (hasImage && !hasAnswer) {
+                                    //     mismatchedAnswerImage = true;
+                                    //     break;
+                                    //   }
+                                    //
+                                    //   if (hasAnswer && hasImage) {
+                                    //     validPairFound = true;
+                                    //   }
+                                    // }
+
+                                    // if (!validPairFound) {
+                                    //   AppSnackBar.showSnackBar(
+                                    //     title: 'Error',
+                                    //     message: 'Please answer at least one question and upload an image for it',
+                                    //   );
+                                    // } else
+                                    if (!answerListValidation) {
                                       AppSnackBar.showSnackBar(
                                         title: 'Error',
                                         message:
-                                            'Please upload at least one image',
+                                            'Please answer at least one question',
                                       );
-                                    } else {
-                                      ///
-                                      if (mitController.answerList.length ==
-                                          3) {
-                                        final newOutlet = Outlet(
-                                          orderId:
-                                              widget.isEdit ? widget.id : '',
-                                          outletName:
-                                              mitController.outletNameCon.text,
-                                          channelName:
-                                              mitController.selectChannel.value,
-                                          channelId: mitController
-                                              .selectChannelId.value,
-                                          ml1Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[0]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml1Ans:
-                                              mitController.answerList[0].value,
-                                          ml1Img: mitController.argDataList[0],
-                                          ml2Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[1]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml2Ans:
-                                              mitController.answerList[1].value,
-                                          ml2Img: mitController.argDataList[1],
-                                          ml3Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[2]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml3Ans:
-                                              mitController.answerList[2].value,
-                                          ml3Img: mitController.argDataList[2],
-                                          isApproved1: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '0'
-                                              ? '1'
-                                              : '0',
-                                          isApproved2: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '1'
-                                              ? '1'
-                                              : '0',
-                                          isApproved3: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '2'
-                                              ? '1'
-                                              : '0',
-                                          isApproved4: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '3'
-                                              ? '1'
-                                              : '0',
-                                          isApproved5: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '4'
-                                              ? '1'
-                                              : '0',
-                                          createdAt: DateTime.now()
-                                              .toString()
-                                              .split('.')
-                                              .first,
-                                          isSynced: false,
-                                          userId: AppSharedPreference.getRlId
-                                              .toString(),
+                                    }
+                                    //   else if (mismatchedAnswerImage) {
+                                    //   AppSnackBar.showSnackBar(
+                                    //     title: 'Error',
+                                    //     message: 'For each image clicked, you must answer that question',
+                                    //   );
+                                    // }
+                                    else {
+                                      if (!imageListValidation &&
+                                          !allAnswerListFilledUpValidation) {
+                                        AppSnackBar.showSnackBar(
+                                          title: 'Error',
+                                          message:
+                                              'Please upload at least one image',
                                         );
+                                      } else {
+                                        ///
+                                        if (mitController.answerList.length ==
+                                            3) {
+                                          final newOutlet = Outlet(
+                                            orderId:
+                                                widget.isEdit ? widget.id : '',
+                                            outletName: mitController
+                                                .outletNameCon.text,
+                                            channelName: mitController
+                                                .selectChannel.value,
+                                            channelId: mitController
+                                                .selectChannelId.value,
+                                            ml1Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[0]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml1Ans: mitController
+                                                .answerList[0].value,
+                                            ml1Img:
+                                                mitController.argDataList[0],
+                                            ml2Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[1]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml2Ans: mitController
+                                                .answerList[1].value,
+                                            ml2Img:
+                                                mitController.argDataList[1],
+                                            ml3Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[2]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml3Ans: mitController
+                                                .answerList[2].value,
+                                            ml3Img:
+                                                mitController.argDataList[2],
+                                            isApproved1: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '0'
+                                                ? '1'
+                                                : '0',
+                                            isApproved2: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '1'
+                                                ? '1'
+                                                : '0',
+                                            isApproved3: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '2'
+                                                ? '1'
+                                                : '0',
+                                            isApproved4: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '3'
+                                                ? '1'
+                                                : '0',
+                                            isApproved5: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '4'
+                                                ? '1'
+                                                : '0',
+                                            createdAt: DateTime.now()
+                                                .toString()
+                                                .split('.')
+                                                .first,
+                                            isSynced: false,
+                                            userId: AppSharedPreference.getRlId
+                                                .toString(),
+                                          );
 
-                                        await mitController
-                                            .addOutlet(newOutlet);
-                                      } else if (mitController
-                                              .answerList.length ==
-                                          4) {
-                                        final newOutlet = Outlet(
-                                          orderId:
-                                              widget.isEdit ? widget.id : '',
-                                          outletName:
-                                              mitController.outletNameCon.text,
-                                          channelName:
-                                              mitController.selectChannel.value,
-                                          channelId: mitController
-                                              .selectChannelId.value,
-                                          ml1Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[0]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml1Ans:
-                                              mitController.answerList[0].value,
-                                          ml1Img: mitController.argDataList[0],
-                                          ml2Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[1]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml2Ans:
-                                              mitController.answerList[1].value,
-                                          ml2Img: mitController.argDataList[1],
-                                          ml3Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[2]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml3Ans:
-                                              mitController.answerList[2].value,
-                                          ml3Img: mitController.argDataList[2],
-                                          ml4Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[3]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml4Ans:
-                                              mitController.answerList[3].value,
-                                          ml4Img: mitController.argDataList[3],
-                                          isApproved1: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '0'
-                                              ? '1'
-                                              : '0',
-                                          isApproved2: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '1'
-                                              ? '1'
-                                              : '0',
-                                          isApproved3: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '2'
-                                              ? '1'
-                                              : '0',
-                                          isApproved4: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '3'
-                                              ? '1'
-                                              : '0',
-                                          isApproved5: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '4'
-                                              ? '1'
-                                              : '0',
-                                          createdAt: DateTime.now()
-                                              .toString()
-                                              .split('.')
-                                              .first,
-                                          isSynced: false,
-                                          userId: AppSharedPreference.getRlId
-                                              .toString(),
-                                        );
-                                        await mitController
-                                            .addOutlet(newOutlet);
-                                      } else if (mitController
-                                              .answerList.length ==
-                                          5) {
-                                        final newOutlet = Outlet(
-                                          orderId:
-                                              widget.isEdit ? widget.id : '',
-                                          outletName:
-                                              mitController.outletNameCon.text,
-                                          channelName:
-                                              mitController.selectChannel.value,
-                                          channelId: mitController
-                                              .selectChannelId.value,
-                                          ml1Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[0]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml1Ans:
-                                              mitController.answerList[0].value,
-                                          ml1Img: mitController.argDataList[0],
-                                          ml2Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[1]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml2Ans:
-                                              mitController.answerList[1].value,
-                                          ml2Img: mitController.argDataList[1],
-                                          ml3Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[2]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml3Ans:
-                                              mitController.answerList[2].value,
-                                          ml3Img: mitController.argDataList[2],
-                                          ml4Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[3]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml4Ans:
-                                              mitController.answerList[3].value,
-                                          ml4Img: mitController.argDataList[3],
-                                          ml5Que: mitController
-                                                  .channelDataModel
-                                                  .value
-                                                  .data?[mitController
-                                                      .channelIndex.value]
-                                                  .milestones?[4]
-                                                  .id
-                                                  .toString() ??
-                                              '',
-                                          ml5Ans:
-                                              mitController.answerList[4].value,
-                                          ml5Img: mitController.argDataList[4],
-                                          isApproved1: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '0'
-                                              ? '1'
-                                              : '0',
-                                          isApproved2: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '1'
-                                              ? '1'
-                                              : '0',
-                                          isApproved3: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '2'
-                                              ? '1'
-                                              : '0',
-                                          isApproved4: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '3'
-                                              ? '1'
-                                              : '0',
-                                          isApproved5: mitController
-                                                      .imageSelected.value
-                                                      .split('+')
-                                                      .first ==
-                                                  '4'
-                                              ? '1'
-                                              : '0',
-                                          createdAt: DateTime.now()
-                                              .toString()
-                                              .split('.')
-                                              .first,
-                                          isSynced: false,
-                                          userId: AppSharedPreference.getRlId
-                                              .toString(),
-                                        );
-                                        await mitController
-                                            .addOutlet(newOutlet);
+                                          await mitController
+                                              .addOutlet(newOutlet);
+                                        } else if (mitController
+                                                .answerList.length ==
+                                            4) {
+                                          final newOutlet = Outlet(
+                                            orderId:
+                                                widget.isEdit ? widget.id : '',
+                                            outletName: mitController
+                                                .outletNameCon.text,
+                                            channelName: mitController
+                                                .selectChannel.value,
+                                            channelId: mitController
+                                                .selectChannelId.value,
+                                            ml1Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[0]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml1Ans: mitController
+                                                .answerList[0].value,
+                                            ml1Img:
+                                                mitController.argDataList[0],
+                                            ml2Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[1]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml2Ans: mitController
+                                                .answerList[1].value,
+                                            ml2Img:
+                                                mitController.argDataList[1],
+                                            ml3Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[2]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml3Ans: mitController
+                                                .answerList[2].value,
+                                            ml3Img:
+                                                mitController.argDataList[2],
+                                            ml4Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[3]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml4Ans: mitController
+                                                .answerList[3].value,
+                                            ml4Img:
+                                                mitController.argDataList[3],
+                                            isApproved1: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '0'
+                                                ? '1'
+                                                : '0',
+                                            isApproved2: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '1'
+                                                ? '1'
+                                                : '0',
+                                            isApproved3: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '2'
+                                                ? '1'
+                                                : '0',
+                                            isApproved4: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '3'
+                                                ? '1'
+                                                : '0',
+                                            isApproved5: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '4'
+                                                ? '1'
+                                                : '0',
+                                            createdAt: DateTime.now()
+                                                .toString()
+                                                .split('.')
+                                                .first,
+                                            isSynced: false,
+                                            userId: AppSharedPreference.getRlId
+                                                .toString(),
+                                          );
+                                          await mitController
+                                              .addOutlet(newOutlet);
+                                        } else if (mitController
+                                                .answerList.length ==
+                                            5) {
+                                          final newOutlet = Outlet(
+                                            orderId:
+                                                widget.isEdit ? widget.id : '',
+                                            outletName: mitController
+                                                .outletNameCon.text,
+                                            channelName: mitController
+                                                .selectChannel.value,
+                                            channelId: mitController
+                                                .selectChannelId.value,
+                                            ml1Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[0]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml1Ans: mitController
+                                                .answerList[0].value,
+                                            ml1Img:
+                                                mitController.argDataList[0],
+                                            ml2Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[1]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml2Ans: mitController
+                                                .answerList[1].value,
+                                            ml2Img:
+                                                mitController.argDataList[1],
+                                            ml3Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[2]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml3Ans: mitController
+                                                .answerList[2].value,
+                                            ml3Img:
+                                                mitController.argDataList[2],
+                                            ml4Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[3]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml4Ans: mitController
+                                                .answerList[3].value,
+                                            ml4Img:
+                                                mitController.argDataList[3],
+                                            ml5Que: mitController
+                                                    .channelDataModel
+                                                    .value
+                                                    .data?[mitController
+                                                        .channelIndex.value]
+                                                    .milestones?[4]
+                                                    .id
+                                                    .toString() ??
+                                                '',
+                                            ml5Ans: mitController
+                                                .answerList[4].value,
+                                            ml5Img:
+                                                mitController.argDataList[4],
+                                            isApproved1: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '0'
+                                                ? '1'
+                                                : '0',
+                                            isApproved2: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '1'
+                                                ? '1'
+                                                : '0',
+                                            isApproved3: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '2'
+                                                ? '1'
+                                                : '0',
+                                            isApproved4: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '3'
+                                                ? '1'
+                                                : '0',
+                                            isApproved5: mitController
+                                                        .imageSelected.value
+                                                        .split('+')
+                                                        .first ==
+                                                    '4'
+                                                ? '1'
+                                                : '0',
+                                            createdAt: DateTime.now()
+                                                .toString()
+                                                .split('.')
+                                                .first,
+                                            isSynced: false,
+                                            userId: AppSharedPreference.getRlId
+                                                .toString(),
+                                          );
+                                          await mitController
+                                              .addOutlet(newOutlet);
+                                        }
                                       }
                                     }
                                   }
-                                }
-                              },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.redGradient1,
-                          minimumSize: Size(screenWidth * 0.5, 50),
-                        ),
-                        child: Obx(
-                          () => AppText(
-                            text: mitController.isSubmitLoading.value
-                                ? 'Loading...'
-                                : "Submit",
-                            color: Colors.white,
-                            fontSize: 18,
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.redGradient1,
+                            minimumSize: Size(screenWidth * 0.5, 50),
+                          ),
+                          child: Obx(
+                            () => AppText(
+                              text: mitController.isSubmitLoading.value
+                                  ? 'Loading...'
+                                  : "Submit",
+                              color: Colors.white,
+                              fontSize: 18,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
+                      const SizedBox(height: 20),
+                    ],
+                  ),
                 ),
-              ),
+        ),
       ),
     );
   }

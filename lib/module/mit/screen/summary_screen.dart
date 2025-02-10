@@ -121,7 +121,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
         backgroundColor: AppColors.white,
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
-          toolbarHeight: 70.dp, // Ensure height is applied
+          toolbarHeight: 70.dp,
+          // Ensure height is applied
           elevation: 0,
           actions: const [MenuOption()],
           backgroundColor: AppColors.white,
@@ -137,15 +138,15 @@ class _SummaryScreenState extends State<SummaryScreen> {
               ),
               const SizedBox(height: 4), // Added spacing for better visibility
               Obx(
-                    () => mitController.orderHistoryLoading.value
+                () => mitController.orderHistoryLoading.value
                     ? const SizedBox()
                     : AppText(
-                  text:
-                  '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
-                  fontSize: 10,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.lightTextColor,
-                ),
+                        text:
+                            '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                        fontSize: 10,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.lightTextColor,
+                      ),
               ),
             ],
           ),
@@ -173,14 +174,16 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     ),
                     data: AppSharedPreference.getRlId ?? '',
                     version: QrVersions.auto,
-                    size: 50.dp, // Slightly larger QR code for better visibility
+                    size:
+                        50.dp, // Slightly larger QR code for better visibility
                   ),
                   SizedBox(height: 4.dp), // Added spacing
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     child: AppText(
                       text: AppString().clickToEnlarge,
-                      fontSize: 10.dp, // Slightly bigger text
+                      fontSize: 10.dp,
+                      // Slightly bigger text
                       fontWeight: FontWeight.w600,
                       color: AppColors.lightTextColor,
                       fontFamily: AppString.tcccFontFamilyName,
@@ -513,9 +516,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     if ((AppSharedPreference.getRlId ?? '')
                                         .isNotEmpty) {
                                       Get.to(
-                                        () =>
-                                            TaskFormScreenV2(
-                                              submittedAns: data?.submittedAnswerFlag ?? <int>[],
+                                        () => TaskFormScreenV2(
+                                          submittedAns:
+                                              data?.submittedAnswerFlag ??
+                                                  <int>[],
                                           isEdit: true,
                                           id: mitController.orderHistoryModel
                                                   .value.data?.data?[index].id
@@ -534,14 +538,18 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                               .contains('0')
                                           ? AppString().inProgress
                                           : AppString().completedCaps,
-                                  bgColor: getRandomColorForIndex(index, [
-                                    AppColors.orderCardColorF1,
-                                    AppColors.orderCardColorF2,
-                                  ]),
-                                  statusColor: getRandomColorForIndex(index, [
-                                    AppColors.orangeColorLight,
-                                    AppColors.greenDarkColor,
-                                  ]),
+                                  bgColor:
+                                      (data?.submittedAnswerFlag.toString() ??
+                                                  '')
+                                              .contains('0')
+                                          ? AppColors.orderCardColorF1
+                                          : AppColors.orderCardColorF2,
+                                  statusColor:
+                                      (data?.submittedAnswerFlag.toString() ??
+                                                  '')
+                                              .contains('0')
+                                          ? AppColors.selectedYellow
+                                          : AppColors.green,
                                   submittedAnswerFlag:
                                       data?.submittedAnswerFlag ?? <int>[],
                                 );
@@ -555,8 +563,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ),
         ),
         floatingActionButton: SizedBox(
-          width: MediaQuery.sizeOf(context).width /2.7,
-          height: MediaQuery.sizeOf(context).height*0.09,
+          width: MediaQuery.sizeOf(context).width / 2.7,
+          height: MediaQuery.sizeOf(context).height * 0.09,
           child: Padding(
             padding: EdgeInsets.only(bottom: 24.dp),
             child: ElevatedButton(
@@ -1295,7 +1303,9 @@ class TutorialHelper {
                   ),
                 ),
                 child: AppText(
-                    text: isLast ? AppString().finish : AppString().next,color: AppColors.white,),
+                  text: isLast ? AppString().finish : AppString().next,
+                  color: AppColors.white,
+                ),
               ),
             ],
           ),
