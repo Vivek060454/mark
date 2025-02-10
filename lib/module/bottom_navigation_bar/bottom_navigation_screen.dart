@@ -49,15 +49,15 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final BottomNavController bottomNavController = Get.find();
   final ProfileController _profileController = Get.put(ProfileController());
   final NotificationController _notificationController =
-  Get.put(NotificationController());
+      Get.put(NotificationController());
   final MitDashboardController mitDashboardController =
-  Get.put(MitDashboardController());
+      Get.put(MitDashboardController());
   final HomeController homeController = Get.put(HomeController());
   final ScrollingAnimationController scrollingAnimationController =
-  Get.put(ScrollingAnimationController());
+      Get.put(ScrollingAnimationController());
 
   final ExecutionsController _executionsController =
-  Get.put(ExecutionsController());
+      Get.put(ExecutionsController());
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
   final MitController mitController = Get.find();
   final NetworkController networkController = Get.put(NetworkController());
@@ -98,16 +98,16 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   Widget build(BuildContext context) {
     log('getRole id:: ${mitController.roleId.value} ${AppSharedPreference.getRoleId}');
 
-    // bottomNavController.isKeyboardOpen.value =
-    //     MediaQuery.of(context).viewInsets.bottom > 0;
+    bottomNavController.isKeyboardOpen.value =
+        MediaQuery.of(context).viewInsets.bottom > 0;
     return Obx(
-          () => PageView(
+      () => PageView(
         controller: bottomNavController.pageController,
         scrollDirection: Axis.horizontal,
         physics: selectedTab.value == 0
             ? AppSharedPreference.getRoleId == 2
-            ? const NeverScrollableScrollPhysics()
-            : const ClampingScrollPhysics()
+                ? const NeverScrollableScrollPhysics()
+                : const ClampingScrollPhysics()
             : const NeverScrollableScrollPhysics(),
         children: [
           PopScope(
@@ -167,7 +167,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
 
                 body: UpgradeAlert(
                   upgrader:
-                  Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+                      Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
                   dialogStyle: Platform.isIOS
                       ? UpgradeDialogStyle.cupertino
                       : UpgradeDialogStyle.material,
@@ -175,23 +175,23 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                   showIgnore: false,
                   showLater: false,
                   child: Obx(
-                        () => Stack(
+                    () => Stack(
                       alignment: Alignment.bottomCenter,
                       children: [
                         selectedTab.value == 0
                             ? const HomeScreen()
                             : selectedTab.value == 1
-                        // && mitController.roleId.value
-                        //         ? SummaryScreen()
-                        //         : selectedTab.value == 2
-                            ? mitController.roleId.value
-                            ? const SummaryScreen()
-                            : const MitFirstScreen()
-                            : selectedTab.value == 2
-                            ? const MitDashboardScreen()
-                            : selectedTab.value == 3
-                            ? const ExecutionsScreen()
-                            : const ConnectHubScreen(),
+                                // && mitController.roleId.value
+                                //         ? SummaryScreen()
+                                //         : selectedTab.value == 2
+                                ? mitController.roleId.value
+                                    ? const SummaryScreen()
+                                    : const MitFirstScreen()
+                                : selectedTab.value == 2
+                                    ? const MitDashboardScreen()
+                                    : selectedTab.value == 3
+                                        ? const ExecutionsScreen()
+                                        : const ConnectHubScreen(),
 
                       ],
                     ),
@@ -358,15 +358,14 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   //   );
   // }
   Widget buildMyNavBar(BuildContext context) {
-    List<int> tabKeys = bottomNavController.bottomTabName.keys.toList(); // Extract custom indices
+    List<int> tabKeys = bottomNavController.bottomTabName.keys.toList();
 
     return Stack(
-      // alignment: Alignment.center,
       children: [
         AnimatedBottomNavigationBar.builder(
           itemCount: tabKeys.length,
           tabBuilder: (int index, bool isActive) {
-            int actualIndex = tabKeys[index]; // Map to actual custom index
+            int actualIndex = tabKeys[index]; 
             final color = isActive ? Colors.blue : AppColors.bottomTextColor;
 
             return Column(
@@ -387,17 +386,17 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                   color: AppColors.bottomTextColor,
                 ),
                 const SizedBox(height: 3),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4),
-                  height: 3.dp,
-                  decoration: BoxDecoration(
-                      color: actualIndex == selectedTab.value
-                          ? _getColorForTab(actualIndex)
-                          : AppColors.white,
-                      borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(8),
-                          topRight: Radius.circular(8))),
-                ),
+                Obx(()=>Container(
+            margin: EdgeInsets.symmetric(horizontal: 4),
+            height: 3.dp,
+            decoration: BoxDecoration(
+            color: actualIndex == selectedTab.value
+            ? _getColorForTab(actualIndex)
+                : AppColors.white,
+            borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(8),
+            topRight: Radius.circular(8))),
+            ),)
               ],
             );
           },
@@ -414,57 +413,57 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
           // rightCornerRadius: 0,
           onTap: (index) {
 
-            int actualIndex = tabKeys[index]; // Get actual custom index
-            log('//$actualIndex');
-            selectedTab.value = actualIndex;
-            log('message//${selectedTab.value}');
+              int actualIndex = tabKeys[index]; // Get actual custom index
+              log('//$actualIndex');
+              selectedTab.value = actualIndex;
+              log('message//${selectedTab.value}');
 
           },
         ),
 
-        Positioned(
-          bottom: 0,
-          child: Obx(() {
-            if (!networkController.isConnected.value) {
-              return Container(
-                height: 11.dp,
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                    color: AppColors.primaryColor1),
-                child: Center(
-                  child: AppText(
-                    text: 'No connection',
-                    fontSize: 11.dp,
-                    color: AppColors.white,
-                    fontWeight: FontWeight.w600,
+    Positioned(
+            bottom: 0,
+            child: Obx(() {
+              if (!networkController.isConnected.value) {
+                return Container(
+                  height: 11.dp,
+                  width: MediaQuery.of(context).size.width,
+                  decoration: BoxDecoration(
+                      color: AppColors.primaryColor1),
+                  child: Center(
+                    child: AppText(
+                      text: 'No connection',
+                      fontSize: 11.dp,
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-              );
-            } else if (networkController
-                .showBackOnline.value) {
-              Future.delayed(Duration(seconds: 3), () {
-                networkController.showBackOnline.value =
-                false;
-              });
-              return Container(
-                height: 15.dp,
-                width: MediaQuery.of(context).size.width,
-                decoration:
-                BoxDecoration(color: Colors.green),
-                child: Center(
-                  child: AppText(
-                    text: 'Back online',
-                    fontSize: 11.dp,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
+                );
+              } else if (networkController
+                  .showBackOnline.value) {
+                Future.delayed(Duration(seconds: 3), () {
+                  networkController.showBackOnline.value =
+                  false;
+                });
+                return Container(
+                  height: 15.dp,
+                  width: MediaQuery.of(context).size.width,
+                  decoration:
+                  BoxDecoration(color: Colors.green),
+                  child: Center(
+                    child: AppText(
+                      text: 'Back online',
+                      fontSize: 11.dp,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-              );
-            } else {
-              return SizedBox.shrink(); // Hide the message
-            }
-          }),
-        )
+                );
+              } else {
+                return SizedBox.shrink(); // Hide the message
+              }
+            }),
+          )
       ],
     );
   }
