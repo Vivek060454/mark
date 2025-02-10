@@ -67,7 +67,8 @@ class AppString {
   var resendOtp = 'Resend OTP';
   var mobileNumber = 'mobile number';
   var enterVerificationCode = 'Enter verification code';
-  var codeSentTO = 'The 6-digit code is send to your registered';
+  var codeSentTO = 'The 6-digit code is sent to your';
+  var registered = 'registered';
   var verifyOTP = 'Verify OTP';
   var change = 'Change';
   var agreeAndProceed = 'Agree and Proceed';

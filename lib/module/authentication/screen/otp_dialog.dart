@@ -79,7 +79,7 @@ Future<void> enterOTP() async {
                           SizedBox(height: 2.h),
                           Center(
                             child: AppText(
-                              textAlign: TextAlign.center,
+                              // textAlign: TextAlign.center,
                               text: AppString().codeSentTO,
                               fontSize: 14.dp,
                               fontWeight: FontWeight.w400,
@@ -89,7 +89,7 @@ Future<void> enterOTP() async {
                           authController.tabIndex.value == 0
                               ? Center(
                                   child: AppText(
-                                    text: AppString().mobileNumber,
+                                    text: '${AppString().registered} ${AppString().mobileNumber}',
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.grey,
@@ -97,7 +97,7 @@ Future<void> enterOTP() async {
                                 )
                               : Center(
                                   child: AppText(
-                                    text: AppString().emailAddress,
+                                    text: '${AppString().registered} ${AppString().emailAddress}',
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.grey,
