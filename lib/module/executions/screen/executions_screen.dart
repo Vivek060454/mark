@@ -682,8 +682,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 ),
                                                 child: ClipRRect(
                                                   borderRadius: BorderRadius.circular(15),
-                                                  child: SvgPicture.asset(
-                                                    IconsAsset.image,
+                                                  child: Image.asset(
+                                                    IconsAsset.executionStatic,
                                                     // Replace with your static image asset
                                                     height: 100.dp,
                                                     width: MediaQuery.of(context)
