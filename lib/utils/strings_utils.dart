@@ -305,7 +305,7 @@ class AppString {
   var typeAMessage = 'Type a message...';
   var pinnedChat = "Pinned chat";
   var allChats = "All chats";
-  var inCompleted="InCompleted";
+  var inCompleted="InComplete";
   var completed1="Completed";
 
 
