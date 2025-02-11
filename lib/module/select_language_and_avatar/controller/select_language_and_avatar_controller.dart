@@ -108,10 +108,14 @@ class SelectLanguageAndAvatarController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLoading.value = false;
       log("getLanguageApi e:- $e st:- $st");
     } finally {
@@ -183,10 +187,14 @@ class SelectLanguageAndAvatarController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isUploadLoading.value = false;
       log("changeLanguageController e:- $e st:- $st");
     } finally {
@@ -266,10 +274,14 @@ class SelectLanguageAndAvatarController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLoading.value = false;
       log("selectAvatarApi e:- $e st:- $st");
     } finally {
@@ -345,10 +357,14 @@ class SelectLanguageAndAvatarController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isUploadLoading.value = false;
       log("setUserAvatarController e:- $e st:- $st");
     } finally {
@@ -424,10 +440,14 @@ class SelectLanguageAndAvatarController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isUploadLoading.value = false;
       log("setUserAvatarController e:- $e st:- $st");
     } finally {

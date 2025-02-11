@@ -62,10 +62,14 @@ class MitDashboardController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isOuLoading.value = false;
 
       log("getOuApi e:- $e st:- $st");
@@ -114,10 +118,14 @@ class MitDashboardController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isOuLoading.value = false;
 
       log("getCountryApi e:- $e st:- $st");
@@ -166,10 +174,14 @@ class MitDashboardController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isOuLoading.value = false;
 
       log("getThirdApi e:- $e st:- $st");
@@ -219,10 +231,14 @@ class MitDashboardController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isOuLoading.value = false;
 
       log("getFourthApi e:- $e st:- $st");
