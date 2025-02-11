@@ -293,7 +293,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 },
                 child: Obx(
                   () => AnimatedContainer(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.only(top: 16,left: 16,right: 16),
                       duration: const Duration(milliseconds: 300),
                       height: homeController.currentHeight.value,
                       decoration: BoxDecoration(

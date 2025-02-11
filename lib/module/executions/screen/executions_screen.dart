@@ -255,7 +255,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               left: 16.0,
               right: 0,
               top: 8,
-              bottom: 0.dp,
+              bottom: 0,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -695,6 +695,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             right: 16.0,
                           ),
                           child: CustomGridView<GalleryList>(
+
                               listOfData: executionsController
                                       .galleryModel.value.data?.data ??
                                   [],
@@ -997,9 +998,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                               }),
                         ),
                       )),
-                SizedBox(
-                  height: 20.dp,
-                )
+                // SizedBox(
+                //   height: 20.dp,
+                // )
               ],
             ),
           ),

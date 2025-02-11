@@ -57,7 +57,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
         )
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.only(top: 16,left: 16,right: 16),
         child: Column(
           children: [
             SizedBox(

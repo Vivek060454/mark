@@ -186,7 +186,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                 fontWeight: FontWeight.w400,
                               ))
                             : Padding(
-                                padding: const EdgeInsets.all(16.0),
+                                padding: const EdgeInsets.only(top: 16,left: 16,right: 16),
                                 child: Column(
                                   children: [
                                     Container(
@@ -214,10 +214,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                         padding:
                                             const EdgeInsets.only(bottom: 0),
                                         child: ListView.builder(
-                                          physics: mitDashboardController.currentHeight.value ==
-                                              MediaQuery.of(context).size.height * 0.30
-                                              ? NeverScrollableScrollPhysics()
-                                              : ScrollPhysics(),
+                                          // physics: mitDashboardController.currentHeight.value ==
+                                          //     MediaQuery.of(context).size.height * 0.30
+                                          //     ? NeverScrollableScrollPhysics()
+                                          //     : ScrollPhysics(),
                                           scrollDirection: Axis.vertical,
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 2),
