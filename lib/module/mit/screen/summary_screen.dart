@@ -557,6 +557,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               padding: const EdgeInsets.all(16),
                             ),
                     ),
+                    SizedBox(height: 80),
                   ],
                 ),
         ),
