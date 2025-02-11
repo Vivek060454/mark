@@ -277,7 +277,7 @@ class _TermsScreenState extends State<TermsScreen> {
                         : AppColors.grey,
                 textColor: AppColors.white,
               )),
-          const SizedBox(height: 10),
+          const SizedBox(height: 40),
         ],
       ),
     );

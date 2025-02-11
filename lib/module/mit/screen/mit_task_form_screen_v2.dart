@@ -1181,43 +1181,46 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                   borderRadius: BorderRadius.circular(16),
                                   child: Stack(
                                     children: [
-                                      Row(
-                                        children: [
-                                          Container(
-                                            height: 410,
-                                            width: 290,
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                            ),
-                                            foregroundDecoration: BoxDecoration(
-                                              image: DecorationImage(
-                                                image: NetworkImage(
-                                                    data?.image ?? ''),
-                                                fit: BoxFit.contain,
+                                      Container(
+                                        color: AppColors.white,
+                                        child: Row(
+                                          children: [
+                                            Container(
+                                              height: 410,
+                                              width: 290,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                              ),
+                                              foregroundDecoration: BoxDecoration(
+                                                image: DecorationImage(
+                                                  image: NetworkImage(
+                                                      data?.image ?? ''),
+                                                  fit: BoxFit.fill,
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                          Container(
-                                              height: 400,
-                                              width: 10,
-                                              color: (mitController
-                                                          .answerList[index]
-                                                          .value
-                                                          .isNotEmpty &&
-                                                      mitController
-                                                          .argDataList[index]
-                                                          .isNotEmpty)
-                                                  ? AppColors.green
-                                                  : AppColors.red),
-                                          // (widget.submittedAns != null &&
-                                          //         widget.submittedAns?[index] ==
-                                          //             1)
-                                          //     ? AppColors.green
-                                          //     : (currentPage == index)
-                                          //         ? Colors.transparent
-                                          //         : AppColors.red,
-                                          // )
-                                        ],
+                                            Container(
+                                                height: 400,
+                                                width: 10,
+                                                color: (mitController
+                                                            .answerList[index]
+                                                            .value
+                                                            .isNotEmpty &&
+                                                        mitController
+                                                            .argDataList[index]
+                                                            .isNotEmpty)
+                                                    ? getRandomColorForIndex(index, [AppColors.green.withOpacity(0.5 )])
+                                                    : getRandomColorForIndex(index, [AppColors.red.withOpacity(0.5)]),)
+                                            // (widget.submittedAns != null &&
+                                            //         widget.submittedAns?[index] ==
+                                            //             1)
+                                            //     ? AppColors.green
+                                            //     : (currentPage == index)
+                                            //         ? Colors.transparent
+                                            //         : AppColors.red,
+                                            // )
+                                          ],
+                                        ),
                                       ),
                                       Positioned(
                                           bottom: 1,

@@ -557,16 +557,16 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               padding: const EdgeInsets.all(16),
                             ),
                     ),
-                    SizedBox(height: 80),
+                    // SizedBox(height: 80),
                   ],
                 ),
         ),
         floatingActionButton: SizedBox(
           width: MediaQuery.sizeOf(context).width / 2.7,
-          height: MediaQuery.sizeOf(context).height * 0.11,
           child: Padding(
-            padding: EdgeInsets.only(bottom: 48.dp),
+            padding: EdgeInsets.only(bottom: 65.dp),
             child: ElevatedButton(
+
               onPressed: () {
                 mitController.clearCons();
                 mitController.checkAndClearRlData();
