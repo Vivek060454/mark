@@ -64,7 +64,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
             selectedHashtag: executionsController.selectedHashtagIndexOu.value,
             selectedIndexOfOu: executionsController.selectedIndexOu.value,
               selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
-            type: executionsController.selectedQuery.value
+            type: executionsController.selectedQuery.value,
+            query: serach.text,
           );
         }
       }
@@ -118,7 +119,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   void _performSearch(String query) async {
     if (_debounce?.isActive ?? false) _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () async {
-      await executionsController.getGalleryApi(query: query, page: 1);
+      await executionsController.getGalleryApi(query: query, page: 1, selectedHashtag: executionsController.selectedHashtagIndexOu.value,
+          selectedIndexOfOu: executionsController.selectedIndexOu.value,
+          selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
+          type: executionsController.selectedQuery.value);
     });
   }
 
@@ -320,7 +324,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         .value = -1;
                                                     executionsController.selectedQuery.value='';
 
-
+                                                    serach.text='';
 
                                                     executionsController
                                                         .getHashTagApi(ou.id ?? 1);
@@ -463,6 +467,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 executionsController
                                                     .selectedHashtagIndexOu
                                                     .value = -1;
+                                                serach.text='';
                                                 executionsController.selectedQuery.value='days';
                                                 executionsController
                                                     .getGalleryApi(
@@ -486,7 +491,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                     .selectedHashtagIndexDaysOu
                                                     .value = -1;
                                                 executionsController.selectedQuery.value='hashtag';
-
+                                                serach.text='';
                                                 executionsController
                                                     .getGalleryApi(
                                                   selectedHashtag: item.id ?? 0,
@@ -601,6 +606,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                             executionsController
                                                 .selectedHashtagIndexDaysOu
                                                 .value = -1;
+                                            serach.text='';
                                             executionsController
                                                 .getGalleryApi(
                                               selectedHashtag: item.id ?? 0,
