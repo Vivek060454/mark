@@ -63,6 +63,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
             page: executionsController.galleryCurrentPage.value,
             selectedHashtag: executionsController.selectedHashtagIndexOu.value,
             selectedIndexOfOu: executionsController.selectedIndexOu.value,
+              selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
             type: executionsController.selectedQuery.value
           );
         }
@@ -312,6 +313,16 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         .selectedIndexOu
                                                         .value = ou.id ?? 0;
                                                     executionsController
+                                                        .selectedHashtagIndexDaysOu
+                                                        .value = -1;
+                                                    executionsController
+                                                        .selectedHashtagIndexOu
+                                                        .value = -1;
+                                                    executionsController.selectedQuery.value='';
+
+
+
+                                                    executionsController
                                                         .getHashTagApi(ou.id ?? 1);
                                                   },
                                                   child: Opacity(
@@ -447,8 +458,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                             onTap: () {
                                               if (!isDay) {
                                                 executionsController
-                                                    .selectedHashtagIndexOu
+                                                    .selectedHashtagIndexDaysOu
                                                     .value = index;
+                                                executionsController
+                                                    .selectedHashtagIndexOu
+                                                    .value = -1;
                                                 executionsController.selectedQuery.value='days';
                                                 executionsController
                                                     .getGalleryApi(
@@ -458,13 +472,19 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             executionsController
                                                                 .selectedIndexOu
                                                                 .value,
-                                                        page: 1,
+                                                    selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
+
+                                                    page: 1,
                                                         type: executionsController.selectedQuery.value);
                                               } else {
+
                                                 // Handle Hashtag selection logic
                                                 executionsController
                                                     .selectedHashtagIndexOu
-                                                    .value = index;
+                                                    .value = item.id;
+                                                executionsController
+                                                    .selectedHashtagIndexDaysOu
+                                                    .value = -1;
                                                 executionsController.selectedQuery.value='hashtag';
 
                                                 executionsController
@@ -474,6 +494,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                       executionsController
                                                           .selectedIndexOu
                                                           .value,
+                                                  selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
+
                                                   type: executionsController.selectedQuery.value,
                                                   page: 1,
                                                 );
@@ -508,7 +530,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                   text:
                                                                       '${item.name ?? ''}',
                                                                   fontSize: executionsController
-                                                                              .selectedHashtagIndexOu
+                                                                              .selectedHashtagIndexDaysOu
                                                                               .value ==
                                                                           index
                                                                       ? 14.dp
@@ -534,7 +556,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                       item.name ??
                                                                           ' ',
                                                                   fontSize: executionsController
-                                                                              .selectedHashtagIndexOu
+                                                                              .selectedHashtagIndexDaysOu
                                                                               .value ==
                                                                           index
                                                                       ? 13.dp
@@ -576,7 +598,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 .selectedHashtagIndexOu
                                                 .value = item.id;
                                             executionsController.selectedQuery.value='hashtag';
-
+                                            executionsController
+                                                .selectedHashtagIndexDaysOu
+                                                .value = -1;
                                             executionsController
                                                 .getGalleryApi(
                                               selectedHashtag: item.id ?? 0,
@@ -584,6 +608,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               executionsController
                                                   .selectedIndexOu
                                                   .value,
+                                              selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
+
                                               type: executionsController.selectedQuery.value,
                                               page: 1,
                                             );

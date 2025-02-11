@@ -21,6 +21,7 @@ class ExecutionsController extends GetxController {
   RxBool isHashTagLoading = false.obs;
   RxInt isGalleryApiCalled = 0.obs;
   RxInt selectedIndexOu = 0.obs;
+  Rxn<int> selectedHashtagIndexDaysOu = Rxn<int>();
   Rxn<int> selectedHashtagIndexOu = Rxn<int>();
   Rxn<String> selectedQuery = Rxn<String>();
 
@@ -133,7 +134,7 @@ class ExecutionsController extends GetxController {
             // if (hashtagModel.value.data == null || (hashtagModel.value.data?.isEmpty ?? true)) {
             //   selectedHashtagIndexOu.value = 0;
             getGalleryApi(
-                selectedIndexOfOu: selectedIndexOfOu ?? 1, selectedHashtag: selectedHashtagIndexOu.value, page: 1);
+                selectedIndexOfOu: selectedIndexOfOu ?? 1, selectedHashtag: selectedHashtagIndexOu.value, page: 1,selectedHashtagDays: selectedHashtagIndexDaysOu.value);
             // } else {
             //   selectedHashtagIndexOu.value = hashtagModel.value.data?[0].id ?? 0;
             //   getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: selectedHashtagIndexOu.value??0,page: 1 );
@@ -186,6 +187,7 @@ class ExecutionsController extends GetxController {
       {bool? loading,
       int? selectedIndexOfOu,
       int? selectedHashtag,
+        int? selectedHashtagDays,
       String? query,
       required int page,
       String? type}) async {
@@ -213,7 +215,7 @@ class ExecutionsController extends GetxController {
         return;
       }
       final response = await ExecutionsService.getGalleryService(
-          ou: selectedIndexOfOu ?? 1, hashtag: selectedHashtag, query: query ?? '', page: page, type: type ?? '');
+          ou: selectedIndexOfOu ?? 1, hashtag: selectedHashtag, query: query ?? '', page: page, type: type ?? '',hashtagDays:selectedHashtagDays);
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
