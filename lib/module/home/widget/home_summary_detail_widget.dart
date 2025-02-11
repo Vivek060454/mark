@@ -328,7 +328,7 @@ class _NumberAnimationState extends State<NumberAnimation> {
           duration: const Duration(milliseconds: 100),
           child: AppText(
             key: ValueKey<int>(_displayedNumber),
-            text: '$_displayedNumber',
+            text:  NumberFormatter().formatNumberComma(_displayedNumber),
             fontSize: 14.dp,
             fontWeight: FontWeight.w600,
             color: AppColors.primaryColor1,

@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class NumberFormatter {
   String formatNumber(int number) {
     if (number < 1000) {
@@ -13,6 +15,13 @@ class NumberFormatter {
     } else {
       return '${(number / 1000000000).toStringAsFixed(1)}B';
     }
+  }
+
+
+
+  String formatNumberComma(int number) {
+    final formatter = NumberFormat('#,###');
+    return formatter.format(number);
   }
 }
 
