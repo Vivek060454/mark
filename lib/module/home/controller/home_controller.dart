@@ -241,7 +241,16 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        } else {
+        }
+        else if (response.statusCode == 401 || response.statusCode == 408) {
+          // final json = jsonDecode(utf8.decode(response.bodyBytes));
+          // AppSnackBar.showSnackBar(
+          //   title: AppString().errorWord,
+          //   message: json["message"],
+          // );
+        }
+
+        else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -300,7 +309,16 @@ class HomeController extends GetxController {
         }
       } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      } else {
+      }
+
+      else if (response.statusCode == 401 || response.statusCode == 408) {
+        // final json = jsonDecode(utf8.decode(response.bodyBytes));
+        // AppSnackBar.showSnackBar(
+        //   title: AppString().errorWord,
+        //   message: json["message"],
+        // );
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,

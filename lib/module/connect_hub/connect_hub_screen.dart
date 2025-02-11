@@ -120,6 +120,9 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                 ),
               ),
             ),
+            SizedBox(
+              height: 56.dp,
+            )
           ],
         ),
       ),

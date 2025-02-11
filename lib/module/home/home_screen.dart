@@ -451,6 +451,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                             }),
                                       ),
                                     )),
+                          SizedBox(
+                            height: 46.dp,
+                          ),
                         ],
                       )),
                 ),
