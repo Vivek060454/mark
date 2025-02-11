@@ -117,7 +117,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                         // Play Lottie animation 2x faster
                         //  composition.duration * 0.3;
                         _controller
-                          ..duration = composition.duration*0.8
+                          ..duration = composition.duration*0.4
                           ..forward();
                         print("Posotion ${composition.duration}. and ${_controller.isCompleted}");
                       },

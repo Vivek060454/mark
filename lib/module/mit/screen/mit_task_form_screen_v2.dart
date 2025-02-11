@@ -1350,6 +1350,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       SizedBox(height: 10),
                                       Row(
                                         children: [
+                                          if(data?.link != null)
                                           MyRippleEffectWidget(
                                             onTap: () async => await launchURL(
                                                 data?.link ?? ''),
