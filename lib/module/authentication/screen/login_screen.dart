@@ -788,6 +788,7 @@ class _LoginScreenState extends State<LoginScreen>
                                                     .loginIdPhone.text
                                                     .trim(),
                                                 emailOrNot: false,
+                                                phoneCode: authController.dialCode.value
                                               );
                                             } else {
                                               await authController
@@ -796,6 +797,7 @@ class _LoginScreenState extends State<LoginScreen>
                                                     .loginIdEmail.text
                                                     .trim(),
                                                 emailOrNot: true,
+                                                phoneCode: ""
                                               );
                                             }
                                           }

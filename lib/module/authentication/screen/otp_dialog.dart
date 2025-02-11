@@ -239,12 +239,14 @@ Future<void> enterOTP() async {
                                   loginId:
                                       authController.loginIdPhone.text.trim(),
                                   emailOrNot: false,
+                                  phoneCode: authController.dialCode.value
                                 );
                               } else {
                                 await authController.getOtpController(
                                   loginId:
                                       authController.loginIdEmail.text.trim(),
                                   emailOrNot: true,
+                                  phoneCode: ""
                                 );
                               }
                             },

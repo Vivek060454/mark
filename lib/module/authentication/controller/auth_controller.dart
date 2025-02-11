@@ -49,6 +49,8 @@ class AuthController extends GetxController {
   Future<void> getOtpController({
     required String loginId,
     required bool emailOrNot,
+    required String phoneCode,
+
   })
   async {
     try {
@@ -63,6 +65,7 @@ class AuthController extends GetxController {
         final response = await AuthenticationService.getOtpService(
           loginId: loginId,
           emailOrNot: emailOrNot,
+          phoneCode: phoneCode
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
