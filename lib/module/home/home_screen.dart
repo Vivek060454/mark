@@ -420,10 +420,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                             itemBuilder: (context, post, index) {
                                               RxBool isLiked = (post.isLikesByAuthUser == 1).obs;
                                               RxInt likesCount = (post.likes ?? 0).obs;
-                                              return PostCard(
+                                              RxInt shareCount = (post.shares ?? 0).obs;
+
+                                              return  PostCard(
                                                 post: post,
                                                 isLiked: isLiked,
-                                                likesCount:isLiked.value? likesCount-1:likesCount,
+                                                likesCount:likesCount,
+                                                shareCount: shareCount,
                                                 onLike: (postId) {
                                                   homeController.likePostController(postId: postId);
                                                 },
@@ -438,6 +441,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                                   homeController.sharePostController(postId: postId);
                                                   downloadAndShareImage(
                                                       post.media?[0] ?? '', post.caption ?? '', post.postUrl ?? '');
+
                                                 },
                                                 onLikesList: (postId) {
                                                   homeController.getPostLikeListController(page: 1, postId: postId);

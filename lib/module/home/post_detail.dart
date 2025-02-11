@@ -71,25 +71,27 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             elevation: 0,
             actions: const [MenuOption()],
             backgroundColor: AppColors.white,
-            title: Row(
-              children: [
-                roundNetworkCacheImgWidget(
-                  imageUrl: homeController.postDetailModel.value.data?.postUserProfileImage ?? '',
-                  height: 29.dp,
-                  width: 29.dp,
-                  fit: BoxFit.contain,
-                  errorWidget: (p0, p1, p2) => SvgPicture.asset(IconsAsset.profileNew),
+            title: Obx(()=>
+                Row(
+                  children: [
+                    roundNetworkCacheImgWidget(
+                      imageUrl: homeController.postDetailModel.value.data?.postUserProfileImage ?? '',
+                      height: 29.dp,
+                      width: 29.dp,
+                      fit: BoxFit.contain,
+                      errorWidget: (p0, p1, p2) => SvgPicture.asset(IconsAsset.profileNew),
+                    ),
+                    const SizedBox(width: 8),
+                    AppText(
+                      text: homeController.postDetailModel.value.data?.postUserName ?? '',
+                      fontWeight: FontWeight.w400,
+                      fontSize: 17.dp,
+                      // textAlign: TextAlign.center,
+                      // letterSpacing: 0.5,
+                      fontFamily: AppString.tcccFontFamilyName,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                AppText(
-                  text: homeController.postDetailModel.value.data?.postUserName ?? '',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 17.dp,
-                  // textAlign: TextAlign.center,
-                  // letterSpacing: 0.5,
-                  fontFamily: AppString.tcccFontFamilyName,
-                ),
-              ],
             ),
             leadingWidth: 30.dp,
             leading: GestureDetector(

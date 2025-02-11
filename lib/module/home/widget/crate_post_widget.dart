@@ -329,6 +329,7 @@ class _DialogPostState extends State<DialogPost> {
         TextField(
           controller: homeController.caption,
           maxLines: 5,
+          textInputAction: TextInputAction.done,
           maxLength: 100,  // Limits to 100 characters
           decoration: InputDecoration(
             hintText: AppString().writeWhatOnYourMind,

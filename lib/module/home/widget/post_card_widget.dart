@@ -28,6 +28,7 @@ class PostCard extends StatelessWidget {
   final PostListData post;
   final RxBool isLiked;
   final RxInt likesCount;
+  final RxInt shareCount;
   final Function(int) onLike;
   final Function(int) onDislike;
   final Function(int) onComments;
@@ -43,7 +44,7 @@ class PostCard extends StatelessWidget {
     required this.onDislike,
     required this.onComments,
     required this.onShares,
-    required this.onLikesList,
+    required this.onLikesList, required this.shareCount,
   });
 
   @override
@@ -332,7 +333,7 @@ class PostCard extends StatelessWidget {
   }
 
   Widget _buildActions(BuildContext context) {
-    likesCount.value = isLiked.value ? likesCount.value + 1 : likesCount.value - 1;
+     // likesCount.value = isLiked.value ? likesCount.value + 2 : likesCount.value ;
     return Row(
       children: [
         Obx(
@@ -353,12 +354,14 @@ class PostCard extends StatelessWidget {
                   }
                   if (isLiked.value) {
                     isLiked.value = false;
-                    // likesCount.value--;
+                     likesCount.value--;
+                     post.likes=(post.likes!-1);
                     post.isLikesByAuthUser = 0;
                     onDislike(post.id ?? 0);
                   } else {
                     isLiked.value = true;
-                    // likesCount.value++;
+                     likesCount.value++;
+                    post.likes=(post.likes!+1);
                     post.isLikesByAuthUser = 1;
                     onLike(post.id ?? 0);
                   }
@@ -395,27 +398,31 @@ class PostCard extends StatelessWidget {
           },
         ),
         SizedBox(width: 13.dp),
-        ActionIconInPost(
-          height: 19.dp,
-          width: 19.dp,
-          icon: IconsAsset.shareNew,
-          total: (post.shares ?? 0) > 0 ? NumberFormatter().formatNumber(
-              post.shares ?? 0) : '0',
-          onTapIcon: () async {
-            if (!await CheckInternetConnection().internetAvailable()) {
-              AppSnackBar.noInterNetSnackBar();
-              return;
-            }
-            onShares(post.id ?? 0);
-          },
-          onTapTotal: () async {
-            if (!await CheckInternetConnection().internetAvailable()) {
-              AppSnackBar.noInterNetSnackBar();
-              return;
-            }
-            onShares(post.id ?? 0);
-          },
-        ),
+       Obx(()=> ActionIconInPost(
+         height: 19.dp,
+         width: 19.dp,
+         icon: IconsAsset.shareNew,
+         total: (shareCount.value ?? 0) > 0 ? NumberFormatter().formatNumber(
+             shareCount.value ?? 0) : '0',
+         onTapIcon: () async {
+           if (!await CheckInternetConnection().internetAvailable()) {
+             AppSnackBar.noInterNetSnackBar();
+             return;
+           }
+           onShares(post.id ?? 0);
+           shareCount.value++;
+           post.shares=post.shares!+1;
+         },
+         onTapTotal: () async {
+           if (!await CheckInternetConnection().internetAvailable()) {
+             AppSnackBar.noInterNetSnackBar();
+             return;
+           }
+           onShares(post.id ?? 0);
+           shareCount.value++;
+           post.shares=post.shares!+1;
+         },
+       ),)
       ],
     );
   }
