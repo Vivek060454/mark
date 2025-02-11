@@ -97,11 +97,11 @@ class HomeController extends GetxController {
   RxList<XFile> mediaFiles = <XFile>[].obs;
   RxSet<int> selectedMediaIndices = <int>{}.obs; // Track selected media indices
 
-  @override
-  void onInit() {
-    super.onInit();
-    getOuApi();
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   getOuApi();
+  // }
 
   Future<void> getPostController({required int page}) async {
     try {

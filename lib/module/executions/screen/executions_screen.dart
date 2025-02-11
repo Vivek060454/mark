@@ -61,6 +61,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
             !executionsController.isGalleryLoading.value) {
           executionsController.getGalleryApi(
             page: executionsController.galleryCurrentPage.value,
+            selectedHashtag: executionsController.selectedHashtagIndexOu.value,
+            selectedIndexOfOu: executionsController.selectedIndexOu.value,
+            type: executionsController.selectedQuery.value
           );
         }
       }
@@ -179,11 +182,12 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   }
 
   Future<void> apiCall() async {
-    await executionsController.getGalleryApi(
-        loading: executionsController.isGalleryApiCalled.value == 0,
-        selectedIndexOfOu: 1,
-        selectedHashtag: 1,
-        page: 1);
+    // await executionsController.getGalleryApi(
+    //     loading: executionsController.isGalleryApiCalled.value == 0,
+    //     selectedIndexOfOu: executionsController.selectedIndexOu.value,
+    //     selectedHashtag: executionsController.selectedHashtagIndexOu.value,
+    //
+    //     page: 1);
 
     await executionsController.getOuApi();
   }
@@ -445,6 +449,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 executionsController
                                                     .selectedHashtagIndexOu
                                                     .value = index;
+                                                executionsController.selectedQuery.value='days';
                                                 executionsController
                                                     .getGalleryApi(
                                                         selectedHashtag:
@@ -454,12 +459,14 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                 .selectedIndexOu
                                                                 .value,
                                                         page: 1,
-                                                        type: 'days');
+                                                        type: executionsController.selectedQuery.value);
                                               } else {
                                                 // Handle Hashtag selection logic
                                                 executionsController
                                                     .selectedHashtagIndexOu
                                                     .value = index;
+                                                executionsController.selectedQuery.value='hashtag';
+
                                                 executionsController
                                                     .getGalleryApi(
                                                   selectedHashtag: item.id ?? 0,
@@ -467,7 +474,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                       executionsController
                                                           .selectedIndexOu
                                                           .value,
-                                                  type: 'hashtag',
+                                                  type: executionsController.selectedQuery.value,
                                                   page: 1,
                                                 );
                                               }
@@ -563,42 +570,63 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             top: 10,
                                                             bottom: 10),
                                                     child: Obx(
-                                                      () => Container(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                                horizontal: 8),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: executionsController
-                                                                      .selectedHashtagIndexOu
-                                                                      .value ==
-                                                                  index
-                                                              ? AppColors
-                                                                  .primaryColor1
-                                                              : AppColors.white,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(15),
-                                                          border: Border.all(
-                                                              color: AppColors
-                                                                  .outlineColor),
-                                                        ),
-                                                        child: Center(
-                                                          child: AppText(
-                                                            text:
-                                                                '#${item.title ?? ' '}',
-                                                            fontSize: 14.dp,
-                                                            fontWeight:
-                                                                FontWeight.w600,
+                                                      () => MyRippleEffectWidget(
+                                                        onTap: (){
+                                            executionsController
+                                                .selectedHashtagIndexOu
+                                                .value = item.id;
+                                            executionsController.selectedQuery.value='hashtag';
+
+                                            executionsController
+                                                .getGalleryApi(
+                                              selectedHashtag: item.id ?? 0,
+                                              selectedIndexOfOu:
+                                              executionsController
+                                                  .selectedIndexOu
+                                                  .value,
+                                              type: executionsController.selectedQuery.value,
+                                              page: 1,
+                                            );
+                                            log('${executionsController.selectedHashtagIndexOu.value}');
+
+                                                        },
+                                                        child: Container(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  horizontal: 8),
+                                                          decoration:
+                                                              BoxDecoration(
                                                             color: executionsController
                                                                         .selectedHashtagIndexOu
                                                                         .value ==
-                                                                    index
+                                                                    item.id
                                                                 ? AppColors
-                                                                    .white
-                                                                : AppColors
-                                                                    .containerShadesColor,
+                                                                    .primaryColor1
+                                                                : AppColors.white,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(15),
+                                                            border: Border.all(
+                                                                color: AppColors
+                                                                    .outlineColor),
+                                                          ),
+                                                          child: Center(
+                                                            child: AppText(
+                                                              text:
+                                                                  '#${item.title ?? ' '}',
+                                                              fontSize: 14.dp,
+                                                              fontWeight:
+                                                                  FontWeight.w600,
+                                                              color: executionsController
+                                                                          .selectedHashtagIndexOu
+                                                                          .value ==
+                                                                  item.id
+                                                                  ? AppColors
+                                                                      .white
+                                                                  : AppColors
+                                                                      .containerShadesColor,
+                                                            ),
                                                           ),
                                                         ),
                                                       ),

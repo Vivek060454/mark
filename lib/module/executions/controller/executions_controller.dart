@@ -20,8 +20,10 @@ class ExecutionsController extends GetxController {
   RxBool isOuLoading = false.obs;
   RxBool isHashTagLoading = false.obs;
   RxInt isGalleryApiCalled = 0.obs;
-  RxInt selectedIndexOu = 1.obs;
+  RxInt selectedIndexOu = 0.obs;
   Rxn<int> selectedHashtagIndexOu = Rxn<int>();
+  Rxn<String> selectedQuery = Rxn<String>();
+
 
   RxBool galleryHasMoreData = true.obs;
   RxInt galleryCurrentPage = 1.obs;
