@@ -562,47 +562,50 @@ class _SummaryScreenState extends State<SummaryScreen> {
         ),
         floatingActionButton: SizedBox(
           width: MediaQuery.sizeOf(context).width / 2.7,
-          // height: MediaQuery.sizeOf(context).height * 0.06,
-          child: ElevatedButton(
-            onPressed: () {
-              mitController.clearCons();
-              mitController.checkAndClearRlData();
-              if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: AppColors.lightShadeGreyColor,
-                  builder: (context) => const CreateOrderScreen(
-                    isEdit: false,
-                  ),
-                );
-              }
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF0000),
-              // Bright red colo
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              elevation: 0, // Flat design
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const Icon(Icons.add, size: 20),
-                const SizedBox(width: 4), // Space between icon and text
-                AppText(
-                  key: _addNewKey,
-                  text: AppString().addNew,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.white,
-                  overflow: TextOverflow.ellipsis,
+          height: MediaQuery.sizeOf(context).height * 0.11,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: 48.dp),
+            child: ElevatedButton(
+              onPressed: () {
+                mitController.clearCons();
+                mitController.checkAndClearRlData();
+                if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: AppColors.lightShadeGreyColor,
+                    builder: (context) => const CreateOrderScreen(
+                      isEdit: false,
+                    ),
+                  );
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFF0000),
+                // Bright red colo
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
-              ],
+                elevation: 0, // Flat design
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Icon(Icons.add, size: 20),
+                  const SizedBox(width: 4), // Space between icon and text
+                  AppText(
+                    key: _addNewKey,
+                    text: AppString().addNew,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.white,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
