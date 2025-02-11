@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     mitController.checkAndClearRlData();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.30;
+      homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.38;
     });
     _scrollController.addListener(() {
       if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
@@ -65,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       }
       if (_scrollController.position.pixels <= _scrollController.position.minScrollExtent) {
         // setState(() {
-        homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.30;
+        homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.38;
         // });
       }
     });
@@ -81,8 +81,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final double minHeight = MediaQuery.of(context).size.height * 0.30;
-    final double maxHeight = MediaQuery.of(context).size.height * 0.80;
+    final double minHeight = MediaQuery.of(context).size.height * 0.38;
+    final double maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -95,16 +95,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   elevation: 0,
                   actions: const [MenuOption()],
                   backgroundColor: AppColors.white,
-                  leadingWidth: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.80
+                  leadingWidth: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? MediaQuery.of(context).size.width * 0.15
                       : MediaQuery.of(context).size.width * 0.3,
-                  title: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.80
+                  title: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? const Center(
                           child: HomeScoreCardDetail(
                           animatedContainer: true,
                         ))
                       : Container(),
-                  leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.80
+                  leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? AppSharedPreference.getRoleId == 2
                           ? const SizedBox()
                           : MyRippleEffectWidget(
@@ -407,7 +407,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                         padding: const EdgeInsets.only(bottom: 0),
                                         child: CustomListView<PostListData>(
                                             scrollController: homeController.currentHeight.value ==
-                                                    MediaQuery.of(context).size.height * 0.30
+                                                    MediaQuery.of(context).size.height * 0.38
                                                 ? true
                                                 : false,
                                             padding: const EdgeInsets.symmetric(horizontal: 2),

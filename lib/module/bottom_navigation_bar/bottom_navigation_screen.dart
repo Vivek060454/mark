@@ -138,6 +138,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
               }
             },
             child: Scaffold(
+              extendBody: true,
                 resizeToAvoidBottomInset: false,
                 backgroundColor: AppColors.white,
                 bottomNavigationBar: buildMyNavBar(context),
@@ -146,6 +147,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                     selectedTab.value = 2; // Switch tab without overriding the notch
                   },
                   child: Container(
+
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       boxShadow: [

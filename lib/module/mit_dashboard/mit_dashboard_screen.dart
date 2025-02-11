@@ -34,7 +34,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
 
       mitDashboardController.currentHeight.value =
-          MediaQuery.of(context).size.height * 0.30;
+          MediaQuery.of(context).size.height * 0.38;
       fetchInitialData();
     });
   }
@@ -49,8 +49,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double minHeight = MediaQuery.of(context).size.height * 0.30;
-    final double maxHeight = MediaQuery.of(context).size.height * 0.80;
+    final double minHeight = MediaQuery.of(context).size.height * 0.38;
+    final double maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
       backgroundColor: AppColors.white,
