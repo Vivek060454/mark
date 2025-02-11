@@ -13,6 +13,7 @@ class ExecutionsService {
   static Future<http.Response> getGalleryService({
     int? ou,
     int? hashtag,
+    int? hashtagDays,
     String? query,
     int page = 1,
     String? type,
@@ -33,7 +34,7 @@ class ExecutionsService {
       if (type == "hashtag" && hashtag != null) {
         body["hashtag_id"] = hashtag.toString();
       } else if (type == "days" && hashtag != null) {
-        body["day"] = hashtag.toString();
+        body["day"] = hashtagDays.toString();
       }
 
       log('$body');

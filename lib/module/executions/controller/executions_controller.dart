@@ -20,8 +20,11 @@ class ExecutionsController extends GetxController {
   RxBool isOuLoading = false.obs;
   RxBool isHashTagLoading = false.obs;
   RxInt isGalleryApiCalled = 0.obs;
-  RxInt selectedIndexOu = 1.obs;
+  RxInt selectedIndexOu = 0.obs;
+  Rxn<int> selectedHashtagIndexDaysOu = Rxn<int>();
   Rxn<int> selectedHashtagIndexOu = Rxn<int>();
+  Rxn<String> selectedQuery = Rxn<String>();
+
 
   RxBool galleryHasMoreData = true.obs;
   RxInt galleryCurrentPage = 1.obs;
@@ -99,10 +102,14 @@ class ExecutionsController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isOuLoading.value = false;
 
       log("getOuApi e:- $e st:- $st");
@@ -127,7 +134,7 @@ class ExecutionsController extends GetxController {
             // if (hashtagModel.value.data == null || (hashtagModel.value.data?.isEmpty ?? true)) {
             //   selectedHashtagIndexOu.value = 0;
             getGalleryApi(
-                selectedIndexOfOu: selectedIndexOfOu ?? 1, selectedHashtag: selectedHashtagIndexOu.value, page: 1);
+                selectedIndexOfOu: selectedIndexOfOu ?? 1, selectedHashtag: selectedHashtagIndexOu.value, page: 1,selectedHashtagDays: selectedHashtagIndexDaysOu.value);
             // } else {
             //   selectedHashtagIndexOu.value = hashtagModel.value.data?[0].id ?? 0;
             //   getGalleryApi(selectedIndexOfOu:selectedIndexOfOu??1,selectedHashtag: selectedHashtagIndexOu.value??0,page: 1 );
@@ -160,10 +167,14 @@ class ExecutionsController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isHashTagLoading.value = false;
 
       log("getHashTagApi e:- $e st:- $st");
@@ -176,6 +187,7 @@ class ExecutionsController extends GetxController {
       {bool? loading,
       int? selectedIndexOfOu,
       int? selectedHashtag,
+        int? selectedHashtagDays,
       String? query,
       required int page,
       String? type}) async {
@@ -203,7 +215,7 @@ class ExecutionsController extends GetxController {
         return;
       }
       final response = await ExecutionsService.getGalleryService(
-          ou: selectedIndexOfOu ?? 1, hashtag: selectedHashtag, query: query ?? '', page: page, type: type ?? '');
+          ou: selectedIndexOfOu ?? 1, hashtag: selectedHashtag, query: query ?? '', page: page, type: type ?? '',hashtagDays:selectedHashtagDays);
 
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -261,10 +273,14 @@ class ExecutionsController extends GetxController {
         );
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isGalleryLoading.value = false;
       log("getGalleryApi e:- $e st:- $st");
     } finally {

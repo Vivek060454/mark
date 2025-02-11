@@ -106,10 +106,15 @@ class AuthController extends GetxController {
       }
     } catch (e, st) {
       hasError.value = true;
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLoading.value = false;
       log("getOtpController e:- $e st:- $st");
     } finally {
@@ -202,10 +207,14 @@ class AuthController extends GetxController {
       }
     } catch (e, st) {
       hasError.value = true;
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLoading.value = false;
       log("verifyOtpController e:- $e st:- $st");
     } finally {
