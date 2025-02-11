@@ -438,11 +438,11 @@ class _LoginScreenState extends State<LoginScreen>
                                     authController.termsAgree.value = false;
                                   }
                                 : () async {
-                                    if (!await CheckInternetConnection()
-                                        .internetAvailable()) {
-                                      AppSnackBar.noInterNetSnackBar();
-                                      return;
-                                    }
+                                    // if (!await CheckInternetConnection()
+                                    //     .internetAvailable()) {
+                                    //   AppSnackBar.noInterNetSnackBar();
+                                    //   return;
+                                    // }
                                     showModalBottomSheet(
                                       context: context,
                                       isScrollControlled: true,
@@ -585,11 +585,11 @@ class _LoginScreenState extends State<LoginScreen>
                                     authController.privacyAgree.value = false;
                                   }
                                 : () async {
-                                    if (!await CheckInternetConnection()
-                                        .internetAvailable()) {
-                                      AppSnackBar.noInterNetSnackBar();
-                                      return;
-                                    }
+                                    // if (!await CheckInternetConnection()
+                                    //     .internetAvailable()) {
+                                    //   AppSnackBar.noInterNetSnackBar();
+                                    //   return;
+                                    // }
                                     showModalBottomSheet(
                                       context: context,
                                       isScrollControlled: true,
