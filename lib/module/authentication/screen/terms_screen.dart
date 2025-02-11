@@ -228,11 +228,12 @@ class _TermsScreenState extends State<TermsScreen> {
                               padding: const EdgeInsets.all(16.0),
                               child: Html(
                                 shrinkWrap: true,
-                                data: widget.data == 'terms'
-                                    ? profileController
-                                        .privacyModel.value.termsAndConditions
-                                    : profileController
-                                        .privacyModel.value.policyAndPrivacy,
+                                data:widget.data == 'terms'? AppString().termAndConditionHTMLDATA :AppString().privacyPolicyHTMLData,
+                                // data: widget.data == 'terms'
+                                //     ? profileController
+                                //         .privacyModel.value.termsAndConditions
+                                //     : profileController
+                                //         .privacyModel.value.policyAndPrivacy,
                               ),
                             ),
                           ),
