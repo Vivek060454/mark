@@ -15,6 +15,7 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
+
 import '../../../helper/check_internet_connection.dart';
 import '../../../helper/number_formatter.dart';
 import '../../../helper/snackbar_helper.dart';
@@ -30,6 +31,7 @@ import '../../home/widget/comment_widget.dart';
 import '../../home/widget/menu_option_widget.dart';
 import '../../home/widget/post_like_widget.dart';
 import '../../home/widget/rotated_dotted_circular_image.dart';
+import 'animate_circle.dart';
 
 class ExecutionsScreen extends StatefulWidget {
   const ExecutionsScreen({super.key});
@@ -1018,34 +1020,36 @@ class _AnimatedDaysState extends State<AnimatedDays>
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-        child:  Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle, // Circular shape
-            gradient: LinearGradient(
-              colors: [   AppColors.primaryColor1,
-                AppColors.lightOrangeColor,
-                AppColors.darkOrangeColor,
-                AppColors.dashboardColor], // Border gradient colors
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(2.0),
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: AppText(
-                    text: widget.name,
-                    fontSize: widget.fontSize,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primaryColor1),
-              ),
-            ),
-          ),
-        ));
+    return  Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Center(
+          child: AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                return CustomPaint(
+                  painter: LineBorderPainterV2(
+                    rotationAngle: _controller.value * 2 * 3.14159,
+                  ),
+                  child: child,
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.outlineColor),
+                ),
+                child: Center(
+                  child: AppText(
+                      text: widget.name,
+                      fontSize: widget.fontSize,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primaryColor1),
+                ),
+              ))),
+    );
   }
 }
+
+
+
