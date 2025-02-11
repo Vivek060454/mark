@@ -323,6 +323,11 @@ class _LoginScreenState extends State<LoginScreen>
                                         fontWeight: FontWeight.w500,
                                         fontFamily: AppString.fontFamilyName,
                                       ),
+                                      comparator: (a, b) {
+                                        int numA = int.tryParse(a.dialCode!.replaceAll("+", "")) ?? 0;
+                                        int numB = int.tryParse(b.dialCode!.replaceAll("+", "")) ?? 0;
+                                        return numA.compareTo(numB); // Sorting numerically
+                                      },
                                       showCountryOnly: false,
                                       showOnlyCountryWhenClosed: false,
                                       alignLeft: false,
