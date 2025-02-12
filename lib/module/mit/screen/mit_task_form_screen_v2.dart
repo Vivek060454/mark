@@ -16,6 +16,7 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/launc_url.dart';
 import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 
 import '../../../model/channel_data_model.dart' as chan;
@@ -1298,11 +1299,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                     ),
                                                   ],
                                                 ),
-                                                child: Icon(
-                                                  Icons.open_in_full,
-                                                  color: Colors.black,
-                                                  size: 24,
-                                                ),
+                                                child:IconWidget(image: IconsAsset.arrowSpread)
                                               ),
                                             ),
                                           ],
@@ -1346,11 +1343,15 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             text: "Task ${index + 1}",
                                             color: AppColors.red,
                                             fontSize: 20.dp,
+                                            fontWeight: FontWeight.w400,
+                                            fontFamily: AppString.aBeeZeeFont,
                                           ),
                                           AppText(
                                             text: " of ${itemCount}",
                                             color: AppColors.grey,
                                             fontSize: 14.dp,
+                                            fontWeight: FontWeight.w600,
+                                            fontFamily: AppString.aBeeZeeFont,
                                           ),
                                           Spacer(),
                                           GestureDetector(
@@ -1365,7 +1366,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         ],
                                       ),
                                       SizedBox(height: 10),
-                                      AppText(text: data?.title ?? ""),
+                                      AppText(text: data?.title ?? "",fontWeight: FontWeight.w400,fontSize: 14.dp,color: AppColors.bottomTextColor,),
                                       SizedBox(height: 10),
                                       Row(
                                         children: [
@@ -1445,6 +1446,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               },
                                               child: Container(
                                                 height: 100,
+
                                                 decoration: BoxDecoration(
                                                   borderRadius:
                                                       BorderRadius.circular(10),
@@ -1499,6 +1501,21 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               ),
                                             ),
                                           ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 4),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(left:25),
+                                            child: AppText(text: 'Reference image ',fontSize: 8.dp,fontWeight: FontWeight.w400,color: AppColors.grey,),
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.only(right:25),
+                                            child: AppText(text: 'Upload task image',fontSize: 8.dp,fontWeight: FontWeight.w400,color: AppColors.grey,),
+                                          )
+
                                         ],
                                       ),
                                       SizedBox(
@@ -2526,7 +2543,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               ),
                             ),
                           ),
-                        )
+                        ),
+
                       ],
                     ),
                   ),
@@ -2601,14 +2619,15 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           children: [
             Obx(
               () => Container(
-                height: 14,
-                width: 14,
+                height: 16,
+                width: 16,
                 padding: EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   // color:
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: AppColors.red,
+                    width: 2
                   ),
                 ),
                 child: Container(
@@ -2624,9 +2643,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             const SizedBox(width: 10),
             AppText(
               text: title,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
               fontSize: 15.dp,
-              color: AppColors.black,
+              color: AppColors.lightTextColor,
             ),
             const SizedBox(width: 10),
           ],

@@ -111,7 +111,8 @@ class IconsAsset {
   static const String explore2 = '$icons/explore2.svg';
   static const String fav = '$icons/fav.svg';
   static const String splashIcon = '$icons/splashIcon.svg';
-
+  static const String arrowSpread = '$icons/arroespread.svg';
+  static const String expand1 = '$icons/expand1.svg';
 
 }
 

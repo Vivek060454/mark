@@ -16,8 +16,8 @@ class LineBorderPainterV2 extends CustomPainter {
       AppColors.orangeGradient2,
       AppColors.lightBlueGradient4
     ];
-    const double lineLength = 4; // Smaller lines for profile picture
-    const double spacing = 1; // Smaller spacing for profile picture
+    const double lineLength = 4;
+    const double spacing = 3;
 
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2 - lineLength / 2;

@@ -63,7 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void showLogoutBottomSheet(BuildContext context, VoidCallback onConfirm) {
     showModalBottomSheet(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.white1Color,
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

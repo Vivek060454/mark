@@ -760,7 +760,7 @@ class OrderItem extends StatelessWidget {
                     text: title,
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textHintColor,
+                    color: AppColors.blackTextColor,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -790,10 +790,11 @@ class OrderItem extends StatelessWidget {
                       text: AppString().tasksWithColon,
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w400,
+                      color: AppColors.black,
                     ),
                     SizedBox(
                       width: MediaQuery.sizeOf(context).width / 2.3,
-                      height: MediaQuery.sizeOf(context).height * 0.03,
+                      height: MediaQuery.sizeOf(context).height * 0.025,
                       child: ListView.builder(
                         padding: const EdgeInsets.only(left: 8),
                         scrollDirection: Axis.horizontal,
@@ -807,7 +808,7 @@ class OrderItem extends StatelessWidget {
                                     ? AppColors.greenDarkColor
                                     : AppColors.containerShadesColor),
                             child: Padding(
-                              padding: const EdgeInsets.all(2.0),
+                              padding: const EdgeInsets.all(0.0),
                               child: Icon(
                                 Icons.check_rounded,
                                 color: AppColors.white,
@@ -826,7 +827,7 @@ class OrderItem extends StatelessWidget {
                       onTap: onTap,
                       child: Container(
                         decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.red),
+                            border: Border.all(color: AppColors.red,width: 2),
                             borderRadius: BorderRadius.circular(5)),
                         child: Padding(
                           padding: const EdgeInsets.all(4.0),

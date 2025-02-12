@@ -99,7 +99,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                                       child: AppText(
                                         text: type.title ?? '',
                                         fontSize: 14.dp,
-                                        fontWeight: FontWeight.w500,
+                                        fontWeight:connectHubController.selectedIndexType.value == type.id? FontWeight.w500:FontWeight.w400,
                                         color: connectHubController.selectedIndexType.value == type.id
                                             ? AppColors.white
                                             : AppColors.primaryColor1,
