@@ -303,6 +303,12 @@ class _DialogPostState extends State<DialogPost> {
     }
 
   }
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    homeController.clearFields();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
