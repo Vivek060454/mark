@@ -74,7 +74,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                 height: MediaQuery.of(context).size.height * 0.75,
                 child: connectHubController.selectedIndexType.value == 1
                     ? CustomListViewV2<ConnectDataList>(
-                        padding: EdgeInsets.zero,
+                  padding: const EdgeInsets.only(bottom: 55,),
                         fetchMore:
                             connectHubController.connectHasMoreData.value,
                         controller: _scrollController,

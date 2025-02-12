@@ -731,7 +731,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                       )
                     : Expanded(
                         child: CustomListView<CommentListData>(
-                            padding: const EdgeInsets.only(top: 4, bottom: 36),
+                            padding: const EdgeInsets.only(top: 4, bottom: 64),
                             fetchMore: homeController.commentHasMoreData.value,
                             controller: _scrollController,
                             loader: const Center(

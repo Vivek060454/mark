@@ -410,7 +410,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                                     MediaQuery.of(context).size.height * 0.38
                                                 ? true
                                                 : false,
-                                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                                            padding: const EdgeInsets.only(bottom: 55,left: 2,right: 2),
                                             fetchMore: homeController.postHasMoreData.value,
                                             controller: _scrollController,
                                             // loader: const Center(
