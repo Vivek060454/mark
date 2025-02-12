@@ -106,10 +106,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           -1;
       final milestones =
           mitController.editFormDataModel.value.data?.milestones ?? [];
-      // log('milestones length ${milestones.length}');
+      log('milestones length ${milestones.length}');
 
       final orderTasks = data.ordertask ?? [];
-      // log('orderTasks length ${orderTasks.length}');
+      log('orderTasks length ${orderTasks.length}');
 
       for (int i = 0; i < milestones.length; i++) {
         if (mitController.argDataList.length <= i) {
@@ -129,12 +129,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         if (matchedTask.toString() != 'null' && matchedTask.optionId != null) {
           mitController.answerList[milestones.indexOf(milestone)].value =
               matchedTask.optionId.toString();
-          // log('mitController.answerList ${mitController.answerList.length}');
-
+          log('mitController.answerList ${mitController.answerList.length}');
         } else {
           mitController.answerList[milestones.indexOf(milestone)].value = '';
-          // log('mitController.answerList 2 ${mitController.answerList.length}');
-
+          log('mitController.answerList ${mitController.answerList.length}');
         }
 
         if (matchedTask.ordertaskimages != null) {
@@ -194,6 +192,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               message: 'Please select channel',
             );
           } else {
+            log('answer length ${mitController.answerList.length}');
+            log('0');
             bool answerListValidation =
                 mitController.answerList.any((item) => item.isNotEmpty);
             bool allAnswerListFilledUpValidation =
@@ -230,42 +230,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             //     message: 'Please answer at least one question and upload an image for it',
             //   );
             // } else
-            if (true) {
+            if (mitController.answerList.isEmpty) {
               final newOutlet = Outlet(
                 orderId: widget.isEdit ? widget.id : '',
                 outletName: mitController.outletNameCon.text,
                 channelName: mitController.selectChannel.value,
                 channelId: mitController.selectChannelId.value,
-                // ml1Que: mitController
-                //     .channelDataModel
-                //     .value
-                //     .data?[mitController.channelIndex.value]
-                //     .milestones?[0]
-                //     .id
-                //     .toString() ??
-                //     '',
-                // ml1Ans: mitController.answerList[0].value,
-                // ml1Img: mitController.argDataList[0],
-                // ml2Que: mitController
-                //     .channelDataModel
-                //     .value
-                //     .data?[mitController.channelIndex.value]
-                //     .milestones?[1]
-                //     .id
-                //     .toString() ??
-                //     '',
-                // ml2Ans: mitController.answerList[1].value,
-                // ml2Img: mitController.argDataList[1],
-                // ml3Que: mitController
-                //     .channelDataModel
-                //     .value
-                //     .data?[mitController.channelIndex.value]
-                //     .milestones?[2]
-                //     .id
-                //     .toString() ??
-                //     '',
-                // ml3Ans: mitController.answerList[2].value,
-                // ml3Img: mitController.argDataList[2],
                 isApproved1:
                     mitController.imageSelected.value.split('+').first == '0'
                         ? '1'
@@ -292,10 +262,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               );
 
               await mitController.addOutlet(newOutlet);
-              // AppSnackBar.showSnackBar(
-              //   title: 'Error',
-              //   message: 'Please answer at least one question',
-              // );
             }
             //   else if (mismatchedAnswerImage) {
             //   AppSnackBar.showSnackBar(
@@ -304,14 +270,132 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             //   );
             // }
             else {
+              log('1');
+
               if (!imageListValidation && !allAnswerListFilledUpValidation) {
                 AppSnackBar.showSnackBar(
                   title: 'Error',
                   message: 'Please upload at least one image',
                 );
+                log('2');
               } else {
+                log('3');
+                if (mitController.answerList.length == 1) {
+                  log('4');
+
+                  final newOutlet = Outlet(
+                    orderId: widget.isEdit ? widget.id : '',
+                    outletName: mitController.outletNameCon.text,
+                    channelName: mitController.selectChannel.value,
+                    channelId: mitController.selectChannelId.value,
+                    ml1Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[0]
+                            .id
+                            .toString() ??
+                        '',
+                    ml1Ans: mitController.answerList[0].value,
+                    ml1Img: mitController.argDataList[0],
+                    isApproved1:
+                        mitController.imageSelected.value.split('+').first ==
+                                '0'
+                            ? '1'
+                            : '0',
+                    isApproved2:
+                        mitController.imageSelected.value.split('+').first ==
+                                '1'
+                            ? '1'
+                            : '0',
+                    isApproved3:
+                        mitController.imageSelected.value.split('+').first ==
+                                '2'
+                            ? '1'
+                            : '0',
+                    isApproved4:
+                        mitController.imageSelected.value.split('+').first ==
+                                '3'
+                            ? '1'
+                            : '0',
+                    isApproved5:
+                        mitController.imageSelected.value.split('+').first ==
+                                '4'
+                            ? '1'
+                            : '0',
+                    createdAt: DateTime.now().toString().split('.').first,
+                    isSynced: false,
+                    userId: AppSharedPreference.getRlId.toString(),
+                  );
+
+                  await mitController.addOutlet(newOutlet);
+                }
+
+                if (mitController.answerList.length == 2) {
+                  log('4');
+
+                  final newOutlet = Outlet(
+                    orderId: widget.isEdit ? widget.id : '',
+                    outletName: mitController.outletNameCon.text,
+                    channelName: mitController.selectChannel.value,
+                    channelId: mitController.selectChannelId.value,
+                    ml1Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[0]
+                            .id
+                            .toString() ??
+                        '',
+                    ml1Ans: mitController.answerList[0].value,
+                    ml1Img: mitController.argDataList[0],
+                    ml2Que: mitController
+                            .channelDataModel
+                            .value
+                            .data?[mitController.channelIndex.value]
+                            .milestones?[1]
+                            .id
+                            .toString() ??
+                        '',
+                    ml2Ans: mitController.answerList[1].value,
+                    ml2Img: mitController.argDataList[1],
+                    isApproved1:
+                        mitController.imageSelected.value.split('+').first ==
+                                '0'
+                            ? '1'
+                            : '0',
+                    isApproved2:
+                        mitController.imageSelected.value.split('+').first ==
+                                '1'
+                            ? '1'
+                            : '0',
+                    isApproved3:
+                        mitController.imageSelected.value.split('+').first ==
+                                '2'
+                            ? '1'
+                            : '0',
+                    isApproved4:
+                        mitController.imageSelected.value.split('+').first ==
+                                '3'
+                            ? '1'
+                            : '0',
+                    isApproved5:
+                        mitController.imageSelected.value.split('+').first ==
+                                '4'
+                            ? '1'
+                            : '0',
+                    createdAt: DateTime.now().toString().split('.').first,
+                    isSynced: false,
+                    userId: AppSharedPreference.getRlId.toString(),
+                  );
+
+                  await mitController.addOutlet(newOutlet);
+                }
+
                 ///
                 if (mitController.answerList.length == 3) {
+                  log('4');
+
                   final newOutlet = Outlet(
                     orderId: widget.isEdit ? widget.id : '',
                     outletName: mitController.outletNameCon.text,
@@ -379,6 +463,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
 
                   await mitController.addOutlet(newOutlet);
                 } else if (mitController.answerList.length == 4) {
+                  log('5');
+
                   final newOutlet = Outlet(
                     orderId: widget.isEdit ? widget.id : '',
                     outletName: mitController.outletNameCon.text,
@@ -455,6 +541,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   );
                   await mitController.addOutlet(newOutlet);
                 } else if (mitController.answerList.length == 5) {
+                  log('6');
+
                   final newOutlet = Outlet(
                     orderId: widget.isEdit ? widget.id : '',
                     outletName: mitController.outletNameCon.text,
@@ -541,6 +629,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   );
                   await mitController.addOutlet(newOutlet);
                 }
+                log('7');
               }
             }
           }
@@ -566,11 +655,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         title: 'Error',
                         message: 'Please add outlet name',
                       );
-                      log('first');
-                    } else if (!RegExp(r'^[a-zA-Z0-9\s]+$')
-                        .hasMatch(mitController.outletNameCon.text)) {
-                      log('second');
-
+                    } else if (
+                        // Check if value contains only alphanumeric characters and spaces
+                        !RegExp(r'^[a-zA-Z0-9\s]+$')
+                            .hasMatch(mitController.outletNameCon.text)) {
                       AppSnackBar.showSnackBar(
                         title: 'Error',
                         message:
@@ -578,24 +666,50 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       );
                     } else if (mitController.selectChannel.value.isEmpty ||
                         mitController.selectChannelId.value.isEmpty) {
-                      log('third');
-
                       AppSnackBar.showSnackBar(
                         title: 'Error',
                         message: 'Please select channel',
                       );
                     } else {
-                      log('four');
-
+                      log('answer length ${mitController.answerList.length}');
+                      log('0');
                       bool answerListValidation = mitController.answerList
                           .any((item) => item.isNotEmpty);
                       bool allAnswerListFilledUpValidation =
                           mitController.answerList.any((item) => item.isEmpty);
                       bool imageListValidation = mitController.argDataList
                           .any((item) => item.isNotEmpty);
-                      if (true) {
-                        log('five');
+                      // bool mismatchedAnswerImage = false;
+                      // bool validPairFound = false;
 
+                      // int maxLength = mitController.answerList.length;
+                      // if (mitController.argDataList.length > maxLength) {
+                      //   maxLength = mitController.argDataList.length;
+                      // }
+                      //
+                      // for (int i = 0; i < maxLength; i++) {
+                      //   bool hasAnswer =
+                      //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                      //   bool hasImage =
+                      //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                      //
+                      //   if (hasImage && !hasAnswer) {
+                      //     mismatchedAnswerImage = true;
+                      //     break;
+                      //   }
+                      //
+                      //   if (hasAnswer && hasImage) {
+                      //     validPairFound = true;
+                      //   }
+                      // }
+
+                      // if (!validPairFound) {
+                      //   AppSnackBar.showSnackBar(
+                      //     title: 'Error',
+                      //     message: 'Please answer at least one question and upload an image for it',
+                      //   );
+                      // } else
+                      if (mitController.answerList.isEmpty) {
                         final newOutlet = Outlet(
                           orderId: widget.isEdit ? widget.id : '',
                           outletName: mitController.outletNameCon.text,
@@ -637,23 +751,152 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         );
 
                         await mitController.addOutlet(newOutlet);
-                      } else {
-                        log('six');
+                      }
+                      //   else if (mismatchedAnswerImage) {
+                      //   AppSnackBar.showSnackBar(
+                      //     title: 'Error',
+                      //     message: 'For each image clicked, you must answer that question',
+                      //   );
+                      // }
+                      else {
+                        log('1');
 
                         if (!imageListValidation &&
                             !allAnswerListFilledUpValidation) {
-                          log('seven');
-
                           AppSnackBar.showSnackBar(
                             title: 'Error',
                             message: 'Please upload at least one image',
                           );
+                          log('2');
                         } else {
-                          log('eight');
+                          log('3');
+                          if (mitController.answerList.length == 1) {
+                            log('4');
+
+                            final newOutlet = Outlet(
+                              orderId: widget.isEdit ? widget.id : '',
+                              outletName: mitController.outletNameCon.text,
+                              channelName: mitController.selectChannel.value,
+                              channelId: mitController.selectChannelId.value,
+                              ml1Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[0]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml1Ans: mitController.answerList[0].value,
+                              ml1Img: mitController.argDataList[0],
+                              isApproved1: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '0'
+                                  ? '1'
+                                  : '0',
+                              isApproved2: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '1'
+                                  ? '1'
+                                  : '0',
+                              isApproved3: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '2'
+                                  ? '1'
+                                  : '0',
+                              isApproved4: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '3'
+                                  ? '1'
+                                  : '0',
+                              isApproved5: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '4'
+                                  ? '1'
+                                  : '0',
+                              createdAt:
+                                  DateTime.now().toString().split('.').first,
+                              isSynced: false,
+                              userId: AppSharedPreference.getRlId.toString(),
+                            );
+
+                            await mitController.addOutlet(newOutlet);
+                          }
+
+                          if (mitController.answerList.length == 2) {
+                            log('4');
+
+                            final newOutlet = Outlet(
+                              orderId: widget.isEdit ? widget.id : '',
+                              outletName: mitController.outletNameCon.text,
+                              channelName: mitController.selectChannel.value,
+                              channelId: mitController.selectChannelId.value,
+                              ml1Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[0]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml1Ans: mitController.answerList[0].value,
+                              ml1Img: mitController.argDataList[0],
+                              ml2Que: mitController
+                                      .channelDataModel
+                                      .value
+                                      .data?[mitController.channelIndex.value]
+                                      .milestones?[1]
+                                      .id
+                                      .toString() ??
+                                  '',
+                              ml2Ans: mitController.answerList[1].value,
+                              ml2Img: mitController.argDataList[1],
+                              isApproved1: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '0'
+                                  ? '1'
+                                  : '0',
+                              isApproved2: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '1'
+                                  ? '1'
+                                  : '0',
+                              isApproved3: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '2'
+                                  ? '1'
+                                  : '0',
+                              isApproved4: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '3'
+                                  ? '1'
+                                  : '0',
+                              isApproved5: mitController.imageSelected.value
+                                          .split('+')
+                                          .first ==
+                                      '4'
+                                  ? '1'
+                                  : '0',
+                              createdAt:
+                                  DateTime.now().toString().split('.').first,
+                              isSynced: false,
+                              userId: AppSharedPreference.getRlId.toString(),
+                            );
+
+                            await mitController.addOutlet(newOutlet);
+                          }
 
                           ///
                           if (mitController.answerList.length == 3) {
-                            log('nine');
+                            log('4');
 
                             final newOutlet = Outlet(
                               orderId: widget.isEdit ? widget.id : '',
@@ -728,7 +971,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
 
                             await mitController.addOutlet(newOutlet);
                           } else if (mitController.answerList.length == 4) {
-                            log('ten');
+                            log('5');
 
                             final newOutlet = Outlet(
                               orderId: widget.isEdit ? widget.id : '',
@@ -812,6 +1055,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             );
                             await mitController.addOutlet(newOutlet);
                           } else if (mitController.answerList.length == 5) {
+                            log('6');
+
                             final newOutlet = Outlet(
                               orderId: widget.isEdit ? widget.id : '',
                               outletName: mitController.outletNameCon.text,
@@ -903,8 +1148,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               userId: AppSharedPreference.getRlId.toString(),
                             );
                             await mitController.addOutlet(newOutlet);
-                            log('eleven');
                           }
+                          log('7');
                         }
                       }
                     }

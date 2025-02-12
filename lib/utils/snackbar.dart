@@ -12,12 +12,18 @@ class CustomToast {
     late OverlayEntry overlayEntry;
 
     overlayEntry = OverlayEntry(
-      builder: (context) => ToastWidget(
-        title: title,
-        // subtitle: subtitle ?? '',
-        duration: duration,
-        onClose: () => overlayEntry.remove(),
-        status: status,
+      builder: (context) => Scaffold(
+        body: Stack(
+          children: [
+            ToastWidget(
+              title: title,
+              // subtitle: subtitle ?? '',
+              duration: duration,
+              onClose: () => overlayEntry.remove(),
+              status: status,
+            ),
+          ],
+        ),
       ),
     );
 
@@ -73,11 +79,15 @@ class ToastWidgetState extends State<ToastWidget>
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      top: MediaQuery.of(context).padding.top + 10,
-      left: 16,
-      right: 16,
-      child: _buildToastContent(),
+    return Stack(
+      children: [
+        Positioned(
+          top: MediaQuery.of(context).padding.top + 10,
+          left: 16,
+          right: 16,
+          child: _buildToastContent(),
+        ),
+      ],
     );
   }
 
