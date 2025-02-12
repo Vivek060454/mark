@@ -109,7 +109,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     child: Lottie.asset(
                       // frameRate: FrameRate(25),
                       'assets/lottie/welcome_lottie_v2.json',
-                      animate: false,
+                      animate: true,
                       repeat: false,
                       controller: _controller,
 
