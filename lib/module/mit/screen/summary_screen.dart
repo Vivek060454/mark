@@ -177,9 +177,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     size:
                         50.dp, // Slightly larger QR code for better visibility
                   ),
-                  SizedBox(height: 4.dp), // Added spacing
+                  // SizedBox(height: 1.dp), // Added spacing
                   FittedBox(
-                    fit: BoxFit.scaleDown,
+                    fit: BoxFit.fitWidth,
                     child: AppText(
                       text: AppString().clickToEnlarge,
                       fontSize: 10.dp,
@@ -566,19 +566,40 @@ class _SummaryScreenState extends State<SummaryScreen> {
           child: Padding(
             padding: EdgeInsets.only(bottom: 65.dp),
             child: ElevatedButton(
-
               onPressed: () {
                 mitController.clearCons();
                 mitController.checkAndClearRlData();
                 if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
                   showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: AppColors.lightShadeGreyColor,
-                    builder: (context) => const CreateOrderScreen(
-                      isEdit: false,
-                    ),
-                  );
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (context) => ClipRRect(
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(30),
+                            topRight: Radius.circular(30),
+                          ),
+                          child: Container(
+                            // height: MediaQuery.of(context).size.height * 0.7,
+                            decoration: BoxDecoration(
+                              color: AppColors.lightShadeGreyColor,
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(15),
+                                topRight: Radius.circular(15),
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.black.withOpacity(0.2),
+                                  spreadRadius: 1,
+                                  blurRadius: 8,
+                                  offset: const Offset(0, -1),
+                                ),
+                              ],
+                            ),
+                            child: const CreateOrderScreen(
+                              isEdit: false,
+                            ),
+                          )));
                 }
               },
               style: ElevatedButton.styleFrom(

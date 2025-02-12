@@ -713,7 +713,7 @@ class HomeController extends GetxController {
           log("deletePostController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              isFromHomeOrSharePost: true,
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.green,
@@ -768,7 +768,7 @@ class HomeController extends GetxController {
           log("reportPostController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              isFromHomeOrSharePost: true,
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.green,
@@ -822,7 +822,7 @@ class HomeController extends GetxController {
           log("reportCommentController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              isFromHomeOrSharePost: true,
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.green,
@@ -892,7 +892,7 @@ class HomeController extends GetxController {
 
             isChangeOuLoading.value = false;
             AppSnackBar.showSnackBar(
-              isFromHomeOrSharePost: true,
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.green,
@@ -1471,7 +1471,7 @@ class HomeController extends GetxController {
             title: AppString().success,
             message: json["message"],
             backgroundColor: AppColors.green,
-            isFromHomeOrSharePost: true
+            // isFromHomeOrSharePost: true
           );
           clearFields();
           selectedTab.value = 0;
@@ -1555,7 +1555,7 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           AppSnackBar.showSnackBar(
-            isFromHomeOrSharePost: true,
+            // isFromHomeOrSharePost: true,
             title: AppString().success,
             message: json["message"],
             backgroundColor: AppColors.green,
@@ -1619,7 +1619,7 @@ class HomeController extends GetxController {
         if (json['status'] == 'success') {
           await _databaseHelper.removePendingPost(post['caption']);
           AppSnackBar.showSnackBar(
-            isFromHomeOrSharePost: true,
+            // isFromHomeOrSharePost: true,
             title: AppString().success,
             message: AppString().offlinePostUploadedSuccessfully,
             backgroundColor: AppColors.green,
@@ -1649,7 +1649,7 @@ class HomeController extends GetxController {
         if (json['status'] == 'success') {
           await _databaseHelper.removeEditPendingPost(post['caption']);
           AppSnackBar.showSnackBar(
-            isFromHomeOrSharePost: true,
+            // isFromHomeOrSharePost: true,
             title: AppString().success,
             message: AppString().offlinePostUploadedSuccessfully,
             backgroundColor: AppColors.green,

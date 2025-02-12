@@ -174,14 +174,14 @@ class AppString {
   var enterOutletName = "Enter outlet name";
   var tapToView = "Tap to view";
   var task = "Task";
-  var adventure = 'Adventure, ';
+  var adventure = 'Adventure ';
   var beginsNow = 'begins now.';
   var spottedGreatExecution = "Spotted a great execution? Share it with everyone!";
   var uploadAPic = 'Upload a Pic';
   var onTheGo = 'On The Go';
   var askYourRouteLeader = 'Ask your Route Leader to share QR code available in';
-  var myMarkInDoubleQuotes = '“My MARK” ';
-  var section = 'section.';
+  var myMarkInDoubleQuotes = '“My MARK”';
+  var section = ' section.';
   var joinTeam = 'Join a Team';
   var toParticipate = 'To Participate';
   var cameraPermissionDenied = "Camera Permission Denied";
@@ -227,7 +227,7 @@ class AppString {
   var showQrcodeToTeamMembers = "Show QR-code to add team members";
   var barcodeToTeamMembers = "Show QR-code to add team members";
   var skip = 'Skip';
-  var yourTeamMembers ="Your team members....";
+  var yourTeamMembers ="Your team members";
   var yourActivitySummary ="Your activity summary";
   var orderDescription = "Check your in-progress and completed executions here....";
   var addNewOutlet = "Add new Outlet from here";

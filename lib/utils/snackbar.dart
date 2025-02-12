@@ -74,80 +74,84 @@ class ToastWidgetState extends State<ToastWidget>
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      top: MediaQuery.of(context).padding.top + 10,
-      left: 16,
-      right: 16,
+      top: MediaQuery.of(context).size.height * 0.1,
+      left: MediaQuery.of(context).size.width * 0.05,
+      right: MediaQuery.of(context).size.width * 0.05,
       child: _buildToastContent(),
     );
   }
 
   Widget _buildToastContent() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white, // Background color set to white
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            // Slight shadow for visibility
-            blurRadius: 6,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              widget.status
-                  ? const Icon(
-                      Icons.celebration,
-                      size: 24,
-                      color: AppColors.redColor,
-                    )
-                  : const SizedBox(),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  widget.title,
-                  style: const TextStyle(
-                    color: Colors.red, // Text color set to red
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+    return Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white, // Background color set to white
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                // Slight shadow for visibility
+                blurRadius: 6,
+                offset: const Offset(0, 3),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          AnimatedBuilder(
-            animation: _animationController,
-            builder: (context, child) {
-              return SizedBox(
-                height: 4,
-                width: double.infinity,
-                child: Align(
-                  alignment: Alignment.centerLeft, // Starts from left
-                  child: FractionallySizedBox(
-                    widthFactor: _animationController.value,
-                    // Expands from left to right
-                    child: Container(
-                      height: 4,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: AppColors.borderGradient,
-                        ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  widget.status
+                      ? const Icon(
+                          Icons.celebration,
+                          size: 24,
+                          color: AppColors.redColor,
+                        )
+                      : const SizedBox(),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: const TextStyle(
+                        color: Colors.red, // Text color set to red
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
-                ),
-              );
-            },
+                ],
+              ),
+              const SizedBox(height: 8),
+              AnimatedBuilder(
+                animation: _animationController,
+                builder: (context, child) {
+                  return SizedBox(
+                    height: 4,
+                    width: double.infinity,
+                    child: Align(
+                      alignment: Alignment.centerLeft, // Starts from left
+                      child: FractionallySizedBox(
+                        widthFactor: _animationController.value,
+                        // Expands from left to right
+                        child: Container(
+                          height: 4,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: AppColors.borderGradient,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
