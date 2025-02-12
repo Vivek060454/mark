@@ -78,7 +78,7 @@ apiCall()async{
           }
 
           if (contentToShow == null || contentToShow.isEmpty) {
-            contentToShow = '';
+            contentToShow = 'No data Found';
           }
 
           return Padding(
