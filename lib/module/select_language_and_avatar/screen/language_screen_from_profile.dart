@@ -140,11 +140,23 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
                                   bottom: BorderSide(color: AppColors.outlineColor),
                                 ),
                               ),
-                              child: AppText(
-                                text: selectLanguageAndAvatarController.showLanguageModel.value.data?[index].name ?? '',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16.dp,
-                              ),
+                              child:Obx(()=> Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  AppText(
+                                    text: selectLanguageAndAvatarController.showLanguageModel.value.data?[index].name ?? '',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16.dp,
+                                  ),
+                                  selectLanguageAndAvatarController.selectedLanguage.value== selectLanguageAndAvatarController.showLanguageModel.value.data?[index].name?         Container(
+                                    height: 8.dp,
+                                    width: 8.dp,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: AppColors.greenDarkColor
+                                    ),
+                                  ):Container()
+                                ],
+                              ),)
                             ),
                           );
                         },

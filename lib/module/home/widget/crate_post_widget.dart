@@ -283,27 +283,29 @@ class _DialogPostState extends State<DialogPost> {
     final isEditing = widget.existingPost != null;
 
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 46),
       child: Obx(() => homeController.isLoadingPost.value
-          ? Center(
-        child: SizedBox(
-          height: 300.dp,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const CircularProgressIndicator(color: AppColors.primaryColor1),
-              SizedBox(height: 8.dp),
-              AppText(
-                text: AppString().uploadingYouPost,
-                textAlign: TextAlign.center,
-                fontWeight: FontWeight.w600,
-                fontSize: 16.dp,
-                color: AppColors.black1TextColor,
-              ),
-            ],
-          ),
-        ),
-      )
+          ? SingleChildScrollView(
+            child: Center(
+                    child: SizedBox(
+            // height: 300.dp,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const CircularProgressIndicator(color: AppColors.primaryColor1),
+                SizedBox(height: 8.dp),
+                AppText(
+                  text: AppString().uploadingYouPost,
+                  textAlign: TextAlign.center,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16.dp,
+                  color: AppColors.black1TextColor,
+                ),
+              ],
+            ),
+                    ),
+                  ),
+          )
           : SingleChildScrollView(
             child:  Column(
 
@@ -332,7 +334,11 @@ class _DialogPostState extends State<DialogPost> {
             TextField(
               controller: homeController.caption,
               maxLines: 5,
-              textInputAction: TextInputAction.done,
+              textInputAction: TextInputAction.newline,
+              onTapOutside: (PointerDownEvent pony) {
+                FocusManager.instance.primaryFocus
+                    ?.unfocus();
+              },
               maxLength: 100,  // Limits to 100 characters
               decoration: InputDecoration(
                 hintText: AppString().writeWhatOnYourMind,

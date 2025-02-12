@@ -202,43 +202,69 @@ class AppDateFormatter {
     }
   }
 
-
-
-
   String calculateDaysToGoFor(String targetDate) {
     DateTime currentDate = DateTime.now().toLocal();
-    currentDate =
-        DateTime(currentDate.year, currentDate.month, currentDate.day);
-
     DateTime target = DateTime.parse(targetDate).toLocal();
-    target = DateTime(target.year, target.month, target.day);
+    Duration difference = currentDate.difference(target);
 
-    int differenceInDays = target
-        .difference(currentDate)
-        .inDays;
-
-    String message;
-
-    if (differenceInDays == 0) {
-      String formattedTime = target.hour == 0 && target.minute == 0
-          ? ""
-          : "${target.hour}:${target.minute.toString().padLeft(2, '0')}";
-      message = formattedTime.isEmpty ? "Today" : "Today at $formattedTime";
-    } else if (differenceInDays == 1) {
-      message = "1 day to go";
-    } else if (differenceInDays > 0) {
-      message = "$differenceInDays days to go";
-    } else if (differenceInDays == -1) {
-      message = "1 day ago";
-    } else if (differenceInDays < 0) {
-      message = "${-differenceInDays} days ago";
+    if (difference.inSeconds < 60) {
+      return "Just now";
+    } else if (difference.inMinutes < 60) {
+      return "${difference.inMinutes} min ago";
+    } else if (difference.inHours < 24) {
+      return "${difference.inHours} hour${difference.inHours > 1 ? 's' : ''} ago";
+    } else if (difference.inDays < 7) {
+      return "${difference.inDays} day${difference.inDays > 1 ? 's' : ''} ago";
+    } else if (difference.inDays < 30) {
+      int weeks = (difference.inDays / 7).floor();
+      return "$weeks week${weeks > 1 ? 's' : ''} ago";
+    } else if (difference.inDays < 365) {
+      int months = (difference.inDays / 30).floor();
+      return "$months month${months > 1 ? 's' : ''} ago";
     } else {
-      String formattedDate = "${target.day}-${target.month}-${target.year}";
-      message = "$formattedDate";
+      int years = (difference.inDays / 365).floor();
+      return "$years year${years > 1 ? 's' : ''} ago";
     }
-
-    return message;
   }
+
+
+
+  // String calculateDaysToGoFor(String targetDate) {
+  //   DateTime currentDate = DateTime.now().toLocal();
+  //   currentDate =
+  //       DateTime(currentDate.year, currentDate.month, currentDate.day);
+  //
+  //   DateTime target = DateTime.parse(targetDate).toLocal();
+  //   target = DateTime(target.year, target.month, target.day);
+  //
+  //   int differenceInDays = target
+  //       .difference(currentDate)
+  //       .inDays;
+  //
+  //   String message;
+  //
+  //   if (differenceInDays == 0) {
+  //     String formattedTime = target.hour == 0 && target.minute == 0
+  //         ? ""
+  //         : "${target.hour}:${target.minute.toString().padLeft(2, '0')}";
+  //     message = formattedTime.isEmpty ? "Today" : "Today at $formattedTime";
+  //   } else if (differenceInDays == 1) {
+  //     message = "1 day to go";
+  //   } else if (differenceInDays > 0) {
+  //     message = "$differenceInDays days to go";
+  //   } else if (differenceInDays == -1) {
+  //     message = "1 day ago";
+  //   } else if (differenceInDays < 0) {
+  //     message = "${-differenceInDays} days ago";
+  //   } else {
+  //     String formattedDate = "${target.day}-${target.month}-${target.year}";
+  //     message = "$formattedDate";
+  //   }
+  //
+  //   return message;
+  // }
+
+
 
   String calculateDaysToGo(String targetDate) {
     DateTime currentDate = DateTime.now().toLocal();

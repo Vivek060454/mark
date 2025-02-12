@@ -109,6 +109,7 @@ class IconsAsset {
   static const String global1 = '$icons/global.svg';
   static const String executionStatic = '$icons/execution_static.jpg';
   static const String explore2 = '$icons/explore2.svg';
+  static const String fav = '$icons/fav.svg';
 
 }
 

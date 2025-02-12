@@ -270,8 +270,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             children: [
                               Table(
                                 columnWidths: const {
-                                  0: FlexColumnWidth(9),
-                                  1: FlexColumnWidth(1)
+                                  0: FlexColumnWidth(8),
+                                  1: FlexColumnWidth(2)
                                 },
                                 children: [
                                   TableRow(children: [
@@ -314,8 +314,10 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                                     .data
                                                     ?.createdAt
                                                     .toString() ??
-                                                '')
-                                            .substring(0, 3),
+                                                ''),
+                                            // .substring(0, 3),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         fontWeight: FontWeight.w400,
                                         fontSize: 13.dp,
                                         color: Colors.grey,
@@ -483,7 +485,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         ],
       ),
       bottomSheet: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: const EdgeInsets.only(left: 16,right: 16,top: 4,bottom: 8),
           child: Table(
             columnWidths: const {
               0: FlexColumnWidth(1.5),
@@ -577,10 +579,12 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           child:
 
                           isVideo?
-                          ImageView(
-                            // height: 400.h,
-                            size: MediaQuery.of(context).size,
-                            image: images[currentIndex.value] ?? '',
+                          Center(
+                            child: ImageView(
+                              // height: 400.h,
+                              size: MediaQuery.of(context).size,
+                              image: images[currentIndex.value] ?? '',
+                            ),
                           ):
 
                           Image.network(
@@ -746,11 +750,18 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                     children: [
                                       TableRow(children: [
                                         roundNetworkCacheImgWidget(
+                                            errorWidget: (p0, p1, p2) => Image.file(
+                                              File(
+                                                  AppSharedPreference.getOfflineProfileImage ?? ''),
+                                              height: 36,
+                                              width: 36,
+                                              fit: BoxFit.cover,
+                                            ),
                                             imageUrl:
-                                                comment.profileImage ?? '',
-                                            height: 29.dp,
-                                            width: 29.dp,
-                                            fit: BoxFit.contain),
+                                            comment.profileImage ?? '',
+                                            height: 32.dp,
+                                            width: 32.dp,
+                                            fit: BoxFit.cover),
                                         Padding(
                                           padding: EdgeInsets.only(left: 8.dp),
                                           child: Column(

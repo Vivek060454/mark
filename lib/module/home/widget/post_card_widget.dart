@@ -343,7 +343,7 @@ class PostCard extends StatelessWidget {
                 width: 19.dp,
                 favoriteIcon: isLiked.value ? true : false,
                 icon: isLiked.value ? IconsAsset.favorite : IconsAsset
-                    .favoriteIcon,
+                    .fav,
                 total: (likesCount.value) > 0 ? NumberFormatter().formatNumber(
                     likesCount.value) : '0',
                 // NumberFormatter().formatNumber(likesCount.value),

@@ -148,14 +148,29 @@ log('message////${homeController.selectedOu.value}//${AppSharedPreference.getOuS
                                       BorderSide(color: AppColors.outlineColor),
                                 ),
                               ),
-                              child: AppText(
-                                text:
+                              child:Obx(()=> Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  AppText(
+                                    text:
                                     homeController.ouModel.value.data?[index]
-                                            .acronyms ??'',
+                                        .acronyms ??'',
 
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16.dp,
-                              ),
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 16.dp,
+                                  ),
+
+                                  homeController.selectedOu.value== homeController.ouModel.value.data?[index]
+                                      .acronyms?         Container(
+                                    height: 8.dp,
+                                    width: 8.dp,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: AppColors.greenDarkColor
+                                    ),
+                                  ):Container()
+                                ],
+                              ),)
                             ),
                           );
                         },
