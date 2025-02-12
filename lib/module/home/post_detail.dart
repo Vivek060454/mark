@@ -67,7 +67,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: AppBar(
-            centerTitle: true,
+            // centerTitle: true,
             elevation: 0,
             actions: const [MenuOption()],
             backgroundColor: AppColors.white,

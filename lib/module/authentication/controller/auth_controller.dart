@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
@@ -28,7 +29,34 @@ class AuthController extends GetxController {
   RxInt tabIndex = 0.obs;
   RxInt isEmailValid = 0.obs;
   RxInt isPhoneValid = 0.obs;
+  RxInt resendTimer = 90.obs;
+  Timer? _timer;
 
+  void startResendTimer() {
+    resendTimer.value = 90;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (resendTimer.value > 0) {
+        resendTimer.value--;
+        print("Timer Updated: ${resendTimer.value}"); // Debugging
+        resendTimer.refresh();
+      } else {
+        timer.cancel();
+      }
+    });
+  }
+
+
+  void stopResendTimer() {
+    _timer?.cancel();
+    resendTimer.value = 0;
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    super.onClose();
+  }
   void isValidEmail(String value) {
     if (value.length > 5) {
       final emailRegex = RegExp(r'^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*\.[a-zA-Z]{2,}$');

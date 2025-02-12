@@ -780,6 +780,7 @@ class _LoginScreenState extends State<LoginScreen>
                                             authController.hasError.value =
                                                 false;
                                             enterOTP();
+                                            authController.startResendTimer();
                                             if (authController.tabIndex.value ==
                                                 0) {
                                               await authController

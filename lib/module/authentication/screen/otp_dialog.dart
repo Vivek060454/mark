@@ -232,34 +232,47 @@ Future<void> enterOTP() async {
                             ],
                           ),
                           SizedBox(height: 2.h),
-                          MyRippleEffectWidget(
-                            onTap: () async {
-                              if (authController.tabIndex.value == 0) {
-                                await authController.getOtpController(
+
+                        Obx(()=>  authController.resendTimer.value == 0?
+                        MyRippleEffectWidget(
+                          onTap: () async {
+                            if (authController.tabIndex.value == 0) {
+                              await authController.getOtpController(
                                   loginId:
-                                      authController.loginIdPhone.text.trim(),
+                                  authController.loginIdPhone.text.trim(),
                                   emailOrNot: false,
                                   phoneCode: authController.dialCode.value
-                                );
-                              } else {
-                                await authController.getOtpController(
+                              );
+                              authController.startResendTimer();
+                            } else {
+                              await authController.getOtpController(
                                   loginId:
-                                      authController.loginIdEmail.text.trim(),
+                                  authController.loginIdEmail.text.trim(),
                                   emailOrNot: true,
                                   phoneCode: ""
-                                );
-                              }
-                            },
-                            child: Center(
-                              child: AppText(
-                                text: AppString().resendOtp,
-                                fontSize: 14.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.redGradient1,
-                              ),
+                              );
+                              authController.startResendTimer();
+                            }
+                          },
+                          child: Center(
+                            child: AppText(
+                              text: AppString().resendOtp,
+                              fontSize: 14.dp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.redGradient1,
                             ),
                           ),
-                          SizedBox(height: 2.h),
+                        ):
+                        Center(
+                          child: AppText(
+                            text: '${AppString().resendOtpIN} ${authController.resendTimer.value} sec',
+                            fontSize: 14.dp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.redGradient1,
+                          ),
+                        ),
+                        ),
+                          SizedBox(height: 2.h)
                         ],
                       ),
               ),
