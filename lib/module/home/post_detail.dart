@@ -587,9 +587,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             ),
                           ):
 
-                          Image.network(
-                            // size: MediaQuery.of(context).size,
-                            images[currentIndex.value] ?? '',
+                          InteractiveViewer(
+                            minScale: 1,
+                            maxScale: 4,
+                            child: Image.network(
+                              // size: MediaQuery.of(context).size,
+                              images[currentIndex.value] ?? '',
+                            ),
                           ),
                         ),
                       )),
@@ -868,7 +872,18 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                             .grey,
                                                                   ),
                                                                 )
-                                                            : Container(),
+                                                            :  MyRippleEffectWidget(
+                                                            onTap: () {
+                                                              homeController
+                                                                  .reportCommentController(
+                                                                commentId:
+                                                                comment.id ??
+                                                                    0,
+
+                                                              );
+                                                            },
+                                                            child: IconWidget(image: IconsAsset.report,imageColor: AppColors.grey,)
+                                                        ),
                                                         SizedBox(width: 16.dp),
 
                                                         MyRippleEffectWidget(

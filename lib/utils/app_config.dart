@@ -4,10 +4,10 @@ class AppConfig {
   static const String BASE_URL =
 
       ///uat
-      "https://uat.ko-mark.com/backend/public/";
+      // "https://uat.ko-mark.com/backend/public/";
 
       ///live
-      // "https://ko-mark.com/backend/public/";
+      "https://ko-mark.com/backend/public/";
 
   ///
   static const String getOtpUrl = "api/get_otp";
@@ -56,6 +56,7 @@ class AppConfig {
   static const String getEditChannelsDataUrl = "api/editOrder";
   static const String getDeletePost = "api/deletepost";
   static const String getReportPost = "api/reportpost";
+  static const String getReportComment = "api/report_comment";
 
   static const String getDataByCountryUrl = "api/getDataByCountry";
   static const String getDataByThirdLevelUrl = "api/getDataByThirdLevel";

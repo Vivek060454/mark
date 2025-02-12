@@ -808,6 +808,59 @@ class HomeController extends GetxController {
     } finally {}
   }
 
+  Future<void> reportCommentController({
+    required int commentId,
+  }) async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await HomeService.reportComment(commentId: commentId);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("reportCommentController json:--> $json");
+          if (json['status'] == 'success') {
+            AppSnackBar.showSnackBar(
+              title: AppString().success,
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: AppString().errorWord,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: AppString().errorWord,
+            message: json["message"],
+          );
+        } else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        } else {
+          AppSnackBar.showSnackBar(
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
+      log("reportCommentController e:- $e st:- $st");
+    } finally {}
+  }
+
   Future<void> ouChangeController({
     required int id,
   }) async {
@@ -825,6 +878,9 @@ class HomeController extends GetxController {
             ouChangesModel.value = OuChangesModel.fromJson(json);
             AppSharedPreference.setOuShortName(
                 ouChangesModel.value.ouData?.acronynms ?? '');
+
+            log('messageOu/////${ouChangesModel.value.ouData?.acronynms ?? ''}');
+
             AppSharedPreference.setOuLongName(
                 ouChangesModel.value.ouData?.name ?? '');
             AppSharedPreference.setOuColorCode(

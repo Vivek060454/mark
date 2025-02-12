@@ -228,8 +228,6 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                   comment.isCommentByAuthUser ==
                                                                       1
                                                                       ?
-
-
                                                                   MyRippleEffectWidget(
                                                                     onTap: () {
                                                                       homeController
@@ -251,7 +249,18 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                           .grey,
                                                                     ),
                                                                   )
-                                                                      : Container(),
+                                                                      :  MyRippleEffectWidget(
+                                                                    onTap: () {
+                                                                      homeController
+                                                                          .reportCommentController(
+                                                                        commentId:
+                                                                        comment.id ??
+                                                                            0,
+                                                                        
+                                                                      );
+                                                                    },
+                                                                    child: IconWidget(image: IconsAsset.report,imageColor: AppColors.grey,)
+                                                                  ),
                                                                   SizedBox(width: 16.dp),
 
                                                                   MyRippleEffectWidget(
