@@ -106,7 +106,11 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           -1;
       final milestones =
           mitController.editFormDataModel.value.data?.milestones ?? [];
+      // log('milestones length ${milestones.length}');
+
       final orderTasks = data.ordertask ?? [];
+      // log('orderTasks length ${orderTasks.length}');
+
       for (int i = 0; i < milestones.length; i++) {
         if (mitController.argDataList.length <= i) {
           mitController.argDataList.add(<String>[].obs);
@@ -125,8 +129,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         if (matchedTask.toString() != 'null' && matchedTask.optionId != null) {
           mitController.answerList[milestones.indexOf(milestone)].value =
               matchedTask.optionId.toString();
+          // log('mitController.answerList ${mitController.answerList.length}');
+
         } else {
           mitController.answerList[milestones.indexOf(milestone)].value = '';
+          // log('mitController.answerList 2 ${mitController.answerList.length}');
+
         }
 
         if (matchedTask.ordertaskimages != null) {
@@ -1192,26 +1200,36 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                               ),
-                                              foregroundDecoration: BoxDecoration(
+                                              foregroundDecoration:
+                                                  BoxDecoration(
                                                 image: DecorationImage(
                                                   image: NetworkImage(
                                                       data?.image ?? ''),
-                                                  fit: BoxFit.fill,
+                                                  fit: BoxFit.contain,
                                                 ),
                                               ),
                                             ),
                                             Container(
-                                                height: 400,
-                                                width: 10,
-                                                color: (mitController
-                                                            .answerList[index]
-                                                            .value
-                                                            .isNotEmpty &&
-                                                        mitController
-                                                            .argDataList[index]
-                                                            .isNotEmpty)
-                                                    ? getRandomColorForIndex(index, [AppColors.green.withOpacity(0.5 )])
-                                                    : getRandomColorForIndex(index, [AppColors.red.withOpacity(0.5)]),)
+                                              height: 400,
+                                              width: 10,
+                                              color: (mitController
+                                                          .answerList[index]
+                                                          .value
+                                                          .isNotEmpty &&
+                                                      mitController
+                                                          .argDataList[index]
+                                                          .isNotEmpty)
+                                                  ? getRandomColorForIndex(
+                                                      index, [
+                                                      AppColors.green
+                                                          .withOpacity(0.5)
+                                                    ])
+                                                  : getRandomColorForIndex(
+                                                      index, [
+                                                      AppColors.red
+                                                          .withOpacity(0.5)
+                                                    ]),
+                                            )
                                             // (widget.submittedAns != null &&
                                             //         widget.submittedAns?[index] ==
                                             //             1)
@@ -1351,19 +1369,20 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       SizedBox(height: 10),
                                       Row(
                                         children: [
-                                          if(data?.link != null)
-                                          MyRippleEffectWidget(
-                                            onTap: () async => await launchURL(
-                                                data?.link ?? ''),
-                                            child: const AppText(
-                                              text: 'link',
-                                              fontSize: 14,
-                                              color: Colors.blue,
-                                              fontWeight: FontWeight.w600,
-                                              decoration:
-                                                  TextDecoration.underline,
+                                          if (data?.link != null)
+                                            MyRippleEffectWidget(
+                                              onTap: () async =>
+                                                  await launchURL(
+                                                      data?.link ?? ''),
+                                              child: const AppText(
+                                                text: 'link',
+                                                fontSize: 14,
+                                                color: Colors.blue,
+                                                fontWeight: FontWeight.w600,
+                                                decoration:
+                                                    TextDecoration.underline,
+                                              ),
                                             ),
-                                          ),
                                           const SizedBox(width: 10),
                                           AppText(
                                             text: '#${data?.hashtag ?? ''}',
@@ -1934,6 +1953,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       message: 'Please select channel',
                                     );
                                   } else {
+                                    log('answer length ${mitController.answerList.length}');
+                                    log('0');
                                     bool answerListValidation = mitController
                                         .answerList
                                         .any((item) => item.isNotEmpty);
@@ -1987,6 +2008,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     //   );
                                     // }
                                     else {
+                                      log('1');
+
                                       if (!imageListValidation &&
                                           !allAnswerListFilledUpValidation) {
                                         AppSnackBar.showSnackBar(
@@ -1994,10 +2017,15 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           message:
                                               'Please upload at least one image',
                                         );
+                                        log('2');
                                       } else {
+                                        log('3');
+
                                         ///
                                         if (mitController.answerList.length ==
                                             3) {
+                                          log('4');
+
                                           final newOutlet = Outlet(
                                             orderId:
                                                 widget.isEdit ? widget.id : '',
@@ -2095,6 +2123,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         } else if (mitController
                                                 .answerList.length ==
                                             4) {
+                                          log('5');
+
                                           final newOutlet = Outlet(
                                             orderId:
                                                 widget.isEdit ? widget.id : '',
@@ -2204,6 +2234,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         } else if (mitController
                                                 .answerList.length ==
                                             5) {
+                                          log('6');
+
                                           final newOutlet = Outlet(
                                             orderId:
                                                 widget.isEdit ? widget.id : '',
@@ -2324,6 +2356,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           await mitController
                                               .addOutlet(newOutlet);
                                         }
+                                        log('7');
                                       }
                                     }
                                   }

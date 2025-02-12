@@ -76,7 +76,7 @@ class AppString {
   var endUserLicenseAgreementSemiColun = 'End-User License Agreement:';
 
   ///  progress step
-  var heyYouAreJustTwoClickAwayFromJoinUs = "Hey, you're just 2\nclick away from\njoining us.";
+  var heyYouAreJustTwoClickAwayFromJoinUs = "Hey, you're just 2-\nclicks away from\njoining us.";
   var loginCompletedSuccessfully = 'Login completed successfully';
   var step = 'Step';
   var whichLanguageWouldYouLikeToUse = 'Which language would you like to use?';
