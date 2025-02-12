@@ -20,6 +20,8 @@ import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
+import '../../../helper/check_internet_connection.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -440,7 +442,12 @@ class _LoginScreenState extends State<LoginScreen>
                                 ? () {
                                     authController.termsAgree.value = false;
                                   }
-                                : () {
+                                : () async {
+                                    // if (!await CheckInternetConnection()
+                                    //     .internetAvailable()) {
+                                    //   AppSnackBar.noInterNetSnackBar();
+                                    //   return;
+                                    // }
                                     showModalBottomSheet(
                                       context: context,
                                       isScrollControlled: true,
@@ -582,7 +589,12 @@ class _LoginScreenState extends State<LoginScreen>
                                 ? () {
                                     authController.privacyAgree.value = false;
                                   }
-                                : () {
+                                : () async {
+                                    // if (!await CheckInternetConnection()
+                                    //     .internetAvailable()) {
+                                    //   AppSnackBar.noInterNetSnackBar();
+                                    //   return;
+                                    // }
                                     showModalBottomSheet(
                                       context: context,
                                       isScrollControlled: true,
@@ -776,6 +788,7 @@ class _LoginScreenState extends State<LoginScreen>
                                                     .loginIdPhone.text
                                                     .trim(),
                                                 emailOrNot: false,
+                                                phoneCode: authController.dialCode.value
                                               );
                                             } else {
                                               await authController
@@ -784,6 +797,7 @@ class _LoginScreenState extends State<LoginScreen>
                                                     .loginIdEmail.text
                                                     .trim(),
                                                 emailOrNot: true,
+                                                phoneCode: ""
                                               );
                                             }
                                           }

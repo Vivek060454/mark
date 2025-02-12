@@ -28,7 +28,7 @@ class ProfileController extends GetxController {
 
   /// get profile
   RxBool isProfileLoading = false.obs;
-  RxBool isTermsAtBottom = false.obs;
+  // RxBool isTermsAtBottom = false.obs;
   RxBool isPrivacyAtBottom = false.obs;
   Rx<String> policy = ''.obs;
   Rx<String> policyName = ''.obs;

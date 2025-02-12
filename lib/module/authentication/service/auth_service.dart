@@ -12,6 +12,7 @@ class AuthenticationService {
   static Future<http.Response> getOtpService({
     required String loginId,
     required bool emailOrNot,
+    required String? phoneCode
   }) async {
     try {
       var body;
@@ -22,6 +23,7 @@ class AuthenticationService {
       } else {
         body = {
           "mobile_no": loginId,
+          "Phone_code":phoneCode
         };
       }
       final response = await _networkAPICall.post(AppConfig.getOtpUrl, body: body);

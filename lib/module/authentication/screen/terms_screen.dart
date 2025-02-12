@@ -132,151 +132,130 @@ class _TermsScreenState extends State<TermsScreen> {
   final ProfileController profileController = Get.find();
   final AuthController authController = Get.find();
 
-  final ScrollController _scrollController = ScrollController();
+  // final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
-    _scrollController.addListener(_onScroll);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkIfScrollable();
-    });
+    // _scrollController.addListener(_onScroll);
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   _checkIfScrollable();
+    // });
   }
 
   @override
   void dispose() {
-    _scrollController.removeListener(_onScroll);
-    _scrollController.dispose();
+    // _scrollController.removeListener(_onScroll);
+    // _scrollController.dispose();
     super.dispose();
   }
 
-  void _checkIfScrollable() {
-    if (_scrollController.position.maxScrollExtent == 0) {
-      // Content is not scrollable, so we're already at the bottom
-      if (widget.data == 'terms') {
-        profileController.isTermsAtBottom.value = true;
-      } else {
-        profileController.isPrivacyAtBottom.value = true;
-      }
-    }
-  }
+  // void _checkIfScrollable() {
+  //   if (_scrollController.position.maxScrollExtent == 0) {
+  //     // Content is not scrollable, so we're already at the bottom
+  //     if (widget.data == 'terms') {
+  //       profileController.isTermsAtBottom.value = true;
+  //     } else {
+  //       profileController.isPrivacyAtBottom.value = true;
+  //     }
+  //   }
+  // }
 
-  void _onScroll() {
-    if (_scrollController.offset >=
-            _scrollController.position.maxScrollExtent &&
-        !_scrollController.position.outOfRange) {
-      if (widget.data == 'terms') {
-        profileController.isTermsAtBottom.value = true;
-      } else {
-        profileController.isPrivacyAtBottom.value = true;
-      }
-      print('Reached the bottom of the scroll view!');
-    }
-  }
+  // void _onScroll() {
+  //   if (_scrollController.offset >=
+  //           _scrollController.position.maxScrollExtent &&
+  //       !_scrollController.position.outOfRange) {
+  //     if (widget.data == 'terms') {
+  //       profileController.isTermsAtBottom.value = true;
+  //     } else {
+  //       profileController.isPrivacyAtBottom.value = true;
+  //     }
+  //     print('Reached the bottom of the scroll view!');
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
-    return NotificationListener<ScrollNotification>(
-      onNotification: (scrollNotification) {
-        if (scrollNotification is ScrollEndNotification) {
-          _onScroll();
-        }
-        return true;
-      },
-      child: Column(
+    return Obx(
+      () => Column(
         children: [
           Expanded(
-            child: Obx(
-              () => profileController.privacyLoading.value
-                  ? SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.7,
-                      child: loadingWidget(),
-                    )
-                  : Column(
-                      children: <Widget>[
-                        // Header Row
-                        Row(
-                          children: [
-                            const SizedBox(width: 14),
-                            CircleAvatar(
-                              backgroundColor: AppColors.redGradient1,
-                              radius: 3,
-                            ),
-                            const SizedBox(width: 10),
-                            AppText(
-                              text: widget.data == 'terms'
-                                  ? AppString().endUserLicenseAgreementSemiColun
-                                  : AppString().privacyPolicySemiColun,
+            child: profileController.privacyLoading.value
+                ? SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.7,
+                    child: loadingWidget(),
+                  )
+                : Column(
+                    children: <Widget>[
+                      // Header Row
+                      Row(
+                        children: [
+                          const SizedBox(width: 14),
+                          CircleAvatar(
+                            backgroundColor: AppColors.redGradient1,
+                            radius: 3,
+                          ),
+                          const SizedBox(width: 10),
+                          AppText(
+                            text: widget.data == 'terms'
+                                ? AppString().endUserLicenseAgreementSemiColun
+                                : AppString().privacyPolicySemiColun,
+                            color: AppColors.redGradient1,
+                          ),
+                          const Spacer(),
+                          IconButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            icon: Icon(
+                              Icons.close_rounded,
                               color: AppColors.redGradient1,
                             ),
-                            const Spacer(),
-                            IconButton(
-                              onPressed: () {
-                                Get.back();
-                              },
-                              icon: Icon(
-                                Icons.close_rounded,
-                                color: AppColors.redGradient1,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            controller: _scrollController,
-                            child: Padding(
-                              padding: const EdgeInsets.all(16.0),
-                              child: Html(
-                                shrinkWrap: true,
-                                data: widget.data == 'terms'
-                                    ? profileController
-                                        .privacyModel.value.termsAndConditions
-                                    : profileController
-                                        .privacyModel.value.policyAndPrivacy,
-                              ),
+                          ),
+                        ],
+                      ),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Html(
+                              shrinkWrap: true,
+                              data: widget.data == 'terms'
+                                  ? AppString().termAndConditionHTMLDATA
+                                  : AppString().privacyPolicyHTMLData,
+                              // data: widget.data == 'terms'
+                              //     ? profileController
+                              //         .privacyModel.value.termsAndConditions
+                              //     : profileController
+                              //         .privacyModel.value.policyAndPrivacy,
                             ),
                           ),
                         ),
-                      ],
-                    ),
-            ),
+                      ),
+                    ],
+                  ),
           ),
           const SizedBox(height: 20),
-          Obx(() => CustomButton(
-                onTap: widget.data == 'terms'
-                    ? profileController.isTermsAtBottom.value
-                        ? () {
-                            if (widget.data == 'terms') {
-                              authController.termsAgree.value = true;
-                            } else {
-                              authController.privacyAgree.value = true;
-                            }
-                            Get.back();
-                          }
-                        : () {}
-                    : profileController.isPrivacyAtBottom.value
-                        ? () {
-                            if (widget.data == 'terms') {
-                              authController.termsAgree.value = true;
-                            } else {
-                              authController.privacyAgree.value = true;
-                            }
-                            Get.back();
-                          }
-                        : () {},
-                text: AppString().agreeAndProceed,
-                height: 42.dp,
-                width: 200.dp,
-                color: widget.data == 'terms'
-                    ? profileController.isTermsAtBottom.value
-                        ? AppColors.redGradient1
-                        : AppColors.grey
-                    : profileController.isPrivacyAtBottom.value
-                        ? AppColors.redGradient1
-                        : AppColors.grey,
-                textColor: AppColors.white,
-              )),
-          const SizedBox(height: 10),
+          CustomButton(
+            onTap: () {
+              if (widget.data == 'terms') {
+                authController.termsAgree.value = true;
+              } else {
+                authController.privacyAgree.value = true;
+              }
+              Get.back();
+            },
+            text: AppString().agreeAndProceed,
+            height: 42.dp,
+            width: 200.dp,
+            color:
+            // widget.data == 'terms'
+            //     ?
+            AppColors.redGradient1,
+                // : AppColors.grey,
+            textColor: AppColors.white,
+          ),
+          const SizedBox(height: 40),
         ],
       ),
     );
