@@ -28,6 +28,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   double screenWidth = 0;
   final SplashController splashController = Get.find();
   late List<Offset> points;
+  bool loading = false;
   @override
   void initState() {
     super.initState();
@@ -35,6 +36,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   }
 
   Future<void> checkDevice() async {
+    loading = true;
     if (Platform.isIOS) {
       DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
@@ -42,6 +44,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
       // List of iPhones 11 and below
       List<String> oldiPhones = [
+        "iphone12,1",
         "iphone11,8", // iPhone XR
         "iphone11,2", // iPhone XS
         "iphone11,6", // iPhone XS Max
@@ -52,7 +55,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         "iphone9,2", "iphone9,4", // iPhone 7 Plus
         // Add other older models if needed
       ];
-
+      print("device ${deviceModel}");
       if (oldiPhones.contains(deviceModel)) {
         setState(() {
           showLottie = false;
@@ -60,12 +63,20 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         Future.delayed(Duration(seconds: 3), () {
           splashController.openScreen();
         });
+        loading = false;
+        setState(() {
+
+        });
       } else {
         initializeLottie();
       }
     } else {
       initializeLottie();
     }
+    loading = false;
+    setState(() {
+
+    });
   }
   void initializeLottie() {
     _controller = AnimationController(
@@ -78,6 +89,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       if (_controller.isCompleted) {
         splashController.openScreen();
       }
+    });
+    setState(() {
+
     });
   }
 
@@ -140,6 +154,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   const SizedBox(height: 4),
                   showLottie
                       ?
+                      loading == false?
                   SizedBox(
                     height: screenHeight*0.4,
                     child: Stack(
@@ -163,7 +178,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                         ),
                       ],
                     ),
-                  ):IconWidget(image: IconsAsset.splashIcon),
+                  ):const IconWidget(image: IconsAsset.splashIcon):
+                  const IconWidget(image: IconsAsset.splashIcon),
                   const SizedBox(height: 40),
                   const Spacer(),
                   // Row(
