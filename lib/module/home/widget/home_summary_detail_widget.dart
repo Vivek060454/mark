@@ -238,7 +238,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                       color: AppColors.red,
                     ),
                     AppText(
-                      text: AppString().executionCaps,
+                      text: AppString().execution,
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.blackTextColor,
