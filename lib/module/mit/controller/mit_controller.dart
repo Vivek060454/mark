@@ -247,7 +247,7 @@ class MitController extends GetxController {
           log("connectWithRlController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
-              isFromHomeOrSharePost: true,
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
@@ -504,7 +504,7 @@ class MitController extends GetxController {
           if (json['status'] == 'success') {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
-              isFromHomeOrSharePost: true,
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               backgroundColor: AppColors.successColour,
               message: json["message"],
@@ -580,7 +580,7 @@ class MitController extends GetxController {
           if (json['status'] == 'success') {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
-              isFromHomeOrSharePost: true,
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               backgroundColor: AppColors.successColour,
               message: json["message"],
