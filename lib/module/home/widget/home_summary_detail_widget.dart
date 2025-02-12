@@ -277,7 +277,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
           child: CustomPaint(
             painter: isCurrentExpanded ? BorderPainter(2) : BorderPainter(2),
             child: Padding(
-              padding: const EdgeInsets.only(top: 1, left: 8, right: 8),
+              padding: const EdgeInsets.only(top: 1, left: 6, right: 6),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -295,8 +295,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                         color: AppColors.red,
                       ),
                       AppText(
-                        text: AppString().executionCaps,
-                        fontSize:isCurrentExpanded?15.dp: 13.dp,
+                        text: AppString().execution,
+                        fontSize:isCurrentExpanded?16.dp: 14.dp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.blackTextColor,
                       ),
@@ -876,7 +876,7 @@ class _BlinkingDotState extends State<BlinkingDot> with SingleTickerProviderStat
       builder: (context, child) {
         return Opacity(
           opacity: _opacityAnimation.value,
-          child: Image.asset(IconsAsset.dot, width: 24, height: 24),
+          child: Image.asset(IconsAsset.dot, width: 9.dp, height: 9.dp),
         );
       },
     );

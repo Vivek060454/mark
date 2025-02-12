@@ -173,6 +173,32 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                     ),
                   ),
                 ),
+                Positioned(
+
+                  bottom: 8,
+                  left: 8,
+                  child: RichText(
+                  text: TextSpan(
+                    text: '60 ', // First part of the text
+                    style: TextStyle(
+                      fontSize: 11.dp,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: '/100', // Highlighted text
+                        style: TextStyle(
+                          fontSize: 11.dp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                        ),
+                      ),
+
+                    ],
+                  ),
+                ),
+                ),
 
                 Container(
                   height: 2, // Set the height of the line (adjustable)
@@ -283,7 +309,7 @@ class _DialogPostState extends State<DialogPost> {
     final isEditing = widget.existingPost != null;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 46),
+      padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
       child: Obx(() => homeController.isLoadingPost.value
           ? SingleChildScrollView(
             child: Center(
@@ -331,47 +357,85 @@ class _DialogPostState extends State<DialogPost> {
             SizedBox(height: 16.dp),
 
             // Caption Input
-            TextField(
-              controller: homeController.caption,
-              maxLines: 5,
-              textInputAction: TextInputAction.newline,
-              onTapOutside: (PointerDownEvent pony) {
-                FocusManager.instance.primaryFocus
-                    ?.unfocus();
-              },
-              maxLength: 100,  // Limits to 100 characters
-              decoration: InputDecoration(
-                hintText: AppString().writeWhatOnYourMind,
-                hintStyle: TextStyle(
-                  fontSize: 14.dp,
-                  fontWeight: FontWeight.w600,
+            Stack(
+              children: [
+                TextField(
+                  controller: homeController.caption,
+                  maxLines: 5,
+                  textInputAction: TextInputAction.newline,
+                  onTapOutside: (PointerDownEvent pony) {
+                    FocusManager.instance.primaryFocus
+                        ?.unfocus();
+                  },
+                  onChanged: (value) {
+                    homeController.captionLength.value = value.length; // Update character count
+                  },
+                  maxLength: 100,  // Limits to 100 characters
+                  decoration: InputDecoration(
+                    hintText: AppString().writeWhatOnYourMind,
+                    hintStyle: TextStyle(
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    fillColor: AppColors.lightShadeGreyColor,
+                    filled: true,
+                    contentPadding: const EdgeInsets.all(8).copyWith(bottom: 24),
+                    border: InputBorder.none,
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                      counterText: "",
+                    // counterText: "${100 - homeController.caption.text.length}",
+                  ),
+
+                  // inputFormatters: [
+                  //   LengthLimitingTextInputFormatter(100), // Limit to 100 characters
+                  // ],
+                  // buildCounter: ( context, {required int currentLength, required int maxLength, required bool isFocused}) {
+                  //   return Text(
+                  //     '($currentLength/$maxLength)',  // Format character count as (x/100)
+                  //     style: TextStyle(
+                  //       fontSize: 12,
+                  //       color: isFocused ? Colors.blue : Colors.grey,
+                  //     ),
+                  //   );
+                  // },
                 ),
-                fillColor: AppColors.lightShadeGreyColor,
-                filled: true,
-                contentPadding: const EdgeInsets.all(8).copyWith(bottom: 24),
-                border: InputBorder.none,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                // counterText: "${100 - homeController.caption.text.length}",
-              ),
-              inputFormatters: [
-                LengthLimitingTextInputFormatter(100), // Limit to 100 characters
+
+
+                Positioned(
+
+                  bottom: 15,
+                  right: 8,
+                  child: Obx(()=>RichText(
+                    text: TextSpan(
+                      text: '${homeController.captionLength}', // First part of the text
+                      style: TextStyle(
+                          fontSize: 11.dp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.primaryColor1
+                      ),
+                      children: [
+                        TextSpan(
+                          text: '/100', // Highlighted text
+                          style: TextStyle(
+                              fontSize: 11.dp,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.grey
+                          ),
+                        ),
+
+                      ],
+                    ),
+                  ),)
+                )
               ],
-              // buildCounter: ( context, {required int currentLength, required int maxLength, required bool isFocused}) {
-              //   return Text(
-              //     '($currentLength/$maxLength)',  // Format character count as (x/100)
-              //     style: TextStyle(
-              //       fontSize: 12,
-              //       color: isFocused ? Colors.blue : Colors.grey,
-              //     ),
-              //   );
-              // },
             ),
             // Positioned(
             //     bottom: 25,

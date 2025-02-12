@@ -434,11 +434,11 @@ class PostCard extends StatelessWidget {
       showDialog(
           context: context,
           builder: (BuildContext context) {
-            return AlertDialog(
+            return Dialog(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.0),
                 ),
-                title:  DialogPost(existingPost:post));
+                child:  DialogPost(existingPost:post));
           });
       // homeController.deletePostController(postId: post.id ?? 0);
     }

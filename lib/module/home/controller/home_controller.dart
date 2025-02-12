@@ -87,12 +87,11 @@ class HomeController extends GetxController {
   Rx<likeData.PostLikeListModel> postLikeListModel =
       likeData.PostLikeListModel().obs;
   final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
-
+  var caption = TextEditingController();
   RxDouble currentHeight = 0.0.obs;
   final TextEditingController commentText = TextEditingController();
-  TextEditingController caption = TextEditingController();
   final MitController mitController = Get.find();
-
+  var captionLength = 0.obs;
   var isLoadingPost = false.obs;
   RxList<XFile> mediaFiles = <XFile>[].obs;
   RxSet<int> selectedMediaIndices = <int>{}.obs; // Track selected media indices

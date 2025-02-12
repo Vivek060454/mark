@@ -139,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                   : Container(
                                 height: 36.dp,
                                       margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                                      padding: const EdgeInsets.all(8),
+                                      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                                       decoration: BoxDecoration(
                                           border: Border.all(color: AppColors.red, width: 2),
                                           borderRadius: BorderRadius.circular(6)),

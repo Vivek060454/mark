@@ -240,14 +240,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                             0,
                                                                       );
                                                                     },
-                                                                    child: Icon(
-                                                                      Icons
-                                                                          .delete,
-                                                                      size: 19,
-                                                                      color:
-                                                                      AppColors
-                                                                          .grey,
-                                                                    ),
+                                                                    child: IconWidget(image: IconsAsset.delete,imageColor: AppColors.grey,)
                                                                   )
                                                                       :  MyRippleEffectWidget(
                                                                     onTap: () {

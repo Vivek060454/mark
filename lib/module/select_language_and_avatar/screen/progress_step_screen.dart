@@ -141,6 +141,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                     ),
 
                     Row(
+
                       children: [
                         MyRippleEffectWidget(
                           onTap: () async {
@@ -204,7 +205,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                 ),
               ),
               Positioned(
-                top: MediaQuery.of(context).size.height * 0.12,
+                top: MediaQuery.of(context).size.height * 0.13,
                 child: SvgPicture.asset(LineAsset.step),
               ),
             ],
@@ -232,7 +233,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
         ),
         const SizedBox(height: 6),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Image.asset(icon, scale: 5),
             const SizedBox(width: 10),

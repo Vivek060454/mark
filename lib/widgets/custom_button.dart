@@ -118,10 +118,13 @@ class CustomButtonWithNextIcon extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(width: 10),
-            Image.asset(
-              IconsAsset.nextIcon,
-              scale: 5,
-              color: iconColor,
+            Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: Image.asset(
+                IconsAsset.nextIcon,
+                scale: 5,
+                color: iconColor,
+              ),
             ),
           ],
         ),
