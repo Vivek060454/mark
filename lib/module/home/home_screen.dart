@@ -116,11 +116,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
                                     context: context,
                                     builder: (BuildContext context) {
-                                      return AlertDialog(
+                                      return Dialog(
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(16.0),
                                           ),
-                                          title: const DialogPost());
+                                          child: const DialogPost());
                                     });
                                 // _showCreatePostBottomSheet(context);
                               },
@@ -338,11 +338,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
                                             context: context,
                                             builder: (BuildContext context) {
-                                              return AlertDialog(
+                                              return Dialog(
                                                   shape: RoundedRectangleBorder(
                                                     borderRadius: BorderRadius.circular(16.0),
                                                   ),
-                                                  title: const DialogPost());
+                                                  child: const DialogPost());
                                             });
                                         // Get.toNamed(Routes.postGalleryScreen);
 

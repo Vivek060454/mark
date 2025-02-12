@@ -1177,6 +1177,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                   ?.length;
                               return FlipCard(
                                 isExpanded: isExpand?[index] ?? false,
+
                                 frontWidget: ClipRRect(
                                   borderRadius: BorderRadius.circular(16),
                                   child: Stack(

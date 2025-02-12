@@ -394,6 +394,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                     text: bottomNavController.bottomTabName[actualIndex]??'',
                     fontSize: selectedTab.value == index ? 12.dp : 10.dp,
                     maxLines: 1,
+                    fontWeight:actualIndex == selectedTab.value? FontWeight.w600: FontWeight.w400,
                     decoration: TextDecoration.none,
                     overflow: TextOverflow.ellipsis,
                     color: AppColors.bottomTextColor,
@@ -416,8 +417,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
             // backgroundColor: Colors.white,
             activeIndex: tabKeys.indexOf(selectedTab.value),
             gapLocation: GapLocation.center,
-            leftCornerRadius: 32,
-            rightCornerRadius: 32,
+            leftCornerRadius: 0,
+            rightCornerRadius: 0,
 
             // Ensures correct FAB placement
             notchSmoothness: NotchSmoothness.smoothEdge,
@@ -439,14 +440,14 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
               child: Obx(() {
                 if (!networkController.isConnected.value) {
                   return Container(
-                    height: 11.dp,
+                    height: 13.dp,
                     width: MediaQuery.of(context).size.width,
                     decoration: BoxDecoration(
                         color: AppColors.primaryColor1),
                     child: Center(
                       child: AppText(
                         text: 'No connection',
-                        fontSize: 11.dp,
+                        fontSize: 9.dp,
                         color: AppColors.white,
                         fontWeight: FontWeight.w600,
                       ),
@@ -459,14 +460,14 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                     false;
                   });
                   return Container(
-                    height: 15.dp,
+                    height: 13.dp,
                     width: MediaQuery.of(context).size.width,
                     decoration:
                     BoxDecoration(color: Colors.green),
                     child: Center(
                       child: AppText(
                         text: 'Back online',
-                        fontSize: 11.dp,
+                        fontSize: 9.dp,
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
                       ),
