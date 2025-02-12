@@ -254,20 +254,18 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Positioned(
-                      bottom: -10,
-                      left: 0,
-                      child: Image.asset(
-                        'assets/icons/upload_ellipse.png',
-                        fit: BoxFit.contain,
-                        height: 90,
-                        width: 90,
-                      ),
-                    ),
+                    const Positioned(bottom: -10, left: 0, child: SizedBox()
+                        // Image.asset(
+                        //   'assets/icons/upload_ellipse.png',
+                        //   fit: BoxFit.contain,
+                        //   height: 90,
+                        //   width: 90,
+                        // ),
+                        ),
                     Padding(
                       padding: const EdgeInsets.all(24.0),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Image.asset(
@@ -382,28 +380,32 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                     Padding(
                       padding: const EdgeInsets.all(24.0),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           const SizedBox(height: 16),
                           Wrap(
+                            alignment: WrapAlignment.end,
                             children: [
                               AppText(
                                 text: AppString().askYourRouteLeader,
                                 color: Colors.white,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
+                                textAlign: TextAlign.right,
                               ),
-                               AppText(
+                              AppText(
                                 text: AppString().myMarkInDoubleQuotes,
                                 color: Colors.white,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w500,
+                                textAlign: TextAlign.right,
                               ),
-                               AppText(
+                              AppText(
                                 text: AppString().section,
                                 color: Colors.white,
                                 fontSize: 14,
+                                textAlign: TextAlign.right,
                                 fontWeight: FontWeight.w400,
                               ),
                             ],
