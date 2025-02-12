@@ -255,7 +255,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                     index,
                                     widget.isNavigatedFromExecution);
                               },
-                              child: ImageViewV2(
+                              child: ImageView(
                                 height: 400.h,
                                 size: size,
                                 image: image ?? '',
@@ -548,10 +548,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
 
   void _showImageDialog(BuildContext context, List<String?> images,
       int initialIndex, bool isNavigatedFromExecution) {
+
     showDialog(
       context: context,
       builder: (context) {
         RxInt currentIndex = initialIndex.obs;
+        final video=images[currentIndex.value] ?? '';
+        final trimmedUrl = images[currentIndex.value]?.trim();
+        final isVideo = trimmedUrl!.toLowerCase().endsWith('.mp4') ||
+        trimmedUrl.toLowerCase().endsWith('.mkv') ||
+        trimmedUrl.toLowerCase().endsWith('.webm');
         return Dialog(
           backgroundColor: Colors.transparent,
           child: Obx(() => Stack(
@@ -568,7 +574,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           borderRadius: BorderRadius.circular(15),
                           // Circular Border Applied
 
-                          child: Image.network(
+                          child:
+
+                          isVideo?
+                          ImageView(
+                            // height: 400.h,
+                            size: MediaQuery.of(context).size,
+                            image: images[currentIndex.value] ?? '',
+                          ):
+
+                          Image.network(
                             // size: MediaQuery.of(context).size,
                             images[currentIndex.value] ?? '',
                           ),

@@ -635,7 +635,8 @@ class CustomPopupShape extends ShapeBorder {
     const double radius = 12.0;
     const double arrowWidth = 24.0;
     const double arrowHeight = 15.0;
-    const double arrowShift = 32.0;
+    double arrowShift = rect.width / 2 - arrowWidth / 2 - radius;
+
 
     Path path = Path()
       ..moveTo(rect.left + radius, rect.top)

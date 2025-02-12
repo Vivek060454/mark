@@ -87,7 +87,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
       case 3:
         return AppColors.executionColor;
       case 4:
-        return AppColors.connectColor;
+        return AppColors.dashboardColor;
       default:
         return AppColors.white;
     }
@@ -362,6 +362,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
     List<int> tabKeys = bottomNavController.bottomTabName.keys.toList(); // Extract custom indices
 
     return Container(
+
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.2), // Semi-transparent background
         boxShadow: [
@@ -376,6 +377,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
         children: [
           AnimatedBottomNavigationBar.builder(
             // height: 60.dp,
+            
             itemCount: tabKeys.length,
             tabBuilder: (int index, bool isActive) {
               int actualIndex = tabKeys[index]; // Map to actual custom index
@@ -420,17 +422,12 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
             leftCornerRadius: 0,
             rightCornerRadius: 0,
 
-            // Ensures correct FAB placement
             notchSmoothness: NotchSmoothness.smoothEdge,
-            // leftCornerRadius: 0,
-            // // Prevents rightCornerRadius issue
-            // rightCornerRadius: 0,
+
             onTap: (index) {
 
-                int actualIndex = tabKeys[index]; // Get actual custom index
-                log('//$actualIndex');
+                int actualIndex = tabKeys[index];
                 selectedTab.value = actualIndex;
-                log('message//${selectedTab.value}');
 
             },
           ),
