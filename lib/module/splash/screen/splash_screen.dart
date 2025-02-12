@@ -144,7 +144,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     height: screenHeight*0.4,
                     child: Stack(
                       children: [
-                        IconWidget(image: IconsAsset.splashIcon),
+                        const IconWidget(image: IconsAsset.splashIcon,),
                         Lottie.asset(
                           // frameRate: FrameRate(25),
                           'assets/lottie/welcome_lottie_v2.json',
