@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -9,7 +8,6 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/dot_wave.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
-import 'package:path_provider/path_provider.dart';
 import '../../../helper/snackbar_helper.dart';
 import '../../../model/post_list_model.dart';
 import '../../../utils/assets.dart';

@@ -207,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 ),
               ),
             ),
-            Positioned(top: MediaQuery.of(context).size.height * 0.4, child: ScrollingContainerAnimation()),
+            Positioned(top: MediaQuery.of(context).size.height * 0.4, child: const ScrollingContainerAnimation()),
             Positioned(
               top: 0,
               left: 0,

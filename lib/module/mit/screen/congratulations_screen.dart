@@ -214,7 +214,7 @@ class _TeammateTile extends StatelessWidget {
 }
 
 class CenteredText extends StatelessWidget {
-  const CenteredText({Key? key}) : super(key: key);
+  const CenteredText({super.key});
 
   @override
   Widget build(BuildContext context) {

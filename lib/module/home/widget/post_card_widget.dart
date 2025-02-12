@@ -247,7 +247,7 @@ class PostCard extends StatelessWidget {
                 child: post.isUserPost == 1
                     ? PopupMenuButton<String>(
                   shape: CustomPopupShape(),
-                  offset: Offset(0, 44),
+                  offset: const Offset(0, 44),
                   onSelected: (option) => _onMenuOptionSelected(option,context),
                   itemBuilder: (BuildContext context) {
                     return [
@@ -294,7 +294,7 @@ class PostCard extends StatelessWidget {
                   icon: const Icon(Icons.more_vert), // Menu icon
                 ) : PopupMenuButton<String>(
                   shape: CustomPopupShape(),
-                  offset: Offset(0, 44),
+                  offset: const Offset(0, 44),
                   onSelected: (option) => _onMenuOptionSelected(option,context),
                   itemBuilder: (BuildContext context) {
                     return [
@@ -643,13 +643,13 @@ class CustomPopupShape extends ShapeBorder {
       ..lineTo(rect.center.dx + arrowShift, rect.top - arrowHeight)
       ..lineTo(rect.center.dx + arrowWidth / 2 + arrowShift, rect.top)
       ..lineTo(rect.right - radius, rect.top)
-      ..arcToPoint(Offset(rect.right, rect.top + radius), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.right, rect.top + radius), radius: const Radius.circular(radius))
       ..lineTo(rect.right, rect.bottom - radius)
-      ..arcToPoint(Offset(rect.right - radius, rect.bottom), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.right - radius, rect.bottom), radius: const Radius.circular(radius))
       ..lineTo(rect.left + radius, rect.bottom)
-      ..arcToPoint(Offset(rect.left, rect.bottom - radius), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.left, rect.bottom - radius), radius: const Radius.circular(radius))
       ..lineTo(rect.left, rect.top + radius)
-      ..arcToPoint(Offset(rect.left + radius, rect.top), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.left + radius, rect.top), radius: const Radius.circular(radius))
       ..close();
     return path;
   }

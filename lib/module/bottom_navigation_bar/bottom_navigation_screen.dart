@@ -15,7 +15,6 @@ import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
-import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
@@ -144,11 +143,11 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                 bottomNavigationBar: buildMyNavBar(context),
                 floatingActionButton: MyRippleEffectWidget(
                   onTap: () {
-                    selectedTab.value = 2; // Switch tab without overriding the notch
+                    selectedTab.value = 2;
                   },
                   child: Container(
 
-                    decoration: BoxDecoration(
+                    decoration:  const BoxDecoration(
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -169,7 +168,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
 
                 body: UpgradeAlert(
                   upgrader:
-                      Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+                      Upgrader(durationUntilAlertAgain: const Duration(seconds: 2)),
                   dialogStyle: Platform.isIOS
                       ? UpgradeDialogStyle.cupertino
                       : UpgradeDialogStyle.material,

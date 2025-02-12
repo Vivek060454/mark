@@ -269,7 +269,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Table(
-                                columnWidths: {
+                                columnWidths: const {
                                   0: FlexColumnWidth(9),
                                   1: FlexColumnWidth(1)
                                 },

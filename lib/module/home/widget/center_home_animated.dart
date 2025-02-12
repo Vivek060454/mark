@@ -12,6 +12,8 @@ import '../../../utils/app_colors.dart';
 import '../../../widgets/app_text.dart';
 
 class ScrollingContainerAnimation extends StatefulWidget {
+  const ScrollingContainerAnimation({super.key});
+
   @override
   _ScrollingContainerAnimationState createState() => _ScrollingContainerAnimationState();
 }
@@ -32,13 +34,13 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
   }
 
   void _startAnimation() {
-    _timer = Timer.periodic(Duration(seconds: 2), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
       setState(() {
         if (currentIndex.value < 2) {
           verticalPosition.value -= 100; // Scroll items up
         } else if (currentIndex.value == 2) {
           moveItem3Left.value = true; // Start moving item 3 to the left
-          Future.delayed(Duration(milliseconds: 600), () {
+          Future.delayed(const Duration(milliseconds: 600), () {
             setState(() {
               showItem4.value = true; // Show item 4 after item 3 scrolls left
             });
@@ -47,7 +49,7 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
 
         if (currentIndex.value == 3) {
           // Hide item 3 once it moves to the left and transition completes
-          Future.delayed(Duration(milliseconds: 800), () {
+          Future.delayed(const Duration(milliseconds: 800), () {
             setState(() {
               hideItem3.value = true;
               verticalPosition.value = 0;
@@ -147,7 +149,7 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
                   color: AppColors.white,
                 ),
               ),
-              IconWidget(
+              const IconWidget(
                 image: IconsAsset.exclamation,
                 padding: EdgeInsets.only(bottom: 4),
               ),
@@ -197,7 +199,7 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
                   color: AppColors.white,
                 ),
               ),
-              IconWidget(
+              const IconWidget(
                 image: IconsAsset.exclamation,
                 padding: EdgeInsets.only(bottom: 4),
               ),
@@ -272,7 +274,7 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
           children: items.asMap().entries.map((entry) {
             int index = entry.key;
             return AnimatedPositioned(
-              duration: Duration(milliseconds: 800),
+              duration: const Duration(milliseconds: 800),
               // Extended duration for smoothness
               curve: Curves.easeInOut,
               // Smooth transition curve
