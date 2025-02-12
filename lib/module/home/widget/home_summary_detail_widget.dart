@@ -125,7 +125,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Image.asset(IconsAsset.dot),
+              BlinkingDot(),
               AppText(
                 text: ' ${AppString().live}  ',
                 fontSize: 14.dp,
@@ -286,7 +286,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Image.asset(IconsAsset.dot),
+                      BlinkingDot(),
+
                       AppText(
                         text: ' ${AppString().live}  ',
                         fontSize:isCurrentExpanded?16.dp: 14.dp,
@@ -848,3 +849,42 @@ class BorderPainter extends CustomPainter {
 //   @override
 //   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 // }
+class BlinkingDot extends StatefulWidget {
+  @override
+  _BlinkingDotState createState() => _BlinkingDotState();
+}
+
+class _BlinkingDotState extends State<BlinkingDot> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _opacityAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    )..repeat(reverse: true); // Repeats the animation (fade in/out)
+
+    _opacityAnimation = Tween<double>(begin: 1.0, end: 0.3).animate(_controller);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _opacityAnimation,
+      builder: (context, child) {
+        return Opacity(
+          opacity: _opacityAnimation.value,
+          child: Image.asset(IconsAsset.dot, width: 24, height: 24),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+}
