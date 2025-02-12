@@ -274,7 +274,7 @@ class AppString {
   var support = 'Support';
   var logout = 'Logout';
   var areYouSureYouWantTo = 'Are you sure you want to';
-  var logOut1 = 'log out?';
+  var logOut1 = 'logout?';
   var confirmLogout = 'Confirm Logout';
   var profile = 'Profile';
   var language = 'Language';

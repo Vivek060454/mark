@@ -888,3 +888,50 @@ class _BlinkingDotState extends State<BlinkingDot> with SingleTickerProviderStat
     super.dispose();
   }
 }
+
+class AnimatedTextSize extends StatefulWidget {
+  @override
+  _AnimatedTextSizeState createState() => _AnimatedTextSizeState();
+}
+
+class _AnimatedTextSizeState extends State<AnimatedTextSize>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 1),
+      lowerBound: 14.0,
+      upperBound: 16.0,
+    )..repeat(reverse: true); // Repeats back and forth
+
+    _animation = Tween<double>(begin: 14.0, end: 16.0).animate(_controller);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _animation,
+      builder: (context, child) {
+        return Text(
+          ' ${AppString().live}  ',
+          style: TextStyle(
+            fontSize: _animation.value, // Animated font size
+            fontWeight: FontWeight.w600,
+            color: AppColors.red,
+          ),
+        );
+      },
+    );
+  }
+}

@@ -175,20 +175,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: PreferredSize(
+      appBar:
+
+      PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: AppBar(
             backgroundColor: AppColors.white,
             elevation: 0,
+            leadingWidth: 30,
             leading: Align(
               alignment: Alignment.topLeft,
               child: IconWidget(
                 onTap: () => Navigator.pop(context),
                 image: IconsAsset.back,
-                padding:
-                    const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
+                padding: EdgeInsets.only(top: 16.dp, left: 8),
               ),
             ),
             title: AppText(
@@ -200,6 +202,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ),
+
+
       body: Obx(
         () => SingleChildScrollView(
           child: SafeArea(
@@ -500,8 +504,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(width: 18),
             AppText(
               text: title,
-              fontWeight: FontWeight.w400,
-              fontSize: 14.dp,
+              fontWeight: FontWeight.w600,
+              fontSize: 16.dp,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               color: AppColors.blackTabHeading,
