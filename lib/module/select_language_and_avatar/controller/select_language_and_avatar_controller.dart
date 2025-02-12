@@ -146,6 +146,7 @@ class SelectLanguageAndAvatarController extends GetxController {
 
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
+              isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
@@ -309,6 +310,7 @@ class SelectLanguageAndAvatarController extends GetxController {
           log("setUserAvatarController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
+              isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
@@ -390,6 +392,7 @@ class SelectLanguageAndAvatarController extends GetxController {
           log("setUserAvatarController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
+              isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,

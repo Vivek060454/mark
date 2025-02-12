@@ -232,7 +232,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                       :
 
                   isCurrentExpanded?
-                  AppText(text: '$data',
+                  AppText(text: NumberFormatter().formatNumberComma(data),
                     fontSize: 18.dp,
                     fontWeight: FontWeight.w400,
                     color: AppColors.primaryColor1,
@@ -310,7 +310,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     child: WaveDots(),
                   )
                       :  isCurrentExpanded?
-                  AppText(text: '$data',
+                  AppText(text:NumberFormatter().formatNumberComma(data),
                     fontSize: 18.dp,
                     fontWeight: FontWeight.w400,
                     color: AppColors.primaryColor1,
@@ -393,7 +393,7 @@ class _NumberAnimationState extends State<NumberAnimation> {
           duration: const Duration(milliseconds: 100),
           child: AppText(
             key: ValueKey<int>(_displayedNumber),
-            text: '$_displayedNumber',
+            text: NumberFormatter().formatNumberComma(_displayedNumber),
             fontSize: 14.dp,
             fontWeight: FontWeight.w600,
             color: AppColors.primaryColor1,
