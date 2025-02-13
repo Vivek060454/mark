@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/model/post_list_model.dart';
 import 'package:mark_app/module/executions/controller/executions_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
@@ -728,6 +729,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         }
                                         Get.to(
                                           PostDetailScreen(
+
                                             isNavigatedFromExecution: true,
                                             postId: gallery.id ?? 0,
                                           ),
@@ -823,8 +825,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                 postId: gallery
                                                                         .id ??
                                                                     0);
-                                                        _buildBottomCommentSheet(
-                                                            gallery.id ?? 0);
+                                                        _buildBottomCommentSheet(gallery.id ?? 0,PostListData(comments: gallery.comments));
+
+
                                                       },
                                                       child: Column(
                                                         children: [
@@ -1027,9 +1030,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         ));
   }
 
-  _buildBottomCommentSheet(int postId) {
+  _buildBottomCommentSheet(int postId,  PostListData post) {
     return Get.bottomSheet(
       CommentWidget(
+        post: post,
         postId: postId,
       ),
       isScrollControlled: true,

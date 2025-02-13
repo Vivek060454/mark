@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/model/post_list_model.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:readmore/readmore.dart';
@@ -24,10 +25,10 @@ import '../controller/home_controller.dart';
 
 class CommentWidget extends StatefulWidget {
   final int postId;
-
+final PostListData post;
   const CommentWidget({
     super.key,
-    required this.postId,
+    required this.postId, required this.post,
   });
 
   @override
@@ -239,6 +240,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                         comment.postId ??
                                                                             0,
                                                                       );
+                                                                      widget.post.comments = widget.post.comments!-1;
                                                                     },
                                                                     child: IconWidget(image: IconsAsset.delete,imageColor: AppColors.grey,)
                                                                   )
@@ -699,6 +701,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                       if (homeController.commentText.text.isNotEmpty) {
                         homeController.writeCommentController(
                             postId: widget.postId);
+                        widget.post.comments = widget.post.comments!+1;
                       }
                     },
                     icon: homeController.isWriteCommentLoading.value

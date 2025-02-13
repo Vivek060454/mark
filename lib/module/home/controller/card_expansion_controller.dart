@@ -43,12 +43,12 @@ class CardExpansionController extends GetxController {
     int? expandIndex;
 
     if (newData['noOfExecution']! > prevExecutions) {
-      expandIndex = 0;
+      expandIndex = 1;
       prevExecutions = newData['noOfExecution']!;
       shouldExpand = true;
     }
     if (newData['totalUsers']! > prevTotalUsers) {
-      expandIndex = 1;
+      expandIndex = 0;
       prevTotalUsers = newData['totalUsers']!;
       shouldExpand = true;
     }

@@ -437,7 +437,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                                 },
                                                 onComments: (postId) {
                                                   homeController.getCommentController(page: 1, postId: postId);
-                                                  _buildBottomCommentSheet(postId);
+                                                  _buildBottomCommentSheet(postId,post);
                                                 },
                                                 onShares: (postId) {
                                                   homeController.sharePostController(postId: postId);
@@ -467,9 +467,10 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     );
   }
 
-  _buildBottomCommentSheet(int postId) {
+  _buildBottomCommentSheet(int postId,PostListData post) {
     return Get.bottomSheet(
       CommentWidget(
+        post: post,
         postId: postId,
       ),
       isScrollControlled: true,
