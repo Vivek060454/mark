@@ -575,34 +575,54 @@ class _DialogPostState extends State<DialogPost> {
                       }
                     }
                   },
-                  child: Container(
-                    width: 200,
-                    height: 40,
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color:
-                      // homeController.mediaFiles.isNotEmpty ?
-                      AppColors.primaryColor1 ,
-                            // :
-                      // AppColors.containerGreyColor,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Spacer(),
-                        AppText(
-                          text: isEditing ? AppString().update : AppString().share,
-                          fontSize: 14.dp,
-                          fontWeight: FontWeight.w400,
+                  child: Column
+                    (
+                      mainAxisSize: MainAxisSize.min, // Ensures it takes minimal space
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      if (homeController.isCompressing.value)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AppText(
+                                text: " ${homeController.compressionProgress.value.toStringAsFixed(0)}%",
+                                color: Colors.black,
+                                fontSize: 14.dp),
+                            const WaveDots(
+                              color: AppColors.primaryColor1,
+                            )
+                          ],
+                        ),
+                      Container(
+                        width: 200,
+                        height: 40,
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
                           color:
                           // homeController.mediaFiles.isNotEmpty ?
-                          AppColors.white,
-                              // : AppColors.containerShadesColor,
+                          AppColors.primaryColor1 ,
+                                // :
+                          // AppColors.containerGreyColor,
+                          borderRadius: BorderRadius.circular(8),
                         ),
-                        const Spacer(),
-                      ],
-                    ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Spacer(),
+                            AppText(
+                              text: isEditing ? AppString().update : AppString().share,
+                              fontSize: 14.dp,
+                              fontWeight: FontWeight.w400,
+                              color:
+                              // homeController.mediaFiles.isNotEmpty ?
+                              AppColors.white,
+                                  // : AppColors.containerShadesColor,
+                            ),
+                            const Spacer(),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

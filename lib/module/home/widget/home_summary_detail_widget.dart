@@ -10,6 +10,7 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../../helper/number_formatter.dart';
+import '../../../model/score_card_model.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/app_text.dart';
@@ -96,22 +97,31 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
 
   @override
   void initState() {
-
-
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
-    cardExpansionController.currentIndex.value=-1;
-    cardExpansionController.isExpanded.value=false;
-    cardExpansionController.shouldHideOthers.value=false;
-    // if(cardExpansionController.timer?.isActive ??){
-      cardExpansionController.timer?.cancel();
-    // }
-    cardExpansionController.expandAndCollapseContainers();
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      apiCall();
+      cardExpansionController.startAutoUpdate(apiCall);
+    });
   }
 
-  apiCall() async {
-    await homeController.getScoreCardController(0, '');
+  Future<Map<String, int>> apiCall() async {
+    await homeController.getScoreCardController(0, ''); // Call API first
+
+    ScoreCardModel? data = homeController.scoreCardModel.value; // Get stored data
+
+    if (data != null) {
+      return {
+        'noOfExecution': data.noOfExecutions ?? 0,
+        'totalUsers': data.totalUsers ?? 0,
+        'noOfTeams': data.noOfTeams ?? 0,
+      };
+    }
+
+    return {}; // Return empty map if no data is available
   }
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -287,13 +297,13 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       BlinkingDot(),
-
-                      AppText(
-                        text: ' ${AppString().live}  ',
-                        fontSize:isCurrentExpanded?16.dp: 14.dp,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.red,
-                      ),
+                      FontSizeAnimation(),
+                      // AppText(
+                      //   text: ' ${AppString().live}  ',
+                      //   fontSize:isCurrentExpanded?16.dp: 14.dp,
+                      //   fontWeight: FontWeight.w600,
+                      //   color: AppColors.red,
+                      // ),
                       AppText(
                         text: AppString().execution,
                         fontSize:isCurrentExpanded?16.dp: 14.dp,
@@ -459,7 +469,48 @@ class BorderPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }
 
+class FontSizeAnimation extends StatefulWidget {
+  @override
+  _FontSizeAnimationState createState() => _FontSizeAnimationState();
+}
 
+class _FontSizeAnimationState extends State<FontSizeAnimation>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(seconds: 2),
+    )..repeat(reverse: true);
+
+    _animation = Tween<double>(begin: 16.0, end: 15.0).animate(_controller);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _animation,
+      builder: (context, child) {
+        return  AppText(
+          text: ' ${AppString().live}  ',
+          fontSize:_animation.value.dp,
+          fontWeight: FontWeight.w600,
+          color: AppColors.red,
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+}
 
 
 
