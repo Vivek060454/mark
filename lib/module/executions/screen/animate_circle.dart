@@ -17,7 +17,7 @@ class LineBorderPainterV2 extends CustomPainter {
       AppColors.lightBlueGradient4
     ];
     const double lineLength = 4;
-    const double spacing = 3;
+    const double spacing = 1;
 
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2 - lineLength / 2;

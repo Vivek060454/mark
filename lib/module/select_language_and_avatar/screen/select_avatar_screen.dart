@@ -132,35 +132,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                           SizedBox(height: 13.h),
                           // AnimatedAvatar(),
                           Center(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  width: 3,
-                                  color: AppColors.redGradient1,
-                                ),
-                                shape: BoxShape.circle,
-                              ),
-                              child: _avatarController
-                                      .imagePath.value.isNotEmpty
-                                  ? squareFileImage(
-                                      imageUrl:
-                                          _avatarController.imagePath.value,
-                                      height: 100,
-                                      width: 100,
-                                      borderRadius: BorderRadius.circular(100),
-                                    )
-                                  : roundNetworkCacheImgWidget(
-                                      height: 100,
-                                      width: 100,
-                                      imageUrl: _avatarController
-                                              .avatarModel
-                                              .value
-                                              .data?[_avatarController
-                                                  .selectedAvatarIndex.value]
-                                              .image ??
-                                          '',
-                                    ),
-                            ),
+                            child: const AnimatedAvatar(),
                           ),
                           SizedBox(height: 2.h),
                           Align(
@@ -371,42 +343,39 @@ class _AnimatedAvatarState extends State<AnimatedAvatar>
 
   @override
   Widget build(BuildContext context) {
-    return  Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: Center(
-          child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: LineBorderPainterV3(
-                    rotationAngle: _controller.value * 2 * 3.14159,
-                  ),
-                  child: child,
-                );
-              },
-              child:  Obx(()=> Center(
-                child: _avatarController
-                    .imagePath.value.isNotEmpty
-                    ? squareFileImage(
-                  imageUrl:
-                  _avatarController.imagePath.value,
-                  height: 100,
-                  width: 100,
-                  borderRadius: BorderRadius.circular(100),
-                )
-                    : roundNetworkCacheImgWidget(
-                  height: 100,
-                  width: 100,
-                  imageUrl: _avatarController
-                      .avatarModel
-                      .value
-                      .data?[_avatarController
-                      .selectedAvatarIndex.value]
-                      .image ??
-                      '',
-                ),
-              ),)
-          )),
+    return  AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return CustomPaint(
+            painter: LineBorderPainterV3(
+              rotationAngle: _controller.value * 2 * 3.14159,
+            ),
+            child: child,
+          );
+        },
+        child:  Obx(()=> Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: _avatarController
+              .imagePath.value.isNotEmpty
+              ? squareFileImage(
+            imageUrl:
+            _avatarController.imagePath.value,
+            height: 100,
+            width: 100,
+            borderRadius: BorderRadius.circular(100),
+          )
+              : roundNetworkCacheImgWidget(
+            height: 100,
+            width: 100,
+            imageUrl: _avatarController
+                .avatarModel
+                .value
+                .data?[_avatarController
+                .selectedAvatarIndex.value]
+                .image ??
+                '',
+          ),
+        ),)
     );
   }
 }
