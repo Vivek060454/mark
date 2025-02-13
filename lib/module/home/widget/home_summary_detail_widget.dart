@@ -104,6 +104,12 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
     });
   }
 
+  @override
+  void dispose() {
+    cardExpansionController.stopAutoUpdate(); // Stop updates when leaving the page
+    super.dispose();
+  }
+
   Future<Map<String, int>> apiCall() async {
     await homeController.getScoreCardController(0, ''); // Call API first
 
@@ -119,6 +125,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
 
     return {}; // Return empty map if no data is available
   }
+
 
 
 

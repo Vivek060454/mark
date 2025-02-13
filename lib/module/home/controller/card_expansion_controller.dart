@@ -15,39 +15,21 @@ class CardExpansionController extends GetxController {
 
   bool isUpdating = false; // Prevents duplicate API calls
 
-  void startAutoUpdate(Function fetchData) {
+  void startAutoUpdate(Future<Map<String, int>> Function() fetchData) {
     stopAutoUpdate(); // Ensure no duplicate timers
-    timer = Timer.periodic(Duration(seconds: 5), (t) async {
+    timer = Timer.periodic(const Duration(seconds: 5), (t) async {
       if (isUpdating) return;
 
       isUpdating = true;
-      var newData = await fetchData();
+      try {
+        var newData = await fetchData();
+        if (newData.isNotEmpty) {
+          _handleDataUpdate(newData);
+        }
+      } catch (e) {
+        debugPrint("API Fetch Error: $e");
+      }
       isUpdating = false;
-
-      if (newData == null || newData.isEmpty) return;
-
-      bool shouldExpand = false;
-      int? expandIndex;
-
-      if (newData['noOfExecution'] > prevExecutions) {
-        expandIndex = 0;
-        prevExecutions = newData['noOfExecution'];
-        shouldExpand = true;
-      }
-      if (newData['totalUsers'] > prevTotalUsers) {
-        expandIndex = 1;
-        prevTotalUsers = newData['totalUsers'];
-        shouldExpand = true;
-      }
-      if (newData['noOfTeams'] > prevNoOfTeams) {
-        expandIndex = 2;
-        prevNoOfTeams = newData['noOfTeams'];
-        shouldExpand = true;
-      }
-
-      if (shouldExpand && expandIndex != null) {
-        _expandContainer(expandIndex);
-      }
     });
   }
 
@@ -56,12 +38,37 @@ class CardExpansionController extends GetxController {
     timer = null;
   }
 
+  void _handleDataUpdate(Map<String, int> newData) {
+    bool shouldExpand = false;
+    int? expandIndex;
+
+    if (newData['noOfExecution']! > prevExecutions) {
+      expandIndex = 0;
+      prevExecutions = newData['noOfExecution']!;
+      shouldExpand = true;
+    }
+    if (newData['totalUsers']! > prevTotalUsers) {
+      expandIndex = 1;
+      prevTotalUsers = newData['totalUsers']!;
+      shouldExpand = true;
+    }
+    if (newData['noOfTeams']! > prevNoOfTeams) {
+      expandIndex = 2;
+      prevNoOfTeams = newData['noOfTeams']!;
+      shouldExpand = true;
+    }
+
+    if (shouldExpand && expandIndex != null) {
+      _expandContainer(expandIndex);
+    }
+  }
+
   void _expandContainer(int index) {
     shouldHideOthers.value = true;
     currentIndex.value = index;
     isExpanded.value = true;
 
-    Future.delayed(Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 1), () {
       isExpanded.value = false;
       shouldHideOthers.value = false;
     });
@@ -69,7 +76,7 @@ class CardExpansionController extends GetxController {
 
   @override
   void onClose() {
-    stopAutoUpdate(); // Cancel the timer when the controller is disposed
+    stopAutoUpdate(); // Stop the timer when the controller is disposed
     super.onClose();
   }
 }
