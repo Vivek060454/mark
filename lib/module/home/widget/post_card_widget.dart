@@ -534,6 +534,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
     return SizedBox(
       height: 45,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 0, right: 13),
@@ -552,21 +553,25 @@ class _CommentAnimationState extends State<CommentAnimation> {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: comment.name ?? '',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 11.dp,
-                  color: AppColors.blackTextColor,),
-                AppText(text: comment.text ?? '',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 11.dp,
-                  color: AppColors.bottomTextColor,),
-              ],
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: comment.name ?? '',
+                    fontWeight: FontWeight.w400,
+                    fontSize: 11.dp,
+                    color: AppColors.blackTextColor,),
+                  AppText(text: comment.text ?? '',
+                    fontWeight: FontWeight.w400,
+                    fontSize: 11.dp,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    color: AppColors.bottomTextColor,),
+                ],
+              ),
             ),
           ),
         ],

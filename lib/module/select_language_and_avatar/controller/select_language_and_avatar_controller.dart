@@ -250,7 +250,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             }
           } else {
             AppSnackBar.showSnackBar(
-              title: AppString().errorWord,
+              title:AppString().errorWord,
               message: json["message"],
             );
           }
