@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -114,6 +115,11 @@ class MarkApp extends StatefulWidget  {
 
 class _MarkAppState extends State<MarkApp>  with WidgetsBindingObserver{
   final NotificationServices notificationServices = NotificationServices();
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+  static FirebaseAnalyticsObserver observer =
+  FirebaseAnalyticsObserver(analytics: analytics);
+
+
   @override
   void initState() {
     super.initState();

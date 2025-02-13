@@ -13,21 +13,23 @@ class CardExpansionController extends GetxController {
   int prevTotalUsers = 0;
   int prevNoOfTeams = 0;
 
+  bool isUpdating = false; // Prevents duplicate API calls
+
   void startAutoUpdate(Function fetchData) {
-    timer?.cancel(); // Cancel any existing timer
+    stopAutoUpdate(); // Ensure no duplicate timers
     timer = Timer.periodic(Duration(seconds: 5), (t) async {
-      if (isUpdating) return; // Prevent duplicate API calls if still processing
+      if (isUpdating) return;
 
-      isUpdating = true; // Set flag to prevent multiple API calls
-      var newData = await fetchData(); // Fetch API data
-      isUpdating = false; // Reset flag after fetching
+      isUpdating = true;
+      var newData = await fetchData();
+      isUpdating = false;
 
-      if (newData == null) return;
+      if (newData == null || newData.isEmpty) return;
 
       bool shouldExpand = false;
       int? expandIndex;
 
-      if (3 > prevExecutions) {
+      if (newData['noOfExecution'] > prevExecutions) {
         expandIndex = 0;
         prevExecutions = newData['noOfExecution'];
         shouldExpand = true;
@@ -49,8 +51,10 @@ class CardExpansionController extends GetxController {
     });
   }
 
-// Prevents UI from continuously triggering API calls
-  bool isUpdating = false;
+  void stopAutoUpdate() {
+    timer?.cancel();
+    timer = null;
+  }
 
   void _expandContainer(int index) {
     shouldHideOthers.value = true;
@@ -63,4 +67,9 @@ class CardExpansionController extends GetxController {
     });
   }
 
+  @override
+  void onClose() {
+    stopAutoUpdate(); // Cancel the timer when the controller is disposed
+    super.onClose();
+  }
 }
