@@ -471,7 +471,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return Get.bottomSheet(
       CommentWidget(
         post: post,
-        postId: postId,
+        postId: postId, postType: 1,
       ),
       isScrollControlled: true,
     );

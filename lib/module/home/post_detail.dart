@@ -1,9 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/model/post_list_model.dart';
 import 'package:mark_app/module/home/service/home_service.dart';
 import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -17,6 +19,7 @@ import '../../helper/number_formatter.dart';
 import '../../helper/shared_preference.dart';
 import '../../helper/snackbar_helper.dart';
 import '../../model/comment_list_model.dart';
+import '../../model/gallery_model.dart';
 import '../../utils/app_colors.dart';
 import '../../widgets/app_text.dart';
 import '../../widgets/custom_textfield.dart';
@@ -31,11 +34,13 @@ import 'controller/home_controller.dart';
 class PostDetailScreen extends StatefulWidget {
   final int postId;
   final bool isNavigatedFromExecution;
-
+  final PostListData? post;
+  final GalleryList? gallery;
+  final int postType;
   const PostDetailScreen({
     super.key,
     required this.postId,
-    required this.isNavigatedFromExecution,
+    required this.isNavigatedFromExecution,  this.post, this.gallery, required this.postType,
   });
 
   @override
@@ -354,6 +359,14 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                           likesCount.value--;
                                           homeController.postDetailModel.value
                                               .data?.isLikesByAuthUser = 0;
+                                          if(widget.postType==1){
+                                            widget.post?.likes = widget.post!.likes!-1;
+widget.post?.isLikesByAuthUser=0;
+                                          }
+                                          else{
+                                            widget.gallery?.likes = widget.gallery!.likes!-1;
+                                            widget.post?.isLikesByAuthUser=0;
+                                          }
                                         } else {
                                           homeController.likePostController(
                                               postId: homeController
@@ -366,6 +379,14 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                           likesCount.value++;
                                           homeController.postDetailModel.value
                                               .data?.isLikesByAuthUser = 1;
+                                          if(widget.postType==1){
+                                            widget.post?.likes = widget.post!.likes!+1;
+                                            widget.post?.isLikesByAuthUser=1;
+                                          }
+                                          else{
+                                            widget.gallery?.likes = widget.gallery!.likes!+1;
+                                            widget.gallery?.isLikesByAuthUser=1;
+                                          }
                                         }
                                       },
                                       child: Container(
@@ -428,6 +449,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                                     .data?.postUrl ??
                                                 '');
                                         shareCount.value++;
+                                        if(widget.postType==1){
+                                          widget.post?.shares = widget.post!.shares!+1;
+
+                                        }
+                                        else{
+                                          widget.gallery?.shares = widget.gallery!.shares!+1;
+                                        }
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
@@ -479,6 +507,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           }),
           Expanded(
             child: CommentWidgetV2(
+              postType: widget.postType,
+              post: widget.post,
+              gallery: widget.gallery,
               postId: widget.postId,
             ),
           ),
@@ -527,6 +558,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           if (homeController.commentText.text.isNotEmpty) {
                             homeController.writeCommentController(
                                 postId: widget.postId);
+                            if(widget.postType==1){
+                              widget.post?.comments = widget.post!.comments!+1;
+
+                            }
+                            else{
+                              widget.gallery?.comments = widget.gallery!.comments!+1;
+                            }
                           }
                         },
                   icon: homeController.isWriteCommentLoading.value
@@ -648,10 +686,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
 
 class CommentWidgetV2 extends StatefulWidget {
   final int postId;
-
+  final PostListData? post;
+  final GalleryList? gallery;
+  final int postType;
   const CommentWidgetV2({
     super.key,
-    required this.postId,
+    required this.postId, this.post, this.gallery, required this.postType,
+
   });
 
   @override
@@ -862,6 +903,13 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                           comment.postId ??
                                                                               0,
                                                                     );
+                                                                    if(widget.postType==1){
+                                                                      widget.post?.comments = widget.post!.comments!-1;
+
+                                                                    }
+                                                                    else{
+                                                                      widget.gallery?.comments = widget.gallery!.comments!-1;
+                                                                    }
                                                                   },
                                                                   child: IconWidget(image: IconsAsset.delete,imageColor: AppColors.grey,)
                                                                 )

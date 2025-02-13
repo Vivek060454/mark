@@ -732,6 +732,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
                                             isNavigatedFromExecution: true,
                                             postId: gallery.id ?? 0,
+                                            gallery: gallery, postType: 2,
                                           ),
                                         );
                                       },
@@ -825,7 +826,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                 postId: gallery
                                                                         .id ??
                                                                     0);
-                                                        _buildBottomCommentSheet(gallery.id ?? 0,PostListData(comments: gallery.comments));
+                                                        _buildBottomCommentSheet(gallery.id ?? 0,gallery);
 
 
                                                       },
@@ -1030,11 +1031,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         ));
   }
 
-  _buildBottomCommentSheet(int postId,  PostListData post) {
+  _buildBottomCommentSheet(int postId,  GalleryList post) {
     return Get.bottomSheet(
       CommentWidget(
-        post: post,
-        postId: postId,
+        gallery: post,
+        postId: postId, postType: 2,
       ),
       isScrollControlled: true,
     );

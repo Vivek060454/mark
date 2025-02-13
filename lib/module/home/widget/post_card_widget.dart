@@ -135,6 +135,8 @@ class PostCard extends StatelessWidget {
                   PostDetailScreen(
                     isNavigatedFromExecution: false,
                     postId: post.id ?? 0,
+                    post: post, postType: 1,
+
                   ),
                 );
                 // showDialog(

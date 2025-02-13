@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import '../../../helper/date_formatter.dart';
 import '../../../helper/shared_preference.dart';
 import '../../../helper/snackbar_helper.dart';
 import '../../../model/comment_list_model.dart';
+import '../../../model/gallery_model.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/custom_textfield.dart';
@@ -25,10 +27,12 @@ import '../controller/home_controller.dart';
 
 class CommentWidget extends StatefulWidget {
   final int postId;
-final PostListData post;
+final PostListData? post;
+final GalleryList? gallery;
+final int postType;
   const CommentWidget({
     super.key,
-    required this.postId, required this.post,
+    required this.postId,  this.post, required this.postType, this.gallery,
   });
 
   @override
@@ -75,7 +79,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                   child: Icon(
                     Icons.more_horiz_sharp,
                     color: Colors.grey,
-                    size: 46.dp,
+                    size: 46.dp
                   ),
                 ),
                 Center(
@@ -240,7 +244,14 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                         comment.postId ??
                                                                             0,
                                                                       );
-                                                                      widget.post.comments = widget.post.comments!-1;
+                                                                      if(widget.postType==1){
+                                                                        widget.post?.comments = widget.post!.comments!+1;
+
+                                                                      }
+                                                                      else{
+                                                                        widget.gallery?.comments = widget.gallery!.comments!+1;
+                                                                      }
+
                                                                     },
                                                                     child: IconWidget(image: IconsAsset.delete,imageColor: AppColors.grey,)
                                                                   )
@@ -701,7 +712,13 @@ class _CommentWidgetState extends State<CommentWidget> {
                       if (homeController.commentText.text.isNotEmpty) {
                         homeController.writeCommentController(
                             postId: widget.postId);
-                        widget.post.comments = widget.post.comments!+1;
+                        if(widget.postType==1){
+                          widget.post?.comments = widget.post!.comments!+1;
+
+                        }
+                        else{
+                          widget.gallery?.comments = widget.gallery!.comments!+1;
+                        }
                       }
                     },
                     icon: homeController.isWriteCommentLoading.value
