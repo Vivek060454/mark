@@ -722,7 +722,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                     // const SizedBox()
                     Center(
                         child: AppText(
-                          text: AppString().noDataFound,
+                          text: AppString().noCommentFound,
                           fontWeight: FontWeight.w400,
                           fontSize: 17.dp,
                           textAlign: TextAlign.center,

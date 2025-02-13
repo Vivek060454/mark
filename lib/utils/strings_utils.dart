@@ -315,6 +315,7 @@ class AppString {
 
   var resendOtpIN = 'Resend OTP in';
 
+  var noCommentFound = 'No Comment Found...';
 
 
 }

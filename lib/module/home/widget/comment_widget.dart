@@ -93,7 +93,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                               .isEmpty
                           ? Center(
                               child: AppText(
-                                text: AppString().noDataFound,
+                                text: AppString().noCommentFound,
                                 fontWeight: FontWeight.w400,
                                 fontSize: 17.dp,
                                 textAlign: TextAlign.center,

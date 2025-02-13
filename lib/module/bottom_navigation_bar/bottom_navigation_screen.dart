@@ -157,11 +157,12 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                         )
                       ],
                     ),
-                    child: IconWidget(
-                      image: IconsAsset.global ,
-                      height: 56.dp, // Increased size for better notch fit
-                      width: 56.dp,
+                    child:IconWidget(
+                      image: IconsAsset.global,
+                      height: MediaQuery.of(context).size.width * 0.18,
+                      width: MediaQuery.of(context).size.width * 0.18,
                     ),
+
                   ),
                 ),
                 floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -377,7 +378,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
         children: [
           AnimatedBottomNavigationBar.builder(
             // height: 60.dp,
-            
+
             itemCount: tabKeys.length,
             tabBuilder: (int index, bool isActive) {
               int actualIndex = tabKeys[index]; // Map to actual custom index

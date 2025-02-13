@@ -108,30 +108,31 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? AppSharedPreference.getRoleId == 2
                           ? const SizedBox()
-                          : MyRippleEffectWidget(
-                              onTap: () {
-                                homeController.caption.clear();
-                                homeController.mediaFiles.clear();
-                                showDialog(
-                                    barrierColor: AppColors.black.withOpacity(0.8),
-
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return Dialog(
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(16.0),
-                                          ),
-                                          child: const DialogPost());
-                                    });
-                                // _showCreatePostBottomSheet(context);
-                              },
-                              child: IconWidget(
-                                padding: const EdgeInsets.all(4),
-                                image: IconsAsset.editCircle,
-                                height: 24.dp,
-                                width: 24.dp,
-                              ),
-                            )
+                          : const SizedBox()
+                  // MyRippleEffectWidget(
+                  //             onTap: () {
+                  //               homeController.caption.clear();
+                  //               homeController.mediaFiles.clear();
+                  //               showDialog(
+                  //                   barrierColor: AppColors.black.withOpacity(0.8),
+                  //
+                  //                   context: context,
+                  //                   builder: (BuildContext context) {
+                  //                     return Dialog(
+                  //                         shape: RoundedRectangleBorder(
+                  //                           borderRadius: BorderRadius.circular(16.0),
+                  //                         ),
+                  //                         child: const DialogPost());
+                  //                   });
+                  //               // _showCreatePostBottomSheet(context);
+                  //             },
+                  //             child: IconWidget(
+                  //               padding: const EdgeInsets.all(4),
+                  //               image: IconsAsset.editCircle,
+                  //               height: 24.dp,
+                  //               width: 24.dp,
+                  //             ),
+                  //           )
                       : (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
                           ? Container()
                           : Obx(
@@ -310,16 +311,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           SizedBox(
                             height: 6.dp,
                           ),
-                          AppText(
-                            text: AppString().whatNew,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18.dp,
-                            // fontFamily: AppString,
-                            color: AppColors.blackTextColor,
-                          ),
-                          SizedBox(
-                            height: 6.dp,
-                          ),
+                          // AppText(
+                          //   text: AppString().whatNew,
+                          //   fontWeight: FontWeight.w600,
+                          //   fontSize: 18.dp,
+                          //   // fontFamily: AppString,
+                          //   color: AppColors.blackTextColor,
+                          // ),
+                          // SizedBox(
+                          //   height: 6.dp,
+                          // ),
                           homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                               ? Container()
                               : AppSharedPreference.getRoleId == 2
