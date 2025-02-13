@@ -378,7 +378,6 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
         children: [
           AnimatedBottomNavigationBar.builder(
             // height: 60.dp,
-
             itemCount: tabKeys.length,
             tabBuilder: (int index, bool isActive) {
               int actualIndex = tabKeys[index]; // Map to actual custom index
