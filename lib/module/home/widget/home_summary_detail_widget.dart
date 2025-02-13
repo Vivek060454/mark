@@ -415,11 +415,15 @@ class BorderPainter extends CustomPainter {
     final Paint paint = Paint()
       ..shader = SweepGradient(
         colors: const [
-          AppColors.primaryColor1,
+          AppColors.dashboardColor,
+
           AppColors.lightOrangeColor,
+          AppColors.primaryColor1,
+
           AppColors.darkOrangeColor,
           AppColors.dashboardColor,
-          AppColors.primaryColor1, // Loop back to the start for smoothness
+
+          // Loop back to the start for smoothness
         ],
         stops: const [
           0.0,
@@ -428,7 +432,7 @@ class BorderPainter extends CustomPainter {
           0.75,
           1.0, // Ensure the colors loop seamlessly
         ],
-        transform: GradientRotation(progress * 2 * 3.14159), // Smooth rotation
+        // transform: GradientRotation(progress * 2 * 3.14159), // Smooth rotation
       ).createShader(Rect.fromCircle(
         center: Offset(size.width / 2, size.height / 2),
         radius: size.shortestSide / 2,
