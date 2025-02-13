@@ -77,6 +77,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     await homeController.getPostController(page: 1);
     await homeController.getHomeBannerController();
     await homeController.getOuApi();
+    await homeController.getScoreCardController(0, '', showLoading: true);
   }
 
   @override

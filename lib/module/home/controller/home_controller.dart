@@ -205,19 +205,18 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> getScoreCardController(int id, String? ouShortName) async {
+  Future<void> getScoreCardController(int id, String? ouShortName, {bool showLoading = false}) async {
     try {
-      isScoreCardLoading.value = true;
+      if (showLoading) {
+        isScoreCardLoading.value = true;
+      }
 
       if (!await CheckInternetConnection().internetAvailable()) {
         String? storedData = await DatabaseHelperV2().getScoreCard();
         if (storedData != null) {
           final scoreCard = scoreCardModelFromJson(storedData);
           scoreCardModel.value = scoreCard;
-        } else {
-          // AppSnackBar.noInterNetSnackBar();
         }
-        isScoreCardLoading.value = false;
       } else {
         final response = await HomeService.getScoreCardService(id);
         if (response.statusCode == 200) {
@@ -227,11 +226,8 @@ class HomeController extends GetxController {
           if (json['status'] == 'success') {
             final newScoreCard = ScoreCardModel.fromJson(json);
             scoreCardModel.value = newScoreCard;
-            // if (ouShortName != AppSharedPreference.getOuShortName) {
-            // } else {
-            await DatabaseHelperV2()
-                .saveScoreCard(scoreCardModelToJson(newScoreCard));
-            // }
+
+            await DatabaseHelperV2().saveScoreCard(scoreCardModelToJson(newScoreCard));
           } else {
             AppSnackBar.showSnackBar(
               title: AppString().errorWord,
@@ -240,16 +236,9 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else if (response.statusCode == 401 || response.statusCode == 408) {
-          // final json = jsonDecode(utf8.decode(response.bodyBytes));
-          // AppSnackBar.showSnackBar(
-          //   title: AppString().errorWord,
-          //   message: json["message"],
-          // );
-        }
-
-        else {
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          // Handle unauthorized or timeout cases
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -257,20 +246,20 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      if (e.toString().contains("Client is already closed")) {
-        log(" e:- $e st:- $st");
-      } else {
+      if (!e.toString().contains("Client is already closed")) {
         AppSnackBar.showSnackBar(
           title: AppString().errorWord,
           message: e.toString(),
         );
       }
-      isScoreCardLoading.value = false;
       log("getScoreCardController e:- $e st:- $st");
     } finally {
-      isScoreCardLoading.value = false;
+      if (showLoading) {
+        isScoreCardLoading.value = false;
+      }
     }
   }
+
 
   Future<void> getHomeBannerController() async {
     try {
@@ -1560,8 +1549,10 @@ class HomeController extends GetxController {
             message: json["message"],
             backgroundColor: AppColors.green,
           );
+
           clearFields();
           selectedTab.value = 0;
+
           Get.offAllNamed(Routes.bottomNavigationScreen);
         } else {
           AppSnackBar.showSnackBar(

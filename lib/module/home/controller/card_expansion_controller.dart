@@ -14,24 +14,43 @@ class CardExpansionController extends GetxController {
   int prevNoOfTeams = 0;
 
   void startAutoUpdate(Function fetchData) {
-    timer = Timer.periodic(Duration(seconds: 2), (t) async {
+    timer?.cancel(); // Cancel any existing timer
+    timer = Timer.periodic(Duration(seconds: 5), (t) async {
+      if (isUpdating) return; // Prevent duplicate API calls if still processing
+
+      isUpdating = true; // Set flag to prevent multiple API calls
       var newData = await fetchData(); // Fetch API data
+      isUpdating = false; // Reset flag after fetching
 
       if (newData == null) return;
 
-      // Check if any value increased
+      bool shouldExpand = false;
+      int? expandIndex;
+
       if (newData['noOfExecution'] > prevExecutions) {
-        _expandContainer(0);
+        expandIndex = 0;
         prevExecutions = newData['noOfExecution'];
-      } else if (newData['totalUsers'] > prevTotalUsers) {
-        _expandContainer(1);
+        shouldExpand = true;
+      }
+      if (newData['totalUsers'] > prevTotalUsers) {
+        expandIndex = 1;
         prevTotalUsers = newData['totalUsers'];
-      } else if (newData['noOfTeams'] > prevNoOfTeams) {
-        _expandContainer(2);
+        shouldExpand = true;
+      }
+      if (newData['noOfTeams'] > prevNoOfTeams) {
+        expandIndex = 2;
         prevNoOfTeams = newData['noOfTeams'];
+        shouldExpand = true;
+      }
+
+      if (shouldExpand && expandIndex != null) {
+        _expandContainer(expandIndex);
       }
     });
   }
+
+// Prevents UI from continuously triggering API calls
+  bool isUpdating = false;
 
   void _expandContainer(int index) {
     shouldHideOthers.value = true;
@@ -43,4 +62,5 @@ class CardExpansionController extends GetxController {
       shouldHideOthers.value = false;
     });
   }
+
 }

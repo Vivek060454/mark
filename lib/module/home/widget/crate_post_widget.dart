@@ -316,7 +316,7 @@ class _DialogPostState extends State<DialogPost> {
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
-      child: Obx(() => homeController.isLoadingPost.value
+      child: Obx(() => (homeController.isLoadingPost.value||homeController.isCompressing.value)
           ? SingleChildScrollView(
             child: Center(
                     child: SizedBox(
@@ -580,19 +580,19 @@ class _DialogPostState extends State<DialogPost> {
                       mainAxisSize: MainAxisSize.min, // Ensures it takes minimal space
                       crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      if (homeController.isCompressing.value)
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            AppText(
-                                text: " ${homeController.compressionProgress.value.toStringAsFixed(0)}%",
-                                color: Colors.black,
-                                fontSize: 14.dp),
-                            const WaveDots(
-                              color: AppColors.primaryColor1,
-                            )
-                          ],
-                        ),
+                      // if (homeController.isCompressing.value)
+                      //   Row(
+                      //     mainAxisAlignment: MainAxisAlignment.center,
+                      //     children: [
+                      //       AppText(
+                      //           text: " ${homeController.compressionProgress.value.toStringAsFixed(0)}%",
+                      //           color: Colors.black,
+                      //           fontSize: 14.dp),
+                      //       const WaveDots(
+                      //         color: AppColors.primaryColor1,
+                      //       )
+                      //     ],
+                      //   ),
                       Container(
                         width: 200,
                         height: 40,
