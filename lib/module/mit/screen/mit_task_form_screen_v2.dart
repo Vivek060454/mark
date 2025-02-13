@@ -34,8 +34,7 @@ class TaskFormScreenV2 extends StatefulWidget {
   final String? id;
   final List<int>? submittedAns;
 
-  const TaskFormScreenV2(
-      {super.key, required this.isEdit, this.id, this.submittedAns});
+  const TaskFormScreenV2({super.key, required this.isEdit, this.id, this.submittedAns});
 
   @override
   TaskFormScreenV2State createState() => TaskFormScreenV2State();
@@ -60,16 +59,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     int channelIndex = mitController.channelIndex.value;
 
 // Ensure index is valid
-    if (channelIndex < 0 ||
-        channelIndex >=
-            (mitController.channelDataModel.value.data?.length ?? 0)) {
+    if (channelIndex < 0 || channelIndex >= (mitController.channelDataModel.value.data?.length ?? 0)) {
       channelIndex = 0; // Default to first item
     }
 
 // Fetch milestones safely
-    var milestones =
-        mitController.channelDataModel.value.data?[channelIndex].milestones ??
-            [];
+    var milestones = mitController.channelDataModel.value.data?[channelIndex].milestones ?? [];
 
 // Ensure isExpand is initialized with correct length
 
@@ -101,12 +96,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
       mitController.outletNameCon.text = data.outletName ?? '';
       mitController.selectChannel.value = data.channelName ?? '';
       mitController.selectChannelId.value = data.channelId.toString() ?? '';
-      mitController.channelIndex.value = mitController
-              .channelDataModel.value.data
-              ?.indexWhere((channel) => channel.id == data.channelId) ??
-          -1;
-      final milestones =
-          mitController.editFormDataModel.value.data?.milestones ?? [];
+      mitController.channelIndex.value = mitController.channelDataModel.value.data?.indexWhere((channel) => channel.id == data.channelId) ?? -1;
+      final milestones = mitController.editFormDataModel.value.data?.milestones ?? [];
       log('milestones length ${milestones.length}');
 
       final orderTasks = data.ordertask ?? [];
@@ -128,8 +119,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         );
 
         if (matchedTask.toString() != 'null' && matchedTask.optionId != null) {
-          mitController.answerList[milestones.indexOf(milestone)].value =
-              matchedTask.optionId.toString();
+          mitController.answerList[milestones.indexOf(milestone)].value = matchedTask.optionId.toString();
           log('mitController.answerList ${mitController.answerList.length}');
         } else {
           mitController.answerList[milestones.indexOf(milestone)].value = '';
@@ -144,8 +134,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           }
 
           mitController.argDataList[milestones.indexOf(milestone)].clear();
-          mitController.argDataList[milestones.indexOf(milestone)]
-              .addAll(localImagePaths);
+          mitController.argDataList[milestones.indexOf(milestone)].addAll(localImagePaths);
         }
       }
       mitController.isLoadingImages.value = false;
@@ -180,14 +169,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             );
           } else if (
               // Check if value contains only alphanumeric characters and spaces
-              !RegExp(r'^[a-zA-Z0-9\s]+$')
-                  .hasMatch(mitController.outletNameCon.text)) {
+              !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: 'Only letters, numbers, and spaces are allowed',
             );
-          } else if (mitController.selectChannel.value.isEmpty ||
-              mitController.selectChannelId.value.isEmpty) {
+          } else if (mitController.selectChannel.value.isEmpty || mitController.selectChannelId.value.isEmpty) {
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: 'Please select channel',
@@ -195,12 +182,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           } else {
             log('answer length ${mitController.answerList.length}');
             log('0');
-            bool answerListValidation =
-                mitController.answerList.any((item) => item.isNotEmpty);
-            bool allAnswerListFilledUpValidation =
-                mitController.answerList.any((item) => item.isEmpty);
-            bool imageListValidation =
-                mitController.argDataList.any((item) => item.isNotEmpty);
+            bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
+            bool allAnswerListFilledUpValidation = mitController.answerList.any((item) => item.isEmpty);
+            bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
             // bool mismatchedAnswerImage = false;
             // bool validPairFound = false;
 
@@ -237,26 +221,11 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 outletName: mitController.outletNameCon.text,
                 channelName: mitController.selectChannel.value,
                 channelId: mitController.selectChannelId.value,
-                isApproved1:
-                    mitController.imageSelected.value.split('+').first == '0'
-                        ? '1'
-                        : '0',
-                isApproved2:
-                    mitController.imageSelected.value.split('+').first == '1'
-                        ? '1'
-                        : '0',
-                isApproved3:
-                    mitController.imageSelected.value.split('+').first == '2'
-                        ? '1'
-                        : '0',
-                isApproved4:
-                    mitController.imageSelected.value.split('+').first == '3'
-                        ? '1'
-                        : '0',
-                isApproved5:
-                    mitController.imageSelected.value.split('+').first == '4'
-                        ? '1'
-                        : '0',
+                isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                 createdAt: DateTime.now().toString().split('.').first,
                 isSynced: false,
                 userId: AppSharedPreference.getRlId.toString(),
@@ -289,41 +258,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     outletName: mitController.outletNameCon.text,
                     channelName: mitController.selectChannel.value,
                     channelId: mitController.selectChannelId.value,
-                    ml1Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[0]
-                            .id
-                            .toString() ??
-                        '',
+                    ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                     ml1Ans: mitController.answerList[0].value,
                     ml1Img: mitController.argDataList[0],
-                    isApproved1:
-                        mitController.imageSelected.value.split('+').first ==
-                                '0'
-                            ? '1'
-                            : '0',
-                    isApproved2:
-                        mitController.imageSelected.value.split('+').first ==
-                                '1'
-                            ? '1'
-                            : '0',
-                    isApproved3:
-                        mitController.imageSelected.value.split('+').first ==
-                                '2'
-                            ? '1'
-                            : '0',
-                    isApproved4:
-                        mitController.imageSelected.value.split('+').first ==
-                                '3'
-                            ? '1'
-                            : '0',
-                    isApproved5:
-                        mitController.imageSelected.value.split('+').first ==
-                                '4'
-                            ? '1'
-                            : '0',
+                    isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                    isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                    isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                    isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                    isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                     createdAt: DateTime.now().toString().split('.').first,
                     isSynced: false,
                     userId: AppSharedPreference.getRlId.toString(),
@@ -340,51 +282,17 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     outletName: mitController.outletNameCon.text,
                     channelName: mitController.selectChannel.value,
                     channelId: mitController.selectChannelId.value,
-                    ml1Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[0]
-                            .id
-                            .toString() ??
-                        '',
+                    ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                     ml1Ans: mitController.answerList[0].value,
                     ml1Img: mitController.argDataList[0],
-                    ml2Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[1]
-                            .id
-                            .toString() ??
-                        '',
+                    ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                     ml2Ans: mitController.answerList[1].value,
                     ml2Img: mitController.argDataList[1],
-                    isApproved1:
-                        mitController.imageSelected.value.split('+').first ==
-                                '0'
-                            ? '1'
-                            : '0',
-                    isApproved2:
-                        mitController.imageSelected.value.split('+').first ==
-                                '1'
-                            ? '1'
-                            : '0',
-                    isApproved3:
-                        mitController.imageSelected.value.split('+').first ==
-                                '2'
-                            ? '1'
-                            : '0',
-                    isApproved4:
-                        mitController.imageSelected.value.split('+').first ==
-                                '3'
-                            ? '1'
-                            : '0',
-                    isApproved5:
-                        mitController.imageSelected.value.split('+').first ==
-                                '4'
-                            ? '1'
-                            : '0',
+                    isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                    isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                    isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                    isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                    isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                     createdAt: DateTime.now().toString().split('.').first,
                     isSynced: false,
                     userId: AppSharedPreference.getRlId.toString(),
@@ -402,61 +310,20 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     outletName: mitController.outletNameCon.text,
                     channelName: mitController.selectChannel.value,
                     channelId: mitController.selectChannelId.value,
-                    ml1Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[0]
-                            .id
-                            .toString() ??
-                        '',
+                    ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                     ml1Ans: mitController.answerList[0].value,
                     ml1Img: mitController.argDataList[0],
-                    ml2Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[1]
-                            .id
-                            .toString() ??
-                        '',
+                    ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                     ml2Ans: mitController.answerList[1].value,
                     ml2Img: mitController.argDataList[1],
-                    ml3Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[2]
-                            .id
-                            .toString() ??
-                        '',
+                    ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ?? '',
                     ml3Ans: mitController.answerList[2].value,
                     ml3Img: mitController.argDataList[2],
-                    isApproved1:
-                        mitController.imageSelected.value.split('+').first ==
-                                '0'
-                            ? '1'
-                            : '0',
-                    isApproved2:
-                        mitController.imageSelected.value.split('+').first ==
-                                '1'
-                            ? '1'
-                            : '0',
-                    isApproved3:
-                        mitController.imageSelected.value.split('+').first ==
-                                '2'
-                            ? '1'
-                            : '0',
-                    isApproved4:
-                        mitController.imageSelected.value.split('+').first ==
-                                '3'
-                            ? '1'
-                            : '0',
-                    isApproved5:
-                        mitController.imageSelected.value.split('+').first ==
-                                '4'
-                            ? '1'
-                            : '0',
+                    isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                    isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                    isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                    isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                    isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                     createdAt: DateTime.now().toString().split('.').first,
                     isSynced: false,
                     userId: AppSharedPreference.getRlId.toString(),
@@ -471,71 +338,23 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     outletName: mitController.outletNameCon.text,
                     channelName: mitController.selectChannel.value,
                     channelId: mitController.selectChannelId.value,
-                    ml1Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[0]
-                            .id
-                            .toString() ??
-                        '',
+                    ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                     ml1Ans: mitController.answerList[0].value,
                     ml1Img: mitController.argDataList[0],
-                    ml2Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[1]
-                            .id
-                            .toString() ??
-                        '',
+                    ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                     ml2Ans: mitController.answerList[1].value,
                     ml2Img: mitController.argDataList[1],
-                    ml3Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[2]
-                            .id
-                            .toString() ??
-                        '',
+                    ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ?? '',
                     ml3Ans: mitController.answerList[2].value,
                     ml3Img: mitController.argDataList[2],
-                    ml4Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[3]
-                            .id
-                            .toString() ??
-                        '',
+                    ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ?? '',
                     ml4Ans: mitController.answerList[3].value,
                     ml4Img: mitController.argDataList[3],
-                    isApproved1:
-                        mitController.imageSelected.value.split('+').first ==
-                                '0'
-                            ? '1'
-                            : '0',
-                    isApproved2:
-                        mitController.imageSelected.value.split('+').first ==
-                                '1'
-                            ? '1'
-                            : '0',
-                    isApproved3:
-                        mitController.imageSelected.value.split('+').first ==
-                                '2'
-                            ? '1'
-                            : '0',
-                    isApproved4:
-                        mitController.imageSelected.value.split('+').first ==
-                                '3'
-                            ? '1'
-                            : '0',
-                    isApproved5:
-                        mitController.imageSelected.value.split('+').first ==
-                                '4'
-                            ? '1'
-                            : '0',
+                    isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                    isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                    isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                    isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                    isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                     createdAt: DateTime.now().toString().split('.').first,
                     isSynced: false,
                     userId: AppSharedPreference.getRlId.toString(),
@@ -549,81 +368,26 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     outletName: mitController.outletNameCon.text,
                     channelName: mitController.selectChannel.value,
                     channelId: mitController.selectChannelId.value,
-                    ml1Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[0]
-                            .id
-                            .toString() ??
-                        '',
+                    ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                     ml1Ans: mitController.answerList[0].value,
                     ml1Img: mitController.argDataList[0],
-                    ml2Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[1]
-                            .id
-                            .toString() ??
-                        '',
+                    ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                     ml2Ans: mitController.answerList[1].value,
                     ml2Img: mitController.argDataList[1],
-                    ml3Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[2]
-                            .id
-                            .toString() ??
-                        '',
+                    ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ?? '',
                     ml3Ans: mitController.answerList[2].value,
                     ml3Img: mitController.argDataList[2],
-                    ml4Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[3]
-                            .id
-                            .toString() ??
-                        '',
+                    ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ?? '',
                     ml4Ans: mitController.answerList[3].value,
                     ml4Img: mitController.argDataList[3],
-                    ml5Que: mitController
-                            .channelDataModel
-                            .value
-                            .data?[mitController.channelIndex.value]
-                            .milestones?[4]
-                            .id
-                            .toString() ??
-                        '',
+                    ml5Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ?? '',
                     ml5Ans: mitController.answerList[4].value,
                     ml5Img: mitController.argDataList[4],
-                    isApproved1:
-                        mitController.imageSelected.value.split('+').first ==
-                                '0'
-                            ? '1'
-                            : '0',
-                    isApproved2:
-                        mitController.imageSelected.value.split('+').first ==
-                                '1'
-                            ? '1'
-                            : '0',
-                    isApproved3:
-                        mitController.imageSelected.value.split('+').first ==
-                                '2'
-                            ? '1'
-                            : '0',
-                    isApproved4:
-                        mitController.imageSelected.value.split('+').first ==
-                                '3'
-                            ? '1'
-                            : '0',
-                    isApproved5:
-                        mitController.imageSelected.value.split('+').first ==
-                                '4'
-                            ? '1'
-                            : '0',
+                    isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                    isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                    isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                    isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                    isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                     createdAt: DateTime.now().toString().split('.').first,
                     isSynced: false,
                     userId: AppSharedPreference.getRlId.toString(),
@@ -639,9 +403,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
       child: Scaffold(
         backgroundColor: AppColors.white,
         appBar: AppBar(
-          bottom: PreferredSize(
-              preferredSize: Size(screenWidth, screenHeight * 0.03),
-              child: Container()),
+          bottom: PreferredSize(preferredSize: Size(screenWidth, screenHeight * 0.03), child: Container()),
           actions: const [MenuOption()],
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
@@ -658,15 +420,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       );
                     } else if (
                         // Check if value contains only alphanumeric characters and spaces
-                        !RegExp(r'^[a-zA-Z0-9\s]+$')
-                            .hasMatch(mitController.outletNameCon.text)) {
+                        !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
                       AppSnackBar.showSnackBar(
                         title: 'Error',
-                        message:
-                            'Only letters, numbers, and spaces are allowed',
+                        message: 'Only letters, numbers, and spaces are allowed',
                       );
-                    } else if (mitController.selectChannel.value.isEmpty ||
-                        mitController.selectChannelId.value.isEmpty) {
+                    } else if (mitController.selectChannel.value.isEmpty || mitController.selectChannelId.value.isEmpty) {
                       AppSnackBar.showSnackBar(
                         title: 'Error',
                         message: 'Please select channel',
@@ -674,12 +433,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     } else {
                       log('answer length ${mitController.answerList.length}');
                       log('0');
-                      bool answerListValidation = mitController.answerList
-                          .any((item) => item.isNotEmpty);
-                      bool allAnswerListFilledUpValidation =
-                          mitController.answerList.any((item) => item.isEmpty);
-                      bool imageListValidation = mitController.argDataList
-                          .any((item) => item.isNotEmpty);
+                      bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
+                      bool allAnswerListFilledUpValidation = mitController.answerList.any((item) => item.isEmpty);
+                      bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
                       // bool mismatchedAnswerImage = false;
                       // bool validPairFound = false;
 
@@ -716,36 +472,11 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           outletName: mitController.outletNameCon.text,
                           channelName: mitController.selectChannel.value,
                           channelId: mitController.selectChannelId.value,
-                          isApproved1: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '0'
-                              ? '1'
-                              : '0',
-                          isApproved2: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '1'
-                              ? '1'
-                              : '0',
-                          isApproved3: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '2'
-                              ? '1'
-                              : '0',
-                          isApproved4: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '3'
-                              ? '1'
-                              : '0',
-                          isApproved5: mitController.imageSelected.value
-                                      .split('+')
-                                      .first ==
-                                  '4'
-                              ? '1'
-                              : '0',
+                          isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                          isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                          isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                          isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                          isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                           createdAt: DateTime.now().toString().split('.').first,
                           isSynced: false,
                           userId: AppSharedPreference.getRlId.toString(),
@@ -762,8 +493,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       else {
                         log('1');
 
-                        if (!imageListValidation &&
-                            !allAnswerListFilledUpValidation) {
+                        if (!imageListValidation && !allAnswerListFilledUpValidation) {
                           AppSnackBar.showSnackBar(
                             title: 'Error',
                             message: 'Please upload at least one image',
@@ -779,48 +509,15 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               outletName: mitController.outletNameCon.text,
                               channelName: mitController.selectChannel.value,
                               channelId: mitController.selectChannelId.value,
-                              ml1Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[0]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                               ml1Ans: mitController.answerList[0].value,
                               ml1Img: mitController.argDataList[0],
-                              isApproved1: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '0'
-                                  ? '1'
-                                  : '0',
-                              isApproved2: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '1'
-                                  ? '1'
-                                  : '0',
-                              isApproved3: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '2'
-                                  ? '1'
-                                  : '0',
-                              isApproved4: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '3'
-                                  ? '1'
-                                  : '0',
-                              isApproved5: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '4'
-                                  ? '1'
-                                  : '0',
-                              createdAt:
-                                  DateTime.now().toString().split('.').first,
+                              isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                              isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                              isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                              isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                              isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                              createdAt: DateTime.now().toString().split('.').first,
                               isSynced: false,
                               userId: AppSharedPreference.getRlId.toString(),
                             );
@@ -836,58 +533,18 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               outletName: mitController.outletNameCon.text,
                               channelName: mitController.selectChannel.value,
                               channelId: mitController.selectChannelId.value,
-                              ml1Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[0]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                               ml1Ans: mitController.answerList[0].value,
                               ml1Img: mitController.argDataList[0],
-                              ml2Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[1]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                               ml2Ans: mitController.answerList[1].value,
                               ml2Img: mitController.argDataList[1],
-                              isApproved1: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '0'
-                                  ? '1'
-                                  : '0',
-                              isApproved2: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '1'
-                                  ? '1'
-                                  : '0',
-                              isApproved3: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '2'
-                                  ? '1'
-                                  : '0',
-                              isApproved4: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '3'
-                                  ? '1'
-                                  : '0',
-                              isApproved5: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '4'
-                                  ? '1'
-                                  : '0',
-                              createdAt:
-                                  DateTime.now().toString().split('.').first,
+                              isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                              isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                              isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                              isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                              isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                              createdAt: DateTime.now().toString().split('.').first,
                               isSynced: false,
                               userId: AppSharedPreference.getRlId.toString(),
                             );
@@ -904,68 +561,21 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               outletName: mitController.outletNameCon.text,
                               channelName: mitController.selectChannel.value,
                               channelId: mitController.selectChannelId.value,
-                              ml1Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[0]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                               ml1Ans: mitController.answerList[0].value,
                               ml1Img: mitController.argDataList[0],
-                              ml2Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[1]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                               ml2Ans: mitController.answerList[1].value,
                               ml2Img: mitController.argDataList[1],
-                              ml3Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[2]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ?? '',
                               ml3Ans: mitController.answerList[2].value,
                               ml3Img: mitController.argDataList[2],
-                              isApproved1: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '0'
-                                  ? '1'
-                                  : '0',
-                              isApproved2: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '1'
-                                  ? '1'
-                                  : '0',
-                              isApproved3: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '2'
-                                  ? '1'
-                                  : '0',
-                              isApproved4: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '3'
-                                  ? '1'
-                                  : '0',
-                              isApproved5: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '4'
-                                  ? '1'
-                                  : '0',
-                              createdAt:
-                                  DateTime.now().toString().split('.').first,
+                              isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                              isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                              isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                              isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                              isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                              createdAt: DateTime.now().toString().split('.').first,
                               isSynced: false,
                               userId: AppSharedPreference.getRlId.toString(),
                             );
@@ -979,78 +589,24 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               outletName: mitController.outletNameCon.text,
                               channelName: mitController.selectChannel.value,
                               channelId: mitController.selectChannelId.value,
-                              ml1Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[0]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                               ml1Ans: mitController.answerList[0].value,
                               ml1Img: mitController.argDataList[0],
-                              ml2Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[1]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                               ml2Ans: mitController.answerList[1].value,
                               ml2Img: mitController.argDataList[1],
-                              ml3Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[2]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ?? '',
                               ml3Ans: mitController.answerList[2].value,
                               ml3Img: mitController.argDataList[2],
-                              ml4Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[3]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ?? '',
                               ml4Ans: mitController.answerList[3].value,
                               ml4Img: mitController.argDataList[3],
-                              isApproved1: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '0'
-                                  ? '1'
-                                  : '0',
-                              isApproved2: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '1'
-                                  ? '1'
-                                  : '0',
-                              isApproved3: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '2'
-                                  ? '1'
-                                  : '0',
-                              isApproved4: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '3'
-                                  ? '1'
-                                  : '0',
-                              isApproved5: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '4'
-                                  ? '1'
-                                  : '0',
-                              createdAt:
-                                  DateTime.now().toString().split('.').first,
+                              isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                              isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                              isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                              isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                              isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                              createdAt: DateTime.now().toString().split('.').first,
                               isSynced: false,
                               userId: AppSharedPreference.getRlId.toString(),
                             );
@@ -1063,88 +619,27 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               outletName: mitController.outletNameCon.text,
                               channelName: mitController.selectChannel.value,
                               channelId: mitController.selectChannelId.value,
-                              ml1Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[0]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ?? '',
                               ml1Ans: mitController.answerList[0].value,
                               ml1Img: mitController.argDataList[0],
-                              ml2Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[1]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ?? '',
                               ml2Ans: mitController.answerList[1].value,
                               ml2Img: mitController.argDataList[1],
-                              ml3Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[2]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ?? '',
                               ml3Ans: mitController.answerList[2].value,
                               ml3Img: mitController.argDataList[2],
-                              ml4Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[3]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ?? '',
                               ml4Ans: mitController.answerList[3].value,
                               ml4Img: mitController.argDataList[3],
-                              ml5Que: mitController
-                                      .channelDataModel
-                                      .value
-                                      .data?[mitController.channelIndex.value]
-                                      .milestones?[4]
-                                      .id
-                                      .toString() ??
-                                  '',
+                              ml5Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ?? '',
                               ml5Ans: mitController.answerList[4].value,
                               ml5Img: mitController.argDataList[4],
-                              isApproved1: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '0'
-                                  ? '1'
-                                  : '0',
-                              isApproved2: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '1'
-                                  ? '1'
-                                  : '0',
-                              isApproved3: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '2'
-                                  ? '1'
-                                  : '0',
-                              isApproved4: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '3'
-                                  ? '1'
-                                  : '0',
-                              isApproved5: mitController.imageSelected.value
-                                          .split('+')
-                                          .first ==
-                                      '4'
-                                  ? '1'
-                                  : '0',
-                              createdAt:
-                                  DateTime.now().toString().split('.').first,
+                              isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                              isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                              isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                              isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                              isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                              createdAt: DateTime.now().toString().split('.').first,
                               isSynced: false,
                               userId: AppSharedPreference.getRlId.toString(),
                             );
@@ -1162,9 +657,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           ),
         ),
         body: Obx(
-          () => mitController.isEditDataLoading.value ||
-                  mitController.isChannelLoading.value ||
-                  mitController.isLoadingImages.value
+          () => mitController.isEditDataLoading.value || mitController.isChannelLoading.value || mitController.isLoadingImages.value
               ? loadingWidget()
               : Padding(
                   padding: const EdgeInsets.all(16.0),
@@ -1234,8 +727,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   ],
                 ),*/
                       SizedBox(height: screenHeight * 0.04),
-                      if (mitController.selectChannelId.value.isNotEmpty &&
-                          mitController.channelIndex.value != -1)
+                      if (mitController.selectChannelId.value.isNotEmpty && mitController.channelIndex.value != -1)
                         /*Expanded(
                           child: ListView.builder(
                             itemCount: mitController
@@ -1393,45 +885,27 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           ),
                         ),*/
                         Container(
-                          height: 400,
-                          width: 400,
+                          height: screenHeight * 0.46,
+                          width: screenWidth * 1.0,
                           child: Swiper(
                             controller: _swiperController,
-                            itemCount: mitController
-                                    .channelDataModel
-                                    .value
-                                    .data?[mitController.channelIndex.value]
-                                    .milestones
-                                    ?.length ??
-                                0,
+                            itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
                             index: currentPage,
-                            viewportFraction: 0.6,
-                            scale: 0.9,
+                            // viewportFraction: 8.2,
+                            // scale: 7.1,
                             onIndexChanged: (int index) {
                               isExpand?[index] = false;
 
                               setState(() {
-                                currentPage =
-                                    index; // Update the currentPage or use it directly
+                                currentPage = index; // Update the currentPage or use it directly
                               });
-                              print(
-                                  "Current index: $index"); // Or perform any logic with the current index
+                              print("Current index: $index"); // Or perform any logic with the current index
                             },
                             itemBuilder: (BuildContext context, int index) {
-                              var data = mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones?[index];
-                              var itemCount = mitController
-                                  .channelDataModel
-                                  .value
-                                  .data?[mitController.channelIndex.value]
-                                  .milestones
-                                  ?.length;
+                              var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+                              var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
                               return FlipCard(
                                 isExpanded: isExpand?[index] ?? false,
-
                                 frontWidget: ClipRRect(
                                   borderRadius: BorderRadius.circular(16),
                                   child: Stack(
@@ -1441,39 +915,34 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         child: Row(
                                           children: [
                                             Container(
-                                              height: 410,
-                                              width: 290,
+                                              height: screenHeight * 0.45,
+                                              width: screenWidth * 0.63,
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                               ),
-                                              foregroundDecoration:
-                                                  BoxDecoration(
+                                              foregroundDecoration: BoxDecoration(
                                                 image: DecorationImage(
-                                                  image: NetworkImage(
-                                                      data?.image ?? ''),
+                                                  image: NetworkImage(data?.image ?? ''),
                                                   fit: BoxFit.contain,
                                                 ),
                                               ),
                                             ),
+                                            Spacer(),
                                             Container(
-                                              height: 400,
-                                              width: 10,
-                                              color: (mitController
-                                                          .answerList[index]
-                                                          .value
-                                                          .isNotEmpty &&
-                                                      mitController
-                                                          .argDataList[index]
-                                                          .isNotEmpty)
-                                                  ? getRandomColorForIndex(
-                                                      index, [
-                                                      AppColors.green
-                                                          .withOpacity(0.5)
+                                              height: screenHeight * 0.45,
+                                              width: screenWidth * 0.033,
+                                              color: (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty)
+                                                  ? getRandomColorForIndex(index, [
+                                                      AppColors.green.withOpacity(0.5),
+                                                      AppColors.green.withOpacity(
+                                                        0.4,
+                                                      ),
+                                                      AppColors.green.withOpacity(0.3)
                                                     ])
-                                                  : getRandomColorForIndex(
-                                                      index, [
-                                                      AppColors.red
-                                                          .withOpacity(0.5)
+                                                  : getRandomColorForIndex(index, [
+                                                      AppColors.red.withOpacity(0.5),
+                                                      AppColors.red.withOpacity(0.4),
+                                                      AppColors.red.withOpacity(0.3)
                                                     ]),
                                             )
                                             // (widget.submittedAns != null &&
@@ -1495,17 +964,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                   isExpand?[index] = true;
                                                 });
                                               },
-                                              child: SvgPicture.asset(
-                                                  IconsAsset.taskBackground))),
+                                              child: SvgPicture.asset(IconsAsset.taskBackground))),
                                       Padding(
                                         padding: const EdgeInsets.all(16.0),
                                         child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
+                                          crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
                                             Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
+                                              mainAxisAlignment: MainAxisAlignment.end,
                                               children: [
                                                 AppText(
                                                   text: 'Task ${index + 1}',
@@ -1529,23 +995,20 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                 });
                                               },
                                               child: Container(
-                                                padding: EdgeInsets.all(10),
-                                                decoration: BoxDecoration(
-                                                  color: AppColors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: AppColors.black
-                                                          .withOpacity(0.2),
-                                                      offset: Offset(0, 2),
-                                                      spreadRadius: 3,
-                                                      blurRadius: 2,
-                                                    ),
-                                                  ],
-                                                ),
-                                                child:IconWidget(image: IconsAsset.arrowSpread)
-                                              ),
+                                                  padding: EdgeInsets.all(10),
+                                                  decoration: BoxDecoration(
+                                                    color: AppColors.white,
+                                                    borderRadius: BorderRadius.circular(10),
+                                                    boxShadow: [
+                                                      BoxShadow(
+                                                        color: AppColors.black.withOpacity(0.2),
+                                                        offset: Offset(0, 2),
+                                                        spreadRadius: 3,
+                                                        blurRadius: 2,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  child: IconWidget(image: IconsAsset.arrowSpread)),
                                             ),
                                           ],
                                         ),
@@ -1561,10 +1024,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
-                                        color: (mitController.answerList[index]
-                                                    .value.isNotEmpty &&
-                                                mitController.argDataList[index]
-                                                    .isNotEmpty)
+                                        color: (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty)
                                             ? AppColors.green
                                             : AppColors.red),
                                     // boxShadow: [
@@ -1579,8 +1039,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                   ),
                                   padding: EdgeInsets.all(15),
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Row(
                                         children: [
@@ -1605,28 +1064,29 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                 isExpand?[index] = false;
                                               });
                                             },
-                                            child: SvgPicture.asset(
-                                                "assets/icons/cancel.svg"),
+                                            child: SvgPicture.asset("assets/icons/cancel.svg"),
                                           ),
                                         ],
                                       ),
-                                      SizedBox(height: 10),
-                                      AppText(text: data?.title ?? "",fontWeight: FontWeight.w400,fontSize: 14.dp,color: AppColors.bottomTextColor,),
-                                      SizedBox(height: 10),
+                                      SizedBox(height: 5),
+                                      AppText(
+                                        text: data?.title ?? "",
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14.dp,
+                                        color: AppColors.bottomTextColor,
+                                      ),
+                                      SizedBox(height: 5),
                                       Row(
                                         children: [
                                           if (data?.link != null)
                                             MyRippleEffectWidget(
-                                              onTap: () async =>
-                                                  await launchURL(
-                                                      data?.link ?? ''),
+                                              onTap: () async => await launchURL(data?.link ?? ''),
                                               child: const AppText(
                                                 text: 'link',
                                                 fontSize: 14,
                                                 color: Colors.blue,
                                                 fontWeight: FontWeight.w600,
-                                                decoration:
-                                                    TextDecoration.underline,
+                                                decoration: TextDecoration.underline,
                                               ),
                                             ),
                                           const SizedBox(width: 10),
@@ -1638,38 +1098,21 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           ),
                                         ],
                                       ),
-                                      SizedBox(height: 10),
+                                      SizedBox(height: 5),
                                       ...List.generate(
                                         data?.milestoneoptions?.length ?? 0,
                                         (optionIndex) {
                                           return selectOptionRadio(
-                                            title: data
-                                                    ?.milestoneoptions?[
-                                                        optionIndex]
-                                                    .option ??
-                                                '-',
+                                            title: data?.milestoneoptions?[optionIndex].option ?? '-',
                                             onTap: () {
-                                              mitController.answerList[index]
-                                                  .value = (data
-                                                          ?.milestoneoptions?[
-                                                              optionIndex]
-                                                          .id ??
-                                                      0)
-                                                  .toString();
+                                              mitController.answerList[index].value = (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
                                               Get.forceAppUpdate();
                                             },
                                             isSelected: RxBool(
-                                              mitController.answerList[index]
-                                                      .value ==
-                                                  data
-                                                      ?.milestoneoptions?[
-                                                          optionIndex]
-                                                      .id
-                                                      .toString(),
+                                              mitController.answerList[index].value == data?.milestoneoptions?[optionIndex].id.toString(),
                                             ),
                                             onDoubleTap: () {
-                                              mitController
-                                                  .answerList[index].value = '';
+                                              mitController.answerList[index].value = '';
                                               Get.forceAppUpdate();
                                             },
                                           );
@@ -1691,21 +1134,31 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               },
                                               child: Container(
                                                 height: 100,
-
                                                 decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
+                                                  borderRadius: BorderRadius.circular(10),
                                                 ),
-                                                child:
-                                                    squareNetworkCacheImgWidget(
-                                                  radius: 10,
-                                                  imageUrl: data?.image ?? '',
-                                                  fit: BoxFit.cover,
-                                                  errorWidget: (p0, p1, p2) =>
-                                                      squareFileImage(
-                                                    imageUrl: data?.image ?? '',
-                                                    radius: 8,
-                                                  ),
+                                                child: Stack(
+                                                  fit: StackFit.expand,
+                                                  children: [
+                                                    Opacity(
+                                                      opacity: 0.8,
+                                                      child: squareNetworkCacheImgWidget(
+                                                        radius: 10,
+                                                        imageUrl: data?.image ?? '',
+                                                        fit: BoxFit.cover,
+                                                        errorWidget: (p0, p1, p2) => squareFileImage(
+                                                          imageUrl: data?.image ?? '',
+                                                          radius: 8,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Padding(
+                                                      padding: const EdgeInsets.all(30.0),
+                                                      child: SvgPicture.asset(
+                                                        IconsAsset.expand1,
+                                                      ),
+                                                    )
+                                                  ],
                                                 ),
                                               ),
                                             ),
@@ -1717,28 +1170,18 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               child: takeAPhotoRow(
                                                 data: data,
                                                 takeAPhotoOnTap: () async {
-                                                  Get.to(() =>
-                                                      FaceDetectCameraScreen(
-                                                          index: index));
+                                                  Get.to(() => FaceDetectCameraScreen(index: index));
                                                 },
-                                                argData: mitController
-                                                    .argDataList[index],
+                                                argData: mitController.argDataList[index],
                                                 clearFile: () {
-                                                  mitController
-                                                      .argDataList[index]
-                                                      .clear();
+                                                  mitController.argDataList[index].clear();
                                                   Get.forceAppUpdate();
                                                 },
                                                 noFileChosenOnTap: () {
-                                                  if (mitController
-                                                      .argDataList[index]
-                                                      .isNotEmpty) {
+                                                  if (mitController.argDataList[index].isNotEmpty) {
                                                     Get.dialog(
                                                       FullScreenImageViewer(
-                                                        imageUrl: mitController
-                                                                    .argDataList[
-                                                                index][0] ??
-                                                            '',
+                                                        imageUrl: mitController.argDataList[index][0] ?? '',
                                                       ),
                                                     );
                                                   }
@@ -1753,14 +1196,28 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           Padding(
-                                            padding: const EdgeInsets.only(left:25),
-                                            child: AppText(text: 'Reference image ',fontSize: 8.dp,fontWeight: FontWeight.w400,color: AppColors.grey,),
+                                            padding: const EdgeInsets.only(left: 25),
+                                            child: AppText(
+                                              text: 'Reference image ',
+                                              fontSize: 8.dp,
+                                              fontWeight: FontWeight.w400,
+                                              color: AppColors.grey,
+                                            ),
                                           ),
                                           Padding(
-                                            padding: const EdgeInsets.only(right:25),
-                                            child: AppText(text: 'Upload task image',fontSize: 8.dp,fontWeight: FontWeight.w400,color: AppColors.grey,),
+                                            padding: const EdgeInsets.only(right: 25),
+                                            child: Flexible(
+                                              child: AppText(
+                                                text: mitController.argDataList[index].isEmpty
+                                                    ? 'Upload task image'
+                                                    : mitController.argDataList[index][0].split('/').last,
+                                                fontSize: 8.dp,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppColors.grey,
+                                                softWrap: true,
+                                              ),
+                                            ),
                                           )
-
                                         ],
                                       ),
                                       SizedBox(
@@ -1768,26 +1225,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       ),
                                       Center(
                                         child: AppText(
-                                          text: (mitController.answerList[index]
-                                                      .value.isNotEmpty &&
-                                                  mitController
-                                                      .argDataList[index]
-                                                      .isNotEmpty)
-                                              ? AppString()
-                                                  .completed1
-                                                  .toUpperCase()
-                                              : AppString()
-                                                  .inCompleted
-                                                  .toUpperCase(),
-                                          color: (mitController
-                                                      .answerList[index]
-                                                      .value
-                                                      .isNotEmpty &&
-                                                  mitController
-                                                      .argDataList[index]
-                                                      .isNotEmpty)
+                                          text: (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty)
+                                              ? AppString().completed1.toUpperCase()
+                                              : AppString().inCompleted.toUpperCase(),
+                                          color: (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty)
                                               ? AppColors.green
-                                              : AppColors.selectedYellow,
+                                              : AppColors.redColor,
                                           fontSize: 14.dp,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -2042,6 +1485,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       //   ),
                       // ),
                       Spacer(),
+                      Center(child: AppText(text: "Tasks",color: AppColors.black,fontWeight: FontWeight.w600,)),
+                      SizedBox(height: 5,),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -2055,15 +1500,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 //   curve: Curves.fastLinearToSlowEaseIn,
                                 // );
                                 isExpand?.clear();
-                                List.generate(
-                                    mitController
-                                            .channelDataModel
-                                            .value
-                                            .data?[mitController
-                                                .channelIndex.value]
-                                            .milestones
-                                            ?.length ??
-                                        0,
+                                List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
                                     ((index) => isExpand?.add(false)));
 
                                 setState(() {});
@@ -2071,12 +1508,16 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               child: const Icon(
                                 Icons.arrow_back_ios,
                                 color: AppColors.redColor,
+                                size: 16,
                               )),
                           // if (currentPage > 0) const SizedBox(width: 16),
-                          Expanded(
-                            child: Center(
-                              child: SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
+                          Center(
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: SizedBox(
+                              width: screenWidth/(widget.submittedAns != null
+                                  ? widget.submittedAns?.length ?? 0
+                                  : mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -2084,61 +1525,33 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     ...List.generate(
                                         widget.submittedAns != null
                                             ? widget.submittedAns?.length ?? 0
-                                            : mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones
-                                                    ?.length ??
-                                                0, (index) {
+                                            : mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
+                                        (index) {
                                       // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
                                       return Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
+                                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                                         child: TweenAnimationBuilder<double>(
-                                          duration:
-                                              const Duration(milliseconds: 300),
+                                          duration: const Duration(milliseconds: 300),
                                           tween: Tween<double>(
                                             begin: 1.0,
-                                            end: index == currentPage
-                                                ? 1.3
-                                                : 1.0,
+                                            end: index == currentPage ? 1.3 : 1.0,
                                           ),
                                           builder: (context, scale, child) {
                                             return Transform.scale(
                                               scale: scale,
                                               child: Container(
-                                                width: index == currentPage
-                                                    ? 25
-                                                    : 22,
-                                                height: index == currentPage
-                                                    ? 25
-                                                    : 22,
+                                                width: index == currentPage ? 25 : 22,
+                                                height: index == currentPage ? 25 : 22,
                                                 decoration: BoxDecoration(
                                                   shape: BoxShape.circle,
-                                                  color: (mitController
-                                                              .answerList[index]
-                                                              .value
-                                                              .isNotEmpty &&
-                                                          mitController
-                                                              .argDataList[
-                                                                  index]
-                                                              .isNotEmpty)
+                                                  color: (mitController.answerList[index].value.isNotEmpty &&
+                                                          mitController.argDataList[index].isNotEmpty)
                                                       ? Colors.green
                                                       : Colors.grey.shade300,
                                                 ),
                                                 child: Center(
                                                   child: Icon(
-                                                    (mitController
-                                                                .answerList[
-                                                                    index]
-                                                                .value
-                                                                .isNotEmpty &&
-                                                            mitController
-                                                                .argDataList[
-                                                                    index]
-                                                                .isNotEmpty)
+                                                    (mitController.answerList[index].value.isNotEmpty && mitController.argDataList[index].isNotEmpty)
                                                         ? Icons.check
                                                         : Icons.close,
                                                     color: Colors.white,
@@ -2166,21 +1579,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 //   curve: Curves.fastLinearToSlowEaseIn,
                                 // );
                                 isExpand?.clear();
-                                List.generate(
-                                    mitController
-                                            .channelDataModel
-                                            .value
-                                            .data?[mitController
-                                                .channelIndex.value]
-                                            .milestones
-                                            ?.length ??
-                                        0,
+                                List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
                                     ((index) => isExpand?.add(false)));
                                 setState(() {});
                               },
-                              child: const Icon(
+                              child:  Icon(
                                 Icons.arrow_forward_ios,
                                 color: AppColors.redColor,
+                                size:16
                               )),
                         ],
                       ),
@@ -2190,26 +1596,19 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           onPressed: mitController.isSubmitLoading.value
                               ? () {}
                               : () async {
-                                  if (mitController.outletNameCon.text
-                                      .trim()
-                                      .isEmpty) {
+                                  if (mitController.outletNameCon.text.trim().isEmpty) {
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
                                       message: 'Please add outlet name',
                                     );
                                   } else if (
                                       // Check if value contains only alphanumeric characters and spaces
-                                      !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(
-                                          mitController.outletNameCon.text)) {
+                                      !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
-                                      message:
-                                          'Only letters, numbers, and spaces are allowed',
+                                      message: 'Only letters, numbers, and spaces are allowed',
                                     );
-                                  } else if (mitController
-                                          .selectChannel.value.isEmpty ||
-                                      mitController
-                                          .selectChannelId.value.isEmpty) {
+                                  } else if (mitController.selectChannel.value.isEmpty || mitController.selectChannelId.value.isEmpty) {
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
                                       message: 'Please select channel',
@@ -2217,15 +1616,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                   } else {
                                     log('answer length ${mitController.answerList.length}');
                                     log('0');
-                                    bool answerListValidation = mitController
-                                        .answerList
-                                        .any((item) => item.isNotEmpty);
-                                    bool allAnswerListFilledUpValidation =
-                                        mitController.answerList
-                                            .any((item) => item.isEmpty);
-                                    bool imageListValidation = mitController
-                                        .argDataList
-                                        .any((item) => item.isNotEmpty);
+                                    bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
+                                    bool allAnswerListFilledUpValidation = mitController.answerList.any((item) => item.isEmpty);
+                                    bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
                                     // bool mismatchedAnswerImage = false;
                                     // bool validPairFound = false;
 
@@ -2259,8 +1652,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     if (!answerListValidation) {
                                       AppSnackBar.showSnackBar(
                                         title: 'Error',
-                                        message:
-                                            'Please answer at least one question',
+                                        message: 'Please answer at least one question',
                                       );
                                     }
                                     //   else if (mismatchedAnswerImage) {
@@ -2272,351 +1664,131 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     else {
                                       log('1');
 
-                                      if (!imageListValidation &&
-                                          !allAnswerListFilledUpValidation) {
+                                      if (!imageListValidation && !allAnswerListFilledUpValidation) {
                                         AppSnackBar.showSnackBar(
                                           title: 'Error',
-                                          message:
-                                              'Please upload at least one image',
+                                          message: 'Please upload at least one image',
                                         );
                                         log('2');
                                       } else {
                                         log('3');
 
                                         ///
-                                        if (mitController.answerList.length ==
-                                            3) {
+                                        if (mitController.answerList.length == 3) {
                                           log('4');
 
                                           final newOutlet = Outlet(
-                                            orderId:
-                                                widget.isEdit ? widget.id : '',
-                                            outletName: mitController
-                                                .outletNameCon.text,
-                                            channelName: mitController
-                                                .selectChannel.value,
-                                            channelId: mitController
-                                                .selectChannelId.value,
-                                            ml1Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[0]
-                                                    .id
+                                            orderId: widget.isEdit ? widget.id : '',
+                                            outletName: mitController.outletNameCon.text,
+                                            channelName: mitController.selectChannel.value,
+                                            channelId: mitController.selectChannelId.value,
+                                            ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
                                                     .toString() ??
                                                 '',
-                                            ml1Ans: mitController
-                                                .answerList[0].value,
-                                            ml1Img:
-                                                mitController.argDataList[0],
-                                            ml2Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[1]
-                                                    .id
+                                            ml1Ans: mitController.answerList[0].value,
+                                            ml1Img: mitController.argDataList[0],
+                                            ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
                                                     .toString() ??
                                                 '',
-                                            ml2Ans: mitController
-                                                .answerList[1].value,
-                                            ml2Img:
-                                                mitController.argDataList[1],
-                                            ml3Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[2]
-                                                    .id
+                                            ml2Ans: mitController.answerList[1].value,
+                                            ml2Img: mitController.argDataList[1],
+                                            ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
                                                     .toString() ??
                                                 '',
-                                            ml3Ans: mitController
-                                                .answerList[2].value,
-                                            ml3Img:
-                                                mitController.argDataList[2],
-                                            isApproved1: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '0'
-                                                ? '1'
-                                                : '0',
-                                            isApproved2: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '1'
-                                                ? '1'
-                                                : '0',
-                                            isApproved3: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '2'
-                                                ? '1'
-                                                : '0',
-                                            isApproved4: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '3'
-                                                ? '1'
-                                                : '0',
-                                            isApproved5: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '4'
-                                                ? '1'
-                                                : '0',
-                                            createdAt: DateTime.now()
-                                                .toString()
-                                                .split('.')
-                                                .first,
+                                            ml3Ans: mitController.answerList[2].value,
+                                            ml3Img: mitController.argDataList[2],
+                                            isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                                            isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                                            isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                                            isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                                            isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                                            createdAt: DateTime.now().toString().split('.').first,
                                             isSynced: false,
-                                            userId: AppSharedPreference.getRlId
-                                                .toString(),
+                                            userId: AppSharedPreference.getRlId.toString(),
                                           );
 
-                                          await mitController
-                                              .addOutlet(newOutlet);
-                                        } else if (mitController
-                                                .answerList.length ==
-                                            4) {
+                                          await mitController.addOutlet(newOutlet);
+                                        } else if (mitController.answerList.length == 4) {
                                           log('5');
 
                                           final newOutlet = Outlet(
-                                            orderId:
-                                                widget.isEdit ? widget.id : '',
-                                            outletName: mitController
-                                                .outletNameCon.text,
-                                            channelName: mitController
-                                                .selectChannel.value,
-                                            channelId: mitController
-                                                .selectChannelId.value,
-                                            ml1Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[0]
-                                                    .id
+                                            orderId: widget.isEdit ? widget.id : '',
+                                            outletName: mitController.outletNameCon.text,
+                                            channelName: mitController.selectChannel.value,
+                                            channelId: mitController.selectChannelId.value,
+                                            ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
                                                     .toString() ??
                                                 '',
-                                            ml1Ans: mitController
-                                                .answerList[0].value,
-                                            ml1Img:
-                                                mitController.argDataList[0],
-                                            ml2Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[1]
-                                                    .id
+                                            ml1Ans: mitController.answerList[0].value,
+                                            ml1Img: mitController.argDataList[0],
+                                            ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
                                                     .toString() ??
                                                 '',
-                                            ml2Ans: mitController
-                                                .answerList[1].value,
-                                            ml2Img:
-                                                mitController.argDataList[1],
-                                            ml3Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[2]
-                                                    .id
+                                            ml2Ans: mitController.answerList[1].value,
+                                            ml2Img: mitController.argDataList[1],
+                                            ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
                                                     .toString() ??
                                                 '',
-                                            ml3Ans: mitController
-                                                .answerList[2].value,
-                                            ml3Img:
-                                                mitController.argDataList[2],
-                                            ml4Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[3]
-                                                    .id
+                                            ml3Ans: mitController.answerList[2].value,
+                                            ml3Img: mitController.argDataList[2],
+                                            ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
                                                     .toString() ??
                                                 '',
-                                            ml4Ans: mitController
-                                                .answerList[3].value,
-                                            ml4Img:
-                                                mitController.argDataList[3],
-                                            isApproved1: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '0'
-                                                ? '1'
-                                                : '0',
-                                            isApproved2: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '1'
-                                                ? '1'
-                                                : '0',
-                                            isApproved3: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '2'
-                                                ? '1'
-                                                : '0',
-                                            isApproved4: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '3'
-                                                ? '1'
-                                                : '0',
-                                            isApproved5: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '4'
-                                                ? '1'
-                                                : '0',
-                                            createdAt: DateTime.now()
-                                                .toString()
-                                                .split('.')
-                                                .first,
+                                            ml4Ans: mitController.answerList[3].value,
+                                            ml4Img: mitController.argDataList[3],
+                                            isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                                            isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                                            isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                                            isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                                            isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                                            createdAt: DateTime.now().toString().split('.').first,
                                             isSynced: false,
-                                            userId: AppSharedPreference.getRlId
-                                                .toString(),
+                                            userId: AppSharedPreference.getRlId.toString(),
                                           );
-                                          await mitController
-                                              .addOutlet(newOutlet);
-                                        } else if (mitController
-                                                .answerList.length ==
-                                            5) {
+                                          await mitController.addOutlet(newOutlet);
+                                        } else if (mitController.answerList.length == 5) {
                                           log('6');
 
                                           final newOutlet = Outlet(
-                                            orderId:
-                                                widget.isEdit ? widget.id : '',
-                                            outletName: mitController
-                                                .outletNameCon.text,
-                                            channelName: mitController
-                                                .selectChannel.value,
-                                            channelId: mitController
-                                                .selectChannelId.value,
-                                            ml1Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[0]
-                                                    .id
+                                            orderId: widget.isEdit ? widget.id : '',
+                                            outletName: mitController.outletNameCon.text,
+                                            channelName: mitController.selectChannel.value,
+                                            channelId: mitController.selectChannelId.value,
+                                            ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
                                                     .toString() ??
                                                 '',
-                                            ml1Ans: mitController
-                                                .answerList[0].value,
-                                            ml1Img:
-                                                mitController.argDataList[0],
-                                            ml2Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[1]
-                                                    .id
+                                            ml1Ans: mitController.answerList[0].value,
+                                            ml1Img: mitController.argDataList[0],
+                                            ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
                                                     .toString() ??
                                                 '',
-                                            ml2Ans: mitController
-                                                .answerList[1].value,
-                                            ml2Img:
-                                                mitController.argDataList[1],
-                                            ml3Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[2]
-                                                    .id
+                                            ml2Ans: mitController.answerList[1].value,
+                                            ml2Img: mitController.argDataList[1],
+                                            ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
                                                     .toString() ??
                                                 '',
-                                            ml3Ans: mitController
-                                                .answerList[2].value,
-                                            ml3Img:
-                                                mitController.argDataList[2],
-                                            ml4Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[3]
-                                                    .id
+                                            ml3Ans: mitController.answerList[2].value,
+                                            ml3Img: mitController.argDataList[2],
+                                            ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
                                                     .toString() ??
                                                 '',
-                                            ml4Ans: mitController
-                                                .answerList[3].value,
-                                            ml4Img:
-                                                mitController.argDataList[3],
-                                            ml5Que: mitController
-                                                    .channelDataModel
-                                                    .value
-                                                    .data?[mitController
-                                                        .channelIndex.value]
-                                                    .milestones?[4]
-                                                    .id
+                                            ml4Ans: mitController.answerList[3].value,
+                                            ml4Img: mitController.argDataList[3],
+                                            ml5Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id
                                                     .toString() ??
                                                 '',
-                                            ml5Ans: mitController
-                                                .answerList[4].value,
-                                            ml5Img:
-                                                mitController.argDataList[4],
-                                            isApproved1: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '0'
-                                                ? '1'
-                                                : '0',
-                                            isApproved2: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '1'
-                                                ? '1'
-                                                : '0',
-                                            isApproved3: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '2'
-                                                ? '1'
-                                                : '0',
-                                            isApproved4: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '3'
-                                                ? '1'
-                                                : '0',
-                                            isApproved5: mitController
-                                                        .imageSelected.value
-                                                        .split('+')
-                                                        .first ==
-                                                    '4'
-                                                ? '1'
-                                                : '0',
-                                            createdAt: DateTime.now()
-                                                .toString()
-                                                .split('.')
-                                                .first,
+                                            ml5Ans: mitController.answerList[4].value,
+                                            ml5Img: mitController.argDataList[4],
+                                            isApproved1: mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
+                                            isApproved2: mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
+                                            isApproved3: mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
+                                            isApproved4: mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
+                                            isApproved5: mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
+                                            createdAt: DateTime.now().toString().split('.').first,
                                             isSynced: false,
-                                            userId: AppSharedPreference.getRlId
-                                                .toString(),
+                                            userId: AppSharedPreference.getRlId.toString(),
                                           );
-                                          await mitController
-                                              .addOutlet(newOutlet);
+                                          await mitController.addOutlet(newOutlet);
                                         }
                                         log('7');
                                       }
@@ -2629,9 +1801,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           ),
                           child: Obx(
                             () => AppText(
-                              text: mitController.isSubmitLoading.value
-                                  ? 'Loading...'
-                                  : "Submit",
+                              text: mitController.isSubmitLoading.value ? 'Loading...' : "Submit",
                               color: Colors.white,
                               fontSize: 18,
                             ),
@@ -2767,8 +1937,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             width: double.infinity,
                             height: double.infinity,
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 5.0, vertical: 5),
+                              padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -2789,7 +1958,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             ),
                           ),
                         ),
-
                       ],
                     ),
                   ),
@@ -2807,8 +1975,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color:
-                      Colors.black.withOpacity(0.5), // Background for contrast
+                  color: Colors.black.withOpacity(0.5), // Background for contrast
                 ),
                 padding: const EdgeInsets.all(4),
                 child: const Icon(
@@ -2870,17 +2037,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 decoration: BoxDecoration(
                   // color:
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.red,
-                    width: 2
-                  ),
+                  border: Border.all(color: AppColors.red, width: 2),
                 ),
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isSelected.value
-                        ? AppColors.red.withOpacity(0.7)
-                        : AppColors.transparent,
+                    color: isSelected.value ? AppColors.red.withOpacity(0.7) : AppColors.transparent,
                   ),
                 ),
               ),
@@ -2915,8 +2077,7 @@ class FlipCard extends StatefulWidget {
   _FlipCardState createState() => _FlipCardState();
 }
 
-class _FlipCardState extends State<FlipCard>
-    with SingleTickerProviderStateMixin {
+class _FlipCardState extends State<FlipCard> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 

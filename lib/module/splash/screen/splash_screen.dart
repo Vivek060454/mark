@@ -44,6 +44,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
       // List of iPhones 11 and below
       List<String> oldiPhones = [
+        "iphone13,1",
+        "iphone13,2",
+        "iphone13,3",
+        "iphone13,4",
         "iphone12,1",
         "iphone11,8", // iPhone XR
         "iphone11,2", // iPhone XS

@@ -54,7 +54,7 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTi
       builder: (context, child) {
         return Container(
           height: widget.animatedContainer
-              ? MediaQuery.of(context).size.height * 0.06
+              ? MediaQuery.of(context).size.height * 0.055
               : MediaQuery.of(context).size.height * 0.09,
           width: widget.animatedContainer ? MediaQuery.of(context).size.width * 0.6 : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
@@ -144,7 +144,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             children: [
               BlinkingDot(),
               AppText(
-                text: ' ${AppString().live}  ',
+                text: ' ${AppString().live} ',
                 fontSize: 14.dp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.red,
@@ -229,7 +229,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             child: Padding(
               padding:  EdgeInsets.only(top: 8,left: index==0?16:0,right:index==2? 16:0),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   IconWidget(image: icon),
                   SizedBox(
@@ -296,7 +297,8 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             child: Padding(
               padding: const EdgeInsets.only(top: 1, left: 6, right: 6),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Opacity(opacity: 0, child: IconWidget(image: icon)),
                   Row(
@@ -455,7 +457,7 @@ class BorderPainter extends CustomPainter {
         radius: size.shortestSide / 2,
       ))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2; // Increased border width for better visibility
+      ..strokeWidth = 3; // Increased border width for better visibility
 
     final Rect rect = Rect.fromLTWH(
       1, // Adjust for border width
@@ -503,7 +505,7 @@ class _FontSizeAnimationState extends State<FontSizeAnimation>
       animation: _animation,
       builder: (context, child) {
         return  AppText(
-          text: ' ${AppString().live}  ',
+          text: ' ${AppString().live} ',
           fontSize:_animation.value.dp,
           fontWeight: FontWeight.w600,
           color: AppColors.red,

@@ -152,7 +152,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
           ),
           // centerTitle: true,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 8.0),
+            padding: const EdgeInsets.only(left: 18.0),
             child: GestureDetector(
               onTap: () {
                 enLargeQr(); // Show full-screen QR
@@ -175,14 +175,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     data: AppSharedPreference.getRlId ?? '',
                     version: QrVersions.auto,
                     size:
-                        50.dp, // Slightly larger QR code for better visibility
+                        37.dp, // Slightly larger QR code for better visibility
                   ),
                   // SizedBox(height: 1.dp), // Added spacing
                   FittedBox(
                     fit: BoxFit.fitWidth,
                     child: AppText(
                       text: AppString().clickToEnlarge,
-                      fontSize: 10.dp,
+                      fontSize: 12.dp,
                       // Slightly bigger text
                       fontWeight: FontWeight.w600,
                       color: AppColors.lightTextColor,
@@ -374,7 +374,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
                             text: AppString().teamMembers,
                             // color: AppColors.white,
-                            fontSize: 16,
+                            fontSize: 16.dp,
                             fontWeight: FontWeight.w600,
                           ),
                           if (AppSharedPreference.getRoleId != 2)
@@ -681,7 +681,7 @@ class TeamMemberAvatar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               text: name,
               color: AppColors.white,
-              fontSize: 16,
+              fontSize: 16.dp,
               fontWeight: FontWeight.w600,
             ),
           ],

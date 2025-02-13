@@ -489,7 +489,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   void _scrollToIndex(int index) {
     _scrollController.animateTo(
-      index * 45.0, // Adjust height as per comment widget
+      index * 53.0, // Adjust height as per comment widget
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
     );
@@ -518,7 +518,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
               ),
               SizedBox(height: 8.dp),
               SizedBox(
-                height: 45, // Single comment height
+                height: 53, // Single comment height
                 child: ListView.builder(
                   controller: _scrollController,
                   itemCount: widget.comments.length,
@@ -534,7 +534,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   Widget _buildCommentItem(PostComment comment) {
     return SizedBox(
-      height: 45,
+      height: 53,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -566,12 +566,15 @@ class _CommentAnimationState extends State<CommentAnimation> {
                     fontWeight: FontWeight.w400,
                     fontSize: 11.dp,
                     color: AppColors.blackTextColor,),
-                  AppText(text: comment.text ?? '',
-                    fontWeight: FontWeight.w400,
-                    fontSize: 11.dp,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    color: AppColors.bottomTextColor,),
+                  Flexible(
+                    child: AppText(text: comment.text ?? '',
+                      fontWeight: FontWeight.w400,
+                      fontSize: 11.dp,
+                      // maxLines: 1,
+                      // overflow: TextOverflow.ellipsis,
+                      softWrap: true,
+                      color: AppColors.bottomTextColor,),
+                  ),
                 ],
               ),
             ),

@@ -456,6 +456,7 @@ class HomeService {
 
       final response =
           await _networkAPICall.get(AppConfig.ouUrl, header: headers);
+      log("log OU ${response.body}");
       return response;
     } catch (e, st) {
       log("getOuService error :- $e $st");
