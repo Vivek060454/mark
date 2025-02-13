@@ -304,25 +304,25 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                             fontWeight: FontWeight.w400,
                                             color: Colors.blue),
                                       ),
-                                    Align(
-                                      alignment: Alignment.topRight,
-                                      child: AppText(
-                                        text: AppDateFormatter()
-                                            .calculateDaysToGoFor(homeController
-                                                    .postDetailModel
-                                                    .value
-                                                    .data
-                                                    ?.createdAt
-                                                    .toString() ??
-                                                ''),
-                                            // .substring(0, 3),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        fontWeight: FontWeight.w400,
-                                        fontSize: 13.dp,
-                                        color: Colors.grey,
-                                      ),
+                                  Obx(()=>  Align(
+                                    alignment: Alignment.topRight,
+                                    child: AppText(
+                                      text: AppDateFormatter()
+                                          .calculateDaysToGoFor(homeController
+                                          .postDetailModel
+                                          .value
+                                          .data
+                                          ?.updatedAt
+                                          .toString() ??
+                                          ''),
+                                      // .substring(0, 3),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 13.dp,
+                                      color: Colors.grey,
                                     ),
+                                  ),)
                                   ])
                                 ],
                               ),
