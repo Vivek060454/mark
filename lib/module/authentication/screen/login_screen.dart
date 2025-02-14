@@ -385,16 +385,19 @@ class _LoginScreenState extends State<LoginScreen>
                                   ),
                                 )
                               : LoginTextField(
-                                  keyboardType: TextInputType.emailAddress,
+                            maxLength: 100,
+                            keyboardType: TextInputType.emailAddress,
                                   textInputAction: TextInputAction.done,
                                   onTapOutSide: (PointerDownEvent pony) {
                                     FocusManager.instance.primaryFocus
                                         ?.unfocus();
                                   },
+
                                   controller: authController.loginIdEmail,
                                   onChanged: (val) {
                                     authController.isValidEmail(val);
                                   },
+
                                 ),
                         ),
                         if (authController.tabIndex.value == 0)

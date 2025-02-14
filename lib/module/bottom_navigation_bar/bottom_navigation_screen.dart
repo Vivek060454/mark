@@ -377,43 +377,47 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
       child: Stack(
         children: [
           AnimatedBottomNavigationBar.builder(
-            // height: 60.dp,
+             height: MediaQuery.of(context).size.height * 0.07,
             itemCount: tabKeys.length,
             tabBuilder: (int index, bool isActive) {
               int actualIndex = tabKeys[index]; // Map to actual custom index
               final color = isActive ? Colors.blue : AppColors.bottomTextColor;
 
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconWidget(
-                    image: bottomNavController.bottomImage[actualIndex]??'',
-                    height: 24.dp,
-                    width: 24.dp,
-                  ),
-                  // SizedBox(height: 5.dp),
-                  AppText(
-                    text: bottomNavController.bottomTabName[actualIndex]??'',
-                    fontSize: selectedTab.value == index ? 12.dp : 10.dp,
-                    maxLines: 1,
-                    fontWeight:actualIndex == selectedTab.value? FontWeight.w600: FontWeight.w400,
-                    decoration: TextDecoration.none,
-                    overflow: TextOverflow.ellipsis,
-                    color: AppColors.bottomTextColor,
-                  ),
-                  const SizedBox(height: 3),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 4),
-                    height: 3.dp,
-                    decoration: BoxDecoration(
-                        color: actualIndex == selectedTab.value
-                            ? _getColorForTab(actualIndex)
-                            : AppColors.white,
-                        borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            topRight: Radius.circular(8))),
-                  ),
-                ],
+              return Padding(
+                                padding: actualIndex==1?EdgeInsets.only(right: MediaQuery.of(context).size.width * 0.025):actualIndex==3?EdgeInsets.only(left: MediaQuery.of(context).size.width * 0.025):EdgeInsets.zero,
+
+              child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    IconWidget(
+                      image: bottomNavController.bottomImage[actualIndex]??'',
+                      height: 24.dp,
+                      width: 24.dp,
+                    ),
+                    // SizedBox(height: 5.dp),
+                    AppText(
+                      text: bottomNavController.bottomTabName[actualIndex]??'',
+                      fontSize: selectedTab.value == index ? 12.dp : 10.dp,
+                      maxLines: 1,
+                      fontWeight:actualIndex == selectedTab.value? FontWeight.w600: FontWeight.w400,
+                      decoration: TextDecoration.none,
+                      overflow: TextOverflow.ellipsis,
+                      color: AppColors.bottomTextColor,
+                    ),
+                    const SizedBox(height: 3),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 4),
+                      height: 3.dp,
+                      decoration: BoxDecoration(
+                          color: actualIndex == selectedTab.value
+                              ? _getColorForTab(actualIndex)
+                              : AppColors.white,
+                          borderRadius: const BorderRadius.only(
+                              topLeft: Radius.circular(8),
+                              topRight: Radius.circular(8))),
+                    ),
+                  ],
+                ),
               );
             },
             // backgroundColor: Colors.white,

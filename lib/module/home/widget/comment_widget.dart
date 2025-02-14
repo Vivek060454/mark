@@ -91,9 +91,9 @@ class _CommentWidgetState extends State<CommentWidget> {
                 )),
                 Obx(
                   () =>
-                      // homeController.isCommentLoading.value
-                      //     ? CircularLoader()
-                      //     :
+                      homeController.isCommentOnceLoading.value
+                          ? CircularLoader()
+                          :
                       (homeController.commentListModel.value.data?.data ?? [])
                               .isEmpty
                           ? Center(

@@ -22,6 +22,8 @@ class ConnectHubController extends GetxController {
   Rx<ConnectHubDetailModel> connectHubDetailModel = ConnectHubDetailModel().obs;
 
   RxBool isConnectLoading = false.obs;
+  RxBool isConnectOnceLoading = false.obs;
+
   RxBool isConnectHubDetailLoading = false.obs;
 
   RxBool connectHasMoreData = true.obs;
@@ -99,6 +101,7 @@ class ConnectHubController extends GetxController {
           data: data.Data(data: <data.ConnectDataList>[]),
         );
         connectHasMoreData.value = true;
+        isConnectOnceLoading.value=true;
       }
 
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -123,7 +126,7 @@ class ConnectHubController extends GetxController {
 
         if (json['status'] == 'success') {
           var newComments = data.ConnectHubModel.fromJson(json).data;
-
+          isConnectOnceLoading.value=false;
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             connectHubModel.update((model) {
               model?.data?.data?.addAll(newComments.data!);

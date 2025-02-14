@@ -20,7 +20,7 @@ Future<void> enterOTP() async {
     builder: (BuildContext context) {
       return Obx(() {
         if (authController.hasError.value) {
-          // Navigator.of(context).pop();
+          //  Navigator.of(context).pop();
           // return const SizedBox();
         }
         return Dialog(

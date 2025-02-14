@@ -194,13 +194,14 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   }
 
   Future<void> apiCall() async {
+
     // await executionsController.getGalleryApi(
     //     loading: executionsController.isGalleryApiCalled.value == 0,
     //     selectedIndexOfOu: executionsController.selectedIndexOu.value,
     //     selectedHashtag: executionsController.selectedHashtagIndexOu.value,
     //
     //     page: 1);
-
+    executionsController.isGalleryOnceLoading.value=true;
     await executionsController.getOuApi();
   }
 
@@ -208,51 +209,55 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        key: appBarKey,
-        elevation: 0,
-        actions: const [MenuOption()],
-        backgroundColor: AppColors.white,
-        leadingWidth: MediaQuery.of(context).size.width * 0.15,
-        title: SizedBox(
-            height: 45.dp,
-            child: TextField(
-              controller: serach,
-              onChanged: (val) => _performSearch(val),
-              decoration: InputDecoration(
-                hintText: AppString().searchByOUCountryAndHashtag,
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(MediaQuery.of(context).size.height*0.07),
 
-                // hintText: "Search for “your city",
-                fillColor: AppColors.lightShadeGreyColor,
-                filled: true,
-                prefixIcon: MyRippleEffectWidget(
-                  onTap: _isListening ? _stopListening : _startListening,
-                  child: const IconWidget(
-                    image: IconsAsset.mic,
-                    padding: EdgeInsets.all(13),
+        child: AppBar(
+          key: appBarKey,
+          elevation: 0,
+          actions: const [MenuOption()],
+          backgroundColor: AppColors.white,
+          leadingWidth: MediaQuery.of(context).size.width * 0.15,
+          title: SizedBox(
+              height: 45.dp,
+              child: TextField(
+                controller: serach,
+                onChanged: (val) => _performSearch(val),
+                decoration: InputDecoration(
+                  hintText: AppString().searchByOUCountryAndHashtag,
+
+                  // hintText: "Search for “your city",
+                  fillColor: AppColors.lightShadeGreyColor,
+                  filled: true,
+                  prefixIcon: MyRippleEffectWidget(
+                    onTap: _isListening ? _stopListening : _startListening,
+                    child: const IconWidget(
+                      image: IconsAsset.mic,
+                      padding: EdgeInsets.all(13),
+                    ),
+                  ),
+                  contentPadding: const EdgeInsets.only(top: 2),
+                  suffixIcon: const Padding(
+                    padding: EdgeInsets.all(6.0),
+                    child: IconWidget(
+                      image: IconsAsset.search,
+                      padding: EdgeInsets.all(9),
+                      backgroundColor: AppColors.primaryColor1,
+                      borderRadius: 90,
+                    ),
+                  ),
+                  border: InputBorder.none,
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
                   ),
                 ),
-                contentPadding: const EdgeInsets.only(top: 2),
-                suffixIcon: const Padding(
-                  padding: EdgeInsets.all(6.0),
-                  child: IconWidget(
-                    image: IconsAsset.search,
-                    padding: EdgeInsets.all(9),
-                    backgroundColor: AppColors.primaryColor1,
-                    borderRadius: 90,
-                  ),
-                ),
-                border: InputBorder.none,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-              ),
-            )),
+              )),
+        ),
       ),
       body: RefreshIndicator(
         onRefresh: apiCall,
@@ -303,7 +308,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                               ),
                             ),
                             SizedBox(
-                              height: 100.dp,
+                              height: MediaQuery.of(context).size.height * 0.14,
                               child: Row(
                                 children: [
                                   Expanded(
@@ -363,9 +368,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             fit: BoxFit.contain,
                                                             imageUrl:
                                                                 ou.image ?? '',
-                                                            height: 50.dp),
+                                                          height: MediaQuery.of(context).size.height * 0.07,),
                                                         SizedBox(
-                                                          height: 4.dp,
+                                                          height: MediaQuery.of(context).size.height * 0.01,
                                                         ),
                                                         AppText(
                                                             text: ou.acronyms ??
@@ -408,6 +413,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+
                             Padding(
                               padding: const EdgeInsets.only(
                                 right: 16.0,
@@ -438,7 +444,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                               ),
                             ),
                             SizedBox(
-                              height: 55.dp,
+                              height: MediaQuery.of(context).size.height * 0.005,
+
+                            ),
+                            SizedBox(
+                              height: 65.dp,
                               child: Row(
                                 children: [
                                   Expanded(
@@ -690,6 +700,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             )
                           ],
                         )),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.005,
+
+              ),
               Obx(() =>  executionsController.isGalleryOnceLoading.value?const CircularLoader(): (
 
 
@@ -790,7 +804,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               // Background image
 
                                               squareNetworkCacheImgWidget(
-                                                height: 200.dp,
+                                          height: MediaQuery.of(context).size.height * 0.28,
                                                 width: MediaQuery.of(context)
                                                     .size
                                                     .width,

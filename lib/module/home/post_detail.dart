@@ -93,7 +93,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     errorWidget: (p0, p1, p2) =>
                         SvgPicture.asset(IconsAsset.profileNew),
                   ),
-                  const SizedBox(width: 8),
+                   SizedBox(width: MediaQuery.of(context).size.width * 0.02,),
                   AppText(
                     text: homeController
                             .postDetailModel.value.data?.postUserName ??
@@ -107,7 +107,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                 ],
               ),
             ),
-            leadingWidth: 30.dp,
+            leadingWidth:MediaQuery.of(context).size.width * 0.08,
             leading: GestureDetector(
               onTap: () => Navigator.pop(context),
               child: SvgPicture.asset(
@@ -144,7 +144,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                height: 200.dp,
+                                height: MediaQuery.of(context).size.height * 0.3,
                                 width: MediaQuery.of(context).size.width,
                                 decoration: const BoxDecoration(
                                   gradient: LinearGradient(
@@ -161,7 +161,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                               ),
                               Container(
                                 margin: const EdgeInsets.symmetric(vertical: 8),
-                                height: 8.dp,
+                                height:MediaQuery.of(context).size.height * 0.02,
                                 width: MediaQuery.of(context).size.width,
                                 decoration: const BoxDecoration(
                                   gradient: LinearGradient(
@@ -178,7 +178,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                               ),
                               Container(
                                 margin: const EdgeInsets.symmetric(vertical: 4),
-                                height: 8.dp,
+                                height:MediaQuery.of(context).size.height * 0.015,
                                 width: MediaQuery.of(context).size.width * 0.6,
                                 decoration: const BoxDecoration(
                                   gradient: LinearGradient(
@@ -198,8 +198,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                   Container(
                                     margin:
                                         const EdgeInsets.symmetric(vertical: 4),
-                                    height: 25.dp,
-                                    width: 60,
+                                    height: MediaQuery.of(context).size.height * 0.04,
+                                    width:MediaQuery.of(context).size.width * 0.2,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(4),
                                       gradient: const LinearGradient(
@@ -220,8 +220,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                   Container(
                                     margin:
                                         const EdgeInsets.symmetric(vertical: 4),
-                                    height: 25.dp,
-                                    width: 60,
+                                    height: MediaQuery.of(context).size.height * 0.04,
+                                    width:MediaQuery.of(context).size.width * 0.2,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(4),
                                       gradient: const LinearGradient(
@@ -431,7 +431,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                       ),
                                     ),
                                     SizedBox(
-                                      width: 16.dp,
+                                      width: MediaQuery.of(context).size.width * 0.03,
                                     ),
                                     MyRippleEffectWidget(
                                       onTap: () async {
@@ -809,14 +809,14 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                   File(AppSharedPreference
                                                           .getOfflineProfileImage ??
                                                       ''),
-                                                  height: 36,
-                                                  width: 36,
+                                                  width: MediaQuery.of(context).size.height*0.045,
+                                                  height:MediaQuery.of(context).size.height*0.045,
                                                   fit: BoxFit.cover,
                                                 ),
                                             imageUrl:
                                                 comment.profileImage ?? '',
-                                            height: 32.dp,
-                                            width: 32.dp,
+                                            width: MediaQuery.of(context).size.height*0.045,
+                                            height:MediaQuery.of(context).size.height*0.045,
                                             fit: BoxFit.cover),
                                         Padding(
                                           padding: EdgeInsets.only(left: 8.dp),

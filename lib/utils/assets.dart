@@ -113,6 +113,11 @@ class IconsAsset {
   static const String splashIcon = '$icons/splashIcon.svg';
   static const String arrowSpread = '$icons/arroespread.svg';
   static const String expand1 = '$icons/expand1.svg';
+  static const String takeAction = '$icons/TakeAction.svg';
+  static const String joinNow = '$icons/join_now.svg';
+  static const String connectHub = '$icons/connect_hub.svg';
+  static const String recuirment = '$icons/recuirement.svg';
+
 
 }
 

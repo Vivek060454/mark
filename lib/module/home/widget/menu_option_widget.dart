@@ -122,8 +122,8 @@ class _MenuOptionState extends State<MenuOption> {
                     },
                     child: IconWidget(
                       image: IconsAsset.profile,
-                      height: 32.dp,
-                      width: 32.dp,
+                      width: MediaQuery.of(context).size.height*0.045,
+                      height:MediaQuery.of(context).size.height*0.045,
                     )))
           ],
         );
