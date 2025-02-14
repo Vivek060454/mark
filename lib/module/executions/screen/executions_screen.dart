@@ -259,25 +259,29 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               )),
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: apiCall,
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: 16.0,
-            right: 0,
-            top: 8,
-            bottom: 0.dp,
-          ),
-          child:Obx(()=>
-          executionsController.isGalleryOnceLoading.value?
-          Container(
-            color: Colors.black12, // A semi-transparent background
-            child: const Center(
-              child:
-              CircularLoader(), // Loading indicator
+      body: Obx(()=>
+      executionsController.isGalleryOnceLoading.value?Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,  // Start of the gradient
+              end: Alignment.bottomRight, // End of the gradient
+              colors: [
+                AppColors.shadeGreyColor.withOpacity(0.6) ,// First color
+                AppColors.shadeGrey1Color.withOpacity(0.6) // First color
+              ],
             ),
-          ):
-          Column(
+          ),
+          child: CircularLoader()):
+        RefreshIndicator(
+          onRefresh: apiCall,
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 16.0,
+              right: 0,
+              top: 8,
+              bottom: 0.dp,
+            ),
+            child:Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Obx(() => executionsController.isOuLoading.value
