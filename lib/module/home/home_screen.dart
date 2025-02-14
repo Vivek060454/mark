@@ -88,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: PreferredSize(
-          preferredSize: Size.fromHeight(60.dp),
+          preferredSize: Size.fromHeight(MediaQuery.of(context).size.height*0.08),
           child: Obx(
             () => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -216,7 +216,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               right: 0,
               child: Container(
                 padding: const EdgeInsets.all(16),
-                height: MediaQuery.of(context).size.height * 0.4,
+                height: MediaQuery.of(context).size.height * 0.41,
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
                     color: AppColors.white,
@@ -276,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               ),
             ),
             Positioned(
-              bottom: 0,
+              bottom: -3,
               left: 0,
               right: 0,
               child: GestureDetector(

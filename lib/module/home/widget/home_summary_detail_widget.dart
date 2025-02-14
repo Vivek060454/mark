@@ -55,7 +55,7 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTi
         return Container(
           height: widget.animatedContainer
               ? MediaQuery.of(context).size.height * 0.055
-              : MediaQuery.of(context).size.height * 0.09,
+              : MediaQuery.of(context).size.height * 0.1,
           width: widget.animatedContainer ? MediaQuery.of(context).size.width * 0.6 : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
             borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),
@@ -169,17 +169,15 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
               : const NumberAnimation(),
         ],
       )
-          :
-
-      Center(
+          : Center(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 0),
+          padding: const EdgeInsets.symmetric(vertical: 0),
           child: MyRippleEffectWidget(
             onTap: () {
               selectedTab.value = 1;
             },
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               // Center the row horizontally
               children: [
                 _buildIconWithData(
@@ -220,17 +218,16 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             ? MediaQuery.of(context).size.width * 0.6
             : null,
         padding: isCurrentExpanded && index == 0
-            ? EdgeInsets.only(left: 0) // Space on the left when child 1 is expanded
+            ? const EdgeInsets.only(left: 0) // Space on the left when child 1 is expanded
             : null,
         child: Visibility(
           visible: !isHidden,
           child: CustomPaint(
             painter: isCurrentExpanded ? BorderPainter(2) : null,
             child: Padding(
-              padding:  EdgeInsets.only(top: 8,left: index==0?16:0,right:index==2? 16:0),
+              padding:  EdgeInsets.only(left: index==0?16:0,right:index==2? 16:0),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconWidget(image: icon),
                   SizedBox(
@@ -315,7 +312,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                       // ),
                       AppText(
                         text: AppString().execution,
-                        fontSize:isCurrentExpanded?16.dp: 14.dp,
+                        fontSize:isCurrentExpanded?17.dp: 15.dp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.blackTextColor,
                       ),
@@ -969,11 +966,11 @@ class _AnimatedTextSizeState extends State<AnimatedTextSize>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 1),
-      lowerBound: 14.0,
-      upperBound: 16.0,
+      lowerBound: 15.0,
+      upperBound: 17.0,
     )..repeat(reverse: true); // Repeats back and forth
 
-    _animation = Tween<double>(begin: 14.0, end: 16.0).animate(_controller);
+    _animation = Tween<double>(begin: 15.0, end: 17.0).animate(_controller);
   }
 
   @override
@@ -988,7 +985,7 @@ class _AnimatedTextSizeState extends State<AnimatedTextSize>
       animation: _animation,
       builder: (context, child) {
         return Text(
-          ' ${AppString().live}  ',
+          ' ${AppString().live} ',
           style: TextStyle(
             fontSize: _animation.value, // Animated font size
             fontWeight: FontWeight.w600,

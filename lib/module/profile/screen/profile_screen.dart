@@ -316,7 +316,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               child: Center(
                                 child: AppText(
                                   text:
-                                      "+${AppSharedPreference.getPhoneCode ?? ''} ${AppSharedPreference.getMobileNumber ?? ''}",
+                                      "${AppSharedPreference.getMobileNumber ?? ''}",
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14.dp,
                                   maxLines: 1,
