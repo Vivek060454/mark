@@ -385,7 +385,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   ),
                                 )
                               : LoginTextField(
-                            maxLength: 100,
+                            maxLength: 120,
                             keyboardType: TextInputType.emailAddress,
                                   textInputAction: TextInputAction.done,
                                   onTapOutSide: (PointerDownEvent pony) {
