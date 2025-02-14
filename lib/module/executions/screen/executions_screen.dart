@@ -690,7 +690,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             )
                           ],
                         )),
-              Obx(() => (executionsController.galleryModel.value.data?.data ??
+              Obx(() =>  executionsController.isGalleryOnceLoading.value?const CircularLoader(): (
+
+
+
+                  executionsController.galleryModel.value.data?.data ??
                           [])
                       .isEmpty
                   ? Center(
@@ -702,7 +706,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                         letterSpacing: 0.5,
                       ),
                     )
-                  : Expanded(
+                  :
+
+              Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(
                           right: 16.0,

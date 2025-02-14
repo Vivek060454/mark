@@ -662,7 +662,7 @@ class TeamMemberAvatar extends StatelessWidget {
       ),
       width: 100,
       child: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(7.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

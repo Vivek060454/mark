@@ -177,7 +177,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
               selectedTab.value = 1;
             },
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               // Center the row horizontally
               children: [
                 _buildIconWithData(
