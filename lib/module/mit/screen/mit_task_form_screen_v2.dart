@@ -1206,16 +1206,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(right: 25),
-                                            child: Flexible(
-                                              child: AppText(
-                                                text: mitController.argDataList[index].isEmpty
-                                                    ? 'Upload task image'
-                                                    : mitController.argDataList[index][0].split('/').last,
-                                                fontSize: 8.dp,
-                                                fontWeight: FontWeight.w400,
-                                                color: AppColors.grey,
-                                                softWrap: true,
-                                              ),
+                                            child: AppText(
+                                              text:/* mitController.argDataList[index].isEmpty
+                                                  ?*/ 'Upload task image',
+                                                  // : mitController.argDataList[index][0].split('/').last,
+                                              fontSize: 8.dp,
+                                              fontWeight: FontWeight.w400,
+                                              color: AppColors.grey,
+                                              softWrap: true,
                                             ),
                                           )
                                         ],
