@@ -91,7 +91,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _controller.addListener(() {
       print("Posotion. ${_controller.isCompleted}");
       if (_controller.isCompleted) {
-        // splashController.openScreen();
+        splashController.openScreen();
       }
     });
     setState(() {
