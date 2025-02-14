@@ -186,7 +186,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                     ),
                                     child: MyRippleEffectWidget(
 
-                                      borderRadius: 1000,
+                                      borderRadius: 10000000000,
                                       splashColor: AppColors.black,
                                       onTap: () {
                                         _avatarController.imagePath.value = '';

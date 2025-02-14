@@ -27,6 +27,8 @@ class NetworkAPICall {
   jsonEncode({"status": 'error', "message": AppString().requestTimeOutPleaseTryAgainWithBetterConnection});
   var unauthorised = jsonEncode({"status": 'error', "message": AppString().unauthorisedLoginSessionExpired});
   var tooManyAttempt = jsonEncode({"status": 'error', "message": AppString().tooManyAttempts});
+  var clientException = jsonEncode({"status": 'error', "message": AppString().clientIsClosed});
+  var badGateway = jsonEncode({"status": 'error', "message": AppString().badGateway});
 
   Future<http.Response> post(String url, {dynamic body, Map<String, String>? header}) async {
     try {
@@ -46,6 +48,9 @@ class NetworkAPICall {
       );
       if (response.statusCode == 401) {
         return http.Response(unauthorised, 401);
+      } else if(response.statusCode == 502){
+        return http.Response(badGateway, 401);
+
       }
       if (kDebugMode) {
         log("response body--->${response.body}");
@@ -56,7 +61,9 @@ class NetworkAPICall {
       // return checkResponse(response);
     } catch (e, st) {
       print("post error--->$e --- $st");
-      httpClient.close();
+      // httpClient.close();
+      return http.Response(clientException, 500);
+
       rethrow;
     }
   }
@@ -92,7 +99,7 @@ class NetworkAPICall {
       return response;
       // return checkResponse(response);
     } catch (e) {
-      httpClient.close();
+      return http.Response(clientException, 500);
       rethrow;
     }
   }
