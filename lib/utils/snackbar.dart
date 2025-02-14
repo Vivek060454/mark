@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:mark_app/utils/app_colors.dart';
 
 class CustomToast {
   static void showToast(
-      BuildContext context, {
-        required String title,
-        // String? subtitle,
-        required bool status,
-        Duration duration = const Duration(seconds: 5),
-      }) {
+    BuildContext context, {
+    required String title,
+    // String? subtitle,
+    required bool status,
+    Duration duration = const Duration(seconds: 2),
+  }) {
     late OverlayEntry overlayEntry;
 
     overlayEntry = OverlayEntry(
@@ -23,6 +24,7 @@ class CustomToast {
     Overlay.of(context).insert(overlayEntry);
   }
 }
+
 class ToastWidget extends StatefulWidget {
   final String title;
   final Duration duration;
@@ -41,9 +43,9 @@ class ToastWidget extends StatefulWidget {
   ToastWidgetState createState() => ToastWidgetState();
 }
 
-class ToastWidgetState extends State<ToastWidget> with SingleTickerProviderStateMixin {
+class ToastWidgetState extends State<ToastWidget>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
-  late Animation<double> _fadeAnimation;
 
   @override
   void initState() {
@@ -52,13 +54,6 @@ class ToastWidgetState extends State<ToastWidget> with SingleTickerProviderState
     _animationController = AnimationController(
       vsync: this,
       duration: widget.duration,
-    );
-
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeIn,
-      ),
     );
 
     _animationController.forward();
@@ -79,75 +74,84 @@ class ToastWidgetState extends State<ToastWidget> with SingleTickerProviderState
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      top: MediaQuery.of(context).padding.top + 10,
-      left: 16,
-      right: 16,
-      child: FadeTransition(
-        opacity: _fadeAnimation,
-        child: _buildToastContent(),
-      ),
+      top: MediaQuery.of(context).size.height * 0.1,
+      left: MediaQuery.of(context).size.width * 0.05,
+      right: MediaQuery.of(context).size.width * 0.05,
+      child: _buildToastContent(),
     );
   }
 
   Widget _buildToastContent() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: widget.status ? Colors.green : Colors.red,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: (widget.status ? Colors.green : Colors.red).withOpacity(0.3),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Icon(
-                widget.status ? Icons.check_circle : Icons.error,
-                color: Colors.white,
-                size: 24,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  widget.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              GestureDetector(
-                onTap: widget.onClose,
-                child: const Icon(
-                  Icons.close,
-                  color: Colors.white,
-                  size: 20,
-                ),
+    return Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white, // Background color set to white
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                // Slight shadow for visibility
+                blurRadius: 6,
+                offset: const Offset(0, 3),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          AnimatedBuilder(
-            animation: _animationController,
-            builder: (context, child) {
-              return LinearProgressIndicator(
-                value: 1.0 - _animationController.value,
-                backgroundColor: Colors.white.withOpacity(0.2),
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.white.withOpacity(0.8)),
-                minHeight: 2,
-              );
-            },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  widget.status
+                      ? const Icon(
+                          Icons.celebration,
+                          size: 24,
+                          color: AppColors.redColor,
+                        )
+                      : const SizedBox(),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: const TextStyle(
+                        color: Colors.red, // Text color set to red
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              AnimatedBuilder(
+                animation: _animationController,
+                builder: (context, child) {
+                  return SizedBox(
+                    height: 4,
+                    width: double.infinity,
+                    child: Align(
+                      alignment: Alignment.centerLeft, // Starts from left
+                      child: FractionallySizedBox(
+                        widthFactor: _animationController.value,
+                        // Expands from left to right
+                        child: Container(
+                          height: 4,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: AppColors.borderGradient,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -157,7 +157,7 @@ class _ImageViewState extends State<ImageView> {
                               color: Colors.grey[200], borderRadius: BorderRadius.circular(widget.borderRadius ?? 0)),
                           child: Center(
                             child: Text(
-                              "Invalid or unsupported format",
+                              "",
                               style: TextStyle(
                                 fontSize: 14.dp,
                                 color: Colors.black,
@@ -328,17 +328,13 @@ class _ImageViewV2State extends State<ImageViewV2> {
 
 
 class FileStorageHelper {
-  // Method to save image or video locally
   Future<String> downloadFile(String url, String fileName) async {
-    // Get the directory to store the file
     final directory = await getApplicationDocumentsDirectory();
     final filePath = '${directory.path}/$fileName';
 
-    // Download the file from URL
     final response = await http.get(Uri.parse(url));
     final file = File(filePath);
 
-    // Save the file locally
     await file.writeAsBytes(response.bodyBytes);
     return filePath;
   }

@@ -20,8 +20,8 @@ Future<void> enterOTP() async {
     builder: (BuildContext context) {
       return Obx(() {
         if (authController.hasError.value) {
-          Navigator.of(context).pop();
-          return const SizedBox();
+          // Navigator.of(context).pop();
+          // return const SizedBox();
         }
         return Dialog(
           insetPadding: EdgeInsets.zero,
@@ -232,32 +232,47 @@ Future<void> enterOTP() async {
                             ],
                           ),
                           SizedBox(height: 2.h),
-                          MyRippleEffectWidget(
-                            onTap: () async {
-                              if (authController.tabIndex.value == 0) {
-                                await authController.getOtpController(
+
+                        Obx(()=>  authController.resendTimer.value == 0?
+                        MyRippleEffectWidget(
+                          onTap: () async {
+                            if (authController.tabIndex.value == 0) {
+                              await authController.getOtpController(
                                   loginId:
-                                      authController.loginIdPhone.text.trim(),
+                                  authController.loginIdPhone.text.trim(),
                                   emailOrNot: false,
-                                );
-                              } else {
-                                await authController.getOtpController(
+                                  phoneCode: authController.dialCode.value
+                              );
+                              authController.startResendTimer();
+                            } else {
+                              await authController.getOtpController(
                                   loginId:
-                                      authController.loginIdEmail.text.trim(),
+                                  authController.loginIdEmail.text.trim(),
                                   emailOrNot: true,
-                                );
-                              }
-                            },
-                            child: Center(
-                              child: AppText(
-                                text: AppString().resendOtp,
-                                fontSize: 14.dp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.redGradient1,
-                              ),
+                                  phoneCode: ""
+                              );
+                              authController.startResendTimer();
+                            }
+                          },
+                          child: Center(
+                            child: AppText(
+                              text: AppString().resendOtp,
+                              fontSize: 14.dp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.redGradient1,
                             ),
                           ),
-                          SizedBox(height: 2.h),
+                        ):
+                        Center(
+                          child: AppText(
+                            text: '${AppString().resendOtpIN} ${authController.resendTimer.value} sec',
+                            fontSize: 14.dp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.redGradient1,
+                          ),
+                        ),
+                        ),
+                          SizedBox(height: 2.h)
                         ],
                       ),
               ),

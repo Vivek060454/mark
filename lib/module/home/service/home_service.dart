@@ -456,6 +456,7 @@ class HomeService {
 
       final response =
           await _networkAPICall.get(AppConfig.ouUrl, header: headers);
+      log("log OU ${response.body}");
       return response;
     } catch (e, st) {
       log("getOuService error :- $e $st");
@@ -504,6 +505,28 @@ class HomeService {
       rethrow;
     }
   }
+
+  static Future<http.Response> reportComment({
+    required int commentId,
+  }) async {
+    try {
+      var body = {
+        "comment_id": commentId.toString(),
+      };
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
+
+      final response = await _networkAPICall.post(AppConfig.getReportComment,
+          body: body, header: headers);
+      return response;
+    } catch (e, st) {
+      log("reportComment error :- $e $st");
+      rethrow;
+    }
+  }
+
 
   static Future<http.Response> ouChangeApi({
     required int id,

@@ -81,53 +81,56 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
                     : CustomListView<PostLikeList>(
                         listOfData: homeController.postLikeListModel.value.data?.data ?? [],
                         itemBuilder: (context, postLike, index) {
-                          return Column(
-                            children: [
-                              Table(
-                                columnWidths: const {
-                                  0: FlexColumnWidth(1),
-                                  1: FlexColumnWidth(9),
-                                },
-                                children: [
-                                  TableRow(children: [
-                                    roundNetworkCacheImgWidget(
-                                        imageUrl: postLike.profileImage ?? '',
-                                        height: 29.dp,
-                                        width: 29.dp,
-                                        fit: BoxFit.contain),
-                                    Padding(
-                                      padding: EdgeInsets.only(left: 8.dp),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          AppText(
-                                            text: postLike.name ?? '',
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 14.dp,
-                                          ),
-                                          SizedBox(
-                                            height: 5.dp,
-                                          ),
-                                          // AppText(
-                                          //   text: AppDateFormatter()
-                                          //       .calculateDaysToGoFor(
-                                          //       postLike
-                                          //           .createdAt
-                                          //           .toString()),
-                                          //   fontWeight: FontWeight.w400,
-                                          //   fontSize: 13.dp,
-                                          //   color: Colors.grey,
-                                          // ),
-                                        ],
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: Column(
+                              children: [
+                                Table(
+                                  columnWidths: const {
+                                    0: FlexColumnWidth(1),
+                                    1: FlexColumnWidth(9),
+                                  },
+                                  children: [
+                                    TableRow(children: [
+                                      roundNetworkCacheImgWidget(
+                                          imageUrl: postLike.profileImage ?? '',
+                                          height: 29.dp,
+                                          width: 29.dp,
+                                          fit: BoxFit.contain),
+                                      Padding(
+                                        padding: EdgeInsets.only(left: 8.dp),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            AppText(
+                                              text: postLike.name ?? '',
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 14.dp,
+                                            ),
+                                            SizedBox(
+                                              height: 5.dp,
+                                            ),
+                                            // AppText(
+                                            //   text: AppDateFormatter()
+                                            //       .calculateDaysToGoFor(
+                                            //       postLike
+                                            //           .createdAt
+                                            //           .toString()),
+                                            //   fontWeight: FontWeight.w400,
+                                            //   fontSize: 13.dp,
+                                            //   color: Colors.grey,
+                                            // ),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  ])
-                                ],
-                              ),
-                              Divider(
-                                height: 11.dp,
-                              )
-                            ],
+                                    ])
+                                  ],
+                                ),
+                                Divider(
+                                  height: 11.dp,
+                                )
+                              ],
+                            ),
                           );
                         }),
           ),

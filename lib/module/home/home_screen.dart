@@ -77,6 +77,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     await homeController.getPostController(page: 1);
     await homeController.getHomeBannerController();
     await homeController.getOuApi();
+    await homeController.getScoreCardController(0, '', showLoading: true);
   }
 
   @override
@@ -87,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: PreferredSize(
-          preferredSize: Size.fromHeight(60.dp),
+          preferredSize: Size.fromHeight(MediaQuery.of(context).size.height*0.08),
           child: Obx(
             () => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -97,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   backgroundColor: AppColors.white,
                   leadingWidth: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? MediaQuery.of(context).size.width * 0.15
-                      : MediaQuery.of(context).size.width * 0.31,
+                      : MediaQuery.of(context).size.width * 0.3,
                   title: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? const Center(
                           child: HomeScoreCardDetail(
@@ -107,28 +108,31 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? AppSharedPreference.getRoleId == 2
                           ? const SizedBox()
-                          : MyRippleEffectWidget(
-                              onTap: () {
-                                homeController.caption.clear();
-                                homeController.mediaFiles.clear();
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(16.0),
-                                          ),
-                                          title: const DialogPost());
-                                    });
-                                // _showCreatePostBottomSheet(context);
-                              },
-                              child: IconWidget(
-                                padding: const EdgeInsets.all(4),
-                                image: IconsAsset.editCircle,
-                                height: 24.dp,
-                                width: 24.dp,
-                              ),
-                            )
+                          : const SizedBox()
+                  // MyRippleEffectWidget(
+                  //             onTap: () {
+                  //               homeController.caption.clear();
+                  //               homeController.mediaFiles.clear();
+                  //               showDialog(
+                  //                   barrierColor: AppColors.black.withOpacity(0.8),
+                  //
+                  //                   context: context,
+                  //                   builder: (BuildContext context) {
+                  //                     return Dialog(
+                  //                         shape: RoundedRectangleBorder(
+                  //                           borderRadius: BorderRadius.circular(16.0),
+                  //                         ),
+                  //                         child: const DialogPost());
+                  //                   });
+                  //               // _showCreatePostBottomSheet(context);
+                  //             },
+                  //             child: IconWidget(
+                  //               padding: const EdgeInsets.all(4),
+                  //               image: IconsAsset.editCircle,
+                  //               height: 24.dp,
+                  //               width: 24.dp,
+                  //             ),
+                  //           )
                       : (AppSharedPreference.getOuShortName == null || AppSharedPreference.getOuShortName == "")
                           ? Container()
                           : Obx(
@@ -136,8 +140,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                   ? const SizedBox()
                                   : Container(
                                 height: 36.dp,
-                                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                      padding: const EdgeInsets.all(8),
+                                      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                                      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                                       decoration: BoxDecoration(
                                           border: Border.all(color: AppColors.red, width: 2),
                                           borderRadius: BorderRadius.circular(6)),
@@ -205,14 +209,14 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 ),
               ),
             ),
-            Positioned(top: MediaQuery.of(context).size.height * 0.4, child: ScrollingContainerAnimation()),
+            Positioned(top: MediaQuery.of(context).size.height * 0.4, child: const ScrollingContainerAnimation()),
             Positioned(
               top: 0,
               left: 0,
               right: 0,
               child: Container(
                 padding: const EdgeInsets.all(16),
-                height: MediaQuery.of(context).size.height * 0.4,
+                height: MediaQuery.of(context).size.height * 0.41,
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
                     color: AppColors.white,
@@ -272,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               ),
             ),
             Positioned(
-              bottom: 0,
+              bottom: -3,
               left: 0,
               right: 0,
               child: GestureDetector(
@@ -291,7 +295,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 },
                 child: Obx(
                   () => AnimatedContainer(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.only(top: 16,left: 16,right: 16),
                       duration: const Duration(milliseconds: 300),
                       height: homeController.currentHeight.value,
                       decoration: BoxDecoration(
@@ -303,20 +307,20 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Center(child: IconWidget(image: IconsAsset.sheetOpener)),
+                          // const Center(child: IconWidget(image: IconsAsset.sheetOpener)),
                           SizedBox(
                             height: 6.dp,
                           ),
-                          AppText(
-                            text: AppString().whatNew,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18.dp,
-                            // fontFamily: AppString,
-                            color: AppColors.blackTextColor,
-                          ),
-                          SizedBox(
-                            height: 6.dp,
-                          ),
+                          // AppText(
+                          //   text: AppString().whatNew,
+                          //   fontWeight: FontWeight.w600,
+                          //   fontSize: 18.dp,
+                          //   // fontFamily: AppString,
+                          //   color: AppColors.blackTextColor,
+                          // ),
+                          // SizedBox(
+                          //   height: 6.dp,
+                          // ),
                           homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                               ? Container()
                               : AppSharedPreference.getRoleId == 2
@@ -332,13 +336,15 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                         homeController.mediaFiles.clear();
 
                                         showDialog(
+                                            barrierColor: AppColors.black.withOpacity(0.8),
+
                                             context: context,
                                             builder: (BuildContext context) {
-                                              return AlertDialog(
+                                              return Dialog(
                                                   shape: RoundedRectangleBorder(
                                                     borderRadius: BorderRadius.circular(16.0),
                                                   ),
-                                                  title: const DialogPost());
+                                                  child: const DialogPost());
                                             });
                                         // Get.toNamed(Routes.postGalleryScreen);
 
@@ -400,13 +406,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                     )
                                   : Expanded(
                                       child: Padding(
-                                        padding: const EdgeInsets.only(bottom: 55),
+                                        padding: const EdgeInsets.only(bottom: 0),
                                         child: CustomListView<PostListData>(
                                             scrollController: homeController.currentHeight.value ==
                                                     MediaQuery.of(context).size.height * 0.38
                                                 ? true
                                                 : false,
-                                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                                            padding: const EdgeInsets.only(bottom: 55,left: 2,right: 2),
                                             fetchMore: homeController.postHasMoreData.value,
                                             controller: _scrollController,
                                             // loader: const Center(
@@ -416,10 +422,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                             itemBuilder: (context, post, index) {
                                               RxBool isLiked = (post.isLikesByAuthUser == 1).obs;
                                               RxInt likesCount = (post.likes ?? 0).obs;
-                                              return PostCard(
+                                              RxInt shareCount = (post.shares ?? 0).obs;
+
+                                              return  PostCard(
                                                 post: post,
                                                 isLiked: isLiked,
-                                                likesCount:isLiked.value? likesCount-1:likesCount,
+                                                likesCount:likesCount,
+                                                shareCount: shareCount,
                                                 onLike: (postId) {
                                                   homeController.likePostController(postId: postId);
                                                 },
@@ -428,12 +437,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                                 },
                                                 onComments: (postId) {
                                                   homeController.getCommentController(page: 1, postId: postId);
-                                                  _buildBottomCommentSheet(postId);
+                                                  _buildBottomCommentSheet(postId,post);
                                                 },
                                                 onShares: (postId) {
                                                   homeController.sharePostController(postId: postId);
                                                   downloadAndShareImage(
                                                       post.media?[0] ?? '', post.caption ?? '', post.postUrl ?? '');
+
                                                 },
                                                 onLikesList: (postId) {
                                                   homeController.getPostLikeListController(page: 1, postId: postId);
@@ -443,6 +453,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                             }),
                                       ),
                                     )),
+                          // SizedBox(
+                          //   height: 46.dp,
+                          // ),
                         ],
                       )),
                 ),
@@ -454,10 +467,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     );
   }
 
-  _buildBottomCommentSheet(int postId) {
+  _buildBottomCommentSheet(int postId,PostListData post) {
     return Get.bottomSheet(
       CommentWidget(
-        postId: postId,
+        post: post,
+        postId: postId, postType: 1,
       ),
       isScrollControlled: true,
     );

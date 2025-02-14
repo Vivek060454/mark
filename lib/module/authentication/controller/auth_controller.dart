@@ -1,16 +1,15 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:mark_app/helper/argument_helper_model.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/save_offline_image.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/login_model.dart';
 import 'package:mark_app/module/authentication/service/auth_service.dart';
-import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 
@@ -30,7 +29,34 @@ class AuthController extends GetxController {
   RxInt tabIndex = 0.obs;
   RxInt isEmailValid = 0.obs;
   RxInt isPhoneValid = 0.obs;
+  RxInt resendTimer = 90.obs;
+  Timer? _timer;
 
+  void startResendTimer() {
+    resendTimer.value = 90;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (resendTimer.value > 0) {
+        resendTimer.value--;
+        print("Timer Updated: ${resendTimer.value}"); // Debugging
+        resendTimer.refresh();
+      } else {
+        timer.cancel();
+      }
+    });
+  }
+
+
+  void stopResendTimer() {
+    _timer?.cancel();
+    resendTimer.value = 0;
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    super.onClose();
+  }
   void isValidEmail(String value) {
     if (value.length > 5) {
       final emailRegex = RegExp(r'^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*\.[a-zA-Z]{2,}$');
@@ -49,6 +75,8 @@ class AuthController extends GetxController {
   Future<void> getOtpController({
     required String loginId,
     required bool emailOrNot,
+    required String phoneCode,
+
   })
   async {
     try {
@@ -63,6 +91,7 @@ class AuthController extends GetxController {
         final response = await AuthenticationService.getOtpService(
           loginId: loginId,
           emailOrNot: emailOrNot,
+          phoneCode: phoneCode
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -106,10 +135,15 @@ class AuthController extends GetxController {
       }
     } catch (e, st) {
       hasError.value = true;
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLoading.value = false;
       log("getOtpController e:- $e st:- $st");
     } finally {
@@ -202,10 +236,14 @@ class AuthController extends GetxController {
       }
     } catch (e, st) {
       hasError.value = true;
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLoading.value = false;
       log("verifyOtpController e:- $e st:- $st");
     } finally {

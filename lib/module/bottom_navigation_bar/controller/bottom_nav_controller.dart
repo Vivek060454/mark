@@ -12,7 +12,7 @@ class BottomNavController extends GetxController {
     0: IconsAsset.home,
     1: IconsAsset.myMarkNew,
     3: IconsAsset.photos,   // Custom index
-    4: IconsAsset.profileNew, // Custom index
+    4: IconsAsset.explore2, // Custom index
   };
 
   Map<int, String> bottomTabName = {

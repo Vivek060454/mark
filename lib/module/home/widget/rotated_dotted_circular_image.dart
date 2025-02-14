@@ -37,6 +37,7 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
 
   @override
   Widget build(BuildContext context) {
+    var size = MediaQuery.of(context).size;
     return Padding(
       padding: const EdgeInsets.only(right: 11,top: 4),
       child: Center(
@@ -53,18 +54,18 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
           child: Badge.count(
             count: 1,
             child: SizedBox(
-              width: 44, // Slightly larger to accommodate the rotating border
-              height: 44,
+              width: size.height*0.055, // Slightly larger to accommodate the rotating border
+              height: size.height*0.06,
               child: Center(
                 child: ClipOval(
                   child: roundNetworkCacheImgWidget(
                     imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                    height: 36,
-                    width: 36,
+                    width: size.height*0.045, // Slightly larger to accommodate the rotating border
+                    height: size.height*0.045,
                     errorWidget: (p0, p1, p2) => Image.file(
                       File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                      height: 36,
-                      width: 36,
+                      width: size.height*0.045, // Slightly larger to accommodate the rotating border
+                      height: size.height*0.045,
                       fit: BoxFit.cover,),
                   ),
                 ),
@@ -89,8 +90,8 @@ class LineBorderPainter extends CustomPainter {
       AppColors.orangeGradient2,
       AppColors.lightBlueGradient4
     ];
-    const double lineLength = 4; // Smaller lines for profile picture
-    const double spacing = 3; // Smaller spacing for profile picture
+    const double lineLength = 4;
+    const double spacing = 3;
 
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2 - lineLength / 2;
@@ -133,3 +134,5 @@ class LineBorderPainter extends CustomPainter {
     return oldDelegate.rotationAngle != rotationAngle;
   }
 }
+
+

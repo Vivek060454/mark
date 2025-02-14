@@ -121,7 +121,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
         backgroundColor: AppColors.white,
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
-          toolbarHeight: 70.dp, // Ensure height is applied
+          toolbarHeight: 70.dp,
+          // Ensure height is applied
           elevation: 0,
           actions: const [MenuOption()],
           backgroundColor: AppColors.white,
@@ -137,21 +138,21 @@ class _SummaryScreenState extends State<SummaryScreen> {
               ),
               const SizedBox(height: 4), // Added spacing for better visibility
               Obx(
-                    () => mitController.orderHistoryLoading.value
+                () => mitController.orderHistoryLoading.value
                     ? const SizedBox()
                     : AppText(
-                  text:
-                  '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
-                  fontSize: 10,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.lightTextColor,
-                ),
+                        text:
+                            '${AppString().teamS} ${mitController.orderHistoryModel.value.teamCode ?? ''}',
+                        fontSize: 10,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.lightTextColor,
+                      ),
               ),
             ],
           ),
           // centerTitle: true,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 8.0),
+            padding: const EdgeInsets.only(left: 18.0),
             child: GestureDetector(
               onTap: () {
                 enLargeQr(); // Show full-screen QR
@@ -173,14 +174,16 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     ),
                     data: AppSharedPreference.getRlId ?? '',
                     version: QrVersions.auto,
-                    size: 50.dp, // Slightly larger QR code for better visibility
+                    size:
+                        37.dp, // Slightly larger QR code for better visibility
                   ),
-                  SizedBox(height: 4.dp), // Added spacing
+                  // SizedBox(height: 1.dp), // Added spacing
                   FittedBox(
-                    fit: BoxFit.scaleDown,
+                    fit: BoxFit.fitWidth,
                     child: AppText(
                       text: AppString().clickToEnlarge,
-                      fontSize: 10.dp, // Slightly bigger text
+                      fontSize: 12.dp,
+                      // Slightly bigger text
                       fontWeight: FontWeight.w600,
                       color: AppColors.lightTextColor,
                       fontFamily: AppString.tcccFontFamilyName,
@@ -371,7 +374,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
 
                             text: AppString().teamMembers,
                             // color: AppColors.white,
-                            fontSize: 16,
+                            fontSize: 16.dp,
                             fontWeight: FontWeight.w600,
                           ),
                           if (AppSharedPreference.getRoleId != 2)
@@ -513,9 +516,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                     if ((AppSharedPreference.getRlId ?? '')
                                         .isNotEmpty) {
                                       Get.to(
-                                        () =>
-                                            TaskFormScreenV2(
-                                              submittedAns: data?.submittedAnswerFlag ?? <int>[],
+                                        () => TaskFormScreenV2(
+                                          submittedAns:
+                                              data?.submittedAnswerFlag ??
+                                                  <int>[],
                                           isEdit: true,
                                           id: mitController.orderHistoryModel
                                                   .value.data?.data?[index].id
@@ -534,14 +538,18 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                               .contains('0')
                                           ? AppString().inProgress
                                           : AppString().completedCaps,
-                                  bgColor: getRandomColorForIndex(index, [
-                                    AppColors.orderCardColorF1,
-                                    AppColors.orderCardColorF2,
-                                  ]),
-                                  statusColor: getRandomColorForIndex(index, [
-                                    AppColors.orangeColorLight,
-                                    AppColors.greenDarkColor,
-                                  ]),
+                                  bgColor:
+                                      (data?.submittedAnswerFlag.toString() ??
+                                                  '')
+                                              .contains('0')
+                                          ? AppColors.orderCardColorF1
+                                          : AppColors.orderCardColorF2,
+                                  statusColor:
+                                      (data?.submittedAnswerFlag.toString() ??
+                                                  '')
+                                              .contains('0')
+                                          ? AppColors.selectedYellow
+                                          : AppColors.green,
                                   submittedAnswerFlag:
                                       data?.submittedAnswerFlag ?? <int>[],
                                 );
@@ -549,28 +557,49 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               padding: const EdgeInsets.all(16),
                             ),
                     ),
-
-                    const SizedBox(height: 80),
+                    SizedBox(height: 100),
                   ],
                 ),
         ),
         floatingActionButton: SizedBox(
-          width: MediaQuery.sizeOf(context).width / 2.6,
+          width: MediaQuery.sizeOf(context).width / 2.7,
           child: Padding(
-            padding: EdgeInsets.only(bottom: 60.dp),
+            padding: EdgeInsets.only(bottom: 65.dp),
             child: ElevatedButton(
               onPressed: () {
                 mitController.clearCons();
                 mitController.checkAndClearRlData();
                 if ((AppSharedPreference.getRlId ?? '').isNotEmpty) {
                   showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: AppColors.lightShadeGreyColor,
-                    builder: (context) => const CreateOrderScreen(
-                      isEdit: false,
-                    ),
-                  );
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (context) => ClipRRect(
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(30),
+                            topRight: Radius.circular(30),
+                          ),
+                          child: Container(
+                            // height: MediaQuery.of(context).size.height * 0.7,
+                            decoration: BoxDecoration(
+                              color: AppColors.lightShadeGreyColor,
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(15),
+                                topRight: Radius.circular(15),
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.black.withOpacity(0.2),
+                                  spreadRadius: 1,
+                                  blurRadius: 8,
+                                  offset: const Offset(0, -1),
+                                ),
+                              ],
+                            ),
+                            child: const CreateOrderScreen(
+                              isEdit: false,
+                            ),
+                          )));
                 }
               },
               style: ElevatedButton.styleFrom(
@@ -583,6 +612,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 elevation: 0, // Flat design
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -651,7 +681,7 @@ class TeamMemberAvatar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               text: name,
               color: AppColors.white,
-              fontSize: 16,
+              fontSize: 16.dp,
               fontWeight: FontWeight.w600,
             ),
           ],
@@ -751,7 +781,7 @@ class OrderItem extends StatelessWidget {
                     text: title,
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textHintColor,
+                    color: AppColors.blackTextColor,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -781,10 +811,11 @@ class OrderItem extends StatelessWidget {
                       text: AppString().tasksWithColon,
                       fontSize: 13.dp,
                       fontWeight: FontWeight.w400,
+                      color: AppColors.black,
                     ),
                     SizedBox(
                       width: MediaQuery.sizeOf(context).width / 2.3,
-                      height: MediaQuery.sizeOf(context).height * 0.03,
+                      height: MediaQuery.sizeOf(context).height * 0.025,
                       child: ListView.builder(
                         padding: const EdgeInsets.only(left: 8),
                         scrollDirection: Axis.horizontal,
@@ -798,7 +829,7 @@ class OrderItem extends StatelessWidget {
                                     ? AppColors.greenDarkColor
                                     : AppColors.containerShadesColor),
                             child: Padding(
-                              padding: const EdgeInsets.all(2.0),
+                              padding: const EdgeInsets.all(0.0),
                               child: Icon(
                                 Icons.check_rounded,
                                 color: AppColors.white,
@@ -817,7 +848,7 @@ class OrderItem extends StatelessWidget {
                       onTap: onTap,
                       child: Container(
                         decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.red),
+                            border: Border.all(color: AppColors.red,width: 2),
                             borderRadius: BorderRadius.circular(5)),
                         child: Padding(
                           padding: const EdgeInsets.all(4.0),
@@ -1293,7 +1324,9 @@ class TutorialHelper {
                   ),
                 ),
                 child: AppText(
-                    text: isLast ? AppString().finish : AppString().next,color: AppColors.white,),
+                  text: isLast ? AppString().finish : AppString().next,
+                  color: AppColors.white,
+                ),
               ),
             ],
           ),

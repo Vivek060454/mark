@@ -15,7 +15,6 @@ import 'package:mark_app/module/executions/screen/executions_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/camera_module/screen/face_detect_camera_screen.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
-import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/mit_first_screen.dart';
 import 'package:mark_app/module/mit/screen/summary_screen.dart';
 import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
@@ -88,7 +87,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
       case 3:
         return AppColors.executionColor;
       case 4:
-        return AppColors.connectColor;
+        return AppColors.dashboardColor;
       default:
         return AppColors.white;
     }
@@ -138,36 +137,39 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
               }
             },
             child: Scaffold(
+              extendBody: true,
                 resizeToAvoidBottomInset: false,
                 backgroundColor: AppColors.white,
                 bottomNavigationBar: buildMyNavBar(context),
                 floatingActionButton: MyRippleEffectWidget(
                   onTap: () {
-                    selectedTab.value = 2; // Switch tab without overriding the notch
+                    selectedTab.value = 2;
                   },
                   child: Container(
-                    decoration: BoxDecoration(
+
+                    decoration:  const BoxDecoration(
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
                           color: Colors.white,
-                          blurRadius: 5,
-                          spreadRadius: 2,
+                          blurRadius: 0,
+                          spreadRadius: 0,
                         )
                       ],
                     ),
-                    child: IconWidget(
-                      image: IconsAsset.global ,
-                      height: 56.dp, // Increased size for better notch fit
-                      width: 56.dp,
+                    child:IconWidget(
+                      image: IconsAsset.global,
+                      height: MediaQuery.of(context).size.width * 0.18,
+                      width: MediaQuery.of(context).size.width * 0.18,
                     ),
+
                   ),
                 ),
                 floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
                 body: UpgradeAlert(
                   upgrader:
-                      Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+                      Upgrader(durationUntilAlertAgain: const Duration(seconds: 2)),
                   dialogStyle: Platform.isIOS
                       ? UpgradeDialogStyle.cupertino
                       : UpgradeDialogStyle.material,
@@ -360,111 +362,121 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   Widget buildMyNavBar(BuildContext context) {
     List<int> tabKeys = bottomNavController.bottomTabName.keys.toList(); // Extract custom indices
 
-    return Stack(
-      children: [
-        AnimatedBottomNavigationBar.builder(
-          itemCount: tabKeys.length,
-          tabBuilder: (int index, bool isActive) {
-            int actualIndex = tabKeys[index]; // Map to actual custom index
-            final color = isActive ? Colors.blue : AppColors.bottomTextColor;
+    return Container(
 
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconWidget(
-                  image: bottomNavController.bottomImage[actualIndex]??'',
-                  height: 24.dp,
-                  width: 24.dp,
-                ),
-                // SizedBox(height: 5.dp),
-                AppText(
-                  text: bottomNavController.bottomTabName[actualIndex]??'',
-                  fontSize: selectedTab.value == index ? 12.dp : 10.dp,
-                  maxLines: 1,
-                  decoration: TextDecoration.none,
-                  overflow: TextOverflow.ellipsis,
-                  color: AppColors.bottomTextColor,
-                ),
-                const SizedBox(height: 3),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4),
-                  height: 3.dp,
-                  decoration: BoxDecoration(
-                      color: actualIndex == selectedTab.value
-                          ? _getColorForTab(actualIndex)
-                          : AppColors.white,
-                      borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(8),
-                          topRight: Radius.circular(8))),
-                ),
-              ],
-            );
-          },
-          backgroundColor: AppColors.white,
-          activeIndex: tabKeys.indexOf(selectedTab.value),
-          gapLocation: GapLocation.center,
-          leftCornerRadius: 32,
-          rightCornerRadius: 32,
-
-          // Ensures correct FAB placement
-          notchSmoothness: NotchSmoothness.smoothEdge,
-          // leftCornerRadius: 0,
-          // // Prevents rightCornerRadius issue
-          // rightCornerRadius: 0,
-          onTap: (index) {
-
-              int actualIndex = tabKeys[index]; // Get actual custom index
-              log('//$actualIndex');
-              selectedTab.value = actualIndex;
-              log('message//${selectedTab.value}');
-
-          },
-        ),
-
-    Positioned(
-            bottom: 0,
-            child: Obx(() {
-              if (!networkController.isConnected.value) {
-                return Container(
-                  height: 11.dp,
-                  width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
-                      color: AppColors.primaryColor1),
-                  child: Center(
-                    child: AppText(
-                      text: 'No connection',
-                      fontSize: 11.dp,
-                      color: AppColors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                );
-              } else if (networkController
-                  .showBackOnline.value) {
-                Future.delayed(Duration(seconds: 3), () {
-                  networkController.showBackOnline.value =
-                  false;
-                });
-                return Container(
-                  height: 15.dp,
-                  width: MediaQuery.of(context).size.width,
-                  decoration:
-                  BoxDecoration(color: Colors.green),
-                  child: Center(
-                    child: AppText(
-                      text: 'Back online',
-                      fontSize: 11.dp,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                );
-              } else {
-                return SizedBox.shrink(); // Hide the message
-              }
-            }),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.2), // Semi-transparent background
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.outlineColor.withOpacity(0.1),
+            blurRadius: 3,
+            spreadRadius: 3,
           )
-      ],
+        ],
+      ),
+      child: Stack(
+        children: [
+          AnimatedBottomNavigationBar.builder(
+            // height: 60.dp,
+            itemCount: tabKeys.length,
+            tabBuilder: (int index, bool isActive) {
+              int actualIndex = tabKeys[index]; // Map to actual custom index
+              final color = isActive ? Colors.blue : AppColors.bottomTextColor;
+
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconWidget(
+                    image: bottomNavController.bottomImage[actualIndex]??'',
+                    height: 24.dp,
+                    width: 24.dp,
+                  ),
+                  // SizedBox(height: 5.dp),
+                  AppText(
+                    text: bottomNavController.bottomTabName[actualIndex]??'',
+                    fontSize: selectedTab.value == index ? 12.dp : 10.dp,
+                    maxLines: 1,
+                    fontWeight:actualIndex == selectedTab.value? FontWeight.w600: FontWeight.w400,
+                    decoration: TextDecoration.none,
+                    overflow: TextOverflow.ellipsis,
+                    color: AppColors.bottomTextColor,
+                  ),
+                  const SizedBox(height: 3),
+                  Container(
+                    margin: EdgeInsets.symmetric(horizontal: 4),
+                    height: 3.dp,
+                    decoration: BoxDecoration(
+                        color: actualIndex == selectedTab.value
+                            ? _getColorForTab(actualIndex)
+                            : AppColors.white,
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(8),
+                            topRight: Radius.circular(8))),
+                  ),
+                ],
+              );
+            },
+            // backgroundColor: Colors.white,
+            activeIndex: tabKeys.indexOf(selectedTab.value),
+            gapLocation: GapLocation.center,
+            leftCornerRadius: 0,
+            rightCornerRadius: 0,
+
+            notchSmoothness: NotchSmoothness.smoothEdge,
+
+            onTap: (index) {
+
+                int actualIndex = tabKeys[index];
+                selectedTab.value = actualIndex;
+
+            },
+          ),
+
+      Positioned(
+              bottom: 0,
+              child: Obx(() {
+                if (!networkController.isConnected.value) {
+                  return Container(
+                    height: 13.dp,
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                        color: AppColors.primaryColor1),
+                    child: Center(
+                      child: AppText(
+                        text: 'No connection',
+                        fontSize: 9.dp,
+                        color: AppColors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  );
+                } else if (networkController
+                    .showBackOnline.value) {
+                  Future.delayed(Duration(seconds: 3), () {
+                    networkController.showBackOnline.value =
+                    false;
+                  });
+                  return Container(
+                    height: 13.dp,
+                    width: MediaQuery.of(context).size.width,
+                    decoration:
+                    BoxDecoration(color: Colors.green),
+                    child: Center(
+                      child: AppText(
+                        text: 'Back online',
+                        fontSize: 9.dp,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  );
+                } else {
+                  return SizedBox.shrink(); // Hide the message
+                }
+              }),
+            )
+        ],
+      ),
     );
   }
 }

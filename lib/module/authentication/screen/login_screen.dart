@@ -17,8 +17,11 @@ import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
+import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
+
+import '../../../helper/check_internet_connection.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -148,16 +151,16 @@ class _LoginScreenState extends State<LoginScreen>
         child: Stack(
           children: [
             MediaQuery.of(context).viewInsets.bottom > 0
-                ? const SizedBox()
+                ?  SizedBox()
                 : Positioned(
-                    top: -60, child: SvgPicture.asset(LineAsset.login)),
+                   child: SvgPicture.asset(LineAsset.login,width:  MediaQuery.of(context).size.width,)),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 4.h),
+                // SizedBox(height: 4.h),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: markLogo,
+                  padding:  EdgeInsets.only(top:  MediaQuery.of(context).size.height * 0.09,left: MediaQuery.of(context).size.width * 0.03),
+                  child:IconWidget(image:  IconsAsset.mark,width: MediaQuery.of(context).size.width * 0.45 ,),
                 ),
                 // Expanded(
                 //   child: LineAnimation(
@@ -323,6 +326,11 @@ class _LoginScreenState extends State<LoginScreen>
                                         fontWeight: FontWeight.w500,
                                         fontFamily: AppString.fontFamilyName,
                                       ),
+                                      comparator: (a, b) {
+                                        int numA = int.tryParse(a.dialCode!.replaceAll("+", "")) ?? 0;
+                                        int numB = int.tryParse(b.dialCode!.replaceAll("+", "")) ?? 0;
+                                        return numA.compareTo(numB); // Sorting numerically
+                                      },
                                       showCountryOnly: false,
                                       showOnlyCountryWhenClosed: false,
                                       alignLeft: false,
@@ -435,7 +443,12 @@ class _LoginScreenState extends State<LoginScreen>
                                 ? () {
                                     authController.termsAgree.value = false;
                                   }
-                                : () {
+                                : () async {
+                                    // if (!await CheckInternetConnection()
+                                    //     .internetAvailable()) {
+                                    //   AppSnackBar.noInterNetSnackBar();
+                                    //   return;
+                                    // }
                                     showModalBottomSheet(
                                       context: context,
                                       isScrollControlled: true,
@@ -577,7 +590,12 @@ class _LoginScreenState extends State<LoginScreen>
                                 ? () {
                                     authController.privacyAgree.value = false;
                                   }
-                                : () {
+                                : () async {
+                                    // if (!await CheckInternetConnection()
+                                    //     .internetAvailable()) {
+                                    //   AppSnackBar.noInterNetSnackBar();
+                                    //   return;
+                                    // }
                                     showModalBottomSheet(
                                       context: context,
                                       isScrollControlled: true,
@@ -763,6 +781,7 @@ class _LoginScreenState extends State<LoginScreen>
                                             authController.hasError.value =
                                                 false;
                                             enterOTP();
+                                            authController.startResendTimer();
                                             if (authController.tabIndex.value ==
                                                 0) {
                                               await authController
@@ -771,6 +790,7 @@ class _LoginScreenState extends State<LoginScreen>
                                                     .loginIdPhone.text
                                                     .trim(),
                                                 emailOrNot: false,
+                                                phoneCode: authController.dialCode.value
                                               );
                                             } else {
                                               await authController
@@ -779,6 +799,7 @@ class _LoginScreenState extends State<LoginScreen>
                                                     .loginIdEmail.text
                                                     .trim(),
                                                 emailOrNot: true,
+                                                phoneCode: ""
                                               );
                                             }
                                           }

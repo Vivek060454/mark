@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -14,6 +16,8 @@ import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+
+import '../../executions/screen/animate_circle.dart';
 
 class SelectAvatarScreen extends StatefulWidget {
   const SelectAvatarScreen({super.key});
@@ -102,13 +106,23 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
               ? loadingWidget()
               : Stack(
                   children: [
+                    SvgPicture.asset(LineAsset.avatar,width: MediaQuery.of(context).size.width,fit: BoxFit.contain,),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 8),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 8.h),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.02),
+
+                          if ((argument ?? '') == 'profile')
+                            GestureDetector(
+                                onTap: () => Navigator.pop(context),
+                                child: Icon(
+                                  Icons.arrow_back,
+                                  // size: 40.dp,
+                                )),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.05),
                           // AppText(
                           //   text: AppString().selectYourFavoriteAvatar,
                           //   fontSize: 17.dp,
@@ -116,39 +130,12 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                           //   fontFamily: AppString.tcccFontFamilyName,
                           //   color: AppColors.blackTabHeading,
                           // ),
-                          SizedBox(height: 13.h),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.12),
+                          // AnimatedAvatar(),
                           Center(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  width: 3,
-                                  color: AppColors.redGradient1,
-                                ),
-                                shape: BoxShape.circle,
-                              ),
-                              child: _avatarController
-                                      .imagePath.value.isNotEmpty
-                                  ? squareFileImage(
-                                      imageUrl:
-                                          _avatarController.imagePath.value,
-                                      height: 100,
-                                      width: 100,
-                                      borderRadius: BorderRadius.circular(100),
-                                    )
-                                  : roundNetworkCacheImgWidget(
-                                      height: 100,
-                                      width: 100,
-                                      imageUrl: _avatarController
-                                              .avatarModel
-                                              .value
-                                              .data?[_avatarController
-                                                  .selectedAvatarIndex.value]
-                                              .image ??
-                                          '',
-                                    ),
-                            ),
+                            child: const AnimatedAvatar(),
                           ),
-                          SizedBox(height: 2.h),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.02),
                           Align(
                             alignment: Alignment.center,
                             child: MyRippleEffectWidget(
@@ -184,6 +171,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                           .avatarModel.value.data?.length ??
                                       0,
                                   itemBuilder: (context, index) => Container(
+
                                     decoration: BoxDecoration(
                                       border: Border.all(
                                         width: 3,
@@ -197,6 +185,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                       shape: BoxShape.circle,
                                     ),
                                     child: MyRippleEffectWidget(
+
                                       borderRadius: 1000,
                                       splashColor: AppColors.black,
                                       onTap: () {
@@ -214,6 +203,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                         imageUrl: _avatarController.avatarModel
                                                 .value.data?[index].image ??
                                             '',
+
                                       ),
                                     ),
                                   ),
@@ -318,11 +308,137 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                         ],
                       ),
                     ),
-                    SvgPicture.asset(LineAsset.avatar),
+
                   ],
                 ),
         ),
       ),
     );
+  }
+}
+class AnimatedAvatar extends StatefulWidget {
+
+
+  const AnimatedAvatar({super.key,});
+
+  @override
+  State<AnimatedAvatar> createState() => _AnimatedAvatarState();
+}
+
+class _AnimatedAvatarState extends State<AnimatedAvatar>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  final SelectLanguageAndAvatarController _avatarController = Get.find();
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 3),
+      vsync: this,
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return  AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return CustomPaint(
+            painter: LineBorderPainterV3(
+              rotationAngle: _controller.value * 2 * 3.14159,
+            ),
+            child: child,
+          );
+        },
+        child:  Obx(()=> Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: _avatarController
+              .imagePath.value.isNotEmpty
+              ? squareFileImage(
+            imageUrl:
+            _avatarController.imagePath.value,
+            height: MediaQuery.of(context).size.height * 0.15,
+            width: MediaQuery.of(context).size.height * 0.15,
+            borderRadius: BorderRadius.circular(100),
+          )
+              : roundNetworkCacheImgWidget(
+            height: MediaQuery.of(context).size.height * 0.15,
+            width: MediaQuery.of(context).size.height * 0.15,
+            imageUrl: _avatarController
+                .avatarModel
+                .value
+                .data?[_avatarController
+                .selectedAvatarIndex.value]
+                .image ??
+                '',
+          ),
+        ),)
+    );
+  }
+}
+
+
+
+class LineBorderPainterV3 extends CustomPainter {
+  final double rotationAngle;
+
+  LineBorderPainterV3({required this.rotationAngle});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final colors = [
+      AppColors.redGradient1,
+      AppColors.orangeGradient2,
+      AppColors.lightBlueGradient4
+    ];
+    const double lineLength = 4;
+    const double spacing = 3;
+
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - lineLength / 2;
+
+    final totalCircumference = 2 * 3.14159 * radius;
+    final numLines = (totalCircumference / (lineLength + spacing)).floor();
+
+    for (int i = 0; i < numLines; i++) {
+      final startTheta = (i / numLines) * 2 * 3.14159 + rotationAngle;
+      final endTheta = startTheta + (lineLength / radius);
+
+      final startX = center.dx + radius * cos(startTheta);
+      final startY = center.dy + radius * sin(startTheta);
+      final endX = center.dx + radius * cos(endTheta);
+      final endY = center.dy + radius * sin(endTheta);
+      final gradient = LinearGradient(
+        colors: [
+          AppColors.redGradient1,
+          AppColors.orangeGradient2,
+          AppColors.lightBlueGradient4
+        ],
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+
+      canvas.drawLine(
+        Offset(startX, startY),
+        Offset(endX, endY),
+        Paint()
+          ..shader = gradient
+        // ..color = colors[i % colors.length]
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant LineBorderPainterV3 oldDelegate) {
+    return oldDelegate.rotationAngle != rotationAngle;
   }
 }

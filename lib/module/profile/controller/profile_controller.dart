@@ -28,7 +28,7 @@ class ProfileController extends GetxController {
 
   /// get profile
   RxBool isProfileLoading = false.obs;
-  RxBool isTermsAtBottom = false.obs;
+  // RxBool isTermsAtBottom = false.obs;
   RxBool isPrivacyAtBottom = false.obs;
   Rx<String> policy = ''.obs;
   Rx<String> policyName = ''.obs;
@@ -117,10 +117,14 @@ class ProfileController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isProfileLoading.value = false;
 
       log("getUserProfileApi e:- $e st:- $st");
@@ -188,10 +192,14 @@ class ProfileController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLogOutLoading.value = false;
 
       log("logOutApi e:- $e st:- $st");
@@ -254,10 +262,14 @@ class ProfileController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       privacyLoading.value = false;
 
       log("privacyApi e:- $e st:- $st");

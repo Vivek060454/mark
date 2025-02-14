@@ -28,6 +28,7 @@ class PostCard extends StatelessWidget {
   final PostListData post;
   final RxBool isLiked;
   final RxInt likesCount;
+  final RxInt shareCount;
   final Function(int) onLike;
   final Function(int) onDislike;
   final Function(int) onComments;
@@ -43,7 +44,7 @@ class PostCard extends StatelessWidget {
     required this.onDislike,
     required this.onComments,
     required this.onShares,
-    required this.onLikesList,
+    required this.onLikesList, required this.shareCount,
   });
 
   @override
@@ -134,6 +135,8 @@ class PostCard extends StatelessWidget {
                   PostDetailScreen(
                     isNavigatedFromExecution: false,
                     postId: post.id ?? 0,
+                    post: post, postType: 1,
+
                   ),
                 );
                 // showDialog(
@@ -246,30 +249,13 @@ class PostCard extends StatelessWidget {
                 child: post.isUserPost == 1
                     ? PopupMenuButton<String>(
                   shape: CustomPopupShape(),
-                  offset: Offset(0, 44),
+                  offset: const Offset(0, 44),
                   onSelected: (option) => _onMenuOptionSelected(option,context),
                   itemBuilder: (BuildContext context) {
                     return [
 
 
-                     PopupMenuItem<String>(
-                        value: AppString().delete,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            const IconWidget(image: IconsAsset.delete),
-                            SizedBox(
-                              width: 5.dp,
-                            ),
-                            AppText(
-                              text: AppString().delete,
-                              fontSize: 12.dp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.bottomTextColor,
-                            ),
-                          ],
-                        ),
-                      ),
+
                       PopupMenuItem<String>(
                         value: AppString().edit,
                         child: Row(
@@ -277,13 +263,31 @@ class PostCard extends StatelessWidget {
                           children: [
                             const IconWidget(image: IconsAsset.edit1),
                             SizedBox(
-                              width: 5.dp,
+                              width: 15.dp,
                             ),
                             AppText(
                                 text: AppString().edit,
                                 fontSize: 12.dp,
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.bottomTextColor),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: AppString().delete,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const IconWidget(image: IconsAsset.delete),
+                            SizedBox(
+                              width: 15.dp,
+                            ),
+                            AppText(
+                              text: AppString().delete,
+                              fontSize: 12.dp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bottomTextColor,
+                            ),
                           ],
                         ),
                       ),
@@ -292,7 +296,7 @@ class PostCard extends StatelessWidget {
                   icon: const Icon(Icons.more_vert), // Menu icon
                 ) : PopupMenuButton<String>(
                   shape: CustomPopupShape(),
-                  offset: Offset(0, 44),
+                  offset: const Offset(0, 44),
                   onSelected: (option) => _onMenuOptionSelected(option,context),
                   itemBuilder: (BuildContext context) {
                     return [
@@ -305,12 +309,12 @@ class PostCard extends StatelessWidget {
                           children: [
                             const IconWidget(image: IconsAsset.report),
                             SizedBox(
-                              width: 5.dp,
+                              width: 15.dp,
                             ),
                             AppText(
                                 text: AppString().report,
                                 fontSize: 12.dp,
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.bottomTextColor),
                           ],
                         ),
@@ -331,7 +335,7 @@ class PostCard extends StatelessWidget {
   }
 
   Widget _buildActions(BuildContext context) {
-    likesCount.value = isLiked.value ? likesCount.value + 1 : likesCount.value - 1;
+     // likesCount.value = isLiked.value ? likesCount.value + 2 : likesCount.value ;
     return Row(
       children: [
         Obx(
@@ -341,7 +345,7 @@ class PostCard extends StatelessWidget {
                 width: 19.dp,
                 favoriteIcon: isLiked.value ? true : false,
                 icon: isLiked.value ? IconsAsset.favorite : IconsAsset
-                    .favoriteIcon,
+                    .fav,
                 total: (likesCount.value) > 0 ? NumberFormatter().formatNumber(
                     likesCount.value) : '0',
                 // NumberFormatter().formatNumber(likesCount.value),
@@ -352,12 +356,14 @@ class PostCard extends StatelessWidget {
                   }
                   if (isLiked.value) {
                     isLiked.value = false;
-                    // likesCount.value--;
+                     likesCount.value--;
+                     post.likes=(post.likes!-1);
                     post.isLikesByAuthUser = 0;
                     onDislike(post.id ?? 0);
                   } else {
                     isLiked.value = true;
-                    // likesCount.value++;
+                     likesCount.value++;
+                    post.likes=(post.likes!+1);
                     post.isLikesByAuthUser = 1;
                     onLike(post.id ?? 0);
                   }
@@ -394,27 +400,31 @@ class PostCard extends StatelessWidget {
           },
         ),
         SizedBox(width: 13.dp),
-        ActionIconInPost(
-          height: 19.dp,
-          width: 19.dp,
-          icon: IconsAsset.shareNew,
-          total: (post.shares ?? 0) > 0 ? NumberFormatter().formatNumber(
-              post.shares ?? 0) : '0',
-          onTapIcon: () async {
-            if (!await CheckInternetConnection().internetAvailable()) {
-              AppSnackBar.noInterNetSnackBar();
-              return;
-            }
-            onShares(post.id ?? 0);
-          },
-          onTapTotal: () async {
-            if (!await CheckInternetConnection().internetAvailable()) {
-              AppSnackBar.noInterNetSnackBar();
-              return;
-            }
-            onShares(post.id ?? 0);
-          },
-        ),
+       Obx(()=> ActionIconInPost(
+         height: 19.dp,
+         width: 19.dp,
+         icon: IconsAsset.shareNew,
+         total: (shareCount.value ?? 0) > 0 ? NumberFormatter().formatNumber(
+             shareCount.value ?? 0) : '0',
+         onTapIcon: () async {
+           if (!await CheckInternetConnection().internetAvailable()) {
+             AppSnackBar.noInterNetSnackBar();
+             return;
+           }
+           onShares(post.id ?? 0);
+           shareCount.value++;
+           post.shares=post.shares!+1;
+         },
+         onTapTotal: () async {
+           if (!await CheckInternetConnection().internetAvailable()) {
+             AppSnackBar.noInterNetSnackBar();
+             return;
+           }
+           onShares(post.id ?? 0);
+           shareCount.value++;
+           post.shares=post.shares!+1;
+         },
+       ),)
       ],
     );
   }
@@ -426,11 +436,11 @@ class PostCard extends StatelessWidget {
       showDialog(
           context: context,
           builder: (BuildContext context) {
-            return AlertDialog(
+            return Dialog(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.0),
                 ),
-                title:  DialogPost(existingPost:post));
+                child:  DialogPost(existingPost:post));
           });
       // homeController.deletePostController(postId: post.id ?? 0);
     }
@@ -479,7 +489,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   void _scrollToIndex(int index) {
     _scrollController.animateTo(
-      index * 45.0, // Adjust height as per comment widget
+      index * 53.0, // Adjust height as per comment widget
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
     );
@@ -504,11 +514,11 @@ class _CommentAnimationState extends State<CommentAnimation> {
                 text: 'Top comments',
                 fontSize: 11.dp,
                 fontWeight: FontWeight.w400,
-                color: AppColors.black1TextColor,
+                color: AppColors.textHintColor,
               ),
               SizedBox(height: 8.dp),
               SizedBox(
-                height: 45, // Single comment height
+                height: 53, // Single comment height
                 child: ListView.builder(
                   controller: _scrollController,
                   itemCount: widget.comments.length,
@@ -524,8 +534,9 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   Widget _buildCommentItem(PostComment comment) {
     return SizedBox(
-      height: 45,
+      height: 53,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 0, right: 13),
@@ -544,19 +555,29 @@ class _CommentAnimationState extends State<CommentAnimation> {
               ),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppText(
-                text: comment.name ?? '',
-                fontWeight: FontWeight.w400,
-                fontSize: 11.dp,
-                color: AppColors.blackTextColor,),
-              AppText(text: comment.text ?? '',
-                fontWeight: FontWeight.w400,
-                fontSize: 11.dp,
-                color: AppColors.bottomTextColor,),
-            ],
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: comment.name ?? '',
+                    fontWeight: FontWeight.w400,
+                    fontSize: 11.dp,
+                    color: AppColors.blackTextColor,),
+                  Flexible(
+                    child: AppText(text: comment.text ?? '',
+                      fontWeight: FontWeight.w400,
+                      fontSize: 11.dp,
+                      // maxLines: 1,
+                      // overflow: TextOverflow.ellipsis,
+                      softWrap: true,
+                      color: AppColors.bottomTextColor,),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -624,7 +645,8 @@ class CustomPopupShape extends ShapeBorder {
     const double radius = 12.0;
     const double arrowWidth = 24.0;
     const double arrowHeight = 15.0;
-    const double arrowShift = 32.0;
+    double arrowShift = rect.width / 2 - arrowWidth / 2 - radius;
+
 
     Path path = Path()
       ..moveTo(rect.left + radius, rect.top)
@@ -632,13 +654,13 @@ class CustomPopupShape extends ShapeBorder {
       ..lineTo(rect.center.dx + arrowShift, rect.top - arrowHeight)
       ..lineTo(rect.center.dx + arrowWidth / 2 + arrowShift, rect.top)
       ..lineTo(rect.right - radius, rect.top)
-      ..arcToPoint(Offset(rect.right, rect.top + radius), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.right, rect.top + radius), radius: const Radius.circular(radius))
       ..lineTo(rect.right, rect.bottom - radius)
-      ..arcToPoint(Offset(rect.right - radius, rect.bottom), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.right - radius, rect.bottom), radius: const Radius.circular(radius))
       ..lineTo(rect.left + radius, rect.bottom)
-      ..arcToPoint(Offset(rect.left, rect.bottom - radius), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.left, rect.bottom - radius), radius: const Radius.circular(radius))
       ..lineTo(rect.left, rect.top + radius)
-      ..arcToPoint(Offset(rect.left + radius, rect.top), radius: Radius.circular(radius))
+      ..arcToPoint(Offset(rect.left + radius, rect.top), radius: const Radius.circular(radius))
       ..close();
     return path;
   }

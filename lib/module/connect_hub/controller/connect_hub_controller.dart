@@ -73,10 +73,14 @@ class ConnectHubController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isConnectHubTypeLoading.value = false;
 
       log("geConnectHubTypeApi e:- $e st:- $st");
@@ -158,11 +162,15 @@ class ConnectHubController extends GetxController {
           message: response.body,
         );
       }
-    } catch (e) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+    } catch (e,st) {
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
     } finally {
       isConnectLoading.value = false;
     }
@@ -197,10 +205,14 @@ class ConnectHubController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isConnectHubDetailLoading.value = false;
       log("getConnectHubDetailsController e:- $e st:- $st");
     } finally {

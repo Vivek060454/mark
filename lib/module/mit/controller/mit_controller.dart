@@ -144,10 +144,14 @@ class MitController extends GetxController {
     } catch (e, st) {
       errorInApiCall.value = true;
       fetchLocalChannelData();
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isChannelLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
@@ -209,10 +213,14 @@ class MitController extends GetxController {
         );
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isEditDataLoading.value = false;
       isChannelLoading.value = false;
 
@@ -239,6 +247,7 @@ class MitController extends GetxController {
           log("connectWithRlController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.successColour,
@@ -284,10 +293,14 @@ class MitController extends GetxController {
       }
     } catch (e, st) {
       Get.back();
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isConnectWithRlLoading.value = false;
 
       log("writeCommentController e:- $e st:- $st");
@@ -319,10 +332,14 @@ class MitController extends GetxController {
       }
     } catch (e, st) {
       log('Error fetching data from local storage: $e $st');
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
     }
   }
 
@@ -487,6 +504,7 @@ class MitController extends GetxController {
           if (json['status'] == 'success') {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               backgroundColor: AppColors.successColour,
               message: json["message"],
@@ -528,10 +546,14 @@ class MitController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isSubmitLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
@@ -558,6 +580,7 @@ class MitController extends GetxController {
           if (json['status'] == 'success') {
             isSubmitLoading.value = false;
             AppSnackBar.showSnackBar(
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               backgroundColor: AppColors.successColour,
               message: json["message"],
@@ -598,10 +621,14 @@ class MitController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log('$e,$st');
       isSubmitLoading.value = false;
 
@@ -679,10 +706,14 @@ class MitController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       orderHistoryLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
@@ -753,10 +784,14 @@ class MitController extends GetxController {
       }
     } catch (e, st) {
       errorInApiCall.value = true;
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isChannelLoading.value = false;
 
       log("getOrdersHistoryService e:- $e st:- $st");
@@ -827,10 +862,14 @@ class MitController extends GetxController {
       }
     } catch (e, st) {
       errorInApiCall.value = true;
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isChannelLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");

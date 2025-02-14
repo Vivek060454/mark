@@ -63,7 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void showLogoutBottomSheet(BuildContext context, VoidCallback onConfirm) {
     showModalBottomSheet(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.white1Color,
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -175,20 +175,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: PreferredSize(
+      appBar:
+
+      PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: AppBar(
             backgroundColor: AppColors.white,
             elevation: 0,
+            leadingWidth: 30,
             leading: Align(
               alignment: Alignment.topLeft,
               child: IconWidget(
                 onTap: () => Navigator.pop(context),
                 image: IconsAsset.back,
-                padding:
-                    const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
+                padding: EdgeInsets.only(top: 16.dp, left: 8),
               ),
             ),
             title: AppText(
@@ -200,6 +202,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ),
+
+
       body: Obx(
         () => SingleChildScrollView(
           child: SafeArea(
@@ -307,12 +311,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                             SizedBox(height: 6.dp),
-                            SizedBox(
+                            AppSharedPreference.getMobileNumber==''?Container():     SizedBox(
                               width: 90.w,
                               child: Center(
                                 child: AppText(
                                   text:
-                                      "+${AppSharedPreference.getPhoneCode ?? ''} ${AppSharedPreference.getMobileNumber ?? ''}",
+                                      "${AppSharedPreference.getMobileNumber ?? ''}",
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14.dp,
                                   maxLines: 1,
@@ -421,7 +425,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
                             profileController.policyName.value =
-                                'terms and condition';
+                                AppString().tnc;
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
                           title: AppString().tnc,
@@ -433,7 +437,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
                             profileController.policyName.value =
-                                'privacy policy';
+                                AppString().privacyPolicyCaps;
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
@@ -445,7 +449,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () {
                             profileController.policy.value =
                                 'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
-                            profileController.policyName.value = 'disclaimer';
+                            profileController.policyName.value =  AppString().disclaimer;
 
                             Get.toNamed(Routes.privacyPolicyScreen);
                           },
@@ -500,8 +504,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(width: 18),
             AppText(
               text: title,
-              fontWeight: FontWeight.w400,
-              fontSize: 14.dp,
+              fontWeight: FontWeight.w600,
+              fontSize: 16.dp,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               color: AppColors.blackTabHeading,

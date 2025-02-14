@@ -68,6 +68,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 homeController.caption.clear();
                 homeController.mediaFiles.clear();
                 showDialog(
+                    barrierColor: AppColors.black.withOpacity(0.8),
                     context: context,
                     builder: (BuildContext context) {
                       return AlertDialog(

@@ -87,21 +87,20 @@ class HomeController extends GetxController {
   Rx<likeData.PostLikeListModel> postLikeListModel =
       likeData.PostLikeListModel().obs;
   final DatabaseHelperV2 _databaseHelper = DatabaseHelperV2();
-
+  var caption = TextEditingController();
   RxDouble currentHeight = 0.0.obs;
   final TextEditingController commentText = TextEditingController();
-  TextEditingController caption = TextEditingController();
   final MitController mitController = Get.find();
-
+  var captionLength = 0.obs;
   var isLoadingPost = false.obs;
   RxList<XFile> mediaFiles = <XFile>[].obs;
   RxSet<int> selectedMediaIndices = <int>{}.obs; // Track selected media indices
 
-  @override
-  void onInit() {
-    super.onInit();
-    getOuApi();
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   getOuApi();
+  // }
 
   Future<void> getPostController({required int page}) async {
     try {
@@ -191,10 +190,14 @@ class HomeController extends GetxController {
         );
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isPostLoading.value = false;
       log("getPostController e:- $e st:- $st");
     } finally {
@@ -202,19 +205,18 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> getScoreCardController(int id, String? ouShortName) async {
+  Future<void> getScoreCardController(int id, String? ouShortName, {bool showLoading = false}) async {
     try {
-      isScoreCardLoading.value = true;
+      if (showLoading) {
+        isScoreCardLoading.value = true;
+      }
 
       if (!await CheckInternetConnection().internetAvailable()) {
         String? storedData = await DatabaseHelperV2().getScoreCard();
         if (storedData != null) {
           final scoreCard = scoreCardModelFromJson(storedData);
           scoreCardModel.value = scoreCard;
-        } else {
-          // AppSnackBar.noInterNetSnackBar();
         }
-        isScoreCardLoading.value = false;
       } else {
         final response = await HomeService.getScoreCardService(id);
         if (response.statusCode == 200) {
@@ -224,11 +226,8 @@ class HomeController extends GetxController {
           if (json['status'] == 'success') {
             final newScoreCard = ScoreCardModel.fromJson(json);
             scoreCardModel.value = newScoreCard;
-            // if (ouShortName != AppSharedPreference.getOuShortName) {
-            // } else {
-            await DatabaseHelperV2()
-                .saveScoreCard(scoreCardModelToJson(newScoreCard));
-            // }
+
+            await DatabaseHelperV2().saveScoreCard(scoreCardModelToJson(newScoreCard));
           } else {
             AppSnackBar.showSnackBar(
               title: AppString().errorWord,
@@ -237,6 +236,8 @@ class HomeController extends GetxController {
           }
         } else if (response.statusCode == 429) {
           log('${response.statusCode}');
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          // Handle unauthorized or timeout cases
         } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
@@ -245,16 +246,20 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
-      isScoreCardLoading.value = false;
+      if (!e.toString().contains("Client is already closed")) {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("getScoreCardController e:- $e st:- $st");
     } finally {
-      isScoreCardLoading.value = false;
+      if (showLoading) {
+        isScoreCardLoading.value = false;
+      }
     }
   }
+
 
   Future<void> getHomeBannerController() async {
     try {
@@ -292,17 +297,30 @@ class HomeController extends GetxController {
         }
       } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      } else {
+      }
+
+      else if (response.statusCode == 401 || response.statusCode == 408) {
+        // final json = jsonDecode(utf8.decode(response.bodyBytes));
+        // AppSnackBar.showSnackBar(
+        //   title: AppString().errorWord,
+        //   message: json["message"],
+        // );
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
         );
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isBannerLoading.value = false;
       log("getHomeBannerController e:- $e st:- $st");
     } finally {
@@ -361,10 +379,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isWriteCommentLoading.value = false;
 
       log("writeCommentController e:- $e st:- $st");
@@ -455,11 +477,15 @@ class HomeController extends GetxController {
           message: response.body,
         );
       }
-    } catch (e) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+    } catch (e,st) {
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
     } finally {
       isCommentLoading.value = false;
     }
@@ -542,10 +568,14 @@ class HomeController extends GetxController {
         );
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isPostLikeLoading.value = false;
       log("getPostListController e:- $e st:- $st");
     } finally {
@@ -599,10 +629,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("getPostListController e:- $e st:- $st");
     } finally {}
   }
@@ -643,10 +677,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("sharePostController e:- $e st:- $st");
     } finally {}
   }
@@ -664,6 +702,7 @@ class HomeController extends GetxController {
           log("deletePostController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.green,
@@ -693,10 +732,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("deletePostController e:- $e st:- $st");
     } finally {}
   }
@@ -714,6 +757,7 @@ class HomeController extends GetxController {
           log("reportPostController json:--> $json");
           if (json['status'] == 'success') {
             AppSnackBar.showSnackBar(
+              // isFromHomeOrSharePost: true,
               title: AppString().success,
               message: json["message"],
               backgroundColor: AppColors.green,
@@ -742,39 +786,36 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("reportPostController e:- $e st:- $st");
     } finally {}
   }
 
-  Future<void> ouChangeController({
-    required int id,
+  Future<void> reportCommentController({
+    required int commentId,
   }) async {
     try {
-      isChangeOuLoading.value = true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
-        isChangeOuLoading.value = false;
       } else {
-        final response = await HomeService.ouChangeApi(id: id);
+        final response = await HomeService.reportComment(commentId: commentId);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
-          log("ouChangeController json:--> $json");
+          log("reportCommentController json:--> $json");
           if (json['status'] == 'success') {
-            ouChangesModel.value = OuChangesModel.fromJson(json);
-            AppSharedPreference.setOuShortName(
-                ouChangesModel.value.ouData?.acronynms ?? '');
-            AppSharedPreference.setOuLongName(
-                ouChangesModel.value.ouData?.name ?? '');
-            AppSharedPreference.setOuColorCode(
-                ouChangesModel.value.ouData?.colorCode ?? '');
-            AppSharedPreference.setOnlineOuImage(
-                ouChangesModel.value.ouData?.image ?? '');
-
-            isChangeOuLoading.value = false;
+            AppSnackBar.showSnackBar(
+              // isFromHomeOrSharePost: true,
+              title: AppString().success,
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
           } else {
             AppSnackBar.showSnackBar(
               title: AppString().errorWord,
@@ -799,10 +840,84 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
+      log("reportCommentController e:- $e st:- $st");
+    } finally {}
+  }
+
+  Future<void> ouChangeController({
+    required int id,
+  }) async {
+    try {
+      isChangeOuLoading.value = true;
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChangeOuLoading.value = false;
+      } else {
+        final response = await HomeService.ouChangeApi(id: id);
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("ouChangeController json:--> $json");
+          if (json['status'] == 'success') {
+            ouChangesModel.value = OuChangesModel.fromJson(json);
+            AppSharedPreference.setOuShortName(
+                ouChangesModel.value.ouData?.acronynms ?? '');
+
+            log('messageOu/////${ouChangesModel.value.ouData?.acronynms ?? ''}');
+
+            AppSharedPreference.setOuLongName(
+                ouChangesModel.value.ouData?.name ?? '');
+            AppSharedPreference.setOuColorCode(
+                ouChangesModel.value.ouData?.colorCode ?? '');
+            AppSharedPreference.setOnlineOuImage(
+                ouChangesModel.value.ouData?.image ?? '');
+
+            isChangeOuLoading.value = false;
+            AppSnackBar.showSnackBar(
+              // isFromHomeOrSharePost: true,
+              title: AppString().success,
+              message: json["message"],
+              backgroundColor: AppColors.green,
+            );
+          } else {
+            AppSnackBar.showSnackBar(
+              title: AppString().errorWord,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: AppString().errorWord,
+            message: json["message"],
+          );
+        } else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        } else {
+          AppSnackBar.showSnackBar(
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isChangeOuLoading.value = false;
       log("ouChangeController e:- $e st:- $st");
     } finally {
@@ -852,10 +967,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("disLikePostController e:- $e st:- $st");
     } finally {}
   }
@@ -903,10 +1022,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("likeCommentController e:- $e st:- $st");
     } finally {}
   }
@@ -956,10 +1079,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("disLikeCommentController e:- $e st:- $st");
     } finally {}
   }
@@ -1009,10 +1136,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("deleteCommentController e:- $e st:- $st");
     } finally {}
   }
@@ -1046,10 +1177,14 @@ class HomeController extends GetxController {
         }
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: e.toString(),
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       isLoadingPostDetails.value = false;
       log("getPostDetailsController e:- $e st:- $st");
     } finally {
@@ -1321,9 +1456,11 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           AppSnackBar.showSnackBar(
+
             title: AppString().success,
             message: json["message"],
             backgroundColor: AppColors.green,
+            // isFromHomeOrSharePost: true
           );
           clearFields();
           selectedTab.value = 0;
@@ -1351,10 +1488,14 @@ class HomeController extends GetxController {
         );
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: 'Something went wrong. Please try again.',
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("postContentController error: $e $st");
     } finally {
       isLoadingPost.value = false;
@@ -1403,12 +1544,15 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           AppSnackBar.showSnackBar(
+            // isFromHomeOrSharePost: true,
             title: AppString().success,
             message: json["message"],
             backgroundColor: AppColors.green,
           );
+
           clearFields();
           selectedTab.value = 0;
+
           Get.offAllNamed(Routes.bottomNavigationScreen);
         } else {
           AppSnackBar.showSnackBar(
@@ -1433,10 +1577,14 @@ class HomeController extends GetxController {
         );
       }
     } catch (e, st) {
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: 'Something went wrong. Please try again.',
-      );
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
       log("postEditContentController error: $e $st");
     } finally {
       isLoadingPost.value = false;
@@ -1462,6 +1610,7 @@ class HomeController extends GetxController {
         if (json['status'] == 'success') {
           await _databaseHelper.removePendingPost(post['caption']);
           AppSnackBar.showSnackBar(
+            // isFromHomeOrSharePost: true,
             title: AppString().success,
             message: AppString().offlinePostUploadedSuccessfully,
             backgroundColor: AppColors.green,
@@ -1491,6 +1640,7 @@ class HomeController extends GetxController {
         if (json['status'] == 'success') {
           await _databaseHelper.removeEditPendingPost(post['caption']);
           AppSnackBar.showSnackBar(
+            // isFromHomeOrSharePost: true,
             title: AppString().success,
             message: AppString().offlinePostUploadedSuccessfully,
             backgroundColor: AppColors.green,
@@ -1537,11 +1687,15 @@ class HomeController extends GetxController {
       }
     } on SocketException {
       AppSnackBar.noInterNetSnackBar();
-    } catch (e) {
+    } catch (e,st) {
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+
       AppSnackBar.showSnackBar(
         title: AppString().errorWord,
         message: '${AppString().anUnexpectedErrorOccurred} $e',
-      );
+      );}
     }
   }
 

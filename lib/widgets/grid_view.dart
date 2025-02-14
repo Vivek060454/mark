@@ -73,7 +73,7 @@ class CustomGridView<T> extends StatelessWidget {
         }
         return const SizedBox.shrink();
       },
-      // padding: const EdgeInsets.all(10.0),
+      padding: const EdgeInsets.only(bottom: 55,),
     );
   }
 }
