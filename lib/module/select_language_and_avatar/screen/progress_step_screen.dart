@@ -45,169 +45,181 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
           physics: const BouncingScrollPhysics(), // Smooth scrolling
           child: Stack(
             children: [
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: 13.h),
-                    AppText(
-                      text: AppString().heyYouAreJustTwoClickAwayFromJoinUs,
-                      fontSize: 23.dp,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: AppString.tcccFontFamilyName,
-                      color: AppColors.redGradient1,
-                    ),
-                    SizedBox(height: 13.h),
-
-                    /// **Step Indicator and Text**
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Transform(
-                          transform: Matrix4.translationValues(0, 1.h, 0),
-                          child: Column(
-                            children: [
-                              CircleAvatar(
-                                  radius: 4,
-                                  backgroundColor: AppColors.successColour),
-                              Container(
-                                  height: 14.9.h,
-                                  width: 2,
-                                  color: AppColors.successColour),
-                              CircleAvatar(
-                                  radius: 4,
-                                  backgroundColor: AppColors.successColour),
-                              Container(
-                                height: 14.9.h,
-                                width: 2,
-                                color: AppSharedPreference.getLanguagePassed ==
-                                        true
-                                    ? AppColors.successColour
-                                    : AppColors.grey,
-                              ),
-                              CircleAvatar(
-                                radius: 4,
-                                backgroundColor:
-                                    AppSharedPreference.getLanguagePassed ==
-                                            true
-                                        ? AppColors.successColour
-                                        : AppColors.grey,
-                              ),
-                            ],
-                          ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 13.h),
+                  Stack(
+                    children: [
+                      Padding(
+                        padding:
+                        const EdgeInsets.symmetric(horizontal: 20, ),
+                        child: AppText(
+                          text: AppString().heyYouAreJustTwoClickAwayFromJoinUs,
+                          fontSize: 23.dp,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: AppString.tcccFontFamilyName,
+                          color: AppColors.redGradient1,
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          // Prevents text overflow
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              stepWidget(
-                                step: 1,
-                                text: AppString().loginCompletedSuccessfully,
-                                icon: IconsAsset.success,
-                                color: AppColors.successColour,
-                              ),
-                              SizedBox(height: 10.h),
+                      ),
+                      SvgPicture.asset(LineAsset.step,width: MediaQuery.of(context).size.width,fit: BoxFit.contain,),
+                    ],
+                  ),
+                  // SizedBox(height: 13.h),
 
-                              stepWidget(
-                                step: 2,
-                                text: AppString().languageSelection,
-                                icon: AppSharedPreference.getLanguagePassed ==
-                                        true
-                                    ? IconsAsset.success
-                                    : IconsAsset.inProcess,
-                                color: AppSharedPreference.getLanguagePassed ==
-                                        true
-                                    ? AppColors.successColour
-                                    : AppColors.grey,
-                              ),
-                              SizedBox(height: 10.h),
+                  /// **Step Indicator and Text**
+                 Padding(
+                   padding:
+                   const EdgeInsets.symmetric(horizontal: 20),
+                   child: Column(
+                     crossAxisAlignment: CrossAxisAlignment.start,
 
-                              stepWidget(
-                                step: 3,
-                                text: AppString().avatarSelection,
-                                icon: IconsAsset.inProcess,
-                                color: AppColors.grey,
-                              ),
-                              SizedBox(height: 5.h),
+                     children: [
+                       Row(
+                         crossAxisAlignment: CrossAxisAlignment.start,
+                         children: [
+                           Transform(
+                             transform: Matrix4.translationValues(0, 1.h, 0),
+                             child: Column(
+                               children: [
+                                 CircleAvatar(
+                                     radius: 4,
+                                     backgroundColor: AppColors.successColour),
+                                 Container(
+                                     height: 14.9.h,
+                                     width: 2,
+                                     color: AppColors.successColour),
+                                 CircleAvatar(
+                                     radius: 4,
+                                     backgroundColor: AppColors.successColour),
+                                 Container(
+                                   height: 14.9.h,
+                                   width: 2,
+                                   color: AppSharedPreference.getLanguagePassed ==
+                                       true
+                                       ? AppColors.successColour
+                                       : AppColors.grey,
+                                 ),
+                                 CircleAvatar(
+                                   radius: 4,
+                                   backgroundColor:
+                                   AppSharedPreference.getLanguagePassed ==
+                                       true
+                                       ? AppColors.successColour
+                                       : AppColors.grey,
+                                 ),
+                               ],
+                             ),
+                           ),
+                           const SizedBox(width: 10),
+                           Expanded(
+                             // Prevents text overflow
+                             child: Column(
+                               crossAxisAlignment: CrossAxisAlignment.start,
+                               children: [
+                                 stepWidget(
+                                   step: 1,
+                                   text: AppString().loginCompletedSuccessfully,
+                                   icon: IconsAsset.success,
+                                   color: AppColors.successColour,
+                                 ),
+                                 SizedBox(height: 10.h),
 
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                                 stepWidget(
+                                   step: 2,
+                                   text: AppString().languageSelection,
+                                   icon: AppSharedPreference.getLanguagePassed ==
+                                       true
+                                       ? IconsAsset.success
+                                       : IconsAsset.inProcess,
+                                   color: AppSharedPreference.getLanguagePassed ==
+                                       true
+                                       ? AppColors.successColour
+                                       : AppColors.grey,
+                                 ),
+                                 SizedBox(height: 10.h),
 
-                    Row(
+                                 stepWidget(
+                                   step: 3,
+                                   text: AppString().avatarSelection,
+                                   icon: IconsAsset.inProcess,
+                                   color: AppColors.grey,
+                                 ),
+                                 SizedBox(height: 5.h),
 
-                      children: [
-                        MyRippleEffectWidget(
-                          onTap: () async {
-                            await FlutterCrispChat.openCrispChat(
-                                config: config);
-                          },
-                          borderRadius: 100,
-                          child: Image.asset(
-                            IconsAsset.chatIcon,
-                            scale: 5,
-                          ),
-                        ),
-                        Expanded(
-                          child: CustomButtonWithNextIcon(
-                            onTap: () {
-                              if (AppSharedPreference.getLanguagePassed ==
-                                  true) {
-                                Get.toNamed(Routes.selectAvatarScreen,
-                                    arguments: 'onboard');
-                              } else {
-                                Get.toNamed(Routes.selectLanguageScreen);
-                              }
-                            },
-                            text: AppSharedPreference.getLanguagePassed == true
-                                ? AppString().selectAvatar
-                                : AppString().selectLanguage,
-                            height: 42.dp,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    // Row(
-                    //   children: [
-                    //     const Spacer(),
-                    //     MyRippleEffectWidget(
-                    //       onTap: () {
-                    //         AppSharedPreference.setAllTabPassed(true);
-                    //         AppSharedPreference.setLanguagePassed(true);
-                    //         AppSharedPreference.setAvatarPassed(true);
-                    //         Get.offAllNamed(Routes.welcomeSplashScreen);
-                    //       },
-                    //       borderRadius: 0,
-                    //       child: Padding(
-                    //         padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    //         child: Center(
-                    //           child: AppText(
-                    //             text: AppString().skipForNow,
-                    //             fontSize: 14.dp,
-                    //             fontWeight: FontWeight.w600,
-                    //             color: AppColors.redGradient1,
-                    //           ),
-                    //         ),
-                    //       ),
-                    //     ),
-                    //     const Spacer(),
-                    //   ],
-                    // ),
-                    // const SizedBox(height: 10),
-                  ],
-                ),
+                               ],
+                             ),
+                           ),
+                         ],
+                       ),
+
+                       Row(
+
+                         children: [
+                           MyRippleEffectWidget(
+                             onTap: () async {
+                               await FlutterCrispChat.openCrispChat(
+                                   config: config);
+                             },
+                             borderRadius: 100,
+                             child: Image.asset(
+                               IconsAsset.chatIcon,
+                               scale: 5,
+                             ),
+                           ),
+                           Expanded(
+                             child: CustomButtonWithNextIcon(
+                               onTap: () {
+                                 if (AppSharedPreference.getLanguagePassed ==
+                                     true) {
+                                   Get.toNamed(Routes.selectAvatarScreen,
+                                       arguments: 'onboard');
+                                 } else {
+                                   Get.toNamed(Routes.selectLanguageScreen);
+                                 }
+                               },
+                               text: AppSharedPreference.getLanguagePassed == true
+                                   ? AppString().selectAvatar
+                                   : AppString().selectLanguage,
+                               height: 42.dp,
+                             ),
+                           ),
+                         ],
+                       ),
+                       const SizedBox(height: 16),
+                     ],
+                   ),
+                 )
+                  // Row(
+                  //   children: [
+                  //     const Spacer(),
+                  //     MyRippleEffectWidget(
+                  //       onTap: () {
+                  //         AppSharedPreference.setAllTabPassed(true);
+                  //         AppSharedPreference.setLanguagePassed(true);
+                  //         AppSharedPreference.setAvatarPassed(true);
+                  //         Get.offAllNamed(Routes.welcomeSplashScreen);
+                  //       },
+                  //       borderRadius: 0,
+                  //       child: Padding(
+                  //         padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  //         child: Center(
+                  //           child: AppText(
+                  //             text: AppString().skipForNow,
+                  //             fontSize: 14.dp,
+                  //             fontWeight: FontWeight.w600,
+                  //             color: AppColors.redGradient1,
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     const Spacer(),
+                  //   ],
+                  // ),
+                  // const SizedBox(height: 10),
+                ],
               ),
-              Positioned(
-                top: MediaQuery.of(context).size.height * 0.13,
-                child: SvgPicture.asset(LineAsset.step),
-              ),
+
             ],
           ),
         ),

@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -32,82 +33,86 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    checkDevice();
+    splashController.openScreen();
+    // Future.delayed(Duration(seconds: 3), () {
+    //           splashController.openScreen();
+    //         });
+    // checkDevice();
   }
-
-  Future<void> checkDevice() async {
-    loading = true;
-    if (Platform.isIOS) {
-      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-      IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
-      String deviceModel = iosInfo.utsname.machine.toLowerCase();
-
-      // List of iPhones 11 and below
-      List<String> oldiPhones = [
-        "iphone13,1",
-        "iphone13,2",
-        "iphone13,3",
-        "iphone13,4",
-        "iphone12,1",
-        "iphone11,8", // iPhone XR
-        "iphone11,2", // iPhone XS
-        "iphone11,6", // iPhone XS Max
-        "iphone10,1", "iphone10,4", // iPhone 8
-        "iphone10,2", "iphone10,5", // iPhone 8 Plus
-        "iphone10,3", "iphone10,6", // iPhone X
-        "iphone9,1", "iphone9,3", // iPhone 7
-        "iphone9,2", "iphone9,4", // iPhone 7 Plus
-        // Add other older models if needed
-      ];
-      print("device ${deviceModel}");
-      if (oldiPhones.contains(deviceModel)) {
-        setState(() {
-          showLottie = false;
-        });
-        Future.delayed(Duration(seconds: 3), () {
-          splashController.openScreen();
-        });
-        loading = false;
-        setState(() {
-
-        });
-      } else {
-        initializeLottie();
-      }
-    } else {
-      initializeLottie();
-    }
-    loading = false;
-    setState(() {
-
-    });
-  }
-  void initializeLottie() {
-    _controller = AnimationController(
-      // duration: const Duration(seconds: 3),
-      vsync: this,
-    );
-    // _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
-    _controller.addListener(() {
-      print("Posotion. ${_controller.isCompleted}");
-      if (_controller.isCompleted) {
-        splashController.openScreen();
-      }
-    });
-    setState(() {
-
-    });
-  }
-
-  void _updatePoints() {
-    points = [
-      Offset(-screenWidth * 0.09, screenHeight * 0.1),
-      Offset(screenWidth * 0.12, screenHeight * 0.18),
-      Offset(screenWidth * 0.38, -screenHeight * 0.02),
-      Offset(screenWidth * 0.77, screenHeight * 0.03),
-      Offset(screenWidth, -screenHeight * 0.07),
-    ];
-  }
+  //
+  // Future<void> checkDevice() async {
+  //   loading = true;
+  //   if (Platform.isIOS) {
+  //     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  //     IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+  //     String deviceModel = iosInfo.utsname.machine.toLowerCase();
+  //     log("device1 ${deviceInfo}");
+  //     // List of iPhones 11 and below
+  //     List<String> oldiPhones = [
+  //       "iphone13,1",
+  //       "iphone13,2",
+  //       "iphone13,3",
+  //       "iphone13,4",
+  //       "iphone12,1",
+  //       "iphone11,8", // iPhone XR
+  //       "iphone11,2", // iPhone XS
+  //       "iphone11,6", // iPhone XS Max
+  //       "iphone10,1", "iphone10,4", // iPhone 8
+  //       "iphone10,2", "iphone10,5", // iPhone 8 Plus
+  //       "iphone10,3", "iphone10,6", // iPhone X
+  //       "iphone9,1", "iphone9,3", // iPhone 7
+  //       "iphone9,2", "iphone9,4", // iPhone 7 Plus
+  //       // Add other older models if needed
+  //     ];
+  //     print("device ${deviceModel}");
+  //     if (oldiPhones.contains(deviceModel)) {
+  //       setState(() {
+  //         showLottie = false;
+  //       });
+  //       Future.delayed(Duration(seconds: 3), () {
+  //         splashController.openScreen();
+  //       });
+  //       loading = false;
+  //       setState(() {
+  //
+  //       });
+  //     } else {
+  //       initializeLottie();
+  //     }
+  //   } else {
+  //     initializeLottie();
+  //   }
+  //   loading = false;
+  //   setState(() {
+  //
+  //   });
+  // }
+  // void initializeLottie() {
+  //   _controller = AnimationController(
+  //     // duration: const Duration(seconds: 3),
+  //     vsync: this,
+  //   );
+  //   // _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+  //   _controller.addListener(() {
+  //     print("Posotion. ${_controller.isCompleted}");
+  //     if (_controller.isCompleted) {
+  //       splashController.openScreen();
+  //     }
+  //   });
+  //   setState(() {
+  //
+  //   });
+  // }
+  //
+  // void _updatePoints() {
+  //   points = [
+  //     Offset(-screenWidth * 0.09, screenHeight * 0.1),
+  //     Offset(screenWidth * 0.12, screenHeight * 0.18),
+  //     Offset(screenWidth * 0.38, -screenHeight * 0.02),
+  //     Offset(screenWidth * 0.77, screenHeight * 0.03),
+  //     Offset(screenWidth, -screenHeight * 0.07),
+  //   ];
+  // }
 
   @override
   void didChangeDependencies() {
@@ -115,7 +120,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     precacheImage(markLogo.image, context);
     screenHeight = MediaQuery.of(context).size.height;
     screenWidth = MediaQuery.of(context).size.width;
-    _updatePoints();
+    // _updatePoints();
   }
 
   @override
@@ -159,36 +164,43 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 fontFamily: AppString.tcccFontFamilyName,
               ),
             ),
-             SizedBox(height: MediaQuery.of(context).size.height *0.04 ),
-            showLottie
-                ?
-            loading == false?
-            SizedBox(
-              height: screenHeight*0.4,
-              child: Stack(
-                children: [
-                  const IconWidget(image: IconsAsset.splashIcon,),
-                  Lottie.asset(
-                    // frameRate: FrameRate(25),
-                    'assets/lottie/welcome_lottie_v2.json',
-                    animate: true,
-                    repeat: false,
-                    controller: _controller,
-
-                    onLoaded: (composition) {
-                      // Play Lottie animation 2x faster
-                      //  composition.duration * 0.3;
-                      _controller
-                        ..duration = composition.duration*0.4
-                        ..forward();
-                      print("Posotion ${composition.duration}. and ${_controller.isCompleted}");
-                    },
-                  ),
-                ],
-              ),
-            ):const IconWidget(image: IconsAsset.splashIcon):
-            const IconWidget(image: IconsAsset.splashIcon),
-            // const SizedBox(height: 40),
+             // SizedBox(height: MediaQuery.of(context).size.height *0.01 ),
+    IconWidget(image: IconsAsset.splashIcon, height: screenHeight*0.4,)
+            // showLottie
+            //     ?
+            // loading == false?
+            // SizedBox(
+            //   // height: screenHeight*0.4,
+            //   // width: MediaQuery.of(context).size.width,
+            //   child: Stack(
+            //     children: [
+            //        IconWidget(image: IconsAsset.splashIcon, height: screenHeight*0.4,
+            //         width: MediaQuery.of(context).size.width,),
+            //       Lottie.asset(
+            //         height: screenHeight*0.4,
+            //         width: MediaQuery.of(context).size.width,
+            //         // frameRate: FrameRate(25),
+            //         'assets/lottie/welcome_lottie_v2.json',
+            //         animate: true,
+            //         repeat: false,
+            //         controller: _controller,
+            //
+            //         onLoaded: (composition) {
+            //           // Play Lottie animation 2x faster
+            //           //  composition.duration * 0.3;
+            //           _controller
+            //             ..duration = composition.duration*0.4
+            //             ..forward();
+            //           print("Posotion ${composition.duration}. and ${_controller.isCompleted}");
+            //         },
+            //       ),
+            //     ],
+            //   ),
+            // ): IconWidget(image: IconsAsset.splashIcon, height: screenHeight*0.4,
+            //   width: MediaQuery.of(context).size.width,):
+            //  IconWidget(image: IconsAsset.splashIcon, height: screenHeight*0.4,
+            //   width: MediaQuery.of(context).size.width,),
+            // // const SizedBox(height: 40),
 
           ],
         ),

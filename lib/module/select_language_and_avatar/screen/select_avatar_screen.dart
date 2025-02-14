@@ -106,13 +106,14 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
               ? loadingWidget()
               : Stack(
                   children: [
+                    SvgPicture.asset(LineAsset.avatar,width: MediaQuery.of(context).size.width,fit: BoxFit.contain,),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 8),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 8.dp),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.02),
 
                           if ((argument ?? '') == 'profile')
                             GestureDetector(
@@ -121,7 +122,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                   Icons.arrow_back,
                                   // size: 40.dp,
                                 )),
-                          SizedBox(height: 8.h),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.05),
                           // AppText(
                           //   text: AppString().selectYourFavoriteAvatar,
                           //   fontSize: 17.dp,
@@ -129,12 +130,12 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                           //   fontFamily: AppString.tcccFontFamilyName,
                           //   color: AppColors.blackTabHeading,
                           // ),
-                          SizedBox(height: 13.h),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.12),
                           // AnimatedAvatar(),
                           Center(
                             child: const AnimatedAvatar(),
                           ),
-                          SizedBox(height: 2.h),
+                          SizedBox(height:  MediaQuery.of(context).size.height * 0.02),
                           Align(
                             alignment: Alignment.center,
                             child: MyRippleEffectWidget(
@@ -170,6 +171,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                           .avatarModel.value.data?.length ??
                                       0,
                                   itemBuilder: (context, index) => Container(
+
                                     decoration: BoxDecoration(
                                       border: Border.all(
                                         width: 3,
@@ -183,6 +185,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                       shape: BoxShape.circle,
                                     ),
                                     child: MyRippleEffectWidget(
+
                                       borderRadius: 1000,
                                       splashColor: AppColors.black,
                                       onTap: () {
@@ -200,6 +203,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                         imageUrl: _avatarController.avatarModel
                                                 .value.data?[index].image ??
                                             '',
+
                                       ),
                                     ),
                                   ),
@@ -304,7 +308,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                         ],
                       ),
                     ),
-                    SvgPicture.asset(LineAsset.avatar),
+
                   ],
                 ),
         ),
@@ -360,13 +364,13 @@ class _AnimatedAvatarState extends State<AnimatedAvatar>
               ? squareFileImage(
             imageUrl:
             _avatarController.imagePath.value,
-            height: 100,
-            width: 100,
+            height: MediaQuery.of(context).size.height * 0.15,
+            width: MediaQuery.of(context).size.height * 0.15,
             borderRadius: BorderRadius.circular(100),
           )
               : roundNetworkCacheImgWidget(
-            height: 100,
-            width: 100,
+            height: MediaQuery.of(context).size.height * 0.15,
+            width: MediaQuery.of(context).size.height * 0.15,
             imageUrl: _avatarController
                 .avatarModel
                 .value
