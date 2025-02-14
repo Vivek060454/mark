@@ -91,7 +91,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _controller.addListener(() {
       print("Posotion. ${_controller.isCompleted}");
       if (_controller.isCompleted) {
-        splashController.openScreen();
+        // splashController.openScreen();
       }
     });
     setState(() {
@@ -139,102 +139,58 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         barrierDismissible: false,
         showIgnore: false,
         showLater: false,
-        child: SafeArea(
-          child: Stack(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                const Spacer(),
-                  Center(
-                    child: AppText(
-                      text: AppString().welcomeTo,
-                      fontSize: 18.dp,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: AppString.tcccFontFamilyName,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  showLottie
-                      ?
-                      loading == false?
-                  SizedBox(
-                    height: screenHeight*0.4,
-                    child: Stack(
-                      children: [
-                        const IconWidget(image: IconsAsset.splashIcon,),
-                        Lottie.asset(
-                          // frameRate: FrameRate(25),
-                          'assets/lottie/welcome_lottie_v2.json',
-                          animate: true,
-                          repeat: false,
-                          controller: _controller,
+        child: Column(
+          children: [
 
-                          onLoaded: (composition) {
-                            // Play Lottie animation 2x faster
-                            //  composition.duration * 0.3;
-                            _controller
-                              ..duration = composition.duration*0.4
-                              ..forward();
-                            print("Posotion ${composition.duration}. and ${_controller.isCompleted}");
-                          },
-                        ),
-                      ],
-                    ),
-                  ):const IconWidget(image: IconsAsset.splashIcon):
-                  const IconWidget(image: IconsAsset.splashIcon),
-                  const SizedBox(height: 40),
-                  const Spacer(),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: [
-                  //     AppText(
-                  //       text: AppString.trueText,
-                  //       fontSize: 16.dp,
-                  //       fontWeight: FontWeight.w600,
-                  //       fontFamily: AppString.tcccFontFamilyName,
-                  //     ),
-                  //     GradientText(
-                  //       AppString.global,
-                  //       gradient: LinearGradient(
-                  //         colors: AppColors.textGlobalGradient,
-                  //         begin: Alignment.centerLeft,
-                  //         end: Alignment.centerRight,
-                  //       ),
-                  //       gradientWidthFactor: 0.8,
-                  //       style: TextStyle(
-                  //         fontSize: 16.dp,
-                  //         fontWeight: FontWeight.w600,
-                  //         fontFamily: AppString.tcccFontFamilyName,
-                  //       ),
-                  //     ),
-                  //     AppText(
-                  //       text: AppString.impact,
-                  //       fontSize: 16.dp,
-                  //       fontWeight: FontWeight.w600,
-                  //       fontFamily: AppString.tcccFontFamilyName,
-                  //     ),
-                  //   ],
-                  // ),
-                  /// animation
-                  // Expanded(
-                  //   child: LineAnimation(
-                  //     points: points,
-                  //     animation: _animation,
-                  //     color1: AppColors.redGradient1,
-                  //     color2: AppColors.orangeGradient2,
-                  //     color3: AppColors.lightBlueGradient4,
-                  //   ),
-                  // ),
+            Padding(
+              padding:  EdgeInsets.only(top:MediaQuery.of(context).size.height *0.15 ),
+              child: SvgPicture.asset(LineAsset.splash,
+
+              width:MediaQuery.of(context).size.width
+              ),
+            ),
+            SizedBox(height: MediaQuery.of(context).size.height *0.12 ),
+
+            Center(
+              child: AppText(
+                text: AppString().welcomeTo,
+                fontSize: 18.dp,
+                fontWeight: FontWeight.w600,
+                fontFamily: AppString.tcccFontFamilyName,
+              ),
+            ),
+             SizedBox(height: MediaQuery.of(context).size.height *0.04 ),
+            showLottie
+                ?
+            loading == false?
+            SizedBox(
+              height: screenHeight*0.4,
+              child: Stack(
+                children: [
+                  const IconWidget(image: IconsAsset.splashIcon,),
+                  Lottie.asset(
+                    // frameRate: FrameRate(25),
+                    'assets/lottie/welcome_lottie_v2.json',
+                    animate: true,
+                    repeat: false,
+                    controller: _controller,
+
+                    onLoaded: (composition) {
+                      // Play Lottie animation 2x faster
+                      //  composition.duration * 0.3;
+                      _controller
+                        ..duration = composition.duration*0.4
+                        ..forward();
+                      print("Posotion ${composition.duration}. and ${_controller.isCompleted}");
+                    },
+                  ),
                 ],
               ),
-              Positioned(
-                top: MediaQuery.of(context).size.height * 0.05,
-                child: SvgPicture.asset(LineAsset.splash),
-              ),
-            ],
-          ),
+            ):const IconWidget(image: IconsAsset.splashIcon):
+            const IconWidget(image: IconsAsset.splashIcon),
+            // const SizedBox(height: 40),
+
+          ],
         ),
       ),
     );

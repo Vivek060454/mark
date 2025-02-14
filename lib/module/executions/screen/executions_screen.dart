@@ -16,7 +16,6 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
-
 import '../../../helper/check_internet_connection.dart';
 import '../../../helper/number_formatter.dart';
 import '../../../helper/snackbar_helper.dart';
@@ -64,7 +63,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
             page: executionsController.galleryCurrentPage.value,
             selectedHashtag: executionsController.selectedHashtagIndexOu.value,
             selectedIndexOfOu: executionsController.selectedIndexOu.value,
-              selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
+            selectedHashtagDays:
+                executionsController.selectedHashtagIndexDaysOu.value,
             type: executionsController.selectedQuery.value,
             query: serach.text,
           );
@@ -85,7 +85,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         _isListening = true;
       });
 
-      _showListeningDialog(AppString().listening, AppString().yourMicrophoneIsNowActive);
+      _showListeningDialog(
+          AppString().listening, AppString().yourMicrophoneIsNowActive);
 
       _speechToText.listen(
         onResult: (result) {
@@ -99,8 +100,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         },
       );
     } else {
-      _showListeningDialog(AppString().microphoneDisabled,AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice
-         );
+      _showListeningDialog(AppString().microphoneDisabled,
+          AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice);
     }
   }
 
@@ -110,7 +111,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
     });
     _speechToText.stop();
 
-    _showListeningDialog(AppString().speechStopped,AppString().theMicrophoneIsNowTurnedOff );
+    _showListeningDialog(
+        AppString().speechStopped, AppString().theMicrophoneIsNowTurnedOff);
 
     Future.delayed(const Duration(seconds: 2), () {
       _closeListeningDialog();
@@ -120,9 +122,13 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   void _performSearch(String query) async {
     if (_debounce?.isActive ?? false) _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () async {
-      await executionsController.getGalleryApi(query: query, page: 1, selectedHashtag: executionsController.selectedHashtagIndexOu.value,
+      await executionsController.getGalleryApi(
+          query: query,
+          page: 1,
+          selectedHashtag: executionsController.selectedHashtagIndexOu.value,
           selectedIndexOfOu: executionsController.selectedIndexOu.value,
-          selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
+          selectedHashtagDays:
+              executionsController.selectedHashtagIndexDaysOu.value,
           type: executionsController.selectedQuery.value);
     });
   }
@@ -269,7 +275,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                           children: [
                             Padding(
                               padding: const EdgeInsets.only(
-                                right: 16.0,),
+                                right: 16.0,
+                              ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
@@ -303,9 +310,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                     child: CustomListView<OuList>(
                                       scrollDirection: Axis.horizontal,
                                       padding: EdgeInsets.zero,
-                                      listOfData:
-                                          executionsController.ouModel.value.data ??
-                                              [],
+                                      listOfData: executionsController
+                                              .ouModel.value.data ??
+                                          [],
                                       itemBuilder: (context, ou, int index) {
                                         return Padding(
                                             padding: const EdgeInsets.only(
@@ -322,12 +329,14 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                   executionsController
                                                       .selectedHashtagIndexOu
                                                       .value = -1;
-                                                  executionsController.selectedQuery.value='';
+                                                  executionsController
+                                                      .selectedQuery.value = '';
 
-                                                  serach.text='';
+                                                  serach.text = '';
 
                                                   executionsController
-                                                      .getHashTagApi(ou.id ?? 1);
+                                                      .getHashTagApi(
+                                                          ou.id ?? 1);
                                                 },
                                                 child: Opacity(
                                                   opacity: executionsController
@@ -338,8 +347,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                       : 0.3,
                                                   child: Container(
                                                     padding:
-                                                        const EdgeInsets.all(
-                                                            4),
+                                                        const EdgeInsets.all(4),
                                                     //       decoration: BoxDecoration(
                                                     //           borderRadius:
                                                     //               BorderRadius.circular(8),
@@ -352,22 +360,18 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                     child: Column(
                                                       children: [
                                                         squareNetworkCacheImgWidget(
-                                                            fit: BoxFit
-                                                                .contain,
+                                                            fit: BoxFit.contain,
                                                             imageUrl:
-                                                                ou.image ??
-                                                                    '',
+                                                                ou.image ?? '',
                                                             height: 50.dp),
                                                         SizedBox(
                                                           height: 4.dp,
                                                         ),
                                                         AppText(
-                                                            text:
-                                                                ou.acronyms ??
-                                                                    '',
+                                                            text: ou.acronyms ??
+                                                                '',
                                                             fontWeight:
-                                                                FontWeight
-                                                                    .w600,
+                                                                FontWeight.w600,
                                                             fontSize: 12.dp,
                                                             color: ou.colorCode !=
                                                                         null &&
@@ -388,7 +392,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                     ),
                                   ),
                                   MyRippleEffectWidget(
-                                      onTap: (){
+                                      onTap: () {
                                         executionsController.scrollList();
                                       },
                                       child: arrowRight())
@@ -399,8 +403,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                         )),
               Obx(() => executionsController.isHashTagLoading.value
                   ? const SizedBox()
-                  : (executionsController.hashtagModel.value.data ?? [])
-                          .isEmpty
+                  : (executionsController.hashtagModel.value.data ?? []).isEmpty
                       ? const SizedBox()
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -440,11 +443,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                 children: [
                                   Expanded(
                                     child: CustomListView<HashtagList>(
-
                                       // Using dynamic type as it's a mix of Day and HashtagList
                                       scrollDirection: Axis.horizontal,
                                       padding: EdgeInsets.zero,
-                                      controller: executionsController.scrollControllerHashtag,
+                                      controller: executionsController
+                                          .scrollControllerHashtag,
                                       listOfData: [
                                         ...?executionsController
                                             .hashtagModel.value.days,
@@ -467,22 +470,23 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               executionsController
                                                   .selectedHashtagIndexOu
                                                   .value = -1;
-                                              serach.text='';
-                                              executionsController.selectedQuery.value='days';
+                                              serach.text = '';
                                               executionsController
-                                                  .getGalleryApi(
-                                                      selectedHashtag:
-                                                          item.id ?? 0,
-                                                      selectedIndexOfOu:
-                                                          executionsController
-                                                              .selectedIndexOu
-                                                              .value,
-                                                  selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
-
+                                                  .selectedQuery.value = 'days';
+                                              executionsController.getGalleryApi(
+                                                  selectedHashtag: item.id ?? 0,
+                                                  selectedIndexOfOu:
+                                                      executionsController
+                                                          .selectedIndexOu
+                                                          .value,
+                                                  selectedHashtagDays:
+                                                      executionsController
+                                                          .selectedHashtagIndexDaysOu
+                                                          .value,
                                                   page: 1,
-                                                      type: executionsController.selectedQuery.value);
+                                                  type: executionsController
+                                                      .selectedQuery.value);
                                             } else {
-
                                               // Handle Hashtag selection logic
                                               executionsController
                                                   .selectedHashtagIndexOu
@@ -490,18 +494,21 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                               executionsController
                                                   .selectedHashtagIndexDaysOu
                                                   .value = -1;
-                                              executionsController.selectedQuery.value='hashtag';
-                                              serach.text='';
+                                              executionsController.selectedQuery
+                                                  .value = 'hashtag';
+                                              serach.text = '';
                                               executionsController
                                                   .getGalleryApi(
                                                 selectedHashtag: item.id ?? 0,
                                                 selectedIndexOfOu:
                                                     executionsController
-                                                        .selectedIndexOu
+                                                        .selectedIndexOu.value,
+                                                selectedHashtagDays:
+                                                    executionsController
+                                                        .selectedHashtagIndexDaysOu
                                                         .value,
-                                                selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
-
-                                                type: executionsController.selectedQuery.value,
+                                                type: executionsController
+                                                    .selectedQuery.value,
                                                 page: 1,
                                               );
                                             }
@@ -512,8 +519,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                       'Live' //AppString.live
                                                   ? Padding(
                                                       padding:
-                                                          const EdgeInsets
-                                                              .only(
+                                                          const EdgeInsets.only(
                                                               right: 8,
                                                               top: 4,
                                                               bottom: 4),
@@ -524,8 +530,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                   .all(8),
                                                           decoration:
                                                               BoxDecoration(
-                                                            shape: BoxShape
-                                                                .circle,
+                                                            shape:
+                                                                BoxShape.circle,
                                                             border: Border.all(
                                                                 color: AppColors
                                                                     .outlineColor),
@@ -550,8 +556,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                       ))
                                                   : Padding(
                                                       padding:
-                                                          const EdgeInsets
-                                                              .only(
+                                                          const EdgeInsets.only(
                                                               right: 8,
                                                               top: 4,
                                                               bottom: 4),
@@ -598,29 +603,36 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                           bottom: 10),
                                                   child: Obx(
                                                     () => MyRippleEffectWidget(
-                                                      onTap: (){
-                                          executionsController
-                                              .selectedHashtagIndexOu
-                                              .value = item.id;
-                                          executionsController.selectedQuery.value='hashtag';
-                                          executionsController
-                                              .selectedHashtagIndexDaysOu
-                                              .value = -1;
-                                          serach.text='';
-                                          executionsController
-                                              .getGalleryApi(
-                                            selectedHashtag: item.id ?? 0,
-                                            selectedIndexOfOu:
-                                            executionsController
-                                                .selectedIndexOu
-                                                .value,
-                                            selectedHashtagDays:executionsController. selectedHashtagIndexDaysOu.value,
-
-                                            type: executionsController.selectedQuery.value,
-                                            page: 1,
-                                          );
-                                          log('${executionsController.selectedHashtagIndexOu.value}');
-
+                                                      onTap: () {
+                                                        executionsController
+                                                            .selectedHashtagIndexOu
+                                                            .value = item.id;
+                                                        executionsController
+                                                            .selectedQuery
+                                                            .value = 'hashtag';
+                                                        executionsController
+                                                            .selectedHashtagIndexDaysOu
+                                                            .value = -1;
+                                                        serach.text = '';
+                                                        executionsController
+                                                            .getGalleryApi(
+                                                          selectedHashtag:
+                                                              item.id ?? 0,
+                                                          selectedIndexOfOu:
+                                                              executionsController
+                                                                  .selectedIndexOu
+                                                                  .value,
+                                                          selectedHashtagDays:
+                                                              executionsController
+                                                                  .selectedHashtagIndexDaysOu
+                                                                  .value,
+                                                          type:
+                                                              executionsController
+                                                                  .selectedQuery
+                                                                  .value,
+                                                          page: 1,
+                                                        );
+                                                        log('${executionsController.selectedHashtagIndexOu.value}');
                                                       },
                                                       child: Container(
                                                         padding:
@@ -653,7 +665,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             color: executionsController
                                                                         .selectedHashtagIndexOu
                                                                         .value ==
-                                                                item.id
+                                                                    item.id
                                                                 ? AppColors
                                                                     .white
                                                                 : AppColors
@@ -668,8 +680,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                     ),
                                   ),
                                   MyRippleEffectWidget(
-                                      onTap: (){
-                                        executionsController.scrollHashtagList();
+                                      onTap: () {
+                                        executionsController
+                                            .scrollHashtagList();
                                       },
                                       child: arrowRight())
                                 ],
@@ -695,7 +708,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                           right: 16.0,
                         ),
                         child: CustomGridView<GalleryList>(
-
                             listOfData: executionsController
                                     .galleryModel.value.data?.data ??
                                 [],
@@ -730,10 +742,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                         }
                                         Get.to(
                                           PostDetailScreen(
-
                                             isNavigatedFromExecution: true,
                                             postId: gallery.id ?? 0,
-                                            gallery: gallery, postType: 2,
+                                            gallery: gallery,
+                                            postType: 2,
                                           ),
                                         );
                                       },
@@ -742,8 +754,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                           // Add static image above the second image
                                           if (localIndex == 1)
                                             MyRippleEffectWidget(
-                                              onTap:(){
-                                            return;
+                                              onTap: () {
+                                                return;
                                               },
                                               child: Padding(
                                                 padding: const EdgeInsets.only(
@@ -751,14 +763,16 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                   right: 5,
                                                 ),
                                                 child: ClipRRect(
-                                                  borderRadius: BorderRadius.circular(15),
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
                                                   child: Image.asset(
                                                     IconsAsset.executionStatic,
                                                     // Replace with your static image asset
                                                     height: 100.dp,
-                                                    width: MediaQuery.of(context)
-                                                        .size
-                                                        .width,
+                                                    width:
+                                                        MediaQuery.of(context)
+                                                            .size
+                                                            .width,
                                                     // Adjust the height as needed
                                                     fit: BoxFit.contain,
                                                   ),
@@ -798,8 +812,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                         .id ??
                                                                     0);
                                                         downloadAndShareImage(
-                                                            gallery.media?[
-                                                                    0] ??
+                                                            gallery.media?[0] ??
                                                                 '',
                                                             gallery.caption ??
                                                                 '',
@@ -809,14 +822,16 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                           padding:
                                                               const EdgeInsets
                                                                   .all(13),
-                                                          decoration: BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color: AppColors
-                                                                  .white),
-                                                          child: SvgPicture
-                                                              .asset(IconsAsset
-                                                                  .share1)),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                                  shape: BoxShape
+                                                                      .circle,
+                                                                  color: AppColors
+                                                                      .white),
+                                                          child:
+                                                              SvgPicture.asset(
+                                                                  IconsAsset
+                                                                      .share1)),
                                                     ),
                                                     SizedBox(height: 11.dp),
                                                     MyRippleEffectWidget(
@@ -827,9 +842,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                 postId: gallery
                                                                         .id ??
                                                                     0);
-                                                        _buildBottomCommentSheet(gallery.id ?? 0,gallery);
-
-
+                                                        _buildBottomCommentSheet(
+                                                            gallery.id ?? 0,
+                                                            gallery);
                                                       },
                                                       child: Column(
                                                         children: [
@@ -842,9 +857,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                       .circle,
                                                                   color: AppColors
                                                                       .white),
-                                                              child:
-                                                                  SvgPicture
-                                                                      .asset(
+                                                              child: SvgPicture
+                                                                  .asset(
                                                                 IconsAsset
                                                                     .comment1,
                                                                 height: 24.dp,
@@ -852,17 +866,18 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                               )),
                                                           SizedBox(
                                                               height: 2.dp),
-                                                         Obx(()=> AppText(
-                                                           text: NumberFormatter()
-                                                               .formatNumber(
-                                                               commentCount.value ),
-                                                           fontWeight:
-                                                           FontWeight
-                                                               .w400,
-                                                           fontSize: 12.dp,
-                                                           color: AppColors
-                                                               .white,
-                                                         )),
+                                                          Obx(() => AppText(
+                                                                text: NumberFormatter()
+                                                                    .formatNumber(
+                                                                        commentCount
+                                                                            .value),
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w400,
+                                                                fontSize: 12.dp,
+                                                                color: AppColors
+                                                                    .white,
+                                                              )),
                                                         ],
                                                       ),
                                                     ),
@@ -880,9 +895,10 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                           if (isLiked.value) {
                                                             isLiked.value =
                                                                 false; // Dislike
-                                                            likesCount
-                                                                .value--;
-                                                            gallery.likes=(gallery.likes!-1);
+                                                            likesCount.value--;
+                                                            gallery.likes =
+                                                                (gallery.likes! -
+                                                                    1);
                                                             gallery.isLikesByAuthUser =
                                                                 0;
                                                             homeController
@@ -893,11 +909,12 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                           } else {
                                                             isLiked.value =
                                                                 true; // Like
-                                                            likesCount
-                                                                .value++;
+                                                            likesCount.value++;
                                                             gallery.isLikesByAuthUser =
                                                                 1;
-                                                            gallery.likes=(gallery.likes!+1);
+                                                            gallery.likes =
+                                                                (gallery.likes! +
+                                                                    1);
                                                             homeController
                                                                 .likePostController(
                                                                     postId:
@@ -934,13 +951,12 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                           homeController
                                                               .getPostLikeListController(
                                                                   page: 1,
-                                                                  postId:
-                                                                      gallery.id ??
-                                                                          0);
+                                                                  postId: gallery
+                                                                          .id ??
+                                                                      0);
 
                                                           _buildBottomLikeSheet(
-                                                              gallery.id ??
-                                                                  0);
+                                                              gallery.id ?? 0);
                                                         },
                                                         child: AppText(
                                                           text: NumberFormatter()
@@ -976,8 +992,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                     // Text details
                                                     Padding(
                                                       padding:
-                                                          const EdgeInsets
-                                                              .only(left: 5),
+                                                          const EdgeInsets.only(
+                                                              left: 5),
                                                       child: AppText(
                                                         text: gallery
                                                                 .postUserName ??
@@ -985,8 +1001,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         fontSize: 11.dp,
                                                         fontWeight:
                                                             FontWeight.w700,
-                                                        color:
-                                                            AppColors.white,
+                                                        color: AppColors.white,
                                                         maxLines: 1,
                                                         overflow: TextOverflow
                                                             .ellipsis,
@@ -1004,7 +1019,6 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                             }),
                       ),
                     )),
-
             ],
           ),
         ),
@@ -1034,11 +1048,12 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
         ));
   }
 
-  _buildBottomCommentSheet(int postId,  GalleryList post) {
+  _buildBottomCommentSheet(int postId, GalleryList post) {
     return Get.bottomSheet(
       CommentWidget(
         gallery: post,
-        postId: postId, postType: 2,
+        postId: postId,
+        postType: 2,
       ),
       isScrollControlled: true,
     );
@@ -1085,7 +1100,7 @@ class _AnimatedDaysState extends State<AnimatedDays>
 
   @override
   Widget build(BuildContext context) {
-    return  Padding(
+    return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Center(
           child: AnimatedBuilder(
@@ -1115,6 +1130,3 @@ class _AnimatedDaysState extends State<AnimatedDays>
     );
   }
 }
-
-
-
