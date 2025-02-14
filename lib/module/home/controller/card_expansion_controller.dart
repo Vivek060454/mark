@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import 'dart:collection';
 class CardExpansionController extends GetxController {
   RxInt currentIndex = (-1).obs;
   RxBool isExpanded = false.obs;
@@ -14,6 +14,8 @@ class CardExpansionController extends GetxController {
   int prevNoOfTeams = 0;
 
   bool isUpdating = false; // Prevents duplicate API calls
+  Queue<int> expansionQueue = Queue<int>(); // Queue to handle sequential expansion
+  bool isProcessingQueue = false;
 
   void startAutoUpdate(Future<Map<String, int>> Function() fetchData) {
     stopAutoUpdate(); // Ensure no duplicate timers
@@ -39,28 +41,39 @@ class CardExpansionController extends GetxController {
   }
 
   void _handleDataUpdate(Map<String, int> newData) {
-    bool shouldExpand = false;
-    int? expandIndex;
-
+    // Check and queue expansions
     if (newData['noOfExecution']! > prevExecutions) {
-      expandIndex = 1;
+      expansionQueue.add(1);
       prevExecutions = newData['noOfExecution']!;
-      shouldExpand = true;
     }
     if (newData['totalUsers']! > prevTotalUsers) {
-      expandIndex = 0;
+      expansionQueue.add(0);
       prevTotalUsers = newData['totalUsers']!;
-      shouldExpand = true;
     }
     if (newData['noOfTeams']! > prevNoOfTeams) {
-      expandIndex = 2;
+      expansionQueue.add(2);
       prevNoOfTeams = newData['noOfTeams']!;
-      shouldExpand = true;
     }
 
-    if (shouldExpand && expandIndex != null) {
-      _expandContainer(expandIndex);
+    // Start processing the queue if not already running
+    if (!isProcessingQueue) {
+      _processExpansionQueue();
     }
+  }
+
+  void _processExpansionQueue() async {
+    if (expansionQueue.isEmpty) {
+      isProcessingQueue = false;
+      return;
+    }
+
+    isProcessingQueue = true;
+    while (expansionQueue.isNotEmpty) {
+      int index = expansionQueue.removeFirst();
+      _expandContainer(index);
+      await Future.delayed(const Duration(seconds: 2)); // Delay before next expansion
+    }
+    isProcessingQueue = false;
   }
 
   void _expandContainer(int index) {
