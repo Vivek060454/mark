@@ -713,6 +713,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                               RxBool isLiked =
                                   (gallery.isLikesByAuthUser == 1).obs;
                               RxInt likesCount = (gallery.likes ?? 0).obs;
+                              RxInt commentCount = (gallery.comments ?? 0).obs;
 
                               return Obx(() => Padding(
                                     padding: executionsController.galleryModel
@@ -851,18 +852,17 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                               )),
                                                           SizedBox(
                                                               height: 2.dp),
-                                                          AppText(
-                                                            text: NumberFormatter()
-                                                                .formatNumber(
-                                                                    gallery.comments ??
-                                                                        0),
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w400,
-                                                            fontSize: 12.dp,
-                                                            color: AppColors
-                                                                .white,
-                                                          )
+                                                         Obx(()=> AppText(
+                                                           text: NumberFormatter()
+                                                               .formatNumber(
+                                                               commentCount.value ),
+                                                           fontWeight:
+                                                           FontWeight
+                                                               .w400,
+                                                           fontSize: 12.dp,
+                                                           color: AppColors
+                                                               .white,
+                                                         )),
                                                         ],
                                                       ),
                                                     ),
@@ -882,6 +882,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                 false; // Dislike
                                                             likesCount
                                                                 .value--;
+                                                            gallery.likes=(gallery.likes!-1);
                                                             gallery.isLikesByAuthUser =
                                                                 0;
                                                             homeController
@@ -896,6 +897,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                 .value++;
                                                             gallery.isLikesByAuthUser =
                                                                 1;
+                                                            gallery.likes=(gallery.likes!+1);
                                                             homeController
                                                                 .likePostController(
                                                                     postId:
@@ -935,6 +937,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                   postId:
                                                                       gallery.id ??
                                                                           0);
+
                                                           _buildBottomLikeSheet(
                                                               gallery.id ??
                                                                   0);
