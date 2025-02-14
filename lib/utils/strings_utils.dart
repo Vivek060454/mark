@@ -35,6 +35,8 @@ class AppString {
   var requestTimeOutPleaseTryAgainWithBetterConnection = 'Request time out!! Please try again with better connection';
   var unauthorisedLoginSessionExpired = 'Unauthorised...Login session expired';
   var tooManyAttempts = 'Too many attempts';
+  var clientIsClosed = 'Please try again after a minute';
+  var badGateway = 'Bad Gateway. Please try again';
   var loading = 'Loading';
   var pleaseWait = 'Please wait';
   var uploadingYouPost = 'Uploading your post...';

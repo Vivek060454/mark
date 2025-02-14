@@ -45,14 +45,16 @@ class MitController extends GetxController {
     log('getRole id ${roleId.value} ${AppSharedPreference.getRlId}');
   }
 
-  clearCons() {
+  clearCons({bool? isEdit}) {
     imageSelected.value = '';
     selectChannel.value = '';
     selectChannelId.value = '';
     channelIndex.value = (-1);
     argDataList.clear();
     answerList.clear();
-    outletNameCon.clear();
+    if(isEdit != true) {
+      outletNameCon.clear();
+    }
   }
 
   /// select channel

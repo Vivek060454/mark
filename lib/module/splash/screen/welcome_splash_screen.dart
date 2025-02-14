@@ -127,7 +127,8 @@ class _WelcomeSplashScreenState extends State<WelcomeSplashScreen> with SingleTi
                 SizedBox(height: 10.h),
               ],
             ),
-            SvgPicture.asset(LineAsset.welcome),
+            SvgPicture.asset(LineAsset.welcome,width: MediaQuery.of(context).size.width,fit: BoxFit.contain,),
+
           ],
         ),
       ),
