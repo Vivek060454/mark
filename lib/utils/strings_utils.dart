@@ -234,6 +234,9 @@ class AppString {
   var orderDescription = "Check your in-progress and completed executions here....";
   var addNewOutlet = "Add new Outlet from here";
   var finish = 'Finish';
+  var uploadTaskImage = 'Upload task image';
+  var referenceImage  = 'Reference image';
+  var retakePhoto  = 'Retake photo';
 
   ///mit dashboard
   var global = "Global";

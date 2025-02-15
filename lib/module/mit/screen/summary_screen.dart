@@ -548,7 +548,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
                                               .contains('0')
-                                          ? AppColors.selectedYellow
+                                          ? AppColors.redGradient1
                                           : AppColors.green,
                                   submittedAnswerFlag:
                                       data?.submittedAnswerFlag ?? <int>[],

@@ -93,6 +93,7 @@ class IconsAsset {
   ///mit screens
   static const String imagePlaceholder = '$icons/image_placeholder.png';
   static const String edit = '$icons/edit.png';
+  static const String retakeCamera = '$icons/retake_camera.svg';
 
   static const String support = '$icons/support.png';
   static const String dot = '$icons/dot.png';

@@ -51,22 +51,13 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   void initState() {
     super.initState();
 
-
-
-
-
-
     int channelIndex = mitController.channelIndex.value;
-
 
     if (channelIndex < 0 || channelIndex >= (mitController.channelDataModel.value.data?.length ?? 0)) {
       channelIndex = 0;
     }
 
-
     var milestones = mitController.channelDataModel.value.data?[channelIndex].milestones ?? [];
-
-
 
     if (widget.isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -89,7 +80,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     await mitController.getEditFormDataApi(widget.id ?? '').then((onValue) {});
     mitController.answerList.clear();
     mitController.argDataList.clear();
-
 
     if (mitController.editFormDataModel.value.data != null) {
       final data = mitController.editFormDataModel.value.orders!;
@@ -155,7 +145,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
 
-
     final double cardWidth = screenWidth * 0.5;
     final double cardHeight = screenHeight * 0.3;
 
@@ -168,9 +157,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               title: 'Error',
               message: 'Please add outlet name',
             );
-          } else if (
-
-              !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
+          } else if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
             AppSnackBar.showSnackBar(
               title: 'Error',
               message: 'Only letters, numbers, and spaces are allowed',
@@ -186,35 +173,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
             bool allAnswerListFilledUpValidation = mitController.answerList.any((item) => item.isEmpty);
             bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
             if (mitController.answerList.isEmpty) {
               final newOutlet = Outlet(
@@ -233,14 +191,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               );
 
               await mitController.addOutlet(newOutlet);
-            }
-
-
-
-
-
-
-            else {
+            } else {
               log('1');
 
               if (!imageListValidation && !allAnswerListFilledUpValidation) {
@@ -307,10 +258,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   );
 
                   await mitController.addOutlet(newOutlet);
-                }
-
-
-                else if (mitController.answerList.length == 3) {
+                } else if (mitController.answerList.length == 3) {
                   log('4');
 
                   final newOutlet = Outlet(
@@ -452,7 +400,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
           elevation: 0,
-
           leading: IconButton(
             onPressed: mitController.isSubmitLoading.value
                 ? () {}
@@ -462,9 +409,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         title: 'Error',
                         message: 'Please add outlet name',
                       );
-                    } else if (
-
-                        !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
+                    } else if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
                       AppSnackBar.showSnackBar(
                         title: 'Error',
                         message: 'Only letters, numbers, and spaces are allowed',
@@ -482,35 +427,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       bool allAnswerListFilledUpValidation = mitController.answerList.any((item) => item.isEmpty);
                       bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                       if (mitController.answerList.isEmpty) {
                         final newOutlet = Outlet(
                           orderId: widget.isEdit ? widget.id : '',
@@ -526,16 +442,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           isSynced: false,
                           userId: AppSharedPreference.getRlId.toString(),
                         );
-
-
-                      }
-
-
-
-
-
-
-                      else {
+                      } else {
                         log('1');
 
                         if (!imageListValidation && !allAnswerListFilledUpValidation) {
@@ -602,10 +509,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             );
 
                             await mitController.addOutlet(newOutlet);
-                          }
-
-
-                          else if (mitController.answerList.length == 3) {
+                          } else if (mitController.answerList.length == 3) {
                             log('length 3');
 
                             final newOutlet = Outlet(
@@ -754,7 +658,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
                       Row(
                         children: [
                           Flexible(
@@ -828,8 +731,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     .milestones?.length ??
                                 0,
                             index: currentPage,
-
-
                             onIndexChanged: (int index) {
                               setState(() {
                                 // Flip the new card
@@ -1151,7 +1052,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           Padding(
                                             padding: const EdgeInsets.only(left: 25),
                                             child: AppText(
-                                              text: 'Reference image ',
+                                              text: AppString().referenceImage,
                                               fontSize: 8.dp,
                                               fontWeight: FontWeight.w400,
                                               color: AppColors.grey,
@@ -1159,15 +1060,24 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(right: 25),
-                                            child: AppText(
-                                              text: /* mitController.argDataList[index].isEmpty
-                                                  ?*/
-                                                  'Upload task image',
-
-                                              fontSize: 8.dp,
-                                              fontWeight: FontWeight.w400,
-                                              color: AppColors.grey,
-                                              softWrap: true,
+                                            child: MyRippleEffectWidget(
+                                              onTap: (){
+                                                mitController.argDataList[index].clear();
+                                                Get.to(() => FaceDetectCameraScreen(index: index));
+                                              },
+                                              child: Row(
+                                                children: [
+                                                  AppText(
+                                                    text: AppString().retakePhoto,
+                                                    fontSize: 8.dp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppColors.redGradient1,
+                                                    softWrap: true,
+                                                  ),
+                                                  SizedBox(width: 5.dp),
+                                                  SvgPicture.asset(IconsAsset.retakeCamera),
+                                                ],
+                                              ),
                                             ),
                                           )
                                         ],
@@ -1200,7 +1110,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             axisDirection: AxisDirection.right,
                           ),
                         ),
-
                       Spacer(),
                       Center(
                           child: AppText(
@@ -1214,14 +1123,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-
-
                           GestureDetector(
                               onTap: () {
                                 _swiperController.previous();
-
-
-
 
                                 isExpand?.clear();
                                 List.generate(
@@ -1237,7 +1141,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 color: AppColors.redColor,
                                 size: 16,
                               )),
-
                           Center(
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
@@ -1258,7 +1161,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             : mitController.channelDataModel.value
                                                     .data?[mitController.channelIndex.value].milestones?.length ??
                                                 0, (index) {
-
                                       return Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                                         child: TweenAnimationBuilder<double>(
@@ -1301,14 +1203,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               ),
                             ),
                           ),
-
                           GestureDetector(
                               onTap: () {
                                 _swiperController.next();
                                 print("object ${_swiperController.index}");
-
-
-
 
                                 isExpand?.clear();
                                 List.generate(
@@ -1332,9 +1230,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       title: 'Error',
                                       message: 'Please add outlet name',
                                     );
-                                  } else if (
-
-                                      !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
+                                  } else if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
                                       message: 'Only letters, numbers, and spaces are allowed',
@@ -1353,48 +1249,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         mitController.answerList.any((item) => item.isEmpty);
                                     bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                                     if (!answerListValidation) {
                                       AppSnackBar.showSnackBar(
                                         title: 'Error',
                                         message: 'Please answer at least one question',
                                       );
-                                    }
-
-
-
-
-
-
-                                    else {
+                                    } else {
                                       log('1');
 
                                       if (!imageListValidation && !allAnswerListFilledUpValidation) {
@@ -1405,7 +1265,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         log('2');
                                       } else {
                                         log('3');
-
 
                                         if (mitController.answerList.length == 3) {
                                           log('4');
@@ -1671,19 +1530,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     onTap: takeAPhotoOnTap,
                     child: Stack(
                       children: [
-
-
-
-
-
-
-
-
-
-
-
-
-
                         SizedBox(
                           width: double.infinity,
                           height: double.infinity,
@@ -1746,31 +1592,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               ),
             ),
           ),
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       ],
     );
   }
@@ -1795,7 +1616,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 width: 16,
                 padding: EdgeInsets.all(2),
                 decoration: BoxDecoration(
-
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.red, width: 2),
                 ),
