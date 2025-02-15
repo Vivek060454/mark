@@ -904,11 +904,16 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             });
                                           },
                                           child: Container(
-                                            height: screenHeight * 0.12,
+                                            height: screenHeight * 1,
                                             width: screenWidth * 0.9,
                                             decoration: BoxDecoration(
                                               gradient: LinearGradient(
                                                 colors: [
+                                                  AppColors.blackTF.withOpacity(0),
+                                                  AppColors.blackTF.withOpacity(0),
+                                                  AppColors.blackTF.withOpacity(0),
+                                                  AppColors.blackTF.withOpacity(0),
+                                                  AppColors.blackTF.withOpacity(0),
                                                   AppColors.blackTF.withOpacity(0),
                                                   AppColors.blackTF.withOpacity(1),
                                                 ],
