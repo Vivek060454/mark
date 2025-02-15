@@ -23,7 +23,7 @@ class ProfileModel {
   factory ProfileModel.fromJson(Map<String, dynamic> json) => ProfileModel(
         status: json["status"],
         message: json["message"],
-        user: json["user"]== null ? null : User.fromJson(json["user"]),
+        user: json["user"] == null ? null : User.fromJson(json["user"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -59,6 +59,7 @@ class User {
   String? phoneCode;
   String? ouName;
   String? acronynms;
+  int? allowPost;
   dynamic ouImage;
   dynamic ouColorCode;
 
@@ -83,6 +84,7 @@ class User {
     this.avatarId,
     this.createdAt,
     this.updatedAt,
+    this.allowPost,
     this.profileImage,
     this.countryName,
     this.phoneCode,
@@ -112,6 +114,7 @@ class User {
         language: json["language"],
         avatarId: json["avatar_id"],
         createdAt: json["created_at"],
+        allowPost: json["allow_post"],
         updatedAt: json["updated_at"],
         profileImage: json["profile_image"],
         countryName: json["country_name"],
@@ -141,6 +144,7 @@ class User {
         "is_active": isActive,
         "language": language,
         "avatar_id": avatarId,
+        "allow_post": allowPost,
         "created_at": createdAt,
         "updated_at": updatedAt,
         "profile_image": profileImage,

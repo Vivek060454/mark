@@ -16,8 +16,10 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:workmanager/workmanager.dart';
 
 import 'helper/notification_helper.dart';
+import 'helper/workplace_background.dart';
 
 
 @pragma('vm:entry-point')
@@ -30,6 +32,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   await GetStorage.init();
   await _requestStoragePermission();
+  // await Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
   await SentryFlutter.init(
         (options) {
