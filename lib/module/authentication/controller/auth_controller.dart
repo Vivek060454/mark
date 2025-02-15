@@ -196,7 +196,11 @@ class AuthController extends GetxController {
                 ? -1
                 : (loginModel.value.userDetails?.avatarId ?? 0));
             clearLoginCons();
-            Get.offAllNamed(Routes.progressStepScreen);
+            if (AppSharedPreference.getAllTabPassed == true) {
+              Get.offAllNamed(Routes.welcomeSplashScreen);
+            } else {
+              Get.offAllNamed(Routes.progressStepScreen);
+            }
           } else {
             // hasError.value = true;
             AppSnackBar.showSnackBar(

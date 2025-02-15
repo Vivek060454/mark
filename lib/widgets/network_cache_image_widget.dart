@@ -9,6 +9,7 @@ Widget roundNetworkCacheImgWidget({
   required String imageUrl,
   BoxFit? fit,
   double? height,
+  double? borderRadius,
   double? width,
   Widget Function(BuildContext, String)? placeholder,
   Widget Function(BuildContext, String, Object)? errorWidget,
@@ -21,7 +22,7 @@ Widget roundNetworkCacheImgWidget({
       color: AppColors.white,
     ),
     child: ClipRRect(
-      borderRadius: BorderRadius.circular(height ?? 80.dp),
+      borderRadius: BorderRadius.circular(borderRadius ?? height ?? 80.dp),
       child: CachedNetworkImage(
         fit: fit ?? BoxFit.cover,
         height: height ?? 80,
