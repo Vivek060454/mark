@@ -17,6 +17,7 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import 'package:mark_app/widgets/tag_line_loader.dart';
 import '../../helper/shared_preference.dart';
 import '../../helper/snackbar_helper.dart';
 import '../../model/home_banner_model.dart';
@@ -53,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     mitController.checkAndClearRlData();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.38;
+      homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.39;
     });
     _scrollController.addListener(() {
       if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
@@ -65,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       }
       if (_scrollController.position.pixels <= _scrollController.position.minScrollExtent) {
         // setState(() {
-        homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.38;
+        homeController.currentHeight.value = MediaQuery.of(context).size.height * 0.39;
         // });
       }
     });
@@ -82,13 +83,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final double minHeight = MediaQuery.of(context).size.height * 0.38;
+    final double minHeight = MediaQuery.of(context).size.height * 0.39;
     final double maxHeight = MediaQuery.of(context).size.height * 0.88;
 
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: PreferredSize(
-          preferredSize: Size.fromHeight(60.dp),
+          preferredSize: Size.fromHeight(MediaQuery.of(context).size.height*0.07),
           child: Obx(
             () => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -99,11 +100,12 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   leadingWidth: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? MediaQuery.of(context).size.width * 0.15
                       : MediaQuery.of(context).size.width * 0.3,
-                  title: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
-                      ? const Center(
+                  title:
+                  homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
+                      ? Center(
                           child: HomeScoreCardDetail(
                           animatedContainer: true,
-                        ))
+                                                  ))
                       : Container(),
                   leading: homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88
                       ? AppSharedPreference.getRoleId == 2
@@ -139,8 +141,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               () => homeController.isOuLoading.value
                                   ? const SizedBox()
                                   : Container(
-                                height: 36.dp,
-                                      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                                height: MediaQuery.of(context).size.height * 0.07,
+                                      margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
                                       padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                                       decoration: BoxDecoration(
                                           border: Border.all(color: AppColors.red, width: 2),
@@ -216,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               right: 0,
               child: Container(
                 padding: const EdgeInsets.all(16),
-                height: MediaQuery.of(context).size.height * 0.4,
+                height: MediaQuery.of(context).size.height * 0.41,
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
                     color: AppColors.white,
@@ -247,6 +249,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               ),
                             )
                           : ProductDetailCoursel<ProjectImage>(
+aspectRatio: MediaQuery.of(context).size.width > 500 ? 21 / 9 : 16 / 9,
                               hideIndicator: 1,
                               items: homeController.homeBannerModel.value.projectImages ?? [],
                               itemBuilder: (context, image, index) {
@@ -258,6 +261,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                     // Get.toNamed(Routes.bottomNavigationScreen,);
                                   },
                                   child: ImageView(
+
                                     borderRadius: 20,
                                     height: MediaQuery.of(context).size.height * 0.24,
                                     size: size,
@@ -268,7 +272,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                             ),
                     ),
                     SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.025,
+                      height: MediaQuery.of(context).size.height * 0.02,
                     ),
                     const HomeScoreCardDetail()
                   ],
@@ -276,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               ),
             ),
             Positioned(
-              bottom: 0,
+              bottom: -3,
               left: 0,
               right: 0,
               child: GestureDetector(
@@ -311,13 +315,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           SizedBox(
                             height: 6.dp,
                           ),
-                          // AppText(
-                          //   text: AppString().whatNew,
-                          //   fontWeight: FontWeight.w600,
-                          //   fontSize: 18.dp,
-                          //   // fontFamily: AppString,
-                          //   color: AppColors.blackTextColor,
-                          // ),
+                          homeController.currentHeight.value == MediaQuery.of(context).size.height * 0.88?   AppText(
+                            text: AppString().whatNew,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18.dp,
+                            // fontFamily: AppString,
+                            color: AppColors.blackTextColor,
+                          ):Container(),
                           // SizedBox(
                           //   height: 6.dp,
                           // ),
@@ -391,9 +395,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                       ),
                                     ),
                           Obx(() =>
-                              // homeController.isPostLoading.value
-                              //     ? loadingWidget()
-                              //     :
+                              homeController.isLoadingOncePost.value
+                                  ? CircularLoader()
+                                  :
                               (homeController.postModel.value.postData?.data ?? []).isEmpty
                                   ? Center(
                                       child: AppText(
@@ -409,7 +413,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                         padding: const EdgeInsets.only(bottom: 0),
                                         child: CustomListView<PostListData>(
                                             scrollController: homeController.currentHeight.value ==
-                                                    MediaQuery.of(context).size.height * 0.38
+                                                    MediaQuery.of(context).size.height * 0.39
                                                 ? true
                                                 : false,
                                             padding: const EdgeInsets.only(bottom: 55,left: 2,right: 2),

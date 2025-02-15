@@ -33,6 +33,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
   }
 
   Future<void> _initializeData() async {
+    connectHubController.isConnectOnceLoading.value=true;
     await connectHubController.geConnectHubTypeApi();
   }
 
@@ -45,23 +46,27 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        key: appBarKey,
-        elevation: 0,
-        actions: const [MenuOption()],
-        backgroundColor: AppColors.white,
-        leadingWidth: MediaQuery.of(context).size.width * 0.5,
-        leading: Padding(
-          padding: const EdgeInsets.only(top: 16,left: 21),
-          child: AppText(text:AppString().explore,fontSize: 22.dp,fontWeight: FontWeight.w600,fontFamily: AppString.tcccFontFamilyName,),
-        )
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(MediaQuery.of(context).size.height*0.07),
+
+        child: AppBar(
+          key: appBarKey,
+          elevation: 0,
+          actions: const [MenuOption()],
+          backgroundColor: AppColors.white,
+          leadingWidth: MediaQuery.of(context).size.width * 0.5,
+          leading: Padding(
+            padding: const EdgeInsets.only(top: 16,left: 21),
+            child: AppText(text:AppString().explore,fontSize: 22.dp,fontWeight: FontWeight.w600,fontFamily: AppString.tcccFontFamilyName,),
+          )
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.only(top: 16,left: 16,right: 16),
         child: Column(
           children: [
             SizedBox(
-              height: 8.dp,
+              height: MediaQuery.of(context).size.height * 0.01
             ),
             Obx(
               () => connectHubController.isConnectHubTypeLoading.value
@@ -111,6 +116,9 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                             },
                           ),
                         ),
+            ),
+            SizedBox(
+                height: MediaQuery.of(context).size.height * 0.02
             ),
             Expanded(
               child: Padding(

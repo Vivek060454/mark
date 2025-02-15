@@ -17,6 +17,7 @@ import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
+import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
@@ -150,16 +151,16 @@ class _LoginScreenState extends State<LoginScreen>
         child: Stack(
           children: [
             MediaQuery.of(context).viewInsets.bottom > 0
-                ? const SizedBox()
+                ?  SizedBox()
                 : Positioned(
-                    top: -60, child: SvgPicture.asset(LineAsset.login)),
+                   child: SvgPicture.asset(LineAsset.login,width:  MediaQuery.of(context).size.width,)),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 4.h),
+                // SizedBox(height: 4.h),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: markLogo,
+                  padding:  EdgeInsets.only(top:  MediaQuery.of(context).size.height * 0.09,left: MediaQuery.of(context).size.width * 0.03),
+                  child:IconWidget(image:  IconsAsset.mark,width: MediaQuery.of(context).size.width * 0.45 ,),
                 ),
                 // Expanded(
                 //   child: LineAnimation(
@@ -384,16 +385,19 @@ class _LoginScreenState extends State<LoginScreen>
                                   ),
                                 )
                               : LoginTextField(
-                                  keyboardType: TextInputType.emailAddress,
+                            maxLength: 120,
+                            keyboardType: TextInputType.emailAddress,
                                   textInputAction: TextInputAction.done,
                                   onTapOutSide: (PointerDownEvent pony) {
                                     FocusManager.instance.primaryFocus
                                         ?.unfocus();
                                   },
+
                                   controller: authController.loginIdEmail,
                                   onChanged: (val) {
                                     authController.isValidEmail(val);
                                   },
+
                                 ),
                         ),
                         if (authController.tabIndex.value == 0)

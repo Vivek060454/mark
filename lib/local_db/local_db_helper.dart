@@ -152,6 +152,8 @@ class DatabaseHelper {
     try {
       final db = await instance.database;
       final maps = await db.query('outlets', orderBy: 'createdAt ASC');
+
+      print('maps  --- $maps');
       return maps.map((map) => Outlet.fromMap(map)).toList();
     } catch (e, st) {
       log('Error fetching outlets: $e $st');

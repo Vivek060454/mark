@@ -46,7 +46,6 @@ class AuthController extends GetxController {
     });
   }
 
-
   void stopResendTimer() {
     _timer?.cancel();
     resendTimer.value = 0;
@@ -57,9 +56,11 @@ class AuthController extends GetxController {
     _timer?.cancel();
     super.onClose();
   }
+
   void isValidEmail(String value) {
     if (value.length > 5) {
-      final emailRegex = RegExp(r'^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*\.[a-zA-Z]{2,}$');
+      final emailRegex =
+          RegExp(r'^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*\.[a-zA-Z]{2,}$');
       isEmailValid.value = emailRegex.hasMatch(value) == true ? 2 : 1;
     } else {
       isEmailValid.value = 0;
@@ -76,9 +77,7 @@ class AuthController extends GetxController {
     required String loginId,
     required bool emailOrNot,
     required String phoneCode,
-
-  })
-  async {
+  }) async {
     try {
       isLoading.value = true;
       Get.closeAllSnackbars();
@@ -88,11 +87,8 @@ class AuthController extends GetxController {
         isLoading.value = false;
         hasError.value = true;
       } else {
-        final response = await AuthenticationService.getOtpService(
-          loginId: loginId,
-          emailOrNot: emailOrNot,
-          phoneCode: phoneCode
-        );
+        final response =
+            await AuthenticationService.getOtpService(loginId: loginId, emailOrNot: emailOrNot, phoneCode: phoneCode);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getOtpController json:--> $json");
@@ -111,7 +107,7 @@ class AuthController extends GetxController {
           } else {
             hasError.value = true;
             AppSnackBar.showSnackBar(
-              title: AppString().errorWord,
+              title: json["title"] ?? AppString().errorWord,
               message: json["message"],
             );
           }
@@ -155,15 +151,14 @@ class AuthController extends GetxController {
     required String loginId,
     required String otp,
     required bool emailOrNot,
-  })
-  async {
+  }) async {
     try {
       isLoading.value = true;
       hasError.value = false;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isLoading.value = false;
-        hasError.value = true;
+        // hasError.value = true;
       } else {
         final response = await AuthenticationService.verifyOtpService(
           loginId: loginId,
@@ -181,53 +176,46 @@ class AuthController extends GetxController {
             // );
             hasError.value = false;
             loginModel.value = LoginModel.fromJson(json);
-            if (AppSharedPreference.getIdNotToClear !=
-                (loginModel.value.user?.id ?? 0).toString()) {
+            if (AppSharedPreference.getIdNotToClear != (loginModel.value.user?.id ?? 0).toString()) {
               AppSharedPreference.clearRlIdKey();
             }
             AppSharedPreference.setJwtToken(loginModel.value.accessToken ?? '');
             AppSharedPreference.setUserId(loginModel.value.user?.id ?? 0);
             if ((loginModel.value.user?.roleId ?? 0) == 2) {
-              AppSharedPreference.setRlId(
-                  (loginModel.value.user?.id ?? 0).toString());
+              AppSharedPreference.setRlId((loginModel.value.user?.id ?? 0).toString());
             }
             AppSharedPreference.setRoleId(loginModel.value.user?.roleId ?? 0);
-            AppSharedPreference.setCountryId(
-                loginModel.value.user?.countryId.toString() ?? '');
-            AppSharedPreference.setOnlineProfileImage(
-                loginModel.value.user?.profileImage ?? '');
-            String profileImage = await saveImageLocally(
-                loginModel.value.user?.profileImage ?? '');
+            AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
+            AppSharedPreference.setOnlineProfileImage(loginModel.value.user?.profileImage ?? '');
+            String profileImage = await saveImageLocally(loginModel.value.user?.profileImage ?? '');
             try {
               AppSharedPreference.setOfflineProfileImage(profileImage);
             } catch (e) {}
-            AppSharedPreference.setOnlineOuImage(
-                loginModel.value.userDetails?.ouImage ?? '');
-            AppSharedPreference.setAvatarId(
-                loginModel.value.userDetails?.avatarId.toString() == 'null'
-                    ? -1
-                    : (loginModel.value.userDetails?.avatarId ?? 0));
+            AppSharedPreference.setOnlineOuImage(loginModel.value.userDetails?.ouImage ?? '');
+            AppSharedPreference.setAvatarId(loginModel.value.userDetails?.avatarId.toString() == 'null'
+                ? -1
+                : (loginModel.value.userDetails?.avatarId ?? 0));
             clearLoginCons();
             Get.offAllNamed(Routes.progressStepScreen);
           } else {
-            hasError.value = true;
+            // hasError.value = true;
             AppSnackBar.showSnackBar(
-              title: AppString().errorWord,
+              title: json["title"] ?? AppString().errorWord,
               message: json["message"],
             );
           }
         } else if (response.statusCode == 500) {
-          hasError.value = true;
+          // hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
-          hasError.value = true;
+          // hasError.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           AppSnackBar.showSnackBar(
             title: AppString().errorWord,
             message: json["message"],
           );
         } else {
-          hasError.value = true;
+          // hasError.value = true;
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -235,7 +223,7 @@ class AuthController extends GetxController {
         }
       }
     } catch (e, st) {
-      hasError.value = true;
+      // hasError.value = true;
       if (e.toString().contains("Client is already closed")) {
         log(" e:- $e st:- $st");
       } else {

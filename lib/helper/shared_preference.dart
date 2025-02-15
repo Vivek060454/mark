@@ -177,7 +177,7 @@ class AppSharedPreference {
     keysToRemove.clear();
     // Collect all keys to remove (except _rlId)
     for (String key in allKeys) {
-      if (key != _rlId && key != _lastSubmissionDate && key != _idCanNotClear ) {
+      if (key != _rlId && key != _lastSubmissionDate && key != _idCanNotClear && key != _allTabPassed && key != _languageSelection && key != _avatarSelection) {
         keysToRemove.add(key);
       }
     }

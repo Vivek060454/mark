@@ -12,6 +12,7 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/drop_down_with_search.dart';
+import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
@@ -55,8 +56,8 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
         child: Stack(
           children: [
             Padding(
-              padding: EdgeInsets.only(top: 30.dp),
-              child: SvgPicture.asset(LineAsset.step),
+              padding:  EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.08),
+              child: SvgPicture.asset(LineAsset.step,width: MediaQuery.of(context).size.width,),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -65,12 +66,15 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                 children: [
                   SizedBox(height: 4.h),
                   Center(
-                    child: Image.asset(
-                      IconsAsset.selectLanguage,
-                      scale: 4.5,
-                    ),
+                    child: 
+                    IconWidget(image: IconsAsset.selectLanguage,height: MediaQuery.of(context).size.height * 0.3,width: MediaQuery.of(context).size.width,)
+                    
+                    // Image.asset(
+                    //   IconsAsset.selectLanguage,
+                    //   scale: 4.5,
+                    // ),
                   ),
-                  SizedBox(height: 4.h),
+                  SizedBox(height: MediaQuery.of(context).size.height * 0.04),
                   AppText(
                     text: AppString().whichLanguageWouldYouLikeToUse,
                     fontSize: 16.dp,

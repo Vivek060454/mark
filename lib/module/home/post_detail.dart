@@ -37,10 +37,14 @@ class PostDetailScreen extends StatefulWidget {
   final PostListData? post;
   final GalleryList? gallery;
   final int postType;
+
   const PostDetailScreen({
     super.key,
     required this.postId,
-    required this.isNavigatedFromExecution,  this.post, this.gallery, required this.postType,
+    required this.isNavigatedFromExecution,
+    this.post,
+    this.gallery,
+    required this.postType,
   });
 
   @override
@@ -89,7 +93,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     errorWidget: (p0, p1, p2) =>
                         SvgPicture.asset(IconsAsset.profileNew),
                   ),
-                  const SizedBox(width: 8),
+                   SizedBox(width: MediaQuery.of(context).size.width * 0.02,),
                   AppText(
                     text: homeController
                             .postDetailModel.value.data?.postUserName ??
@@ -103,7 +107,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                 ],
               ),
             ),
-            leadingWidth: 30.dp,
+            leadingWidth:MediaQuery.of(context).size.width * 0.08,
             leading: GestureDetector(
               onTap: () => Navigator.pop(context),
               child: SvgPicture.asset(
@@ -140,7 +144,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                height: 200.dp,
+                                height: MediaQuery.of(context).size.height * 0.3,
                                 width: MediaQuery.of(context).size.width,
                                 decoration: const BoxDecoration(
                                   gradient: LinearGradient(
@@ -157,7 +161,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                               ),
                               Container(
                                 margin: const EdgeInsets.symmetric(vertical: 8),
-                                height: 8.dp,
+                                height:MediaQuery.of(context).size.height * 0.02,
                                 width: MediaQuery.of(context).size.width,
                                 decoration: const BoxDecoration(
                                   gradient: LinearGradient(
@@ -174,7 +178,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                               ),
                               Container(
                                 margin: const EdgeInsets.symmetric(vertical: 4),
-                                height: 8.dp,
+                                height:MediaQuery.of(context).size.height * 0.015,
                                 width: MediaQuery.of(context).size.width * 0.6,
                                 decoration: const BoxDecoration(
                                   gradient: LinearGradient(
@@ -194,8 +198,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                   Container(
                                     margin:
                                         const EdgeInsets.symmetric(vertical: 4),
-                                    height: 25.dp,
-                                    width: 60,
+                                    height: MediaQuery.of(context).size.height * 0.04,
+                                    width:MediaQuery.of(context).size.width * 0.2,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(4),
                                       gradient: const LinearGradient(
@@ -216,8 +220,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                   Container(
                                     margin:
                                         const EdgeInsets.symmetric(vertical: 4),
-                                    height: 25.dp,
-                                    width: 60,
+                                    height: MediaQuery.of(context).size.height * 0.04,
+                                    width:MediaQuery.of(context).size.width * 0.2,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(4),
                                       gradient: const LinearGradient(
@@ -309,25 +313,25 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                             fontWeight: FontWeight.w400,
                                             color: Colors.blue),
                                       ),
-                                  Obx(()=>  Align(
-                                    alignment: Alignment.topRight,
-                                    child: AppText(
-                                      text: AppDateFormatter()
-                                          .calculateDaysToGoFor(homeController
-                                          .postDetailModel
-                                          .value
-                                          .data
-                                          ?.updatedAt
-                                          .toString() ??
-                                          ''),
-                                      // .substring(0, 3),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 13.dp,
-                                      color: Colors.grey,
-                                    ),
-                                  ),)
+                                    Obx(
+                                      () => Align(
+                                        alignment: Alignment.topRight,
+                                        child: AppText(
+                                          text: AppDateFormatter()
+                                              .calculateDaysToGoFor(
+                                                  homeController.postDetailModel
+                                                          .value.data?.updatedAt
+                                                          .toString() ??
+                                                      ''),
+                                          // .substring(0, 3),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 13.dp,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    )
                                   ])
                                 ],
                               ),
@@ -359,13 +363,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                           likesCount.value--;
                                           homeController.postDetailModel.value
                                               .data?.isLikesByAuthUser = 0;
-                                          if(widget.postType==1){
-                                            widget.post?.likes = widget.post!.likes!-1;
-widget.post?.isLikesByAuthUser=0;
-                                          }
-                                          else{
-                                            widget.gallery?.likes = widget.gallery!.likes!-1;
-                                            widget.post?.isLikesByAuthUser=0;
+                                          if (widget.postType == 1) {
+                                            widget.post?.likes =
+                                                widget.post!.likes! - 1;
+                                            widget.post?.isLikesByAuthUser = 0;
+                                          } else {
+                                            widget.gallery?.likes =
+                                                widget.gallery!.likes! - 1;
+                                            widget.gallery?.isLikesByAuthUser =
+                                                0;
+                                            log('khjvgv${widget.gallery?.likes}');
                                           }
                                         } else {
                                           homeController.likePostController(
@@ -379,13 +386,15 @@ widget.post?.isLikesByAuthUser=0;
                                           likesCount.value++;
                                           homeController.postDetailModel.value
                                               .data?.isLikesByAuthUser = 1;
-                                          if(widget.postType==1){
-                                            widget.post?.likes = widget.post!.likes!+1;
-                                            widget.post?.isLikesByAuthUser=1;
-                                          }
-                                          else{
-                                            widget.gallery?.likes = widget.gallery!.likes!+1;
-                                            widget.gallery?.isLikesByAuthUser=1;
+                                          if (widget.postType == 1) {
+                                            widget.post?.likes =
+                                                widget.post!.likes! + 1;
+                                            widget.post?.isLikesByAuthUser = 1;
+                                          } else {
+                                            widget.gallery?.likes =
+                                                widget.gallery!.likes! + 1;
+                                            widget.gallery?.isLikesByAuthUser =
+                                                1;
                                           }
                                         }
                                       },
@@ -422,7 +431,7 @@ widget.post?.isLikesByAuthUser=0;
                                       ),
                                     ),
                                     SizedBox(
-                                      width: 16.dp,
+                                      width: MediaQuery.of(context).size.width * 0.03,
                                     ),
                                     MyRippleEffectWidget(
                                       onTap: () async {
@@ -449,12 +458,12 @@ widget.post?.isLikesByAuthUser=0;
                                                     .data?.postUrl ??
                                                 '');
                                         shareCount.value++;
-                                        if(widget.postType==1){
-                                          widget.post?.shares = widget.post!.shares!+1;
-
-                                        }
-                                        else{
-                                          widget.gallery?.shares = widget.gallery!.shares!+1;
+                                        if (widget.postType == 1) {
+                                          widget.post?.shares =
+                                              widget.post!.shares! + 1;
+                                        } else {
+                                          widget.gallery?.shares =
+                                              widget.gallery!.shares! + 1;
                                         }
                                       },
                                       child: Container(
@@ -516,7 +525,8 @@ widget.post?.isLikesByAuthUser=0;
         ],
       ),
       bottomSheet: Padding(
-          padding: const EdgeInsets.only(left: 16,right: 16,top: 4,bottom: 8),
+          padding:
+              const EdgeInsets.only(left: 16, right: 16, top: 4, bottom: 8),
           child: Table(
             columnWidths: const {
               0: FlexColumnWidth(1.5),
@@ -558,12 +568,12 @@ widget.post?.isLikesByAuthUser=0;
                           if (homeController.commentText.text.isNotEmpty) {
                             homeController.writeCommentController(
                                 postId: widget.postId);
-                            if(widget.postType==1){
-                              widget.post?.comments = widget.post!.comments!+1;
-
-                            }
-                            else{
-                              widget.gallery?.comments = widget.gallery!.comments!+1;
+                            if (widget.postType == 1) {
+                              widget.post?.comments =
+                                  widget.post!.comments! + 1;
+                            } else {
+                              widget.gallery?.comments =
+                                  widget.gallery!.comments! + 1;
                             }
                           }
                         },
@@ -588,16 +598,15 @@ widget.post?.isLikesByAuthUser=0;
 
   void _showImageDialog(BuildContext context, List<String?> images,
       int initialIndex, bool isNavigatedFromExecution) {
-
     showDialog(
       context: context,
       builder: (context) {
         RxInt currentIndex = initialIndex.obs;
-        final video=images[currentIndex.value] ?? '';
+        final video = images[currentIndex.value] ?? '';
         final trimmedUrl = images[currentIndex.value]?.trim();
         final isVideo = trimmedUrl!.toLowerCase().endsWith('.mp4') ||
-        trimmedUrl.toLowerCase().endsWith('.mkv') ||
-        trimmedUrl.toLowerCase().endsWith('.webm');
+            trimmedUrl.toLowerCase().endsWith('.mkv') ||
+            trimmedUrl.toLowerCase().endsWith('.webm');
         return Dialog(
           backgroundColor: Colors.transparent,
           child: Obx(() => Stack(
@@ -614,25 +623,22 @@ widget.post?.isLikesByAuthUser=0;
                           borderRadius: BorderRadius.circular(15),
                           // Circular Border Applied
 
-                          child:
-
-                          isVideo?
-                          Center(
-                            child: ImageView(
-                              // height: 400.h,
-                              size: MediaQuery.of(context).size,
-                              image: images[currentIndex.value] ?? '',
-                            ),
-                          ):
-
-                          InteractiveViewer(
-                            minScale: 1,
-                            maxScale: 4,
-                            child: Image.network(
-                              // size: MediaQuery.of(context).size,
-                              images[currentIndex.value] ?? '',
-                            ),
-                          ),
+                          child: isVideo
+                              ? Center(
+                                  child: ImageView(
+                                    // height: 400.h,
+                                    size: MediaQuery.of(context).size,
+                                    image: images[currentIndex.value] ?? '',
+                                  ),
+                                )
+                              : InteractiveViewer(
+                                  minScale: 1,
+                                  maxScale: 4,
+                                  child: Image.network(
+                                    // size: MediaQuery.of(context).size,
+                                    images[currentIndex.value] ?? '',
+                                  ),
+                                ),
                         ),
                       )),
                   isNavigatedFromExecution
@@ -689,10 +695,13 @@ class CommentWidgetV2 extends StatefulWidget {
   final PostListData? post;
   final GalleryList? gallery;
   final int postType;
+
   const CommentWidgetV2({
     super.key,
-    required this.postId, this.post, this.gallery, required this.postType,
-
+    required this.postId,
+    this.post,
+    this.gallery,
+    required this.postType,
   });
 
   @override
@@ -795,17 +804,19 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                     children: [
                                       TableRow(children: [
                                         roundNetworkCacheImgWidget(
-                                            errorWidget: (p0, p1, p2) => Image.file(
-                                              File(
-                                                  AppSharedPreference.getOfflineProfileImage ?? ''),
-                                              height: 36,
-                                              width: 36,
-                                              fit: BoxFit.cover,
-                                            ),
+                                            errorWidget: (p0, p1, p2) =>
+                                                Image.file(
+                                                  File(AppSharedPreference
+                                                          .getOfflineProfileImage ??
+                                                      ''),
+                                                  width: MediaQuery.of(context).size.height*0.045,
+                                                  height:MediaQuery.of(context).size.height*0.045,
+                                                  fit: BoxFit.cover,
+                                                ),
                                             imageUrl:
-                                            comment.profileImage ?? '',
-                                            height: 32.dp,
-                                            width: 32.dp,
+                                                comment.profileImage ?? '',
+                                            width: MediaQuery.of(context).size.height*0.045,
+                                            height:MediaQuery.of(context).size.height*0.045,
                                             fit: BoxFit.cover),
                                         Padding(
                                           padding: EdgeInsets.only(left: 8.dp),
@@ -889,44 +900,62 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                       children: [
                                                         comment.isCommentByAuthUser ==
                                                                 1
-                                                            ?
-
-
-                                                                    MyRippleEffectWidget(
-                                                                  onTap: () {
-                                                                    homeController
-                                                                        .deleteCommentController(
-                                                                      commentId:
-                                                                          comment.id ??
-                                                                              0,
-                                                                      postId:
-                                                                          comment.postId ??
-                                                                              0,
-                                                                    );
-                                                                    if(widget.postType==1){
-                                                                      widget.post?.comments = widget.post!.comments!-1;
-
-                                                                    }
-                                                                    else{
-                                                                      widget.gallery?.comments = widget.gallery!.comments!-1;
-                                                                    }
-                                                                  },
-                                                                  child: IconWidget(image: IconsAsset.delete,imageColor: AppColors.grey,)
-                                                                )
-                                                            :  MyRippleEffectWidget(
-                                                            onTap: () {
-                                                              homeController
-                                                                  .reportCommentController(
-                                                                commentId:
-                                                                comment.id ??
-                                                                    0,
-
-                                                              );
-                                                            },
-                                                            child: IconWidget(image: IconsAsset.report,imageColor: AppColors.grey,)
-                                                        ),
+                                                            ? MyRippleEffectWidget(
+                                                                onTap: () {
+                                                                  homeController
+                                                                      .deleteCommentController(
+                                                                    commentId:
+                                                                        comment.id ??
+                                                                            0,
+                                                                    postId:
+                                                                        comment.postId ??
+                                                                            0,
+                                                                  );
+                                                                  if (widget
+                                                                          .postType ==
+                                                                      1) {
+                                                                    widget.post
+                                                                        ?.comments = widget
+                                                                            .post!
+                                                                            .comments! -
+                                                                        1;
+                                                                  } else {
+                                                                    widget
+                                                                        .gallery
+                                                                        ?.comments = widget
+                                                                            .gallery!
+                                                                            .comments! -
+                                                                        1;
+                                                                  }
+                                                                },
+                                                                child:
+                                                                    IconWidget(
+                                                                  image:
+                                                                      IconsAsset
+                                                                          .delete,
+                                                                  imageColor:
+                                                                      AppColors
+                                                                          .grey,
+                                                                ))
+                                                            : MyRippleEffectWidget(
+                                                                onTap: () {
+                                                                  homeController
+                                                                      .reportCommentController(
+                                                                    commentId:
+                                                                        comment.id ??
+                                                                            0,
+                                                                  );
+                                                                },
+                                                                child:
+                                                                    IconWidget(
+                                                                  image:
+                                                                      IconsAsset
+                                                                          .report,
+                                                                  imageColor:
+                                                                      AppColors
+                                                                          .grey,
+                                                                )),
                                                         SizedBox(width: 16.dp),
-
                                                         MyRippleEffectWidget(
                                                           onTap: () async {
                                                             if (!await CheckInternetConnection()
@@ -997,7 +1026,6 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                             ],
                                                           ),
                                                         ),
-
                                                       ],
                                                     ),
                                                   ),

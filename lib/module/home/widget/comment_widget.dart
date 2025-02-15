@@ -91,9 +91,9 @@ class _CommentWidgetState extends State<CommentWidget> {
                 )),
                 Obx(
                   () =>
-                      // homeController.isCommentLoading.value
-                      //     ? CircularLoader()
-                      //     :
+                      homeController.isCommentOnceLoading.value
+                          ? CircularLoader()
+                          :
                       (homeController.commentListModel.value.data?.data ?? [])
                               .isEmpty
                           ? Center(
@@ -241,15 +241,15 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                                         comment.id ??
                                                                             0,
                                                                         postId:
-                                                                        comment.postId ??
+                                                                        widget.postId ??
                                                                             0,
                                                                       );
                                                                       if(widget.postType==1){
-                                                                        widget.post?.comments = widget.post!.comments!+1;
+                                                                        widget.post?.comments = widget.post!.comments!-1;
 
                                                                       }
                                                                       else{
-                                                                        widget.gallery?.comments = widget.gallery!.comments!+1;
+                                                                        widget.gallery?.comments = widget.gallery!.comments!-1;
                                                                       }
 
                                                                     },

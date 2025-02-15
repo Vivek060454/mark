@@ -136,6 +136,7 @@ class LoginTextField extends StatelessWidget {
               maxLines: maxLine,
               maxLength: maxLength,
               keyboardType: keyboardType,
+
               focusNode: focusNode,
               textAlignVertical: textAlignVertical,
               cursorColor: cursorColor ?? AppColors.blackTF,

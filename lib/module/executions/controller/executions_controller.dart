@@ -16,6 +16,7 @@ import '../../../model/ou_model.dart';
 
 class ExecutionsController extends GetxController {
   /// get gallery
+RxBool isGalleryOnceLoading = false.obs;
   RxBool isGalleryLoading = false.obs;
   RxBool isOuLoading = false.obs;
   RxBool isHashTagLoading = false.obs;
@@ -58,6 +59,7 @@ class ExecutionsController extends GetxController {
   }
   Future<void> getOuApi() async {
     try {
+
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOuLoading.value = false;
@@ -193,15 +195,18 @@ class ExecutionsController extends GetxController {
       String? type}) async {
     try {
       isGalleryLoading.value = true;
+
       if (page == 1) {
         galleryModel.value = data.GalleryModel(data: data.Data(data: <data.GalleryList>[]));
         galleryHasMoreData.value = true;
+        isGalleryOnceLoading.value=true;
       }
 
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
 
         isGalleryLoading.value = false;
+        isGalleryOnceLoading.value=false;
         return;
       }
 
@@ -223,7 +228,7 @@ class ExecutionsController extends GetxController {
 
         if (json['status'] == 'success') {
           var newComments = data.GalleryModel.fromJson(json).data;
-
+          isGalleryOnceLoading.value=false;
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             galleryModel.update((model) {
               model?.data?.data?.addAll(newComments.data!);
