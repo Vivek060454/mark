@@ -15,6 +15,7 @@ import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'helper/notification_helper.dart';
 
@@ -27,14 +28,24 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message)async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
-
-
-
-
   await GetStorage.init();
   await _requestStoragePermission();
-  runApp( MarkApp());
+  FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
+  await SentryFlutter.init(
+        (options) {
+      options.dsn = 'https://ffcbf0b16f65741530452d6e1f3e303f@o4508818387435520.ingest.us.sentry.io/4508818411487232';
+    },
+    appRunner: () => runApp(
+      SentryWidget(
+        child: MarkApp(),
+      ),
+    ),
+  );
+
+
+
+
+  // runApp( MarkApp());
 }
 
 

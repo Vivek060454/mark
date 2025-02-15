@@ -780,7 +780,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                         height: MediaQuery.of(context).size.height * 0.005,
 
                       ),
-                      Obx(() =>   (
+                      Obx(() => executionsController.isGalleryOnceLoading.value?Container():  (
 
 
 
@@ -934,15 +934,15 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             SizedBox(height: 11.dp),
                                                             MyRippleEffectWidget(
                                                               onTap: () {
-                                                                homeController
-                                                                    .getCommentController(
-                                                                        page: 1,
-                                                                        postId: gallery
-                                                                                .id ??
-                                                                            0);
-                                                                _buildBottomCommentSheet(
-                                                                    gallery.id ?? 0,
-                                                                    gallery);
+                                                                // homeController
+                                                                //     .getCommentController(
+                                                                //         page: 1,
+                                                                //         postId: gallery
+                                                                //                 .id ??
+                                                                //             0);
+                                                                // _buildBottomCommentSheet(
+                                                                //     gallery.id ?? 0,
+                                                                //     gallery);
                                                               },
                                                               child: Column(
                                                                 children: [
@@ -1046,15 +1046,15 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                               () =>
                                                                   MyRippleEffectWidget(
                                                                 onTap: () {
-                                                                  homeController
-                                                                      .getPostLikeListController(
-                                                                          page: 1,
-                                                                          postId: gallery
-                                                                                  .id ??
-                                                                              0);
-
-                                                                  _buildBottomLikeSheet(
-                                                                      gallery.id ?? 0);
+                                                                  // homeController
+                                                                  //     .getPostLikeListController(
+                                                                  //         page: 1,
+                                                                  //         postId: gallery
+                                                                  //                 .id ??
+                                                                  //             0);
+                                                                  //
+                                                                  // _buildBottomLikeSheet(
+                                                                  //     gallery.id ?? 0);
                                                                 },
                                                                 child: AppText(
                                                                   text: NumberFormatter()
@@ -1124,7 +1124,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                 ),
               ),
               if(executionsController.isGalleryOnceLoading.value)Container(
-                  color: Colors.black12.withOpacity(0.3),
+                  color: AppColors.redLightShadeColor.withOpacity(0.6),
                   child: CircularLoader())
             ],
           ),
