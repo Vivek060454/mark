@@ -50,23 +50,23 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   @override
   void initState() {
     super.initState();
-    // _pageController = PageController(viewportFraction: 0.8);
-    // _pageController.addListener(() {
-    //   setState(() {
-    //     currentPage = _pageController.page?.round() ?? 0;
-    //   });
-    // });
+
+
+
+
+
+
     int channelIndex = mitController.channelIndex.value;
 
-// Ensure index is valid
+
     if (channelIndex < 0 || channelIndex >= (mitController.channelDataModel.value.data?.length ?? 0)) {
-      channelIndex = 0; // Default to first item
+      channelIndex = 0;
     }
 
-// Fetch milestones safely
+
     var milestones = mitController.channelDataModel.value.data?[channelIndex].milestones ?? [];
 
-// Ensure isExpand is initialized with correct length
+
 
     if (widget.isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -89,7 +89,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     await mitController.getEditFormDataApi(widget.id ?? '').then((onValue) {});
     mitController.answerList.clear();
     mitController.argDataList.clear();
-    // List.generate(mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length??0, ((index)=>isExpand.add(false)));
+
 
     if (mitController.editFormDataModel.value.data != null) {
       final data = mitController.editFormDataModel.value.orders!;
@@ -155,9 +155,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
 
-    // Card dimensions
-    final double cardWidth = screenWidth * 0.5; // 50% of screen width
-    final double cardHeight = screenHeight * 0.3; // 30% of screen height
+
+    final double cardWidth = screenWidth * 0.5;
+    final double cardHeight = screenHeight * 0.3;
 
     return PopScope(
       canPop: false,
@@ -169,7 +169,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               message: 'Please add outlet name',
             );
           } else if (
-              // Check if value contains only alphanumeric characters and spaces
+
               !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
             AppSnackBar.showSnackBar(
               title: 'Error',
@@ -186,36 +186,36 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
             bool allAnswerListFilledUpValidation = mitController.answerList.any((item) => item.isEmpty);
             bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
-            // bool mismatchedAnswerImage = false;
-            // bool validPairFound = false;
 
-            // int maxLength = mitController.answerList.length;
-            // if (mitController.argDataList.length > maxLength) {
-            //   maxLength = mitController.argDataList.length;
-            // }
-            //
-            // for (int i = 0; i < maxLength; i++) {
-            //   bool hasAnswer =
-            //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
-            //   bool hasImage =
-            //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
-            //
-            //   if (hasImage && !hasAnswer) {
-            //     mismatchedAnswerImage = true;
-            //     break;
-            //   }
-            //
-            //   if (hasAnswer && hasImage) {
-            //     validPairFound = true;
-            //   }
-            // }
 
-            // if (!validPairFound) {
-            //   AppSnackBar.showSnackBar(
-            //     title: 'Error',
-            //     message: 'Please answer at least one question and upload an image for it',
-            //   );
-            // } else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             if (mitController.answerList.isEmpty) {
               final newOutlet = Outlet(
                 orderId: widget.isEdit ? widget.id : '',
@@ -234,12 +234,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
 
               await mitController.addOutlet(newOutlet);
             }
-            //   else if (mismatchedAnswerImage) {
-            //   AppSnackBar.showSnackBar(
-            //     title: 'Error',
-            //     message: 'For each image clicked, you must answer that question',
-            //   );
-            // }
+
+
+
+
+
+
             else {
               log('1');
 
@@ -309,7 +309,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   await mitController.addOutlet(newOutlet);
                 }
 
-                ///
+
                 else if (mitController.answerList.length == 3) {
                   log('4');
 
@@ -452,7 +452,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
           elevation: 0,
-          // leadingWidth: MediaQuery.of(context).size.width * 0.3,
+
           leading: IconButton(
             onPressed: mitController.isSubmitLoading.value
                 ? () {}
@@ -463,7 +463,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         message: 'Please add outlet name',
                       );
                     } else if (
-                        // Check if value contains only alphanumeric characters and spaces
+
                         !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
                       AppSnackBar.showSnackBar(
                         title: 'Error',
@@ -481,36 +481,36 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
                       bool allAnswerListFilledUpValidation = mitController.answerList.any((item) => item.isEmpty);
                       bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
-                      // bool mismatchedAnswerImage = false;
-                      // bool validPairFound = false;
 
-                      // int maxLength = mitController.answerList.length;
-                      // if (mitController.argDataList.length > maxLength) {
-                      //   maxLength = mitController.argDataList.length;
-                      // }
-                      //
-                      // for (int i = 0; i < maxLength; i++) {
-                      //   bool hasAnswer =
-                      //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
-                      //   bool hasImage =
-                      //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
-                      //
-                      //   if (hasImage && !hasAnswer) {
-                      //     mismatchedAnswerImage = true;
-                      //     break;
-                      //   }
-                      //
-                      //   if (hasAnswer && hasImage) {
-                      //     validPairFound = true;
-                      //   }
-                      // }
 
-                      // if (!validPairFound) {
-                      //   AppSnackBar.showSnackBar(
-                      //     title: 'Error',
-                      //     message: 'Please answer at least one question and upload an image for it',
-                      //   );
-                      // } else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                       if (mitController.answerList.isEmpty) {
                         final newOutlet = Outlet(
                           orderId: widget.isEdit ? widget.id : '',
@@ -527,14 +527,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           userId: AppSharedPreference.getRlId.toString(),
                         );
 
-                        // await mitController.addOutlet(newOutlet);
+
                       }
-                      //   else if (mismatchedAnswerImage) {
-                      //   AppSnackBar.showSnackBar(
-                      //     title: 'Error',
-                      //     message: 'For each image clicked, you must answer that question',
-                      //   );
-                      // }
+
+
+
+
+
+
                       else {
                         log('1');
 
@@ -604,7 +604,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             await mitController.addOutlet(newOutlet);
                           }
 
-                          ///
+
                           else if (mitController.answerList.length == 3) {
                             log('length 3');
 
@@ -754,7 +754,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // SizedBox(height: screenHeight*0.03,),
+
                       Row(
                         children: [
                           Flexible(
@@ -819,162 +819,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 ),*/
                       SizedBox(height: screenHeight * 0.04),
                       if (mitController.selectChannelId.value.isNotEmpty && mitController.channelIndex.value != -1)
-                        /*Expanded(
-                          child: ListView.builder(
-                            itemCount: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ??
-                                0,
-                            itemBuilder: (context, index) {
-                              var data = mitController
-                                  .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                              return Card(
-                                margin: const EdgeInsets.symmetric(vertical: 8),
-                                color: getRandomColorForIndex(index, [
-                                  AppColors.orangeColorLight,
-                                  AppColors.orangeColorDark,
-                                  AppColors.tealColor,
-                                ]),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                                child: IntrinsicHeight(
-                                  // Add this to ensure proper height constraints
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                                    // Change this to stretch
-                                    children: [
-                                      // Left section: Task text details
-                                      Expanded(
-                                        flex: 2,
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(16.0),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              AppText(
-                                                text: '${AppString.task} ${index + 1}',
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w600,
-                                                color: AppColors.white,
-                                              ),
-                                              const SizedBox(height: 8),
-                                              Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                // Ensure text is aligned properly
-                                                children: [
-                                                  AppText(
-                                                    text: '${data?.title} ',
-                                                    // Title part
-                                                    fontSize: 14,
-                                                    color: AppColors.white,
-                                                    // Title text color
-                                                    fontWeight: FontWeight.w600,
-                                                    softWrap: true, // Allow text to wrap
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      MyRippleEffectWidget(
-                                                        onTap: () async => await launchURL(data?.link ?? ''),
-                                                        child: const AppText(
-                                                          text: 'link',
-                                                          // Link part
-                                                          fontSize: 14,
-                                                          color: Colors.blue,
-                                                          // Link text color
-                                                          fontWeight: FontWeight.w600,
-                                                          decoration: TextDecoration.underline, // Underline the link
-                                                        ),
-                                                      ),
-                                                      const SizedBox(width: 10),
-                                                      AppText(
-                                                        text: '#${data?.hashtag ?? ''}',
-                                                        fontSize: 12,
-                                                        fontWeight: FontWeight.w600,
-                                                        color: AppColors.white,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 16),
-                                              Wrap(
-                                                children: List.generate(
-                                                  data?.milestoneoptions?.length ?? 0,
-                                                  (optionIndex) {
-                                                    return selectOptionRadio(
-                                                      title: data?.milestoneoptions?[optionIndex].option ?? '-',
-                                                      onTap: () {
-                                                        mitController.answerList[index].value =
-                                                            (data?.milestoneoptions?[optionIndex].id ?? 0).toString();
-                                                        Get.forceAppUpdate();
-                                                      },
-                                                      isSelected: RxBool(
-                                                        mitController.answerList[index].value ==
-                                                            data?.milestoneoptions?[optionIndex].id.toString(),
-                                                      ),
-                                                      onDoubleTap: () {
-                                                        mitController.answerList[index].value = '';
-                                                        Get.forceAppUpdate();
-                                                      },
-                                                    );
-                                                  },
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            Get.dialog(
-                                              FullScreenImageViewer(
-                                                isReferenceImage: true,
-                                                imageUrl: data?.image ?? '',
-                                              ),
-                                            );
-                                          },
-                                          child: squareNetworkCacheImgWidget(
-                                            imageUrl: data?.image ?? '',
-                                            fit: BoxFit.cover,
-                                            errorWidget: (p0, p1, p2) => squareFileImage(
-                                              imageUrl: data?.image ?? '',
-                                              radius: 8,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 4),
-                                      // Right section: Image upload button
-                                      takeAPhotoRow(
-                                        data: data,
-                                        takeAPhotoOnTap: () async {
-                                          // mitController.argDataList[index].clear();
-
-                                          Get.to(() => FaceDetectCameraScreen(
-                                                index: index,
-                                              ));
-                                        },
-                                        argData: mitController.argDataList[index],
-                                        clearFile: () {
-                                          mitController.argDataList[index].clear();
-                                          Get.forceAppUpdate();
-                                        },
-                                        noFileChosenOnTap: () {
-                                          if (mitController.argDataList[index].isNotEmpty) {
-                                            Get.dialog(
-                                              FullScreenImageViewer(
-                                                imageUrl: mitController.argDataList[index][0] ?? '',
-                                              ),
-                                            );
-                                          }
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),*/
                         Container(
                           height: screenHeight * 0.46,
                           width: screenWidth * 0.9,
@@ -984,15 +828,22 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     .milestones?.length ??
                                 0,
                             index: currentPage,
-                            // viewportFraction: 8.2,
-                            // scale: 7.1,
-                            onIndexChanged: (int index) {
-                              isExpand?[index] = false;
 
+
+                            onIndexChanged: (int index) {
                               setState(() {
-                                currentPage = index; // Update the currentPage or use it directly
+                                // Flip the new card
+                                isExpand?[currentPage] = false; // Reset previous card
+                                currentPage = index;
+                                isExpand?[currentPage] = false; // Flip new card
                               });
-                              print("Current index: $index"); // Or perform any logic with the current index
+
+                              // isExpand?[index] = false;
+                              //
+                              // setState(() {
+                              //   currentPage = index;
+                              // });
+                              print("Current index: $index");
                             },
                             itemBuilder: (BuildContext context, int index) {
                               var data = mitController
@@ -1041,14 +892,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                       AppColors.red.withOpacity(0.3)
                                                     ]),
                                             )
-                                            // (widget.submittedAns != null &&
-                                            //         widget.submittedAns?[index] ==
-                                            //             1)
-                                            //     ? AppColors.green
-                                            //     : (currentPage == index)
-                                            //         ? Colors.transparent
-                                            //         : AppColors.red,
-                                            // )
                                           ],
                                         ),
                                       ),
@@ -1074,10 +917,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               ),
                                             ),
                                           ),
-                                          // child: SvgPicture.asset(
-                                          //   IconsAsset.taskBackground,
-                                          //   width: MediaQuery.of(context).size.width,
-                                          // ),
                                         ),
                                       ),
                                       Padding(
@@ -1143,15 +982,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                 mitController.argDataList[index].isNotEmpty)
                                             ? AppColors.green
                                             : AppColors.red),
-                                    // boxShadow: [
-                                    //
-                                    //   BoxShadow(
-                                    //     color: Colors.black.withOpacity(0.3),
-                                    //     offset: Offset(0, 0),
-                                    //     blurRadius: 10,
-                                    //     spreadRadius: 5,
-                                    //   )
-                                    // ],
                                   ),
                                   padding: EdgeInsets.all(15),
                                   child: Column(
@@ -1328,7 +1158,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               text: /* mitController.argDataList[index].isEmpty
                                                   ?*/
                                                   'Upload task image',
-                                              // : mitController.argDataList[index][0].split('/').last,
+
                                               fontSize: 8.dp,
                                               fontWeight: FontWeight.w400,
                                               color: AppColors.grey,
@@ -1366,243 +1196,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           ),
                         ),
 
-                      //   PageView.builder(
-                      //     pageSnapping: false,
-                      //     physics: NeverScrollableScrollPhysics(),
-                      //     controller: _pageController,
-                      //     itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length ?? 0,
-                      //     itemBuilder: (context, index) {
-                      //       var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
-                      //       var itemCount = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
-                      //       return FlipCard(
-                      //         isExpanded: isExpand,
-                      //         frontWidget: ClipRRect(
-                      //           borderRadius: BorderRadius.circular(16),
-                      //           child: Stack(
-                      //             children: [
-                      //               Container(
-                      //                 height: 400,
-                      //                 width: 480,
-                      //                 decoration: BoxDecoration(
-                      //                   boxShadow: [
-                      //                     BoxShadow(
-                      //                       color: Colors.black.withOpacity(0.1),
-                      //                       offset: Offset(1, 4),
-                      //                       blurRadius: 1,
-                      //                       spreadRadius: 1,
-                      //                     )
-                      //                   ],
-                      //                 ),
-                      //                 foregroundDecoration: BoxDecoration(
-                      //                   image: DecorationImage(
-                      //                     image: NetworkImage(data?.image),
-                      //                     fit: BoxFit.fill,
-                      //                   ),
-                      //                 ),
-                      //               ),
-                      //               Padding(
-                      //                 padding: const EdgeInsets.all(16.0),
-                      //                 child: Row(
-                      //                   crossAxisAlignment: CrossAxisAlignment.end,
-                      //                   children: [
-                      //                     Column(
-                      //                       mainAxisAlignment: MainAxisAlignment.end,
-                      //                       children: [
-                      //                         AppText(
-                      //                           text: 'Task ${index + 1}',
-                      //                           color: AppColors.black,
-                      //                           fontWeight: FontWeight.w600,
-                      //                           fontSize: 30.dp,
-                      //                         ),
-                      //                         AppText(
-                      //                           text: 'Tap to view',
-                      //                           fontSize: 15.dp,
-                      //                           color: AppColors.black,
-                      //                           fontWeight: FontWeight.w600,
-                      //                         ),
-                      //                       ],
-                      //                     ),
-                      //                     Spacer(),
-                      //                     GestureDetector(
-                      //                       onTap: () {
-                      //                         setState(() {
-                      //                           isExpand = true;
-                      //                         });
-                      //                       },
-                      //                       child: Container(
-                      //                         padding: EdgeInsets.all(10),
-                      //                         decoration: BoxDecoration(
-                      //                           color: AppColors.white,
-                      //                           borderRadius: BorderRadius.circular(10),
-                      //                           boxShadow: [
-                      //                             BoxShadow(
-                      //                               color: AppColors.black.withOpacity(0.2),
-                      //                               offset: Offset(0, 2),
-                      //                               spreadRadius: 3,
-                      //                               blurRadius: 2,
-                      //                             ),
-                      //                           ],
-                      //                         ),
-                      //                         child: Icon(
-                      //                           Icons.open_in_full,
-                      //                           color: Colors.black,
-                      //                           size: 24,
-                      //                         ),
-                      //                       ),
-                      //                     ),
-                      //                   ],
-                      //                 ),
-                      //               ),
-                      //             ],
-                      //           ),
-                      //         ),
-                      //         backWidget: Container(
-                      //           height: 400,
-                      //           width: 480,
-                      //           decoration: BoxDecoration(
-                      //             color: Colors.white,
-                      //             borderRadius: BorderRadius.circular(10),
-                      //           ),
-                      //           padding: EdgeInsets.all(15),
-                      //           child: Column(
-                      //             children: [
-                      //               Row(
-                      //                 children: [
-                      //                   AppText(
-                      //                     text: "Task ${index + 1}",
-                      //                     color: AppColors.red,
-                      //                     fontSize: 20.dp,
-                      //                   ),
-                      //                   AppText(
-                      //                     text: " of ${itemCount}",
-                      //                     color: AppColors.grey,
-                      //                     fontSize: 14.dp,
-                      //                   ),
-                      //                   Spacer(),
-                      //                   GestureDetector(
-                      //                     onTap: () {
-                      //                       setState(() {
-                      //                         isExpand = false;
-                      //                       });
-                      //                     },
-                      //                     child: SvgPicture.asset("assets/icons/cancel.svg"),
-                      //                   ),
-                      //                 ],
-                      //               ),
-                      //               SizedBox(height: 10),
-                      //               AppText(text: data?.title ?? ""),
-                      //               SizedBox(height: 10),
-                      //               Row(
-                      //                 children: [
-                      //                   MyRippleEffectWidget(
-                      //                     onTap: () async => await launchURL(data?.link ?? ''),
-                      //                     child: const AppText(
-                      //                       text: 'link',
-                      //                       fontSize: 14,
-                      //                       color: Colors.blue,
-                      //                       fontWeight: FontWeight.w600,
-                      //                       decoration: TextDecoration.underline,
-                      //                     ),
-                      //                   ),
-                      //                   const SizedBox(width: 10),
-                      //                   AppText(
-                      //                     text: '#${data?.hashtag ?? ''}',
-                      //                     fontSize: 12,
-                      //                     fontWeight: FontWeight.w600,
-                      //                     color: AppColors.white,
-                      //                   ),
-                      //                 ],
-                      //               ),
-                      //               SizedBox(height: 10),
-                      //               ...List.generate(
-                      //                 data?.milestoneoptions?.length ?? 0,
-                      //                     (optionIndex) {
-                      //                   return selectOptionRadio(
-                      //                     title: data?.milestoneoptions?[optionIndex].option ?? '-',
-                      //                     onTap: () {
-                      //                       mitController.answerList[index].value =
-                      //                           (data?.milestoneoptions?[optionIndex].id ?? 0)
-                      //                               .toString();
-                      //                       Get.forceAppUpdate();
-                      //                     },
-                      //                     isSelected: RxBool(
-                      //                       mitController.answerList[index].value ==
-                      //                           data?.milestoneoptions?[optionIndex].id.toString(),
-                      //                     ),
-                      //                     onDoubleTap: () {
-                      //                       mitController.answerList[index].value = '';
-                      //                       Get.forceAppUpdate();
-                      //                     },
-                      //                   );
-                      //                 },
-                      //               ),
-                      //               Spacer(),
-                      //               Row(
-                      //                 children: [
-                      //                   Expanded(
-                      //                     flex:1,
-                      //                     child: GestureDetector(
-                      //                       onTap: () {
-                      //                         Get.dialog(
-                      //                           FullScreenImageViewer(
-                      //                             isReferenceImage: true,
-                      //                             imageUrl: data?.image ?? '',
-                      //                           ),
-                      //                         );
-                      //                       },
-                      //                       child: Container(
-                      //                         height: 100,
-                      //                         decoration: BoxDecoration(
-                      //                           borderRadius: BorderRadius.circular(10),
-                      //                         ),
-                      //                         child: squareNetworkCacheImgWidget(
-                      //                           radius: 10,
-                      //                           imageUrl: data?.image ?? '',
-                      //                           fit: BoxFit.cover,
-                      //                           errorWidget: (p0, p1, p2) => squareFileImage(
-                      //                             imageUrl: data?.image ?? '',
-                      //                             radius: 8,
-                      //                           ),
-                      //                         ),
-                      //                       ),
-                      //                     ),
-                      //                   ),
-                      //                   SizedBox(width: 10),
-                      //                   Expanded(
-                      //                     child: Container(
-                      //                       height: 100,
-                      //                       child: takeAPhotoRow(
-                      //                         data: data,
-                      //                         takeAPhotoOnTap: () async {
-                      //                           Get.to(() => FaceDetectCameraScreen(index: index));
-                      //                         },
-                      //                         argData: mitController.argDataList[index],
-                      //                         clearFile: () {
-                      //                           mitController.argDataList[index].clear();
-                      //                           Get.forceAppUpdate();
-                      //                         },
-                      //                         noFileChosenOnTap: () {
-                      //                           if (mitController.argDataList[index].isNotEmpty) {
-                      //                             Get.dialog(
-                      //                               FullScreenImageViewer(
-                      //                                 imageUrl: mitController.argDataList[index][0] ?? '',
-                      //                               ),
-                      //                             );
-                      //                           }
-                      //                         },
-                      //                       ),
-                      //                     ),
-                      //                   ),
-                      //                 ],
-                      //               ),
-                      //             ],
-                      //           ),
-                      //         ),
-                      //       );
-                      //
-                      //     },
-                      //   ),
-                      // ),
                       Spacer(),
                       Center(
                           child: AppText(
@@ -1616,15 +1209,15 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Previous Button
-                          // if (currentPage > 0)
+
+
                           GestureDetector(
                               onTap: () {
                                 _swiperController.previous();
-                                // _pageController.previousPage(
-                                //   duration: const Duration(milliseconds: 300),
-                                //   curve: Curves.fastLinearToSlowEaseIn,
-                                // );
+
+
+
+
                                 isExpand?.clear();
                                 List.generate(
                                     mitController.channelDataModel.value.data?[mitController.channelIndex.value]
@@ -1639,7 +1232,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 color: AppColors.redColor,
                                 size: 16,
                               )),
-                          // if (currentPage > 0) const SizedBox(width: 16),
+
                           Center(
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
@@ -1660,7 +1253,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             : mitController.channelDataModel.value
                                                     .data?[mitController.channelIndex.value].milestones?.length ??
                                                 0, (index) {
-                                      // var data = mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
+
                                       return Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                                         child: TweenAnimationBuilder<double>(
@@ -1703,15 +1296,15 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               ),
                             ),
                           ),
-                          // if (currentPage < mitController.channelDataModel.value.data![mitController.channelIndex.value].milestones!.length - 1)
+
                           GestureDetector(
                               onTap: () {
                                 _swiperController.next();
                                 print("object ${_swiperController.index}");
-                                // _pageController.nextPage(
-                                //   duration: const Duration(milliseconds: 300),
-                                //   curve: Curves.fastLinearToSlowEaseIn,
-                                // );
+
+
+
+
                                 isExpand?.clear();
                                 List.generate(
                                     mitController.channelDataModel.value.data?[mitController.channelIndex.value]
@@ -1735,7 +1328,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       message: 'Please add outlet name',
                                     );
                                   } else if (
-                                      // Check if value contains only alphanumeric characters and spaces
+
                                       !RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
                                     AppSnackBar.showSnackBar(
                                       title: 'Error',
@@ -1754,48 +1347,48 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     bool allAnswerListFilledUpValidation =
                                         mitController.answerList.any((item) => item.isEmpty);
                                     bool imageListValidation = mitController.argDataList.any((item) => item.isNotEmpty);
-                                    // bool mismatchedAnswerImage = false;
-                                    // bool validPairFound = false;
 
-                                    // int maxLength = mitController.answerList.length;
-                                    // if (mitController.argDataList.length > maxLength) {
-                                    //   maxLength = mitController.argDataList.length;
-                                    // }
-                                    //
-                                    // for (int i = 0; i < maxLength; i++) {
-                                    //   bool hasAnswer =
-                                    //       i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
-                                    //   bool hasImage =
-                                    //       i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
-                                    //
-                                    //   if (hasImage && !hasAnswer) {
-                                    //     mismatchedAnswerImage = true;
-                                    //     break;
-                                    //   }
-                                    //
-                                    //   if (hasAnswer && hasImage) {
-                                    //     validPairFound = true;
-                                    //   }
-                                    // }
 
-                                    // if (!validPairFound) {
-                                    //   AppSnackBar.showSnackBar(
-                                    //     title: 'Error',
-                                    //     message: 'Please answer at least one question and upload an image for it',
-                                    //   );
-                                    // } else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                     if (!answerListValidation) {
                                       AppSnackBar.showSnackBar(
                                         title: 'Error',
                                         message: 'Please answer at least one question',
                                       );
                                     }
-                                    //   else if (mismatchedAnswerImage) {
-                                    //   AppSnackBar.showSnackBar(
-                                    //     title: 'Error',
-                                    //     message: 'For each image clicked, you must answer that question',
-                                    //   );
-                                    // }
+
+
+
+
+
+
                                     else {
                                       log('1');
 
@@ -1808,7 +1401,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       } else {
                                         log('3');
 
-                                        ///
+
                                         if (mitController.answerList.length == 3) {
                                           log('4');
 
@@ -2073,19 +1666,19 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                     onTap: takeAPhotoOnTap,
                     child: Stack(
                       children: [
-                        ///uncomment this for showing image in background
-                        // SizedBox(
-                        //   width: double.infinity,
-                        //   height: double.infinity,
-                        //   child: squareNetworkCacheImgWidget(
-                        //     imageUrl: data?.image ?? '',
-                        //     fit: BoxFit.cover,
-                        //     errorWidget: (p0, p1, p2) => squareFileImage(
-                        //       imageUrl: data?.image ?? '',
-                        //       radius: 8,
-                        //     ),
-                        //   ),
-                        // ),
+
+
+
+
+
+
+
+
+
+
+
+
+
                         SizedBox(
                           width: double.infinity,
                           height: double.infinity,
@@ -2137,7 +1730,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.black.withOpacity(0.5), // Background for contrast
+                  color: Colors.black.withOpacity(0.5),
                 ),
                 padding: const EdgeInsets.all(4),
                 child: const Icon(
@@ -2149,30 +1742,30 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             ),
           ),
 
-        /// un comment this for two image selection
-        // if (argData.length == 1)
-        //   Align(
-        //     alignment: Alignment.bottomCenter,
-        //     child: Padding(
-        //       padding: const EdgeInsets.only(bottom: 8.0),
-        //       child: MyRippleEffectWidget(
-        //         onTap: takeAPhotoOnTap,
-        //         child: Container(
-        //           decoration: BoxDecoration(color: AppColors.blackTF.withOpacity(0.5)),
-        //           child: Padding(
-        //             padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
-        //             child: AppText(
-        //               text: AppString.takeAPhoto,
-        //               color: AppColors.white,
-        //               textAlign: TextAlign.center,
-        //               fontSize: 13.dp,
-        //               fontWeight: FontWeight.w600,
-        //             ),
-        //           ),
-        //         ),
-        //       ),
-        //     ),
-        //   )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       ],
     );
   }
@@ -2197,7 +1790,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 width: 16,
                 padding: EdgeInsets.all(2),
                 decoration: BoxDecoration(
-                  // color:
+
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.red, width: 2),
                 ),
