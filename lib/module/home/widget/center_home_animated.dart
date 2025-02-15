@@ -74,6 +74,55 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
 
   @override
   Widget build(BuildContext context) {
+    // final List<Widget> items = [
+    //  Padding(
+    //    padding:  EdgeInsets.symmetric(vertical:MediaQuery.of(context).size.width > 500?11: 4,horizontal: 16),
+    //    child: IconWidget(
+    //
+    //      onTap: (){
+    //        selectedTab.value = 3;
+    //
+    //      },
+    //      image: IconsAsset.takeAction,width: MediaQuery.of(context).size.width,height:MediaQuery.of(context).size.height * 0.1 ,),
+    //  ),
+    //   Padding(
+    //     padding:  EdgeInsets.symmetric(vertical:MediaQuery.of(context).size.width > 500?11: 4,horizontal: 16),
+    //
+    //     child: IconWidget(
+    //
+    //       onTap: (){
+    //         selectedTab.value = 1;
+    //       },
+    //       image: IconsAsset.joinNow,width: MediaQuery.of(context).size.width,height:MediaQuery.of(context).size.height * 0.1 ,),
+    //   ),
+    //   Padding(
+    //     padding:  EdgeInsets.symmetric(vertical:MediaQuery.of(context).size.width > 500?11: 4,horizontal: 16),
+    //
+    //     child: IconWidget(
+    //       onTap: (){
+    //         selectedTab.value = 4;
+    //       },
+    //       image: IconsAsset.connectHub,width: MediaQuery.of(context).size.width,height:MediaQuery.of(context).size.height * 0.1 ,),
+    //   ),
+    //   showItem4.value
+    //       ? Padding(
+    //     padding:  EdgeInsets.symmetric(vertical:MediaQuery.of(context).size.width > 500?11: 4,horizontal: 16),
+    //
+    //     child: Container(
+    //         // width: MediaQuery.of(context).size.width,
+    //
+    //       child:  IconWidget(
+    //         onTap: (){
+    //
+    //         },
+    //         image: IconsAsset.recuirment,height:MediaQuery.of(context).size.height * 0.1 ,),
+    //
+    //     ),
+    // )
+    //       : const SizedBox(),
+    // ];
+
+
     final List<Widget> items = [
       Container(
         height: MediaQuery.of(context).size.height * 0.1,
@@ -205,7 +254,7 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
               ),
               MyRippleEffectWidget(
                 onTap: () {
-                  selectedTab.value = 1;
+                  selectedTab.value = 4;
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
@@ -264,6 +313,7 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
     ];
     return Center(
       child: Container(
+        margin: EdgeInsets.symmetric(vertical: 4),
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height * 0.1,
         clipBehavior: Clip.hardEdge,

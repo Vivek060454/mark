@@ -55,7 +55,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(60.dp),
+        preferredSize: Size.fromHeight(MediaQuery.of(context).size.height*0.07),
+
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: AppBar(
@@ -131,9 +132,12 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                               )
                             ],
                           ),
-                          IconWidget(
-                            image: IconsAsset.worldMap,
-                            width: MediaQuery.of(context).size.width,
+                          Center(
+                            child: IconWidget(
+                              image: IconsAsset.worldMap,
+                              width: MediaQuery.of(context).size.width,
+                              height: MediaQuery.of(context).size.height * 0.32,
+                            ),
                           )
                         ],
                       ),

@@ -59,6 +59,7 @@ RxBool isGalleryOnceLoading = false.obs;
   }
   Future<void> getOuApi() async {
     try {
+
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOuLoading.value = false;
@@ -205,6 +206,7 @@ RxBool isGalleryOnceLoading = false.obs;
         AppSnackBar.noInterNetSnackBar();
 
         isGalleryLoading.value = false;
+        isGalleryOnceLoading.value=false;
         return;
       }
 

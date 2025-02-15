@@ -54,6 +54,7 @@ class HomeController extends GetxController {
   Rx<OuModel> ouModel = OuModel().obs;
   RxString selectedOu = ''.obs;
   RxBool isCommentLoading = false.obs;
+  RxBool isCommentOnceLoading = false.obs;
   RxInt commentCurrentPage = 1.obs;
   RxInt likeCurrentPage = 1.obs;
   RxBool commentHasMoreData = true.obs;
@@ -93,6 +94,7 @@ class HomeController extends GetxController {
   final MitController mitController = Get.find();
   var captionLength = 0.obs;
   var isLoadingPost = false.obs;
+  RxBool isLoadingOncePost = false.obs;
   RxList<XFile> mediaFiles = <XFile>[].obs;
   RxSet<int> selectedMediaIndices = <int>{}.obs; // Track selected media indices
 
@@ -109,6 +111,7 @@ class HomeController extends GetxController {
         postModel.value = postData.PostModel(
             postData: postData.PostData(data: <postData.PostListData>[]));
         postHasMoreData.value = true;
+        isLoadingOncePost.value =true;
       }
 
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -139,6 +142,7 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           var newComments = postData.PostModel.fromJson(json).postData;
+          isLoadingOncePost.value =false;
 
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             postModel.update((model) {
@@ -407,6 +411,7 @@ class HomeController extends GetxController {
         commentListModel.value = data.CommentListModel(
           data: data.Data(data: <data.CommentListData>[]),
         );
+        isCommentOnceLoading.value = true;
         commentHasMoreData.value = true;
       }
 
@@ -436,6 +441,7 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           var newComments = data.CommentListModel.fromJson(json).data;
+          isCommentOnceLoading.value = false;
           totalCommentPostDetail.value = newComments?.total ?? 0;
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             commentListModel.update((model) {

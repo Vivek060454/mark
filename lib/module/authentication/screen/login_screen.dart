@@ -359,11 +359,13 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                   ),
                                 )
                               : LoginTextField(
-                                  keyboardType: TextInputType.emailAddress,
+                            maxLength: 120,
+                            keyboardType: TextInputType.emailAddress,
                                   textInputAction: TextInputAction.done,
                                   onTapOutSide: (PointerDownEvent pony) {
                                     FocusManager.instance.primaryFocus?.unfocus();
                                   },
+
                                   controller: authController.loginIdEmail,
                                   onChanged: (val) {
                                     authController.isValidEmail(val);

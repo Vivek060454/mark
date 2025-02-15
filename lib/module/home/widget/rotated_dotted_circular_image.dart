@@ -39,7 +39,7 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     return Padding(
-      padding: const EdgeInsets.only(right: 11,top: 4),
+      padding: const EdgeInsets.only(right: 11,),
       child: Center(
         child: AnimatedBuilder(
           animation: _controller,
@@ -52,21 +52,25 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
             );
           },
           child: Badge.count(
+            largeSize: 20,
+            offset: Offset(6, 2),
             count: 1,
             child: SizedBox(
-              width: size.height*0.055, // Slightly larger to accommodate the rotating border
-              height: size.height*0.06,
-              child: Center(
-                child: ClipOval(
-                  child: roundNetworkCacheImgWidget(
-                    imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                    width: size.height*0.045, // Slightly larger to accommodate the rotating border
-                    height: size.height*0.045,
-                    errorWidget: (p0, p1, p2) => Image.file(
-                      File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                      width: size.height*0.045, // Slightly larger to accommodate the rotating border
-                      height: size.height*0.045,
-                      fit: BoxFit.cover,),
+
+              child: Padding(
+                padding: const EdgeInsets.all(4.0),
+                child: Center(
+                  child: ClipOval(
+                    child: roundNetworkCacheImgWidget(
+                      imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
+                      width: size.height*0.04,
+                      height: size.height*0.04,
+                      errorWidget: (p0, p1, p2) => Image.file(
+                        File(AppSharedPreference.getOfflineProfileImage ?? ''),
+                        width: size.height*0.04, // Slightly larger to accommodate the rotating border
+                        height: size.height*0.04,
+                        fit: BoxFit.cover,),
+                    ),
                   ),
                 ),
               ),

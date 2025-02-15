@@ -7,6 +7,7 @@ import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/image%20_view_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import 'package:mark_app/widgets/tag_line_loader.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/list_view.dart';
 import '../../../widgets/network_cache_image_widget.dart';
@@ -59,7 +60,11 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
       ),
       child: Obx(
-        () => (connectHubController.connectHubModel.value.data?.data ?? [])
+        () =>   connectHubController.isConnectOnceLoading.value?CircularLoader():(
+
+
+
+            connectHubController.connectHubModel.value.data?.data ?? [])
                 .isEmpty
             ? Center(
                 child: AppText(
@@ -79,7 +84,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                             connectHubController.connectHasMoreData.value,
                         controller: _scrollController,
                         loader: const Center(
-                          child: CircularProgressIndicator(),
+                          child: CircularLoader(),
                         ),
                         listOfData: connectHubController
                                 .connectHubModel.value.data?.data ??
@@ -150,7 +155,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                                 connectHubController.connectHasMoreData.value,
                             controller: _scrollController,
                             loader: const Center(
-                              child: CircularProgressIndicator(),
+                              child: CircularLoader(),
                             ),
                             listOfData: connectHubController
                                     .connectHubModel.value.data?.data ??
@@ -170,6 +175,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                                   );
                                 },
                                 child: Container(
+                                  height: MediaQuery.of(context).size.height * 0.16,
                                   margin:
                                       const EdgeInsets.symmetric(vertical: 8),
                                   padding: const EdgeInsets.all(8),
@@ -239,6 +245,8 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                                         ),
                                         squareNetworkCacheImgWidget(
                                             imageUrl: connectHub.file ?? '',
+                                            height: MediaQuery.of(context).size.height * 0.14,
+
                                             radius: 8),
                                       ])
                                     ],
@@ -273,7 +281,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
             isImage
                 ? ImageView(
                     size: MediaQuery.of(context).size,
-                    height: 110.dp,
+                    height: MediaQuery.of(context).size.height * 0.16,
                     borderRadius: 8,
                     image: connectHubController.connectHubModel.value.data
                             ?.data?[safeIndex].file ??
