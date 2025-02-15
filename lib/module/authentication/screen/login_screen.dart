@@ -370,7 +370,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                   onChanged: (val) {
                                     authController.isValidEmail(val);
                                   },
-                                  maxLength: 120,
+                                  // maxLength: 120,
                                 ),
                         ),
                         if (authController.tabIndex.value == 0)
