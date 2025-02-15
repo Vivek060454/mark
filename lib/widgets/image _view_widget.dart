@@ -14,12 +14,14 @@ class ImageView extends StatefulWidget {
     required this.image,
     this.height,
     this.borderRadius,
+    this.canPlayVideo = true, // External flag for controlling play state
   });
 
   final Size size;
   final String image;
   final double? height;
   final double? borderRadius;
+  final bool canPlayVideo;
 
   @override
   State<ImageView> createState() => _ImageViewState();
@@ -28,6 +30,7 @@ class ImageView extends StatefulWidget {
 class _ImageViewState extends State<ImageView> {
   VideoPlayerController? _videoController;
   bool isVideoInitialized = false;
+  bool _isPlaying = false;
 
   @override
   void initState() {
@@ -39,11 +42,7 @@ class _ImageViewState extends State<ImageView> {
         trimmedUrl.toLowerCase().endsWith('.webm');
 
     if (isVideo) {
-      // Check if the video is already downloaded
       _initializeVideo(trimmedUrl);
-      print('URL is a recognized video format: $trimmedUrl');
-    } else {
-      print('URL is not a recognized video format: $trimmedUrl');
     }
   }
 
@@ -53,31 +52,53 @@ class _ImageViewState extends State<ImageView> {
 
     final file = File(filePath);
     if (await file.exists()) {
-      _setupVideoPlayer(filePath);
+      _setupVideoPlayer(filePath, url);
     } else {
       final storageHelper = FileStorageHelper();
       final localPath = await storageHelper.downloadFile(url, url.split('/').last);
-      _setupVideoPlayer(localPath);
+      _setupVideoPlayer(localPath, url);
     }
   }
 
-  void _setupVideoPlayer(String filePath) {
-    _videoController = VideoPlayerController.file(File(filePath))
-      ..initialize().then((_) {
-        setState(() {
-          isVideoInitialized = true;
-          _videoController!.pause();
+  void _setupVideoPlayer(String filePath, String url) {
+    if (VideoControllerManager.hasController(url)) {
+      _videoController = VideoControllerManager.getController(url);
+      setState(() => isVideoInitialized = true);
+    } else {
+      _videoController = VideoPlayerController.file(File(filePath))
+        ..initialize().then((_) {
+          if (!mounted) return;
+          setState(() {
+            isVideoInitialized = true;
+            _videoController!.pause(); // Start paused
+          });
+          VideoControllerManager.addController(url, _videoController!);
+        }).catchError((error) {
+          print('Error during video initialization: $error');
         });
-      }).catchError((error) {
-        print('Error during video initialization: $error');
-      });
+    }
+  }
+
+  void _togglePlayPause() {
+    if (!widget.canPlayVideo || _videoController == null) return;
+
+    setState(() {
+      _isPlaying = !_isPlaying;
+      if (_isPlaying) {
+        VideoControllerManager.pauseAllExcept(widget.image);
+        _videoController!.play();
+      } else {
+        _videoController!.pause();
+      }
+    });
   }
 
   @override
   void dispose() {
-    _videoController?.dispose();
+    VideoControllerManager.disposeController(widget.image);
     super.dispose();
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -140,9 +161,10 @@ class _ImageViewState extends State<ImageView> {
                               ),
                               onPressed: () {
                                 setState(() {
-                                  _videoController!.value.isPlaying
-                                      ? _videoController!.pause()
-                                      : _videoController!.play();
+                                  _togglePlayPause();
+                                  // _videoController!.value.isPlaying
+                                  //     ? _videoController!.pause()
+                                  //     : _videoController!.play();
                                 });
                               },
                             ),
@@ -326,6 +348,42 @@ class _ImageViewV2State extends State<ImageViewV2> {
   }
 }
 
+class VideoControllerManager {
+  static final Map<String, VideoPlayerController> _controllers = {};
+
+  static bool hasController(String url) {
+    return _controllers.containsKey(url);
+  }
+
+  static VideoPlayerController? getController(String url) {
+    return _controllers[url];
+  }
+
+  static void addController(String url, VideoPlayerController controller) {
+    _controllers[url]?.dispose(); // Dispose existing controller if present
+    _controllers[url] = controller;
+  }
+
+  static void pauseAllExcept(String url) {
+    for (var entry in _controllers.entries) {
+      if (entry.key != url) {
+        entry.value.pause();
+      }
+    }
+  }
+
+  static void disposeAll() {
+    for (var controller in _controllers.values) {
+      controller.dispose();
+    }
+    _controllers.clear();
+  }
+
+  static void disposeController(String url) {
+    _controllers[url]?.dispose();
+    _controllers.remove(url);
+  }
+}
 
 class FileStorageHelper {
   Future<String> downloadFile(String url, String fileName) async {

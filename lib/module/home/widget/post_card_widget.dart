@@ -138,7 +138,9 @@ class PostCard extends StatelessWidget {
                     post: post, postType: 1,
 
                   ),
+
                 );
+
                 // showDialog(
                 //     context: context,
                 //     builder: (BuildContext context) {
@@ -222,13 +224,17 @@ class PostCard extends StatelessWidget {
               fit: BoxFit.contain,
             ),
             SizedBox(width: 15.dp),
-            AppText(
-              text: post.postUserName ?? '',
-              fontWeight: FontWeight.w700,
-              fontSize: 16.dp,
-              color: AppColors.black,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.45,
+
+              child: AppText(
+                text: post.postUserName ?? '',
+                fontWeight: FontWeight.w700,
+                fontSize: 16.dp,
+                color: AppColors.black,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -478,16 +484,21 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   void _startAutoScroll() {
     _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      if (!mounted) return; // Prevent scrolling if widget is unmounted
+
       if (_currentIndex < widget.comments.length - 1) {
         _currentIndex++;
       } else {
         _currentIndex = 0; // Reset to first comment
       }
+
       _scrollToIndex(_currentIndex);
     });
   }
 
   void _scrollToIndex(int index) {
+    if (!mounted || !_scrollController.hasClients) return; // Ensure widget is mounted and has scroll clients
+
     _scrollController.animateTo(
       index * 53.0, // Adjust height as per comment widget
       duration: const Duration(milliseconds: 500),
@@ -497,10 +508,11 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   @override
   void dispose() {
-    _timer?.cancel();
-    _scrollController.dispose();
+    _timer?.cancel(); // Cancel timer to prevent calling on disposed widget
+    _scrollController.dispose(); // Dispose the controller
     super.dispose();
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -563,7 +575,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
                 children: [
                   AppText(
                     text: comment.name ?? '',
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                     fontSize: 11.dp,
                     color: AppColors.blackTextColor,),
                   Flexible(
@@ -603,6 +615,7 @@ class MediaGrid extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: ImageView(
+              canPlayVideo: false,
               // height: 400.dp,
               size: MediaQuery.sizeOf(context),
               image: mediaUrls[0] ?? '',
@@ -621,6 +634,7 @@ class MediaGrid extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: ImageView(
+                        canPlayVideo: false,
                         height: 100.dp,
                         size: MediaQuery.sizeOf(context),
                         image: mediaUrls[i] ?? '',

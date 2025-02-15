@@ -1,5 +1,7 @@
 import 'dart:developer';
-
+import 'dart:io';
+import 'package:flutter_jailbreak_detection/flutter_jailbreak_detection.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -14,12 +16,9 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:photo_manager/photo_manager.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:workmanager/workmanager.dart';
 
 import 'helper/notification_helper.dart';
-import 'helper/workplace_background.dart';
 
 
 @pragma('vm:entry-point')
@@ -32,12 +31,15 @@ Future<void> main() async {
   await Firebase.initializeApp();
   await GetStorage.init();
   await _requestStoragePermission();
+  _initializePlatformState();
   // await Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
   await SentryFlutter.init(
         (options) {
       options.dsn = 'https://ffcbf0b16f65741530452d6e1f3e303f@o4508818387435520.ingest.us.sentry.io/4508818411487232';
-    },
+      options.reportSilentFlutterErrors = true;
+      options.tracesSampleRate = 1.0;
+        },
     appRunner: () => runApp(
       SentryWidget(
         child: MarkApp(),
@@ -51,7 +53,30 @@ Future<void> main() async {
   // runApp( MarkApp());
 }
 
+Future<bool> _initializePlatformState() async {
+  bool isJailBroken = false;
+  bool isDeveloperMode = false;
+  bool isRealDevice = false;
+  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
 
+  try {
+    isJailBroken = await FlutterJailbreakDetection.jailbroken;
+    isDeveloperMode = await FlutterJailbreakDetection.developerMode;
+  } on PlatformException {}
+
+  if (Platform.isAndroid) {
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    isRealDevice = androidInfo.isPhysicalDevice;
+  } else if (Platform.isIOS) {
+    IosDeviceInfo iosDeviceInfo = await deviceInfo.iosInfo;
+    isRealDevice = iosDeviceInfo.isPhysicalDevice;
+  }
+  if(kDebugMode && !isRealDevice){
+    return isJailBroken || isRealDevice;
+  }else{
+    return isJailBroken || !isRealDevice;
+  }
+}
 Future<void> _requestStoragePermission() async {
   // Request storage, photos, and camera permissions
   final statusStorage = await Permission.storage.request();
