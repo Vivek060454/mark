@@ -79,7 +79,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
 
   @override
   void dispose() {
-    _pageController.dispose();
+    // _pageController.dispose();
     super.dispose();
   }
 

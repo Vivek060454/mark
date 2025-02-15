@@ -122,8 +122,7 @@ Future<void> enterOTP() async {
                           Center(
                             child: Pinput(
                               length: 6,
-                              onCompleted: (pin) =>
-                                  authController.isOTPFilled.value = true,
+                              onCompleted: (pin) => authController.isOTPFilled.value = true,
                               onChanged: (pin) {
                                 if (pin.length == 6) {
                                   authController.isOTPFilled.value = true;
@@ -157,24 +156,18 @@ Future<void> enterOTP() async {
                                   ? () async {
                                       authController.hasError.value = false;
                                       if (authController.tabIndex.value == 0) {
-                                        await authController
-                                            .verifyOtpController(
-                                          loginId: authController
-                                              .loginIdPhone.text
-                                              .trim(),
+                                        await authController.verifyOtpController(
+                                          loginId: authController.loginIdPhone.text.trim().startsWith('0')
+                                              ? authController.loginIdPhone.text.trim().substring(1)
+                                              : authController.loginIdPhone.text.trim(),
                                           emailOrNot: false,
-                                          otp:
-                                              authController.otpCon.text.trim(),
+                                          otp: authController.otpCon.text.trim(),
                                         );
                                       } else {
-                                        await authController
-                                            .verifyOtpController(
-                                          loginId: authController
-                                              .loginIdEmail.text
-                                              .trim(),
+                                        await authController.verifyOtpController(
+                                          loginId: authController.loginIdEmail.text.trim(),
                                           emailOrNot: true,
-                                          otp:
-                                              authController.otpCon.text.trim(),
+                                          otp: authController.otpCon.text.trim(),
                                         );
                                       }
                                     }
@@ -182,12 +175,9 @@ Future<void> enterOTP() async {
                               text: AppString().verifyOTP,
                               height: 42.dp,
                               width: 160.dp,
-                              color: authController.isOTPFilled.value
-                                  ? AppColors.redGradient1
-                                  : AppColors.disableButton,
-                              textColor: authController.isOTPFilled.value
-                                  ? AppColors.white
-                                  : AppColors.disableText,
+                              color:
+                                  authController.isOTPFilled.value ? AppColors.redGradient1 : AppColors.disableButton,
+                              textColor: authController.isOTPFilled.value ? AppColors.white : AppColors.disableText,
                             ),
                           ),
                           SizedBox(height: 2.h),
@@ -232,46 +222,42 @@ Future<void> enterOTP() async {
                             ],
                           ),
                           SizedBox(height: 2.h),
-
-                        Obx(()=>  authController.resendTimer.value == 0?
-                        MyRippleEffectWidget(
-                          onTap: () async {
-                            if (authController.tabIndex.value == 0) {
-                              await authController.getOtpController(
-                                  loginId:
-                                  authController.loginIdPhone.text.trim(),
-                                  emailOrNot: false,
-                                  phoneCode: authController.dialCode.value
-                              );
-                              authController.startResendTimer();
-                            } else {
-                              await authController.getOtpController(
-                                  loginId:
-                                  authController.loginIdEmail.text.trim(),
-                                  emailOrNot: true,
-                                  phoneCode: ""
-                              );
-                              authController.startResendTimer();
-                            }
-                          },
-                          child: Center(
-                            child: AppText(
-                              text: AppString().resendOtp,
-                              fontSize: 14.dp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.redGradient1,
-                            ),
+                          Obx(
+                            () => authController.resendTimer.value == 0
+                                ? MyRippleEffectWidget(
+                                    onTap: () async {
+                                      if (authController.tabIndex.value == 0) {
+                                        await authController.getOtpController(
+                                            loginId: authController.loginIdPhone.text.trim(),
+                                            emailOrNot: false,
+                                            phoneCode: authController.dialCode.value);
+                                        authController.startResendTimer();
+                                      } else {
+                                        await authController.getOtpController(
+                                            loginId: authController.loginIdEmail.text.trim(),
+                                            emailOrNot: true,
+                                            phoneCode: "");
+                                        authController.startResendTimer();
+                                      }
+                                    },
+                                    child: Center(
+                                      child: AppText(
+                                        text: AppString().resendOtp,
+                                        fontSize: 14.dp,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.redGradient1,
+                                      ),
+                                    ),
+                                  )
+                                : Center(
+                                    child: AppText(
+                                      text: '${AppString().resendOtpIN} ${authController.resendTimer.value} sec',
+                                      fontSize: 14.dp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.redGradient1,
+                                    ),
+                                  ),
                           ),
-                        ):
-                        Center(
-                          child: AppText(
-                            text: '${AppString().resendOtpIN} ${authController.resendTimer.value} sec',
-                            fontSize: 14.dp,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.redGradient1,
-                          ),
-                        ),
-                        ),
                           SizedBox(height: 2.h)
                         ],
                       ),
