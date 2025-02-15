@@ -63,6 +63,13 @@
       <string>UIInterfaceOrientationLandscapeRight</string>
     </array>
 
+    <key>UIBackgroundModes</key>
+    <array>
+     <string>fetch</string>
+     <string>processing</string>
+    </array>
+
+
     <key>UISupportedInterfaceOrientations~ipad</key>
     <array>
       <string>UIInterfaceOrientationPortrait</string>
