@@ -22,7 +22,7 @@ class AppSnackBar {
       return;
     }
     Future.delayed(
-      Duration(milliseconds: 300),
+      const Duration(milliseconds: 300),
       () {
         CustomFlushBar.show(
             context: context,
