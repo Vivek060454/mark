@@ -46,8 +46,11 @@ apiCall()async{
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.white,
+
         appBar: AppBar(
           backgroundColor: AppColors.white,
+          centerTitle: true,
+
           elevation: 0,
           // centerTitle: true,
           title: AppText(text: profileController.policyName.value.capitalize??'',fontWeight: FontWeight.bold,fontSize: 16.dp,),

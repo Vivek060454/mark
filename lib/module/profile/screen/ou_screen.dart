@@ -47,6 +47,8 @@ log('message////${homeController.selectedOu.value}//${AppSharedPreference.getOuS
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: AppBar(
             backgroundColor: AppColors.white,
+            centerTitle: true,
+
             elevation: 0,
             leadingWidth: 30,
             leading: Align(

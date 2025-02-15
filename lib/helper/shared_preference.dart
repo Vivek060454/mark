@@ -8,6 +8,10 @@ class AppSharedPreference {
   static const String _userName = 'user_name';
   static const String _countryId = 'country_id';
   static const String _phoneCode = 'phone_code';
+  static const String _allowPost = 'allow_post';
+
+
+
   static const String _roleId = 'role_id';
   static const String _lastSubmissionDate = 'lastSubmissionDate';
   static const String _mobileNo = 'mobile_no';
@@ -80,6 +84,14 @@ class AppSharedPreference {
   static Future<void> setPhoneCode(String phoneCode) async => await _getStorage.write(_phoneCode, phoneCode);
 
   static String? get getPhoneCode => _getStorage.read(_phoneCode);
+
+
+  /// phone code
+  static Future<void> setAllPost(int allowPost) async => await _getStorage.write(_allowPost, allowPost);
+
+  static int? get getAllPost => _getStorage.read(_allowPost);
+
+
 
   /// mobile number
   static Future<void> setMobileNumber(String number) async => await _getStorage.write(_mobileNo, number);
