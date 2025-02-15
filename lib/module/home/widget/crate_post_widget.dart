@@ -300,6 +300,7 @@ class _DialogPostState extends State<DialogPost> {
     if (widget.existingPost != null) {
       homeController.caption.text = widget.existingPost!.caption ?? "";
       homeController.loadExistingMedia(widget.existingPost?.media?.whereType<String>().toList() ?? []);
+      homeController.captionLength.value = homeController.caption.text.characters.length;
     }
 
   }
@@ -307,6 +308,7 @@ class _DialogPostState extends State<DialogPost> {
   void dispose() {
     // TODO: implement dispose
     homeController.clearFields();
+    homeController.captionLength.value=0;
     super.dispose();
   }
 
@@ -568,9 +570,14 @@ class _DialogPostState extends State<DialogPost> {
                       );
 
                     } else {
+
                       if (isEditing) {
+                        // await homeController.scheduleBackgroundUpload(false, widget.existingPost?.id);
+
                         await homeController.compressAndProceed(isEditing,widget.existingPost!.id);
                       } else {
+                        // await homeController.scheduleBackgroundUpload(true,0);
+
                         await homeController.compressAndProceed(isEditing,0);
                       }
                     }

@@ -21,10 +21,12 @@ class AppSnackBar {
       debugPrint("Overlay context not found! Cannot show toast.");
       return;
     }
-    CustomFlushBar.show(
-        context: context,
-        message: message,
-        status: isFromHomeOrSharePost ?? false);
+    Future.delayed(Duration.zero,((){
+      CustomFlushBar.show(
+          context: context,
+          message: message,
+          status: isFromHomeOrSharePost ?? false);
+    }));
 
     // await Future.delayed(const Duration(milliseconds: 100));
     // Get.snackbar(
