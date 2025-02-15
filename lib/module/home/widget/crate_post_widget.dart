@@ -374,7 +374,7 @@ class _DialogPostState extends State<DialogPost> {
                         ?.unfocus();
                   },
                   onChanged: (value) {
-                    homeController.captionLength.value = value.length; // Update character count
+                    homeController.captionLength.value = value.characters.length;
                   },
                   maxLength: 100,  // Limits to 100 characters
                   decoration: InputDecoration(
