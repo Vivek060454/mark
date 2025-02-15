@@ -39,19 +39,18 @@ class IconWidget extends StatelessWidget {
           ),
           child: getFileType(image) == 'PNG' || getFileType(image) == 'JPG'
               ? Padding(
-            padding: padding ?? const EdgeInsets.all(0.0),
-            child: Image.asset(
-              image,
-              height: height,
-              width: width,
-              color: imageColor,
-
-            ),
-          )
+                  padding: padding ?? const EdgeInsets.all(0.0),
+                  child: Image.asset(
+                    image,
+                    height: height,
+                    width: width,
+                    color: imageColor,
+                  ),
+                )
               : Padding(
-            padding: padding ?? const EdgeInsets.all(0.0),
-            child: SvgPicture.asset(image, height: height, width: width, color: imageColor),
-          )),
+                  padding: padding ?? const EdgeInsets.all(0.0),
+                  child: SvgPicture.asset(image, height: height, width: width, color: imageColor),
+                )),
     );
   }
 

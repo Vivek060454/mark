@@ -139,7 +139,7 @@ class CustomTextField extends StatelessWidget {
               enabled: enabled,
               validator: validator,
               decoration: InputDecoration(
-                contentPadding: contentPadding ?? const EdgeInsets.symmetric(vertical: 18.0, horizontal: 25),
+                contentPadding: contentPadding ?? const EdgeInsets.symmetric(vertical: 18.0, horizontal: 15),
                 errorMaxLines: 1,
                 prefix: prefixWidget,
                 isDense: true,

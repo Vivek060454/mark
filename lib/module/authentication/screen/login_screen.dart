@@ -47,7 +47,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
 
   Future<void> _validatePhoneNumber() async {
     try {
-      final parsedPhone = PhoneNumber.parse(authController.loginIdPhone.text,
+      String phoneText = authController.loginIdPhone.text;
+
+      String trimmedPhone = phoneText.startsWith('0') ? phoneText.substring(1) : phoneText;
+      final parsedPhone = PhoneNumber.parse(trimmedPhone,
           callerCountry: IsoCode.values.firstWhere(
             (iso) => iso.name == authController.ISOCode.value,
             orElse: () => IsoCode.IN,
@@ -287,7 +290,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                   controller: authController.loginIdPhone,
                                   textInputFormatter: [
                                     FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(15)
+                                    LengthLimitingTextInputFormatter(16)
                                   ],
                                   onChanged: (val) {
                                     if (val.length >= 6) {
@@ -359,18 +362,17 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                   ),
                                 )
                               : LoginTextField(
-                            maxLength: 120,
-                            keyboardType: TextInputType.emailAddress,
+                                  maxLength: 120,
+                                  keyboardType: TextInputType.emailAddress,
                                   textInputAction: TextInputAction.done,
                                   onTapOutSide: (PointerDownEvent pony) {
                                     FocusManager.instance.primaryFocus?.unfocus();
                                   },
-
                                   controller: authController.loginIdEmail,
                                   onChanged: (val) {
-                                    authController.isValidEmail(val);
+                                    authController.isValidEmail(val.trim());
                                   },
-                                   // maxLength: 120,
+                                  // maxLength: 120,
                                 ),
                         ),
                         if (authController.tabIndex.value == 0)
@@ -732,7 +734,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                             authController.startResendTimer();
                                             if (authController.tabIndex.value == 0) {
                                               await authController.getOtpController(
-                                                  loginId: authController.loginIdPhone.text.trim(),
+                                                  loginId: authController.loginIdPhone.text.trim().startsWith('0')
+                                                      ? authController.loginIdPhone.text.trim().substring(1)
+                                                      : authController.loginIdPhone.text.trim(),
                                                   emailOrNot: false,
                                                   phoneCode: authController.dialCode.value);
                                             } else {
