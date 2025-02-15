@@ -535,21 +535,21 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   status:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('0')
-                                          ? AppString().inProgress
-                                          : AppString().completedCaps,
+                                              .contains('1')
+                                          ? AppString().completedCaps
+                                          : AppString().inProgress,
                                   bgColor:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('0')
-                                          ? AppColors.orderCardColorF1
-                                          : AppColors.orderCardColorF2,
+                                              .contains('1')
+                                          ? AppColors.orderCardColorF2
+                                          : AppColors.orderCardColorF1,
                                   statusColor:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('0')
-                                          ? AppColors.selectedYellow
-                                          : AppColors.green,
+                                              .contains('1')
+                                          ? AppColors.green
+                                          : AppColors.selectedYellow,
                                   submittedAnswerFlag:
                                       data?.submittedAnswerFlag ?? <int>[],
                                 );
@@ -842,7 +842,7 @@ class OrderItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (status.toUpperCase() != 'COMPLETED')
+                // if (status.toUpperCase() != 'COMPLETED')
                   Center(
                     child: GestureDetector(
                       onTap: onTap,
