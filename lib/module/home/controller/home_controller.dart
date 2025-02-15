@@ -122,6 +122,7 @@ class HomeController extends GetxController {
           postModel.value = PostModel.fromJson(jsonDecode(offlineData));
         }
         isPostLoading.value = false;
+        isLoadingOncePost.value =false;
         return;
       }
 

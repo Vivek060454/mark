@@ -59,7 +59,7 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTi
           MediaQuery.of(context).size.width > 500?
           MediaQuery.of(context).size.height * 0.04:
           MediaQuery.of(context).size.height * 0.0468
-              : MediaQuery.of(context).size.height * 0.1,
+              : MediaQuery.of(context).size.height * 0.09,
           width: widget.animatedContainer ? MediaQuery.of(context).size.width * 0.6 : MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
             borderRadius: widget.animatedContainer ? BorderRadius.circular(90) : BorderRadius.circular(20),

@@ -472,7 +472,7 @@ class _DialogPostState extends State<DialogPost> {
             ),
             SizedBox(height: 16.dp),
 
-            // Media Preview Section
+            // Media Pre view Section
             SizedBox(
               height: 70.dp,
               width: 200.dp,
