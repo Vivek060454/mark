@@ -38,11 +38,14 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
+
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60.dp),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           child: AppBar(
+            centerTitle: true,
+
             backgroundColor: AppColors.white,
             elevation: 0,
             leadingWidth: 30,
