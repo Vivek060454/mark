@@ -240,6 +240,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
         height: cardHeight,
         width: cardWidth,
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: Card(
@@ -290,8 +291,9 @@ class _MitFirstScreenState extends State<MitFirstScreen>
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 18.0),
+              padding:  EdgeInsets.only(left: 18.0,top: 32.dp),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppText(
@@ -330,10 +332,12 @@ class _MitFirstScreenState extends State<MitFirstScreen>
         height: cardHeight,
         width: cardWidth,
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Padding(
-              padding: const EdgeInsets.only(right: 18.0),
+              padding:  EdgeInsets.only(right: 18.0,bottom: 32.dp),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Transform.scale(

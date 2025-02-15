@@ -13,7 +13,7 @@ class AppSnackBar {
     Color? textColor,
     bool? isFromHomeOrSharePost,
   }) async {
-    Get.closeAllSnackbars();
+    // Get.closeAllSnackbars();
     // CustomToast.showToast(title: message, status: isFromHomeOrSharePost ?? false);
     //  Ensure we get the correct overlay context
     final context = Get.overlayContext;
@@ -21,12 +21,15 @@ class AppSnackBar {
       debugPrint("Overlay context not found! Cannot show toast.");
       return;
     }
-    Future.delayed(Duration.zero,((){
-      CustomFlushBar.show(
-          context: context,
-          message: message,
-          status: isFromHomeOrSharePost ?? false);
-    }));
+    Future.delayed(
+      const Duration(milliseconds: 300),
+      () {
+        CustomFlushBar.show(
+            context: context,
+            message: message,
+            status: isFromHomeOrSharePost ?? false);
+      },
+    );
 
     // await Future.delayed(const Duration(milliseconds: 100));
     // Get.snackbar(
