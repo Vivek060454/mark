@@ -29,7 +29,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
         .teamMemberService(rlID: AppSharedPreference.getRlId.toString())
         .then((value) {
       if (_isMounted) {
-        navigateToBottom();
+        // navigateToBottom();
       }
     });
   }
@@ -55,6 +55,8 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
     }
   }
 
+  final int maxVisibleTeammates = 5; // Limit of visible teammates
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,53 +69,6 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Background bubbles
-                    // const Positioned(
-                    //   top: -30,
-                    //   left: -30,
-                    //   child: CircleAvatar(
-                    //     radius: 50,
-                    //     backgroundColor: Colors.red,
-                    //   ),
-                    // ),
-                    // const Positioned(
-                    //   top: -20,
-                    //   right: -30,
-                    //   child: CircleAvatar(
-                    //     radius: 40,
-                    //     backgroundColor: Colors.amber,
-                    //   ),
-                    // ),
-                    // const Positioned(
-                    //   top: 100,
-                    //   left: -40,
-                    //   child: CircleAvatar(
-                    //     radius: 40,
-                    //     backgroundColor: Color.fromRGBO(106, 201, 206, 1),
-                    //   ),
-                    // ),
-                    // const Positioned(
-                    //   bottom: 550,
-                    //   right: -40,
-                    //   child: CircleAvatar(
-                    //     radius: 50,
-                    //     backgroundColor: Color.fromRGBO(106, 201, 206, 1),
-                    //   ),
-                    // ),
-                    // // New CircleAvatar at the top center
-                    // const Positioned(
-                    //   child: Align(
-                    //     alignment: Alignment.topCenter,
-                    //     child: Padding(
-                    //       padding: EdgeInsets.only(top: 38.0),
-                    //       child: CircleAvatar(
-                    //         radius: 30,
-                    //         backgroundColor: Color.fromRGBO(215, 184, 91, 1),
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
-                    // Content
                     SizedBox(height: MediaQuery.sizeOf(context).height / 4),
                     Center(
                       child: GradientText(
@@ -132,16 +87,10 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                         ),
                       ),
                     ),
-                    // AppText(
-                    // text:   "Congratulations",
-                    //     fontSize: 36,
-                    //     fontWeight: FontWeight.bold,
-                    //     fontFamily: AppString.ambridgeRegular,
-                    // ),
                     const SizedBox(height: 16),
                     const CenteredText(),
                     const SizedBox(height: 40),
-                     Center(
+                    Center(
                       child: AppText(
                         text: AppString().meetYourTeamMates,
                         fontSize: 18,
@@ -155,16 +104,49 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                         if (teamMembers == null || teamMembers.isEmpty) {
                           return const SizedBox();
                         }
-                        return ListView.builder(
-                          itemCount: teamMembers?.length ?? 0,
-                          itemBuilder: (context, index) {
-                            final member = teamMembers[index];
-                            return _TeammateTile(
-                              name: member.name ?? "",
-                              imageUrl: member.profileImage ?? "",
-                            );
-                          },
+                        int totalMembers = teamMembers.length;
+                        bool showMore = totalMembers > maxVisibleTeammates;
+                        return Column(
+                          children: [
+                            // Show first `maxVisibleTeammates` teammates
+                            ...teamMembers
+                                .take(maxVisibleTeammates)
+                                .map((member) => _TeammateTile(
+                                      name: member.name ?? "",
+                                      imageUrl: member.profileImage ?? "",
+                                    )),
+
+                            // Show "+N more" if there are extra members
+                            if (showMore)
+                              GestureDetector(
+                                onTap: () {
+                                  // Handle showing the full list if needed (e.g., open modal)
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: AppText(
+                                    text:
+                                        "+${totalMembers - maxVisibleTeammates} others",
+                                    fontSize: 15.dp,
+                                    color:
+                                        Colors.blue, // Highlight as clickable
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                          ],
                         );
+
+                        // return ListView.builder(
+                        //   itemCount: teamMembers?.length ?? 0,
+                        //   itemBuilder: (context, index) {
+                        //     final member = teamMembers[index];
+                        //     return _TeammateTile(
+                        //       name: member.name ?? "",
+                        //       imageUrl: member.profileImage ?? "",
+                        //     );
+                        //   },
+                        // );
                       }),
                     ),
                   ],
@@ -225,7 +207,7 @@ class CenteredText extends StatelessWidget {
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-             AppText(
+            AppText(
               text: AppString().successfullyJoined,
               fontSize: 20,
             ),
@@ -269,8 +251,8 @@ class CenteredText extends StatelessWidget {
             //     ),
             //   ),
             // ),
-             AppText(
-              text:AppString().team,
+            AppText(
+              text: AppString().team,
               fontSize: 20,
             ),
           ],
