@@ -276,9 +276,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                   );
 
                   await mitController.addOutlet(newOutlet);
-                }
-
-                else  if (mitController.answerList.length == 2) {
+                } else if (mitController.answerList.length == 2) {
                   log('4');
 
                   final newOutlet = Outlet(
@@ -312,7 +310,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 }
 
                 ///
-                else  if (mitController.answerList.length == 3) {
+                else if (mitController.answerList.length == 3) {
                   log('4');
 
                   final newOutlet = Outlet(
@@ -979,7 +977,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         ),*/
                         Container(
                           height: screenHeight * 0.46,
-                          width: screenWidth * 1.0,
+                          width: screenWidth * 0.9,
                           child: Swiper(
                             controller: _swiperController,
                             itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value]
@@ -1013,7 +1011,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           children: [
                                             Container(
                                               height: screenHeight * 0.45,
-                                              width: screenWidth * 0.63,
+                                              width: screenWidth * 0.53,
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                               ),
@@ -1055,14 +1053,33 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         ),
                                       ),
                                       Positioned(
-                                          bottom: 1,
-                                          child: MyRippleEffectWidget(
-                                              onTap: () {
-                                                setState(() {
-                                                  isExpand?[index] = true;
-                                                });
-                                              },
-                                              child: SvgPicture.asset(IconsAsset.taskBackground))),
+                                        bottom: 1,
+                                        child: MyRippleEffectWidget(
+                                          onTap: () {
+                                            setState(() {
+                                              isExpand?[index] = true;
+                                            });
+                                          },
+                                          child: Container(
+                                            height: screenHeight * 0.12,
+                                            width: screenWidth * 0.9,
+                                            decoration: BoxDecoration(
+                                              gradient: LinearGradient(
+                                                colors: [
+                                                  AppColors.blackTF.withOpacity(0),
+                                                  AppColors.blackTF.withOpacity(1),
+                                                ],
+                                                begin: Alignment.topCenter,
+                                                end: Alignment.bottomCenter,
+                                              ),
+                                            ),
+                                          ),
+                                          // child: SvgPicture.asset(
+                                          //   IconsAsset.taskBackground,
+                                          //   width: MediaQuery.of(context).size.width,
+                                          // ),
+                                        ),
+                                      ),
                                       Padding(
                                         padding: const EdgeInsets.all(16.0),
                                         child: Row(
@@ -1116,8 +1133,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 ),
                                 backWidget: Container(
                                   margin: EdgeInsets.all(2),
-                                  height: 400,
-                                  width: 400,
+                                  height: screenHeight * 0.45,
+                                  width: screenWidth * 0.9,
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(10),
@@ -1234,7 +1251,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                 );
                                               },
                                               child: Container(
-                                                height: 100,
+                                                height: screenHeight * 0.12,
                                                 decoration: BoxDecoration(
                                                   borderRadius: BorderRadius.circular(10),
                                                 ),
@@ -1267,7 +1284,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           SizedBox(width: 10),
                                           Expanded(
                                             child: Container(
-                                              height: 100,
+                                              height: screenHeight * 0.12,
                                               child: takeAPhotoRow(
                                                 data: data,
                                                 takeAPhotoOnTap: () async {
@@ -1342,7 +1359,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 ),
                               );
                             },
-                            itemWidth: 300.0,
+                            itemWidth: screenWidth * 0.8,
                             curve: Curves.fastEaseInToSlowEaseOut,
                             layout: SwiperLayout.STACK,
                             axisDirection: AxisDirection.right,

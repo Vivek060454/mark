@@ -75,9 +75,10 @@ class _MitFirstScreenState extends State<MitFirstScreen>
             elevation: 0,
             actions: const [MenuOption()],
             backgroundColor: AppColors.white,
-            leadingWidth: MediaQuery.of(context).size.width * 0.3,
+            leadingWidth: MediaQuery.of(context).size.width * 0.6,
+
             leading: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 AppText(
                     fontWeight: FontWeight.w400,
@@ -278,7 +279,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                           AppText(
                             text: AppString().spottedGreatExecution,
                             color: Colors.white,
-                            fontSize: 14,
+                            fontSize: 14.dp,
                             fontWeight: FontWeight.w400,
                           ),
                         ],
@@ -390,21 +391,21 @@ class _MitFirstScreenState extends State<MitFirstScreen>
                               AppText(
                                 text: AppString().askYourRouteLeader,
                                 color: Colors.white,
-                                fontSize: 14,
+                                fontSize: 12.5.dp,
                                 fontWeight: FontWeight.w400,
                                 textAlign: TextAlign.right,
                               ),
                               AppText(
                                 text: AppString().myMarkInDoubleQuotes,
                                 color: Colors.white,
-                                fontSize: 15,
+                                fontSize: 15.dp,
                                 fontWeight: FontWeight.w500,
                                 textAlign: TextAlign.right,
                               ),
                               AppText(
                                 text: AppString().section,
                                 color: Colors.white,
-                                fontSize: 14,
+                                fontSize: 12.5.dp,
                                 textAlign: TextAlign.right,
                                 fontWeight: FontWeight.w400,
                               ),

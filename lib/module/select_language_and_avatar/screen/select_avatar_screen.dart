@@ -198,6 +198,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                                             .selectedAvatarIndex.value = index;
                                       },
                                       child: roundNetworkCacheImgWidget(
+                                        borderRadius: 10000000000,
                                         height: 70,
                                         width: 70,
                                         imageUrl: _avatarController.avatarModel
