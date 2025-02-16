@@ -69,6 +69,7 @@ class TaskFormScreenState extends State<TaskFormScreen> {
       for (int i = 0; i < milestones.length; i++) {
         if (mitController.argDataList.length <= i) {
           mitController.argDataList.add(<String>[].obs);
+          mitController.beforeImageList.add(<String>[].obs);
         }
         if (mitController.answerList.length <= i) {
           mitController.answerList.add(RxString(''));

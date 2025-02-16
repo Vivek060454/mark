@@ -103,11 +103,14 @@ class MitService {
     List<String>? milestoneImage3,
     List<String>? milestoneImage4,
     List<String>? milestoneImage5,
+    List<String>? milestoneBeforeImage1,
+    List<String>? milestoneBeforeImage2,
+    List<String>? milestoneBeforeImage3,
+    List<String>? milestoneBeforeImage4,
+    List<String>? milestoneBeforeImage5,
   }) async {
     try {
-      final headers = {
-        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
-      };
+      final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
       log("Headers: $headers");
 
       final request = http.MultipartRequest(
@@ -147,6 +150,21 @@ class MitService {
       } else {
         log("milestoneImage1 is empty");
       }
+      if ((milestoneBeforeImage1 ?? []).isNotEmpty) {
+        log("Adding milestoneBeforeImage1: $milestoneBeforeImage1");
+
+        for (var a in (milestoneBeforeImage1 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "before_image1[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
+      } else {
+        log("milestoneBeforeImage1 is empty");
+      }
 
       /// task 2
       if ((milestoneAnswer2 ?? '').isNotEmpty) {
@@ -177,6 +195,21 @@ class MitService {
         }
       } else {
         log("milestoneImage2 is empty");
+      }
+      if ((milestoneBeforeImage2 ?? []).isNotEmpty) {
+        log("Adding milestoneBeforeImage2: $milestoneBeforeImage2");
+
+        for (var a in (milestoneBeforeImage2 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "before_image2[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
+      } else {
+        log("milestoneBeforeImage2 is empty");
       }
 
       /// task 3
@@ -209,6 +242,21 @@ class MitService {
       } else {
         log("milestoneImage3 is empty");
       }
+      if ((milestoneBeforeImage3 ?? []).isNotEmpty) {
+        log("Adding milestoneBeforeImage3: $milestoneBeforeImage3");
+
+        for (var a in (milestoneBeforeImage3 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "before_image3[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
+      } else {
+        log("milestoneBeforeImage3 is empty");
+      }
 
       /// task 4
       if ((milestoneAnswer4 ?? '').isNotEmpty) {
@@ -239,6 +287,21 @@ class MitService {
         }
       } else {
         log("milestoneImage4 is empty");
+      }
+      if ((milestoneBeforeImage4 ?? []).isNotEmpty) {
+        log("Adding milestoneBeforeImage4: $milestoneBeforeImage4");
+
+        for (var a in (milestoneBeforeImage4 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "before_image4[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
+      } else {
+        log("milestoneBeforeImage4 is empty");
       }
 
       /// task 5
@@ -271,7 +334,21 @@ class MitService {
       } else {
         log("milestoneImage5 is empty");
       }
+      if ((milestoneBeforeImage5 ?? []).isNotEmpty) {
+        log("Adding milestoneBeforeImage5: $milestoneBeforeImage5");
 
+        for (var a in (milestoneBeforeImage5 ?? [])) {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              "before_image5[]",
+              a,
+              filename: a.split('/').last,
+            ),
+          );
+        }
+      } else {
+        log("milestoneBeforeImage5 is empty");
+      }
       // Adding form fields with logging
       final requestBody;
       log('order_id ::::: $orderID');

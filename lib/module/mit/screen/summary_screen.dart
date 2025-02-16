@@ -551,9 +551,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   statusColor:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('1')
-                                          ? AppColors.green
-                                          : AppColors.selectedYellow,
+                                              .contains('0')
+                                          ? AppColors.redGradient1
+                                          : AppColors.green,
                                   submittedAnswerFlag:
                                       data?.submittedAnswerFlag ?? <int>[],
                                 );

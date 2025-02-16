@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -9,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/utils/app_binding.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
@@ -51,6 +53,30 @@ Future<void> main() async {
   // runApp( MarkApp());
 }
 
+Future<bool> _initializePlatformState() async {
+  bool isJailBroken = false;
+  bool isDeveloperMode = false;
+  bool isRealDevice = false;
+  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+
+  // try {
+  //   isJailBroken = await FlutterJailbreakDetection.jailbroken;
+  //   isDeveloperMode = await FlutterJailbreakDetection.developerMode;
+  // } on PlatformException {}
+
+  if (Platform.isAndroid) {
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    isRealDevice = androidInfo.isPhysicalDevice;
+  } else if (Platform.isIOS) {
+    IosDeviceInfo iosDeviceInfo = await deviceInfo.iosInfo;
+    isRealDevice = iosDeviceInfo.isPhysicalDevice;
+  }
+  if(kDebugMode && !isRealDevice){
+    return isJailBroken || isRealDevice;
+  }else{
+    return isJailBroken || !isRealDevice;
+  }
+}
 Future<void> _requestStoragePermission() async {
   // Request storage, photos, and camera permissions
   final statusStorage = await Permission.storage.request();

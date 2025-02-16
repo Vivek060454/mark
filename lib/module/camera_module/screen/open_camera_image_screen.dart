@@ -15,6 +15,7 @@ class OpenCameraImageScreen extends StatefulWidget {
   final String imagePath;
   final int? index;
   final bool? uploadOnTheGo;
+  final bool? beforeImage;
   final int checkRoutes;
 
   const OpenCameraImageScreen(
@@ -22,6 +23,7 @@ class OpenCameraImageScreen extends StatefulWidget {
       required this.imagePath,
       this.index,
       this.uploadOnTheGo,
+      this.beforeImage = false,
       this.checkRoutes = 1});
 
   @override
@@ -82,17 +84,17 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                                 ? loadingWidget()
                                 : IconButton(
                                     onPressed: () async {
-                                      File? compressed1File = await mitController
-                                          .testCompressAndGetFile(
-                                              File(widget.imagePath),
-                                              '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
-
+                                      File? compressed1File = await mitController.testCompressAndGetFile(
+                                          File(widget.imagePath),
+                                          '${mitController.directoryPath.value}/${DateTime.now().millisecondsSinceEpoch}.${widget.imagePath.split('.').last}');
                                       if (widget.index != null) {
-                                        // Map<String, dynamic> a = <String, dynamic>{'file': File(widget.imagePath)};
-                                        mitController
-                                            .argDataList[widget.index ?? 0].value
-                                            .add(compressed1File?.path ??
-                                                widget.imagePath);
+                                        if (widget.beforeImage == false) {
+                                          mitController.argDataList[widget.index ?? 0].value
+                                              .add(compressed1File?.path ?? widget.imagePath);
+                                        } else {
+                                          mitController.beforeImageList[widget.index ?? 0].value
+                                              .add(compressed1File?.path ?? widget.imagePath);
+                                        }
                                         Navigator.pop(context);
                                         Navigator.pop(context);
                                         Get.forceAppUpdate();
@@ -100,27 +102,20 @@ class _OpenCameraImageScreenState extends State<OpenCameraImageScreen> {
                                         Navigator.pop(context);
                                         Navigator.pop(context);
                                         Get.forceAppUpdate();
-                                        mitController.uploadImageAsPost(
-                                            image: compressed1File);
+                                        mitController.uploadImageAsPost(image: compressed1File);
                                       } else {
                                         if (widget.checkRoutes == 2) {
                                           log('message//1');
-                                          homeController.mediaFiles.add(XFile(
-                                              compressed1File?.path ?? ''));
+                                          homeController.mediaFiles.add(XFile(compressed1File?.path ?? ''));
                                           Navigator.pop(context);
                                           Navigator.pop(context);
-
-
                                         } else {
                                           log('message//2');
-                                          mitController.uploadImageAsPost(
-                                              image: compressed1File);
+                                          mitController.uploadImageAsPost(image: compressed1File);
                                           Navigator.pop(context);
-                                          bottomNavController.pageController
-                                              .animateToPage(
+                                          bottomNavController.pageController.animateToPage(
                                             1,
-                                            duration: const Duration(
-                                                milliseconds: 400),
+                                            duration: const Duration(milliseconds: 400),
                                             curve: Curves.easeInOut,
                                           );
                                         }
