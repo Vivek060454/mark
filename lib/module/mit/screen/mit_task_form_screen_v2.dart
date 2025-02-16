@@ -1197,6 +1197,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             : mitController.channelDataModel.value
                                                     .data?[mitController.channelIndex.value].milestones?.length ??
                                                 0, (index) {
+                                      var data = mitController.channelDataModel.value
+                                          .data?[mitController.channelIndex.value].milestones?[index];
                                       return Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                                         child: TweenAnimationBuilder<double>(
@@ -1213,20 +1215,48 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                 height: index == currentPage ? 25 : 22,
                                                 decoration: BoxDecoration(
                                                   shape: BoxShape.circle,
-                                                  color: (mitController.answerList[index].value.isNotEmpty &&
-                                                          mitController.argDataList[index].isNotEmpty)
+                                                  color: (data?.taskTypeId.toString() == '1' ||
+                                                              data?.taskTypeId.toString() == '5') &&
+                                                          (mitController.answerList[index].value.isNotEmpty)
                                                       ? Colors.green
-                                                      : Colors.grey.shade300,
+                                                      : data?.taskTypeId.toString() == '4' &&
+                                                              mitController.answerList[index].value.isNotEmpty &&
+                                                              mitController.argDataList[index].isNotEmpty &&
+                                                              mitController.beforeImageList[index].isNotEmpty
+                                                          ? Colors.green
+                                                          : (mitController.answerList[index].value.isNotEmpty &&
+                                                                  mitController.argDataList[index].isNotEmpty)
+                                                              ? Colors.green
+                                                              : Colors.grey.shade300,
                                                 ),
                                                 child: Center(
-                                                  child: Icon(
-                                                    (mitController.answerList[index].value.isNotEmpty &&
-                                                            mitController.argDataList[index].isNotEmpty)
-                                                        ? Icons.check
-                                                        : Icons.close,
-                                                    color: Colors.white,
-                                                    size: 18,
-                                                  ),
+                                                  child: data?.taskTypeId.toString() == '1' ||
+                                                          data?.taskTypeId.toString() == '5'
+                                                      ? Icon(
+                                                          (mitController.answerList[index].value.isNotEmpty)
+                                                              ? Icons.check
+                                                              : Icons.close,
+                                                          color: Colors.white,
+                                                          size: 18,
+                                                        )
+                                                      : data?.taskTypeId.toString() == '4'
+                                                          ? Icon(
+                                                              (mitController.answerList[index].value.isNotEmpty &&
+                                                                      mitController.argDataList[index].isNotEmpty &&
+                                                                      mitController.beforeImageList[index].isNotEmpty)
+                                                                  ? Icons.check
+                                                                  : Icons.close,
+                                                              color: Colors.white,
+                                                              size: 18,
+                                                            )
+                                                          : Icon(
+                                                              (mitController.answerList[index].value.isNotEmpty &&
+                                                                      mitController.argDataList[index].isNotEmpty)
+                                                                  ? Icons.check
+                                                                  : Icons.close,
+                                                              color: Colors.white,
+                                                              size: 18,
+                                                            ),
                                                 ),
                                               ),
                                             );
