@@ -509,6 +509,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 var data = mitController
                                     .orderHistoryModel.value.data?.data?[index];
                                 return OrderItem(
+                                  onDelete: () async {
+                                    String id = data?.id.toString() ?? '';
+                                    await mitController.deleteOutlet(id: id);
+                                  },
                                   isConnectedToInternet: isConnectedToInternet,
                                   onTap: () async {
                                     // print("submitted ${data?.submittedAnswerFlag}");
@@ -535,15 +539,15 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   status:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('0')
-                                          ? AppString().inProgress
-                                          : AppString().completedCaps,
+                                              .contains('1')
+                                          ? AppString().completedCaps
+                                          : AppString().inProgress,
                                   bgColor:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('0')
-                                          ? AppColors.orderCardColorF1
-                                          : AppColors.orderCardColorF2,
+                                              .contains('1')
+                                          ? AppColors.orderCardColorF2
+                                          : AppColors.orderCardColorF1,
                                   statusColor:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
@@ -557,7 +561,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               padding: const EdgeInsets.all(16),
                             ),
                     ),
-                    SizedBox(height: 100),
+                    const SizedBox(height: 100),
                   ],
                 ),
         ),
@@ -735,6 +739,7 @@ class OrderItem extends StatelessWidget {
   final Color bgColor;
   final bool isConnectedToInternet;
   final void Function()? onTap;
+  final Function() onDelete;
   final List<int>? submittedAnswerFlag;
 
   const OrderItem({
@@ -748,6 +753,7 @@ class OrderItem extends StatelessWidget {
     required this.onTap,
     required this.isConnectedToInternet,
     this.submittedAnswerFlag,
+    required this.onDelete,
   });
 
   @override
@@ -805,71 +811,110 @@ class OrderItem extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    AppText(
-                      text: AppString().tasksWithColon,
-                      fontSize: 13.dp,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.black,
-                    ),
-                    SizedBox(
-                      width: MediaQuery.sizeOf(context).width / 2.3,
-                      height: MediaQuery.sizeOf(context).height * 0.025,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.only(left: 8),
-                        scrollDirection: Axis.horizontal,
-                        itemCount: submittedAnswerFlag?.length ?? 0,
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 2),
-                            decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: submittedAnswerFlag?[index] == 1
-                                    ? AppColors.greenDarkColor
-                                    : AppColors.containerShadesColor),
-                            child: Padding(
-                              padding: const EdgeInsets.all(0.0),
-                              child: Icon(
-                                Icons.check_rounded,
-                                color: AppColors.white,
-                                size: 19,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
+                AppText(
+                  text: AppString().tasksWithColon,
+                  fontSize: 13.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.black,
                 ),
-                if (status.toUpperCase() != 'COMPLETED')
-                  Center(
-                    child: GestureDetector(
-                      onTap: onTap,
-                      child: Container(
+                SizedBox(
+                  width: MediaQuery.sizeOf(context).width / 2.5,
+                  height: MediaQuery.sizeOf(context).height * 0.025,
+                  child: ListView.builder(
+                    padding: const EdgeInsets.only(left: 8),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: submittedAnswerFlag?.length ?? 0,
+                    itemBuilder: (context, index) {
+                      return Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
                         decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.red,width: 2),
-                            borderRadius: BorderRadius.circular(5)),
+                            shape: BoxShape.circle,
+                            color: submittedAnswerFlag?[index] == 1
+                                ? AppColors.greenDarkColor
+                                : AppColors.containerShadesColor),
                         child: Padding(
-                          padding: const EdgeInsets.all(4.0),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.edit,
-                                color: AppColors.redColor,
-                              ),
-                              AppText(
-                                text: AppString().editWithSpace,
-                                color: AppColors.redColor,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12.dp,
-                              ),
-                            ],
+                          padding: const EdgeInsets.all(0.0),
+                          child: Icon(
+                            Icons.check_rounded,
+                            color: AppColors.white,
+                            size: 19,
                           ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                // if (status.toUpperCase() != 'COMPLETED')
+                Center(
+                  child: GestureDetector(
+                    onTap: onTap,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.red, width: 2),
+                          borderRadius: BorderRadius.circular(5)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4.0),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.edit,
+                              color: AppColors.redColor,
+                            ),
+                            AppText(
+                              text: AppString().editWithSpace,
+                              color: AppColors.redColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12.dp,
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
+                ),
+                SizedBox(width: 12),
+                Center(
+                  child: GestureDetector(
+                    onTap: () {
+                      Get.defaultDialog(
+                        contentPadding: EdgeInsets.all(18),
+                        title: AppString().confirmation,
+                        middleText: AppString().deleteConfirmation,
+                        confirmTextColor: Colors.white,
+                        cancelTextColor: Colors.black,
+                        actions: [
+                          ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.red),
+                              onPressed: () {
+                                onDelete(); // Call the delete function if user confirms
+                                Get.back(); // Close the dialog
+                              },
+                              child: AppText(
+                                  text: AppString().yes,
+                                  color: AppColors.white)),
+                          SizedBox(
+                            width: MediaQuery.sizeOf(context).width / 5,
+                          ),
+                          ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.grey),
+                              onPressed: () {
+                                Get.back(); // Close the dialog
+                              },
+                              child: AppText(
+                                text: AppString().no,
+                                color: AppColors.white,
+                              ))
+                        ],
+                      );
+                    },
+                    child: const Icon(
+                      Icons.delete,
+                      color: AppColors.redColor,
+                    ),
+                  ),
+                )
               ],
             ),
           ],

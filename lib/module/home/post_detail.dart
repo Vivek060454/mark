@@ -66,6 +66,12 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   @override
+  void dispose() {
+
+    // TODO: implement dispose
+    super.dispose();
+  }
+  @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
@@ -94,15 +100,19 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                         SvgPicture.asset(IconsAsset.profileNew),
                   ),
                    SizedBox(width: MediaQuery.of(context).size.width * 0.02,),
-                  AppText(
-                    text: homeController
-                            .postDetailModel.value.data?.postUserName ??
-                        '',
-                    fontWeight: FontWeight.w400,
-                    fontSize: 17.dp,
-                    // textAlign: TextAlign.center,
-                    // letterSpacing: 0.5,
-                    fontFamily: AppString.tcccFontFamilyName,
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.5,
+
+                    child: AppText(
+                      text: homeController
+                              .postDetailModel.value.data?.postUserName ??
+                          '',
+                      fontWeight: FontWeight.w400,
+                      fontSize: 17.dp,
+                      // textAlign: TextAlign.center,
+                      // letterSpacing: 0.5,
+                      fontFamily: AppString.tcccFontFamilyName,
+                    ),
                   ),
                 ],
               ),
@@ -265,6 +275,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                     widget.isNavigatedFromExecution);
                               },
                               child: ImageView(
+                                play: false,
                                 height: 400.h,
                                 size: size,
                                 image: image ?? '',
@@ -320,7 +331,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                           text: AppDateFormatter()
                                               .calculateDaysToGoFor(
                                                   homeController.postDetailModel
-                                                          .value.data?.updatedAt
+                                                          .value.data?.createdAt
                                                           .toString() ??
                                                       ''),
                                           // .substring(0, 3),
@@ -526,7 +537,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       ),
       bottomSheet: Padding(
           padding:
-              const EdgeInsets.only(left: 16, right: 16, top: 4, bottom: 8),
+              const EdgeInsets.only(left: 16, right: 16, top: 4, bottom: 15),
           child: Table(
             columnWidths: const {
               0: FlexColumnWidth(1.5),
@@ -568,6 +579,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           if (homeController.commentText.text.isNotEmpty) {
                             homeController.writeCommentController(
                                 postId: widget.postId);
+
                             if (widget.postType == 1) {
                               widget.post?.comments =
                                   widget.post!.comments! + 1;
@@ -602,92 +614,90 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       context: context,
       builder: (context) {
         RxInt currentIndex = initialIndex.obs;
-        final video = images[currentIndex.value] ?? '';
-        final trimmedUrl = images[currentIndex.value]?.trim();
-        final isVideo = trimmedUrl!.toLowerCase().endsWith('.mp4') ||
-            trimmedUrl.toLowerCase().endsWith('.mkv') ||
-            trimmedUrl.toLowerCase().endsWith('.webm');
+
         return Dialog(
           backgroundColor: Colors.transparent,
-          child: Obx(() => Stack(
-                alignment: Alignment.center,
-                children: [
-                  FittedBox(
-                      fit: BoxFit.contain,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: MediaQuery.of(context).size.width,
-                          maxHeight: MediaQuery.of(context).size.height,
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(15),
-                          // Circular Border Applied
+          child: Obx(() {
+            final imageUrl = images[currentIndex.value]?.trim() ?? '';
+            final isVideo = imageUrl.toLowerCase().endsWith('.mp4') ||
+                imageUrl.toLowerCase().endsWith('.mkv') ||
+                imageUrl.toLowerCase().endsWith('.webm');
 
-                          child: isVideo
-                              ? Center(
-                                  child: ImageView(
-                                    // height: 400.h,
-                                    size: MediaQuery.of(context).size,
-                                    image: images[currentIndex.value] ?? '',
-                                  ),
-                                )
-                              : InteractiveViewer(
-                                  minScale: 1,
-                                  maxScale: 4,
-                                  child: Image.network(
-                                    // size: MediaQuery.of(context).size,
-                                    images[currentIndex.value] ?? '',
-                                  ),
-                                ),
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                FittedBox(
+                  fit: BoxFit.contain,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.of(context).size.width,
+                      maxHeight: MediaQuery.of(context).size.height,
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: isVideo
+                          ? AspectRatio(
+                        aspectRatio: 16 / 9, // Ensures proper aspect ratio handling
+                        child: ImageView(
+                          key: ValueKey(imageUrl), // Forces widget rebuild
+                          play: true,
+                          size: MediaQuery.of(context).size,
+                          image: imageUrl,
                         ),
-                      )),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          left: 10,
-                          child: IconButton(
-                            icon: const Icon(Icons.arrow_back_ios,
-                                color: AppColors.redColor),
-                            onPressed: () {
-                              if (currentIndex.value > 0) {
-                                currentIndex.value -= 1;
-                              }
-                            },
-                          ),
-                        ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          right: 10,
-                          child: IconButton(
-                            icon: const Icon(Icons.arrow_forward_ios,
-                                color: AppColors.redColor),
-                            onPressed: () {
-                              if (currentIndex.value < images.length - 1) {
-                                currentIndex.value += 1;
-                              }
-                            },
-                          ),
-                        ),
-                  isNavigatedFromExecution
-                      ? const SizedBox()
-                      : Positioned(
-                          top: 10,
-                          right: 10,
-                          child: IconButton(
-                            icon: const Icon(Icons.close,
-                                color: AppColors.redColor),
-                            onPressed: () {
-                              Get.back();
-                            },
-                          ),
-                        ),
-                ],
-              )),
+                      )
+                          : InteractiveViewer(
+                        minScale: 1,
+                        maxScale: 4,
+                        child: Image.network(imageUrl),
+                      ),
+                    ),
+                  ),
+                ),
+                if (!isNavigatedFromExecution)
+                  Positioned(
+                    left: 10,
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back_ios,
+                          color: AppColors.redColor),
+                      onPressed: () {
+                        if (currentIndex.value > 0) {
+                          currentIndex.value -= 1;
+                        }
+                      },
+                    ),
+                  ),
+                if (!isNavigatedFromExecution)
+                  Positioned(
+                    right: 10,
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_forward_ios,
+                          color: AppColors.redColor),
+                      onPressed: () {
+                        if (currentIndex.value < images.length - 1) {
+                          currentIndex.value += 1;
+                        }
+                      },
+                    ),
+                  ),
+                if (!isNavigatedFromExecution)
+                  Positioned(
+                    top: 10,
+                    right: 10,
+                    child: IconButton(
+                      icon: const Icon(Icons.close, color: AppColors.redColor),
+                      onPressed: () {
+                        Get.back();
+                      },
+                    ),
+                  ),
+              ],
+            );
+          }),
         );
       },
     );
   }
+
 }
 
 class CommentWidgetV2 extends StatefulWidget {
@@ -764,9 +774,9 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
           SizedBox(height: 4.dp),
           Obx(
             () =>
-                // homeController.isCommentLoading.value
-                //     ? const CircularLoader()
-                //     :
+                homeController.isCommentOnceLoading.value
+                    ? const CircularLoader()
+                    :
                 (homeController.commentListModel.value.data?.data ?? []).isEmpty
                     ?
                     // const SizedBox()
@@ -911,6 +921,10 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                         comment.postId ??
                                                                             0,
                                                                   );
+
+                                                                  log('message??${widget
+                                                                      .postType} // ${widget.post
+                                                                      ?.comments}');
                                                                   if (widget
                                                                           .postType ==
                                                                       1) {
@@ -927,6 +941,9 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                             .comments! -
                                                                         1;
                                                                   }
+                                                                  log('message1??${widget
+                                                                      .postType} // ${widget.post
+                                                                      ?.comments}');
                                                                 },
                                                                 child:
                                                                     IconWidget(

@@ -9,6 +9,7 @@ import 'package:mark_app/helper/check_internet_connection.dart';
 import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/model/channel_milestones_model.dart';
+import 'package:mark_app/model/delete_outlet_model.dart';
 import 'package:mark_app/model/edit_channel_data_model.dart';
 import 'package:mark_app/model/id_name_model.dart';
 import 'package:mark_app/local_db/local_db_helper.dart';
@@ -240,7 +241,8 @@ class MitController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isConnectWithRlLoading.value = false;
       } else {
-        final response = await MitService.connectWithRl(rlID: rlID, userID: userID);
+        final response =
+            await MitService.connectWithRl(rlID: rlID, userID: userID);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("connectWithRlController json:--> $json");
@@ -391,7 +393,8 @@ class MitController extends GetxController {
         Navigator.pop(Get.context!);
         Navigator.pop(Get.context!);
       } else {
-        var filteredData = outlets.where((element) => element.isSynced == false).toList();
+        var filteredData =
+            outlets.where((element) => element.isSynced == false).toList();
         if (filteredData.isNotEmpty) {
           for (var a in filteredData) {
             await submitFormDataApi(
@@ -668,7 +671,8 @@ class MitController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         orderHistoryLoading.value = false;
       } else {
-        final response = await MitService.getOrdersHistoryService(pageNo: pageNo);
+        final response =
+            await MitService.getOrdersHistoryService(pageNo: pageNo);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getOrdersHistoryService json:--> $json");
@@ -678,9 +682,12 @@ class MitController extends GetxController {
             if (pageNo == 1) {
               orderHistoryModel.value = newOrderHistory;
             } else {
-              orderHistoryModel.value.data?.data?.addAll(newOrderHistory.data?.data ?? []);
-              orderHistoryModel.value.data?.currentPage = newOrderHistory.data?.currentPage;
-              orderHistoryModel.value.data?.nextPageUrl = newOrderHistory.data?.nextPageUrl;
+              orderHistoryModel.value.data?.data
+                  ?.addAll(newOrderHistory.data?.data ?? []);
+              orderHistoryModel.value.data?.currentPage =
+                  newOrderHistory.data?.currentPage;
+              orderHistoryModel.value.data?.nextPageUrl =
+                  newOrderHistory.data?.nextPageUrl;
             }
             orderHistoryLoading.value = false;
             // Get.forceAppUpdate();
@@ -747,7 +754,8 @@ class MitController extends GetxController {
         errorInApiCall.value = true;
         fetchLocalChannelData();
       } else {
-        final response = await MitService.teamMemberService(rlId: rlID.toString());
+        final response =
+            await MitService.teamMemberService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
@@ -805,7 +813,8 @@ class MitController extends GetxController {
     }
   }
 
-  Rx<ChannelMilestonesModel> channelMilestonesModel = ChannelMilestonesModel().obs;
+  Rx<ChannelMilestonesModel> channelMilestonesModel =
+      ChannelMilestonesModel().obs;
 
   Future<void> getMilestonesByChannelService({
     bool? loading,
@@ -822,12 +831,14 @@ class MitController extends GetxController {
         isChannelLoading.value = false;
         errorInApiCall.value = true;
       } else {
-        final response = await MitService.getMilestonesByChannelService(rlId: rlID.toString());
+        final response = await MitService.getMilestonesByChannelService(
+            rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
           if (json['status'] == 'success') {
-            channelMilestonesModel.value = ChannelMilestonesModel.fromJson(json);
+            channelMilestonesModel.value =
+                ChannelMilestonesModel.fromJson(json);
             errorInApiCall.value = false;
             isChannelLoading.value = false;
 
@@ -875,6 +886,90 @@ class MitController extends GetxController {
       isChannelLoading.value = false;
 
       log("getChannelDataApi e:- $e st:- $st");
+    } finally {
+      isChannelLoading.value = false;
+    }
+  }
+
+  Rx<DeleteOutletModel> deleteOutletModel = DeleteOutletModel().obs;
+
+  Future<void> deleteOutlet({
+    bool? loading,
+    required String id,
+  }) async {
+    try {
+      // channelDataModel.value = ChannelDataModel();
+      // if (loading ?? false) {
+      isChannelLoading.value = true;
+      errorInApiCall.value = false;
+      // }
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+        isChannelLoading.value = false;
+        errorInApiCall.value = true;
+      } else {
+        final response =
+            await MitService.deleteOutletService(orderID: id.toString());
+        if (response.statusCode == 200) {
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          log("deleteOutlet json:--> $json");
+          if (json['status'] == 'success') {
+            deleteOutletModel.value = DeleteOutletModel.fromJson(json);
+            errorInApiCall.value = false;
+            AppSnackBar.showSnackBar(
+              title: AppString().success,
+              message: json["message"],
+            );
+
+            /// Refresh data
+            await getOrdersHistoryService(pageNo: 1);
+            orderHistoryModel.refresh();
+            update(); // Ensure UI updates in GetX
+            isChannelLoading.value = false;
+            // await DatabaseHelper.instance.insertJsonData(json);
+          } else {
+            errorInApiCall.value = true;
+            AppSnackBar.showSnackBar(
+              title: AppString().errorWord,
+              message: json["message"],
+            );
+          }
+        } else if (response.statusCode == 500) {
+          errorInApiCall.value = true;
+          AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 401 || response.statusCode == 408) {
+          errorInApiCall.value = true;
+          final json = jsonDecode(utf8.decode(response.bodyBytes));
+          AppSnackBar.showSnackBar(
+            title: AppString().errorWord,
+            message: json["message"],
+          );
+          if (response.statusCode == 401) {
+            logoutHelper();
+          } else {}
+        } else if (response.statusCode == 429) {
+          log('${response.statusCode}');
+        } else {
+          errorInApiCall.value = true;
+          AppSnackBar.showSnackBar(
+            title: '${AppString().errorStatusCode} ${response.statusCode}',
+            message: response.body,
+          );
+        }
+      }
+    } catch (e, st) {
+      errorInApiCall.value = true;
+      if (e.toString().contains("Client is already closed")) {
+        log(" e:- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
+      isChannelLoading.value = false;
+
+      log("deleteOutlet e:- $e st:- $st");
     } finally {
       isChannelLoading.value = false;
     }

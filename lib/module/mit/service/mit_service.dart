@@ -21,9 +21,13 @@ class MitService {
         'rl_id': rlID.toString(),
         'user_id': userID.toString(),
       };
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
-      final response = await _networkAPICall.post(AppConfig.connectWithRlUrl, body: body, header: headers);
+      final response = await _networkAPICall.post(AppConfig.connectWithRlUrl,
+          body: body, header: headers);
       log('response ${response.body}');
       return response;
     } catch (e, st) {
@@ -40,10 +44,14 @@ class MitService {
       if (kDebugMode) {
         print('countryId -- $countryId');
       }
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
-      final response =
-          await _networkAPICall.get('${AppConfig.getChannelsDataUrl}?country_id=$countryId', header: headers);
+      final response = await _networkAPICall.get(
+          '${AppConfig.getChannelsDataUrl}?country_id=$countryId',
+          header: headers);
       return response;
     } catch (e, st) {
       log("getChannelDataService error :- $e $st");
@@ -56,10 +64,14 @@ class MitService {
       if (kDebugMode) {
         print('orderId -- $orderId');
       }
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
       var body = {"order_id": orderId};
-      final response = await _networkAPICall.post(AppConfig.getEditChannelsDataUrl, header: headers, body: body);
+      final response = await _networkAPICall
+          .post(AppConfig.getEditChannelsDataUrl, header: headers, body: body);
       log("getEditChannelDataService response :- ${response.body}");
 
       return response;
@@ -98,7 +110,6 @@ class MitService {
     List<String>? milestoneBeforeImage5,
   }) async {
     try {
-      print('milestoneBeforeImage4 -- $milestoneBeforeImage4');
       final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
       log("Headers: $headers");
 
@@ -375,7 +386,8 @@ class MitService {
       const timeoutDuration = Duration(seconds: 40);
 
       // Send the request
-      final response = await _networkAPICall.sendMultipartRequestWithTimeout(request, timeoutDuration);
+      final response = await _networkAPICall.sendMultipartRequestWithTimeout(
+          request, timeoutDuration);
 
       log("submitFormService type: ${response.runtimeType}");
       log("submitFormService status code: ${response.statusCode}");
@@ -392,7 +404,10 @@ class MitService {
     File? image,
   }) async {
     try {
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
       final request = http.MultipartRequest(
         'POST',
         Uri.parse('${AppConfig.BASE_URL}${AppConfig.uploadImageAsPostURL}'),
@@ -400,12 +415,14 @@ class MitService {
 
       request.headers.addAll(headers);
       if (image != null) {
-        request.files.add(await http.MultipartFile.fromPath("media", image.path, filename: image.path.split('/').last));
+        request.files.add(await http.MultipartFile.fromPath("media", image.path,
+            filename: image.path.split('/').last));
       }
 
       const timeoutDuration = Duration(seconds: 40);
 
-      final response = await _networkAPICall.sendMultipartRequestWithTimeout(request, timeoutDuration);
+      final response = await _networkAPICall.sendMultipartRequestWithTimeout(
+          request, timeoutDuration);
 
       log("uploadImageAsPost type: ${response.runtimeType}");
       log("uploadImageAsPost status code: ${response.statusCode}");
@@ -420,9 +437,14 @@ class MitService {
   /// getOrdersHistoryService
   static Future<http.Response> getOrdersHistoryService({int? pageNo}) async {
     try {
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      final headers = {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+      };
 
-      final response = await _networkAPICall.get('${AppConfig.getOrdersHistoryUrl}${pageNo ?? 1}', header: headers);
+      final response = await _networkAPICall.get(
+          '${AppConfig.getOrdersHistoryUrl}${pageNo ?? 1}',
+          header: headers);
       log("getOrdersHistoryService response :- ${response.body}");
 
       return response;
@@ -436,19 +458,48 @@ class MitService {
     required String rlId,
   }) async {
     log('endpoint teamMemberService called');
-    final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+    final headers = {
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+    };
 
     try {
       var body = {
         "rl_id": rlId,
       };
 
-      final response = await _networkAPICall.post(AppConfig.teamMembersUrl, body: body, header: headers);
+      final response = await _networkAPICall.post(AppConfig.teamMembersUrl,
+          body: body, header: headers);
       log("teamMemberService response :- ${response.body}");
 
       return response;
     } catch (e, st) {
       log("teamMemberService error :- $e $st");
+      rethrow;
+    }
+  }
+
+  static Future<http.Response> deleteOutletService({
+    required String orderID,
+  }) async {
+    log('deleteOutletService orderID $orderID');
+    final headers = {
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'
+    };
+
+    try {
+      var body = {
+        "order_id": orderID,
+      };
+
+      final response = await _networkAPICall.post(AppConfig.deleteOrder,
+          body: body, header: headers);
+      log("deleteOutletService response :- ${response.body}");
+
+      return response;
+    } catch (e, st) {
+      log("deleteOutletService error :- $e $st");
       rethrow;
     }
   }
@@ -461,7 +512,8 @@ class MitService {
         "channel_id": rlId,
       };
 
-      final response = await _networkAPICall.post(AppConfig.getMilestonesByChannelUrl, body: body);
+      final response = await _networkAPICall
+          .post(AppConfig.getMilestonesByChannelUrl, body: body);
       return response;
     } catch (e, st) {
       log("getMilestonesByChannelService error :- $e $st");

@@ -14,6 +14,7 @@ import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../../helper/check_internet_connection.dart';
@@ -72,17 +73,36 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   }
 
   Future<void> _startListening() async {
+    // Request microphone permission
+    var status = await Permission.microphone.request();
+
+    if (status.isDenied) {
+      _showPermissionDialog(
+        "Microphone Permission Denied",
+        "Please allow microphone access to use voice search.",
+      );
+      return;
+    }
+
+    if (status.isPermanentlyDenied) {
+      _showPermissionDialog(
+        "Microphone Permission Permanently Denied",
+        "Go to settings and enable microphone access.",
+        openSettings: true,
+      );
+      return;
+    }
+
+    // Initialize speech recognition
     bool available = await _speechToText.initialize(
       onStatus: (status) => log('Speech status: $status'),
       onError: (error) => log('Speech error: $error'),
     );
 
     if (available) {
-      setState(() {
-        _isListening = true;
-      });
+      setState(() => _isListening = true);
 
-      _showListeningDialog(AppString().listening, AppString().yourMicrophoneIsNowActive);
+      _showListeningDialog("Listening", "Your microphone is now active...");
 
       _speechToText.listen(
         onResult: (result) {
@@ -91,41 +111,58 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
             serach.text = result.recognizedWords;
             _performSearch(serach.text);
           });
-
           _closeListeningDialog();
         },
       );
+
+      // ⏳ Automatically stop listening after 5 seconds
+      Future.delayed(const Duration(seconds: 5), () {
+        if (_isListening) {
+          _stopListening();
+        }
+      });
     } else {
       _showListeningDialog(
-          AppString().microphoneDisabled, AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice);
+        "Microphone Disabled",
+        "Unable to start speech recognition. Please check your device settings.",
+      );
     }
   }
 
   void _stopListening() {
-    setState(() {
-      _isListening = false;
-    });
+    setState(() => _isListening = false);
     _speechToText.stop();
 
-    _showListeningDialog(AppString().speechStopped, AppString().theMicrophoneIsNowTurnedOff);
+    // _showListeningDialog("Speech Stopped", "The microphone is now turned off.");
 
-    Future.delayed(const Duration(seconds: 2), () {
-      _closeListeningDialog();
-    });
+    Future.delayed(const Duration(seconds: 2), _closeListeningDialog);
   }
 
-  void _performSearch(String query) async {
-    if (_debounce?.isActive ?? false) _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 300), () async {
-      await executionsController.getGalleryApi(
-          query: query,
-          page: 1,
-          selectedHashtag: executionsController.selectedHashtagIndexOu.value,
-          selectedIndexOfOu: executionsController.selectedIndexOu.value,
-          selectedHashtagDays: executionsController.selectedHashtagIndexDaysOu.value,
-          type: executionsController.selectedQuery.value);
-    });
+  void _performSearch(String query) {
+    log("Performing search for: $query");
   }
+
+  // Dialog for permission issues
+  void _showPermissionDialog(String title, String message, {bool openSettings = false}) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              if (openSettings) openAppSettings();
+            },
+            child: Text(openSettings ? "Open Settings" : "OK"),
+          ),
+        ],
+      ),
+    );
+  }
+
+
 
   void _showListeningDialog(String title, String message) {
     showDialog(
@@ -144,6 +181,12 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                Align(
+                    alignment: Alignment.topRight,
+                    child: IconWidget(image: IconsAsset.cancel,onTap: (){
+
+                      Navigator.pop(context);
+                    },)),
                 Icon(
                   _isListening ? Icons.mic : Icons.mic_off,
                   size: 50,
@@ -222,7 +265,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                   fillColor: AppColors.lightShadeGreyColor,
                   filled: true,
                   prefixIcon: MyRippleEffectWidget(
-                    onTap: _isListening ? _stopListening : _startListening,
+                    // _isListening ? _stopListening :
+                    onTap:  _startListening,
                     child: const IconWidget(
                       image: IconsAsset.mic,
                       padding: EdgeInsets.all(13),

@@ -49,162 +49,175 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 11),
-      margin: const EdgeInsets.symmetric(vertical: 11),
-      width: MediaQuery
-          .of(context)
-          .size
-          .width,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: AppColors.white,
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.boxShadeGreyColor,
-            spreadRadius: 1,
-            blurRadius: 1,
-            offset: Offset(0, 1),
-          ),
-          BoxShadow(
-            color: AppColors.boxShadeGreyColor,
-            spreadRadius: 1,
-            blurRadius: 2,
-            offset: Offset(0, -1),
-          ),
-          BoxShadow(
-            color: AppColors.boxShadeGreyColor,
-            spreadRadius: 1,
-            blurRadius: 2,
-            offset: Offset(1, 0),
-          ),
-          BoxShadow(
-            color: AppColors.boxShadeGreyColor,
-            spreadRadius: 1,
-            blurRadius: 2,
-            offset: Offset(-1, 0),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeader(context),
+    return MyRippleEffectWidget(
+      onTap: (){
+        Get.to(
+            PostDetailScreen(
+              isNavigatedFromExecution: false,
+              postId: post.id ?? 0,
+              post: post, postType: 1,
 
-          // ReadMoreText(
-          //   text: post.caption!,
-          //   maxLines: 3,
-          //   fontWeight: FontWeight.w400,
-          //   fontSize: 14.dp,
-          //   color: Colors.grey,
-          // ),
-          SizedBox(height: 5.dp),
-
-          ReadMoreText(
-            post.caption ?? '',
-            trimMode: TrimMode.Line,
-            trimLines: 2,
-            postDataTextStyle: TextStyle(fontSize: 14.dp,
-                fontWeight: FontWeight.w400,
-                color: AppColors.blackTextColor),
-            preDataTextStyle: TextStyle(fontSize: 14.dp,
-                fontWeight: FontWeight.w400,
-                color: AppColors.blackTextColor),
-            colorClickableText: Colors.pink,
-            trimCollapsedText: AppString().showMore,
-            trimExpandedText: AppString().showLess,
-            moreStyle: TextStyle(fontSize: 11.dp,
-                fontWeight: FontWeight.w400,
-                color: Colors.blue),
-            lessStyle: TextStyle(fontSize: 11.dp,
-                fontWeight: FontWeight.w400,
-                color: Colors.blue),
-          ),
-          SizedBox(height: 8.dp),
-          if (post.caption != null)
-            (post.mediaType == 1 || (post.media?.isEmpty ?? true))
-                ? Container()
-                : MyRippleEffectWidget(
-              onTap: () async {
-                // onComments(post.id ?? 0);
-                if (!await CheckInternetConnection().internetAvailable()) {
-                  AppSnackBar.noInterNetSnackBar();
-                  return;
-                }
-                Get.to(
-                  PostDetailScreen(
-                    isNavigatedFromExecution: false,
-                    postId: post.id ?? 0,
-                    post: post, postType: 1,
-
-                  ),
-                );
-                // showDialog(
-                //     context: context,
-                //     builder: (BuildContext context) {
-                //       return AlertDialog(
-                //           // backgroundColor: AppColors.black.withOpacity(0.8),
-                //           shape: RoundedRectangleBorder(
-                //             borderRadius: BorderRadius.circular(16.0),
-                //           ),
-                //           title: SizedBox(
-                //             height: MediaQuery.of(context).size.height * 0.7,
-                //             child: Column(
-                //               mainAxisAlignment: MainAxisAlignment.center,
-                //               children: [
-                //                 Align(
-                //                     alignment: Alignment.topRight,
-                //                     child: GestureDetector(
-                //                         onTap: () => Navigator.pop(context),
-                //                         child: const IconWidget(
-                //                             image: IconsAsset.cancel))),
-                //                 SizedBox(
-                //                   height: 10.dp,
-                //                 ),
-                //                 ProductDetailCoursel<String?>(
-                //                   aspectRatio: 6 / 9,
-                //                   items: post.media ?? [],
-                //                   itemBuilder: (context, image, index) {
-                //                     return ImageView(
-                //                       // height: 400.dp,
-                //                       size: size,
-                //                       image: image ?? '',
-                //                     );
-                //                   },
-                //                 ),
-                //               ],
-                //             ),
-                //           ));
-                //     });
-              },
-              child: MediaGrid(mediaUrls: post.media ?? []),
-
-              // ProductDetailCoursel<String?>(
-              //             aspectRatio: 9/9,
-              //     items: post.media ?? [],
-              //     itemBuilder: (context, image, index) {
-              //       return ImageView(
-              //         // height: 400.dp,
-              //         size: size,
-              //         image: image??'',
-              //       );
-              //     },
-              //   ),
+            ));
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 11),
+        margin: const EdgeInsets.symmetric(vertical: 11),
+        width: MediaQuery
+            .of(context)
+            .size
+            .width,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: AppColors.white,
+          boxShadow: const [
+            BoxShadow(
+              color: AppColors.boxShadeGreyColor,
+              spreadRadius: 1,
+              blurRadius: 1,
+              offset: Offset(0, 1),
             ),
+            BoxShadow(
+              color: AppColors.boxShadeGreyColor,
+              spreadRadius: 1,
+              blurRadius: 2,
+              offset: Offset(0, -1),
+            ),
+            BoxShadow(
+              color: AppColors.boxShadeGreyColor,
+              spreadRadius: 1,
+              blurRadius: 2,
+              offset: Offset(1, 0),
+            ),
+            BoxShadow(
+              color: AppColors.boxShadeGreyColor,
+              spreadRadius: 1,
+              blurRadius: 2,
+              offset: Offset(-1, 0),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeader(context),
 
-          // squareNetworkCacheImgWidget(
-          //   imageUrl: post.media ?? '',
-          //   height: 290.dp,
-          //   width: MediaQuery.of(context).size.width,
-          // ),
+            // ReadMoreText(
+            //   text: post.caption!,
+            //   maxLines: 3,
+            //   fontWeight: FontWeight.w400,
+            //   fontSize: 14.dp,
+            //   color: Colors.grey,
+            // ),
+            SizedBox(height: 5.dp),
 
-          SizedBox(height: 8.dp),
-          _buildActions(context),
-          SizedBox(height: 8.dp),
+            ReadMoreText(
+              post.caption ?? '',
+              trimMode: TrimMode.Line,
+              trimLines: 2,
+              postDataTextStyle: TextStyle(fontSize: 14.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.blackTextColor),
+              preDataTextStyle: TextStyle(fontSize: 14.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.blackTextColor),
+              colorClickableText: Colors.pink,
+              trimCollapsedText: AppString().showMore,
+              trimExpandedText: AppString().showLess,
+              moreStyle: TextStyle(fontSize: 11.dp,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.blue),
+              lessStyle: TextStyle(fontSize: 11.dp,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.blue),
+            ),
+            SizedBox(height: 8.dp),
+            if (post.caption != null)
+              (post.mediaType == 1 || (post.media?.isEmpty ?? true))
+                  ? Container()
+                  : MyRippleEffectWidget(
+                onTap: () async {
+                  // onComments(post.id ?? 0);
+                  if (!await CheckInternetConnection().internetAvailable()) {
+                    AppSnackBar.noInterNetSnackBar();
+                    return;
+                  }
+                  Get.to(
+                    PostDetailScreen(
+                      isNavigatedFromExecution: false,
+                      postId: post.id ?? 0,
+                      post: post, postType: 1,
 
-          CommentAnimation(comments: post.comment ?? [],)
+                    ),
 
-        ],
+                  );
+
+                  // showDialog(
+                  //     context: context,
+                  //     builder: (BuildContext context) {
+                  //       return AlertDialog(
+                  //           // backgroundColor: AppColors.black.withOpacity(0.8),
+                  //           shape: RoundedRectangleBorder(
+                  //             borderRadius: BorderRadius.circular(16.0),
+                  //           ),
+                  //           title: SizedBox(
+                  //             height: MediaQuery.of(context).size.height * 0.7,
+                  //             child: Column(
+                  //               mainAxisAlignment: MainAxisAlignment.center,
+                  //               children: [
+                  //                 Align(
+                  //                     alignment: Alignment.topRight,
+                  //                     child: GestureDetector(
+                  //                         onTap: () => Navigator.pop(context),
+                  //                         child: const IconWidget(
+                  //                             image: IconsAsset.cancel))),
+                  //                 SizedBox(
+                  //                   height: 10.dp,
+                  //                 ),
+                  //                 ProductDetailCoursel<String?>(
+                  //                   aspectRatio: 6 / 9,
+                  //                   items: post.media ?? [],
+                  //                   itemBuilder: (context, image, index) {
+                  //                     return ImageView(
+                  //                       // height: 400.dp,
+                  //                       size: size,
+                  //                       image: image ?? '',
+                  //                     );
+                  //                   },
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           ));
+                  //     });
+                },
+                child: MediaGrid(mediaUrls: post.media ?? []),
+
+                // ProductDetailCoursel<String?>(
+                //             aspectRatio: 9/9,
+                //     items: post.media ?? [],
+                //     itemBuilder: (context, image, index) {
+                //       return ImageView(
+                //         // height: 400.dp,
+                //         size: size,
+                //         image: image??'',
+                //       );
+                //     },
+                //   ),
+              ),
+
+            // squareNetworkCacheImgWidget(
+            //   imageUrl: post.media ?? '',
+            //   height: 290.dp,
+            //   width: MediaQuery.of(context).size.width,
+            // ),
+
+            SizedBox(height: 8.dp),
+            _buildActions(context),
+            SizedBox(height: 8.dp),
+
+            CommentAnimation(comments: post.comment ?? [],)
+
+          ],
+        ),
       ),
     );
   }
@@ -222,13 +235,17 @@ class PostCard extends StatelessWidget {
               fit: BoxFit.contain,
             ),
             SizedBox(width: 15.dp),
-            AppText(
-              text: post.postUserName ?? '',
-              fontWeight: FontWeight.w700,
-              fontSize: 16.dp,
-              color: AppColors.black,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.45,
+
+              child: AppText(
+                text: post.postUserName ?? '',
+                fontWeight: FontWeight.w700,
+                fontSize: 16.dp,
+                color: AppColors.black,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -478,16 +495,21 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   void _startAutoScroll() {
     _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
+      if (!mounted) return; // Prevent scrolling if widget is unmounted
+
       if (_currentIndex < widget.comments.length - 1) {
         _currentIndex++;
       } else {
         _currentIndex = 0; // Reset to first comment
       }
+
       _scrollToIndex(_currentIndex);
     });
   }
 
   void _scrollToIndex(int index) {
+    if (!mounted || !_scrollController.hasClients) return; // Ensure widget is mounted and has scroll clients
+
     _scrollController.animateTo(
       index * 53.0, // Adjust height as per comment widget
       duration: const Duration(milliseconds: 500),
@@ -497,10 +519,11 @@ class _CommentAnimationState extends State<CommentAnimation> {
 
   @override
   void dispose() {
-    _timer?.cancel();
-    _scrollController.dispose();
+    _timer?.cancel(); // Cancel timer to prevent calling on disposed widget
+    _scrollController.dispose(); // Dispose the controller
     super.dispose();
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -563,7 +586,7 @@ class _CommentAnimationState extends State<CommentAnimation> {
                 children: [
                   AppText(
                     text: comment.name ?? '',
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                     fontSize: 11.dp,
                     color: AppColors.blackTextColor,),
                   Flexible(
@@ -603,6 +626,7 @@ class MediaGrid extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: ImageView(
+              play: false,
               // height: 400.dp,
               size: MediaQuery.sizeOf(context),
               image: mediaUrls[0] ?? '',
@@ -621,6 +645,7 @@ class MediaGrid extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: ImageView(
+                        play: false,
                         height: 100.dp,
                         size: MediaQuery.sizeOf(context),
                         image: mediaUrls[i] ?? '',

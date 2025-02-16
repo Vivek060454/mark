@@ -50,6 +50,7 @@ class AppConfig {
 
   static const String getOrdersHistoryUrl = "api/getOrdersHistory?page=";
   static const String teamMembersUrl = "api/team_members";
+  static const String deleteOrder = "api/deleteOrder";
   static const String getMilestonesByChannelUrl = "api/getMilestonesByChannel";
   static const String uploadImageAsPostURL = "api/uploadImageAsPost";
   static const String updateUserprofileUrl = "api/update_user_profile";

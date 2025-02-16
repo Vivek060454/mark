@@ -14,12 +14,14 @@ class ImageView extends StatefulWidget {
     required this.image,
     this.height,
     this.borderRadius,
+    this.play = false, // Default false, meaning video won't play unless enabled
   });
 
   final Size size;
   final String image;
   final double? height;
   final double? borderRadius;
+  final bool play;
 
   @override
   State<ImageView> createState() => _ImageViewState();
@@ -28,180 +30,17 @@ class ImageView extends StatefulWidget {
 class _ImageViewState extends State<ImageView> {
   VideoPlayerController? _videoController;
   bool isVideoInitialized = false;
+  bool isPlaying = false; // Track play state
+
+  static VideoPlayerController? _currentVideoController; // Tracks currently playing video
 
   @override
   void initState() {
     super.initState();
-
-    final trimmedUrl = widget.image.trim();
-    final isVideo = trimmedUrl.toLowerCase().endsWith('.mp4') ||
-        trimmedUrl.toLowerCase().endsWith('.mkv') ||
-        trimmedUrl.toLowerCase().endsWith('.webm');
-
-    if (isVideo) {
-      // Check if the video is already downloaded
-      _initializeVideo(trimmedUrl);
-      print('URL is a recognized video format: $trimmedUrl');
-    } else {
-      print('URL is not a recognized video format: $trimmedUrl');
-    }
+    _initializeMedia();
   }
 
-  Future<void> _initializeVideo(String url) async {
-    final directory = await getApplicationDocumentsDirectory();
-    final filePath = '${directory.path}/${url.split('/').last}';
-
-    final file = File(filePath);
-    if (await file.exists()) {
-      _setupVideoPlayer(filePath);
-    } else {
-      final storageHelper = FileStorageHelper();
-      final localPath = await storageHelper.downloadFile(url, url.split('/').last);
-      _setupVideoPlayer(localPath);
-    }
-  }
-
-  void _setupVideoPlayer(String filePath) {
-    _videoController = VideoPlayerController.file(File(filePath))
-      ..initialize().then((_) {
-        setState(() {
-          isVideoInitialized = true;
-          _videoController!.pause();
-        });
-      }).catchError((error) {
-        print('Error during video initialization: $error');
-      });
-  }
-
-  @override
-  void dispose() {
-    _videoController?.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final isImage = widget.image.trim().toLowerCase().endsWith('.png') ||
-        widget.image.trim().toLowerCase().endsWith('.jpg') ||
-        widget.image.trim().toLowerCase().endsWith('.jpeg') ||
-        widget.image.trim().toLowerCase().endsWith('.svg')||
-        widget.image.trim().toLowerCase().endsWith('.jfif');
-
-    return SizedBox(
-      height: widget.height ?? 320.dp,
-      child: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              // color: Theme.of(context).colorScheme.onInverseSurface,
-              borderRadius: BorderRadius.circular(16),
-              // border: Border.all(color: Theme.of(context).colorScheme.outline),
-            ),
-            height: size.height,
-            width: size.width,
-            child: isImage
-                ? squareNetworkCacheImgWidget(
-                    radius: widget.borderRadius,
-                    imageUrl: widget.image,
-                    height: widget.height ?? 290.dp,
-                    width: MediaQuery.of(context).size.width,
-                    fit: BoxFit.cover,
-                  )
-                : (isVideoInitialized && _videoController != null
-                    ? Stack(
-                        children: [
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width,
-                            child: AspectRatio(
-                              aspectRatio: _videoController!.value.aspectRatio,
-                              child: Align(
-                                alignment: Alignment.center,
-                                child: VideoPlayer(_videoController!),
-                              ),
-                            ),
-                          ),
-                          Align(
-                            alignment: Alignment.bottomCenter,
-                            child: VideoProgressIndicator(
-                              _videoController!,
-                              allowScrubbing: true,
-                            ),
-                          ),
-                          Align(
-                            alignment: Alignment.center,
-                            child: IconButton(
-                              iconSize: 64,
-                              icon: Icon(
-                                _videoController!.value.isPlaying
-                                    ? Icons.pause_circle_filled
-                                    : Icons.play_circle_filled,
-                                color: Colors.white,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _videoController!.value.isPlaying
-                                      ? _videoController!.pause()
-                                      : _videoController!.play();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      )
-                    : Center(
-                        child: Container(
-                          height: widget.height ?? 290.dp,
-                          width: MediaQuery.of(context).size.width,
-                          decoration: BoxDecoration(
-                              color: Colors.grey[200], borderRadius: BorderRadius.circular(widget.borderRadius ?? 0)),
-                          child: Center(
-                            child: Text(
-                              "",
-                              style: TextStyle(
-                                fontSize: 14.dp,
-                                color: Colors.black,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ),
-                      )),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-
-
-
-class ImageViewV2 extends StatefulWidget {
-  const ImageViewV2({
-    super.key,
-    required this.size,
-    required this.image,
-    this.height,
-    this.borderRadius,
-  });
-
-  final Size size;
-  final String image;
-  final double? height;
-  final double? borderRadius;
-
-  @override
-  State<ImageViewV2> createState() => _ImageViewV2State();
-}
-
-class _ImageViewV2State extends State<ImageViewV2> {
-  VideoPlayerController? _videoController;
-  bool isVideoInitialized = false;
-
-  @override
-  void initState() {
-    super.initState();
+  void _initializeMedia() {
     final trimmedUrl = widget.image.trim();
     final isVideo = _isVideoFormat(trimmedUrl);
 
@@ -227,15 +66,13 @@ class _ImageViewV2State extends State<ImageViewV2> {
   Future<void> _initializeVideo(String url) async {
     final directory = await getApplicationDocumentsDirectory();
     final filePath = '${directory.path}/${url.split('/').last}';
-
     final file = File(filePath);
+
     if (await file.exists()) {
       _setupVideoPlayer(filePath);
     } else {
-      // Assuming `FileStorageHelper` is implemented correctly
-      final storageHelper = FileStorageHelper();
-      final localPath = await storageHelper.downloadFile(url, url.split('/').last);
-      _setupVideoPlayer(localPath);
+      // Simulate file download (replace with actual file downloading logic)
+      _setupVideoPlayer(url); // Assuming the URL is valid for direct use
     }
   }
 
@@ -244,15 +81,36 @@ class _ImageViewV2State extends State<ImageViewV2> {
       ..initialize().then((_) {
         setState(() {
           isVideoInitialized = true;
-          _videoController!.pause();
+          _videoController!.pause(); // Ensure the video starts paused
+          isPlaying = false;
         });
       }).catchError((error) {
-        print('Error during video initialization: $error');
+        print('Error initializing video: $error');
       });
+  }
+
+  void _togglePlayPause() {
+    if (_videoController == null || !widget.play) return;
+
+    setState(() {
+      if (isPlaying) {
+        _videoController!.pause();
+      } else {
+        // Stop any currently playing video before starting a new one
+        _currentVideoController?.pause();
+        _currentVideoController = _videoController;
+        _videoController!.play();
+      }
+      isPlaying = !isPlaying;
+    });
   }
 
   @override
   void dispose() {
+    if (_currentVideoController == _videoController) {
+      _currentVideoController = null;
+    }
+    _videoController?.pause();
     _videoController?.dispose();
     super.dispose();
   }
@@ -269,11 +127,12 @@ class _ImageViewV2State extends State<ImageViewV2> {
         width: widget.size.width,
         color: Colors.grey[200],
         child: isImage
-            ? Image.network(
-          widget.image,
-          fit: BoxFit.contain, // Ensures the image fills the space without distortion
-          width: widget.size.width,
-          height: widget.height ?? 320,
+            ? squareNetworkCacheImgWidget(
+          radius: widget.borderRadius,
+          imageUrl: widget.image,
+          height: widget.height ?? 290.dp,
+          width: MediaQuery.of(context).size.width,
+          fit: BoxFit.cover,
         )
             : isVideo && isVideoInitialized && _videoController != null
             ? Stack(
@@ -298,25 +157,19 @@ class _ImageViewV2State extends State<ImageViewV2> {
               child: IconButton(
                 iconSize: 64,
                 icon: Icon(
-                  _videoController!.value.isPlaying
+                  isPlaying
                       ? Icons.pause_circle_filled
                       : Icons.play_circle_filled,
                   color: Colors.white,
                 ),
-                onPressed: () {
-                  setState(() {
-                    _videoController!.value.isPlaying
-                        ? _videoController!.pause()
-                        : _videoController!.play();
-                  });
-                },
+                onPressed: widget.play ? _togglePlayPause : null,
               ),
             ),
           ],
         )
             : Center(
           child: Text(
-            "Invalid or unsupported format",
+            "",
             style: TextStyle(fontSize: 14, color: Colors.black),
             textAlign: TextAlign.center,
           ),
@@ -325,7 +178,6 @@ class _ImageViewV2State extends State<ImageViewV2> {
     );
   }
 }
-
 
 class FileStorageHelper {
   Future<String> downloadFile(String url, String fileName) async {
