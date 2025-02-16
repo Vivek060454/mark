@@ -29,7 +29,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
         .teamMemberService(rlID: AppSharedPreference.getRlId.toString())
         .then((value) {
       if (_isMounted) {
-        // navigateToBottom();
+        navigateToBottom();
       }
     });
   }
