@@ -23,6 +23,7 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 import '../../../helper/check_internet_connection.dart';
+import '../../../utils/navigation/navigation.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -418,6 +419,22 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                     : const SizedBox(),
                           ),
                         SizedBox(height: 4.h),
+
+                        // Align(
+                        //   alignment: Alignment.topRight,
+                        //   child: MyRippleEffectWidget(
+                        //       onTap: (){
+                        //         Get.toNamed(
+                        //          Routes.registeredScreen
+                        //         );
+                        //       },
+                        //       child: Padding(
+                        //         padding: const EdgeInsets.symmetric(horizontal: 19),
+                        //         child: AppText(text: 'Registered ?',color: AppColors.primaryColor1,fontSize: 14.dp,fontWeight: FontWeight.w400,),
+                        //       )),
+                        // ),
+                        // SizedBox(height: 1.h),
+
                         Padding(
                           padding: const EdgeInsets.only(left: 12.0),
                           child: MyRippleEffectWidget(

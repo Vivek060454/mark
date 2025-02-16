@@ -15,6 +15,7 @@ import 'package:mark_app/module/splash/screen/splash_screen.dart';
 import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 import '../../module/Notification/notification_screen.dart';
+import '../../module/authentication/screen/registered_screen.dart';
 import '../../module/camera_module/screen/face_detect_camera_screen.dart';
 import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/chatroom/screen/single_chat_room.dart';
@@ -53,6 +54,7 @@ mixin Routes {
 
   static const String languageScreen = '/languageScreen';
   static const String ouScreenFromProfile = '/ouScreenFromProfile';
+  static const String registeredScreen = '/registeredScreen';
 
 
 
@@ -182,5 +184,10 @@ mixin Routes {
       transition: defaultTransition,
     ),
 
+    GetPage<dynamic>(
+      name: registeredScreen,
+      page: () =>  const RegisteredScreen(),
+      transition: defaultTransition,
+    ),
   ];
 }

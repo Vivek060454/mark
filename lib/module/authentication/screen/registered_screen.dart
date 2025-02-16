@@ -1,0 +1,619 @@
+import 'dart:developer';
+
+import 'package:country_code_picker/country_code_picker.dart';
+import 'package:crisp_chat/crisp_chat.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/helper/snackbar_helper.dart';
+import 'package:mark_app/model/ou_model.dart';
+import 'package:mark_app/module/authentication/controller/auth_controller.dart';
+import 'package:mark_app/module/authentication/controller/resgister_controller.dart';
+import 'package:mark_app/module/authentication/screen/otp_dialog.dart';
+import 'package:mark_app/module/authentication/screen/terms_screen.dart';
+import 'package:mark_app/module/authentication/widget/login_textfield.dart';
+import 'package:mark_app/module/profile/controller/profile_controller.dart';
+import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/strings_utils.dart';
+import 'package:mark_app/widgets/app_text.dart';
+import 'package:mark_app/widgets/custom_button.dart';
+import 'package:mark_app/widgets/dot_wave.dart';
+import 'package:mark_app/widgets/icon_widget.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
+import 'package:mark_app/widgets/tag_line_loader.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
+
+import '../../../helper/check_internet_connection.dart';
+import '../../../model/country_model.dart';
+import '../../../model/ou_liast_model.dart';
+import '../../../widgets/drop_dpwn.dart';
+
+class RegisteredScreen extends StatefulWidget {
+  const RegisteredScreen({super.key});
+
+  @override
+  State<RegisteredScreen> createState() => _RegisteredScreenState();
+}
+
+class _RegisteredScreenState extends State<RegisteredScreen> {
+  final RegisterControllerController registerControllerController = Get.find();
+
+  @override
+  void initState() {
+    registerControllerController.getOuApi();
+    super.initState();
+  }
+  @override
+  void dispose() {
+    registerControllerController.clearAll();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(60.dp),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: AppBar(
+            elevation: 0,
+            backgroundColor: AppColors.white,
+            leadingWidth: 30.dp,
+            leading: GestureDetector(
+              onTap: () => Navigator.pop(context),
+              child: SvgPicture.asset(
+                fit: BoxFit.scaleDown,
+                IconsAsset.back,
+              ),
+            ),
+          ),
+        ),
+      ),
+      resizeToAvoidBottomInset: true,
+      body: SafeArea(
+          child: Obx(() => registerControllerController.isOuLoading.value
+              ? const CircularLoader()
+              : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        IconWidget(
+                          image: IconsAsset.mark,
+                          height: MediaQuery.of(context).size.height * 0.1,
+                        ),
+                        Center(
+                            child: AppText(
+                          text: 'Registered',
+                          color: AppColors.shadeGrey1Color,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 22.dp,
+                        )),
+                        Divider(),
+                        AppText(
+                          text: 'Enter your first Name',
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.01,
+                        ),
+                        LoginTextField(
+                          keyboardType: TextInputType.text,
+                          textInputAction: TextInputAction.next,
+                          onTapOutSide: (PointerDownEvent pony) {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                          },
+                          controller: registerControllerController.firstName,
+                          onChanged: (val) {
+                            if (val.isEmpty) {
+                              return 'Enter first Name';
+                            } else {
+                              return null;
+                            }
+                          },
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.015,
+                        ),
+                        AppText(
+                          text: 'Enter your last Name',
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.01,
+                        ),
+                        LoginTextField(
+                          keyboardType: TextInputType.text,
+                          textInputAction: TextInputAction.next,
+                          onTapOutSide: (PointerDownEvent pony) {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                          },
+                          controller: registerControllerController.lastName,
+                          onChanged: (val) {
+                            if (val.trim().isEmpty) {
+                              registerControllerController.isEmailValid.value =
+                                  0;
+
+                              return 'Enter Email';
+                            } else if (!RegExp(
+                                    r'^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*\.[a-zA-Z]{2,}$')
+                                .hasMatch(val.trim())) {
+                              registerControllerController.isEmailValid.value =
+                                  0;
+
+                              return 'Enter a valid email address';
+                            } else {
+                              registerControllerController.isEmailValid.value =
+                                  1;
+                              return null;
+                            }
+                          },
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.015,
+                        ),
+                        AppText(
+                          text: 'Enter email id',
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.01,
+                        ),
+                        LoginTextField(
+                          maxLength: 120,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          onTapOutSide: (PointerDownEvent pony) {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                          },
+                          controller:
+                              registerControllerController.registerIdEmail,
+                          onChanged: (val) {
+                            registerControllerController
+                                .isValidEmail(val.trim());
+                          },
+                          // maxLength: 120,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.015,
+                        ),
+                        registerControllerController.verifiedFlag.value?Container():     AppText(
+                          text:
+                              registerControllerController.isEmailValid.value ==
+                                      0
+                                  ? ''
+                                  : 'Verify Email',
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey,
+                        ),
+                        SizedBox(
+                          height:
+                              registerControllerController.isEmailValid.value ==
+                                      0
+                                  ? 0
+                                  : MediaQuery.of(context).size.height * 0.01,
+                        ),
+                        registerControllerController.verifiedFlag.value
+                            ? Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 19, vertical: 11),
+                                decoration: BoxDecoration(
+                                    color: registerControllerController
+                                                .isEmailValid.value ==
+                                            0
+                                        ? AppColors.shadeGrey1Color
+                                        : AppColors.primaryColor1,
+                                    borderRadius: BorderRadius.circular(8)),
+                                child: AppText(
+                                  text: 'Verified',
+                                  color: AppColors.white,
+                                ),
+                              )
+                            : Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  registerControllerController
+                                              .isEmailValid.value ==
+                                          0
+                                      ? Container()
+                                      : SizedBox(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.6,
+                                          child: LoginTextField(
+                                            maxLength: 6,
+                                            keyboardType: TextInputType.number,
+                                            textInputAction:
+                                                TextInputAction.next,
+                                            onTapOutSide:
+                                                (PointerDownEvent pony) {
+                                              FocusManager.instance.primaryFocus
+                                                  ?.unfocus();
+                                            },
+                                            controller:
+                                                registerControllerController
+                                                    .otpCon,
+                                            onChanged: (val) {
+                                              if (val.trim().isEmpty) {
+                                                return 'Enter OTP';
+                                              } else if (val.length != 6 ||
+                                                  !RegExp(r'^\d{6}$')
+                                                      .hasMatch(val)) {
+                                                return 'Enter a valid 6-digit OTP';
+                                              }
+                                              return null;
+                                            },
+
+                                            // maxLength: 120,
+                                          ),
+                                        ),
+                                  registerControllerController
+                                          .isOtpLoading.value
+                                      ? const WaveDots()
+                                      : Center(
+                                          child: MyRippleEffectWidget(
+                                            onTap:
+                                                registerControllerController
+                                                            .isEmailValid
+                                                            .value ==
+                                                        0
+                                                    ? null
+                                                    : () {
+                                                        if (registerControllerController
+                                                            .getOtPFlag.value) {
+                                                          registerControllerController
+                                                              .getVerifyController(
+                                                                  emailId:
+                                                                      registerControllerController
+                                                                          .registerIdEmail
+                                                                          .text,
+                                                                  otp: registerControllerController
+                                                                      .otpCon
+                                                                      .text);
+                                                        } else {
+                                                          registerControllerController
+                                                              .getOtpController(
+                                                                  emailId: registerControllerController
+                                                                      .registerIdEmail
+                                                                      .text);
+                                                        }
+                                                      },
+                                            child: Align(
+                                              alignment: Alignment.topRight,
+                                              child: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 19, vertical: 11),
+                                                decoration: BoxDecoration(
+                                                    color:
+                                                        registerControllerController
+                                                                    .isEmailValid
+                                                                    .value ==
+                                                                0
+                                                            ? AppColors
+                                                                .shadeGrey1Color
+                                                            : AppColors
+                                                                .primaryColor1,
+                                                    borderRadius:
+                                                        BorderRadius.circular(8)),
+                                                child: AppText(
+                                                  text:
+                                                      registerControllerController
+                                                              .getOtPFlag.value
+                                                          ? 'Verify Otp'
+                                                          : 'Get Otp',
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        )
+                                ],
+                              ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.025,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.01,
+                        ),
+                        LoginTextField(
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.done,
+                          onTapOutSide: (PointerDownEvent pony) {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                          },
+                          controller:
+                              registerControllerController.registerIdPhone,
+                          textInputFormatter: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(16)
+                          ],
+                          onChanged: (val) {
+                            if (val.length >= 6) {
+                              registerControllerController
+                                  .validatePhoneNumber();
+                            } else {
+                              // authController.isPhoneValid.value = 0;
+                            }
+                          },
+                          prefixIcon: Theme(
+                            data: Theme.of(context).copyWith(
+                              splashColor: AppColors.transparent,
+                              highlightColor: AppColors.transparent,
+                            ),
+                            child: CountryCodePicker(
+                              flagWidth: 20,
+                              onChanged: (data) {
+                                if (data.toString() != 'null') {
+                                  registerControllerController.ISOCode.value =
+                                      data.code ?? '';
+                                  registerControllerController.dialCode.value =
+                                      data.dialCode ?? '';
+                                }
+                                if (registerControllerController
+                                        .registerIdPhone.text
+                                        .trim()
+                                        .length >=
+                                    6) {
+                                  registerControllerController
+                                      .validatePhoneNumber();
+                                }
+                              },
+                              initialSelection:
+                                  registerControllerController.ISOCode.value,
+                              textStyle: TextStyle(
+                                color: AppColors.blackTF,
+                                fontSize: 15.3.dp,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: AppString.fontFamilyName,
+                              ),
+                              comparator: (a, b) {
+                                int numA = int.tryParse(
+                                        a.dialCode!.replaceAll("+", "")) ??
+                                    0;
+                                int numB = int.tryParse(
+                                        b.dialCode!.replaceAll("+", "")) ??
+                                    0;
+                                return numA
+                                    .compareTo(numB); // Sorting numerically
+                              },
+                              showCountryOnly: false,
+                              showOnlyCountryWhenClosed: false,
+                              alignLeft: false,
+                              showDropDownButton: true,
+                              padding: EdgeInsets.zero,
+                              margin:
+                                  const EdgeInsets.only(right: 10, left: 10),
+                              searchDecoration: InputDecoration(
+                                enabled: true,
+                                contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 12.0, horizontal: 16),
+                                fillColor: AppColors.loginTF,
+                                border: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(5)),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textFieldBorderColor
+                                          .withOpacity(0.6),
+                                      width: 1),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(5)),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textFieldBorderColor
+                                          .withOpacity(0.6),
+                                      width: 1),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(5)),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textFieldBorderColor
+                                          .withOpacity(0.6),
+                                      width: 1),
+                                ),
+                                disabledBorder: OutlineInputBorder(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(5)),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textFieldBorderColor
+                                          .withOpacity(0.6),
+                                      width: 1),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.02,
+                        ),
+                        AppText(
+                          text: 'Select Ou',
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.01,
+                        ),
+                        CustomDropdownWidgetV2<OuDatum>(
+                          hintText: 'Select Ou',
+                          dropdownItems: registerControllerController
+                                  .ouModel.value.ouData ??
+                              [],
+                          itemLabel: (OuDatum ou) => ou.acronynms ?? '',
+                          onChanged: (OuDatum? selectedOu) {
+                            if (selectedOu != null) {
+                              registerControllerController.selectedOU.value =
+                                  selectedOu.acronynms;
+                              registerControllerController.ouId.value =
+                                  selectedOu.id ?? 0;
+                              registerControllerController
+                                  .selectedCountry.value = null;
+
+                              registerControllerController.countryId.value = 0;
+                              registerControllerController
+                                  .geCountryApi(selectedOu.id ?? 0);
+                            }
+                          },
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.02,
+                        ),
+                        registerControllerController.selectedOU.value == null
+                            ? Container()
+                            : registerControllerController
+                                    .isCountryLoading.value
+                                ? Container()
+                                : (registerControllerController
+                                                .countryModel.value.ouData ??
+                                            [])
+                                        .isEmpty
+                                    ? Center(child: AppText(text: 'No Country'))
+                                    : Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          AppText(
+                                            text: 'Select Country',
+                                            fontSize: 14.dp,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.grey,
+                                          ),
+                                          SizedBox(
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
+                                                0.01,
+                                          ),
+                                          CustomDropdownWidgetV2<CountryDatum>(
+                                            hintText: 'Select Country',
+                                            dropdownItems:
+                                                registerControllerController
+                                                        .countryModel
+                                                        .value
+                                                        .ouData ??
+                                                    [],
+                                            itemLabel: (CountryDatum country) =>
+                                                country.name ?? '',
+                                            onChanged:
+                                                (CountryDatum? selectedOu) {
+                                              if (selectedOu != null) {
+                                                registerControllerController
+                                                    .selectedCountry
+                                                    .value = selectedOu.name;
+                                              }
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.02,
+                        ),
+                        MyRippleEffectWidget(
+                          onTap: registerControllerController
+                                  .isORegisterLoading.value
+                              ? null
+                              : () {
+                                  if (registerControllerController
+                                          .firstName.value.text ==
+                                      '') {
+                                    AppSnackBar.showSnackBar(
+                                      title: AppString().errorWord,
+                                      message: 'Enter first Name',
+                                    );
+                                  } else if (registerControllerController
+                                          .lastName.value.text ==
+                                      '') {
+                                    AppSnackBar.showSnackBar(
+                                      title: AppString().errorWord,
+                                      message: 'Enter last Name',
+                                    );
+                                  } else if (registerControllerController
+                                          .registerIdEmail.value.text ==
+                                      '') {
+                                    AppSnackBar.showSnackBar(
+                                      title: AppString().errorWord,
+                                      message: 'Enter email',
+                                    );
+                                  } else if (registerControllerController
+                                          .selectedOU.value ==
+                                      '') {
+                                    AppSnackBar.showSnackBar(
+                                      title: AppString().errorWord,
+                                      message: 'Select Ou',
+                                    );
+                                  } else if (registerControllerController
+                                          .selectedCountry.value ==
+                                      '') {
+                                    AppSnackBar.showSnackBar(
+                                      title: AppString().errorWord,
+                                      message: 'Select Country',
+                                    );
+                                  } else if (registerControllerController
+                                          .verifiedFlag.value ==
+                                      false) {
+                                    AppSnackBar.showSnackBar(
+                                      title: AppString().errorWord,
+                                      message: 'Verify Otp',
+                                    );
+                                  } else {
+                                    registerControllerController.registeredController(
+                                        firstName: registerControllerController
+                                            .firstName.value.text,
+                                        lastname: registerControllerController
+                                            .lastName.value.text,
+                                        ouId: registerControllerController
+                                            .ouId.value,
+                                        countryId: registerControllerController
+                                            .countryId.value,
+                                        email: registerControllerController
+                                            .registerIdEmail.value.text,
+                                        phoneCode: registerControllerController
+                                            .dialCode.value,
+                                        mobile: registerControllerController
+                                            .registerIdPhone.value.text);
+                                  }
+                                },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 8),
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                                color: AppColors.primaryColor1,
+                                borderRadius: BorderRadius.circular(8)),
+                            child: Center(
+                                child: registerControllerController
+                                        .isORegisterLoading.value
+                                    ? WaveDots()
+                                    : AppText(
+                                        text: 'Submit',
+                                        color: AppColors.white,
+                                        fontSize: 16.dp,
+                                        fontWeight: FontWeight.w400,
+                                      )),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ))),
+    );
+  }
+}

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:mark_app/helper/internet_helper_realtime_controller.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
+import 'package:mark_app/module/authentication/controller/resgister_controller.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
@@ -21,6 +22,7 @@ class AppBidding extends Bindings {
 
     Get.put<NetworkController>(NetworkController());
     Get.put<AuthController>(AuthController());
+    Get.put<RegisterControllerController>(RegisterControllerController());
     Get.put<BottomNavController>(BottomNavController());
     Get.put<SelectLanguageAndAvatarController>(SelectLanguageAndAvatarController());
     Get.put<ProfileController>(ProfileController());
