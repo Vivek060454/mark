@@ -41,7 +41,6 @@ class _HomeScoreCardDetailState extends State<HomeScoreCardDetail> with SingleTi
       duration: const Duration(seconds: 2),
     )..repeat();
 
-    print("hello1");
     _gradientAnimation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: _controller, curve: Curves.linear),
     );
@@ -146,7 +145,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              BlinkingDot(),
+              const BlinkingDot(),
               AppText(
                 text: ' ${AppString().live} ',
                 fontSize: 11.dp,
@@ -306,7 +305,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      BlinkingDot(),
+                      const BlinkingDot(),
                       FontSizeAnimation(),
                       // AppText(
                       //   text: ' ${AppString().live}  ',
@@ -433,8 +432,8 @@ class BorderPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
-      ..shader = SweepGradient(
-        colors: const [
+      ..shader = const SweepGradient(
+        colors: [
           AppColors.dashboardColor,
 
           AppColors.lightOrangeColor,
@@ -445,7 +444,7 @@ class BorderPainter extends CustomPainter {
 
           // Loop back to the start for smoothness
         ],
-        stops: const [
+        stops: [
           0.0,
           0.25,
           0.5,
@@ -494,7 +493,7 @@ class _FontSizeAnimationState extends State<FontSizeAnimation>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: Duration(seconds: 2),
+      duration: const Duration(seconds: 2),
     )..repeat(reverse: true);
 
     _animation = Tween<double>(begin: 16.0, end: 15.0).animate(_controller);
@@ -915,6 +914,8 @@ class _FontSizeAnimationState extends State<FontSizeAnimation>
 //   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 // }
 class BlinkingDot extends StatefulWidget {
+  const BlinkingDot({super.key});
+
   @override
   _BlinkingDotState createState() => _BlinkingDotState();
 }
@@ -955,6 +956,8 @@ class _BlinkingDotState extends State<BlinkingDot> with SingleTickerProviderStat
 }
 
 class AnimatedTextSize extends StatefulWidget {
+  const AnimatedTextSize({super.key});
+
   @override
   _AnimatedTextSizeState createState() => _AnimatedTextSizeState();
 }

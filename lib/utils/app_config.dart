@@ -44,6 +44,15 @@ class AppConfig {
 
   static const String getHomeImagesUrl = "api/getHomeImages";
   static const String ouUrl = "api/operational_units";
+  static const String ouUrlList = "api/getOUList";
+
+  static const String getCountriesByOU = "api/getcountryOUList";
+  static const String getEmailOtp = "api/send_otp_to_verify_email";
+  static const String verifyEmail = "api/verify_email";
+  static const String registered = "api/user_registration";
+
+
+
   static const String hashtagUrl = "api/hashtags";
 
   static const String connectTypeUrl = "api/connect_hub_types";

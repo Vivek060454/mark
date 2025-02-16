@@ -17,7 +17,6 @@ import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
-import '../../executions/screen/animate_circle.dart';
 
 class SelectAvatarScreen extends StatefulWidget {
   const SelectAvatarScreen({super.key});
@@ -118,7 +117,7 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                           if ((argument ?? '') == 'profile')
                             GestureDetector(
                                 onTap: () => Navigator.pop(context),
-                                child: Icon(
+                                child: const Icon(
                                   Icons.arrow_back,
                                   // size: 40.dp,
                                 )),
@@ -132,8 +131,8 @@ class _SelectAvatarScreenState extends State<SelectAvatarScreen> {
                           // ),
                           SizedBox(height:  MediaQuery.of(context).size.height * 0.12),
                           // AnimatedAvatar(),
-                          Center(
-                            child: const AnimatedAvatar(),
+                          const Center(
+                            child: AnimatedAvatar(),
                           ),
                           SizedBox(height:  MediaQuery.of(context).size.height * 0.02),
                           Align(

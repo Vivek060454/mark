@@ -354,7 +354,7 @@ class _TaskScreenState extends State<TaskScreen> {
           right: 0,
           child: Row(
             children: [
-              Column(
+              const Column(
                 children: [AppText(text: 'text'), AppText(text: 'text')],
               ),
               SizedBox(width: MediaQuery.sizeOf(context).width / 2),

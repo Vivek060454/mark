@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +22,6 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../home/controller/home_controller.dart';
 import '../../home/widget/menu_option_widget.dart';
-import 'mit_task_form_screen.dart';
 
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key});
@@ -842,32 +840,74 @@ class OrderItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (status.toUpperCase() != 'COMPLETED')
-                  Center(
-                    child: GestureDetector(
-                      onTap: onTap,
-                      child: Container(
-                        decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.red,width: 2),
-                            borderRadius: BorderRadius.circular(5)),
-                        child: Padding(
-                          padding: const EdgeInsets.all(4.0),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.edit,
-                                color: AppColors.redColor,
-                              ),
-                              AppText(
-                                text: AppString().editWithSpace,
-                                color: AppColors.redColor,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12.dp,
-                              ),
-                            ],
-                          ),
+                // if (status.toUpperCase() != 'COMPLETED')
+                Center(
+                  child: GestureDetector(
+                    onTap: onTap,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.red, width: 2),
+                          borderRadius: BorderRadius.circular(5)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4.0),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.edit,
+                              color: AppColors.redColor,
+                            ),
+                            AppText(
+                              text: AppString().editWithSpace,
+                              color: AppColors.redColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12.dp,
+                            ),
+                          ],
                         ),
                       ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Center(
+                  child: GestureDetector(
+                    onTap: () {
+                      Get.defaultDialog(
+                        contentPadding: const EdgeInsets.all(18),
+                        title: AppString().confirmation,
+                        middleText: AppString().deleteConfirmation,
+                        confirmTextColor: Colors.white,
+                        cancelTextColor: Colors.black,
+                        actions: [
+                          ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.red),
+                              onPressed: () {
+                                onDelete(); // Call the delete function if user confirms
+                                Get.back(); // Close the dialog
+                              },
+                              child: AppText(
+                                  text: AppString().yes,
+                                  color: AppColors.white)),
+                          SizedBox(
+                            width: MediaQuery.sizeOf(context).width / 5,
+                          ),
+                          ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.grey),
+                              onPressed: () {
+                                Get.back(); // Close the dialog
+                              },
+                              child: AppText(
+                                text: AppString().no,
+                                color: AppColors.white,
+                              ))
+                        ],
+                      );
+                    },
+                    child: const Icon(
+                      Icons.delete,
+                      color: AppColors.redColor,
                     ),
                   ),
               ],

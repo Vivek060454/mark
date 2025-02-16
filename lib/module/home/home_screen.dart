@@ -110,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen>
                       : MediaQuery.of(context).size.width * 0.3,
                   title: homeController.currentHeight.value ==
                           MediaQuery.of(context).size.height * 0.88
-                      ? Center(
+                      ? const Center(
                           child: HomeScoreCardDetail(
                           animatedContainer: true,
                         ))
@@ -450,7 +450,7 @@ class _HomeScreenState extends State<HomeScreen>
                                       ),
                                     ),
                           Obx(() => homeController.isLoadingOncePost.value
-                              ? CircularLoader()
+                              ? const CircularLoader()
                               : (homeController
                                               .postModel.value.postData?.data ??
                                           [])

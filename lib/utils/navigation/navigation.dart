@@ -4,7 +4,6 @@ import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.d
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
 import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
@@ -16,6 +15,7 @@ import 'package:mark_app/module/splash/screen/splash_screen.dart';
 import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 import '../../module/Notification/notification_screen.dart';
+import '../../module/authentication/screen/registered_screen.dart';
 import '../../module/camera_module/screen/face_detect_camera_screen.dart';
 import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/chatroom/screen/single_chat_room.dart';
@@ -54,6 +54,7 @@ mixin Routes {
 
   static const String languageScreen = '/languageScreen';
   static const String ouScreenFromProfile = '/ouScreenFromProfile';
+  static const String registeredScreen = '/registeredScreen';
 
 
 
@@ -127,7 +128,7 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: mitTaskFormScreen,
-      page: () => TaskFormScreenV2(
+      page: () => const TaskFormScreenV2(
         isEdit: false,
       ),
       transition: defaultTransition,
@@ -183,5 +184,10 @@ mixin Routes {
       transition: defaultTransition,
     ),
 
+    GetPage<dynamic>(
+      name: registeredScreen,
+      page: () =>  const RegisteredScreen(),
+      transition: defaultTransition,
+    ),
   ];
 }

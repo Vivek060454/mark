@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
@@ -645,7 +644,7 @@ class _DialogPostState extends State<DialogPost> {
 class VideoThumbnailWidget extends StatefulWidget {
   final String videoPath;
 
-  const VideoThumbnailWidget({Key? key, required this.videoPath}) : super(key: key);
+  const VideoThumbnailWidget({super.key, required this.videoPath});
 
   @override
   _VideoThumbnailWidgetState createState() => _VideoThumbnailWidgetState();

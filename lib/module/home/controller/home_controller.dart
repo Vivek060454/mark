@@ -2010,6 +2010,7 @@ class HomeController extends GetxController {
 
   Future<void> getOuApi() async {
     try {
+
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOuLoading.value = false;

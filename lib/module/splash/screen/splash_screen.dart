@@ -1,18 +1,14 @@
-import 'dart:developer';
 import 'dart:io';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:lottie/lottie.dart';
 import 'package:mark_app/module/splash/controller/splash_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
-import 'package:mark_app/widgets/line_animation/line_animation.dart';
 import 'package:upgrader/upgrader.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -139,7 +135,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     return Scaffold(
       backgroundColor: AppColors.white,
       body: UpgradeAlert(
-        upgrader: Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+        upgrader: Upgrader(durationUntilAlertAgain: const Duration(seconds: 2)),
         dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
         barrierDismissible: false,
         showIgnore: false,
@@ -230,7 +226,7 @@ class _SplashScreenV2State extends State<SplashScreenV2> with SingleTickerProvid
     return Scaffold(
       backgroundColor: AppColors.white,
       body: UpgradeAlert(
-        upgrader: Upgrader(durationUntilAlertAgain: Duration(seconds: 2)),
+        upgrader: Upgrader(durationUntilAlertAgain: const Duration(seconds: 2)),
         dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
         barrierDismissible: false,
         showIgnore: false,
@@ -254,7 +250,7 @@ class _SplashScreenV2State extends State<SplashScreenV2> with SingleTickerProvid
                   const SizedBox(height: 4),
                   SizedBox(
                     height: screenHeight*0.4,
-                    child: IconWidget(image: IconsAsset.splashIcon)
+                    child: const IconWidget(image: IconsAsset.splashIcon)
                   ),
                   const SizedBox(height: 40),
                   const Spacer(),

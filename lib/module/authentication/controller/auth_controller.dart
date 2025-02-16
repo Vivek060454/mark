@@ -26,16 +26,18 @@ class AuthController extends GetxController {
 
 
   RxBool isLoading = false.obs;
+  RxBool hasError = false.obs;
+
   RxBool isOTPFilled = false.obs;
   RxString ISOCode = 'IN'.obs;
   RxString dialCode = '+91'.obs;
+  RxInt isPhoneValid = 0.obs;
+
   RxBool termsAgree = true.obs;
   RxBool privacyAgree = true.obs;
-  RxBool hasError = false.obs;
   Rx<LoginModel> loginModel = LoginModel().obs;
   RxInt tabIndex = 0.obs;
   RxInt isEmailValid = 0.obs;
-  RxInt isPhoneValid = 0.obs;
   RxInt resendTimer = 90.obs;
   Timer? _timer;
 
@@ -112,11 +114,14 @@ class AuthController extends GetxController {
             // );
             // Get.toNamed(Routes.verifyOtpScreen, arguments: model);
           } else {
+
             hasError.value = true;
             AppSnackBar.showSnackBar(
               title: json["title"] ?? AppString().errorWord,
               message: json["message"],
             );
+            handleResponse(json,loginId);
+
           }
         } else if (response.statusCode == 500) {
           hasError.value = true;
@@ -151,6 +156,21 @@ class AuthController extends GetxController {
       log("getOtpController e:- $e st:- $st");
     } finally {
       isLoading.value = false;
+    }
+  }
+  Future<void> handleResponse(Map<String, dynamic> jsonResponse, String userEmail) async {
+    if (jsonResponse["not_registered"] == 1) {
+      if (userEmail.contains("coca-cola.com")) {
+        await  Future.delayed(Duration(milliseconds: 500),((){
+          Get.toNamed(Routes.registeredScreen);
+
+        }));
+      } else {
+        print("Email does not match, no navigation.");
+      }
+    } else {
+
+      print("Message is not 1, no navigation.");
     }
   }
 

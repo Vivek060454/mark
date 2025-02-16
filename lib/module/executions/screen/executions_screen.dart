@@ -818,7 +818,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                             .size
                                                             .width,
                                                         imageUrl:
-                                                            gallery.media?[0] ?? '',
+                                                        gallery.media?.isNotEmpty == true ? gallery.media![0] : '',
                                                         radius: 8,
                                                       ),
                                                       // Comment icon

@@ -771,7 +771,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                 ),
                                               ],
                                             ),
-                                            Spacer(),
+                                            const Spacer(),
                                             GestureDetector(
                                               onTap: () {
                                                 setState(() {
@@ -779,20 +779,20 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                 });
                                               },
                                               child: Container(
-                                                  padding: EdgeInsets.all(10),
+                                                  padding: const EdgeInsets.all(10),
                                                   decoration: BoxDecoration(
                                                     color: AppColors.white,
                                                     borderRadius: BorderRadius.circular(10),
                                                     boxShadow: [
                                                       BoxShadow(
                                                         color: AppColors.black.withOpacity(0.2),
-                                                        offset: Offset(0, 2),
+                                                        offset: const Offset(0, 2),
                                                         spreadRadius: 3,
                                                         blurRadius: 2,
                                                       ),
                                                     ],
                                                   ),
-                                                  child: IconWidget(image: IconsAsset.arrowSpread)),
+                                                  child: const IconWidget(image: IconsAsset.arrowSpread)),
                                             ),
                                           ],
                                         ),
@@ -801,7 +801,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                   ),
                                 ),
                                 backWidget: Container(
-                                  margin: EdgeInsets.all(2),
+                                  margin: const EdgeInsets.all(2),
                                   height: screenHeight * 0.45,
                                   width: screenWidth * 0.9,
                                   decoration: BoxDecoration(
@@ -813,7 +813,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             ? AppColors.green
                                             : AppColors.red),
                                   ),
-                                  padding: EdgeInsets.all(15),
+                                  padding: const EdgeInsets.all(15),
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
@@ -833,7 +833,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             fontWeight: FontWeight.w600,
                                             fontFamily: AppString.aBeeZeeFont,
                                           ),
-                                          Spacer(),
+                                          const Spacer(),
                                           GestureDetector(
                                             onTap: () {
                                               setState(() {
@@ -844,14 +844,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           ),
                                         ],
                                       ),
-                                      SizedBox(height: 5),
+                                      const SizedBox(height: 5),
                                       AppText(
                                         text: data?.title ?? "",
                                         fontWeight: FontWeight.w400,
                                         fontSize: 14.dp,
                                         color: AppColors.bottomTextColor,
                                       ),
-                                      SizedBox(height: 5),
+                                      const SizedBox(height: 5),
                                       Row(
                                         children: [
                                           if (data?.link != null && data?.taskTypeId.toString() == '5')
@@ -875,7 +875,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             ),
                                         ],
                                       ),
-                                      SizedBox(height: 5),
+                                      const SizedBox(height: 5),
                                       ...List.generate(
                                         data?.milestoneoptions?.length ?? 0,
                                         (optionIndex) {
@@ -897,7 +897,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           );
                                         },
                                       ),
-                                      Spacer(),
+                                      const Spacer(),
                                       if (data?.taskTypeId.toString() != '1' && data?.taskTypeId.toString() != '5')
                                         Row(
                                           children: [
@@ -946,10 +946,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               )
                                             else
                                               const Spacer(),
-                                            if (data?.taskTypeId.toString() == '4') SizedBox(width: 10),
+                                            if (data?.taskTypeId.toString() == '4') const SizedBox(width: 10),
                                             if (data?.taskTypeId.toString() == '4')
                                               Expanded(
-                                                child: Container(
+                                                child: SizedBox(
                                                   height: screenHeight * 0.12,
                                                   child: takeAPhotoRow(
                                                     data: data,
@@ -976,13 +976,13 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                   ),
                                                 ),
                                               ),
-                                            SizedBox(width: 10),
+                                            const SizedBox(width: 10),
                                             if (data?.taskTypeId.toString() == '4' &&
                                                 mitController.beforeImageList[index].isEmpty)
                                               const SizedBox()
                                             else
                                               Expanded(
-                                                child: Container(
+                                                child: SizedBox(
                                                   height: screenHeight * 0.12,
                                                   child: takeAPhotoRow(
                                                     data: data,
@@ -1008,7 +1008,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               ),
                                           ],
                                         ),
-                                      SizedBox(height: 4),
+                                      const SizedBox(height: 4),
                                       if (data?.taskTypeId.toString() != '1' && data?.taskTypeId.toString() != '5')
                                         Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1118,7 +1118,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               ),
                                           ],
                                         ),
-                                      SizedBox(
+                                      const SizedBox(
                                         height: 15,
                                       ),
                                       Center(
@@ -1146,14 +1146,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             axisDirection: AxisDirection.right,
                           ),
                         ),
-                      Spacer(),
+                      const Spacer(),
                       Center(
                           child: AppText(
                         text: "Tasks",
                         color: AppColors.black,
                         fontWeight: FontWeight.w600,
                       )),
-                      SizedBox(
+                      const SizedBox(
                         height: 5,
                       ),
                       Row(
@@ -1272,7 +1272,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           GestureDetector(
                               onTap: () {
                                 _swiperController.next();
-                                print("object ${_swiperController.index}");
 
                                 isExpand?.clear();
                                 List.generate(
@@ -1282,7 +1281,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     ((index) => isExpand?.add(false)));
                                 setState(() {});
                               },
-                              child: Icon(Icons.arrow_forward_ios, color: AppColors.redColor, size: 16)),
+                              child: const Icon(Icons.arrow_forward_ios, color: AppColors.redColor, size: 16)),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -1706,7 +1705,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               () => Container(
                 height: 16,
                 width: 16,
-                padding: EdgeInsets.all(2),
+                padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.red, width: 2),
@@ -1739,7 +1738,7 @@ class FlipCard extends StatefulWidget {
   final Widget frontWidget;
   final Widget backWidget;
 
-  FlipCard({
+  const FlipCard({super.key,
     required this.isExpanded,
     required this.frontWidget,
     required this.backWidget,
@@ -1758,7 +1757,7 @@ class _FlipCardState extends State<FlipCard> with SingleTickerProviderStateMixin
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 500),
     );
     _animation = Tween<double>(begin: 0, end: 1).animate(_controller)
       ..addListener(() {
@@ -1783,7 +1782,7 @@ class _FlipCardState extends State<FlipCard> with SingleTickerProviderStateMixin
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: AnimatedSwitcher(
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
         child: Transform(
           transform: Matrix4.rotationY(_animation.value * 345),
           alignment: Alignment.center,

@@ -8,7 +8,6 @@ import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/connect_hub_model.dart' as data;
 import 'package:mark_app/model/connect_hub_type_model.dart';
 import 'package:mark_app/module/connect_hub/service/connect_service.dart';
-import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../../model/connect_hub_detail_model.dart';

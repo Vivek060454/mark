@@ -1,13 +1,10 @@
 import 'dart:io';
 
 import 'package:crisp_chat/crisp_chat.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:mark_app/helper/shared_preference.dart';
-import 'package:mark_app/module/mit/controller/mit_controller.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -18,13 +15,8 @@ import 'package:mark_app/widgets/loading_widget.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
-import '../../../helper/snackbar_helper.dart';
-import '../../../model/ou_model.dart';
 import '../../../widgets/icon_widget.dart';
 import '../../home/controller/home_controller.dart';
-import '../../home/widget/crate_post_widget.dart';
-import '../../home/widget/home_summary_detail_widget.dart';
-import '../../home/widget/menu_option_widget.dart';
 import '../../select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 
 class ProfileScreen extends StatefulWidget {

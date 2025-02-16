@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -92,7 +91,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                 Obx(
                   () =>
                       homeController.isCommentOnceLoading.value
-                          ? CircularLoader()
+                          ? const CircularLoader()
                           :
                       (homeController.commentListModel.value.data?.data ?? [])
                               .isEmpty
@@ -138,11 +137,11 @@ class _CommentWidgetState extends State<CommentWidget> {
                                                   roundNetworkCacheImgWidget(
                                                     errorWidget: (p,p1,p2){
                                                       return Container(
-                                                        decoration: BoxDecoration(
+                                                        decoration: const BoxDecoration(
                                                           shape: BoxShape.circle,
                                                           color: AppColors.primaryColor1
                                                         ),
-                                                        child:IconWidget(image: IconsAsset.profile) ,
+                                                        child:const IconWidget(image: IconsAsset.profile) ,
                                                       );
                                                     },
                                                       imageUrl:

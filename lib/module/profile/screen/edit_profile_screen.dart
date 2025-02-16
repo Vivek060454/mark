@@ -13,7 +13,6 @@ import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
-import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/network_cache_image_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
@@ -85,7 +84,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 // _showCreatePostBottomSheet(context);
               },
               child:  IconWidget(
-                padding: EdgeInsets.all(4),
+                padding: const EdgeInsets.all(4),
                 image: IconsAsset.editCircle,
                 height: 24.dp,
                 width: 24.dp,

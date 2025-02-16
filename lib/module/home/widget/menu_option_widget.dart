@@ -98,20 +98,20 @@ class _MenuOptionState extends State<MenuOption> {
             //           height: 32.dp,
             //           width: 32.dp,
             //         ))),
-            Positioned(
-                top: position.dy + 60,
-                right: 65,
-                child: MyRippleEffectWidget(
-                  onTap: ()async{
-                    Get.toNamed(Routes.notificationScreen);
-                    _removeOverlay();
-                  },
-                  child: IconWidget(
-                    image: IconsAsset.notification,
-                    height: 32.dp,
-                    width: 32.dp,
-                  ),
-                )),
+            // Positioned(
+            //     top: position.dy + 60,
+            //     right: 65,
+            //     child: MyRippleEffectWidget(
+            //       onTap: ()async{
+            //         Get.toNamed(Routes.notificationScreen);
+            //         _removeOverlay();
+            //       },
+            //       child: IconWidget(
+            //         image: IconsAsset.notification,
+            //         height: 32.dp,
+            //         width: 32.dp,
+            //       ),
+            //     )),
             Positioned(
                 top: position.dy + 90,
                 right: 15,

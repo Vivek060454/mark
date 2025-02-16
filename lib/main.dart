@@ -16,7 +16,6 @@ import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'helper/notification_helper.dart';
 
@@ -32,22 +31,21 @@ Future<void> main() async {
   await GetStorage.init();
   await _requestStoragePermission();
 
-  // await Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
-  await SentryFlutter.init(
-        (options) {
-      options.dsn = 'https://ffcbf0b16f65741530452d6e1f3e303f@o4508818387435520.ingest.us.sentry.io/4508818411487232';
-      options.reportSilentFlutterErrors = true;
-      options.tracesSampleRate = 1.0;
-        },
-    appRunner: () => runApp(
-      SentryWidget(
-        child: MarkApp(),
-      ),
-    ),
-  );
+  // await SentryFlutter.init(
+  //       (options) {
+  //     options.dsn = 'https://ffcbf0b16f65741530452d6e1f3e303f@o4508818387435520.ingest.us.sentry.io/4508818411487232';
+  //     options.reportSilentFlutterErrors = true;
+  //     options.tracesSampleRate = 1.0;
+  //       },
+  //   appRunner: () => runApp(
+  //     SentryWidget(
+  //       child: MarkApp(),
+  //     ),
+  //   ),
+  // );
 
-
+  runApp( MarkApp());
 
 
   // runApp( MarkApp());
