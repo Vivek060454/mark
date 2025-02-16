@@ -684,6 +684,7 @@ class _VideoThumbnailWidgetState extends State<VideoThumbnailWidget> {
         Container(
           margin: const EdgeInsets.all(8.0),
           width: 60,
+          color: Colors.grey,
           height: 60,
           child: VideoPlayer(_controller),
         ),

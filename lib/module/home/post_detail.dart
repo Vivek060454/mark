@@ -275,6 +275,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                     widget.isNavigatedFromExecution);
                               },
                               child: ImageView(
+                                play: false,
                                 height: 400.h,
                                 size: size,
                                 image: image ?? '',
@@ -578,6 +579,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           if (homeController.commentText.text.isNotEmpty) {
                             homeController.writeCommentController(
                                 postId: widget.postId);
+
                             if (widget.postType == 1) {
                               widget.post?.comments =
                                   widget.post!.comments! + 1;
@@ -612,7 +614,6 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       context: context,
       builder: (context) {
         RxInt currentIndex = initialIndex.obs;
-        VideoControllerManager.disposeAll(); // Dispose any previous video
 
         return Dialog(
           backgroundColor: Colors.transparent,
@@ -635,11 +636,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                       child: isVideo
-                          ? Center(
+                          ? AspectRatio(
+                        aspectRatio: 16 / 9, // Ensures proper aspect ratio handling
                         child: ImageView(
+                          key: ValueKey(imageUrl), // Forces widget rebuild
+                          play: true,
                           size: MediaQuery.of(context).size,
                           image: imageUrl,
-                          key: ValueKey(imageUrl), // Forces widget rebuild
                         ),
                       )
                           : InteractiveViewer(
@@ -658,7 +661,6 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           color: AppColors.redColor),
                       onPressed: () {
                         if (currentIndex.value > 0) {
-                          VideoControllerManager.disposeAll(); // Dispose current video before switching
                           currentIndex.value -= 1;
                         }
                       },
@@ -672,7 +674,6 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           color: AppColors.redColor),
                       onPressed: () {
                         if (currentIndex.value < images.length - 1) {
-                          VideoControllerManager.disposeAll(); // Dispose current video before switching
                           currentIndex.value += 1;
                         }
                       },
@@ -685,7 +686,6 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     child: IconButton(
                       icon: const Icon(Icons.close, color: AppColors.redColor),
                       onPressed: () {
-                        VideoControllerManager.disposeAll();
                         Get.back();
                       },
                     ),
@@ -774,9 +774,9 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
           SizedBox(height: 4.dp),
           Obx(
             () =>
-                // homeController.isCommentLoading.value
-                //     ? const CircularLoader()
-                //     :
+                homeController.isCommentOnceLoading.value
+                    ? const CircularLoader()
+                    :
                 (homeController.commentListModel.value.data?.data ?? []).isEmpty
                     ?
                     // const SizedBox()
@@ -921,6 +921,10 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                         comment.postId ??
                                                                             0,
                                                                   );
+
+                                                                  log('message??${widget
+                                                                      .postType} // ${widget.post
+                                                                      ?.comments}');
                                                                   if (widget
                                                                           .postType ==
                                                                       1) {
@@ -937,6 +941,9 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                             .comments! -
                                                                         1;
                                                                   }
+                                                                  log('message1??${widget
+                                                                      .postType} // ${widget.post
+                                                                      ?.comments}');
                                                                 },
                                                                 child:
                                                                     IconWidget(
