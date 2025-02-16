@@ -1,9 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/module/Notification/controller/notification_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
@@ -224,7 +222,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         child: notification.isRead==0?Container(
                                           height: 8.dp,
                                           width: 8.dp,
-                                          decoration: BoxDecoration(
+                                          decoration: const BoxDecoration(
                                               shape: BoxShape.circle,
                                               color:
                                               AppColors.primaryColor1),
@@ -261,7 +259,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 ),
                               ),
                             ),
-                            Divider(
+                            const Divider(
                               color: AppColors.outlineColor,
                               height: 0,
                             )
@@ -274,7 +272,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             Obx(()=> (notificationController.isNotificationOnceLoading.value)?
           Container(
       color: AppColors.redLightShadeColor.withOpacity(0.6),
-        child: CircularLoader()):SizedBox())
+        child: const CircularLoader()):const SizedBox())
           ],
         ),
       ),

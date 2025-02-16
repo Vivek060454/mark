@@ -95,7 +95,6 @@ dependencies:
   firebase_analytics: ^11.4.2
   firebase_crashlytics: ^4.3.2
   sentry_flutter: ^8.13.0
-  workmanager: ^0.5.2
 
 
 

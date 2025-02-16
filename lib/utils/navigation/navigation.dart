@@ -4,7 +4,6 @@ import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.d
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
 import 'package:mark_app/module/mit/screen/create_order_screen.dart';
-import 'package:mark_app/module/mit/screen/mit_task_form_screen.dart';
 import 'package:mark_app/module/mit/screen/qr_scanner_screen.dart';
 import 'package:mark_app/module/profile/screen/edit_profile_screen.dart';
 import 'package:mark_app/module/profile/screen/profile_screen.dart';
@@ -127,7 +126,7 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: mitTaskFormScreen,
-      page: () => TaskFormScreenV2(
+      page: () => const TaskFormScreenV2(
         isEdit: false,
       ),
       transition: defaultTransition,

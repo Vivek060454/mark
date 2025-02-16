@@ -8,7 +8,6 @@ import 'package:mark_app/helper/logout_helper.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/gallery_model.dart' as data;
 import 'package:mark_app/module/executions/service/executions_service.dart';
-import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 
 import '../../../model/hashtag_model.dart';
@@ -42,7 +41,7 @@ RxBool isGalleryOnceLoading = false.obs;
     if (scrollControllerOu.hasClients) {
       scrollControllerOu.animateTo(
         scrollControllerOu.offset + 100, // Adjust as needed
-        duration: Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
     }

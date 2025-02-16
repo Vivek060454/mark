@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +22,6 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../home/controller/home_controller.dart';
 import '../../home/widget/menu_option_widget.dart';
-import 'mit_task_form_screen.dart';
 
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key});
@@ -872,12 +870,12 @@ class OrderItem extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 Center(
                   child: GestureDetector(
                     onTap: () {
                       Get.defaultDialog(
-                        contentPadding: EdgeInsets.all(18),
+                        contentPadding: const EdgeInsets.all(18),
                         title: AppString().confirmation,
                         middleText: AppString().deleteConfirmation,
                         confirmTextColor: Colors.white,

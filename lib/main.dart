@@ -32,7 +32,6 @@ Future<void> main() async {
   await GetStorage.init();
   await _requestStoragePermission();
 
-  // await Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
   await SentryFlutter.init(
         (options) {

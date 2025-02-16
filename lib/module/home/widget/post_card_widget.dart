@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:mark_app/module/home/post_detail.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
-import 'package:path/path.dart';
 import 'package:readmore/readmore.dart';
 
 import '../../../helper/check_internet_connection.dart';

@@ -60,7 +60,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
       ),
       child: Obx(
-        () =>   connectHubController.isConnectOnceLoading.value?CircularLoader():(
+        () =>   connectHubController.isConnectOnceLoading.value?const CircularLoader():(
 
 
 

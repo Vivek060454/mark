@@ -13,7 +13,6 @@ import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/model/profile_model.dart';
 import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/profile/service/profile_service.dart';
-import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 
@@ -217,7 +216,7 @@ class ProfileController extends GetxController {
 
       String? token = await messaging.getToken();
     } catch (e) {
-      print("Error getting FCM token: $e");
+      log("Error getting FCM token: $e");
       return null;
     }
   }

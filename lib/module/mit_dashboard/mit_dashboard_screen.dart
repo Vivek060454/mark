@@ -122,12 +122,12 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                   fetchInitialData();
                                 },
                                 child: Container(
-                                  padding: EdgeInsets.symmetric(horizontal: 8,vertical: 4),
+                                  padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 4),
                                   decoration: BoxDecoration(
                                     color: AppColors.redMediumShadeColor,
                                     borderRadius: BorderRadius.circular(8)
                                   ),
-                                  child: AppText(text: 'Reset',color: AppColors.primaryColor1,),
+                                  child: const AppText(text: 'Reset',color: AppColors.primaryColor1,),
                                 ),
                               )
                             ],
