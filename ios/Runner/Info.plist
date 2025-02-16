@@ -83,7 +83,15 @@
 
     <key>UIApplicationSupportsIndirectInputEvents</key>
     <true/>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>processing</string>
+    </array>
 
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>com.kspl.markApp.backgroundFetch</string>
+    </array>
     <key>NSAppTransportSecurity</key>
     <dict>
       <key>NSAllowsArbitraryLoads</key>

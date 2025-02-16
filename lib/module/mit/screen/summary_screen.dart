@@ -1,3 +1,4 @@
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,7 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../home/controller/home_controller.dart';
 import '../../home/widget/menu_option_widget.dart';
+import 'mit_task_form_screen.dart';
 
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key});
@@ -507,6 +509,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 var data = mitController
                                     .orderHistoryModel.value.data?.data?[index];
                                 return OrderItem(
+                                  onDelete: () async {
+                                    String id = data?.id.toString() ?? '';
+                                    await mitController.deleteOutlet(id: id);
+                                  },
                                   isConnectedToInternet: isConnectedToInternet,
                                   onTap: () async {
                                     // print("submitted ${data?.submittedAnswerFlag}");
@@ -533,20 +539,20 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                   status:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('0')
-                                          ? AppString().inProgress
-                                          : AppString().completedCaps,
+                                              .contains('1')
+                                          ? AppString().completedCaps
+                                          : AppString().inProgress,
                                   bgColor:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
-                                              .contains('0')
-                                          ? AppColors.orderCardColorF1
-                                          : AppColors.orderCardColorF2,
+                                              .contains('1')
+                                          ? AppColors.orderCardColorF2
+                                          : AppColors.orderCardColorF1,
                                   statusColor:
                                       (data?.submittedAnswerFlag.toString() ??
                                                   '')
                                               .contains('0')
-                                          ? AppColors.selectedYellow
+                                          ? AppColors.redGradient1
                                           : AppColors.green,
                                   submittedAnswerFlag:
                                       data?.submittedAnswerFlag ?? <int>[],
@@ -555,7 +561,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               padding: const EdgeInsets.all(16),
                             ),
                     ),
-                    SizedBox(height: 100),
+                    const SizedBox(height: 100),
                   ],
                 ),
         ),
@@ -733,6 +739,7 @@ class OrderItem extends StatelessWidget {
   final Color bgColor;
   final bool isConnectedToInternet;
   final void Function()? onTap;
+  final Function() onDelete;
   final List<int>? submittedAnswerFlag;
 
   const OrderItem({
@@ -746,6 +753,7 @@ class OrderItem extends StatelessWidget {
     required this.onTap,
     required this.isConnectedToInternet,
     this.submittedAnswerFlag,
+    required this.onDelete,
   });
 
   @override
@@ -803,42 +811,38 @@ class OrderItem extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    AppText(
-                      text: AppString().tasksWithColon,
-                      fontSize: 13.dp,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.black,
-                    ),
-                    SizedBox(
-                      width: MediaQuery.sizeOf(context).width / 2.3,
-                      height: MediaQuery.sizeOf(context).height * 0.025,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.only(left: 8),
-                        scrollDirection: Axis.horizontal,
-                        itemCount: submittedAnswerFlag?.length ?? 0,
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 2),
-                            decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: submittedAnswerFlag?[index] == 1
-                                    ? AppColors.greenDarkColor
-                                    : AppColors.containerShadesColor),
-                            child: Padding(
-                              padding: const EdgeInsets.all(0.0),
-                              child: Icon(
-                                Icons.check_rounded,
-                                color: AppColors.white,
-                                size: 19,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
+                AppText(
+                  text: AppString().tasksWithColon,
+                  fontSize: 13.dp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.black,
+                ),
+                SizedBox(
+                  width: MediaQuery.sizeOf(context).width / 2.5,
+                  height: MediaQuery.sizeOf(context).height * 0.025,
+                  child: ListView.builder(
+                    padding: const EdgeInsets.only(left: 8),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: submittedAnswerFlag?.length ?? 0,
+                    itemBuilder: (context, index) {
+                      return Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: submittedAnswerFlag?[index] == 1
+                                ? AppColors.greenDarkColor
+                                : AppColors.containerShadesColor),
+                        child: Padding(
+                          padding: const EdgeInsets.all(0.0),
+                          child: Icon(
+                            Icons.check_rounded,
+                            color: AppColors.white,
+                            size: 19,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ),
                 // if (status.toUpperCase() != 'COMPLETED')
                 Center(
@@ -868,12 +872,12 @@ class OrderItem extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Center(
                   child: GestureDetector(
                     onTap: () {
                       Get.defaultDialog(
-                        contentPadding: const EdgeInsets.all(18),
+                        contentPadding: EdgeInsets.all(18),
                         title: AppString().confirmation,
                         middleText: AppString().deleteConfirmation,
                         confirmTextColor: Colors.white,
@@ -910,6 +914,7 @@ class OrderItem extends StatelessWidget {
                       color: AppColors.redColor,
                     ),
                   ),
+                )
               ],
             ),
           ],
