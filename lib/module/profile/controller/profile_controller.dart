@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
@@ -25,7 +26,6 @@ class ProfileController extends GetxController {
   TextEditingController nameCon = TextEditingController();
   TextEditingController numberCon = TextEditingController();
   TextEditingController emailCon = TextEditingController();
-
   /// get profile
   RxBool isProfileLoading = false.obs;
   // RxBool isTermsAtBottom = false.obs;
@@ -208,6 +208,17 @@ class ProfileController extends GetxController {
       log("logOutApi e:- $e st:- $st");
     } finally {
       isLogOutLoading.value = false;
+    }
+  }
+
+  Future<String?> getFCMToken() async {
+    try {
+      FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+      String? token = await messaging.getToken();
+    } catch (e) {
+      print("Error getting FCM token: $e");
+      return null;
     }
   }
 

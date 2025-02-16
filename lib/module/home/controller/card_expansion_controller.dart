@@ -2,24 +2,27 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'dart:collection';
+
 class CardExpansionController extends GetxController {
   RxInt currentIndex = (-1).obs;
   RxBool isExpanded = false.obs;
   RxBool shouldHideOthers = false.obs;
   Timer? timer;
 
+  bool isFirstLaunch = true; // Track first app launch
+
   // Store previous values
   int prevExecutions = 0;
   int prevTotalUsers = 0;
   int prevNoOfTeams = 0;
 
-  bool isUpdating = false; // Prevents duplicate API calls
+  bool isUpdating = false;
   Queue<int> expansionQueue = Queue<int>(); // Queue to handle sequential expansion
   bool isProcessingQueue = false;
 
   void startAutoUpdate(Future<Map<String, int>> Function() fetchData) {
     stopAutoUpdate(); // Ensure no duplicate timers
-    timer = Timer.periodic(const Duration(seconds: 5), (t) async {
+    timer = Timer.periodic(const Duration(seconds: 10), (t) async {
       if (isUpdating) return;
 
       isUpdating = true;
@@ -41,7 +44,13 @@ class CardExpansionController extends GetxController {
   }
 
   void _handleDataUpdate(Map<String, int> newData) {
-    // Check and queue expansions
+    if (isFirstLaunch) {
+      isFirstLaunch = false;
+      _expandContainer(1); // Expand index 0 only on first launch
+      return;
+    }
+
+    // Check and queue expansions based on API updates
     if (newData['noOfExecution']! > prevExecutions) {
       expansionQueue.add(1);
       prevExecutions = newData['noOfExecution']!;
@@ -85,6 +94,12 @@ class CardExpansionController extends GetxController {
       isExpanded.value = false;
       shouldHideOthers.value = false;
     });
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    _expandContainer(0); // Expand 0 index on first launch
   }
 
   @override

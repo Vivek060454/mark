@@ -31,7 +31,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   await GetStorage.init();
   await _requestStoragePermission();
-  _initializePlatformState();
+
   // await Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
   await SentryFlutter.init(
@@ -53,30 +53,6 @@ Future<void> main() async {
   // runApp( MarkApp());
 }
 
-Future<bool> _initializePlatformState() async {
-  bool isJailBroken = false;
-  bool isDeveloperMode = false;
-  bool isRealDevice = false;
-  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-
-  // try {
-  //   isJailBroken = await FlutterJailbreakDetection.jailbroken;
-  //   isDeveloperMode = await FlutterJailbreakDetection.developerMode;
-  // } on PlatformException {}
-
-  if (Platform.isAndroid) {
-    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    isRealDevice = androidInfo.isPhysicalDevice;
-  } else if (Platform.isIOS) {
-    IosDeviceInfo iosDeviceInfo = await deviceInfo.iosInfo;
-    isRealDevice = iosDeviceInfo.isPhysicalDevice;
-  }
-  if(kDebugMode && !isRealDevice){
-    return isJailBroken || isRealDevice;
-  }else{
-    return isJailBroken || !isRealDevice;
-  }
-}
 Future<void> _requestStoragePermission() async {
   // Request storage, photos, and camera permissions
   final statusStorage = await Permission.storage.request();

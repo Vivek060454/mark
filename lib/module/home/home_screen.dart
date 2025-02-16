@@ -117,7 +117,8 @@ class _HomeScreenState extends State<HomeScreen>
                       : Container(),
                   leading: homeController.currentHeight.value ==
                           MediaQuery.of(context).size.height * 0.88
-                      ? AppSharedPreference.getAllPost == 0
+                      ?
+                  AppSharedPreference.getAllPost == 0
                           ? const SizedBox()
                           :
                       MyRippleEffectWidget(

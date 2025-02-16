@@ -161,13 +161,13 @@ Future<void> enterOTP() async {
                                               ? authController.loginIdPhone.text.trim().substring(1)
                                               : authController.loginIdPhone.text.trim(),
                                           emailOrNot: false,
-                                          otp: authController.otpCon.text.trim(),
+                                          otp: authController.otpCon.text.trim(), fcmToken: authController.fcmToken.value, device: authController.deviceId.value,
                                         );
                                       } else {
                                         await authController.verifyOtpController(
                                           loginId: authController.loginIdEmail.text.trim(),
                                           emailOrNot: true,
-                                          otp: authController.otpCon.text.trim(),
+                                          otp: authController.otpCon.text.trim(), fcmToken: '', device: '',
                                         );
                                       }
                                     }

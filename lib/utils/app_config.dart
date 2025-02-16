@@ -4,10 +4,10 @@ class AppConfig {
   static const String BASE_URL =
 
       ///uat
-      "https://uat.ko-mark.com/backend/public/";
+      // "https://uat.ko-mark.com/backend/public/";
 
       ///live
-      // "https://ko-mark.com/backend/public/";
+      "https://ko-mark.com/backend/public/";
 
   ///
   static const String getOtpUrl = "api/get_otp";
@@ -25,6 +25,9 @@ class AppConfig {
   static const String setUserAvatarsUrl = "api/update_user_avatar";
   static const String getPostUrl = "api/getposts";
   static const String getPostDetailUrl = "api/getPostDetails";
+  static const String getNotificationUrl = "api/notifications";
+  static const String readUrl = "api/readNotification";
+
   static const String getConnectHubDetailUrl = "api/getConnectHubDetails";
   static const String writeCommentUrl = "api/create_comment";
   static const String getCommentUrl = "api/getPostComments";

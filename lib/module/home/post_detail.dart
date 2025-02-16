@@ -370,19 +370,22 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                                       .data
                                                       ?.id ??
                                                   0);
-                                          isLiked.value = false;
-                                          likesCount.value--;
+
                                           homeController.postDetailModel.value
                                               .data?.isLikesByAuthUser = 0;
                                           if (widget.postType == 1) {
                                             widget.post?.likes =
                                                 widget.post!.likes! - 1;
                                             widget.post?.isLikesByAuthUser = 0;
+                                            isLiked.value = false;
+                                            likesCount.value--;
                                           } else {
                                             widget.gallery?.likes =
                                                 widget.gallery!.likes! - 1;
                                             widget.gallery?.isLikesByAuthUser =
                                                 0;
+                                            isLiked.value = false;
+                                            likesCount.value--;
                                             log('khjvgv${widget.gallery?.likes}');
                                           }
                                         } else {
@@ -393,19 +396,22 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                                       .data
                                                       ?.id ??
                                                   0);
-                                          isLiked.value = true;
-                                          likesCount.value++;
+
                                           homeController.postDetailModel.value
                                               .data?.isLikesByAuthUser = 1;
                                           if (widget.postType == 1) {
                                             widget.post?.likes =
                                                 widget.post!.likes! + 1;
                                             widget.post?.isLikesByAuthUser = 1;
+                                            isLiked.value = true;
+                                            likesCount.value++;
                                           } else {
                                             widget.gallery?.likes =
                                                 widget.gallery!.likes! + 1;
                                             widget.gallery?.isLikesByAuthUser =
                                                 1;
+                                            isLiked.value = true;
+                                            likesCount.value++;
                                           }
                                         }
                                       },
@@ -468,13 +474,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                             homeController.postDetailModel.value
                                                     .data?.postUrl ??
                                                 '');
-                                        shareCount.value++;
                                         if (widget.postType == 1) {
                                           widget.post?.shares =
                                               widget.post!.shares! + 1;
+                                          shareCount.value++;
+
                                         } else {
                                           widget.gallery?.shares =
                                               widget.gallery!.shares! + 1;
+                                          shareCount.value++;
+
                                         }
                                       },
                                       child: Container(
@@ -922,9 +931,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                             0,
                                                                   );
 
-                                                                  log('message??${widget
-                                                                      .postType} // ${widget.post
-                                                                      ?.comments}');
+
                                                                   if (widget
                                                                           .postType ==
                                                                       1) {
@@ -941,9 +948,7 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                             .comments! -
                                                                         1;
                                                                   }
-                                                                  log('message1??${widget
-                                                                      .postType} // ${widget.post
-                                                                      ?.comments}');
+
                                                                 },
                                                                 child:
                                                                     IconWidget(
