@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-import 'package:flutter_jailbreak_detection/flutter_jailbreak_detection.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -60,10 +59,10 @@ Future<bool> _initializePlatformState() async {
   bool isRealDevice = false;
   DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
 
-  try {
-    isJailBroken = await FlutterJailbreakDetection.jailbroken;
-    isDeveloperMode = await FlutterJailbreakDetection.developerMode;
-  } on PlatformException {}
+  // try {
+  //   isJailBroken = await FlutterJailbreakDetection.jailbroken;
+  //   isDeveloperMode = await FlutterJailbreakDetection.developerMode;
+  // } on PlatformException {}
 
   if (Platform.isAndroid) {
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
