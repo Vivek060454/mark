@@ -96,7 +96,9 @@ dependencies:
   firebase_crashlytics: ^4.3.2
   sentry_flutter: ^8.13.0
   workmanager: ^0.5.2
-  flutter_jailbreak_detection: ^1.10.0
+
+
+
 
 dev_dependencies:
   flutter_test:

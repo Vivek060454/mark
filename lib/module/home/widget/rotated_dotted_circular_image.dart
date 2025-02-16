@@ -1,10 +1,13 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:mark_app/utils/app_colors.dart';
 
 import '../../../helper/shared_preference.dart';
 import '../../../widgets/network_cache_image_widget.dart';
+import '../../Notification/controller/notification_controller.dart';
 
 class ProfilePictureWidget extends StatefulWidget {
   const ProfilePictureWidget({
@@ -17,6 +20,8 @@ class ProfilePictureWidget extends StatefulWidget {
 
 class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
     with SingleTickerProviderStateMixin {
+  final NotificationController notificationController = Get.find();
+
   late AnimationController _controller;
 
   @override
@@ -54,7 +59,7 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
           child: Badge.count(
             largeSize: 20,
             offset: Offset(6, 2),
-            count: 1,
+            count: notificationController.totalNotification.value,
             child: SizedBox(
 
               child: Padding(

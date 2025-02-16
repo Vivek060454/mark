@@ -60,6 +60,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final CameraControllerX _cameraControllerX = Get.put(CameraControllerX());
   final MitController mitController = Get.find();
   final NetworkController networkController = Get.put(NetworkController());
+  final NotificationController notificationController = Get.put(NotificationController());
+
 
   @override
   void initState() {

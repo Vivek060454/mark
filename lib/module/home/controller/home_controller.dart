@@ -1467,7 +1467,7 @@ class HomeController extends GetxController {
             title: AppString().success,
             message: json["message"],
             backgroundColor: AppColors.green,
-            // isFromHomeOrSharePost: true
+            isFromHomeOrSharePost: true
           );
           clearFields();
           selectedTab.value = 0;

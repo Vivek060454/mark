@@ -72,6 +72,8 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     authController.privacyAgree.value = false;
     authController.termsAgree.value = false;
     authController.ISOCode.value = 'IN';
+    authController.getFCMToken();
+    authController.fetchDeviceInfo();
     WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
     if (kDebugMode) {
       // authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
@@ -139,10 +141,12 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     screenHeight = MediaQuery.of(context).size.height;
     screenWidth = MediaQuery.of(context).size.width;
     _updatePoints();
+
   }
 
   apiCall() async {
     await profileController.privacyApi();
+
   }
 
   @override

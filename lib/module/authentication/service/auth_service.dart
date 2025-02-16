@@ -38,6 +38,8 @@ class AuthenticationService {
   static Future<http.Response> verifyOtpService({
     required String loginId,
     required String otp,
+    required String fcmToken,
+    required String device,
     required bool emailOrNot,
   }) async {
     try {
@@ -46,11 +48,15 @@ class AuthenticationService {
         body = {
           "email": loginId,
           "otp": otp,
+          'fcm_token':fcmToken,
+          'deviceId':device
         };
       } else {
         body = {
           "mobile_no": loginId,
           "otp": otp,
+          'fcm_token':fcmToken,
+          'deviceId':device
         };
       }
       final response = await _networkAPICall.post(AppConfig.verifyOtpUrl, body: body);

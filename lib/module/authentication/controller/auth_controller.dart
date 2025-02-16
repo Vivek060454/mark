@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/check_internet_connection.dart';
@@ -17,6 +20,10 @@ class AuthController extends GetxController {
   TextEditingController loginIdEmail = TextEditingController();
   TextEditingController loginIdPhone = TextEditingController();
   TextEditingController otpCon = TextEditingController();
+  RxString fcmToken=''.obs;
+  RxString deviceId=''.obs;
+
+
 
   RxBool isLoading = false.obs;
   RxBool isOTPFilled = false.obs;
@@ -151,6 +158,8 @@ class AuthController extends GetxController {
     required String loginId,
     required String otp,
     required bool emailOrNot,
+    required String fcmToken,
+    required String device,
   }) async {
     try {
       isLoading.value = true;
@@ -163,7 +172,7 @@ class AuthController extends GetxController {
         final response = await AuthenticationService.verifyOtpService(
           loginId: loginId,
           emailOrNot: emailOrNot,
-          otp: otp,
+          otp: otp, fcmToken: fcmToken, device:device,
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -240,6 +249,54 @@ class AuthController extends GetxController {
       log("verifyOtpController e:- $e st:- $st");
     } finally {
       isLoading.value = false;
+    }
+  }
+
+
+  Future<void> getFCMToken() async {
+    try {
+      FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+      NotificationSettings settings = await messaging.requestPermission();
+      if (settings.authorizationStatus == AuthorizationStatus.denied) {
+        log('Notification permission denied');
+        return;
+      }
+
+      String? token = await messaging.getToken();
+      if (token != null && token.isNotEmpty) {
+        fcmToken.value = token;
+        log('FCM Token: $token');
+      } else {
+        log('Failed to retrieve FCM token');
+      }
+
+      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+        fcmToken.value = newToken;
+        print('FCM Token refreshed: $newToken');
+      }).onError((error) {
+        print('FCM Token refresh error: $error');
+      });
+    } catch (e, stackTrace) {
+      print('Error fetching FCM token: $e');
+      print(stackTrace);
+    }
+  }
+  Future<void> fetchDeviceInfo() async {
+    try {
+      DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+
+      if (Platform.isAndroid) {
+        AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+        deviceId.value = androidInfo.id;
+      } else if (Platform.isIOS) {
+        IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+        deviceId.value = iosInfo.identifierForVendor ?? ""; // Unique iOS ID
+      }
+
+      log("✅ Device ID: $deviceId");
+    } catch (e, stackTrace) {
+      log("❌ Error fetching device info: $e", stackTrace: stackTrace);
     }
   }
 }
