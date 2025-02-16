@@ -237,6 +237,8 @@ class AppString {
   var uploadTaskImage = 'Upload task image';
   var referenceImage  = 'Reference image';
   var retakePhoto  = 'Retake photo';
+  var beforeImage  = 'Before image';
+  var afterImage  = 'After image';
 
   ///mit dashboard
   var global = "Global";

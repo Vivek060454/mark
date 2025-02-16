@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:mark_app/local_db/local_db_helper.dart';
 import 'package:mark_app/utils/app_binding.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/navigation/navigation.dart';
@@ -32,6 +33,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   await GetStorage.init();
   await _requestStoragePermission();
+  DatabaseHelper.instance.deleteOutletDatabase();
   // await Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
   await SentryFlutter.init(

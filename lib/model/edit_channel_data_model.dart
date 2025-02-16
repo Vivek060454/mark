@@ -296,6 +296,7 @@ class Ordertaskimage {
   final int? id;
   final int? orderTaskId;
   final String? image;
+  final String? beforeImage;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -303,6 +304,7 @@ class Ordertaskimage {
     this.id,
     this.orderTaskId,
     this.image,
+    this.beforeImage,
     this.createdAt,
     this.updatedAt,
   });
@@ -311,6 +313,7 @@ class Ordertaskimage {
     id: json["id"],
     orderTaskId: json["order_task_id"],
     image: json["image"],
+    beforeImage: json["before_image"],
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
   );
@@ -319,6 +322,7 @@ class Ordertaskimage {
     "id": id,
     "order_task_id": orderTaskId,
     "image": image,
+    "before_image": beforeImage,
     "created_at": createdAt?.toIso8601String(),
     "updated_at": updatedAt?.toIso8601String(),
   };

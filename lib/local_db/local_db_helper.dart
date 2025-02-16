@@ -30,7 +30,7 @@ class DatabaseHelper {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, fileName);
 
-      return await openDatabase(path, version: 6, onCreate: _createDB, onUpgrade: _upgradeDB);
+      return await openDatabase(path, version: 7, onCreate: _createDB, onUpgrade: _upgradeDB);
     } catch (e, st) {
       log('Error initializing database: $e $st');
       AppSnackBar.showSnackBar(
@@ -64,18 +64,23 @@ class DatabaseHelper {
           ml1Que TEXT,
           ml1Ans TEXT,
           ml1Img TEXT,
+          ml1Before TEXT,
           ml2Que TEXT,
           ml2Ans TEXT,
           ml2Img TEXT,
+          ml2Before TEXT,
           ml3Que TEXT,
           ml3Ans TEXT,
           ml3Img TEXT,
+          ml3Before TEXT,
           ml4Que TEXT,
           ml4Ans TEXT,
           ml4Img TEXT,
+          ml4Before TEXT,
           ml5Que TEXT,
           ml5Ans TEXT,
           ml5Img TEXT,
+          ml5Before TEXT,
           isApproved1 TEXT,
           isApproved2 TEXT,
           isApproved3 TEXT,
@@ -103,12 +108,58 @@ class DatabaseHelper {
 
   Future<void> _upgradeDB(Database db, int oldVersion, int newVersion) async {
     try {
-      if (oldVersion < 5) {
+      const idType = 'INTEGER PRIMARY KEY AUTOINCREMENT';
+      const textType = 'TEXT NOT NULL';
+      const boolType = 'INTEGER NOT NULL';
+      if (oldVersion < 7) {
         // If upgrading from version <5, add the new table
         await db.execute('''
         CREATE TABLE IF NOT EXISTS language_data (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           data TEXT NOT NULL
+        )
+      ''');
+      }
+      if (oldVersion < 7) {
+        // Drop the existing outlets table
+        await db.execute('DROP TABLE IF EXISTS outlets');
+
+        // Recreate the outlets table with the new structure
+        await db.execute('''
+      CREATE TABLE outlets (
+          id $idType,
+          outletName $textType,
+          channelName $textType,
+          channelId $textType,
+          createdAt $textType,
+          orderId TEXT,
+          ml1Que TEXT,
+          ml1Ans TEXT,
+          ml1Img TEXT,
+          ml1Before TEXT,
+          ml2Que TEXT,
+          ml2Ans TEXT,
+          ml2Img TEXT,
+          ml2Before TEXT,
+          ml3Que TEXT,
+          ml3Ans TEXT,
+          ml3Img TEXT,
+          ml3Before TEXT,
+          ml4Que TEXT,
+          ml4Ans TEXT,
+          ml4Img TEXT,
+          ml4Before TEXT,
+          ml5Que TEXT,
+          ml5Ans TEXT,
+          ml5Img TEXT,
+          ml5Before TEXT,
+          isApproved1 TEXT,
+          isApproved2 TEXT,
+          isApproved3 TEXT,
+          isApproved4 TEXT,
+          isApproved5 TEXT,
+          userId TEXT,
+          isSynced $boolType
         )
       ''');
       }
@@ -125,6 +176,7 @@ class DatabaseHelper {
       final NetworkController networkController = Get.find();
 
       final db = await instance.database;
+      print('outlet -- ${outlet.ml4Before}');
       int data = await db.insert('outlets', outlet.toMap());
       if (networkController.isConnected.value == false) {
         AppSnackBar.showSnackBar(
@@ -176,7 +228,10 @@ class DatabaseHelper {
       );
     } catch (e, st) {
       log('Error updating outlet: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: AppString().errorWord,);
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
       throw Exception('Error updating outlet: $e');
     }
   }
@@ -191,7 +246,10 @@ class DatabaseHelper {
       );
     } catch (e, st) {
       log('Error deleting outlet: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: AppString().errorWord,);
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
       throw Exception('Error deleting outlet: $e');
     }
   }
@@ -202,7 +260,10 @@ class DatabaseHelper {
       return await db.delete('outlets');
     } catch (e, st) {
       log('Error deleteOutletDatabase outlet: $e $st');
-      AppSnackBar.showSnackBar(message: e.toString(), title: AppString().errorWord,);
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
       throw Exception('Error deleting outlet: $e');
     }
   }

@@ -53,6 +53,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
     // await mitController.getEditFormDataApi(widget.id ?? '');
     mitController.answerList.clear();
     mitController.argDataList.clear();
+    mitController.beforeImageList.clear();
 
     if (mitController.editFormDataModel.value.data != null) {
       final data = mitController.editFormDataModel.value.orders!;
@@ -69,6 +70,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       for (int i = 0; i < milestones.length; i++) {
         if (mitController.argDataList.length <= i) {
           mitController.argDataList.add(<String>[].obs);
+          mitController.beforeImageList.add(<String>[].obs);
         }
         if (mitController.answerList.length <= i) {
           mitController.answerList.add(RxString(''));
@@ -89,13 +91,22 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
 
         if (matchedTask.ordertaskimages != null) {
           final List<String> localImagePaths = [];
+          final List<String> localBeforeImagePaths = [];
           for (var image in matchedTask.ordertaskimages!) {
-            final localPath = await saveImageLocally(image.image ?? '');
-            localImagePaths.add(localPath);
+            if ((image.image ?? '').isNotEmpty) {
+              final localPath = await saveImageLocally(image.image ?? '');
+              localImagePaths.add(localPath);
+            }
+            if ((image.beforeImage ?? '').isNotEmpty) {
+              final localBeforeImage = await saveImageLocally(image.beforeImage ?? '');
+              localBeforeImagePaths.add(localBeforeImage);
+            }
           }
 
           mitController.argDataList[milestones.indexOf(milestone)].clear();
+          mitController.beforeImageList[milestones.indexOf(milestone)].clear();
           mitController.argDataList[milestones.indexOf(milestone)].addAll(localImagePaths);
+          mitController.beforeImageList[milestones.indexOf(milestone)].addAll(localBeforeImagePaths);
         }
       }
       mitController.isLoadingImages.value = false;
@@ -307,6 +318,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
         if (val != null) {
           mitController.answerList.clear();
           mitController.argDataList.clear();
+          mitController.beforeImageList.clear();
           mitController.selectChannel.value = val.name.toString();
           mitController.selectChannelId.value = val.id.toString();
           mitController.channelIndex.value =
@@ -316,6 +328,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                   [])) {
             mitController.answerList.add(RxString(''));
             mitController.argDataList.add(<String>[].obs);
+            mitController.beforeImageList.add(<String>[].obs);
           }
         } else {
           mitController.channelIndex.value = -1;
@@ -323,6 +336,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
           mitController.selectChannelId.value = '';
           mitController.answerList.clear();
           mitController.argDataList.clear();
+          mitController.beforeImageList.clear();
         }
       },
       child: AppText(

@@ -89,6 +89,7 @@ class Milestone {
   int? createdBy;
   int? isActive;
   dynamic createdAt;
+  dynamic taskTypeId;
   dynamic updatedAt;
   List<Milestoneoption>? milestoneoptions;
 
@@ -104,6 +105,7 @@ class Milestone {
     this.isActive,
     this.createdAt,
     this.updatedAt,
+    this.taskTypeId,
     this.milestoneoptions,
   });
 
@@ -118,6 +120,7 @@ class Milestone {
         createdBy: json["created_by"],
         isActive: json["is_active"],
         createdAt: json["created_at"],
+        taskTypeId: json["task_type_id"] ,
         updatedAt: json["updated_at"],
         milestoneoptions: json["milestoneoptions"] == null
             ? []
@@ -135,6 +138,7 @@ class Milestone {
         "created_by": createdBy,
         "is_active": isActive,
         "created_at": createdAt,
+        "task_type_id": taskTypeId,
         "updated_at": updatedAt,
         "milestoneoptions":
             milestoneoptions == null ? [] : List<dynamic>.from(milestoneoptions!.map((x) => x.toJson())),

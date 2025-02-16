@@ -26,6 +26,7 @@ import 'package:path_provider/path_provider.dart';
 class MitController extends GetxController {
   TextEditingController outletNameCon = TextEditingController();
   RxList<RxList<String>> argDataList = <RxList<String>>[].obs;
+  RxList<RxList<String>> beforeImageList = <RxList<String>>[].obs;
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
@@ -51,8 +52,9 @@ class MitController extends GetxController {
     selectChannelId.value = '';
     channelIndex.value = (-1);
     argDataList.clear();
+    beforeImageList.clear();
     answerList.clear();
-    if(isEdit != true) {
+    if (isEdit != true) {
       outletNameCon.clear();
     }
   }
@@ -130,11 +132,9 @@ class MitController extends GetxController {
           } else {
             fetchLocalChannelData();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           errorInApiCall.value = true;
           fetchLocalChannelData();
           AppSnackBar.showSnackBar(
@@ -203,12 +203,9 @@ class MitController extends GetxController {
         if (response.statusCode == 401) {
           logoutHelper();
         } else {}
-      }
-
-      else if (response.statusCode == 429) {
+      } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-      else {
+      } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
@@ -280,12 +277,9 @@ class MitController extends GetxController {
             title: AppString().errorWord,
             message: json["message"],
           );
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           Get.back();
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
@@ -422,12 +416,17 @@ class MitController extends GetxController {
               milestoneImage3: a.ml3Img,
               milestoneImage4: a.ml4Img,
               milestoneImage5: a.ml5Img,
+              milestoneBeforeImage1: a.ml1Before,
+              milestoneBeforeImage2: a.ml2Before,
+              milestoneBeforeImage3: a.ml3Before,
+              milestoneBeforeImage4: a.ml4Before,
+              milestoneBeforeImage5: a.ml5Before,
               navigation: navigation,
             );
           }
         }
       }
-    }catch(e){
+    } catch (e) {
       isSubmitLoading.value = false;
     }
   }
@@ -469,6 +468,11 @@ class MitController extends GetxController {
     List<String>? milestoneImage3,
     List<String>? milestoneImage4,
     List<String>? milestoneImage5,
+    List<String>? milestoneBeforeImage1,
+    List<String>? milestoneBeforeImage2,
+    List<String>? milestoneBeforeImage3,
+    List<String>? milestoneBeforeImage4,
+    List<String>? milestoneBeforeImage5,
     bool? navigation,
   }) async {
     try {
@@ -499,6 +503,11 @@ class MitController extends GetxController {
           milestoneImage3: milestoneImage3,
           milestoneImage4: milestoneImage4,
           milestoneImage5: milestoneImage5,
+          milestoneBeforeImage1: milestoneBeforeImage1,
+          milestoneBeforeImage2: milestoneBeforeImage2,
+          milestoneBeforeImage3: milestoneBeforeImage3,
+          milestoneBeforeImage4: milestoneBeforeImage4,
+          milestoneBeforeImage5: milestoneBeforeImage5,
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -536,11 +545,9 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           }
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -696,11 +703,9 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           } else {}
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
@@ -772,11 +777,9 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           } else {}
-        }
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
@@ -849,12 +852,9 @@ class MitController extends GetxController {
           if (response.statusCode == 401) {
             logoutHelper();
           } else {}
-        }
-
-        else if (response.statusCode == 429) {
+        } else if (response.statusCode == 429) {
           log('${response.statusCode}');
-        }
-        else {
+        } else {
           errorInApiCall.value = true;
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
@@ -891,7 +891,7 @@ class MitController extends GetxController {
         getRole();
         Get.forceAppUpdate();
         await AppSharedPreference.setLastSubmissionDate(currentDate);
-      } else if((lastOpenedDate ?? '').isEmpty) {
+      } else if ((lastOpenedDate ?? '').isEmpty) {
         print('clall -- 22');
 
         await AppSharedPreference.setLastSubmissionDate(currentDate);
