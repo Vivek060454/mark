@@ -80,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       // authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
       // authController.loginIdEmail.text = 'Vivekprajapati@gmail.com';
       // authController.loginIdEmail.text = 'yogeshsavarkar@gmail.com';
-      authController.loginIdEmail.text = 'shri322@gmail.com';
+      authController.loginIdEmail.text = 'aniketpatil77@mailinator.com';
       // authController.loginIdPhone.text = '9757292663';
       // authController.loginIdPhone.text = '7878784562';
       authController.isEmailValid.value = 2;
