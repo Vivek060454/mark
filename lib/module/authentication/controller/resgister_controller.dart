@@ -50,6 +50,33 @@ class RegisterControllerController extends GetxController {
   RxBool isOtpLoading = false.obs;
   RxBool isVerifyOtpLoading = false.obs;
   RxBool hasOtpError = false.obs;
+  RxInt resendTimer = 90.obs;
+  Timer? _timer;
+
+  void startResendTimer() {
+    resendTimer.value = 90;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (resendTimer.value > 0) {
+        resendTimer.value--;
+        print("Timer Updated: ${resendTimer.value}"); // Debugging
+        resendTimer.refresh();
+      } else {
+        timer.cancel();
+      }
+    });
+  }
+
+  void stopResendTimer() {
+    _timer?.cancel();
+    resendTimer.value = 0;
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    super.onClose();
+  }
   Future<void> getOuApi() async {
     try {
       isOuLoading.value = true;

@@ -45,9 +45,10 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
 
   @override
   void initState() {
-    registerControllerController.getOuApi();
+    registerControllerController.geCountryApi(0);
     super.initState();
   }
+
   @override
   void dispose() {
     registerControllerController.clearAll();
@@ -78,7 +79,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
       ),
       resizeToAvoidBottomInset: true,
       body: SafeArea(
-          child: Obx(() => registerControllerController.isOuLoading.value
+          child: Obx(() => registerControllerController.isCountryLoading.value
               ? const CircularLoader()
               : Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -86,20 +87,49 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        IconWidget(
-                          image: IconsAsset.mark,
-                          height: MediaQuery.of(context).size.height * 0.1,
-                        ),
-                        Center(
-                            child: AppText(
-                          text: 'Registered',
+                        // IconWidget(
+                        //   image: IconsAsset.mark,
+                        //   height: MediaQuery.of(context).size.height * 0.1,
+                        // ),
+                        AppText(
+                          text: 'Registration',
                           color: AppColors.shadeGrey1Color,
                           fontWeight: FontWeight.w600,
                           fontSize: 22.dp,
-                        )),
-                        Divider(),
+                          fontFamily: AppString.tcccFontFamilyName,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.01,
+                        ),
                         AppText(
-                          text: 'Enter your first Name',
+                          text: "Looks like you're using an authorized email, but haven't registered for MARK yet.",
+                          color: AppColors.black1TextColor,
+                          fontSize: 14.dp, fontWeight: FontWeight.w400,
+                          letterSpacing: 0.5,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.02,
+                        ),
+                        RichText(
+                          text: TextSpan(
+                            text: "Register now",
+                            style: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w700,fontFamily:"OpenSans",   letterSpacing: 0.5, color: AppColors.black1TextColor,),
+                            children: <TextSpan>[
+                              TextSpan(
+                                text: "in two quick steps to log in!",
+                                style: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400,fontFamily:"OpenSans",   letterSpacing: 0.5, color: AppColors.black1TextColor,),
+                              ),
+
+
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.02,
+                        ),
+                        // Divider(),
+                        AppText(
+                          text: 'First Name *',
                           fontSize: 14.dp,
                           fontWeight: FontWeight.w400,
                           color: AppColors.grey,
@@ -126,7 +156,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                           height: MediaQuery.of(context).size.height * 0.015,
                         ),
                         AppText(
-                          text: 'Enter your last Name',
+                          text: 'Last Name *',
                           fontSize: 14.dp,
                           fontWeight: FontWeight.w400,
                           color: AppColors.grey,
@@ -142,21 +172,9 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                           },
                           controller: registerControllerController.lastName,
                           onChanged: (val) {
-                            if (val.trim().isEmpty) {
-                              registerControllerController.isEmailValid.value =
-                                  0;
-
-                              return 'Enter Email';
-                            } else if (!RegExp(
-                                    r'^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*\.[a-zA-Z]{2,}$')
-                                .hasMatch(val.trim())) {
-                              registerControllerController.isEmailValid.value =
-                                  0;
-
-                              return 'Enter a valid email address';
+                            if (val.isEmpty) {
+                              return 'Enter last Name';
                             } else {
-                              registerControllerController.isEmailValid.value =
-                                  1;
                               return null;
                             }
                           },
@@ -165,7 +183,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                           height: MediaQuery.of(context).size.height * 0.015,
                         ),
                         AppText(
-                          text: 'Enter email id',
+                          text: 'Email address *',
                           fontSize: 14.dp,
                           fontWeight: FontWeight.w400,
                           color: AppColors.grey,
@@ -191,16 +209,18 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         SizedBox(
                           height: MediaQuery.of(context).size.height * 0.015,
                         ),
-                        registerControllerController.verifiedFlag.value?Container():     AppText(
-                          text:
-                              registerControllerController.isEmailValid.value ==
-                                      0
-                                  ? ''
-                                  : 'Verify Email',
-                          fontSize: 14.dp,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.grey,
-                        ),
+                        registerControllerController.verifiedFlag.value
+                            ? Container()
+                            : AppText(
+                                text: registerControllerController
+                                            .isEmailValid.value ==
+                                        0
+                                    ? ''
+                                    : 'Verify Email',
+                                fontSize: 14.dp,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.grey,
+                              ),
                         SizedBox(
                           height:
                               registerControllerController.isEmailValid.value ==
@@ -293,13 +313,15 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                                                   emailId: registerControllerController
                                                                       .registerIdEmail
                                                                       .text);
+                                                          registerControllerController.startResendTimer();
                                                         }
                                                       },
                                             child: Align(
                                               alignment: Alignment.topRight,
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(
-                                                    horizontal: 19, vertical: 11),
+                                                    horizontal: 19,
+                                                    vertical: 11),
                                                 decoration: BoxDecoration(
                                                     color:
                                                         registerControllerController
@@ -311,7 +333,8 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                                             : AppColors
                                                                 .primaryColor1,
                                                     borderRadius:
-                                                        BorderRadius.circular(8)),
+                                                        BorderRadius.circular(
+                                                            8)),
                                                 child: AppText(
                                                   text:
                                                       registerControllerController
@@ -326,11 +349,41 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                         )
                                 ],
                               ),
+
+                        registerControllerController
+                            .getOtPFlag.value
+                            ?  Obx(()=> MyRippleEffectWidget(
+                            onTap: (){
+                              if(registerControllerController.resendTimer.value==0){
+                                registerControllerController.startResendTimer();
+                                registerControllerController
+                                    .getOtpController(
+                                    emailId: registerControllerController
+                                        .registerIdEmail
+                                        .text);
+                              }
+                              else{
+
+                              }
+                            },
+                            child: Align(
+                                alignment: Alignment.topRight,
+                                child: AppText(text:registerControllerController.resendTimer.value==0? 'Resend Otp':'Resend otp in ${registerControllerController.resendTimer.value}',fontSize: 13.dp,fontWeight: FontWeight.w600,color: AppColors.primaryColor1,))),):Container(),
                         SizedBox(
                           height: MediaQuery.of(context).size.height * 0.025,
                         ),
                         SizedBox(
                           height: MediaQuery.of(context).size.height * 0.01,
+                        ),
+
+                        AppText(
+                          text: 'Mobile Number *',
+                          fontSize: 14.dp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey,
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.015,
                         ),
                         LoginTextField(
                           keyboardType: TextInputType.phone,
@@ -444,50 +497,53 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         SizedBox(
                           height: MediaQuery.of(context).size.height * 0.02,
                         ),
-                        AppText(
-                          text: 'Select Ou',
-                          fontSize: 14.dp,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.grey,
-                        ),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.01,
-                        ),
-                        CustomDropdownWidgetV2<OuDatum>(
-                          hintText: 'Select Ou',
-                          dropdownItems: registerControllerController
-                                  .ouModel.value.ouData ??
-                              [],
-                          itemLabel: (OuDatum ou) => ou.acronynms ?? '',
-                          onChanged: (OuDatum? selectedOu) {
-                            if (selectedOu != null) {
-                              registerControllerController.selectedOU.value =
-                                  selectedOu.acronynms;
-                              registerControllerController.ouId.value =
-                                  selectedOu.id ?? 0;
-                              registerControllerController
-                                  .selectedCountry.value = null;
-
-                              registerControllerController.countryId.value = 0;
-                              registerControllerController
-                                  .geCountryApi(selectedOu.id ?? 0);
-                            }
-                          },
-                        ),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.02,
-                        ),
-                        registerControllerController.selectedOU.value == null
-                            ? Container()
-                            : registerControllerController
-                                    .isCountryLoading.value
-                                ? Container()
-                                : (registerControllerController
+                        // AppText(
+                        //   text: 'Select Ou',
+                        //   fontSize: 14.dp,
+                        //   fontWeight: FontWeight.w400,
+                        //   color: AppColors.grey,
+                        // ),
+                        // SizedBox(
+                        //   height: MediaQuery.of(context).size.height * 0.01,
+                        // ),
+                        // CustomDropdownWidgetV2<OuDatum>(
+                        //   hintText: 'Select Ou',
+                        //   dropdownItems: registerControllerController
+                        //           .ouModel.value.ouData ??
+                        //       [],
+                        //   itemLabel: (OuDatum ou) => ou.acronynms ?? '',
+                        //   onChanged: (OuDatum? selectedOu) {
+                        //     if (selectedOu != null) {
+                        //       registerControllerController.selectedOU.value =
+                        //           selectedOu.acronynms;
+                        //       registerControllerController.ouId.value =
+                        //           selectedOu.id ?? 0;
+                        //       registerControllerController
+                        //           .selectedCountry.value = null;
+                        //
+                        //       registerControllerController.countryId.value = 0;
+                        //       registerControllerController
+                        //           .geCountryApi(selectedOu.id ?? 0);
+                        //     }
+                        //   },
+                        // ),
+                        // SizedBox(
+                        //   height: MediaQuery.of(context).size.height * 0.02,
+                        // ),
+                        // registerControllerController.selectedOU.value == null
+                        //     ? Container()
+                        //     : registerControllerController
+                        //             .isCountryLoading.value
+                        //         ? Container()
+                        //         :
+                                (registerControllerController
                                                 .countryModel.value.ouData ??
                                             [])
                                         .isEmpty
                                     ? Center(child: AppText(text: 'No Country'))
-                                    : Column(
+                                    :
+
+                        Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
@@ -609,7 +665,10 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                         fontWeight: FontWeight.w400,
                                       )),
                           ),
-                        )
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.02,
+                        ),
                       ],
                     ),
                   ),
