@@ -63,7 +63,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
       if (mounted) {
         setState(() {});
       }
-      !isNewUser ? showTutorial() : () {};
+      // !isNewUser ?
+      showTutorial()
+          // : () {}
+          ;
     });
     _scrollController.addListener(_onScroll);
   }
@@ -364,95 +367,101 @@ class _SummaryScreenState extends State<SummaryScreen> {
                       ),
                     ),
                     const Divider(thickness: 0.5),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AppText(
-                            key: _teamMembersKey,
-
-                            text: AppString().teamMembers,
-                            // color: AppColors.white,
-                            fontSize: 16.dp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          if (AppSharedPreference.getRoleId != 2)
-                            MyRippleEffectWidget(
-                              onTap: () {
-                                showExitTeamBottomSheet(context, () async {
-                                  AppSharedPreference.clearRlIdKey();
-                                  mitController.getRole();
-                                  Get.forceAppUpdate();
-                                });
-                              },
-                              child: Row(
-                                children: [
-                                  AppText(
-                                    text: AppString().exitTeam,
-                                    // color: AppColors.white,
-                                    fontSize: 12.dp,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.red,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Icon(
-                                    Icons.logout,
-                                    color: AppColors.red,
-                                  ),
-                                ],
+                    Column(
+                      key: _teamMembersKey,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              AppText(
+                                text: AppString().teamMembers,
+                                // color: AppColors.white,
+                                fontSize: 16.dp,
+                                fontWeight: FontWeight.w600,
                               ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    // Team Members Section
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      // Padding for inner content
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // const SizedBox(height: 20),
-                          Obx(() {
-                            final teamMembers = mitController
-                                .orderHistoryModel.value.teamMembers;
-                            if (teamMembers == null || teamMembers.isEmpty) {
-                              return SizedBox(
-                                width: MediaQuery.sizeOf(context).width,
-                                child: Center(
-                                  child: AppText(
-                                    text: AppString().noDataFound,
-                                    color: AppColors.white,
+                              if (AppSharedPreference.getRoleId != 2)
+                                MyRippleEffectWidget(
+                                  onTap: () {
+                                    showExitTeamBottomSheet(context, () async {
+                                      AppSharedPreference.clearRlIdKey();
+                                      mitController.getRole();
+                                      Get.forceAppUpdate();
+                                    });
+                                  },
+                                  child: Row(
+                                    children: [
+                                      AppText(
+                                        text: AppString().exitTeam,
+                                        // color: AppColors.white,
+                                        fontSize: 12.dp,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.red,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Icon(
+                                        Icons.logout,
+                                        color: AppColors.red,
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              );
-                            }
+                            ],
+                          ),
+                        ),
+                        // Team Members Section
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          // Padding for inner content
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // const SizedBox(height: 20),
+                              Obx(() {
+                                final teamMembers = mitController
+                                    .orderHistoryModel.value.teamMembers;
+                                if (teamMembers == null ||
+                                    teamMembers.isEmpty) {
+                                  return SizedBox(
+                                    width: MediaQuery.sizeOf(context).width,
+                                    child: Center(
+                                      child: AppText(
+                                        text: AppString().noDataFound,
+                                        color: AppColors.white,
+                                      ),
+                                    ),
+                                  );
+                                }
 
-                            return SizedBox(
-                              height: 100,
-                              child: ListView.builder(
-                                padding: EdgeInsets.zero,
-                                scrollDirection: Axis.horizontal,
-                                itemCount: teamMembers.length ?? 0,
-                                itemBuilder: (context, index) {
-                                  final member = teamMembers[index];
-                                  return TeamMemberAvatar(
-                                      name: member.name ?? "",
-                                      imageUrl: member.profileImage,
-                                      color: getRandomColorForIndex(index, [
-                                        AppColors.red,
-                                        AppColors.orangeColorLight,
-                                        AppColors.secondaryColor,
-                                        AppColors.dashboardColor,
-                                      ]));
-                                },
-                              ),
-                            );
-                          }),
-                        ],
-                      ),
+                                return SizedBox(
+                                  height: 100,
+                                  child: ListView.builder(
+                                    padding: EdgeInsets.zero,
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: teamMembers.length ?? 0,
+                                    itemBuilder: (context, index) {
+                                      final member = teamMembers[index];
+                                      return TeamMemberAvatar(
+                                          name: member.name ?? "",
+                                          imageUrl: member.profileImage,
+                                          color: getRandomColorForIndex(index, [
+                                            AppColors.red,
+                                            AppColors.orangeColorLight,
+                                            AppColors.secondaryColor,
+                                            AppColors.dashboardColor,
+                                          ]));
+                                    },
+                                  ),
+                                );
+                              }),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
+
                     const Divider(
                       thickness: 0.5,
                     ),
@@ -570,6 +579,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
           child: Padding(
             padding: EdgeInsets.only(bottom: 65.dp),
             child: ElevatedButton(
+              key: _addNewKey,
               onPressed: () {
                 mitController.clearCons();
                 mitController.checkAndClearRlData();
@@ -623,7 +633,6 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   const Icon(Icons.add, size: 20),
                   const SizedBox(width: 4), // Space between icon and text
                   AppText(
-                    key: _addNewKey,
                     text: AppString().addNew,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -872,12 +881,12 @@ class OrderItem extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 Center(
                   child: GestureDetector(
                     onTap: () {
                       Get.defaultDialog(
-                        contentPadding: EdgeInsets.all(18),
+                        contentPadding: const EdgeInsets.all(18),
                         title: AppString().confirmation,
                         middleText: AppString().deleteConfirmation,
                         confirmTextColor: Colors.white,
@@ -1038,7 +1047,8 @@ class TutorialHelper {
                     ),
                   ],
                 ),
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(12.dp),
+                margin: EdgeInsets.all(8.dp),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1084,9 +1094,7 @@ class TutorialHelper {
                     const SizedBox(height: 16),
                     Row(
                       children: [
-                        SizedBox(
-                          width: MediaQuery.sizeOf(context).width / 4,
-                        ),
+                        const Spacer(),
                         TextButton(
                           onPressed: () {
                             controller.skip();
@@ -1099,7 +1107,7 @@ class TutorialHelper {
                           ),
                         ),
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width / 9,
+                          width: MediaQuery.sizeOf(context).width / 10,
                         ),
                         ElevatedButton(
                           onPressed: () {
@@ -1130,6 +1138,7 @@ class TutorialHelper {
         identify: "team",
         keyTarget: teamMembersKey,
         alignSkip: Alignment.bottomRight,
+        shape: ShapeLightFocus.RRect,
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
@@ -1141,7 +1150,7 @@ class TutorialHelper {
               //   controller: controller,
               // );
               return Padding(
-                padding: const EdgeInsets.only(top: 58.0),
+                padding: EdgeInsets.only(top: 10.dp),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -1154,7 +1163,8 @@ class TutorialHelper {
                       ),
                     ],
                   ),
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(12.dp),
+                  margin: EdgeInsets.all(8.dp),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1196,9 +1206,7 @@ class TutorialHelper {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          SizedBox(
-                            width: MediaQuery.sizeOf(context).width / 4,
-                          ),
+                          const Spacer(),
                           TextButton(
                             onPressed: () {
                               controller.skip();
@@ -1211,7 +1219,7 @@ class TutorialHelper {
                             ),
                           ),
                           SizedBox(
-                            width: MediaQuery.sizeOf(context).width / 9,
+                            width: MediaQuery.sizeOf(context).width / 10,
                           ),
                           ElevatedButton(
                             onPressed: () {
@@ -1243,12 +1251,14 @@ class TutorialHelper {
         identify: "order",
         keyTarget: ordersKey,
         alignSkip: Alignment.bottomRight,
+        shape: ShapeLightFocus.RRect,
+
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
             builder: (context, controller) {
               return Padding(
-                padding: const EdgeInsets.only(top: 50),
+                padding:  EdgeInsets.only(top: 40.dp),
                 child: _buildStandardTooltip(
                     stepNumber: AppString().threeByFour,
                     title: AppString().yourActivitySummary,
@@ -1264,6 +1274,8 @@ class TutorialHelper {
         identify: "add",
         keyTarget: addNewKey,
         alignSkip: Alignment.topRight,
+        shape: ShapeLightFocus.RRect,
+
         contents: [
           TargetContent(
             align: ContentAlign.top,
@@ -1306,8 +1318,8 @@ class TutorialHelper {
           ),
         ],
       ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
+      padding: EdgeInsets.all(12.dp),
+      margin: EdgeInsets.all(8.dp),      child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1336,9 +1348,7 @@ class TutorialHelper {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              SizedBox(
-                width: MediaQuery.sizeOf(context).width / 4,
-              ),
+             const Spacer(),
               TextButton(
                 onPressed: () {
                   controller.skip();
@@ -1351,7 +1361,7 @@ class TutorialHelper {
                 ),
               ),
               SizedBox(
-                width: MediaQuery.sizeOf(context).width / 9,
+                width: MediaQuery.sizeOf(context).width / 10,
               ),
               ElevatedButton(
                 onPressed: () {
