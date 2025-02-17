@@ -247,11 +247,15 @@ class AppString {
   var yourTeamMembers = "Your team members";
   var yourActivitySummary = "Your activity summary";
   var dashboardTutorialHeading = "Dashboard";
+  var markUpdates = "MARK updates";
+  var stayInformed = "Stay informed on the latest MARK updates.";
   var engage = "Engage";
   var newsAndUpdates = "News and Updates";
+  var exploreResources = "Explore resources";
   var orderDescription =
       "Check your in-progress and completed executions here....";
   var tapToViewNews = "Tap to view news and updates.";
+  var accessTraining = "Access training materials and MARK refresher content.";
   var viewWorldwideExecution =
       "View worldwide execution counts, active users, live executions, and active teams.";
   var addNewOutlet = "Add new Outlet from here";

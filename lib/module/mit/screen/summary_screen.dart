@@ -63,10 +63,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
       if (mounted) {
         setState(() {});
       }
-      // !isNewUser ?
-      showTutorial()
-          // : () {}
-          ;
+      !isNewUser ? showTutorial() : () {};
     });
     _scrollController.addListener(_onScroll);
   }
@@ -1252,13 +1249,12 @@ class TutorialHelper {
         keyTarget: ordersKey,
         alignSkip: Alignment.bottomRight,
         shape: ShapeLightFocus.RRect,
-
         contents: [
           TargetContent(
             align: ContentAlign.bottom,
             builder: (context, controller) {
               return Padding(
-                padding:  EdgeInsets.only(top: 40.dp),
+                padding: EdgeInsets.only(top: 40.dp),
                 child: _buildStandardTooltip(
                     stepNumber: AppString().threeByFour,
                     title: AppString().yourActivitySummary,
@@ -1275,7 +1271,6 @@ class TutorialHelper {
         keyTarget: addNewKey,
         alignSkip: Alignment.topRight,
         shape: ShapeLightFocus.RRect,
-
         contents: [
           TargetContent(
             align: ContentAlign.top,
@@ -1319,7 +1314,8 @@ class TutorialHelper {
         ],
       ),
       padding: EdgeInsets.all(12.dp),
-      margin: EdgeInsets.all(8.dp),      child: Column(
+      margin: EdgeInsets.all(8.dp),
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1348,7 +1344,7 @@ class TutorialHelper {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-             const Spacer(),
+              const Spacer(),
               TextButton(
                 onPressed: () {
                   controller.skip();
