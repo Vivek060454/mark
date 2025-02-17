@@ -63,7 +63,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         getEditApiCall();
       });
     }
-    mitController.isExpand = List.generate(milestones.length, (index) => false);
+    mitController.isExpand?.value = List.generate(milestones.length, (index) => false);
   }
 
   @override
@@ -119,11 +119,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         }
 
         if (matchedTask.ordertaskimages != null) {
-          print('matchedTask.ordertaskimages -- ${matchedTask.ordertaskimages}');
           final List<String> localImagePaths = [];
           final List<String> localBeforeImagePaths = [];
           for (var image in matchedTask.ordertaskimages!) {
-            print('matchedTask.ordertaskimages image.image -- ${image.image} ');
 
             if ((image.image ?? '').isNotEmpty) {
               final localPath = await saveImageLocally(image.image ?? '');
@@ -139,6 +137,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           mitController.beforeImageList[milestones.indexOf(milestone)].clear();
           mitController.argDataList[milestones.indexOf(milestone)].addAll(localImagePaths);
           mitController.beforeImageList[milestones.indexOf(milestone)].addAll(localBeforeImagePaths);
+          print('mitController.isExpand --- ${mitController.isExpand?.length}');
         }
       }
       mitController.isLoadingImages.value = false;
@@ -149,7 +148,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
-
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
@@ -960,9 +958,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: List.generate(
-                                    widget.submittedAns != null
-                                        ? widget.submittedAns?.length ?? 0
-                                        : mitController.channelDataModel.value.data?[mitController.channelIndex.value]
+                                  mitController.channelDataModel.value.data?[mitController.channelIndex.value]
                                                 .milestones?.length ??
                                             0, (index) {
                                   var data = mitController

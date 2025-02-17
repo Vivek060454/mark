@@ -28,7 +28,7 @@ class MitController extends GetxController {
   TextEditingController outletNameCon = TextEditingController();
   RxList<RxList<String>> argDataList = <RxList<String>>[].obs;
   RxList<RxList<String>> beforeImageList = <RxList<String>>[].obs;
-  List<bool>? isExpand = [];
+  RxList<bool>? isExpand = <bool>[].obs;
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
