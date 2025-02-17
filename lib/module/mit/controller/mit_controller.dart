@@ -28,6 +28,7 @@ class MitController extends GetxController {
   TextEditingController outletNameCon = TextEditingController();
   RxList<RxList<String>> argDataList = <RxList<String>>[].obs;
   RxList<RxList<String>> beforeImageList = <RxList<String>>[].obs;
+  List<bool>? isExpand = [];
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
   RxInt channelIndex = (-1).obs;
@@ -241,8 +242,7 @@ class MitController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isConnectWithRlLoading.value = false;
       } else {
-        final response =
-            await MitService.connectWithRl(rlID: rlID, userID: userID);
+        final response = await MitService.connectWithRl(rlID: rlID, userID: userID);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("connectWithRlController json:--> $json");
@@ -393,8 +393,7 @@ class MitController extends GetxController {
         Navigator.pop(Get.context!);
         Navigator.pop(Get.context!);
       } else {
-        var filteredData =
-            outlets.where((element) => element.isSynced == false).toList();
+        var filteredData = outlets.where((element) => element.isSynced == false).toList();
         if (filteredData.isNotEmpty) {
           for (var a in filteredData) {
             await submitFormDataApi(
@@ -461,21 +460,101 @@ class MitController extends GetxController {
     String? milestoneId3,
     String? milestoneId4,
     String? milestoneId5,
+    String? milestoneId6,
+    String? milestoneId7,
+    String? milestoneId8,
+    String? milestoneId9,
+    String? milestoneId10,
+    String? milestoneId11,
+    String? milestoneId12,
+    String? milestoneId13,
+    String? milestoneId14,
+    String? milestoneId15,
+    String? milestoneId16,
+    String? milestoneId17,
+    String? milestoneId18,
+    String? milestoneId19,
+    String? milestoneId20,
+    String? milestoneId21,
+    String? milestoneId22,
+    String? milestoneId23,
+    String? milestoneId24,
+    String? milestoneId25,
     String? milestoneAnswer1,
     String? milestoneAnswer2,
     String? milestoneAnswer3,
     String? milestoneAnswer4,
     String? milestoneAnswer5,
+    String? milestoneAnswer6,
+    String? milestoneAnswer7,
+    String? milestoneAnswer8,
+    String? milestoneAnswer9,
+    String? milestoneAnswer10,
+    String? milestoneAnswer11,
+    String? milestoneAnswer12,
+    String? milestoneAnswer13,
+    String? milestoneAnswer14,
+    String? milestoneAnswer15,
+    String? milestoneAnswer16,
+    String? milestoneAnswer17,
+    String? milestoneAnswer18,
+    String? milestoneAnswer19,
+    String? milestoneAnswer20,
+    String? milestoneAnswer21,
+    String? milestoneAnswer22,
+    String? milestoneAnswer23,
+    String? milestoneAnswer24,
+    String? milestoneAnswer25,
     List<String>? milestoneImage1,
     List<String>? milestoneImage2,
     List<String>? milestoneImage3,
     List<String>? milestoneImage4,
     List<String>? milestoneImage5,
+    List<String>? milestoneImage6,
+    List<String>? milestoneImage7,
+    List<String>? milestoneImage8,
+    List<String>? milestoneImage9,
+    List<String>? milestoneImage10,
+    List<String>? milestoneImage11,
+    List<String>? milestoneImage12,
+    List<String>? milestoneImage13,
+    List<String>? milestoneImage14,
+    List<String>? milestoneImage15,
+    List<String>? milestoneImage16,
+    List<String>? milestoneImage17,
+    List<String>? milestoneImage18,
+    List<String>? milestoneImage19,
+    List<String>? milestoneImage20,
+    List<String>? milestoneImage21,
+    List<String>? milestoneImage22,
+    List<String>? milestoneImage23,
+    List<String>? milestoneImage24,
+    List<String>? milestoneImage25,
     List<String>? milestoneBeforeImage1,
     List<String>? milestoneBeforeImage2,
     List<String>? milestoneBeforeImage3,
     List<String>? milestoneBeforeImage4,
     List<String>? milestoneBeforeImage5,
+    List<String>? milestoneBeforeImage6,
+    List<String>? milestoneBeforeImage7,
+    List<String>? milestoneBeforeImage8,
+    List<String>? milestoneBeforeImage9,
+    List<String>? milestoneBeforeImage10,
+    List<String>? milestoneBeforeImage11,
+    List<String>? milestoneBeforeImage12,
+    List<String>? milestoneBeforeImage13,
+    List<String>? milestoneBeforeImage14,
+    List<String>? milestoneBeforeImage15,
+    List<String>? milestoneBeforeImage16,
+    List<String>? milestoneBeforeImage17,
+    List<String>? milestoneBeforeImage18,
+    List<String>? milestoneBeforeImage19,
+    List<String>? milestoneBeforeImage20,
+    List<String>? milestoneBeforeImage21,
+    List<String>? milestoneBeforeImage22,
+    List<String>? milestoneBeforeImage23,
+    List<String>? milestoneBeforeImage24,
+    List<String>? milestoneBeforeImage25,
     bool? navigation,
   }) async {
     try {
@@ -496,21 +575,101 @@ class MitController extends GetxController {
           milestoneId3: milestoneId3,
           milestoneId4: milestoneId4,
           milestoneId5: milestoneId5,
+          milestoneId6: milestoneId6,
+          milestoneId7: milestoneId7,
+          milestoneId8: milestoneId8,
+          milestoneId9: milestoneId9,
+          milestoneId10: milestoneId10,
+          milestoneId11: milestoneId11,
+          milestoneId12: milestoneId12,
+          milestoneId13: milestoneId13,
+          milestoneId14: milestoneId14,
+          milestoneId15: milestoneId15,
+          milestoneId16: milestoneId16,
+          milestoneId17: milestoneId17,
+          milestoneId18: milestoneId18,
+          milestoneId19: milestoneId19,
+          milestoneId20: milestoneId20,
+          milestoneId21: milestoneId21,
+          milestoneId22: milestoneId22,
+          milestoneId23: milestoneId23,
+          milestoneId24: milestoneId24,
+          milestoneId25: milestoneId25,
           milestoneAnswer1: milestoneAnswer1,
           milestoneAnswer2: milestoneAnswer2,
           milestoneAnswer3: milestoneAnswer3,
           milestoneAnswer4: milestoneAnswer4,
           milestoneAnswer5: milestoneAnswer5,
+          milestoneAnswer6: milestoneAnswer6,
+          milestoneAnswer7: milestoneAnswer7,
+          milestoneAnswer8: milestoneAnswer8,
+          milestoneAnswer9: milestoneAnswer9,
+          milestoneAnswer10: milestoneAnswer10,
+          milestoneAnswer11: milestoneAnswer11,
+          milestoneAnswer12: milestoneAnswer12,
+          milestoneAnswer13: milestoneAnswer13,
+          milestoneAnswer14: milestoneAnswer14,
+          milestoneAnswer15: milestoneAnswer15,
+          milestoneAnswer16: milestoneAnswer16,
+          milestoneAnswer17: milestoneAnswer17,
+          milestoneAnswer18: milestoneAnswer18,
+          milestoneAnswer19: milestoneAnswer19,
+          milestoneAnswer20: milestoneAnswer20,
+          milestoneAnswer21: milestoneAnswer21,
+          milestoneAnswer22: milestoneAnswer22,
+          milestoneAnswer23: milestoneAnswer23,
+          milestoneAnswer24: milestoneAnswer24,
+          milestoneAnswer25: milestoneAnswer25,
           milestoneImage1: milestoneImage1,
           milestoneImage2: milestoneImage2,
           milestoneImage3: milestoneImage3,
           milestoneImage4: milestoneImage4,
           milestoneImage5: milestoneImage5,
+          milestoneImage6: milestoneImage6,
+          milestoneImage7: milestoneImage7,
+          milestoneImage8: milestoneImage8,
+          milestoneImage9: milestoneImage9,
+          milestoneImage10: milestoneImage10,
+          milestoneImage11: milestoneImage11,
+          milestoneImage12: milestoneImage12,
+          milestoneImage13: milestoneImage13,
+          milestoneImage14: milestoneImage14,
+          milestoneImage15: milestoneImage15,
+          milestoneImage16: milestoneImage16,
+          milestoneImage17: milestoneImage17,
+          milestoneImage18: milestoneImage18,
+          milestoneImage19: milestoneImage19,
+          milestoneImage20: milestoneImage20,
+          milestoneImage21: milestoneImage21,
+          milestoneImage22: milestoneImage22,
+          milestoneImage23: milestoneImage23,
+          milestoneImage24: milestoneImage24,
+          milestoneImage25: milestoneImage25,
           milestoneBeforeImage1: milestoneBeforeImage1,
           milestoneBeforeImage2: milestoneBeforeImage2,
           milestoneBeforeImage3: milestoneBeforeImage3,
           milestoneBeforeImage4: milestoneBeforeImage4,
           milestoneBeforeImage5: milestoneBeforeImage5,
+          milestoneBeforeImage6: milestoneBeforeImage6,
+          milestoneBeforeImage7: milestoneBeforeImage7,
+          milestoneBeforeImage8: milestoneBeforeImage8,
+          milestoneBeforeImage9: milestoneBeforeImage9,
+          milestoneBeforeImage10: milestoneBeforeImage10,
+          milestoneBeforeImage11: milestoneBeforeImage11,
+          milestoneBeforeImage12: milestoneBeforeImage12,
+          milestoneBeforeImage13: milestoneBeforeImage13,
+          milestoneBeforeImage14: milestoneBeforeImage14,
+          milestoneBeforeImage15: milestoneBeforeImage15,
+          milestoneBeforeImage16: milestoneBeforeImage16,
+          milestoneBeforeImage17: milestoneBeforeImage17,
+          milestoneBeforeImage18: milestoneBeforeImage18,
+          milestoneBeforeImage19: milestoneBeforeImage19,
+          milestoneBeforeImage20: milestoneBeforeImage20,
+          milestoneBeforeImage21: milestoneBeforeImage21,
+          milestoneBeforeImage22: milestoneBeforeImage22,
+          milestoneBeforeImage23: milestoneBeforeImage23,
+          milestoneBeforeImage24: milestoneBeforeImage24,
+          milestoneBeforeImage25: milestoneBeforeImage25,
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -671,8 +830,7 @@ class MitController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         orderHistoryLoading.value = false;
       } else {
-        final response =
-            await MitService.getOrdersHistoryService(pageNo: pageNo);
+        final response = await MitService.getOrdersHistoryService(pageNo: pageNo);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getOrdersHistoryService json:--> $json");
@@ -682,12 +840,9 @@ class MitController extends GetxController {
             if (pageNo == 1) {
               orderHistoryModel.value = newOrderHistory;
             } else {
-              orderHistoryModel.value.data?.data
-                  ?.addAll(newOrderHistory.data?.data ?? []);
-              orderHistoryModel.value.data?.currentPage =
-                  newOrderHistory.data?.currentPage;
-              orderHistoryModel.value.data?.nextPageUrl =
-                  newOrderHistory.data?.nextPageUrl;
+              orderHistoryModel.value.data?.data?.addAll(newOrderHistory.data?.data ?? []);
+              orderHistoryModel.value.data?.currentPage = newOrderHistory.data?.currentPage;
+              orderHistoryModel.value.data?.nextPageUrl = newOrderHistory.data?.nextPageUrl;
             }
             orderHistoryLoading.value = false;
             // Get.forceAppUpdate();
@@ -754,8 +909,7 @@ class MitController extends GetxController {
         errorInApiCall.value = true;
         fetchLocalChannelData();
       } else {
-        final response =
-            await MitService.teamMemberService(rlId: rlID.toString());
+        final response = await MitService.teamMemberService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
@@ -813,8 +967,7 @@ class MitController extends GetxController {
     }
   }
 
-  Rx<ChannelMilestonesModel> channelMilestonesModel =
-      ChannelMilestonesModel().obs;
+  Rx<ChannelMilestonesModel> channelMilestonesModel = ChannelMilestonesModel().obs;
 
   Future<void> getMilestonesByChannelService({
     bool? loading,
@@ -831,14 +984,12 @@ class MitController extends GetxController {
         isChannelLoading.value = false;
         errorInApiCall.value = true;
       } else {
-        final response = await MitService.getMilestonesByChannelService(
-            rlId: rlID.toString());
+        final response = await MitService.getMilestonesByChannelService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
           if (json['status'] == 'success') {
-            channelMilestonesModel.value =
-                ChannelMilestonesModel.fromJson(json);
+            channelMilestonesModel.value = ChannelMilestonesModel.fromJson(json);
             errorInApiCall.value = false;
             isChannelLoading.value = false;
 
@@ -908,8 +1059,7 @@ class MitController extends GetxController {
         isChannelLoading.value = false;
         errorInApiCall.value = true;
       } else {
-        final response =
-            await MitService.deleteOutletService(orderID: id.toString());
+        final response = await MitService.deleteOutletService(orderID: id.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("deleteOutlet json:--> $json");

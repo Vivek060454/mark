@@ -42,7 +42,6 @@ class TaskFormScreenV2 extends StatefulWidget {
 
 class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   final MitController mitController = Get.find();
-  List<bool>? isExpand = [];
   late PageController _pageController;
   int currentPage = 0;
   SwiperController _swiperController = SwiperController();
@@ -64,7 +63,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         getEditApiCall();
       });
     }
-    isExpand = List.generate(milestones.length, (index) => false);
+    mitController.isExpand = List.generate(milestones.length, (index) => false);
   }
 
   @override
@@ -80,7 +79,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
     mitController.answerList.clear();
     mitController.argDataList.clear();
     mitController.beforeImageList.clear();
-
+    mitController.isExpand?.clear();
     if (mitController.editFormDataModel.value.data != null) {
       final data = mitController.editFormDataModel.value.orders!;
       mitController.outletNameCon.text = data.outletName ?? '';
@@ -98,6 +97,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
         if (mitController.argDataList.length <= i) {
           mitController.argDataList.add(<String>[].obs);
           mitController.beforeImageList.add(<String>[].obs);
+          mitController.isExpand?.add(false);
         }
         if (mitController.answerList.length <= i) {
           mitController.answerList.add(RxString(''));
@@ -234,113 +234,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
 
               await mitController.addOutlet(newOutlet);
             } else {
-              if (mitController.answerList.length == 3) {
-                final newOutlet = Outlet(
-                  orderId: widget.isEdit ? widget.id : '',
-                  outletName: mitController.outletNameCon.text,
-                  channelName: mitController.selectChannel.value,
-                  channelId: mitController.selectChannelId.value,
-                  ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
-                          .toString() ??
-                      '',
-                  ml1Ans: mitController.answerList[0].value,
-                  ml1Img: mitController.argDataList[0],
-                  ml1Before: mitController.beforeImageList[0],
-                  ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
-                          .toString() ??
-                      '',
-                  ml2Ans: mitController.answerList[1].value,
-                  ml2Img: mitController.argDataList[1],
-                  ml2Before: mitController.beforeImageList[1],
-                  ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
-                          .toString() ??
-                      '',
-                  ml3Ans: mitController.answerList[2].value,
-                  ml3Img: mitController.argDataList[2],
-                  ml3Before: mitController.beforeImageList[2],
-                  createdAt: DateTime.now().toString().split('.').first,
-                  isSynced: false,
-                  userId: AppSharedPreference.getRlId.toString(),
-                );
-
-                await mitController.addOutlet(newOutlet);
-              } else if (mitController.answerList.length == 4) {
-                final newOutlet = Outlet(
-                  orderId: widget.isEdit ? widget.id : '',
-                  outletName: mitController.outletNameCon.text,
-                  channelName: mitController.selectChannel.value,
-                  channelId: mitController.selectChannelId.value,
-                  ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
-                          .toString() ??
-                      '',
-                  ml1Ans: mitController.answerList[0].value,
-                  ml1Img: mitController.argDataList[0],
-                  ml1Before: mitController.beforeImageList[0],
-                  ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
-                          .toString() ??
-                      '',
-                  ml2Ans: mitController.answerList[1].value,
-                  ml2Img: mitController.argDataList[1],
-                  ml2Before: mitController.beforeImageList[1],
-                  ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
-                          .toString() ??
-                      '',
-                  ml3Ans: mitController.answerList[2].value,
-                  ml3Img: mitController.argDataList[2],
-                  ml3Before: mitController.beforeImageList[2],
-                  ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
-                          .toString() ??
-                      '',
-                  ml4Ans: mitController.answerList[3].value,
-                  ml4Img: mitController.argDataList[3],
-                  ml4Before: mitController.beforeImageList[3],
-                  createdAt: DateTime.now().toString().split('.').first,
-                  isSynced: false,
-                  userId: AppSharedPreference.getRlId.toString(),
-                );
-                await mitController.addOutlet(newOutlet);
-              } else if (mitController.answerList.length == 5) {
-                final newOutlet = Outlet(
-                  orderId: widget.isEdit ? widget.id : '',
-                  outletName: mitController.outletNameCon.text,
-                  channelName: mitController.selectChannel.value,
-                  channelId: mitController.selectChannelId.value,
-                  ml1Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
-                          .toString() ??
-                      '',
-                  ml1Ans: mitController.answerList[0].value,
-                  ml1Img: mitController.argDataList[0],
-                  ml1Before: mitController.beforeImageList[0],
-                  ml2Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
-                          .toString() ??
-                      '',
-                  ml2Ans: mitController.answerList[1].value,
-                  ml2Img: mitController.argDataList[1],
-                  ml2Before: mitController.beforeImageList[1],
-                  ml3Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
-                          .toString() ??
-                      '',
-                  ml3Ans: mitController.answerList[2].value,
-                  ml3Img: mitController.argDataList[2],
-                  ml3Before: mitController.beforeImageList[2],
-                  ml4Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
-                          .toString() ??
-                      '',
-                  ml4Ans: mitController.answerList[3].value,
-                  ml4Img: mitController.argDataList[3],
-                  ml4Before: mitController.beforeImageList[3],
-                  ml5Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id
-                          .toString() ??
-                      '',
-                  ml5Ans: mitController.answerList[4].value,
-                  ml5Img: mitController.argDataList[4],
-                  ml5Before: mitController.beforeImageList[4],
-                  createdAt: DateTime.now().toString().split('.').first,
-                  isSynced: false,
-                  userId: AppSharedPreference.getRlId.toString(),
-                );
-                await mitController.addOutlet(newOutlet);
-              }
+              submitForm();
             }
           }
         }
@@ -442,125 +336,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
 
                         await mitController.addOutlet(newOutlet);
                       } else {
-                        if (mitController.answerList.length == 3) {
-                          final newOutlet = Outlet(
-                            orderId: widget.isEdit ? widget.id : '',
-                            outletName: mitController.outletNameCon.text,
-                            channelName: mitController.selectChannel.value,
-                            channelId: mitController.selectChannelId.value,
-                            ml1Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
-                                    .toString() ??
-                                '',
-                            ml1Ans: mitController.answerList[0].value,
-                            ml1Img: mitController.argDataList[0],
-                            ml1Before: mitController.beforeImageList[0],
-                            ml2Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
-                                    .toString() ??
-                                '',
-                            ml2Ans: mitController.answerList[1].value,
-                            ml2Img: mitController.argDataList[1],
-                            ml2Before: mitController.beforeImageList[1],
-                            ml3Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
-                                    .toString() ??
-                                '',
-                            ml3Ans: mitController.answerList[2].value,
-                            ml3Img: mitController.argDataList[2],
-                            ml3Before: mitController.beforeImageList[2],
-                            createdAt: DateTime.now().toString().split('.').first,
-                            isSynced: false,
-                            userId: AppSharedPreference.getRlId.toString(),
-                          );
-
-                          await mitController.addOutlet(newOutlet);
-                        } else if (mitController.answerList.length == 4) {
-                          final newOutlet = Outlet(
-                            orderId: widget.isEdit ? widget.id : '',
-                            outletName: mitController.outletNameCon.text,
-                            channelName: mitController.selectChannel.value,
-                            channelId: mitController.selectChannelId.value,
-                            ml1Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
-                                    .toString() ??
-                                '',
-                            ml1Ans: mitController.answerList[0].value,
-                            ml1Img: mitController.argDataList[0],
-                            ml1Before: mitController.beforeImageList[0],
-                            ml2Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
-                                    .toString() ??
-                                '',
-                            ml2Ans: mitController.answerList[1].value,
-                            ml2Img: mitController.argDataList[1],
-                            ml2Before: mitController.beforeImageList[1],
-                            ml3Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
-                                    .toString() ??
-                                '',
-                            ml3Ans: mitController.answerList[2].value,
-                            ml3Img: mitController.argDataList[2],
-                            ml3Before: mitController.beforeImageList[2],
-                            ml4Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
-                                    .toString() ??
-                                '',
-                            ml4Ans: mitController.answerList[3].value,
-                            ml4Img: mitController.argDataList[3],
-                            ml4Before: mitController.beforeImageList[3],
-                            createdAt: DateTime.now().toString().split('.').first,
-                            isSynced: false,
-                            userId: AppSharedPreference.getRlId.toString(),
-                          );
-                          await mitController.addOutlet(newOutlet);
-                        } else if (mitController.answerList.length == 5) {
-                          final newOutlet = Outlet(
-                            orderId: widget.isEdit ? widget.id : '',
-                            outletName: mitController.outletNameCon.text,
-                            channelName: mitController.selectChannel.value,
-                            channelId: mitController.selectChannelId.value,
-                            ml1Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id
-                                    .toString() ??
-                                '',
-                            ml1Ans: mitController.answerList[0].value,
-                            ml1Img: mitController.argDataList[0],
-                            ml1Before: mitController.beforeImageList[0],
-                            ml2Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id
-                                    .toString() ??
-                                '',
-                            ml2Ans: mitController.answerList[1].value,
-                            ml2Img: mitController.argDataList[1],
-                            ml2Before: mitController.beforeImageList[1],
-                            ml3Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id
-                                    .toString() ??
-                                '',
-                            ml3Ans: mitController.answerList[2].value,
-                            ml3Img: mitController.argDataList[2],
-                            ml3Before: mitController.beforeImageList[2],
-                            ml4Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id
-                                    .toString() ??
-                                '',
-                            ml4Ans: mitController.answerList[3].value,
-                            ml4Img: mitController.argDataList[3],
-                            ml4Before: mitController.beforeImageList[3],
-                            ml5Que: mitController
-                                    .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id
-                                    .toString() ??
-                                '',
-                            ml5Ans: mitController.answerList[4].value,
-                            ml5Img: mitController.argDataList[4],
-                            ml5Before: mitController.beforeImageList[4],
-                            createdAt: DateTime.now().toString().split('.').first,
-                            isSynced: false,
-                            userId: AppSharedPreference.getRlId.toString(),
-                          );
-                          await mitController.addOutlet(newOutlet);
-                        }
+                        submitForm();
                       }
                     }
                   },
@@ -656,9 +432,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             onIndexChanged: (int index) {
                               setState(() {
                                 // Flip the new card
-                                isExpand?[currentPage] = false; // Reset previous card
+                                mitController.isExpand?[currentPage] = false; // Reset previous card
                                 currentPage = index;
-                                isExpand?[currentPage] = false; // Flip new card
+                                mitController.isExpand?[currentPage] = false; // Flip new card
                               });
 
                               // isExpand?[index] = false;
@@ -674,7 +450,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               var itemCount = mitController
                                   .channelDataModel.value.data?[mitController.channelIndex.value].milestones?.length;
                               return FlipCard(
-                                isExpanded: isExpand?[index] ?? false,
+                                isExpanded: mitController.isExpand?[index] ?? false,
                                 frontWidget: ClipRRect(
                                   borderRadius: BorderRadius.circular(16),
                                   child: Stack(
@@ -725,7 +501,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         child: MyRippleEffectWidget(
                                           onTap: () {
                                             setState(() {
-                                              isExpand?[index] = true;
+                                              mitController.isExpand?[index] = true;
                                             });
                                           },
                                           child: Container(
@@ -775,7 +551,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             GestureDetector(
                                               onTap: () {
                                                 setState(() {
-                                                  isExpand?[index] = true;
+                                                  mitController.isExpand?[index] = true;
                                                 });
                                               },
                                               child: Container(
@@ -837,7 +613,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           GestureDetector(
                                             onTap: () {
                                               setState(() {
-                                                isExpand?[index] = false;
+                                                mitController.isExpand?[index] = false;
                                               });
                                             },
                                             child: SvgPicture.asset("assets/icons/cancel.svg"),
@@ -1160,128 +936,116 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           GestureDetector(
-                              onTap: () {
-                                _swiperController.previous();
-
-                                isExpand?.clear();
-                                List.generate(
-                                    mitController.channelDataModel.value.data?[mitController.channelIndex.value]
-                                            .milestones?.length ??
-                                        0,
-                                    ((index) => isExpand?.add(false)));
-
-                                setState(() {});
-                              },
-                              child: const Icon(
-                                Icons.arrow_back_ios,
-                                color: AppColors.redColor,
-                                size: 16,
-                              )),
-                          Center(
+                            onTap: () {
+                              _swiperController.previous();
+                              mitController.isExpand?.clear();
+                              List.generate(
+                                mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones
+                                        ?.length ??
+                                    0,
+                                (index) => mitController.isExpand?.add(false),
+                              );
+                              setState(() {});
+                            },
+                            child: const Icon(
+                              Icons.arrow_back_ios,
+                              color: AppColors.redColor,
+                              size: 16,
+                            ),
+                          ),
+                          Flexible(
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
-                              child: SizedBox(
-                                // width: screenWidth /
-                                //     (widget.submittedAns != null
-                                //         ? widget.submittedAns?.length ?? 0
-                                //         : mitController.channelDataModel.value.data?[mitController.channelIndex.value]
-                                //                 .milestones?.length ??
-                                //             0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    ...List.generate(
-                                        widget.submittedAns != null
-                                            ? widget.submittedAns?.length ?? 0
-                                            : mitController.channelDataModel.value
-                                                    .data?[mitController.channelIndex.value].milestones?.length ??
-                                                0, (index) {
-                                      var data = mitController.channelDataModel.value
-                                          .data?[mitController.channelIndex.value].milestones?[index];
-                                      return Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                        child: TweenAnimationBuilder<double>(
-                                          duration: const Duration(milliseconds: 300),
-                                          tween: Tween<double>(
-                                            begin: 1.0,
-                                            end: index == currentPage ? 1.3 : 1.0,
-                                          ),
-                                          builder: (context, scale, child) {
-                                            return Transform.scale(
-                                              scale: scale,
-                                              child: Container(
-                                                width: index == currentPage ? 25 : 22,
-                                                height: index == currentPage ? 25 : 22,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: (data?.taskTypeId.toString() == '1' ||
-                                                              data?.taskTypeId.toString() == '5') &&
-                                                          (mitController.answerList[index].value.isNotEmpty)
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: List.generate(
+                                    widget.submittedAns != null
+                                        ? widget.submittedAns?.length ?? 0
+                                        : mitController.channelDataModel.value.data?[mitController.channelIndex.value]
+                                                .milestones?.length ??
+                                            0, (index) {
+                                  var data = mitController
+                                      .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0];
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                                    child: TweenAnimationBuilder<double>(
+                                      duration: const Duration(milliseconds: 300),
+                                      tween: Tween<double>(
+                                        begin: 1.0,
+                                        end: index == currentPage ? 1.3 : 1.0,
+                                      ),
+                                      builder: (context, scale, child) {
+                                        return Transform.scale(
+                                          scale: scale,
+                                          child: Container(
+                                            width: index == currentPage ? 25 : 22,
+                                            height: index == currentPage ? 25 : 22,
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: (data?.taskTypeId.toString() == '1' ||
+                                                          data?.taskTypeId.toString() == '5') &&
+                                                      (mitController.answerList[index].value.isNotEmpty)
+                                                  ? Colors.green
+                                                  : data?.taskTypeId.toString() == '4' &&
+                                                          mitController.answerList[index].value.isNotEmpty &&
+                                                          mitController.argDataList[index].isNotEmpty &&
+                                                          mitController.beforeImageList[index].isNotEmpty
                                                       ? Colors.green
-                                                      : data?.taskTypeId.toString() == '4' &&
-                                                              mitController.answerList[index].value.isNotEmpty &&
-                                                              mitController.argDataList[index].isNotEmpty &&
-                                                              mitController.beforeImageList[index].isNotEmpty
+                                                      : (mitController.answerList[index].value.isNotEmpty &&
+                                                              mitController.argDataList[index].isNotEmpty)
                                                           ? Colors.green
-                                                          : (mitController.answerList[index].value.isNotEmpty &&
-                                                                  mitController.argDataList[index].isNotEmpty)
-                                                              ? Colors.green
-                                                              : Colors.grey.shade300,
-                                                ),
-                                                child: Center(
-                                                  child: data?.taskTypeId.toString() == '1' ||
-                                                          data?.taskTypeId.toString() == '5'
-                                                      ? Icon(
-                                                          (mitController.answerList[index].value.isNotEmpty)
-                                                              ? Icons.check
-                                                              : Icons.close,
-                                                          color: Colors.white,
-                                                          size: 18,
-                                                        )
-                                                      : data?.taskTypeId.toString() == '4'
-                                                          ? Icon(
-                                                              (mitController.answerList[index].value.isNotEmpty &&
-                                                                      mitController.argDataList[index].isNotEmpty &&
-                                                                      mitController.beforeImageList[index].isNotEmpty)
-                                                                  ? Icons.check
-                                                                  : Icons.close,
-                                                              color: Colors.white,
-                                                              size: 18,
-                                                            )
-                                                          : Icon(
-                                                              (mitController.answerList[index].value.isNotEmpty &&
-                                                                      mitController.argDataList[index].isNotEmpty)
-                                                                  ? Icons.check
-                                                                  : Icons.close,
-                                                              color: Colors.white,
-                                                              size: 18,
-                                                            ),
-                                                ),
+                                                          : Colors.grey.shade300,
+                                            ),
+                                            child: Center(
+                                              child: Icon(
+                                                (data?.taskTypeId.toString() == '1' ||
+                                                        data?.taskTypeId.toString() == '5')
+                                                    ? (mitController.answerList[index].value.isNotEmpty
+                                                        ? Icons.check
+                                                        : Icons.close)
+                                                    : (data?.taskTypeId.toString() == '4'
+                                                        ? (mitController.answerList[index].value.isNotEmpty &&
+                                                                mitController.argDataList[index].isNotEmpty &&
+                                                                mitController.beforeImageList[index].isNotEmpty
+                                                            ? Icons.check
+                                                            : Icons.close)
+                                                        : (mitController.answerList[index].value.isNotEmpty &&
+                                                                mitController.argDataList[index].isNotEmpty
+                                                            ? Icons.check
+                                                            : Icons.close)),
+                                                color: Colors.white,
+                                                size: 18,
                                               ),
-                                            );
-                                          },
-                                        ),
-                                      );
-                                    }),
-                                  ],
-                                ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  );
+                                }),
                               ),
                             ),
                           ),
+                          const SizedBox(width: 5),
                           GestureDetector(
-                              onTap: () {
-                                _swiperController.next();
-
-                                isExpand?.clear();
-                                List.generate(
-                                    mitController.channelDataModel.value.data?[mitController.channelIndex.value]
-                                            .milestones?.length ??
-                                        0,
-                                    ((index) => isExpand?.add(false)));
-                                setState(() {});
-                              },
-                              child: const Icon(Icons.arrow_forward_ios, color: AppColors.redColor, size: 16)),
+                            onTap: () {
+                              _swiperController.next();
+                              mitController.isExpand?.clear();
+                              List.generate(
+                                mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones
+                                        ?.length ??
+                                    0,
+                                (index) => mitController.isExpand?.add(false),
+                              );
+                              setState(() {});
+                            },
+                            child: const Icon(
+                              Icons.arrow_forward_ios,
+                              color: AppColors.redColor,
+                              size: 16,
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -1308,7 +1072,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     );
                                   } else {
                                     var milestones = mitController.channelDataModel.value
-                                            .data?[mitController.channelIndex.value]?.milestones ??
+                                            .data?[mitController.channelIndex.value].milestones ??
                                         [];
 
                                     bool isValid = true;
@@ -1382,127 +1146,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     //       message: 'Please upload at least one image',
                                     //     );
                                     //   } else {
-                                    if (mitController.answerList.length == 3) {
-                                      final newOutlet = Outlet(
-                                        orderId: widget.isEdit ? widget.id : '',
-                                        outletName: mitController.outletNameCon.text,
-                                        channelName: mitController.selectChannel.value,
-                                        channelId: mitController.selectChannelId.value,
-                                        ml1Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[0].id
-                                                .toString() ??
-                                            '',
-                                        ml1Ans: mitController.answerList[0].value,
-                                        ml1Img: mitController.argDataList[0],
-                                        ml1Before: mitController.beforeImageList[0],
-                                        ml2Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[1].id
-                                                .toString() ??
-                                            '',
-                                        ml2Ans: mitController.answerList[1].value,
-                                        ml2Img: mitController.argDataList[1],
-                                        ml2Before: mitController.beforeImageList[1],
-                                        ml3Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[2].id
-                                                .toString() ??
-                                            '',
-                                        ml3Ans: mitController.answerList[2].value,
-                                        ml3Img: mitController.argDataList[2],
-                                        ml3Before: mitController.beforeImageList[2],
-                                        createdAt: DateTime.now().toString().split('.').first,
-                                        isSynced: false,
-                                        userId: AppSharedPreference.getRlId.toString(),
-                                      );
-
-                                      await mitController.addOutlet(newOutlet);
-                                    } else if (mitController.answerList.length == 4) {
-                                      final newOutlet = Outlet(
-                                        orderId: widget.isEdit ? widget.id : '',
-                                        outletName: mitController.outletNameCon.text,
-                                        channelName: mitController.selectChannel.value,
-                                        channelId: mitController.selectChannelId.value,
-                                        ml1Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[0].id
-                                                .toString() ??
-                                            '',
-                                        ml1Ans: mitController.answerList[0].value,
-                                        ml1Img: mitController.argDataList[0],
-                                        ml1Before: mitController.beforeImageList[0],
-                                        ml2Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[1].id
-                                                .toString() ??
-                                            '',
-                                        ml2Ans: mitController.answerList[1].value,
-                                        ml2Img: mitController.argDataList[1],
-                                        ml2Before: mitController.beforeImageList[1],
-                                        ml3Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[2].id
-                                                .toString() ??
-                                            '',
-                                        ml3Ans: mitController.answerList[2].value,
-                                        ml3Img: mitController.argDataList[2],
-                                        ml3Before: mitController.beforeImageList[2],
-                                        ml4Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[3].id
-                                                .toString() ??
-                                            '',
-                                        ml4Ans: mitController.answerList[3].value,
-                                        ml4Img: mitController.argDataList[3],
-                                        ml4Before: mitController.beforeImageList[3],
-                                        createdAt: DateTime.now().toString().split('.').first,
-                                        isSynced: false,
-                                        userId: AppSharedPreference.getRlId.toString(),
-                                      );
-                                      await mitController.addOutlet(newOutlet);
-                                    } else if (mitController.answerList.length == 5) {
-                                      final newOutlet = Outlet(
-                                        orderId: widget.isEdit ? widget.id : '',
-                                        outletName: mitController.outletNameCon.text,
-                                        channelName: mitController.selectChannel.value,
-                                        channelId: mitController.selectChannelId.value,
-                                        ml1Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[0].id
-                                                .toString() ??
-                                            '',
-                                        ml1Ans: mitController.answerList[0].value,
-                                        ml1Img: mitController.argDataList[0],
-                                        ml1Before: mitController.beforeImageList[0],
-                                        ml2Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[1].id
-                                                .toString() ??
-                                            '',
-                                        ml2Ans: mitController.answerList[1].value,
-                                        ml2Img: mitController.argDataList[1],
-                                        ml2Before: mitController.beforeImageList[1],
-                                        ml3Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[2].id
-                                                .toString() ??
-                                            '',
-                                        ml3Ans: mitController.answerList[2].value,
-                                        ml3Img: mitController.argDataList[2],
-                                        ml3Before: mitController.beforeImageList[2],
-                                        ml4Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[3].id
-                                                .toString() ??
-                                            '',
-                                        ml4Ans: mitController.answerList[3].value,
-                                        ml4Img: mitController.argDataList[3],
-                                        ml4Before: mitController.beforeImageList[3],
-                                        ml5Que: mitController.channelDataModel.value
-                                                .data?[mitController.channelIndex.value].milestones?[4].id
-                                                .toString() ??
-                                            '',
-                                        ml5Ans: mitController.answerList[4].value,
-                                        ml5Img: mitController.argDataList[4],
-                                        ml5Before: mitController.beforeImageList[4],
-                                        createdAt: DateTime.now().toString().split('.').first,
-                                        isSynced: false,
-                                        userId: AppSharedPreference.getRlId.toString(),
-                                      );
-                                      await mitController.addOutlet(newOutlet);
-                                      // }
-                                      // }
-                                    }
+                                    submitForm();
+                                    // }
+                                    // }
                                   }
                                 },
                           style: ElevatedButton.styleFrom(
@@ -1731,6 +1377,2238 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
       ),
     );
   }
+
+  Future<void> submitForm() async {
+    if (mitController.answerList.length == 1) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 2) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 3) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 4) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 5) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 6) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 7) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 8) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 9) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 10) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 11) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 12) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 13) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 14) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 15) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 16) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 17) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 18) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 19) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        ml19Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[18].id
+                .toString() ??
+            '',
+        ml19Ans: mitController.answerList[18].value,
+        ml19Img: mitController.argDataList[18],
+        ml19Before: mitController.beforeImageList[18],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 20) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        ml19Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[18].id
+                .toString() ??
+            '',
+        ml19Ans: mitController.answerList[18].value,
+        ml19Img: mitController.argDataList[18],
+        ml19Before: mitController.beforeImageList[18],
+        ml20Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[19].id
+                .toString() ??
+            '',
+        ml20Ans: mitController.answerList[19].value,
+        ml20Img: mitController.argDataList[19],
+        ml20Before: mitController.beforeImageList[19],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 21) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        ml19Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[18].id
+                .toString() ??
+            '',
+        ml19Ans: mitController.answerList[18].value,
+        ml19Img: mitController.argDataList[18],
+        ml19Before: mitController.beforeImageList[18],
+        ml20Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[19].id
+                .toString() ??
+            '',
+        ml20Ans: mitController.answerList[19].value,
+        ml20Img: mitController.argDataList[19],
+        ml20Before: mitController.beforeImageList[19],
+        ml21Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[20].id
+                .toString() ??
+            '',
+        ml21Ans: mitController.answerList[20].value,
+        ml21Img: mitController.argDataList[20],
+        ml21Before: mitController.beforeImageList[20],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 22) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        ml19Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[18].id
+                .toString() ??
+            '',
+        ml19Ans: mitController.answerList[18].value,
+        ml19Img: mitController.argDataList[18],
+        ml19Before: mitController.beforeImageList[18],
+        ml20Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[19].id
+                .toString() ??
+            '',
+        ml20Ans: mitController.answerList[19].value,
+        ml20Img: mitController.argDataList[19],
+        ml20Before: mitController.beforeImageList[19],
+        ml21Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[20].id
+                .toString() ??
+            '',
+        ml21Ans: mitController.answerList[20].value,
+        ml21Img: mitController.argDataList[20],
+        ml21Before: mitController.beforeImageList[20],
+        ml22Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[21].id
+                .toString() ??
+            '',
+        ml22Ans: mitController.answerList[21].value,
+        ml22Img: mitController.argDataList[21],
+        ml22Before: mitController.beforeImageList[21],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 23) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        ml19Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[18].id
+                .toString() ??
+            '',
+        ml19Ans: mitController.answerList[18].value,
+        ml19Img: mitController.argDataList[18],
+        ml19Before: mitController.beforeImageList[18],
+        ml20Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[19].id
+                .toString() ??
+            '',
+        ml20Ans: mitController.answerList[19].value,
+        ml20Img: mitController.argDataList[19],
+        ml20Before: mitController.beforeImageList[19],
+        ml21Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[20].id
+                .toString() ??
+            '',
+        ml21Ans: mitController.answerList[20].value,
+        ml21Img: mitController.argDataList[20],
+        ml21Before: mitController.beforeImageList[20],
+        ml22Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[21].id
+                .toString() ??
+            '',
+        ml22Ans: mitController.answerList[21].value,
+        ml22Img: mitController.argDataList[21],
+        ml22Before: mitController.beforeImageList[21],
+        ml23Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[22].id
+                .toString() ??
+            '',
+        ml23Ans: mitController.answerList[22].value,
+        ml23Img: mitController.argDataList[22],
+        ml23Before: mitController.beforeImageList[22],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 24) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        ml19Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[18].id
+                .toString() ??
+            '',
+        ml19Ans: mitController.answerList[18].value,
+        ml19Img: mitController.argDataList[18],
+        ml19Before: mitController.beforeImageList[18],
+        ml20Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[19].id
+                .toString() ??
+            '',
+        ml20Ans: mitController.answerList[19].value,
+        ml20Img: mitController.argDataList[19],
+        ml20Before: mitController.beforeImageList[19],
+        ml21Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[20].id
+                .toString() ??
+            '',
+        ml21Ans: mitController.answerList[20].value,
+        ml21Img: mitController.argDataList[20],
+        ml21Before: mitController.beforeImageList[20],
+        ml22Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[21].id
+                .toString() ??
+            '',
+        ml22Ans: mitController.answerList[21].value,
+        ml22Img: mitController.argDataList[21],
+        ml22Before: mitController.beforeImageList[21],
+        ml23Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[22].id
+                .toString() ??
+            '',
+        ml23Ans: mitController.answerList[22].value,
+        ml23Img: mitController.argDataList[22],
+        ml23Before: mitController.beforeImageList[22],
+        ml24Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[23].id
+                .toString() ??
+            '',
+        ml24Ans: mitController.answerList[23].value,
+        ml24Img: mitController.argDataList[23],
+        ml24Before: mitController.beforeImageList[23],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    } else if (mitController.answerList.length == 25) {
+      final newOutlet = Outlet(
+        orderId: widget.isEdit ? widget.id : '',
+        outletName: mitController.outletNameCon.text,
+        channelName: mitController.selectChannel.value,
+        channelId: mitController.selectChannelId.value,
+        ml1Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0].id.toString() ??
+                '',
+        ml1Ans: mitController.answerList[0].value,
+        ml1Img: mitController.argDataList[0],
+        ml1Before: mitController.beforeImageList[0],
+        ml2Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[1].id.toString() ??
+                '',
+        ml2Ans: mitController.answerList[1].value,
+        ml2Img: mitController.argDataList[1],
+        ml2Before: mitController.beforeImageList[1],
+        ml3Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[2].id.toString() ??
+                '',
+        ml3Ans: mitController.answerList[2].value,
+        ml3Img: mitController.argDataList[2],
+        ml3Before: mitController.beforeImageList[2],
+        ml4Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[3].id.toString() ??
+                '',
+        ml4Ans: mitController.answerList[3].value,
+        ml4Img: mitController.argDataList[3],
+        ml4Before: mitController.beforeImageList[3],
+        ml5Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[4].id.toString() ??
+                '',
+        ml5Ans: mitController.answerList[4].value,
+        ml5Img: mitController.argDataList[4],
+        ml5Before: mitController.beforeImageList[4],
+        ml6Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[5].id.toString() ??
+                '',
+        ml6Ans: mitController.answerList[5].value,
+        ml6Img: mitController.argDataList[5],
+        ml6Before: mitController.beforeImageList[5],
+        ml7Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[6].id.toString() ??
+                '',
+        ml7Ans: mitController.answerList[6].value,
+        ml7Img: mitController.argDataList[6],
+        ml7Before: mitController.beforeImageList[6],
+        ml8Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[7].id.toString() ??
+                '',
+        ml8Ans: mitController.answerList[7].value,
+        ml8Img: mitController.argDataList[7],
+        ml8Before: mitController.beforeImageList[7],
+        ml9Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[8].id.toString() ??
+                '',
+        ml9Ans: mitController.answerList[8].value,
+        ml9Img: mitController.argDataList[8],
+        ml9Before: mitController.beforeImageList[8],
+        ml10Que:
+            mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[9].id.toString() ??
+                '',
+        ml10Ans: mitController.answerList[9].value,
+        ml10Img: mitController.argDataList[9],
+        ml10Before: mitController.beforeImageList[9],
+        ml11Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[10].id
+                .toString() ??
+            '',
+        ml11Ans: mitController.answerList[10].value,
+        ml11Img: mitController.argDataList[10],
+        ml11Before: mitController.beforeImageList[10],
+        ml12Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[11].id
+                .toString() ??
+            '',
+        ml12Ans: mitController.answerList[11].value,
+        ml12Img: mitController.argDataList[11],
+        ml12Before: mitController.beforeImageList[11],
+        ml13Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[12].id
+                .toString() ??
+            '',
+        ml13Ans: mitController.answerList[12].value,
+        ml13Img: mitController.argDataList[12],
+        ml13Before: mitController.beforeImageList[12],
+        ml14Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[13].id
+                .toString() ??
+            '',
+        ml14Ans: mitController.answerList[13].value,
+        ml14Img: mitController.argDataList[13],
+        ml14Before: mitController.beforeImageList[13],
+        ml15Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[14].id
+                .toString() ??
+            '',
+        ml15Ans: mitController.answerList[14].value,
+        ml15Img: mitController.argDataList[14],
+        ml15Before: mitController.beforeImageList[14],
+        ml16Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[15].id
+                .toString() ??
+            '',
+        ml16Ans: mitController.answerList[15].value,
+        ml16Img: mitController.argDataList[15],
+        ml16Before: mitController.beforeImageList[15],
+        ml17Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[16].id
+                .toString() ??
+            '',
+        ml17Ans: mitController.answerList[16].value,
+        ml17Img: mitController.argDataList[16],
+        ml17Before: mitController.beforeImageList[16],
+        ml18Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[17].id
+                .toString() ??
+            '',
+        ml18Ans: mitController.answerList[17].value,
+        ml18Img: mitController.argDataList[17],
+        ml18Before: mitController.beforeImageList[17],
+        ml19Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[18].id
+                .toString() ??
+            '',
+        ml19Ans: mitController.answerList[18].value,
+        ml19Img: mitController.argDataList[18],
+        ml19Before: mitController.beforeImageList[18],
+        ml20Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[19].id
+                .toString() ??
+            '',
+        ml20Ans: mitController.answerList[19].value,
+        ml20Img: mitController.argDataList[19],
+        ml20Before: mitController.beforeImageList[19],
+        ml21Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[20].id
+                .toString() ??
+            '',
+        ml21Ans: mitController.answerList[20].value,
+        ml21Img: mitController.argDataList[20],
+        ml21Before: mitController.beforeImageList[20],
+        ml22Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[21].id
+                .toString() ??
+            '',
+        ml22Ans: mitController.answerList[21].value,
+        ml22Img: mitController.argDataList[21],
+        ml22Before: mitController.beforeImageList[21],
+        ml23Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[22].id
+                .toString() ??
+            '',
+        ml23Ans: mitController.answerList[22].value,
+        ml23Img: mitController.argDataList[22],
+        ml23Before: mitController.beforeImageList[22],
+        ml24Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[23].id
+                .toString() ??
+            '',
+        ml24Ans: mitController.answerList[23].value,
+        ml24Img: mitController.argDataList[23],
+        ml24Before: mitController.beforeImageList[23],
+        ml25Que: mitController.channelDataModel.value.data?[mitController.channelIndex.value].milestones?[24].id
+                .toString() ??
+            '',
+        ml25Ans: mitController.answerList[24].value,
+        ml25Img: mitController.argDataList[24],
+        ml25Before: mitController.beforeImageList[24],
+        createdAt: DateTime.now().toString().split('.').first,
+        isSynced: false,
+        userId: AppSharedPreference.getRlId.toString(),
+      );
+      await mitController.addOutlet(newOutlet);
+    }
+  }
 }
 
 class FlipCard extends StatefulWidget {
@@ -1738,7 +3616,8 @@ class FlipCard extends StatefulWidget {
   final Widget frontWidget;
   final Widget backWidget;
 
-  const FlipCard({super.key,
+  const FlipCard({
+    super.key,
     required this.isExpanded,
     required this.frontWidget,
     required this.backWidget,
