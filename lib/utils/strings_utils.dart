@@ -236,6 +236,8 @@ class AppString {
   var tasksWithColon = 'Tasks:';
   var editWithSpace = ' Edit ';
   var oneByFour = "1 / 4";
+  var oneByTwo = "1 / 2";
+  var twoByTwo = "2 / 2";
   var twoByFour = "2 / 4";
   var threeByFour = "3 / 4";
   var fourByFour = "4 / 4";
@@ -244,15 +246,22 @@ class AppString {
   var skip = 'Skip';
   var yourTeamMembers = "Your team members";
   var yourActivitySummary = "Your activity summary";
+  var dashboardTutorialHeading = "Dashboard";
+  var engage = "Engage";
+  var newsAndUpdates = "News and Updates";
   var orderDescription =
       "Check your in-progress and completed executions here....";
+  var tapToViewNews = "Tap to view news and updates.";
+  var viewWorldwideExecution =
+      "View worldwide execution counts, active users, live executions, and active teams.";
   var addNewOutlet = "Add new Outlet from here";
+  var scrollThrough = "Scroll through; Like, comment, and engage with posts.";
   var finish = 'Finish';
   var uploadTaskImage = 'Upload task image';
-  var referenceImage  = 'Reference image';
-  var retakePhoto  = 'Retake photo';
-  var beforeImage  = 'Before image';
-  var afterImage  = 'After image';
+  var referenceImage = 'Reference image';
+  var retakePhoto = 'Retake photo';
+  var beforeImage = 'Before image';
+  var afterImage = 'After image';
 
   ///mit dashboard
   var global = "Global";
