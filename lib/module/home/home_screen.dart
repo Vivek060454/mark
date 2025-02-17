@@ -65,11 +65,11 @@ class _HomeScreenState extends State<HomeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.39;
+      if (mounted) {
+        setState(() {});
+      }
+      !isNewUser ? showHomeTutorial() : () {};
     });
-    if (mounted) {
-      setState(() {});
-    }
-    !isNewUser ? showHomeTutorial() : () {};
 
     _scrollController.addListener(() {
       if (_scrollController.position.pixels ==
@@ -748,7 +748,7 @@ class HomeTutorialHelper {
       TargetFocus(
         identify: "news",
         keyTarget: newsAndUpdatesKey,
-        alignSkip: Alignment.bottomRight,
+        alignSkip: Alignment.bottomCenter,
         radius: 8,
         shape: ShapeLightFocus.RRect,
         contents: [

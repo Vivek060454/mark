@@ -34,14 +34,18 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
   bool isNewUser = AppSharedPreference.getConnectHubTutorialDone ?? false;
 
 // Define keys for each type title dynamically
-  List<GlobalKey> typeKeys = [];
+//   List<GlobalKey> typeKeys = [];
 
   @override
   void initState() {
     super.initState();
     _initializeData();
-
-    !isNewUser ? showConnectHubTutorial() : () {};
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (mounted) {
+    //     setState(() {});
+    //   }
+    //   !isNewUser ? showConnectHubTutorial() : () {};
+    // });
   }
 
   Future<void> _initializeData() async {
@@ -114,10 +118,10 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                                 [],
                             itemBuilder: (context, type, index) {
                               // Assign a unique key to each type.title
-                              if (typeKeys.length <= index) {
-                                typeKeys.add(_resourcesKey);
-                                typeKeys.add(_insideScoopKey);
-                              }
+                              // if (typeKeys.length <= index) {
+                              //   typeKeys.add(_resourcesKey);
+                              //   typeKeys.add(_insideScoopKey);
+                              // }
                               return MyRippleEffectWidget(
                                 onTap: () async {
                                   serach.text = '';
@@ -129,6 +133,8 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                                 },
                                 child: Obx(
                                   () => Container(
+                                    // key: typeKeys[index],
+                                    // Assign GlobalKey here
                                     margin: const EdgeInsets.symmetric(
                                         horizontal: 2, vertical: 2),
                                     padding: const EdgeInsets.symmetric(
@@ -142,8 +148,6 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                                             : AppColors.white),
                                     child: Center(
                                       child: AppText(
-                                        key: typeKeys[index],
-                                        // Assign GlobalKey here
                                         text: type.title ?? '',
                                         fontSize: 14.dp,
                                         fontWeight: connectHubController
@@ -234,7 +238,7 @@ class ConnectHubTutorialHelper {
       TargetFocus(
         identify: "resources",
         keyTarget: resourcesKey,
-        alignSkip: Alignment.bottomCenter,
+        alignSkip: Alignment.bottomRight,
         radius: 8,
         shape: ShapeLightFocus.RRect,
         contents: [
@@ -242,11 +246,11 @@ class ConnectHubTutorialHelper {
             align: ContentAlign.bottom,
             builder: (context, controller) {
               return Padding(
-                padding: EdgeInsets.only(top: 10.dp),
+                padding: EdgeInsets.only(top: 1.dp),
                 child: _buildStandardTooltip(
                     stepNumber: AppString().oneByTwo,
-                    title: AppString().exploreResources,
-                    description: AppString().accessTraining,
+                    title: AppString().newsAndUpdates,
+                    description: AppString().tapToViewNews,
                     controller: controller,
                     context: context),
               );
@@ -257,7 +261,7 @@ class ConnectHubTutorialHelper {
       TargetFocus(
         identify: "inside",
         keyTarget: insideScoopKey,
-        alignSkip: Alignment.bottomCenter,
+        alignSkip: Alignment.bottomRight,
         shape: ShapeLightFocus.RRect,
         // paddingFocus: 90,
         contents: [
@@ -268,8 +272,8 @@ class ConnectHubTutorialHelper {
                 padding: EdgeInsets.only(top: 10.dp),
                 child: _buildStandardTooltip(
                     stepNumber: AppString().twoByTwo,
-                    title: AppString().markUpdates,
-                    description: AppString().stayInformed,
+                    title: AppString().dashboardTutorialHeading,
+                    description: AppString().viewWorldwideExecution,
                     controller: controller,
                     context: context),
               );
