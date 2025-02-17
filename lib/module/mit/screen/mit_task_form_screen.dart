@@ -498,16 +498,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                             '',
                                         ml1Ans: mitController.answerList[0].value,
                                         ml1Img: mitController.argDataList[0],
-                                        isApproved1:
-                                            mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
-                                        isApproved2:
-                                            mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
-                                        isApproved3:
-                                            mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
-                                        isApproved4:
-                                            mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
-                                        isApproved5:
-                                            mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                                         createdAt: DateTime.now().toString().split('.').first,
                                         isSynced: false,
                                         userId: AppSharedPreference.getRlId.toString(),
@@ -533,16 +523,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                             '',
                                         ml2Ans: mitController.answerList[1].value,
                                         ml2Img: mitController.argDataList[1],
-                                        isApproved1:
-                                            mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
-                                        isApproved2:
-                                            mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
-                                        isApproved3:
-                                            mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
-                                        isApproved4:
-                                            mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
-                                        isApproved5:
-                                            mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                                         createdAt: DateTime.now().toString().split('.').first,
                                         isSynced: false,
                                         userId: AppSharedPreference.getRlId.toString(),
@@ -573,16 +553,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                             '',
                                         ml3Ans: mitController.answerList[2].value,
                                         ml3Img: mitController.argDataList[2],
-                                        isApproved1:
-                                            mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
-                                        isApproved2:
-                                            mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
-                                        isApproved3:
-                                            mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
-                                        isApproved4:
-                                            mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
-                                        isApproved5:
-                                            mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                                         createdAt: DateTime.now().toString().split('.').first,
                                         isSynced: false,
                                         userId: AppSharedPreference.getRlId.toString(),
@@ -619,16 +589,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                             '',
                                         ml4Ans: mitController.answerList[3].value,
                                         ml4Img: mitController.argDataList[3],
-                                        isApproved1:
-                                            mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
-                                        isApproved2:
-                                            mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
-                                        isApproved3:
-                                            mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
-                                        isApproved4:
-                                            mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
-                                        isApproved5:
-                                            mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                                         createdAt: DateTime.now().toString().split('.').first,
                                         isSynced: false,
                                         userId: AppSharedPreference.getRlId.toString(),
@@ -670,16 +630,6 @@ class TaskFormScreenState extends State<TaskFormScreen> {
                                             '',
                                         ml5Ans: mitController.answerList[4].value,
                                         ml5Img: mitController.argDataList[4],
-                                        isApproved1:
-                                            mitController.imageSelected.value.split('+').first == '0' ? '1' : '0',
-                                        isApproved2:
-                                            mitController.imageSelected.value.split('+').first == '1' ? '1' : '0',
-                                        isApproved3:
-                                            mitController.imageSelected.value.split('+').first == '2' ? '1' : '0',
-                                        isApproved4:
-                                            mitController.imageSelected.value.split('+').first == '3' ? '1' : '0',
-                                        isApproved5:
-                                            mitController.imageSelected.value.split('+').first == '4' ? '1' : '0',
                                         createdAt: DateTime.now().toString().split('.').first,
                                         isSynced: false,
                                         userId: AppSharedPreference.getRlId.toString(),
