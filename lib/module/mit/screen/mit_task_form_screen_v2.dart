@@ -122,7 +122,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           final List<String> localImagePaths = [];
           final List<String> localBeforeImagePaths = [];
           for (var image in matchedTask.ordertaskimages!) {
-
             if ((image.image ?? '').isNotEmpty) {
               final localPath = await saveImageLocally(image.image ?? '');
               localImagePaths.add(localPath);
@@ -152,87 +151,90 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (!didPop) {
-          if (mitController.outletNameCon.text.trim().isEmpty) {
-            AppSnackBar.showSnackBar(
-              title: 'Error',
-              message: 'Please add outlet name',
-            );
-          } else if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
-            AppSnackBar.showSnackBar(
-              title: 'Error',
-              message: 'Only letters, numbers, and spaces are allowed',
-            );
-          } else if (mitController.selectChannel.value.isEmpty || mitController.selectChannelId.value.isEmpty) {
-            AppSnackBar.showSnackBar(
-              title: 'Error',
-              message: 'Please select channel',
-            );
+          if (mitController.isSubmitLoading.value) {
           } else {
-            var milestones =
-                mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
+            if (mitController.outletNameCon.text.trim().isEmpty) {
+              AppSnackBar.showSnackBar(
+                title: 'Error',
+                message: 'Please add outlet name',
+              );
+            } else if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
+              AppSnackBar.showSnackBar(
+                title: 'Error',
+                message: 'Only letters, numbers, and spaces are allowed',
+              );
+            } else if (mitController.selectChannel.value.isEmpty || mitController.selectChannelId.value.isEmpty) {
+              AppSnackBar.showSnackBar(
+                title: 'Error',
+                message: 'Please select channel',
+              );
+            } else {
+              var milestones =
+                  mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
 
-            bool isValid = true;
-            List<String> validationMessages = [];
+              bool isValid = true;
+              List<String> validationMessages = [];
 
-            // bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
-            //
-            // if (!answerListValidation) {
-            //   AppSnackBar.showSnackBar(
-            //     title: 'Error',
-            //     message: 'Please answer at least one question.',
-            //   );
-            //   return;
-            // }
+              // bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
+              //
+              // if (!answerListValidation) {
+              //   AppSnackBar.showSnackBar(
+              //     title: 'Error',
+              //     message: 'Please answer at least one question.',
+              //   );
+              //   return;
+              // }
 
-            for (int i = 0; i < milestones.length; i++) {
-              var typetaskId = milestones[i].taskTypeId.toString();
+              for (int i = 0; i < milestones.length; i++) {
+                var typetaskId = milestones[i].taskTypeId.toString();
 
-              bool isSpecificTaskType = typetaskId == '2' || typetaskId == '3' || typetaskId == '4';
+                bool isSpecificTaskType = typetaskId == '2' || typetaskId == '3' || typetaskId == '4';
 
-              bool answerExists = i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                bool answerExists = i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
 
-              bool imageExists = false;
-              if (typetaskId == '4') {
-                imageExists = i < mitController.beforeImageList.length && mitController.beforeImageList[i].isNotEmpty;
-              } else if (typetaskId == '2' || typetaskId == '3') {
-                imageExists = i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                bool imageExists = false;
+                if (typetaskId == '4') {
+                  imageExists = i < mitController.beforeImageList.length && mitController.beforeImageList[i].isNotEmpty;
+                } else if (typetaskId == '2' || typetaskId == '3') {
+                  imageExists = i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                }
+
+                if (isSpecificTaskType && answerExists && !imageExists) {
+                  isValid = false;
+                  validationMessages.add("For Task $typetaskId, please upload an image with your answer.");
+                }
+
+                if (isSpecificTaskType && imageExists && !answerExists) {
+                  isValid = false;
+                  validationMessages.add("For Task $typetaskId, please provide an answer along with the image.");
+                }
               }
 
-              if (isSpecificTaskType && answerExists && !imageExists) {
-                isValid = false;
-                validationMessages.add("For Task $typetaskId, please upload an image with your answer.");
-              }
-
-              if (isSpecificTaskType && imageExists && !answerExists) {
-                isValid = false;
-                validationMessages.add("For Task $typetaskId, please provide an answer along with the image.");
-              }
-            }
-
-            if (!isValid) {
-              for (var message in validationMessages) {
+              if (!isValid) {
+                // for (var message in validationMessages) {
                 AppSnackBar.showSnackBar(
                   title: 'Error',
-                  message: message,
+                  message: AppString().pleaseUploadImageWithAnswer,
                 );
+                // }
+                return;
               }
-              return;
-            }
 
-            if (mitController.answerList.isEmpty) {
-              final newOutlet = Outlet(
-                orderId: widget.isEdit ? widget.id : '',
-                outletName: mitController.outletNameCon.text,
-                channelName: mitController.selectChannel.value,
-                channelId: mitController.selectChannelId.value,
-                createdAt: DateTime.now().toString().split('.').first,
-                isSynced: false,
-                userId: AppSharedPreference.getRlId.toString(),
-              );
+              if (mitController.answerList.isEmpty) {
+                final newOutlet = Outlet(
+                  orderId: widget.isEdit ? widget.id : '',
+                  outletName: mitController.outletNameCon.text,
+                  channelName: mitController.selectChannel.value,
+                  channelId: mitController.selectChannelId.value,
+                  createdAt: DateTime.now().toString().split('.').first,
+                  isSynced: false,
+                  userId: AppSharedPreference.getRlId.toString(),
+                );
 
-              await mitController.addOutlet(newOutlet);
-            } else {
-              submitForm();
+                await mitController.addOutlet(newOutlet);
+              } else {
+                submitForm();
+              }
             }
           }
         }
@@ -246,98 +248,95 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           backgroundColor: Colors.white,
           elevation: 0,
           leading: IconButton(
-            onPressed: mitController.isSubmitLoading.value
-                ? () {}
-                : () async {
-                    if (mitController.outletNameCon.text.trim().isEmpty) {
-                      AppSnackBar.showSnackBar(
-                        title: 'Error',
-                        message: 'Please add outlet name',
-                      );
-                    } else if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
-                      AppSnackBar.showSnackBar(
-                        title: 'Error',
-                        message: 'Only letters, numbers, and spaces are allowed',
-                      );
-                    } else if (mitController.selectChannel.value.isEmpty ||
-                        mitController.selectChannelId.value.isEmpty) {
-                      AppSnackBar.showSnackBar(
-                        title: 'Error',
-                        message: 'Please select channel',
-                      );
-                    } else {
-                      var milestones =
-                          mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ??
-                              [];
+            onPressed: () async {
+              if (mitController.isSubmitLoading.value) {
+              } else {
+                if (mitController.outletNameCon.text.trim().isEmpty) {
+                  AppSnackBar.showSnackBar(
+                    title: 'Error',
+                    message: 'Please add outlet name',
+                  );
+                } else if (!RegExp(r'^[a-zA-Z0-9\s]+$').hasMatch(mitController.outletNameCon.text)) {
+                  AppSnackBar.showSnackBar(
+                    title: 'Error',
+                    message: 'Only letters, numbers, and spaces are allowed',
+                  );
+                } else if (mitController.selectChannel.value.isEmpty || mitController.selectChannelId.value.isEmpty) {
+                  AppSnackBar.showSnackBar(
+                    title: 'Error',
+                    message: 'Please select channel',
+                  );
+                } else {
+                  var milestones =
+                      mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
 
-                      bool isValid = true;
-                      List<String> validationMessages = [];
+                  bool isValid = true;
+                  List<String> validationMessages = [];
 
-                      // bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
-                      //
-                      // if (!answerListValidation) {
-                      //   AppSnackBar.showSnackBar(
-                      //     title: 'Error',
-                      //     message: 'Please answer at least one question.',
-                      //   );
-                      //   return;
-                      // }
+                  // bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
+                  //
+                  // if (!answerListValidation) {
+                  //   AppSnackBar.showSnackBar(
+                  //     title: 'Error',
+                  //     message: 'Please answer at least one question.',
+                  //   );
+                  //   return;
+                  // }
 
-                      for (int i = 0; i < milestones.length; i++) {
-                        var typetaskId = milestones[i].taskTypeId.toString();
+                  for (int i = 0; i < milestones.length; i++) {
+                    var typetaskId = milestones[i].taskTypeId.toString();
 
-                        bool isSpecificTaskType = typetaskId == '2' || typetaskId == '3' || typetaskId == '4';
+                    bool isSpecificTaskType = typetaskId == '2' || typetaskId == '3' || typetaskId == '4';
 
-                        bool answerExists =
-                            i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                    bool answerExists = i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
 
-                        bool imageExists = false;
-                        if (typetaskId == '4') {
-                          imageExists =
-                              i < mitController.beforeImageList.length && mitController.beforeImageList[i].isNotEmpty;
-                        } else if (typetaskId == '2' || typetaskId == '3') {
-                          imageExists = i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
-                        }
-
-                        if (isSpecificTaskType && answerExists && !imageExists) {
-                          isValid = false;
-                          validationMessages.add("For Task $typetaskId, please upload an image with your answer.");
-                        }
-
-                        if (isSpecificTaskType && imageExists && !answerExists) {
-                          isValid = false;
-                          validationMessages
-                              .add("For Task $typetaskId, please provide an answer along with the image.");
-                        }
-                      }
-
-                      if (!isValid) {
-                        for (var message in validationMessages) {
-                          AppSnackBar.showSnackBar(
-                            title: 'Error',
-                            message: message,
-                          );
-                        }
-                        return;
-                      }
-
-                      if (mitController.answerList.isEmpty) {
-                        final newOutlet = Outlet(
-                          orderId: widget.isEdit ? widget.id : '',
-                          outletName: mitController.outletNameCon.text,
-                          channelName: mitController.selectChannel.value,
-                          channelId: mitController.selectChannelId.value,
-                          createdAt: DateTime.now().toString().split('.').first,
-                          isSynced: false,
-                          userId: AppSharedPreference.getRlId.toString(),
-                        );
-
-                        await mitController.addOutlet(newOutlet);
-                      } else {
-                        submitForm();
-                      }
+                    bool imageExists = false;
+                    if (typetaskId == '4') {
+                      imageExists =
+                          i < mitController.beforeImageList.length && mitController.beforeImageList[i].isNotEmpty;
+                    } else if (typetaskId == '2' || typetaskId == '3') {
+                      imageExists = i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
                     }
-                  },
+
+                    if (isSpecificTaskType && answerExists && !imageExists) {
+                      isValid = false;
+                      validationMessages.add("For Task $typetaskId, please upload an image with your answer.");
+                    }
+
+                    if (isSpecificTaskType && imageExists && !answerExists) {
+                      isValid = false;
+                      validationMessages.add("For Task $typetaskId, please provide an answer along with the image.");
+                    }
+                  }
+
+                  if (!isValid) {
+                    // for (var message in validationMessages) {
+                    AppSnackBar.showSnackBar(
+                      title: 'Error',
+                      message: AppString().pleaseUploadImageWithAnswer,
+                    );
+                    // }
+                    return;
+                  }
+
+                  if (mitController.answerList.isEmpty) {
+                    final newOutlet = Outlet(
+                      orderId: widget.isEdit ? widget.id : '',
+                      outletName: mitController.outletNameCon.text,
+                      channelName: mitController.selectChannel.value,
+                      channelId: mitController.selectChannelId.value,
+                      createdAt: DateTime.now().toString().split('.').first,
+                      isSynced: false,
+                      userId: AppSharedPreference.getRlId.toString(),
+                    );
+
+                    await mitController.addOutlet(newOutlet);
+                  } else {
+                    submitForm();
+                  }
+                }
+              }
+            },
             icon: Icon(
               Icons.close,
               color: AppColors.redGradient1,
@@ -958,9 +957,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: List.generate(
-                                  mitController.channelDataModel.value.data?[mitController.channelIndex.value]
-                                                .milestones?.length ??
-                                            0, (index) {
+                                    mitController.channelDataModel.value.data?[mitController.channelIndex.value]
+                                            .milestones?.length ??
+                                        0, (index) {
                                   var data = mitController
                                       .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0];
                                   return Padding(
@@ -1116,12 +1115,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                     }
 
                                     if (!isValid) {
-                                      for (var message in validationMessages) {
-                                        AppSnackBar.showSnackBar(
-                                          title: 'Error',
-                                          message: message,
-                                        );
-                                      }
+                                      // for (var message in validationMessages) {
+                                      AppSnackBar.showSnackBar(
+                                        title: 'Error',
+                                        message: AppString().pleaseUploadImageWithAnswer,
+                                      );
+                                      // }
                                       return;
                                     }
 
