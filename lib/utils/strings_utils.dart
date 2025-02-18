@@ -108,8 +108,15 @@ class AppString {
 
   /// welcome splash
   var awesome = ' Awesome! ';
+
+
   var youAreAllSetFor = 'You are all set for';
   var trueGlobalImpact = 'TRUE GLOBAL IMPACT';
+
+
+  var youSuccessfullyRegisteredForMARK = "You’ve successfully\nregistered for\nMARK!";
+
+  var updateCredential = 'Log in now with your updated\ncredentials and be part of';
 
   /// home
   var live = 'LIVE';

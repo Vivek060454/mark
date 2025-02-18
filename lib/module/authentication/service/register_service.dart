@@ -91,7 +91,7 @@ class RegisterService {
   }
 
   static Future<http.Response> registeredService(
-      String firstName,String lastname,String? phoneCode,String? mobile,int ouId,int countryId,String email) async {
+      String firstName,String lastname,String? phoneCode,String? mobile,int roleId,int countryId,String email) async {
     try {
 
       final body={
@@ -100,7 +100,7 @@ class RegisterService {
         'email':email,
         'mobile_no':mobile.toString(),
         'phone_code':phoneCode.toString(),
-        'ou_id':ouId.toString(),
+        'role_id':roleId.toString(),
         'country_id':countryId.toString(),
 
       };

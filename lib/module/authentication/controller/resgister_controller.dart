@@ -40,11 +40,13 @@ class RegisterControllerController extends GetxController {
   RxnString selectedOU = RxnString();
   RxnString selectedCountry = RxnString();
   RxInt ouId=0.obs;
+  RxInt roleId=2.obs;
   RxInt countryId=0.obs;
   RxBool isOTPFilled = false.obs;
   RxString ISOCode = 'IN'.obs;
   RxString dialCode = '+91'.obs;
   RxInt isPhoneValid = 0.obs;
+
   Rx<OuLlistModel> ouModel = OuLlistModel().obs;
   Rx<CountryModel> countryModel = CountryModel().obs;
 
@@ -152,9 +154,13 @@ class RegisterControllerController extends GetxController {
                 (iso) => iso.name == ISOCode.value,
             orElse: () => IsoCode.IN,
           ));
-      // authController.isPhoneValid.value = parsedPhone.isValid() == true ? 2 : 1;
+
+      log('///${isPhoneValid.value}');
+      isPhoneValid.value = parsedPhone.isValid() == true ? 2 : 1;
     } catch (e) {
-      // authController.isPhoneValid.value = 1;
+      log('//1/${isPhoneValid.value}');
+
+      isPhoneValid.value = 1;
     }
   }
 
@@ -384,7 +390,7 @@ class RegisterControllerController extends GetxController {
 
 
   Future<void> registeredController({
-    required String firstName,required String lastname, String? phoneCode,String? mobile,required int ouId,required int countryId,required String email
+    required String firstName,required String lastname, String? phoneCode,String? mobile,required int roleId,required int countryId,required String email
 
   }) async {
     try {
@@ -397,7 +403,7 @@ class RegisterControllerController extends GetxController {
 
       } else {
         final response =
-        await RegisterService.registeredService(firstName, lastname, phoneCode, mobile, ouId, countryId, email);
+        await RegisterService.registeredService(firstName, lastname, phoneCode, mobile, roleId, countryId, email);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
 
@@ -411,7 +417,7 @@ registerIdPhone.text='';
               title: 'Success',
               message: json["message"],
             );
-            Get.back();
+            Get.toNamed(Routes.registrationSplash);
             // ArgumentModel model = ArgumentModel(
             //   emailOrNot: emailOrNot,
             //   loginId: loginId,

@@ -32,6 +32,7 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import '../../../helper/check_internet_connection.dart';
 import '../../../model/country_model.dart';
 import '../../../model/ou_liast_model.dart';
+import '../../../utils/navigation/navigation.dart';
 import '../../../widgets/drop_dpwn.dart';
 
 class RegisteredScreen extends StatefulWidget {
@@ -60,11 +61,6 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
     super.initState();
   }
 
-  @override
-  void dispose() {
-    registerControllerController.clearAll();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -518,10 +514,9 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
 
                         onChanged: (val) {
                           if (val.length >= 6) {
-                            registerControllerController
-                                .validatePhoneNumber();
+                            registerControllerController.validatePhoneNumber();
                           } else {
-                            // authController.isPhoneValid.value = 0;
+                            registerControllerController.isPhoneValid.value = 0;
                           }
                         },
                         prefixIcon: Theme(
@@ -533,18 +528,11 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                             flagWidth: 20,
                             onChanged: (data) {
                               if (data.toString() != 'null') {
-                                registerControllerController.ISOCode.value =
-                                    data.code ?? '';
-                                registerControllerController.dialCode.value =
-                                    data.dialCode ?? '';
+                                registerControllerController.ISOCode.value = data.code ?? '';
+                                registerControllerController.dialCode.value = data.dialCode ?? '';
                               }
-                              if (registerControllerController
-                                      .registerIdPhone.text
-                                      .trim()
-                                      .length >=
-                                  6) {
-                                registerControllerController
-                                    .validatePhoneNumber();
+                              if (registerControllerController.registerIdPhone.text.trim().length >= 6) {
+                                registerControllerController.validatePhoneNumber();
                               }
                             },
                             initialSelection:
@@ -833,7 +821,15 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                           title: AppString().errorWord,
                                           message: 'Enter email',
                                         );
-                                      }  else if (registerControllerController
+                                      }
+                                      else if (registerControllerController.registerIdPhone.value.text.isNotEmpty &&
+                                          registerControllerController.isPhoneValid.value != 2) {
+                                        AppSnackBar.showSnackBar(
+                                          title: AppString().errorWord,
+                                          message: 'Invalid phone number',
+                                        );
+                                      }
+                                      else if (registerControllerController
                                               .countryId.value ==
                                           0) {
                                         AppSnackBar.showSnackBar(
@@ -848,28 +844,8 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                           message: 'Verify email',
                                         );
                                       } else {
-                                        registerControllerController.registeredController(
-                                            firstName:
-                                                registerControllerController
-                                                    .firstName.value.text,
-                                            lastname:
-                                                registerControllerController
-                                                    .lastName.value.text,
-                                            ouId: registerControllerController
-                                                .ouId.value,
-                                            countryId:
-                                                registerControllerController
-                                                    .countryId.value,
-                                            email: registerControllerController
-                                                .registerIdEmail.value.text,
-                                            phoneCode:
-                                                registerControllerController
-                                                    .dialCode.value,
-                                            mobile:
-                                                registerControllerController
-                                                    .registerIdPhone
-                                                    .value
-                                                    .text);
+                                    Get.toNamed(Routes.selectRoleScreen);
+
                                       }
                                     },
                               text: 'Next',

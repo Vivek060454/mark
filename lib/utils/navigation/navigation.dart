@@ -17,6 +17,7 @@ import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 import '../../module/Notification/notification_screen.dart';
 import '../../module/authentication/screen/registered_screen.dart';
+import '../../module/authentication/screen/registration_splash.dart';
 import '../../module/camera_module/screen/face_detect_camera_screen.dart';
 import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/chatroom/screen/single_chat_room.dart';
@@ -57,6 +58,9 @@ mixin Routes {
   static const String ouScreenFromProfile = '/ouScreenFromProfile';
   static const String registeredScreen = '/registeredScreen';
   static const String selectRoleScreen = '/selectRoleScreen';
+  static const String registrationSplash = '/registrationSplash';
+
+
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -190,5 +194,12 @@ mixin Routes {
       page: () => const SelectRoleScreen(),
       transition: defaultTransition,
     ),
+    GetPage<dynamic>(
+      name: registrationSplash,
+      page: () => const RegistrationSplash(),
+      transition: defaultTransition,
+    ),
+
+
   ];
 }
