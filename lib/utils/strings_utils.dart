@@ -110,8 +110,15 @@ class AppString {
 
   /// welcome splash
   var awesome = ' Awesome! ';
+
+
   var youAreAllSetFor = 'You are all set for';
   var trueGlobalImpact = 'TRUE GLOBAL IMPACT';
+
+
+  var youSuccessfullyRegisteredForMARK = "You’ve successfully\nregistered for\nMARK!";
+
+  var updateCredential = 'Log in now with your updated\ncredentials and be part of';
 
   /// home
   var live = 'LIVE';
@@ -362,4 +369,11 @@ class AppString {
   var no = 'No';
   var deleteConfirmation = "Are you sure you want to delete?";
   var confirmation = "Confirm Deletion";
+
+  /// select role
+  var markParticipant = 'MARK Participant';
+  var markRouteLeader = 'MARK Route leader';
+  var weSeeThatYouAreUsingAuthorizedEmailPleaseFillTheFormBelowToProceedFurther = 'We see that you are using authorized\nemail, please fill the form below\nto proceed further.';
+  var selectYourRole = 'Select your role';
+  var oneLastStepAndYouReReadyToExploreToKOMARK = "One last step and you're ready to explore to KO MARK!";
 }

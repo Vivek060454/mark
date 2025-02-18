@@ -116,6 +116,8 @@ class IconsAsset {
   static const String expand1 = '$icons/expand1.svg';
   static const String tooltipOne = '$icons/tooltip_one.svg';
 
+  static const String congratulations = '$icons/Congratulations.png';
+
 }
 
 class LineAsset {

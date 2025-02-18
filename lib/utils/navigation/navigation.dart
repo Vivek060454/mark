@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
+import 'package:mark_app/module/authentication/screen/select_role_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
@@ -16,6 +17,7 @@ import 'package:mark_app/module/splash/screen/welcome_splash_screen.dart';
 
 import '../../module/Notification/notification_screen.dart';
 import '../../module/authentication/screen/registered_screen.dart';
+import '../../module/authentication/screen/registration_splash.dart';
 import '../../module/camera_module/screen/face_detect_camera_screen.dart';
 import '../../module/chatroom/screen/chat_room.dart';
 import '../../module/chatroom/screen/single_chat_room.dart';
@@ -55,6 +57,8 @@ mixin Routes {
   static const String languageScreen = '/languageScreen';
   static const String ouScreenFromProfile = '/ouScreenFromProfile';
   static const String registeredScreen = '/registeredScreen';
+  static const String selectRoleScreen = '/selectRoleScreen';
+  static const String registrationSplash = '/registrationSplash';
 
 
 
@@ -157,37 +161,45 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: chatRoomScreen,
-      page: () =>  const ChatRoomScreen(),
+      page: () => const ChatRoomScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: singleChatRoomScreen,
-      page: () =>  const SingleChatRoomScreen(),
+      page: () => const SingleChatRoomScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: notificationScreen,
-      page: () =>  const NotificationScreen(),
+      page: () => const NotificationScreen(),
       transition: defaultTransition,
     ),
-
-
     GetPage<dynamic>(
       name: languageScreen,
-      page: () =>  const LanguageScreenFromProfile(),
+      page: () => const LanguageScreenFromProfile(),
       transition: defaultTransition,
     ),
-
     GetPage<dynamic>(
       name: ouScreenFromProfile,
-      page: () =>  const OuScreenFromProfile(),
+      page: () => const OuScreenFromProfile(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: registeredScreen,
+      page: () => const RegisteredScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: selectRoleScreen,
+      page: () => const SelectRoleScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: registrationSplash,
+      page: () => const RegistrationSplash(),
       transition: defaultTransition,
     ),
 
-    GetPage<dynamic>(
-      name: registeredScreen,
-      page: () =>  const RegisteredScreen(),
-      transition: defaultTransition,
-    ),
+
   ];
 }

@@ -65,6 +65,8 @@ class ProfileController extends GetxController {
               AppSharedPreference.setUserName(profileModel.value.user?.name ?? '');
               AppSharedPreference.setPhoneCode(profileModel.value.user?.phoneCode ?? '');
               AppSharedPreference.setAllPost(profileModel.value.user?.allowPost ?? 0);
+              AppSharedPreference.setOuChangeAccess(profileModel.value.user?.allowOuChange ?? 0);
+
 
 
 

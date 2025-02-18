@@ -21,9 +21,10 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import '../../../helper/logout_helper.dart';
 import '../../../model/country_model.dart';
 import '../../../model/ou_liast_model.dart';
-import '../../../model/ou_model.dart';
 
 class RegisterControllerController extends GetxController {
+  var isGreyOnTop = false.obs;
+
   TextEditingController firstName = TextEditingController();
   TextEditingController lastName = TextEditingController();
   RxInt isEmailValid = 0.obs;
@@ -32,17 +33,20 @@ class RegisterControllerController extends GetxController {
   TextEditingController otpCon = TextEditingController();
   RxBool isOuLoading = false.obs;
   RxBool isORegisterLoading = false.obs;
+  RxBool hasError = false.obs;
   RxBool getOtPFlag = false.obs;
   RxBool verifiedFlag = false.obs;
   RxBool isCountryLoading = false.obs;
   RxnString selectedOU = RxnString();
   RxnString selectedCountry = RxnString();
   RxInt ouId=0.obs;
+  RxInt roleId=2.obs;
   RxInt countryId=0.obs;
-
+  RxBool isOTPFilled = false.obs;
   RxString ISOCode = 'IN'.obs;
   RxString dialCode = '+91'.obs;
   RxInt isPhoneValid = 0.obs;
+
   Rx<OuLlistModel> ouModel = OuLlistModel().obs;
   Rx<CountryModel> countryModel = CountryModel().obs;
 
@@ -50,6 +54,33 @@ class RegisterControllerController extends GetxController {
   RxBool isOtpLoading = false.obs;
   RxBool isVerifyOtpLoading = false.obs;
   RxBool hasOtpError = false.obs;
+  RxInt resendTimer = 90.obs;
+  Timer? _timer;
+
+  void startResendTimer() {
+    resendTimer.value = 90;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (resendTimer.value > 0) {
+        resendTimer.value--;
+        print("Timer Updated: ${resendTimer.value}"); // Debugging
+        resendTimer.refresh();
+      } else {
+        timer.cancel();
+      }
+    });
+  }
+
+  void stopResendTimer() {
+    _timer?.cancel();
+    resendTimer.value = 0;
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    super.onClose();
+  }
   Future<void> getOuApi() async {
     try {
       isOuLoading.value = true;
@@ -123,9 +154,13 @@ class RegisterControllerController extends GetxController {
                 (iso) => iso.name == ISOCode.value,
             orElse: () => IsoCode.IN,
           ));
-      // authController.isPhoneValid.value = parsedPhone.isValid() == true ? 2 : 1;
+
+      log('///${isPhoneValid.value}');
+      isPhoneValid.value = parsedPhone.isValid() == true ? 2 : 1;
     } catch (e) {
-      // authController.isPhoneValid.value = 1;
+      log('//1/${isPhoneValid.value}');
+
+      isPhoneValid.value = 1;
     }
   }
 
@@ -203,7 +238,7 @@ class RegisterControllerController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOtpLoading.value = false;
-
+        hasError.value = true;
       } else {
         final response =
         await RegisterService.getOtpService( emailId);
@@ -214,6 +249,7 @@ class RegisterControllerController extends GetxController {
           if (json['status'] == 'success') {
             isOtpLoading.value=false;
             getOtPFlag.value=true;
+            hasError.value = false;
             // AppSnackBar.showSnackBar(
             //   title: 'Success',
             //   message: json["message"],
@@ -226,7 +262,7 @@ class RegisterControllerController extends GetxController {
             // Get.toNamed(Routes.verifyOtpScreen, arguments: model);
           } else {
             isOtpLoading.value=false;
-
+            hasError.value = true;
             AppSnackBar.showSnackBar(
               title: json["title"] ?? AppString().errorWord,
               message: json["message"],
@@ -234,7 +270,7 @@ class RegisterControllerController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           isOtpLoading.value=false;
-
+          hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -245,6 +281,7 @@ class RegisterControllerController extends GetxController {
             message: json["message"],
           );
         } else {
+          hasError.value = true;
           isOtpLoading.value=false;
 
           AppSnackBar.showSnackBar(
@@ -255,7 +292,7 @@ class RegisterControllerController extends GetxController {
       }
     } catch (e, st) {
       isOtpLoading.value=false;
-
+      hasError.value = true;
 
       if (e.toString().contains("Client is already closed")) {
         log(" e:- $e st:- $st");
@@ -297,6 +334,7 @@ class RegisterControllerController extends GetxController {
 
             isVerifyOtpLoading.value=false;
             verifiedFlag.value=true;
+            Get.back();
             // AppSnackBar.showSnackBar(
             //   title: 'Success',
             //   message: json["message"],
@@ -352,7 +390,7 @@ class RegisterControllerController extends GetxController {
 
 
   Future<void> registeredController({
-    required String firstName,required String lastname, String? phoneCode,String? mobile,required int ouId,required int countryId,required String email
+    required String firstName,required String lastname, String? phoneCode,String? mobile,required int roleId,required int countryId,required String email
 
   }) async {
     try {
@@ -365,7 +403,7 @@ class RegisterControllerController extends GetxController {
 
       } else {
         final response =
-        await RegisterService.registeredService(firstName, lastname, phoneCode, mobile, ouId, countryId, email);
+        await RegisterService.registeredService(firstName, lastname, phoneCode, mobile, roleId, countryId, email);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
 
@@ -379,7 +417,7 @@ registerIdPhone.text='';
               title: 'Success',
               message: json["message"],
             );
-            Get.back();
+            Get.toNamed(Routes.registrationSplash);
             // ArgumentModel model = ArgumentModel(
             //   emailOrNot: emailOrNot,
             //   loginId: loginId,

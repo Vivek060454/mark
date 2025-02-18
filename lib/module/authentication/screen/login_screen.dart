@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/module/authentication/screen/otp_dialog.dart';
@@ -22,7 +21,6 @@ import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
-import '../../../helper/check_internet_connection.dart';
 import '../../../utils/navigation/navigation.dart';
 
 class LoginScreen extends StatefulWidget {
