@@ -569,14 +569,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
                               padding: const EdgeInsets.all(16),
                             ),
                     ),
-                    const SizedBox(height: 100),
+                     SizedBox(height: 100.dp),
                   ],
                 ),
         ),
         floatingActionButton: SizedBox(
           width: MediaQuery.sizeOf(context).width / 2.7,
           child: Padding(
-            padding: EdgeInsets.only(bottom: 65.dp),
+            padding: EdgeInsets.only(bottom: 90.dp),
             child: ElevatedButton(
               key: _addNewKey,
               onPressed: () {
