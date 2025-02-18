@@ -270,6 +270,8 @@ class AppString {
   var retakePhoto = 'Retake photo';
   var beforeImage = 'Before image';
   var afterImage = 'After image';
+  var pleaseUploadImageWithAnswer = 'Please upload image with answer';
+  var thereAreNoTasksAddedInThisChannelYet = 'There are no tasks added in this channel yet';
 
   ///mit dashboard
   var global = "Global";

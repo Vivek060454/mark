@@ -251,26 +251,33 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                         ),
                                       ),
                                       onPressed: () {
-                                        log('onPressed message -- ${widget.isEdit} -- ${mitController.outletNameCon.text}');
                                         if (_formKey.currentState!.validate()) {
-                                          log('validate message');
                                           if (mitController.selectChannelId.value.isNotEmpty &&
                                               mitController.channelIndex.value != -1) {
-                                            if (widget.isEdit) {
-                                              // Get.forceAppUpdate();
-                                              Get.back();
-                                              log('onPressed message 11-- ${widget.isEdit} -- ${mitController.outletNameCon.text}');
+                                            if ((mitController.channelDataModel.value
+                                                        .data?[mitController.channelIndex.value].milestones ??
+                                                    [])
+                                                .isNotEmpty) {
+                                              if (widget.isEdit) {
+                                                // Get.forceAppUpdate();
+                                                Get.back();
 
-                                              if (mitController.editFormDataModel.value.orders!.channelId.toString() ==
-                                                  mitController.selectChannelId.value) {
-                                                getEditApiCall(isEdit: true);
+                                                if (mitController.editFormDataModel.value.orders!.channelId
+                                                        .toString() ==
+                                                    mitController.selectChannelId.value) {
+                                                  getEditApiCall(isEdit: true);
+                                                }
+                                              } else {
+                                                Get.back();
+                                                Get.to(TaskFormScreenV2(
+                                                  isEdit: widget.isEdit,
+                                                ));
                                               }
-                                              log('onPressed message 22-- ${widget.isEdit} -- ${mitController.outletNameCon.text}');
                                             } else {
-                                              Get.back();
-                                              Get.to(TaskFormScreenV2(
-                                                isEdit: widget.isEdit,
-                                              ));
+                                              AppSnackBar.showSnackBar(
+                                                title: AppString().errorWord,
+                                                message: AppString().thereAreNoTasksAddedInThisChannelYet,
+                                              );
                                             }
                                           } else if (mitController.selectChannel.value.isEmpty ||
                                               mitController.selectChannelId.value.isEmpty) {
