@@ -21,9 +21,10 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import '../../../helper/logout_helper.dart';
 import '../../../model/country_model.dart';
 import '../../../model/ou_liast_model.dart';
-import '../../../model/ou_model.dart';
 
 class RegisterControllerController extends GetxController {
+  var isGreyOnTop = false.obs;
+
   TextEditingController firstName = TextEditingController();
   TextEditingController lastName = TextEditingController();
   RxInt isEmailValid = 0.obs;

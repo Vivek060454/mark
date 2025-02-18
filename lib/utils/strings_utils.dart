@@ -356,4 +356,11 @@ class AppString {
   var no = 'No';
   var deleteConfirmation = "Are you sure you want to delete?";
   var confirmation = "Confirm Deletion";
+
+  /// select role
+  var markParticipant = 'MARK Participant';
+  var markRouteLeader = 'MARK Route leader';
+  var weSeeThatYouAreUsingAuthorizedEmailPleaseFillTheFormBelowToProceedFurther = 'We see that you are using authorized\nemail, please fill the form below\nto proceed further.';
+  var selectYourRole = 'Select your role';
+  var oneLastStepAndYouReReadyToExploreToKOMARK = "One last step and you're ready to explore to KO MARK!";
 }
