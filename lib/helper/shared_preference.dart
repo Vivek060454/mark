@@ -9,6 +9,7 @@ class AppSharedPreference {
   static const String _countryId = 'country_id';
   static const String _phoneCode = 'phone_code';
   static const String _allowPost = 'allow_post';
+  static const String _allowOuChange = 'allow_ou_change';
 
 
 
@@ -86,10 +87,15 @@ class AppSharedPreference {
   static String? get getPhoneCode => _getStorage.read(_phoneCode);
 
 
-  /// phone code
+  /// post access
   static Future<void> setAllPost(int allowPost) async => await _getStorage.write(_allowPost, allowPost);
 
   static int? get getAllPost => _getStorage.read(_allowPost);
+
+  /// ou change access
+  static Future<void> setOuChangeAccess(int allowPost) async => await _getStorage.write(_allowOuChange, allowPost);
+
+  static int? get getOuChangeAccess => _getStorage.read(_allowOuChange);
 
 
 

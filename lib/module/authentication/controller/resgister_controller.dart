@@ -327,6 +327,7 @@ class RegisterControllerController extends GetxController {
 
             isVerifyOtpLoading.value=false;
             verifiedFlag.value=true;
+            Get.back();
             // AppSnackBar.showSnackBar(
             //   title: 'Success',
             //   message: json["message"],

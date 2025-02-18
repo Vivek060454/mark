@@ -125,6 +125,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
           // Ensure height is applied
           elevation: 0,
           actions: const [MenuOption()],
+          centerTitle: false,
           backgroundColor: AppColors.white,
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

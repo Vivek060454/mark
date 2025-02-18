@@ -60,6 +60,8 @@ class User {
   String? ouName;
   String? acronynms;
   int? allowPost;
+  int? allowOuChange;
+
   dynamic ouImage;
   dynamic ouColorCode;
 
@@ -91,6 +93,7 @@ class User {
     this.ouName,
     this.acronynms,
     this.ouImage,
+    this.allowOuChange,
     this.ouColorCode,
   });
 
@@ -121,6 +124,7 @@ class User {
         phoneCode: json["phone_code"],
         ouName: json["ou_name"],
         acronynms: json["acronynms"],
+        allowOuChange: json["allow_ou_change"],
         ouImage: json["ou_image"],
         ouColorCode: json["ou_color_code"],
       );
@@ -145,6 +149,7 @@ class User {
         "language": language,
         "avatar_id": avatarId,
         "allow_post": allowPost,
+    "allow_ou_change":allowOuChange,
         "created_at": createdAt,
         "updated_at": updatedAt,
         "profile_image": profileImage,

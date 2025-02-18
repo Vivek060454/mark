@@ -237,6 +237,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         height: MediaQuery.of(context).size.height * 0.015,
                       ),
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           AppText(
                             text: 'Email address *',
@@ -482,7 +483,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       //     child: Align(
                       //         alignment: Alignment.topRight,
                       //         child: AppText(text:registerControllerController.resendTimer.value==0? 'Resend Otp':'Resend otp in ${registerControllerController.resendTimer.value}',fontSize: 13.dp,fontWeight: FontWeight.w600,color: AppColors.primaryColor1,))),):Container(),
-                      SizedBox(
+                      registerControllerController.verifiedFlag.value?   Container():       SizedBox(
                         height: MediaQuery.of(context).size.height * 0.02,
                       ),
                       // SizedBox(
@@ -490,7 +491,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       // ),
 
                       AppText(
-                        text: 'Mobile Number *',
+                        text: 'Mobile Number ',
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey,
@@ -695,6 +696,9 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                         registerControllerController
                                             .selectedCountry
                                             .value = selectedOu.name;
+                                        registerControllerController
+                                            .countryId
+                                            .value = selectedOu.id??0;
                                       }
                                     },
                                   ),
@@ -807,6 +811,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                       .isORegisterLoading.value
                                   ? () {}
                                   : () {
+
                                       if (registerControllerController
                                               .firstName.value.text ==
                                           '') {
@@ -828,16 +833,9 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                           title: AppString().errorWord,
                                           message: 'Enter email',
                                         );
-                                      } else if (registerControllerController
-                                              .selectedOU.value ==
-                                          '') {
-                                        AppSnackBar.showSnackBar(
-                                          title: AppString().errorWord,
-                                          message: 'Select Ou',
-                                        );
-                                      } else if (registerControllerController
-                                              .selectedCountry.value ==
-                                          '') {
+                                      }  else if (registerControllerController
+                                              .countryId.value ==
+                                          0) {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
                                           message: 'Select Country',
@@ -847,7 +845,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                           false) {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
-                                          message: 'Verify Otp',
+                                          message: 'Verify email',
                                         );
                                       } else {
                                         registerControllerController.registeredController(

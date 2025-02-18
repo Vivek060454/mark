@@ -290,7 +290,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                             SizedBox(height: 6.dp),
-                            SizedBox(
+                            AppSharedPreference.getEmail==""?Container():     SizedBox(
                               width: 90.w,
                               child: Center(
                                 child: AppText(
@@ -405,14 +405,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           imagePath: IconsAsset.changeLanguage,
                         ),
                         SizedBox(height: 8.dp),
-                        menuOption(
+                        AppSharedPreference.getOuChangeAccess==0?const SizedBox():     menuOption(
                           onTap: () {
                             Get.toNamed(Routes.ouScreenFromProfile);
                           },
                           title: AppString().ou,
                           imagePath: IconsAsset.changeLanguage,
                         ),
-                        SizedBox(height: 8.dp),
+                        AppSharedPreference.getOuChangeAccess==0?const SizedBox():    SizedBox(height: 8.dp),
                         menuOption(
                           onTap: () {
                             profileController.policy.value =
