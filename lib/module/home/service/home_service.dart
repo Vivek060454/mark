@@ -244,7 +244,7 @@ class HomeService {
         'POST',
         Uri.parse('${AppConfig.BASE_URL}${AppConfig.createPostUrl}'),
       );
-
+log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
       int mediaType = 1;
 
       // Determine media type based on file type and other factors

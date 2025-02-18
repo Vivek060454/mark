@@ -357,7 +357,10 @@ class _DialogPostState extends State<DialogPost> {
                   onTap: () {
                     Get.back();
                   },
-                  child: const IconWidget(image: IconsAsset.cancel),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: const IconWidget(image: IconsAsset.cancel),
+                  ),
                 ),
               ],
             ),
@@ -506,9 +509,12 @@ class _DialogPostState extends State<DialogPost> {
                     children: [
 
                       if (['png', 'jpg', 'jpeg', 'svg'].contains(fileExtension))
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child:isRemote?Image.network(filePath, fit: BoxFit.fill, width: 60, height: 60): Image.file(
+                        Container(
+                          margin: const EdgeInsets.all(8.0),
+                          width: 60,
+                          color: Colors.grey,
+                          height: 60,
+                          child: isRemote?Image.network(filePath, fit: BoxFit.fill, width: 60, height: 60): Image.file(
                             File(filePath),
                             fit: BoxFit.fill,
                             width: 60,

@@ -118,11 +118,15 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
               ),
             ),
             leadingWidth:MediaQuery.of(context).size.width * 0.08,
-            leading: GestureDetector(
+            leading: MyRippleEffectWidget(
               onTap: () => Navigator.pop(context),
-              child: SvgPicture.asset(
-                fit: BoxFit.scaleDown,
-                IconsAsset.back,
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width * 0.08,
+                child: SvgPicture.asset(
+                  fit: BoxFit.scaleDown,
+                  IconsAsset.back,
+
+                ),
               ),
             ),
           ),
@@ -258,7 +262,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ProductDetailCoursel<String?>(
+                   ProductDetailCoursel<String?>(
                           aspectRatio: 14 / 9,
                           items: homeController
                                   .postDetailModel.value.data?.media ??
@@ -290,8 +294,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             children: [
                               Table(
                                 columnWidths: const {
-                                  0: FlexColumnWidth(8),
-                                  1: FlexColumnWidth(2)
+                                  0: FlexColumnWidth(7),
+                                  1: FlexColumnWidth(3)
                                 },
                                 children: [
                                   TableRow(children: [

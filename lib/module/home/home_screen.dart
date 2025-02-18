@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/model/post_list_model.dart';
+import 'package:mark_app/module/home/post_detail.dart';
 import 'package:mark_app/module/home/service/home_service.dart';
 import 'package:mark_app/module/home/widget/center_home_animated.dart';
 import 'package:mark_app/module/home/widget/comment_widget.dart';
@@ -221,7 +222,7 @@ class _HomeScreenState extends State<HomeScreen>
                                     // _showCreatePostBottomSheet(context);
                                   },
                                   child: IconWidget(
-                                    padding: const EdgeInsets.all(4),
+                                    padding: const EdgeInsets.all(2),
                                     image: IconsAsset.editCircle,
                                     height: 24.dp,
                                     width: 24.dp,
@@ -483,6 +484,13 @@ class _HomeScreenState extends State<HomeScreen>
                                                 postId: postId);
                                           },
                                           onComments: (postId) {
+                                            Get.to(
+                                                PostDetailScreen(
+                                                  isNavigatedFromExecution: false,
+                                                  postId: post.id ?? 0,
+                                                  post: post, postType: 1,
+
+                                                ));
                                             // homeController
                                             //     .getCommentController(
                                             //         page: 1,
@@ -500,6 +508,13 @@ class _HomeScreenState extends State<HomeScreen>
                                                 post.postUrl ?? '');
                                           },
                                           onLikesList: (postId) {
+                                            Get.to(
+                                                PostDetailScreen(
+                                                  isNavigatedFromExecution: false,
+                                                  postId: post.id ?? 0,
+                                                  post: post, postType: 1,
+
+                                                ));
                                             // homeController
                                             //     .getPostLikeListController(
                                             //         page: 1,

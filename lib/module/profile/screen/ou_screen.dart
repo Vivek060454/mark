@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/widgets/custom_button.dart';
@@ -51,12 +52,15 @@ log('message////${homeController.selectedOu.value}//${AppSharedPreference.getOuS
 
             elevation: 0,
             leadingWidth: 30,
-            leading: Align(
-              alignment: Alignment.topLeft,
-              child: IconWidget(
-                onTap: () => Navigator.pop(context),
-                image: IconsAsset.back,
-                padding: EdgeInsets.only(top: 16.dp, left: 8),
+            leading: MyRippleEffectWidget(
+              onTap: () => Navigator.pop(context),
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width * 0.08,
+                child: SvgPicture.asset(
+                  fit: BoxFit.scaleDown,
+                  IconsAsset.back,
+
+                ),
               ),
             ),
             title: AppText(

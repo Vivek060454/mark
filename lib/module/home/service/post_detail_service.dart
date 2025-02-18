@@ -21,6 +21,7 @@ class PostDetailService {
 
       final response = await _networkAPICall.post(AppConfig.getPostDetailUrl,
           body: body, header: headers);
+      log(response.body);
       return response;
     } catch (e, st) {
       log("getPostService error :- $e $st");

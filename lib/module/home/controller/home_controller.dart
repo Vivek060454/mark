@@ -1477,22 +1477,27 @@ class HomeController extends GetxController {
             title: AppString().errorWord,
             message: json["message"],
           );
+          log('////1${response.bodyBytes}${json["message"]}');
         }
       } else if (response.statusCode == 500) {
         AppSnackBar.serverErrorSnackBar();
+        log('////12${response.bodyBytes}');
       } else if (response.statusCode == 401 || response.statusCode == 408) {
         final json = jsonDecode(utf8.decode(response.bodyBytes));
         AppSnackBar.showSnackBar(
           title: AppString().errorWord,
           message: json["message"],
         );
+        log('////13${response.bodyBytes}');
       } else if (response.statusCode == 429) {
         log('${response.statusCode}');
+        log('////14$json');
       } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
         );
+        log('////15${response.body}${response.statusCode}');
       }
     } catch (e, st) {
       if (e.toString().contains("Client is already closed")) {
@@ -1502,6 +1507,7 @@ class HomeController extends GetxController {
           title: AppString().errorWord,
           message: e.toString(),
         );
+        log('////1${json}');
       }
       log("postContentController error: $e $st");
     } finally {

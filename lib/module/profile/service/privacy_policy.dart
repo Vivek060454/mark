@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/strings_utils.dart';
@@ -10,6 +11,7 @@ import 'package:mark_app/widgets/tag_line_loader.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../../utils/assets.dart';
 import '../controller/profile_controller.dart';
 
 class PrivacyPolicy extends StatefulWidget {
@@ -54,11 +56,16 @@ apiCall()async{
           elevation: 0,
           // centerTitle: true,
           title: AppText(text: profileController.policyName.value.capitalize??'',fontWeight: FontWeight.bold,fontSize: 16.dp,),
-          leading: MyRippleEffectWidget(
-            onTap: () {
-              Get.back();
-            },
-            child: Icon(Icons.arrow_back_ios, color: AppColors.black),
+          leading:MyRippleEffectWidget(
+            onTap: () => Navigator.pop(context),
+            child: SizedBox(
+              width: MediaQuery.of(context).size.width * 0.08,
+              child: SvgPicture.asset(
+                fit: BoxFit.scaleDown,
+                IconsAsset.back,
+
+              ),
+            ),
           ),
         ),
         body: Obx(() {

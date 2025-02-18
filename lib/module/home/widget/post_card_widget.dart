@@ -405,6 +405,7 @@ class PostCard extends StatelessWidget {
               AppSnackBar.noInterNetSnackBar();
               return;
             }
+
             onComments(post.id ?? 0);
           },
           onTapTotal: () async {
