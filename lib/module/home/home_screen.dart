@@ -68,7 +68,9 @@ class _HomeScreenState extends State<HomeScreen>
       if (mounted) {
         setState(() {});
       }
-      !isNewUser ? showHomeTutorial() : () {};
+      if (!isNewUser) {
+        Future.delayed(const Duration(milliseconds: 300), showHomeTutorial);
+      }
     });
 
     _scrollController.addListener(() {
