@@ -465,7 +465,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                     color: Colors.white, borderRadius: BorderRadius.circular(30)),
                                                 foregroundDecoration: BoxDecoration(
                                                   image: DecorationImage(
-                                                    image: NetworkImage(data?.image ?? ''),
+                                                    image: NetworkImage(data?.coverImage ?? ''),
                                                     fit: BoxFit.fill,
                                                   ),
                                                 ),

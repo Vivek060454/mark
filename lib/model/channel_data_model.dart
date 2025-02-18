@@ -83,6 +83,7 @@ class Milestone {
   String? title;
   String? link;
   dynamic image;
+  dynamic coverImage;
   dynamic hashtag;
   int? countryId;
   int? channelId;
@@ -100,6 +101,7 @@ class Milestone {
     this.image,
     this.hashtag,
     this.countryId,
+    this.coverImage,
     this.channelId,
     this.createdBy,
     this.isActive,
@@ -115,12 +117,13 @@ class Milestone {
         link: json["link"],
         image: json["image"],
         hashtag: json["hashtag"],
+        coverImage: json["cover_image"],
         countryId: json["country_id"],
         channelId: json["channel_id"],
         createdBy: json["created_by"],
         isActive: json["is_active"],
         createdAt: json["created_at"],
-        taskTypeId: json["task_type_id"] ,
+        taskTypeId: json["task_type_id"],
         updatedAt: json["updated_at"],
         milestoneoptions: json["milestoneoptions"] == null
             ? []
@@ -135,6 +138,7 @@ class Milestone {
         "country_id": countryId,
         "hashtag": hashtag,
         "channel_id": channelId,
+        "cover_image": coverImage,
         "created_by": createdBy,
         "is_active": isActive,
         "created_at": createdAt,
