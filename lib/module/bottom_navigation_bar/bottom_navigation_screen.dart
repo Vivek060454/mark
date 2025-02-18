@@ -428,7 +428,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
             leftCornerRadius: 0,
             rightCornerRadius: 0,
 
-            notchSmoothness: NotchSmoothness.sharpEdge,
+            notchSmoothness: NotchSmoothness.smoothEdge,
 
             onTap: (index) {
 

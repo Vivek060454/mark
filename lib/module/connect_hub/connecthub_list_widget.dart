@@ -280,6 +280,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
           children: [
             isImage
                 ? ImageView(
+              play: false,
                     size: MediaQuery.of(context).size,
                     height: MediaQuery.of(context).size.height * 0.16,
                     borderRadius: 8,
@@ -288,6 +289,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                         '')
                 : isVideo
                     ? ImageView(
+                play: false,
                         size: MediaQuery.of(context).size,
                         height: 110.dp,
                         borderRadius: 8,
