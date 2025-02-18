@@ -31,7 +31,7 @@ class RegisterService {
     try {
 
       final body={
-        'ou_id':id.toString()
+        // 'ou_id':id.toString()
       };
       final headers = {
         'Accept': 'application/json',

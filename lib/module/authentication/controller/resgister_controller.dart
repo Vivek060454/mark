@@ -32,6 +32,7 @@ class RegisterControllerController extends GetxController {
   TextEditingController otpCon = TextEditingController();
   RxBool isOuLoading = false.obs;
   RxBool isORegisterLoading = false.obs;
+  RxBool hasError = false.obs;
   RxBool getOtPFlag = false.obs;
   RxBool verifiedFlag = false.obs;
   RxBool isCountryLoading = false.obs;
@@ -39,7 +40,7 @@ class RegisterControllerController extends GetxController {
   RxnString selectedCountry = RxnString();
   RxInt ouId=0.obs;
   RxInt countryId=0.obs;
-
+  RxBool isOTPFilled = false.obs;
   RxString ISOCode = 'IN'.obs;
   RxString dialCode = '+91'.obs;
   RxInt isPhoneValid = 0.obs;
@@ -230,7 +231,7 @@ class RegisterControllerController extends GetxController {
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOtpLoading.value = false;
-
+        hasError.value = true;
       } else {
         final response =
         await RegisterService.getOtpService( emailId);
@@ -241,6 +242,7 @@ class RegisterControllerController extends GetxController {
           if (json['status'] == 'success') {
             isOtpLoading.value=false;
             getOtPFlag.value=true;
+            hasError.value = false;
             // AppSnackBar.showSnackBar(
             //   title: 'Success',
             //   message: json["message"],
@@ -253,7 +255,7 @@ class RegisterControllerController extends GetxController {
             // Get.toNamed(Routes.verifyOtpScreen, arguments: model);
           } else {
             isOtpLoading.value=false;
-
+            hasError.value = true;
             AppSnackBar.showSnackBar(
               title: json["title"] ?? AppString().errorWord,
               message: json["message"],
@@ -261,7 +263,7 @@ class RegisterControllerController extends GetxController {
           }
         } else if (response.statusCode == 500) {
           isOtpLoading.value=false;
-
+          hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -272,6 +274,7 @@ class RegisterControllerController extends GetxController {
             message: json["message"],
           );
         } else {
+          hasError.value = true;
           isOtpLoading.value=false;
 
           AppSnackBar.showSnackBar(
@@ -282,7 +285,7 @@ class RegisterControllerController extends GetxController {
       }
     } catch (e, st) {
       isOtpLoading.value=false;
-
+      hasError.value = true;
 
       if (e.toString().contains("Client is already closed")) {
         log(" e:- $e st:- $st");

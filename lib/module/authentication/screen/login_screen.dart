@@ -420,20 +420,20 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           ),
                         SizedBox(height: 4.h),
 
-                        // Align(
-                        //   alignment: Alignment.topRight,
-                        //   child: MyRippleEffectWidget(
-                        //       onTap: (){
-                        //         Get.toNamed(
-                        //          Routes.registeredScreen
-                        //         );
-                        //       },
-                        //       child: Padding(
-                        //         padding: const EdgeInsets.symmetric(horizontal: 19),
-                        //         child: AppText(text: 'Registered ?',color: AppColors.primaryColor1,fontSize: 14.dp,fontWeight: FontWeight.w400,),
-                        //       )),
-                        // ),
-                        // SizedBox(height: 1.h),
+                        Align(
+                          alignment: Alignment.topRight,
+                          child: MyRippleEffectWidget(
+                              onTap: (){
+                                Get.toNamed(
+                                 Routes.registeredScreen
+                                );
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 19),
+                                child: AppText(text: 'Registered ?',color: AppColors.primaryColor1,fontSize: 14.dp,fontWeight: FontWeight.w400,),
+                              )),
+                        ),
+                        SizedBox(height: 1.h),
 
                         Padding(
                           padding: const EdgeInsets.only(left: 12.0),
