@@ -116,7 +116,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                             style: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w700,fontFamily:"OpenSans",   letterSpacing: 0.5, color: AppColors.black1TextColor,),
                             children: <TextSpan>[
                               TextSpan(
-                                text: "in two quick steps to log in!",
+                                text: " in two quick steps to log in!",
                                 style: TextStyle(fontSize: 14.dp, fontWeight: FontWeight.w400,fontFamily:"OpenSans",   letterSpacing: 0.5, color: AppColors.black1TextColor,),
                               ),
 
