@@ -96,6 +96,8 @@ class AppString {
 
   /// select language and avatar
   var next = 'Next';
+
+  var continue1 = 'Continue';
   var search = 'Search';
   var pleaseSelectLanguage = 'Please select Language';
   var selectYourFavoriteAvatar = 'Select your favorite profile icons';
@@ -255,7 +257,7 @@ class AppString {
   var photoFilter = "Photo filters";
   var filterImages = "Filter images by OUs and hashtags. Tap images to like or comment.";
   var orderDescription =
-      "Check your in-progress and completed executions here....";
+      "Check your in-progress and completed executions here.";
   var tapToViewNews = "Tap to view news and updates.";
   var accessTraining = "Access training materials and MARK refresher content.";
   var viewWorldwideExecution =

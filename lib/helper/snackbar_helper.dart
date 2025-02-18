@@ -82,6 +82,7 @@ class AppSnackBar {
       snackPosition: SnackPosition.TOP,
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       borderRadius: 8,
+
       backgroundColor: AppColors.error,
       animationDuration: const Duration(milliseconds: 500),
       barBlur: 10,

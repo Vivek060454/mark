@@ -114,19 +114,26 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
   }
 
   Future<Map<String, int>> apiCall() async {
-    await homeController.getScoreCardController(0, ''); // Call API first
+    try {
+      await homeController.getScoreCardController(0, ''); // Fetch data
 
-    ScoreCardModel? data = homeController.scoreCardModel.value; // Get stored data
+      ScoreCardModel? data = homeController.scoreCardModel.value;
 
-    if (data != null) {
-      return {
-        'noOfExecution': data.noOfExecutions ?? 0,
-        'totalUsers': data.totalUsers ?? 0,
-        'noOfTeams': data.noOfTeams ?? 0,
-      };
+      if (data != null) {
+        final Map<String, int> result = {};
+        if (data.noOfExecutions != null) result['noOfExecution'] = data.noOfExecutions!;
+        if (data.totalUsers != null) result['totalUsers'] = data.totalUsers!;
+        if (data.noOfTeams != null) result['noOfTeams'] = data.noOfTeams!;
+
+        if (result.isNotEmpty) {
+          return result; // Return only if there is valid data
+        }
+      }
+    } catch (e) {
+      print("Error fetching data: $e");
     }
 
-    return {}; // Return empty map if no data is available
+    return {}; // Always return a valid map
   }
 
 
