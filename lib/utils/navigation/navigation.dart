@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:mark_app/module/authentication/screen/login_screen.dart';
+import 'package:mark_app/module/authentication/screen/select_role_screen.dart';
 import 'package:mark_app/module/bottom_navigation_bar/bottom_navigation_screen.dart';
 import 'package:mark_app/module/home/home_screen.dart';
 import 'package:mark_app/module/mit/screen/congratulations_screen.dart';
@@ -55,8 +56,7 @@ mixin Routes {
   static const String languageScreen = '/languageScreen';
   static const String ouScreenFromProfile = '/ouScreenFromProfile';
   static const String registeredScreen = '/registeredScreen';
-
-
+  static const String selectRoleScreen = '/selectRoleScreen';
 
   static List<GetPage<dynamic>> pages = [
     GetPage<dynamic>(
@@ -157,36 +157,37 @@ mixin Routes {
     ),
     GetPage<dynamic>(
       name: chatRoomScreen,
-      page: () =>  const ChatRoomScreen(),
+      page: () => const ChatRoomScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: singleChatRoomScreen,
-      page: () =>  const SingleChatRoomScreen(),
+      page: () => const SingleChatRoomScreen(),
       transition: defaultTransition,
     ),
     GetPage<dynamic>(
       name: notificationScreen,
-      page: () =>  const NotificationScreen(),
+      page: () => const NotificationScreen(),
       transition: defaultTransition,
     ),
-
-
     GetPage<dynamic>(
       name: languageScreen,
-      page: () =>  const LanguageScreenFromProfile(),
+      page: () => const LanguageScreenFromProfile(),
       transition: defaultTransition,
     ),
-
     GetPage<dynamic>(
       name: ouScreenFromProfile,
-      page: () =>  const OuScreenFromProfile(),
+      page: () => const OuScreenFromProfile(),
       transition: defaultTransition,
     ),
-
     GetPage<dynamic>(
       name: registeredScreen,
-      page: () =>  const RegisteredScreen(),
+      page: () => const RegisteredScreen(),
+      transition: defaultTransition,
+    ),
+    GetPage<dynamic>(
+      name: selectRoleScreen,
+      page: () => const SelectRoleScreen(),
       transition: defaultTransition,
     ),
   ];

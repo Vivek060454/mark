@@ -53,10 +53,11 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
     mitController.answerList.clear();
     mitController.argDataList.clear();
     mitController.beforeImageList.clear();
+    mitController.isExpand?.clear();
 
     if (mitController.editFormDataModel.value.data != null) {
       final data = mitController.editFormDataModel.value.orders!;
-      if(isEdit != true) {
+      if (isEdit != true) {
         mitController.outletNameCon.text = data.outletName ?? '';
       }
       mitController.selectChannel.value = data.channelName ?? '';
@@ -70,6 +71,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
         if (mitController.argDataList.length <= i) {
           mitController.argDataList.add(<String>[].obs);
           mitController.beforeImageList.add(<String>[].obs);
+          mitController.isExpand?.add(false);
         }
         if (mitController.answerList.length <= i) {
           mitController.answerList.add(RxString(''));
@@ -264,7 +266,6 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                                 getEditApiCall(isEdit: true);
                                               }
                                               log('onPressed message 22-- ${widget.isEdit} -- ${mitController.outletNameCon.text}');
-
                                             } else {
                                               Get.back();
                                               Get.to(TaskFormScreenV2(
@@ -315,19 +316,22 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       ),
       onPressed: () async {
         if (val != null) {
-          mitController.answerList.clear();
-          mitController.argDataList.clear();
-          mitController.beforeImageList.clear();
           mitController.selectChannel.value = val.name.toString();
           mitController.selectChannelId.value = val.id.toString();
           mitController.channelIndex.value =
               mitController.channelDataModel.value.data?.indexWhere((data) => data.id == val.id) ?? -1;
+          mitController.answerList.clear();
+          mitController.argDataList.clear();
+          mitController.beforeImageList.clear();
+          mitController.isExpand?.clear();
+
           for (var a
               in ((mitController.channelDataModel.value.data ?? [])[mitController.channelIndex.value].milestones ??
                   [])) {
             mitController.answerList.add(RxString(''));
             mitController.argDataList.add(<String>[].obs);
             mitController.beforeImageList.add(<String>[].obs);
+            mitController.isExpand?.add(false);
           }
         } else {
           mitController.channelIndex.value = -1;
@@ -336,6 +340,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
           mitController.answerList.clear();
           mitController.argDataList.clear();
           mitController.beforeImageList.clear();
+          mitController.isExpand?.clear();
         }
       },
       child: AppText(

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -18,6 +19,7 @@ import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import '../../helper/shared_preference.dart';
 import '../../helper/snackbar_helper.dart';
 import '../../model/home_banner_model.dart';
@@ -47,6 +49,12 @@ class _HomeScreenState extends State<HomeScreen>
   final ScrollController _scrollController = ScrollController();
   final GlobalKey appBarKey = GlobalKey();
   final TypingController typingController = Get.put(TypingController());
+  late TutorialCoachMark tutorialCoachMark;
+  final GlobalKey _newsAndUpdatesKey = GlobalKey();
+  final GlobalKey _dashboardKey = GlobalKey();
+  final GlobalKey _engageKey = GlobalKey();
+
+  bool isNewUser = AppSharedPreference.getHomeTutorialDone ?? false;
 
   @override
   void initState() {
@@ -57,7 +65,12 @@ class _HomeScreenState extends State<HomeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homeController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.39;
+      if (mounted) {
+        setState(() {});
+      }
+      !isNewUser ? showHomeTutorial() : () {};
     });
+
     _scrollController.addListener(() {
       if (_scrollController.position.pixels ==
           _scrollController.position.maxScrollExtent) {
@@ -85,6 +98,22 @@ class _HomeScreenState extends State<HomeScreen>
     await homeController.getHomeBannerController();
     await homeController.getOuApi();
     await homeController.getScoreCardController(0, '', showLoading: true);
+  }
+
+  void showHomeTutorial() {
+    final targets = HomeTutorialHelper.createTargets(
+      newsAndUpdatesKey: _newsAndUpdatesKey,
+      dashboardKey: _dashboardKey,
+      engageKey: _engageKey,
+    );
+
+    HomeTutorialHelper.showTutorial(context, targets);
+  }
+
+  @override
+  void dispose() {
+    HomeTutorialHelper.dispose(); // Dispose tutorial when leaving screen
+    super.dispose();
   }
 
   @override
@@ -117,34 +146,33 @@ class _HomeScreenState extends State<HomeScreen>
                       : Container(),
                   leading: homeController.currentHeight.value ==
                           MediaQuery.of(context).size.height * 0.88
-                      ?
-                  AppSharedPreference.getAllPost == 0
+                      ? AppSharedPreference.getAllPost == 0
                           ? const SizedBox()
-                          :
-                      MyRippleEffectWidget(
-                                  onTap: () {
-                                    homeController.caption.clear();
-                                    homeController.mediaFiles.clear();
-                                    showDialog(
-                                        barrierColor: AppColors.black.withOpacity(0.8),
-
-                                        context: context,
-                                        builder: (BuildContext context) {
-                                          return Dialog(
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(16.0),
-                                              ),
-                                              child: const DialogPost());
-                                        });
-                                    // _showCreatePostBottomSheet(context);
-                                  },
-                                  child: IconWidget(
-                                    padding: const EdgeInsets.all(4),
-                                    image: IconsAsset.editCircle,
-                                    height: 24.dp,
-                                    width: 24.dp,
-                                  ),
-                                )
+                          : MyRippleEffectWidget(
+                              onTap: () {
+                                homeController.caption.clear();
+                                homeController.mediaFiles.clear();
+                                showDialog(
+                                    barrierColor:
+                                        AppColors.black.withOpacity(0.8),
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return Dialog(
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(16.0),
+                                          ),
+                                          child: const DialogPost());
+                                    });
+                                // _showCreatePostBottomSheet(context);
+                              },
+                              child: IconWidget(
+                                padding: const EdgeInsets.all(4),
+                                image: IconsAsset.editCircle,
+                                height: 24.dp,
+                                width: 24.dp,
+                              ),
+                            )
                       : (AppSharedPreference.getOuShortName == null ||
                               AppSharedPreference.getOuShortName == "")
                           ? Container()
@@ -281,6 +309,7 @@ class _HomeScreenState extends State<HomeScreen>
                               ),
                             )
                           : ProductDetailCoursel<ProjectImage>(
+                              key: _newsAndUpdatesKey,
                               aspectRatio:
                                   MediaQuery.of(context).size.width > 500
                                       ? 21 / 9
@@ -311,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen>
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.03,
                     ),
-                    const HomeScoreCardDetail()
+                    HomeScoreCardDetail(key: _dashboardKey)
                   ],
                 ),
               ),
@@ -469,6 +498,7 @@ class _HomeScreenState extends State<HomeScreen>
                                         padding:
                                             const EdgeInsets.only(bottom: 0),
                                         child: CustomListView<PostListData>(
+                                            key: _engageKey,
                                             scrollController: homeController
                                                         .currentHeight.value ==
                                                     MediaQuery.of(context)
@@ -662,6 +692,221 @@ class CircularMenuIcon extends StatelessWidget {
             color: Colors.white,
           ),
         ),
+      ),
+    );
+  }
+}
+
+class HomeTutorialHelper {
+  static TutorialCoachMark? _activeTutorial;
+
+  static void dispose() {
+    _activeTutorial?.finish();
+    _activeTutorial = null;
+  }
+
+  static void showTutorial(BuildContext context, List<TargetFocus> targets) {
+    _activeTutorial = TutorialCoachMark(
+      targets: targets,
+      pulseEnable: false,
+      hideSkip: true,
+      colorShadow: Colors.black54,
+      paddingFocus: 10,
+      opacityShadow: 0.8,
+      onFinish: () {
+        AppSharedPreference.setHomeTutorialDone(true);
+
+        if (kDebugMode) {
+          print("Tutorial finished");
+        }
+        _activeTutorial = null;
+      },
+      onClickTarget: (target) {
+        if (kDebugMode) {
+          print('${target.identify} clicked');
+        }
+      },
+      onSkip: () {
+        AppSharedPreference.setHomeTutorialDone(true);
+
+        if (kDebugMode) {
+          print("Tutorial skipped");
+        }
+        _activeTutorial = null;
+
+        return true;
+      },
+    )..show(context: context);
+  }
+
+  static List<TargetFocus> createTargets({
+    required GlobalKey newsAndUpdatesKey,
+    required GlobalKey dashboardKey,
+    required GlobalKey engageKey,
+  }) {
+    return [
+      TargetFocus(
+        identify: "news",
+        keyTarget: newsAndUpdatesKey,
+        alignSkip: Alignment.bottomCenter,
+        radius: 8,
+        shape: ShapeLightFocus.RRect,
+        contents: [
+          TargetContent(
+            align: ContentAlign.bottom,
+            builder: (context, controller) {
+              return Padding(
+                padding: EdgeInsets.only(top: 1.dp),
+                child: _buildStandardTooltip(
+                    stepNumber: AppString().oneByTwo,
+                    title: AppString().newsAndUpdates,
+                    description: AppString().tapToViewNews,
+                    controller: controller,
+                    context: context),
+              );
+            },
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "dashboard",
+        keyTarget: dashboardKey,
+        alignSkip: Alignment.topCenter,
+        shape: ShapeLightFocus.RRect,
+        // paddingFocus: 90,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            builder: (context, controller) {
+              return Padding(
+                padding: EdgeInsets.only(top: 10.dp),
+                child: _buildStandardTooltip(
+                    stepNumber: AppString().twoByTwo,
+                    title: AppString().dashboardTutorialHeading,
+                    description: AppString().viewWorldwideExecution,
+                    controller: controller,
+                    context: context),
+              );
+            },
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "engaged",
+        keyTarget: engageKey,
+        alignSkip: Alignment.topCenter,
+        shape: ShapeLightFocus.RRect,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            builder: (context, controller) {
+              return Padding(
+                padding: EdgeInsets.only(top: 10.dp),
+                child: _buildStandardTooltip(
+                    stepNumber: '',
+                    title: AppString().engage,
+                    description: AppString().scrollThrough,
+                    controller: controller,
+                    context: context),
+              );
+            },
+          ),
+        ],
+      ),
+    ];
+  }
+
+  static Widget _buildStandardTooltip({
+    required String stepNumber,
+    required String title,
+    required String description,
+    required TutorialCoachMarkController controller,
+    bool isLast = false,
+    required BuildContext context,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      padding: EdgeInsets.all(12.dp),
+      margin: EdgeInsets.all(8.dp),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          stepNumber.isEmpty
+              ? const SizedBox()
+              : AppText(
+                  text: stepNumber,
+                  color: AppColors.blackTextColor,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                ),
+          SizedBox(height: stepNumber.isEmpty ? 0 : 8),
+          AppText(
+            text: title,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            fontFamily: 'Source Sans Pro',
+          ),
+          const SizedBox(height: 8),
+          AppText(
+            text: description,
+            color: AppColors.unselectedTextColor,
+            fontSize: 16,
+            fontWeight: FontWeight.w400,
+            fontFamily: 'Source Sans Pro',
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Spacer(),
+              TextButton(
+                onPressed: () {
+                  controller.skip();
+                },
+                child: AppText(
+                  text: AppString().skip,
+                  color: AppColors.blackTextColor,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              SizedBox(
+                width: MediaQuery.sizeOf(context).width / 10,
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  if (isLast) {
+                    controller.next();
+                  } else {
+                    controller.next();
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.red,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: AppText(
+                  text: isLast ? AppString().finish : AppString().next,
+                  color: AppColors.white,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

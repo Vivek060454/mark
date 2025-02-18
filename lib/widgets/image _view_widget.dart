@@ -43,7 +43,6 @@ class _ImageViewState extends State<ImageView> {
   void _initializeMedia() {
     final trimmedUrl = widget.image.trim();
     final isVideo = _isVideoFormat(trimmedUrl);
-
     if (isVideo) {
       _initializeVideo(trimmedUrl);
     }
@@ -77,7 +76,8 @@ class _ImageViewState extends State<ImageView> {
   }
 
   void _setupVideoPlayer(String filePath) {
-    _videoController = VideoPlayerController.file(File(filePath))
+    // _videoController = VideoPlayerController.networkUrl(File(filePath))
+    _videoController = VideoPlayerController.networkUrl(Uri.parse(filePath))
       ..initialize().then((_) {
         setState(() {
           isVideoInitialized = true;
@@ -87,21 +87,36 @@ class _ImageViewState extends State<ImageView> {
       }).catchError((error) {
         print('Error initializing video: $error');
       });
+
+    // Listen for video completion
+    _videoController!.addListener(() {
+      if (_videoController!.value.position >= _videoController!.value.duration) {
+        setState(() {
+          isPlaying = false; // Ensure UI updates when video ends
+        });
+      }
+    });
   }
 
   void _togglePlayPause() {
     if (_videoController == null || !widget.play) return;
 
     setState(() {
-      if (isPlaying) {
-        _videoController!.pause();
-      } else {
-        // Stop any currently playing video before starting a new one
-        _currentVideoController?.pause();
-        _currentVideoController = _videoController;
+      if (_videoController!.value.position >= _videoController!.value.duration) {
+        _videoController!.seekTo(Duration.zero);
         _videoController!.play();
+        isPlaying = true;
+      } else {
+        if (isPlaying) {
+          _videoController!.pause();
+          isPlaying = false;
+        } else {
+          _currentVideoController?.pause();
+          _currentVideoController = _videoController;
+          _videoController!.play();
+          isPlaying = true;
+        }
       }
-      isPlaying = !isPlaying;
     });
   }
 
@@ -119,7 +134,6 @@ class _ImageViewState extends State<ImageView> {
   Widget build(BuildContext context) {
     final bool isImage = _isImageFormat(widget.image);
     final bool isVideo = _isVideoFormat(widget.image);
-
     return ClipRRect(
       borderRadius: BorderRadius.circular(widget.borderRadius ?? 16),
       child: Container(
@@ -128,52 +142,53 @@ class _ImageViewState extends State<ImageView> {
         color: Colors.grey[200],
         child: isImage
             ? squareNetworkCacheImgWidget(
-          radius: widget.borderRadius,
-          imageUrl: widget.image,
-          height: widget.height ?? 290.dp,
-          width: MediaQuery.of(context).size.width,
-          fit: BoxFit.cover,
-        )
+                radius: widget.borderRadius,
+                imageUrl: widget.image,
+                height: widget.height ?? 290.dp,
+                width: MediaQuery.of(context).size.width,
+                fit: BoxFit.cover,
+              )
             : isVideo && isVideoInitialized && _videoController != null
-            ? Stack(
-          children: [
-            AspectRatio(
-              aspectRatio: _videoController!.value.aspectRatio,
-              child: VideoPlayer(_videoController!),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: VideoProgressIndicator(
-                _videoController!,
-                allowScrubbing: true,
-                colors: VideoProgressColors(
-                  playedColor: Colors.red,
-                  bufferedColor: Colors.white,
-                ),
-              ),
-            ),
-            Align(
-              alignment: Alignment.center,
-              child: IconButton(
-                iconSize: 64,
-                icon: Icon(
-                  isPlaying
-                      ? Icons.pause_circle_filled
-                      : Icons.play_circle_filled,
-                  color: Colors.white,
-                ),
-                onPressed: widget.play ? _togglePlayPause : null,
-              ),
-            ),
-          ],
-        )
-            : Center(
-          child: Text(
-            "",
-            style: TextStyle(fontSize: 14, color: Colors.black),
-            textAlign: TextAlign.center,
-          ),
-        ),
+                ? Stack(
+                    children: [
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        child: AspectRatio(
+                          aspectRatio: _videoController!.value.aspectRatio,
+                          child: VideoPlayer(_videoController!),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: VideoProgressIndicator(
+                          _videoController!,
+                          allowScrubbing: true,
+                          colors: const VideoProgressColors(
+                            playedColor: Colors.red,
+                            bufferedColor: Colors.white,
+                          ),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.center,
+                        child: IconButton(
+                          iconSize: 64,
+                          icon: Icon(
+                            isPlaying ? Icons.pause_circle_filled : Icons.play_circle_filled,
+                            color: Colors.white,
+                          ),
+                          onPressed: widget.play ? _togglePlayPause : null,
+                        ),
+                      ),
+                    ],
+                  )
+                : const Center(
+                    child: Text(
+                      "",
+                      style: TextStyle(fontSize: 14, color: Colors.black),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
       ),
     );
   }
