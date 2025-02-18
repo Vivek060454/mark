@@ -97,12 +97,23 @@ class _CommentWidgetState extends State<CommentWidget> {
                       (homeController.commentListModel.value.data?.data ?? [])
                               .isEmpty
                           ? Center(
-                              child: AppText(
-                                text: AppString().noCommentFound,
-                                fontWeight: FontWeight.w400,
-                                fontSize: 17.dp,
-                                textAlign: TextAlign.center,
-                                letterSpacing: 0.5,
+                              child: Column(
+                                children: [
+                                  AppText(
+                                    text: AppString().noCommentFound,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 17.dp,
+                                    textAlign: TextAlign.center,
+                                    letterSpacing: 0.5,
+                                  ),
+                                  AppText(
+                                    text: 'Start the conversation',
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 17.dp,
+                                    textAlign: TextAlign.center,
+                                    color: AppColors.lightGreyText,
+                                  ),
+                                ],
                               ),
                             )
                           : SingleChildScrollView(

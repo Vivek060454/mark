@@ -338,7 +338,7 @@ class AppString {
 
   var resendOtpIN = 'Resend OTP in';
 
-  var noCommentFound = 'No Comment Found...';
+  var noCommentFound = 'No Comments Yet';
   var yes = 'yes';
   var no = 'No';
   var deleteConfirmation = "Are you sure you want to delete?";

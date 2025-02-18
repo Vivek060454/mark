@@ -335,14 +335,14 @@ class _HomeScreenState extends State<HomeScreen>
                               SizedBox(
                                 height: 6.dp,
                               ),
-                              isChild3Active.value? AppText(
-                                text: AppString().whatNew,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 18.dp,
-                                // fontFamily: AppString,
-                                color: AppColors.blackTextColor,
-                              )
-                                  : Container(),
+                              // isChild3Active.value? AppText(
+                              //   text: AppString().whatNew,
+                              //   fontWeight: FontWeight.w600,
+                              //   fontSize: 18.dp,
+                              //   // fontFamily: AppString,
+                              //   color: AppColors.blackTextColor,
+                              // )
+                              //     : Container(),
                               // SizedBox(
                               //   height: 6.dp,
                               // ),
@@ -448,7 +448,7 @@ class _HomeScreenState extends State<HomeScreen>
                                   child: CustomListView<PostListData>(
                                       scrollController: !isChild3Active.value,
                                       padding: const EdgeInsets.only(
-                                          bottom: 55, left: 2, right: 2),
+                                          bottom: 86, left: 2, right: 2),
                                       fetchMore: homeController
                                           .postHasMoreData.value,
                                       controller: _scrollController,
