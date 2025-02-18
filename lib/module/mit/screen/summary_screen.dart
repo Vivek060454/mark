@@ -63,7 +63,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
       if (mounted) {
         setState(() {});
       }
-      !isNewUser ? showTutorial() : () {};
+      if (!isNewUser) {
+        Future.delayed(const Duration(milliseconds: 300), showTutorial);
+      }
     });
     _scrollController.addListener(_onScroll);
   }
