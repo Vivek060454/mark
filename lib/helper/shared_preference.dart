@@ -10,8 +10,6 @@ class AppSharedPreference {
   static const String _phoneCode = 'phone_code';
   static const String _allowPost = 'allow_post';
 
-
-
   static const String _roleId = 'role_id';
   static const String _lastSubmissionDate = 'lastSubmissionDate';
   static const String _mobileNo = 'mobile_no';
@@ -32,14 +30,21 @@ class AppSharedPreference {
   static const String _rlId = 'rl_id';
   static const String _idCanNotClear = 'idCanNotClear';
   static const String _isTutorialWatched = 'isTutorialWatched';
+  static const String _isHomeTutorialWatched = '_isHomeTutorialWatched';
+  static const String _isConnectHubTutorialWatched =
+      '_isConnectHubTutorialWatched';
+  static const String _isExecutionTutorialWatched =
+      '_isExecutionTutorialWatched';
 
   /// JWT
-  static Future<void> setJwtToken(String jwtToken) async => await _getStorage.write(_jwtToken, jwtToken);
+  static Future<void> setJwtToken(String jwtToken) async =>
+      await _getStorage.write(_jwtToken, jwtToken);
 
   static String? get jwtToken => _getStorage.read(_jwtToken);
 
   /// User All Tab Passed
-  static Future<void> setAllTabPassed(bool allTabPassed) async => await _getStorage.write(_allTabPassed, allTabPassed);
+  static Future<void> setAllTabPassed(bool allTabPassed) async =>
+      await _getStorage.write(_allTabPassed, allTabPassed);
 
   static bool? get getAllTabPassed => _getStorage.read(_allTabPassed);
 
@@ -49,67 +54,92 @@ class AppSharedPreference {
 
   static bool? get getLanguagePassed => _getStorage.read(_languageSelection);
 
-
-
   /// User avatar selection Passed
   static Future<void> setAvatarPassed(bool allTabPassed) async =>
       await _getStorage.write(_avatarSelection, allTabPassed);
 
   static bool? get getAvatarPassed => _getStorage.read(_avatarSelection);
+
   static Future<void> setTutorialDone(bool isWatched) async =>
       await _getStorage.write(_isTutorialWatched, isWatched);
 
   static bool? get getTutorialDone => _getStorage.read(_isTutorialWatched);
+
+  static Future<void> setHomeTutorialDone(bool isWatched) async =>
+      await _getStorage.write(_isHomeTutorialWatched, isWatched);
+
+  static bool? get getHomeTutorialDone =>
+      _getStorage.read(_isHomeTutorialWatched);
+
+  static Future<void> setConnectHubTutorialDone(bool isWatched) async =>
+      await _getStorage.write(_isConnectHubTutorialWatched, isWatched);
+
+  static bool? get getConnectHubTutorialDone =>
+      _getStorage.read(_isConnectHubTutorialWatched);
+
+  static Future<void> setExecutionTutorialDone(bool isWatched) async =>
+      await _getStorage.write(_isExecutionTutorialWatched, isWatched);
+
+  static bool? get getExecutionTutorialDone =>
+      _getStorage.read(_isExecutionTutorialWatched);
+
   /// User ID
-  static Future<void> setUserId(int userId) async => await _getStorage.write(_userId, userId);
+  static Future<void> setUserId(int userId) async =>
+      await _getStorage.write(_userId, userId);
 
   static int? get getUserId => _getStorage.read(_userId);
 
   /// RL ID
-  static Future<void> setRlId(String id) async => await _getStorage.write(_rlId, id);
+  static Future<void> setRlId(String id) async =>
+      await _getStorage.write(_rlId, id);
 
   static String? get getRlId => _getStorage.read(_rlId);
 
   /// Avatar ID
-  static Future<void> setAvatarId(int avatarId) async => await _getStorage.write(_avatarId, avatarId);
+  static Future<void> setAvatarId(int avatarId) async =>
+      await _getStorage.write(_avatarId, avatarId);
 
   static int? get getAvatarId => _getStorage.read(_avatarId);
 
   /// User ID
-  static Future<void> setCountryId(String countryId) async => await _getStorage.write(_countryId, countryId);
+  static Future<void> setCountryId(String countryId) async =>
+      await _getStorage.write(_countryId, countryId);
 
   static String? get getCountryId => _getStorage.read(_countryId);
 
   /// phone code
-  static Future<void> setPhoneCode(String phoneCode) async => await _getStorage.write(_phoneCode, phoneCode);
+  static Future<void> setPhoneCode(String phoneCode) async =>
+      await _getStorage.write(_phoneCode, phoneCode);
 
   static String? get getPhoneCode => _getStorage.read(_phoneCode);
 
-
   /// phone code
-  static Future<void> setAllPost(int allowPost) async => await _getStorage.write(_allowPost, allowPost);
+  static Future<void> setAllPost(int allowPost) async =>
+      await _getStorage.write(_allowPost, allowPost);
 
   static int? get getAllPost => _getStorage.read(_allowPost);
 
-
-
   /// mobile number
-  static Future<void> setMobileNumber(String number) async => await _getStorage.write(_mobileNo, number);
+  static Future<void> setMobileNumber(String number) async =>
+      await _getStorage.write(_mobileNo, number);
 
   static String? get getMobileNumber => _getStorage.read(_mobileNo);
 
   /// email
-  static Future<void> setEmail(String mail) async => await _getStorage.write(_email, mail);
+  static Future<void> setEmail(String mail) async =>
+      await _getStorage.write(_email, mail);
 
   static String? get getEmail => _getStorage.read(_email);
 
   /// User Name
-  static Future<void> setUserName(String userName) async => await _getStorage.write(_userName, userName);
+  static Future<void> setUserName(String userName) async =>
+      await _getStorage.write(_userName, userName);
 
   static String? get getUserName => _getStorage.read(_userName);
 
   /// Role ID
-  static Future<void> setRoleId(int roleId) async => await _getStorage.write(_roleId, roleId);
+  static Future<void> setRoleId(int roleId) async =>
+      await _getStorage.write(_roleId, roleId);
 
   static int? get getRoleId => _getStorage.read(_roleId);
 
@@ -117,13 +147,15 @@ class AppSharedPreference {
   static Future<void> setLastSubmissionDate(String lastDate) async =>
       await _getStorage.write(_lastSubmissionDate, lastDate);
 
-  static String? get getLastSubmissionDate => _getStorage.read(_lastSubmissionDate);
+  static String? get getLastSubmissionDate =>
+      _getStorage.read(_lastSubmissionDate);
 
   /// offline profile image
   static Future<void> setOfflineProfileImage(String imagePath) async =>
       await _getStorage.write(_offlineProfile, imagePath);
 
-  static String? get getOfflineProfileImage => _getStorage.read(_offlineProfile);
+  static String? get getOfflineProfileImage =>
+      _getStorage.read(_offlineProfile);
 
   /// online profile image
   static Future<void> setOnlineProfileImage(String imagePath) async =>
@@ -132,43 +164,50 @@ class AppSharedPreference {
   static String? get getOnlineProfileImage => _getStorage.read(_onlineProfile);
 
   /// offline Ou image
-  static Future<void> setOfflineOuImage(String imagePath) async => await _getStorage.write(_offlineOuImage, imagePath);
+  static Future<void> setOfflineOuImage(String imagePath) async =>
+      await _getStorage.write(_offlineOuImage, imagePath);
 
   static String? get getOfflineOuImage => _getStorage.read(_offlineOuImage);
 
   /// online Ou image
-  static Future<void> setOnlineOuImage(String imagePath) async => await _getStorage.write(_onlineOuImage, imagePath);
+  static Future<void> setOnlineOuImage(String imagePath) async =>
+      await _getStorage.write(_onlineOuImage, imagePath);
 
   static String? get getOnlineOuImage => _getStorage.read(_onlineOuImage);
 
   /// language code
-  static Future<void> setLanguageCode(String slung) async => await _getStorage.write(_languageCode, slung);
+  static Future<void> setLanguageCode(String slung) async =>
+      await _getStorage.write(_languageCode, slung);
 
   static String? get getLanguageCode => _getStorage.read(_languageCode);
 
   ///  language name
-  static Future<void> setLanguageName(String id) async => await _getStorage.write(_languageName, id);
+  static Future<void> setLanguageName(String id) async =>
+      await _getStorage.write(_languageName, id);
 
   static String? get getLanguageName => _getStorage.read(_languageName);
 
-
-
   /// Ou short name
-  static Future<void> setOuShortName(String name) async => await _getStorage.write(_ouShortName, name);
+  static Future<void> setOuShortName(String name) async =>
+      await _getStorage.write(_ouShortName, name);
 
   static String? get getOuShortName => _getStorage.read(_ouShortName);
 
   /// Ou long name
-  static Future<void> setOuLongName(String name) async => await _getStorage.write(_ouFullName, name);
+  static Future<void> setOuLongName(String name) async =>
+      await _getStorage.write(_ouFullName, name);
 
   static String? get getOuLongName => _getStorage.read(_ouFullName);
 
   /// Ou color code
-  static Future<void> setOuColorCode(String color) async => await _getStorage.write(_ouColorCode, color);
+  static Future<void> setOuColorCode(String color) async =>
+      await _getStorage.write(_ouColorCode, color);
 
   static String? get getOuColorCode => _getStorage.read(_ouColorCode);
-/// Ou color code
-  static Future<void> setIdNotToClear(String id) async => await _getStorage.write(_idCanNotClear, id);
+
+  /// Ou color code
+  static Future<void> setIdNotToClear(String id) async =>
+      await _getStorage.write(_idCanNotClear, id);
 
   static String? get getIdNotToClear => _getStorage.read(_idCanNotClear);
 
@@ -180,7 +219,8 @@ class AppSharedPreference {
   /// Clear all data
   static void clear() => _getStorage.erase();
 
-  static void clearLastSubmissionDate() => _getStorage.remove(_lastSubmissionDate);
+  static void clearLastSubmissionDate() =>
+      _getStorage.remove(_lastSubmissionDate);
 
   /// Method to clear all keys except _rlId
   static Future<void> clearAllExceptRlId() async {
@@ -189,7 +229,12 @@ class AppSharedPreference {
     keysToRemove.clear();
     // Collect all keys to remove (except _rlId)
     for (String key in allKeys) {
-      if (key != _rlId && key != _lastSubmissionDate && key != _idCanNotClear && key != _allTabPassed && key != _languageSelection && key != _avatarSelection) {
+      if (key != _rlId &&
+          key != _lastSubmissionDate &&
+          key != _idCanNotClear &&
+          key != _allTabPassed &&
+          key != _languageSelection &&
+          key != _avatarSelection) {
         keysToRemove.add(key);
       }
     }
