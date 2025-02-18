@@ -33,6 +33,8 @@ class AppSharedPreference {
   static const String _isHomeTutorialWatched = '_isHomeTutorialWatched';
   static const String _isConnectHubTutorialWatched =
       '_isConnectHubTutorialWatched';
+  static const String _isExecutionTutorialWatched =
+      '_isExecutionTutorialWatched';
 
   /// JWT
   static Future<void> setJwtToken(String jwtToken) async =>
@@ -74,6 +76,12 @@ class AppSharedPreference {
 
   static bool? get getConnectHubTutorialDone =>
       _getStorage.read(_isConnectHubTutorialWatched);
+
+  static Future<void> setExecutionTutorialDone(bool isWatched) async =>
+      await _getStorage.write(_isExecutionTutorialWatched, isWatched);
+
+  static bool? get getExecutionTutorialDone =>
+      _getStorage.read(_isExecutionTutorialWatched);
 
   /// User ID
   static Future<void> setUserId(int userId) async =>

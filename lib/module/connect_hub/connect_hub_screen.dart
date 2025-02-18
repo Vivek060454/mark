@@ -34,18 +34,21 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
   bool isNewUser = AppSharedPreference.getConnectHubTutorialDone ?? false;
 
 // Define keys for each type title dynamically
-//   List<GlobalKey> typeKeys = [];
+  List<GlobalKey> typeKeys = [];
 
   @override
   void initState() {
     super.initState();
     _initializeData();
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   if (mounted) {
-    //     setState(() {});
-    //   }
-    //   !isNewUser ? showConnectHubTutorial() : () {};
-    // });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() {});
+      }
+      if (!isNewUser) {
+        Future.delayed(
+            const Duration(milliseconds: 300), showConnectHubTutorial);
+      }
+    });
   }
 
   Future<void> _initializeData() async {
@@ -54,6 +57,7 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
   }
 
   void showConnectHubTutorial() {
+    debugPrint("Showing tutorial");
     final targets = ConnectHubTutorialHelper.createTargets(
       resourcesKey: _resourcesKey,
       insideScoopKey: _insideScoopKey,
@@ -118,10 +122,10 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                                 [],
                             itemBuilder: (context, type, index) {
                               // Assign a unique key to each type.title
-                              // if (typeKeys.length <= index) {
-                              //   typeKeys.add(_resourcesKey);
-                              //   typeKeys.add(_insideScoopKey);
-                              // }
+                              if (typeKeys.length <= index) {
+                                typeKeys.add(_resourcesKey);
+                                typeKeys.add(_insideScoopKey);
+                              }
                               return MyRippleEffectWidget(
                                 onTap: () async {
                                   serach.text = '';
@@ -133,8 +137,9 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                                 },
                                 child: Obx(
                                   () => Container(
-                                    // key: typeKeys[index],
+                                    key: typeKeys[index],
                                     // Assign GlobalKey here
+
                                     margin: const EdgeInsets.symmetric(
                                         horizontal: 2, vertical: 2),
                                     padding: const EdgeInsets.symmetric(
@@ -249,8 +254,8 @@ class ConnectHubTutorialHelper {
                 padding: EdgeInsets.only(top: 1.dp),
                 child: _buildStandardTooltip(
                     stepNumber: AppString().oneByTwo,
-                    title: AppString().newsAndUpdates,
-                    description: AppString().tapToViewNews,
+                    title: AppString().exploreResources,
+                    description: AppString().accessTraining,
                     controller: controller,
                     context: context),
               );
@@ -272,8 +277,8 @@ class ConnectHubTutorialHelper {
                 padding: EdgeInsets.only(top: 10.dp),
                 child: _buildStandardTooltip(
                     stepNumber: AppString().twoByTwo,
-                    title: AppString().dashboardTutorialHeading,
-                    description: AppString().viewWorldwideExecution,
+                    title: AppString().markUpdates,
+                    description: AppString().stayInformed,
                     controller: controller,
                     context: context),
               );

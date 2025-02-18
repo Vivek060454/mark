@@ -252,6 +252,8 @@ class AppString {
   var engage = "Engage";
   var newsAndUpdates = "News and Updates";
   var exploreResources = "Explore resources";
+  var photoFilter = "Photo filters";
+  var filterImages = "Filter images by OUs and hashtags. Tap images to like or comment.";
   var orderDescription =
       "Check your in-progress and completed executions here....";
   var tapToViewNews = "Tap to view news and updates.";
