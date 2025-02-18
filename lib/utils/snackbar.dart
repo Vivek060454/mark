@@ -2,6 +2,7 @@ import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/widgets/app_text.dart';
 
 //
 // class CustomToast {
@@ -181,7 +182,7 @@ class CustomFlushBar {
     Flushbar(
       borderRadius: BorderRadius.circular(8),
       padding: EdgeInsets.all(10),
-      margin: const EdgeInsets.symmetric(horizontal: 8,vertical: 16),
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
       flushbarPosition: FlushbarPosition.TOP,
       backgroundColor: Colors.white,
       // Background same as Toast
@@ -203,6 +204,7 @@ class CustomFlushBar {
       mainAxisSize: MainAxisSize.min,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             status
                 ? const Icon(
@@ -213,13 +215,13 @@ class CustomFlushBar {
                 : const SizedBox(),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.red, // Text color same as Toast
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
+              child: AppText(
+                text: title,
+                maxLines: 2,
+                color: Colors.red,
+                // Text color same as Toast
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -265,19 +267,22 @@ class _GradientProgressBarState extends State<_GradientProgressBar>
     return AnimatedBuilder(
       animation: _animationController,
       builder: (context, child) {
-        return SizedBox(
-          height: 4,
-          width: double.infinity,
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: FractionallySizedBox(
-              widthFactor: _animationController.value,
-              child: Container(
-                height: 4,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: AppColors
-                        .borderGradient, // 👈 Replace with AppColors.borderGradient if needed
+        return Padding(
+          padding: const EdgeInsets.only(left: 10.0),
+          child: SizedBox(
+            height: 4,
+            width: double.infinity,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: _animationController.value,
+                child: Container(
+                  height: 4,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: AppColors
+                          .borderGradient, // 👈 Replace with AppColors.borderGradient if needed
+                    ),
                   ),
                 ),
               ),
