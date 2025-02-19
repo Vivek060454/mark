@@ -41,8 +41,7 @@
     <key>UILaunchStoryboardName</key>
     <string>LaunchScreen</string>
 
-    <key>UIApplicationExitsOnSuspend</key>
-    <false/>
+
 
     <key>NSPhotoLibraryUsageDescription</key>
     <string>We need access to your photo library to pick imagesThis app requires access to your photo library to select images for profile updates, form submissions, and post creation.</string>
