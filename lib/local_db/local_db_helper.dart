@@ -428,8 +428,21 @@ class DatabaseHelper {
           for (var milestone in channel['milestones']) {
             if (milestone['image'] != null) {
               String imageUrl = milestone['image'];
-              String localImagePath = await _saveImageLocally(imageUrl);
-              milestone['image'] = localImagePath; // replace with local file path
+              if((imageUrl ?? '').isNotEmpty) {
+                String localImagePath = await _saveImageLocally(imageUrl);
+                milestone['image'] = localImagePath;
+              } else {
+                milestone['image'] = '';
+              }
+            }
+            if (milestone['cover_image'] != null) {
+              String imageUrl = milestone['cover_image'];
+              if((imageUrl ?? '').isNotEmpty) {
+                String localImagePath = await _saveImageLocally(imageUrl);
+                milestone['cover_image'] = localImagePath;
+              } else {
+                milestone['cover_image'] = '';
+              }
             }
           }
         }

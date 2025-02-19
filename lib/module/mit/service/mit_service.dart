@@ -44,6 +44,7 @@ class MitService {
 
       final response =
           await _networkAPICall.get('${AppConfig.getChannelsDataUrl}?country_id=$countryId', header: headers);
+      log('getChannelDataService -- ${response.body}');
       return response;
     } catch (e, st) {
       log("getChannelDataService error :- $e $st");
