@@ -222,9 +222,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                           //     MediaQuery.of(context).size.height * 0.30
                                           //     ? NeverScrollableScrollPhysics()
                                           //     : ScrollPhysics(),
+                                          padding: const EdgeInsets.only(bottom: 86,left: 2,right: 2),
                                           scrollDirection: Axis.vertical,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 2),
+                                          // padding: const EdgeInsets.symmetric(
+                                          //     horizontal: 2),
                                           itemCount: (mitDashboardController
                                                   .ouDashboardModel
                                                   .value

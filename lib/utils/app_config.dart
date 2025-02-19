@@ -4,10 +4,10 @@ class AppConfig {
   static const String BASE_URL =
 
       ///uat
-      "https://uat.ko-mark.com/backend/public/";
+      // "https://uat.ko-mark.com/backend/public/";
 
       ///live
-      // "https://ko-mark.com/backend/public/";
+      "https://ko-mark.com/backend/public/";
 
   ///
   static const String getOtpUrl = "api/get_otp";
