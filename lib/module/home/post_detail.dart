@@ -656,15 +656,15 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                       child: isVideo
-                          ? AspectRatio(
-                        aspectRatio: 16 / 9, // Ensures proper aspect ratio handling
-                        child: ImageView(
-                          key: ValueKey(imageUrl), // Forces widget rebuild
-                          play: true,
-                          size: MediaQuery.of(context).size,
-                          image: imageUrl,
-                        ),
-                      )
+                          ? FittedBox(
+                            child: ImageView(
+                              key: ValueKey(imageUrl), // Forces widget rebuild
+                              play: true,
+                              size: MediaQuery.of(context).size,
+                              image: imageUrl,
+                            ),
+                        fit: BoxFit.none,
+                          )
                           : InteractiveViewer(
                         minScale: 1,
                         maxScale: 4,

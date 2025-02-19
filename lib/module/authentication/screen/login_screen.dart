@@ -71,6 +71,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       authController.tabIndex.value = 0;
       authController.isEmailValid.value = 0;
       authController.isPhoneValid.value = 0;
+      authController.loginIdEmail.clear();
       authController.privacyAgree.value = false;
       authController.termsAgree.value = false;
       authController.ISOCode.value = 'IN';

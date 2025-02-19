@@ -304,14 +304,14 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         color: AppColors.error,
                       )
                           : registerControllerController.isEmailValid.value == 2
-                          ? AppText(
-                        text: AppString().validEmail,
-                        fontSize: 10.dp,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.greenDarkColor,
-                      )
+                          ? SizedBox()
                           : const SizedBox(),
-
+                      // AppText(
+                      //   text: AppString().validEmail,
+                      //   fontSize: 10.dp,
+                      //   fontWeight: FontWeight.w600,
+                      //   color: AppColors.greenDarkColor,
+                      // )
                       SizedBox(
                         height: MediaQuery.of(context).size.height * 0.015,
                       ),
@@ -685,7 +685,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  text:"Select Country",
+                                  text:"Select Country *",
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
