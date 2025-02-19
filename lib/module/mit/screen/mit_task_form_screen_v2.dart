@@ -674,7 +674,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       if (data?.taskTypeId.toString() != '1' && data?.taskTypeId.toString() != '5')
                                         Row(
                                           children: [
-                                            if (data?.taskTypeId.toString() != '2')
+                                            if (data?.taskTypeId.toString() != '2' &&
+                                                data?.taskTypeId.toString() != '4')
                                               Expanded(
                                                 flex: 1,
                                                 child: GestureDetector(
@@ -717,6 +718,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                   ),
                                                 ),
                                               )
+                                            else if (data?.taskTypeId.toString() == '4' &&
+                                                mitController.beforeImageList[index].isNotEmpty)
+                                              const SizedBox()
                                             else
                                               const Spacer(),
                                             if (data?.taskTypeId.toString() == '4') const SizedBox(width: 10),
@@ -734,6 +738,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                     },
                                                     argData: mitController.beforeImageList[index],
                                                     clearFile: () {
+                                                      mitController.argDataList[index].clear();
                                                       mitController.beforeImageList[index].clear();
                                                       Get.forceAppUpdate();
                                                     },
@@ -786,10 +791,10 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            if (data?.taskTypeId.toString() != '2')
+                                            if (data?.taskTypeId.toString() != '2' &&
+                                                data?.taskTypeId.toString() != '4')
                                               Padding(
-                                                padding:
-                                                    EdgeInsets.only(left: data?.taskTypeId.toString() == '4' ? 10 : 25),
+                                                padding: const EdgeInsets.only(right: 105),
                                                 child: AppText(
                                                   text: AppString().referenceImage,
                                                   fontSize: 8.dp,
@@ -797,8 +802,9 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                   color: AppColors.grey,
                                                 ),
                                               )
-                                            else
-                                              const Spacer(),
+                                            else if (data?.taskTypeId.toString() == '4' &&
+                                                mitController.beforeImageList[index].isNotEmpty)
+                                              const SizedBox(),
                                             if (data?.taskTypeId.toString() == '4' &&
                                                 mitController.beforeImageList[index].isEmpty)
                                               const Spacer(),
@@ -825,18 +831,30 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                                 beforeImage: true,
                                                               ));
                                                         },
-                                                        child: Row(
-                                                          children: [
-                                                            AppText(
-                                                              text: AppString().retakePhoto,
-                                                              fontSize: 8.dp,
-                                                              fontWeight: FontWeight.w400,
-                                                              color: AppColors.redGradient1,
-                                                              softWrap: true,
-                                                            ),
-                                                            SizedBox(width: 5.dp),
-                                                            SvgPicture.asset(IconsAsset.retakeCamera),
-                                                          ],
+                                                        child: Padding(
+                                                          padding: EdgeInsets.only(
+                                                            right: data?.taskTypeId.toString() == '4' &&
+                                                                    mitController.beforeImageList[index].isNotEmpty
+                                                                ? 40
+                                                                : 0,
+                                                            left: data?.taskTypeId.toString() == '4' &&
+                                                                    mitController.argDataList[index].isNotEmpty
+                                                                ? 20
+                                                                : 0,
+                                                          ),
+                                                          child: Row(
+                                                            children: [
+                                                              AppText(
+                                                                text: AppString().retakePhoto,
+                                                                fontSize: 8.dp,
+                                                                fontWeight: FontWeight.w400,
+                                                                color: AppColors.redGradient1,
+                                                                softWrap: true,
+                                                              ),
+                                                              SizedBox(width: 5.dp),
+                                                              SvgPicture.asset(IconsAsset.retakeCamera),
+                                                            ],
+                                                          ),
                                                         ),
                                                       ),
                                               ),
@@ -850,7 +868,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                             mitController.argDataList[index].isNotEmpty
                                                         ? 10
                                                         : data?.taskTypeId.toString() == '4'
-                                                            ? 18
+                                                            ? 35
                                                             : 25),
                                                 child: data?.taskTypeId.toString() == '4' &&
                                                         mitController.argDataList[index].isEmpty
@@ -874,18 +892,25 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                                               mitController.argDataList[index].clear();
                                                               Get.to(() => FaceDetectCameraScreen(index: index));
                                                             },
-                                                            child: Row(
-                                                              children: [
-                                                                AppText(
-                                                                  text: AppString().retakePhoto,
-                                                                  fontSize: 8.dp,
-                                                                  fontWeight: FontWeight.w400,
-                                                                  color: AppColors.redGradient1,
-                                                                  softWrap: true,
-                                                                ),
-                                                                SizedBox(width: 5.dp),
-                                                                SvgPicture.asset(IconsAsset.retakeCamera),
-                                                              ],
+                                                            child: Padding(
+                                                              padding: EdgeInsets.only(
+                                                                  right: data?.taskTypeId.toString() == '4' &&
+                                                                          mitController.argDataList[index].isNotEmpty
+                                                                      ? 15
+                                                                      : 0),
+                                                              child: Row(
+                                                                children: [
+                                                                  AppText(
+                                                                    text: AppString().retakePhoto,
+                                                                    fontSize: 8.dp,
+                                                                    fontWeight: FontWeight.w400,
+                                                                    color: AppColors.redGradient1,
+                                                                    softWrap: true,
+                                                                  ),
+                                                                  SizedBox(width: 5.dp),
+                                                                  SvgPicture.asset(IconsAsset.retakeCamera),
+                                                                ],
+                                                              ),
                                                             ),
                                                           ),
                                               ),
@@ -1235,10 +1260,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                   top: 4,
                                   right: 4,
                                   child: GestureDetector(
-                                    onTap: () {
-                                      argData.removeAt(index);
-                                      Get.forceAppUpdate();
-                                    },
+                                    onTap: clearFile,
                                     child: Container(
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
@@ -1306,10 +1328,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
             top: 4,
             right: 8,
             child: GestureDetector(
-              onTap: () {
-                argData.removeAt(0);
-                Get.forceAppUpdate();
-              },
+              onTap:clearFile,
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
