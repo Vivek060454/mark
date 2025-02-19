@@ -230,12 +230,14 @@ Future<void> enterOTP() async {
                                         await authController.getOtpController(
                                             loginId: authController.loginIdPhone.text.trim(),
                                             emailOrNot: false,
+                                            whatsappFlag: authController.whatsapp.value,
                                             phoneCode: authController.dialCode.value);
                                         authController.startResendTimer();
                                       } else {
                                         await authController.getOtpController(
                                             loginId: authController.loginIdEmail.text.trim(),
                                             emailOrNot: true,
+                                            whatsappFlag: authController.whatsapp.value,
                                             phoneCode: "");
                                         authController.startResendTimer();
                                       }

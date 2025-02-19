@@ -673,8 +673,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                   Positioned(
                     left: 10,
                     child: IconButton(
+
                       icon: const Icon(Icons.arrow_back_ios,
-                          color: AppColors.redColor),
+                          color: AppColors.redColor,),
                       onPressed: () {
                         if (currentIndex.value > 0) {
                           currentIndex.value -= 1;

@@ -569,12 +569,13 @@ class _CommentAnimationState extends State<CommentAnimation> {
                 height: 36,
                 width: 36,
                 errorBuilder: (context, error, stackTrace) =>
-                    Image.file(
-                      File(comment.profileImage ?? ''),
-                      height: 36,
-                      width: 36,
-                      fit: BoxFit.cover,
-                    ),
+                    IconWidget(image: IconsAsset.photos)
+                    // Image.file(
+                    //   File(comment.profileImage ?? ''),
+                    //   height: 36,
+                    //   width: 36,
+                    //   fit: BoxFit.cover,
+                    // ),
               ),
             ),
           ),

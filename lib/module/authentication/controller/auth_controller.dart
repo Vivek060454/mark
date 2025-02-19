@@ -86,6 +86,7 @@ class AuthController extends GetxController {
   Future<void> getOtpController({
     required String loginId,
     required bool emailOrNot,
+    required bool whatsappFlag,
     required String phoneCode,
   }) async {
     try {
@@ -98,7 +99,7 @@ class AuthController extends GetxController {
         hasError.value = true;
       } else {
         final response =
-            await AuthenticationService.getOtpService(loginId: loginId, emailOrNot: emailOrNot, phoneCode: phoneCode);
+            await AuthenticationService.getOtpService(loginId: loginId, emailOrNot: emailOrNot, phoneCode: phoneCode,whatsappFlag: whatsappFlag);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getOtpController json:--> $json");

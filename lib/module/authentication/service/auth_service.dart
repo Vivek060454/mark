@@ -12,6 +12,7 @@ class AuthenticationService {
   static Future<http.Response> getOtpService({
     required String loginId,
     required bool emailOrNot,
+    required bool whatsappFlag,
     required String? phoneCode
   }) async {
     try {
@@ -19,11 +20,13 @@ class AuthenticationService {
       if (emailOrNot) {
         body = {
           "email": loginId,
+          "whatsapp_flag":whatsappFlag
         };
       } else {
         body = {
           "mobile_no": loginId,
-          "Phone_code":phoneCode
+          "Phone_code":phoneCode,
+          "whatsapp_flag":whatsappFlag
         };
       }
       final response = await _networkAPICall.post(AppConfig.getOtpUrl, body: body);

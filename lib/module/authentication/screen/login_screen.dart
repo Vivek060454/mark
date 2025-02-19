@@ -817,16 +817,18 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                             authController.startResendTimer();
                                             if (authController.tabIndex.value == 0) {
                                               await authController.getOtpController(
+
                                                   loginId: authController.loginIdPhone.text.trim().startsWith('0')
                                                       ? authController.loginIdPhone.text.trim().substring(1)
                                                       : authController.loginIdPhone.text.trim(),
                                                   emailOrNot: false,
-                                                  phoneCode: authController.dialCode.value);
+                                                  phoneCode: authController.dialCode.value, whatsappFlag: authController.whatsapp.value);
                                             } else {
                                               await authController.getOtpController(
                                                   loginId: authController.loginIdEmail.text.trim(),
                                                   emailOrNot: true,
-                                                  phoneCode: "");
+                                                  phoneCode: "",
+                                                  whatsappFlag: authController.whatsapp.value);
                                             }
                                           }
                                         },
