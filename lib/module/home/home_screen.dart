@@ -649,6 +649,7 @@ class _HomeScreenState extends State<HomeScreen>
                                               // Get.toNamed(Routes.bottomNavigationScreen,);
                                             },
                                             child: ImageView(
+                                              play: true,
                                               borderRadius: 20,
                                               height: MediaQuery.of(context)
                                                       .size

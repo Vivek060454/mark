@@ -351,6 +351,7 @@ class RegisterControllerController extends GetxController {
               title: json["title"] ?? AppString().errorWord,
               message: json["message"],
             );
+
           }
         } else if (response.statusCode == 500) {
           isVerifyOtpLoading.value=false;
@@ -385,6 +386,8 @@ class RegisterControllerController extends GetxController {
       log("getOtpController e:- $e st:- $st");
     } finally {
       isOtpLoading.value = false;
+      stopResendTimer();
+
     }
   }
 
@@ -411,16 +414,17 @@ class RegisterControllerController extends GetxController {
           if (json['status'] == 'success') {
 
             isORegisterLoading.value=false;
-registerIdPhone.text='';
+
             clearAll();
             AppSnackBar.showSnackBar(
               title: 'Success',
               message: json["message"],
             );
-            Future.delayed(const Duration(seconds: 2), () {
-              Get.toNamed(Routes.registrationSplash);
 
-            });
+            Get.toNamed(Routes.registrationSplash);
+AppSharedPreference.setAllTabPassed(false);
+AppSharedPreference.setAvatarPassed(false);
+AppSharedPreference.setLanguagePassed(false);
 
 
             // ArgumentModel model = ArgumentModel(
@@ -480,15 +484,16 @@ registerIdPhone.text='';
     }
   }
   clearAll(){
-    registerIdEmail.text='';
-    registerIdPhone.text='';
-    firstName.text='';
-    lastName.text='';
+    registerIdEmail.clear();
+    registerIdPhone.clear();
+    firstName.clear();
+    lastName.clear();
     selectedCountry.value='';
     selectedOU.value='';
+    roleId.value=0;
     verifiedFlag.value=false;
     getOtPFlag.value=false;
-otpCon.text='';
+otpCon.clear();
   }
   // Future<void> verifyOtpController({
   //   required String loginId,

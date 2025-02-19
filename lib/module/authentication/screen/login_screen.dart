@@ -65,23 +65,26 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     // TODO: implement initState
     super.initState();
 
-    authController.tabIndex.value = 0;
-    authController.isEmailValid.value = 0;
-    authController.isPhoneValid.value = 0;
-    authController.privacyAgree.value = false;
-    authController.termsAgree.value = false;
-    authController.ISOCode.value = 'IN';
-    authController.getFCMToken();
-    authController.fetchDeviceInfo();
-    WidgetsBinding.instance.addPostFrameCallback((_) => apiCall());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+
+      authController.tabIndex.value = 0;
+      authController.isEmailValid.value = 0;
+      authController.isPhoneValid.value = 0;
+      authController.privacyAgree.value = false;
+      authController.termsAgree.value = false;
+      authController.ISOCode.value = 'IN';
+      authController.getFCMToken();
+      authController.fetchDeviceInfo();
+      apiCall();});
     if (kDebugMode) {
       // authController.loginIdEmail.text = 'Kalpesh.kamble@kanishkasoftware.com';
       // authController.loginIdEmail.text = 'Vivekprajapati@gmail.com';
       // authController.loginIdEmail.text = 'yogeshsavarkar@gmail.com';
-      authController.loginIdEmail.text = 'aniketpatil77@mailinator.com';
+      // authController.loginIdEmail.text = 'aniketpatil77@mailinator.com';
       // authController.loginIdPhone.text = '9757292663';
       // authController.loginIdPhone.text = '7878784562';
-      authController.isEmailValid.value = 2;
+      // authController.isEmailValid.value = 2;
       // authController.isPhoneValid.value = 2;
     }
     _tabController = TabController(length: 2, vsync: this);

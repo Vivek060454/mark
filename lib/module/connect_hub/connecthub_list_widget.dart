@@ -302,18 +302,19 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                         decoration: BoxDecoration(
                             border: Border.all(color: AppColors.outlineColor),
                             borderRadius: BorderRadius.circular(8)),
-                        child: Container(
-                          height: 32.dp,width: 32.dp,
+                        child: Center(
+                          child: Container(
 
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.redLightShadeColor,
-                          ),
-                          child:  IconWidget(
-                            height: 32.dp,width: 32.dp,
-                            image: IconsAsset.file,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.redLightShadeColor,
+                            ),
+                            child:  IconWidget(
+                              // height: 32.dp,width: 32.dp,
+                              image: IconsAsset.file,
 
-                            padding: EdgeInsets.all(30),
+                              padding: EdgeInsets.all(30),
+                            ),
                           ),
                         ),
                       ),

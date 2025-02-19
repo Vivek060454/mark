@@ -116,7 +116,7 @@ class AuthController extends GetxController {
             // );
             // Get.toNamed(Routes.verifyOtpScreen, arguments: model);
           } else {
-
+            stopResendTimer();
             hasError.value = true;
             AppSnackBar.showSnackBar(
               title: json["title"] ?? AppString().errorWord,
@@ -126,6 +126,7 @@ class AuthController extends GetxController {
 
           }
         } else if (response.statusCode == 500) {
+          stopResendTimer();
           hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
         } else if (response.statusCode == 401 || response.statusCode == 408) {
@@ -135,12 +136,15 @@ class AuthController extends GetxController {
             title: AppString().errorWord,
             message: json["message"],
           );
+          stopResendTimer();
         } else {
           hasError.value = true;
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
             message: response.body,
           );
+          stopResendTimer();
+
         }
       }
     } catch (e, st) {
@@ -153,11 +157,13 @@ class AuthController extends GetxController {
           title: AppString().errorWord,
           message: e.toString(),
         );
+        stopResendTimer();
       }
       isLoading.value = false;
       log("getOtpController e:- $e st:- $st");
     } finally {
       isLoading.value = false;
+
     }
   }
   Future<void> handleResponse(Map<String, dynamic> jsonResponse, String userEmail) async {
@@ -205,6 +211,8 @@ class AuthController extends GetxController {
             //   message: json["message"],
             //   backgroundColor: AppColors.successColour,
             // );
+            stopResendTimer();
+
             hasError.value = false;
             loginModel.value = LoginModel.fromJson(json);
             if (AppSharedPreference.getIdNotToClear != (loginModel.value.user?.id ?? 0).toString()) {
@@ -219,6 +227,7 @@ class AuthController extends GetxController {
             AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
             AppSharedPreference.setOnlineProfileImage(loginModel.value.user?.profileImage ?? '');
             String profileImage = await saveImageLocally(loginModel.value.user?.profileImage ?? '');
+
             try {
               AppSharedPreference.setOfflineProfileImage(profileImage);
             } catch (e) {}
@@ -271,6 +280,7 @@ class AuthController extends GetxController {
       log("verifyOtpController e:- $e st:- $st");
     } finally {
       isLoading.value = false;
+
     }
   }
 

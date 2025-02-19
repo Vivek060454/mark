@@ -181,7 +181,6 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         onTapOutSide: (PointerDownEvent pony) {
                           FocusManager.instance.primaryFocus?.unfocus();
                         },
-readOnly: registerControllerController.verifiedFlag.value?true:false,
                         hintFontSize: 14.dp,
                         hintTextColor: AppColors.grey1TextColor,
                         hintTextWeight: FontWeight.w400,
@@ -273,6 +272,8 @@ readOnly: registerControllerController.verifiedFlag.value?true:false,
                         onTapOutSide: (PointerDownEvent pony) {
                           FocusManager.instance.primaryFocus?.unfocus();
                         },
+                        readOnly: registerControllerController.verifiedFlag.value?true:false,
+
                         hintText: "Eg. yourmail@mail.com",
                         hintFontSize: 14.dp,
                         hintTextColor: AppColors.grey1TextColor,
