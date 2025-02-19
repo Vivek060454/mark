@@ -672,39 +672,47 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                 if (!isNavigatedFromExecution)
                   Positioned(
                     left: 10,
-                    child: IconButton(
-
-                      icon: const Icon(Icons.arrow_back_ios,
-                          color: AppColors.redColor,),
-                      onPressed: () {
+                    child: MyRippleEffectWidget(
+                      onTap: (){
                         if (currentIndex.value > 0) {
                           currentIndex.value -= 1;
                         }
                       },
+                      child: SizedBox(
+                        height: 65,
+                        child: const Icon(Icons.arrow_back_ios,
+                          color: AppColors.redColor,),
+                      ),
                     ),
                   ),
                 if (!isNavigatedFromExecution)
                   Positioned(
                     right: 10,
-                    child: IconButton(
-                      icon: const Icon(Icons.arrow_forward_ios,
-                          color: AppColors.redColor),
-                      onPressed: () {
+                    child: MyRippleEffectWidget(
+                      onTap: (){
                         if (currentIndex.value < images.length - 1) {
                           currentIndex.value += 1;
                         }
                       },
+                      child: const SizedBox(
+                        height: 65,
+                        child: Icon(Icons.arrow_forward_ios,
+                            color: AppColors.redColor),
+                      ),
                     ),
                   ),
                 if (!isNavigatedFromExecution)
                   Positioned(
                     top: 10,
                     right: 10,
-                    child: IconButton(
-                      icon: const Icon(Icons.close, color: AppColors.redColor),
-                      onPressed: () {
+                    child: MyRippleEffectWidget(
+                      onTap: (){
                         Get.back();
                       },
+                      child: SizedBox(
+                        height: 65,
+                        child: const Icon(Icons.close, color: AppColors.redColor),
+                      ),
                     ),
                   ),
               ],
