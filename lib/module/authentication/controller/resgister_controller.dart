@@ -417,7 +417,12 @@ registerIdPhone.text='';
               title: 'Success',
               message: json["message"],
             );
-            Get.toNamed(Routes.registrationSplash);
+            Future.delayed(const Duration(seconds: 2), () {
+              Get.toNamed(Routes.registrationSplash);
+
+            });
+
+
             // ArgumentModel model = ArgumentModel(
             //   emailOrNot: emailOrNot,
             //   loginId: loginId,

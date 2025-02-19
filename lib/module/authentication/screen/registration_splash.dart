@@ -54,16 +54,20 @@ class _RegistrationSplashState extends State<RegistrationSplash> with SingleTick
       begin: AppColors.orangeGradient2,
       end: AppColors.lightBlueGradient4,
     ).animate(_controller);
-    Future.delayed(const Duration(seconds: 3), () {
-      Get.offAllNamed(Routes.login);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(const Duration(seconds: 2), () {
+        Get.offAllNamed(Routes.login);
+
+      });
     });
   }
 
 
   @override
   void dispose() {
-    super.dispose();
     _controller.dispose();
+
+    super.dispose();
   }
 
   @override

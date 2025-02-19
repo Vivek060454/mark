@@ -50,6 +50,10 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
 
   @override
   void initState() {
+
+    // registerControllerController.isEmailValid.value = 0;
+    // registerControllerController.isPhoneValid.value = 0;
+    // registerControllerController.ISOCode.value = 'IN';
     registerControllerController.geCountryApi(0);
     config = CrispConfig(
       websiteID: websiteID,
@@ -177,7 +181,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         onTapOutSide: (PointerDownEvent pony) {
                           FocusManager.instance.primaryFocus?.unfocus();
                         },
-
+readOnly: registerControllerController.verifiedFlag.value?true:false,
                         hintFontSize: 14.dp,
                         hintTextColor: AppColors.grey1TextColor,
                         hintTextWeight: FontWeight.w400,
@@ -314,9 +318,11 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       registerControllerController.verifiedFlag.value?Container():          Align(
                           alignment: Alignment.topRight,
                           child: MyRippleEffectWidget(
-                              onTap: registerControllerController
-                                          .isEmailValid.value ==
-                                      2
+                              onTap:( registerControllerController
+                                  .isEmailValid.value ==
+                                  1|| registerControllerController
+                                  .isEmailValid.value ==
+                                  0)
                                   ? null
                                   : () {
                                       registerControllerController.otpCon

@@ -139,7 +139,7 @@ if(controller.isGreyOnTop.value){
   registerControllerController.roleId.value=2;
 }
 else{
-    registerControllerController.roleId.value=2;
+    registerControllerController.roleId.value=3;
 
 
     }
@@ -209,9 +209,10 @@ else{
                           .isORegisterLoading.value
                           ? () {}
                           : () {
-                        if(registerControllerController.roleId.value==0){}
-                        else{
+                        if(registerControllerController.roleId.value==0){
 
+                        }
+                        else{
                         registerControllerController.registeredController(
                             firstName:
                                 registerControllerController
