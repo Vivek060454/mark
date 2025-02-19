@@ -136,7 +136,6 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
           mitController.beforeImageList[milestones.indexOf(milestone)].clear();
           mitController.argDataList[milestones.indexOf(milestone)].addAll(localImagePaths);
           mitController.beforeImageList[milestones.indexOf(milestone)].addAll(localBeforeImagePaths);
-          print('mitController.isExpand --- ${mitController.isExpand?.length}');
         }
       }
       mitController.isLoadingImages.value = false;
@@ -805,8 +804,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             else if (data?.taskTypeId.toString() == '4' &&
                                                 mitController.beforeImageList[index].isNotEmpty)
                                               const SizedBox(),
-                                            if (data?.taskTypeId.toString() == '4' &&
-                                                mitController.beforeImageList[index].isEmpty)
+                                            if (data?.taskTypeId.toString() == '4' || data?.taskTypeId.toString() == '2')
                                               const Spacer(),
                                             if (data?.taskTypeId.toString() == '4')
                                               Padding(
@@ -986,7 +984,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             .milestones?.length ??
                                         0, (index) {
                                   var data = mitController
-                                      .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[0];
+                                      .channelDataModel.value.data?[mitController.channelIndex.value].milestones?[index];
                                   return Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                                     child: TweenAnimationBuilder<double>(

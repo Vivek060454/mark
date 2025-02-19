@@ -9,16 +9,15 @@ import '../../../widgets/network_cache_image_widget.dart';
 import '../../Notification/controller/notification_controller.dart';
 
 class ProfilePictureWidget extends StatefulWidget {
-  const ProfilePictureWidget({
-    super.key
-  });
+  final bool? fromMyMark;
+
+  const ProfilePictureWidget({super.key, this.fromMyMark = false});
 
   @override
   State<ProfilePictureWidget> createState() => _ProfilePictureWidgetState();
 }
 
-class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
-    with SingleTickerProviderStateMixin {
+class _ProfilePictureWidgetState extends State<ProfilePictureWidget> with SingleTickerProviderStateMixin {
   final NotificationController notificationController = Get.find();
 
   late AnimationController _controller;
@@ -29,8 +28,7 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
-    )
-      ..repeat();
+    )..repeat();
   }
 
   @override
@@ -43,7 +41,9 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     return Padding(
-      padding: const EdgeInsets.only(right: 11,),
+      padding: const EdgeInsets.only(
+        right: 11,
+      ),
       child: Center(
         child: AnimatedBuilder(
           animation: _controller,
@@ -57,23 +57,23 @@ class _ProfilePictureWidgetState extends State<ProfilePictureWidget>
           },
           child: Badge.count(
             largeSize: 20,
-            offset: const Offset(6, 2),
+            offset: Offset(6, widget.fromMyMark == true ? 12 : 2),
             count: notificationController.totalNotification.value,
             child: SizedBox(
-
               child: Padding(
                 padding: const EdgeInsets.all(4.0),
                 child: Center(
                   child: ClipOval(
                     child: roundNetworkCacheImgWidget(
                       imageUrl: AppSharedPreference.getOnlineProfileImage ?? '',
-                      width: size.height*0.04,
-                      height: size.height*0.04,
+                      width: size.height * 0.04,
+                      height: size.height * 0.04,
                       errorWidget: (p0, p1, p2) => Image.file(
                         File(AppSharedPreference.getOfflineProfileImage ?? ''),
-                        width: size.height*0.04, // Slightly larger to accommodate the rotating border
-                        height: size.height*0.04,
-                        fit: BoxFit.cover,),
+                        width: size.height * 0.04, // Slightly larger to accommodate the rotating border
+                        height: size.height * 0.04,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -93,11 +93,7 @@ class LineBorderPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final colors = [
-      AppColors.redGradient1,
-      AppColors.orangeGradient2,
-      AppColors.lightBlueGradient4
-    ];
+    final colors = [AppColors.redGradient1, AppColors.orangeGradient2, AppColors.lightBlueGradient4];
     const double lineLength = 4;
     const double spacing = 3;
 
@@ -116,11 +112,7 @@ class LineBorderPainter extends CustomPainter {
       final endX = center.dx + radius * cos(endTheta);
       final endY = center.dy + radius * sin(endTheta);
       final gradient = LinearGradient(
-        colors: [
-          AppColors.redGradient1,
-          AppColors.orangeGradient2,
-          AppColors.lightBlueGradient4
-        ],
+        colors: [AppColors.redGradient1, AppColors.orangeGradient2, AppColors.lightBlueGradient4],
         begin: Alignment.centerLeft,
         end: Alignment.centerRight,
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
@@ -142,5 +134,3 @@ class LineBorderPainter extends CustomPainter {
     return oldDelegate.rotationAngle != rotationAngle;
   }
 }
-
-
