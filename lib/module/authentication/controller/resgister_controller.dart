@@ -473,7 +473,6 @@ registerIdPhone.text='';
     } else {
       isEmailValid.value = 0;
     }
-    log('kjhb');
   }
   clearAll(){
     registerIdEmail.text='';

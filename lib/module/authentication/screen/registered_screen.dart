@@ -290,7 +290,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                           child: MyRippleEffectWidget(
                               onTap: registerControllerController
                                           .isEmailValid.value ==
-                                      0
+                                      2
                                   ? null
                                   : () {
                                       registerControllerController.otpCon
