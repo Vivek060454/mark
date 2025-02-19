@@ -126,7 +126,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
           toolbarHeight: 70.dp,
           // Ensure height is applied
           elevation: 0,
-          actions: const [MenuOption()],
+          actions: const [MenuOption(fromMyMark: true,)],
           centerTitle: false,
           backgroundColor: AppColors.white,
           title: Column(

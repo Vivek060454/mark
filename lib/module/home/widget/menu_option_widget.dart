@@ -12,7 +12,8 @@ import '../../../utils/assets.dart';
 import '../../../widgets/icon_widget.dart';
 
 class MenuOption extends StatefulWidget {
-  const MenuOption({super.key});
+ final bool? fromMyMark;
+  const MenuOption({super.key,this.fromMyMark = false});
 
   @override
   State<MenuOption> createState() => _MenuOptionState();
@@ -150,7 +151,7 @@ class _MenuOptionState extends State<MenuOption> {
     return GestureDetector(
       key: _menuKey,
       onTap: _toggleMenu,
-      child: const ProfilePictureWidget(),
+      child:  ProfilePictureWidget(fromMyMark: widget.fromMyMark,),
     );
   }
 }
