@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
@@ -15,6 +17,16 @@ class QRScannerScreen extends StatefulWidget {
 
 class _QRScannerScreenState extends State<QRScannerScreen> {
   final MitController mitController = Get.find();
+  final MobileScannerController controller = MobileScannerController(
+    autoStart: true,
+  );
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    controller.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +36,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
         () => mitController.isConnectWithRlLoading.value
             ? loadingWidget()
             : MobileScanner(
+                controller: controller,
                 onDetect: (BarcodeCapture capture) {
                   final List<Barcode> barcodes = capture.barcodes;
                   for (final barcode in barcodes) {
