@@ -449,7 +449,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                         color: AppColors.primaryColor1),
                     child: Center(
                       child: AppText(
-                        text: 'No connection',
+                        text: 'No internet connection',
                         fontSize: 9.dp,
                         color: AppColors.white,
                         fontWeight: FontWeight.w600,
