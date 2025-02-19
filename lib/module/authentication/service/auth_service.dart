@@ -20,13 +20,13 @@ class AuthenticationService {
       if (emailOrNot) {
         body = {
           "email": loginId,
-          "whatsapp_flag":whatsappFlag
+          "whatsapp_flag":whatsappFlag.toString()
         };
       } else {
         body = {
           "mobile_no": loginId,
           "Phone_code":phoneCode,
-          "whatsapp_flag":whatsappFlag
+          "whatsapp_flag":whatsappFlag.toString()
         };
       }
       final response = await _networkAPICall.post(AppConfig.getOtpUrl, body: body);
