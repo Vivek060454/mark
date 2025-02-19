@@ -433,6 +433,70 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                         // ),
                         // SizedBox(height: 1.h),
 
+
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12.0),
+                          child: MyRippleEffectWidget(
+                            onTap: (){
+                                authController.whatsapp.value =
+                                    !authController.whatsapp.value;
+                            },
+                            child: Row(
+                              children: [
+                                // MyRippleEffectWidget(
+                                // onTap: () {
+                                //   authController.termsAgree.value =
+                                //       !authController.termsAgree.value;
+                                // },
+
+                                // splashColor: AppColors.grey.withOpacity(0.2),
+                                // child:
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Container(
+                                    height: 18,
+                                    width: 18,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      border: Border.all(
+                                        color: AppColors.redTermColor,
+                                        width: 1.3,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(2.0),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(2),
+                                          color: authController.whatsapp.value
+                                              ? AppColors.redTermColor
+                                              : AppColors.transparent,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                // ),
+                                const SizedBox(width: 2),
+                                AppText(
+                                  text: "Receive OTP via" ,
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.grey,
+                                ),
+                               IconWidget(image: IconsAsset.whatsappLogo),
+                                AppText(
+                                  text: " WhatsApp",
+                                  fontSize: 13.dp,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.blackTF,
+                                  // ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
                         Padding(
                           padding: const EdgeInsets.only(left: 12.0),
                           child: MyRippleEffectWidget(

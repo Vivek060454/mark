@@ -68,7 +68,7 @@ class DatabaseHelperV2 {
   )
 ''');
       },
-      version: 1,
+      version: 6,
     );
   }
 

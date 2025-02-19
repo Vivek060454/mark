@@ -118,6 +118,10 @@ class IconsAsset {
 
   static const String congratulations = '$icons/Congratulations.png';
 
+  static const String whatsappLogo = '$icons/whatsapp_logo.svg';
+
+
+
 }
 
 class LineAsset {

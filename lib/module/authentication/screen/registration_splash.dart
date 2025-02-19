@@ -26,7 +26,7 @@ class _RegistrationSplashState extends State<RegistrationSplash> with SingleTick
   Image markLogo = Image.asset(
     IconsAsset.congratulations,
     
-    scale: 2.5,
+    scale: 1.0,
   );
 
   @override

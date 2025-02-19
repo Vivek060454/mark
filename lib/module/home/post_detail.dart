@@ -601,6 +601,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                   widget.gallery!.comments! + 1;
                             }
                           }
+                       Future.delayed(Duration(milliseconds: 300),((){
+                         FocusScope.of(context).unfocus();
+                       }));
                         },
                   icon: homeController.isWriteCommentLoading.value
                       ? const CircularProgressIndicator()

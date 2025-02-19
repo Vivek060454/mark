@@ -22,7 +22,7 @@ class CardExpansionController extends GetxController {
 
   void startAutoUpdate(Future<Map<String, int>> Function() fetchData) {
     stopAutoUpdate(); // Ensure no duplicate timers
-    timer = Timer.periodic(const Duration(seconds: 10), (t) async {
+    timer = Timer.periodic(const Duration(minutes: 300), (t) async {
       if (isUpdating) return;
 
       isUpdating = true;
