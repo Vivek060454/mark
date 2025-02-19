@@ -13,6 +13,7 @@ import '../../../helper/snackbar_helper.dart';
 import '../../../utils/assets.dart';
 import '../../../utils/navigation/navigation.dart';
 import '../../../widgets/custom_button.dart';
+import '../../../widgets/icon_widget.dart';
 import '../../../widgets/ripple_effect_widget.dart';
 
 
@@ -71,12 +72,23 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
                   SizedBox(
                     height: MediaQuery.of(context).size.height * 0.04,
                   ),
-                  AppText(
-                    text: 'Select your role',
-                    color: AppColors.shadeGrey1Color,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 22.dp,
-                    fontFamily: AppString.tcccFontFamilyName,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppText(
+                        text: 'Select your role',
+                        color: AppColors.shadeGrey1Color,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 22.dp,
+                        fontFamily: AppString.tcccFontFamilyName,
+                      ),
+                      MyRippleEffectWidget(
+                          onTap: (){
+                            Navigator.pop(context);
+                          },
+                          child: IconWidget(image: IconsAsset.cancel))
+
+                    ],
                   ),
                   SizedBox(
                     height: MediaQuery.of(context).size.height * 0.005,

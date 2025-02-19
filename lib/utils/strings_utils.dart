@@ -55,6 +55,7 @@ class AppString {
   var email = 'Email';
   var enterYourEmail = 'Enter your email';
   var wrongEmail = 'Email ID not registered with us';
+  var wrongEmail1 = 'Please enter a valid email address.';
   var validEmail = 'Email address verified ';
   var enterYourMobileNumber = 'Enter your mobile number';
   var wrongMobileNumber = 'Phone number not registered with us';

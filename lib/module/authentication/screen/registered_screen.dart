@@ -102,12 +102,22 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       SizedBox(
                         height: MediaQuery.of(context).size.height * 0.04,
                       ),
-                      AppText(
-                        text: 'Registration',
-                        color: AppColors.shadeGrey1Color,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 22.dp,
-                        fontFamily: AppString.tcccFontFamilyName,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          AppText(
+                            text: 'Registration',
+                            color: AppColors.shadeGrey1Color,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 22.dp,
+                            fontFamily: AppString.tcccFontFamilyName,
+                          ),
+                          MyRippleEffectWidget(
+                              onTap: (){
+                                Navigator.pop(context);
+                              },
+                              child: IconWidget(image: IconsAsset.cancel))
+                        ],
                       ),
                       SizedBox(
                         height: MediaQuery.of(context).size.height * 0.01,
@@ -281,6 +291,22 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         },
                         // maxLength: 120,
                       ),
+                      registerControllerController.isEmailValid.value == 1
+                          ? AppText(
+                        text: AppString().wrongEmail1,
+                        fontSize: 10.dp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.error,
+                      )
+                          : registerControllerController.isEmailValid.value == 2
+                          ? AppText(
+                        text: AppString().validEmail,
+                        fontSize: 10.dp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.greenDarkColor,
+                      )
+                          : const SizedBox(),
+
                       SizedBox(
                         height: MediaQuery.of(context).size.height * 0.015,
                       ),
@@ -652,7 +678,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  text:"Eg. India",
+                                  text:"Select Country",
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
@@ -672,7 +698,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                     contentPadding: EdgeInsets.only(
                                         top: 13, left: 16, right: 16),
                                     fillColor: AppColors.loginTF,
-                                    hintText: 'Select Country',
+                                    hintText: 'Eg. India',
                                     dropdownItems:
                                         registerControllerController
                                                 .countryModel.value.ouData ??
