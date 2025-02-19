@@ -262,6 +262,10 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+
+                        (homeController
+                            .postDetailModel.value.data?.media ??
+                            []).isEmpty?SizedBox():
                    ProductDetailCoursel<String?>(
                           aspectRatio: 14 / 9,
                           items: homeController
