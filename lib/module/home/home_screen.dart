@@ -875,7 +875,7 @@ class HomeTutorialHelper {
               return Padding(
                 padding: EdgeInsets.only(top: 10.dp),
                 child: _buildStandardTooltip(
-                    stepNumber: '3',
+                    stepNumber: '',
                     title: AppString().engage,
                     description: AppString().scrollThrough,
                     controller: controller,
