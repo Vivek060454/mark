@@ -67,7 +67,6 @@ class _HomeScreenState extends State<HomeScreen>
 
   bool isNewUser = AppSharedPreference.getHomeTutorialDone ?? false;
   StreamSubscription<Uri>? _linkSubscription;
-
   @override
   void initState() {
     super.initState();
@@ -121,7 +120,10 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   void openAppLink(Uri uri) {
+
+    Future.delayed(const Duration(seconds: 2), () {
     Get.toNamed(Routes.profile);
+    });
   }
   Future<void> apiCall() async {
     await homeController.getPostController(page: 1);
