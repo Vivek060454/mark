@@ -24,7 +24,7 @@ class NetworkAPICall {
   static const int retryDelaySeconds = 5; // Wait time before retrying
 
   var staticResponse =
-  jsonEncode({"status": 'error', "message": AppString().requestTimeOutPleaseTryAgainWithBetterConnection});
+      jsonEncode({"status": 'error', "message": AppString().requestTimeOutPleaseTryAgainWithBetterConnection});
   var unauthorised = jsonEncode({"status": 'error', "message": AppString().unauthorisedLoginSessionExpired});
   var tooManyAttempt = jsonEncode({"status": 'error', "message": AppString().tooManyAttempts});
   var clientException = jsonEncode({"status": 'error', "message": AppString().clientIsClosed});
@@ -48,9 +48,10 @@ class NetworkAPICall {
       );
       if (response.statusCode == 401) {
         return http.Response(unauthorised, 401);
-      } else if(response.statusCode == 502){
+      } else if (response.statusCode == 502) {
         return http.Response(badGateway, 401);
-
+      } else if (response.statusCode == 429) {
+        return http.Response(tooManyAttempt, 429);
       }
       if (kDebugMode) {
         log("response body--->${response.body}");
@@ -67,7 +68,6 @@ class NetworkAPICall {
       rethrow;
     }
   }
-
 
   Future<http.Response> get(String url, {Map<String, String>? header, bool isToken = true}) async {
     try {
@@ -90,6 +90,10 @@ class NetworkAPICall {
       );
       if (response.statusCode == 401) {
         return http.Response(unauthorised, 401);
+      } else if (response.statusCode == 502) {
+        return http.Response(badGateway, 401);
+      } else if (response.statusCode == 429) {
+        return http.Response(tooManyAttempt, 429);
       }
 
       if (kDebugMode) {
@@ -152,25 +156,25 @@ class NetworkAPICall {
   //   return http.Response(tooManyAttempt, 429);
   // }
 
+  /// ------------ MULTIPART REQUEST HANDLER -------------
+  Future<http.Response> sendMultipartRequestWithTimeout(http.MultipartRequest request, Duration timeout) async {
+    final client = http.Client();
 
-/// ------------ MULTIPART REQUEST HANDLER -------------
-Future<http.Response> sendMultipartRequestWithTimeout(http.MultipartRequest request, Duration timeout) async {
-  final client = http.Client();
+    try {
+      final response = await client.send(request).timeout(timeout);
 
-  try {
-    final response = await client.send(request).timeout(timeout);
-
-    // Transform the streamed response into a response\
-    log("statusCode:---statusCode--------> ${response.statusCode}");
-    final transformedResponse = await http.Response.fromStream(response);
-    if (transformedResponse.statusCode == 401) {
-      return http.Response(unauthorised, 401);
+      // Transform the streamed response into a response\
+      log("statusCode:---statusCode--------> ${response.statusCode}");
+      final transformedResponse = await http.Response.fromStream(response);
+      if (transformedResponse.statusCode == 401) {
+        return http.Response(unauthorised, 401);
+      }
+      // Handle the response
+      return transformedResponse;
+    } on TimeoutException {
+      return http.Response(staticResponse, 408);
+    } finally {
+      client.close();
     }
-    // Handle the response
-    return transformedResponse;
-  } on TimeoutException {
-    return http.Response(staticResponse, 408);
-  } finally {
-    client.close();
   }
-}}
+}
