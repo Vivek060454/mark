@@ -37,7 +37,7 @@ class AuthController extends GetxController {
   RxBool privacyAgree = true.obs;
   RxBool whatsapp = false.obs;
   Rx<LoginModel> loginModel = LoginModel().obs;
-  RxInt tabIndex = 0.obs;
+  RxInt tabIndex = 1.obs;
   RxInt isEmailValid = 0.obs;
   RxInt resendTimer = 90.obs;
   Timer? _timer;

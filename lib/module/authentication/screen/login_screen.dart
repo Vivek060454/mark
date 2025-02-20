@@ -68,7 +68,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
 
-      authController.tabIndex.value = 0;
+      authController.tabIndex.value = 1;
       authController.isEmailValid.value = 0;
       authController.isPhoneValid.value = 0;
       authController.loginIdEmail.clear();
@@ -88,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       // authController.isEmailValid.value = 2;
       // authController.isPhoneValid.value = 2;
     }
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 2, vsync: this,initialIndex: 1);
     config = CrispConfig(
       websiteID: websiteID,
       user: User(

@@ -309,36 +309,36 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
   String getRegionImage(String regionName) {
     switch (regionName) {
       case "Global":
-        return "assets/map/Global.svg";
+        return IconsAsset.global1;
       case "INSWA":
-        return "assets/map/Global.svg";
+        return IconsAsset.inswa;
 
       case "AFR":
-        return "assets/map/Global.svg";
+        return IconsAsset.afr;
 
       case "NAOU":
-        return "assets/map/Global.svg";
+        return IconsAsset.naou;
 
       case "LATAM":
-        return "assets/map/la.svg";
+        return IconsAsset.latam;
 
       case "EME":
-        return "assets/map/Global.svg";
+        return IconsAsset.eme;
 
       case "ASP":
-        return "assets/map/Global.svg";
+        return IconsAsset.asp;
 
       case "JSK":
-        return "assets/map/Global.svg";
+        return IconsAsset.jsk;
 
       case "GCM":
-        return "assets/map/Global.svg";
+        return IconsAsset.gcm;
 
       case "EUR":
-        return "assets/map/Global.svg";
+        return IconsAsset.eur;
 
       default:
-        return "assets/map/Global.svg";
+        return IconsAsset.global1;
 
     }
   }

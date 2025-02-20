@@ -122,6 +122,18 @@ class IconsAsset {
 
   static const String backRound = '$icons/back_round.svg';
 
+  static const String naou = '$icons/Naou.svg';
+  static const String afr = '$icons/Afr.svg';
+
+  static const String asp = '$icons/Asp.svg';
+  static const String inswa = '$icons/inswa.svg';
+  static const String eme = '$icons/eme.svg';
+  static const String jsk = '$icons/jsk.svg';
+  static const String gcm = '$icons/gcm.svg';
+  static const String eur = '$icons/eur.svg';
+  static const String latam = '$icons/latam.svg';
+
+
 }
 
 class LineAsset {
