@@ -331,7 +331,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                             : AppColors.redMediumShadeColor,
                       ),
                       child: IconWidget(
-                        image: isImage ? IconsAsset.image : IconsAsset.video,
+                        image: isImage ? IconsAsset.image :isVideo? IconsAsset.video:IconsAsset.file,
                         padding: const EdgeInsets.all(8),
                       )),
                   SizedBox(

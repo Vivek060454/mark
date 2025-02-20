@@ -5,7 +5,9 @@ import 'package:get/get.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
 import '../../utils/strings_utils.dart';
@@ -69,7 +71,23 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
       body: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Obx(
-            () => SingleChildScrollView(
+            () {
+
+              final fileType = connectHubController.connectHubDetailModel.value.data?.file ??
+                  '';
+
+              final isImage =
+                  fileType.toLowerCase().contains('.png') ||
+                      fileType.toLowerCase().contains('.jpg') ||
+                      fileType.toLowerCase().contains('.jpeg') ||
+                      fileType.toLowerCase().contains('.svg') ||
+                      fileType.toLowerCase().contains('.jfif');
+
+              final isVideo =
+                  fileType.toLowerCase().contains('.mp4') ||
+                      fileType.toLowerCase().contains('.mkv') ||
+                      fileType.toLowerCase().contains('.webm');
+              return SingleChildScrollView(
               child: connectHubController.isConnectHubDetailLoading.value
                   ? Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -183,12 +201,47 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AspectRatio(
+                        isImage||isVideo?    AspectRatio(
                           aspectRatio: 14 / 9,
                           child: ImageView(
                             // height: 400.h,
                             size: size,
                             image: connectHubController.connectHubDetailModel.value.data?.file ?? '',
+                          ),
+                        ): MyRippleEffectWidget(
+                          onTap: () async {
+                            Uri uri = Uri.parse(connectHubController.connectHubDetailModel.value.data?.file ?? '');
+                            if (await canLaunchUrl(uri)) {
+                            await launchUrl(uri, mode: LaunchMode.externalApplication);
+                            } else {
+                            AppSnackBar.showSnackBar(
+                            title: "Error",
+                            message: "Could not launch URL.",
+                            backgroundColor: AppColors.red,
+                            );
+                            }
+                          },
+                          child: Container(
+                            height: 200.dp,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.outlineColor),
+                                borderRadius: BorderRadius.circular(8)),
+                            child: Center(
+                              child: Container(
+
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: AppColors.redLightShadeColor,
+                                ),
+                                child:  IconWidget(
+                                  // height: 32.dp,width: 32.dp,
+                                  image: IconsAsset.file,
+
+                                  padding: EdgeInsets.all(30),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                         SizedBox(
@@ -246,7 +299,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                         )
                       ],
                     ),
-            ),
+            );},
           )),
     );
   }

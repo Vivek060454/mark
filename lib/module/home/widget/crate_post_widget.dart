@@ -563,7 +563,7 @@ class _DialogPostState extends State<DialogPost> {
                 width: 300,
                 alignment: Alignment.center,
                 child: MyRippleEffectWidget(
-                  onTap: homeController.isCompressing.value
+                  onTap: homeController.isLoadingMedia.value || homeController.isCompressing.value
                       ? null
                       : () async {
 
@@ -592,6 +592,9 @@ class _DialogPostState extends State<DialogPost> {
                       mainAxisSize: MainAxisSize.min, // Ensures it takes minimal space
                       crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
+                      if (homeController.isLoadingMedia.value)
+                        const CircularProgressIndicator(), // Show loader while loading media
+
                       // if (homeController.isCompressing.value)
                       //   Row(
                       //     mainAxisAlignment: MainAxisAlignment.center,
