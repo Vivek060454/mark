@@ -120,7 +120,7 @@ class IconsAsset {
 
   static const String whatsappLogo = '$icons/whatsapp_logo.svg';
 
-
+  static const String backRound = '$icons/back_round.svg';
 
 }
 

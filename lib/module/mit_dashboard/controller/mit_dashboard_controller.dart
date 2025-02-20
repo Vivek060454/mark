@@ -18,6 +18,7 @@ class MitDashboardController extends GetxController {
   RxBool isOuLoading = false.obs;
   RxInt currentIndex = 0.obs;
   RxInt currentStep = 0.obs;
+  RxString currentMap="Global".obs;
 
   RxString header = AppString().global.obs;
 
@@ -263,9 +264,10 @@ class MitDashboardController extends GetxController {
     }
   }
 
-  void onItemTapped(int index, int id) {
+  void onItemTapped(int index, int id,String name) {
     currentIndex.value = index;
-    currentStep.value++;
-    fetchDataForStep(index, id);
+    currentMap.value = name;
+    // currentStep.value++;
+    // fetchDataForStep(index, id);
   }
 }

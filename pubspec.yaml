@@ -137,6 +137,8 @@ flutter:
     - assets/lines/
     - assets/lottie/
     - assets/ml_model/
+    - assets/map/
+
 #    - assets/icons/icon.png
   #   - images/a_dot_ham.jpeg
 
