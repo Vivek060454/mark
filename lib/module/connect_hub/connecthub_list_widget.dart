@@ -319,11 +319,13 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                         ),
                       ),
             Positioned(
-              bottom: 5,
+              bottom: 15,
               left: 5,
               child: Row(
+                mainAxisSize: MainAxisSize.min, // Ensure Row takes minimum space needed
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
+                  isImage||isVideo? Container(
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: isImage
@@ -331,23 +333,26 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                             : AppColors.redMediumShadeColor,
                       ),
                       child: IconWidget(
-                        image: isImage ? IconsAsset.image :isVideo? IconsAsset.video:IconsAsset.file,
+                        image: isImage ? IconsAsset.image :IconsAsset.video,
                         padding: const EdgeInsets.all(8),
-                      )),
+                      )):Container(),
                   SizedBox(
                     width: 10.dp,
                   ),
-                  AppText(
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    text: connectHub.headline ?? '',
-                    color: isImage
-                        ? AppColors.lightShadeGreyColor
-                        : isVideo
-                            ? AppColors.lightShadeGreyColor
-                            : AppColors.bottomTextColor,
-                    fontSize: 15.dp,
-                    fontWeight: FontWeight.w400,
+                  Flexible(
+                    fit: FlexFit.loose,    child: AppText(
+                      maxLines: 2,
+                      softWrap: true,
+                      overflow: TextOverflow.ellipsis,
+                      text: connectHub.headline ?? '',
+                      color: isImage
+                          ? AppColors.lightShadeGreyColor
+                          : isVideo
+                          ? AppColors.lightShadeGreyColor
+                          : AppColors.bottomTextColor,
+                      fontSize: 15.dp,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
                 ],
               ),

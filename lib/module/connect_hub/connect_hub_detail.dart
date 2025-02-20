@@ -221,7 +221,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                             );
                             }
                           },
-                          child: Container(
+                            child: Container(
                             height: 200.dp,
                             width: MediaQuery.of(context).size.width,
                             decoration: BoxDecoration(
