@@ -372,9 +372,12 @@ class AppString {
   var confirmation = "Confirm Deletion";
 
   /// select role
-  var markParticipant = 'MARK Participant';
-  var markRouteLeader = 'MARK Route leader';
-  var weSeeThatYouAreUsingAuthorizedEmailPleaseFillTheFormBelowToProceedFurther = 'We see that you are using authorized\nemail, please fill the form below\nto proceed further.';
+  var markParticipant = 'MARK PARTICIPANT';
+  var markRouteLeader = 'MARK ROUTE LEADER';
+  var weSeeThatYouAreUsingAuthorizedEmailPleaseFillTheFormBelowToProceedFurther = 'For those joining a Route Leader to\nexecute tasks during MARK (suitable\nfor TCCC and Support\nFunction teams).';
   var selectYourRole = 'Select your role';
   var oneLastStepAndYouReReadyToExploreToKOMARK = "One last step and you're ready to explore to KO MARK!";
+
+  var forThoseLeadingTeamAndHostingQRCodeToLetOthersJoinTheirTeamOurBottlingPartnerSalesTeams="For those leading a team and hosting\na QR code to let others join\ntheir team (e.g. Our Bottling Partner Sales\nteams).";
+
 }
