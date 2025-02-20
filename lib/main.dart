@@ -187,6 +187,7 @@ class _MarkAppState extends State<MarkApp>  with WidgetsBindingObserver{
           fontFamily: AppString.fontFamilyName,
         ),
         initialRoute: Routes.splash,
+        navigatorKey: Get.key,
         getPages: Routes.pages,
       );
     });

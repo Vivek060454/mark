@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:math';
+import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -16,6 +18,7 @@ import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/module/home/widget/post_like_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
@@ -63,10 +66,12 @@ class _HomeScreenState extends State<HomeScreen>
   final GlobalKey _engageKey = GlobalKey();
 
   bool isNewUser = AppSharedPreference.getHomeTutorialDone ?? false;
+  StreamSubscription<Uri>? _linkSubscription;
 
   @override
   void initState() {
     super.initState();
+    initDeepLinks();
     mitController.getRole();
     mitController.checkAndClearRlData();
 
@@ -107,7 +112,17 @@ class _HomeScreenState extends State<HomeScreen>
       Future.delayed(const Duration(milliseconds: 300), showHomeTutorial);
     }
   }
+  Future<void> initDeepLinks() async {
+    // Handle links
+    _linkSubscription = AppLinks().uriLinkStream.listen((uri) {
+      debugPrint('onAppLink: $uri');
+      openAppLink(uri);
+    });
+  }
 
+  void openAppLink(Uri uri) {
+    Get.toNamed(Routes.profile);
+  }
   Future<void> apiCall() async {
     await homeController.getPostController(page: 1);
     await homeController.getHomeBannerController();
