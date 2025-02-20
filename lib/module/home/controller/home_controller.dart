@@ -73,6 +73,7 @@ class HomeController extends GetxController {
   RxList<AssetEntity> galleryMedia = <AssetEntity>[].obs;
   RxBool isLoading = true.obs;
   final ImagePicker picker = ImagePicker();
+  RxBool isLoadingMedia = false.obs;
 
   RxBool postHasMoreData = true.obs;
   RxInt postCurrentPage = 1.obs;
@@ -1800,20 +1801,25 @@ class HomeController extends GetxController {
   //   final MediaInfo? mediaInfo = await VideoCompress.getMediaInfo(filePath);
   //   return (mediaInfo?.duration ?? 0) ~/ 1000;
   // }
+
   Future<void> loadExistingMedia(List<String> mediaList) async {
+    isLoadingMedia.value = true; // Start loading
+    mediaFiles.clear(); // Clear existing media if needed
+
     for (String media in mediaList) {
       if (media.startsWith("http")) {
-        // It's a remote file, download it first
         XFile? downloadedFile = await downloadMedia(media);
         if (downloadedFile != null) {
           mediaFiles.add(downloadedFile);
         }
       } else {
-        // It's a local file
         mediaFiles.add(XFile(media));
       }
     }
+
+    isLoadingMedia.value = false; // Done loading
   }
+
 
   Future<XFile?> downloadMedia(String url) async {
     try {
