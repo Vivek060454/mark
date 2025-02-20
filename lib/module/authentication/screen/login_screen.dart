@@ -437,7 +437,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                         // ),
                         // SizedBox(height: 1.h),
 
-
+                      if  (authController.tabIndex.value == 0)
                         Padding(
                           padding: const EdgeInsets.only(left: 12.0),
                           child: MyRippleEffectWidget(
