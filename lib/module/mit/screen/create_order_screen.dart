@@ -167,6 +167,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                     padding: const EdgeInsets.only(top: 18.0),
                                     child: IconButton(
                                       onPressed: () {
+                                        FocusScope.of(context).unfocus();
                                         Get.back();
                                       },
                                       icon: Icon(
@@ -252,6 +253,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                       ),
                                       onPressed: () {
                                         if (_formKey.currentState!.validate()) {
+                                          FocusScope.of(context).unfocus();
                                           if (mitController.selectChannelId.value.isNotEmpty &&
                                               mitController.channelIndex.value != -1) {
                                             if ((mitController.channelDataModel.value
@@ -322,6 +324,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
       onPressed: () async {
+        FocusScope.of(context).unfocus();
         if (val != null) {
           mitController.selectChannel.value = val.name.toString();
           mitController.selectChannelId.value = val.id.toString();
