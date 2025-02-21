@@ -663,7 +663,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                     serach.text = '';
                                                     executionsController
                                                         .selectedQuery
-                                                        .value = 'days';
+                                                        .value = '${AppString().days}';
                                                     executionsController.getGalleryApi(
                                                         selectedHashtag:
                                                             item.id ?? 0,
@@ -690,7 +690,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         .value = -1;
                                                     executionsController
                                                         .selectedQuery
-                                                        .value = 'hashtag';
+                                                        .value = '${AppString().hashtag}';
                                                     serach.text = '';
                                                     executionsController
                                                         .getGalleryApi(
@@ -713,7 +713,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 },
                                                 child: !isDay
                                                     ? item.name ==
-                                                            'Live' //AppString.live
+                                                            '${AppString().live1}' //AppString.live
                                                         ? Padding(
                                                             padding:
                                                                 const EdgeInsets
@@ -811,7 +811,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                               executionsController
                                                                       .selectedQuery
                                                                       .value =
-                                                                  'hashtag';
+                                                                  '${AppString().hashtag}';
                                                               executionsController
                                                                   .selectedHashtagIndexDaysOu
                                                                   .value = -1;

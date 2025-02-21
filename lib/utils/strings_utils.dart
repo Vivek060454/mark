@@ -301,7 +301,9 @@ class AppString {
    var sec="sec";
    var registration="Registration";
    var looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet="Looks like you're using an authorized email, but haven't registered for MARK yet.";
-
+var days="days";
+var hashtag="hashtag";
+var live1="Live";
    var registerNo="Register now";
    var inTwoQuickStepsToLog="in two quick steps to log in!";
    var firstName="First Name";
