@@ -37,7 +37,6 @@
             android:hardwareAccelerated="true"
             android:launchMode="singleTask"
             android:requestLegacyExternalStorage="true"
-            android:taskAffinity=""
             android:theme="@style/LaunchTheme"
 
             android:windowSoftInputMode="adjustResize">
@@ -51,46 +50,34 @@
                 android:resource="@style/NormalTheme" />
 
 
-            <meta-data
-                android:name="flutter_deeplinking_enabled"
-                android:value="true" />
-            <!--Deep link for post-->
-
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <!-- Accepts URIs that begin with https://YOUR_HOST -->
-                <data
-                    android:host="uat.ko-mark.com"
-                    android:pathPrefix="/post"
-                    android:scheme="http" />
-                <data android:scheme="https" />
-            </intent-filter>
-            <!--Deep link for news-->
-
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <!-- Accepts URIs that begin with https://YOUR_HOST -->
-                <data
-                    android:host="uat.ko-mark.com"
-                    android:pathPrefix="/news"
-                    android:scheme="http" />
-                <data android:scheme="https" />
-            </intent-filter>
-
-            <meta-data
-                android:name="io.flutter.app.android.SplashScreenUntilFirstFrame"
-                android:value="true" />
-            <!-- Deep links off-->
 
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="uat.ko-mark.com"
+                    android:pathPrefix="/"/>
+            </intent-filter>
+
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="ko-mark.com"
+                    android:pathPrefix="/"/>
+            </intent-filter>
+
+
 
         </activity>
 

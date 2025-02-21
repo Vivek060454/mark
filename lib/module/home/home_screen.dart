@@ -120,11 +120,21 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   void openAppLink(Uri uri) {
+    debugPrint("Deep Link Received: $uri");
+    debugPrint("Deep Link Received: id ---> ${uri.toString().split('/').last}");
 
-    Future.delayed(const Duration(seconds: 2), () {
-    Get.toNamed(Routes.profile);
+    Future.delayed(const Duration(seconds: 1), () {
+      if (Get.context != null) {
+        debugPrint("Navigating to Profile...");
+        Get.toNamed(Routes.profile);
+      } else {
+        debugPrint(" GetX Context Not Ready. Retrying...");
+        Future.delayed(const Duration(milliseconds: 500), () => openAppLink(uri));
+      }
     });
   }
+
+
   Future<void> apiCall() async {
     await homeController.getPostController(page: 1);
     await homeController.getHomeBannerController();
