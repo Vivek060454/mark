@@ -62,7 +62,7 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
               ),
             ),
             title: AppText(
-              text: AppString().language,
+              text: AppString().welcomeTo,
               fontSize: 16.dp,
               fontWeight: FontWeight.w400,
               fontFamily: AppString.tcccFontFamilyName,

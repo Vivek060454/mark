@@ -208,6 +208,7 @@ class SelectLanguageAndAvatarController extends GetxController {
       final jsonData = await DatabaseHelper.instance.fetchLanguageData();
       if (jsonData != null) {
         changeLanguageModel.value = ChangeLanguageModel.fromJson(jsonData);
+        Get.forceAppUpdate();
         log('getLanguageDataFromLocalDb -- ${changeLanguageModel.value.toJson()}');
       }
     } catch (e, st) {

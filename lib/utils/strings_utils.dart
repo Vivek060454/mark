@@ -2,8 +2,9 @@ import 'package:get/get.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 
 class AppString {
-  static SelectLanguageAndAvatarController _languageAndAvatarController =
-      Get.find();
+  static final SelectLanguageAndAvatarController _languageAndAvatarController =
+  Get.put(SelectLanguageAndAvatarController());
+
 
   // var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcome ?? 'Welcome To';
 
@@ -47,7 +48,8 @@ class AppString {
   var saveChanges = 'Save changes';
 
   /// splash screen
-  var welcomeTo = 'Welcome To';
+  var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcomeTo ?? 'Welcome To';
+
 
   /// login screen
   var signInToYourAccount = 'Sign in to your Account';
