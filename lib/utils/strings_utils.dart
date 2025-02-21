@@ -3,8 +3,7 @@ import 'package:mark_app/module/select_language_and_avatar/controller/select_lan
 
 class AppString {
   static final SelectLanguageAndAvatarController _languageAndAvatarController =
-  Get.put(SelectLanguageAndAvatarController());
-
+      Get.put(SelectLanguageAndAvatarController());
 
   // var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcome ?? 'Welcome To';
 
@@ -48,8 +47,9 @@ class AppString {
   var saveChanges = 'Save changes';
 
   /// splash screen
-  var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcomeTo ?? 'Welcome To';
-
+  var welcomeTo = _languageAndAvatarController
+          .changeLanguageModel.value.translations?.welcomeTo ??
+      'Welcome To';
 
   /// login screen
   var signInToYourAccount = 'Sign in to your Account';
@@ -114,14 +114,14 @@ class AppString {
   /// welcome splash
   var awesome = ' Awesome! ';
 
-
   var youAreAllSetFor = 'You are all set for';
   var trueGlobalImpact = 'TRUE GLOBAL IMPACT';
 
+  var youSuccessfullyRegisteredForMARK =
+      "You’ve successfully\nregistered for\nMARK!";
 
-  var youSuccessfullyRegisteredForMARK = "You’ve successfully\nregistered for\nMARK!";
-
-  var updateCredential = 'Log in now with your updated\ncredentials and be part of';
+  var updateCredential =
+      'Log in now with your updated\ncredentials and be part of';
 
   /// home
   var live = 'LIVE';
@@ -265,7 +265,8 @@ class AppString {
   var newsAndUpdates = "News and Updates";
   var exploreResources = "Explore resources";
   var photoFilter = "Photo filters";
-  var filterImages = "Filter images by OUs and hashtags. Tap images to like or comment.";
+  var filterImages =
+      "Filter images by OUs and hashtags. Tap images to like or comment.";
   var orderDescription =
       "Check your in-progress and completed executions here.";
   var tapToViewNews = "Tap to view news and updates.";
@@ -281,71 +282,76 @@ class AppString {
   var beforeImage = 'Before image';
   var afterImage = 'After image';
   var pleaseUploadImageWithAnswer = 'Please upload image with answer';
-  var thereAreNoTasksAddedInThisChannelYet = 'There are no tasks added in this channel yet';
+  var thereAreNoTasksAddedInThisChannelYet =
+      'There are no tasks added in this channel yet';
 
   ///mit dashboard
   var global = "Global";
   var markIsLive = "MARK is Live";
   var executions = "executions";
   var inswa = "INSWA";
-   var afr ="AFR";
-   var naou ="NAOU";
-   var latam ="LATAM";
-   var eme="EME";
-   var asp="ASP";
-   var jsk="JSK";
-   var gcm="GCM";
-   var eur="EUR";
+  var afr = "AFR";
+  var naou = "NAOU";
+  var latam = "LATAM";
+  var eme = "EME";
+  var asp = "ASP";
+  var jsk = "JSK";
+  var gcm = "GCM";
+  var eur = "EUR";
 
+  var receiveOTPVia = "Receive OTP via";
+  var whatsApp = "WhatsApp";
+  var sec = "sec";
+  var registration = "Registration";
+  var looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet =
+      "Looks like you're using an authorized email, but haven't registered for MARK yet.";
+  var days = "days";
+  var hashtag = "hashtag";
+  var live1 = "Live";
+  var registerNo = "Register now";
+  var inTwoQuickStepsToLog = "in two quick steps to log in!";
+  var firstName = "First Name";
+  var egJane = "Eg. Jane ";
+  var enterFirstName = "Enter first name";
+  var lastName = "Last Name";
+  var egCopper = "Eg. Copper";
+  var enterLastName = "Enter last name";
+  var emailAddress1 = "Email address";
+  var emailVerified = "Email verified";
+  var egYourMail = "Eg. yourmail@mail.com";
+  var verifyYourEmail = "Verify your email (Mandatory)";
+  var mobileNumber1 = "Mobile Number";
+  var egNumber = "Eg. (480) 555-0103";
+  var invalidPhoneNumber = "Invalid phone number";
+  var selectCountry = "Select Country";
+  var verifyEmail = "Verify email";
+  var chooseYourRole = "Choose Your Role";
+  var getStartedWithMARK = "Get Started with MARK";
+  var noInternetConnection = "No internet connection";
+  var backOnline = "Back online";
+  var microphonePermissionDenied = "Microphone Permission Denied";
+  var pleaseAllowMicrophoneAccessToUseVoiceSearch =
+      "Please allow microphone access to use voice search.";
+  var microphonePermissionPermanentlyDenied =
+      "Microphone Permission Permanently Denied";
 
-   var receiveOTPVia="Receive OTP via";
-   var whatsApp="WhatsApp";
-   var sec="sec";
-   var registration="Registration";
-   var looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet="Looks like you're using an authorized email, but haven't registered for MARK yet.";
-var days="days";
-var hashtag="hashtag";
-var live1="Live";
-   var registerNo="Register now";
-   var inTwoQuickStepsToLog="in two quick steps to log in!";
-   var firstName="First Name";
-   var egJane="Eg. Jane ";
-   var enterFirstName="Enter first name";
-   var lastName="Last Name";
-   var egCopper="Eg. Copper";
-   var enterLastName="Enter last name";
-   var emailAddress1="Email address";
-   var emailVerified="Email verified";
-   var egYourMail="Eg. yourmail@mail.com";
-   var verifyYourEmail="Verify your email (Mandatory)";
-   var mobileNumber1="Mobile Number";
-   var egNumber="Eg. (480) 555-0103";
-   var invalidPhoneNumber="Invalid phone number";
-   var selectCountry="Select Country";
-  var verifyEmail="Verify email";
-var chooseYourRole="Choose Your Role";
-var getStartedWithMARK="Get Started with MARK";
-  var noInternetConnection="No internet connection";
-var backOnline="Back online";
-var microphonePermissionDenied="Microphone Permission Denied";
-var pleaseAllowMicrophoneAccessToUseVoiceSearch="Please allow microphone access to use voice search.";
-var microphonePermissionPermanentlyDenied="Microphone Permission Permanently Denied";
+  var goToSettingsAndEnableMicrophoneAccess =
+      "Go to settings and enable microphone access.";
 
-
-var goToSettingsAndEnableMicrophoneAccess="Go to settings and enable microphone access.";
   /// photos (Execution)
   var listening = "Listening...";
   var yourMicrophoneIsNowActive = "Your microphone is now active";
   var microphoneDisabled = "Microphone Disabled";
   var unableToStartSpeechRecognitionPleaseCheckYourDevice =
       "Unable to start speech recognition. Please check your device.";
-var oK="OK";
+  var oK = "OK";
   var speechStopped = "Speech Stopped";
   var theMicrophoneIsNowTurnedOff = "The microphone is now turned off";
   var searchByOUCountryAndHashtag = 'Search by OU,Country,and Hashtag';
   var oUs = 'OUs';
   var popularHastags = 'Popular hastags';
-var globe="Globe";
+  var globe = "Globe";
+
   /// connect hub
   var details = 'Details';
 
@@ -373,7 +379,9 @@ var globe="Globe";
   var areYouSureYouWantTo = 'Are you sure you want to';
   var logOut1 = 'logout?';
   var confirmLogout = 'Confirm Logout';
-  var profile = 'Profile';
+  var profile = _languageAndAvatarController
+          .changeLanguageModel.value.translations?.profile ??
+      'Profile';
   var language = 'Language';
   var ou = 'OU';
 
@@ -422,15 +430,16 @@ var globe="Globe";
   /// select role
   var markParticipant = 'MARK PARTICIPANT';
   var markRouteLeader = 'MARK ROUTE LEADER';
-  var weSeeThatYouAreUsingAuthorizedEmailPleaseFillTheFormBelowToProceedFurther = 'For those joining a Route Leader to\nexecute tasks during MARK (suitable\nfor TCCC and Support\nFunction teams).';
+  var weSeeThatYouAreUsingAuthorizedEmailPleaseFillTheFormBelowToProceedFurther =
+      'For those joining a Route Leader to\nexecute tasks during MARK (suitable\nfor TCCC and Support\nFunction teams).';
   var selectYourRole = 'Select your role';
-  var oneLastStepAndYouReReadyToExploreToKOMARK = "One last step and you're ready to explore to KO MARK!";
+  var oneLastStepAndYouReReadyToExploreToKOMARK =
+      "One last step and you're ready to explore to KO MARK!";
 
-  var forThoseLeadingTeamAndHostingQRCodeToLetOthersJoinTheirTeamOurBottlingPartnerSalesTeams="For those leading a team and hosting\na QR code to let others join\ntheir team (e.g. Our Bottling Partner Sales\nteams).";
+  var forThoseLeadingTeamAndHostingQRCodeToLetOthersJoinTheirTeamOurBottlingPartnerSalesTeams =
+      "For those leading a team and hosting\na QR code to let others join\ntheir team (e.g. Our Bottling Partner Sales\nteams).";
 
-  var useTheDropdownToInteract="Use the dropdown to interact";
-  var clickARegionOrUseTheDropdownToInteract="Click a region or use the dropdown to interact";
-
-
-
+  var useTheDropdownToInteract = "Use the dropdown to interact";
+  var clickARegionOrUseTheDropdownToInteract =
+      "Click a region or use the dropdown to interact";
 }
