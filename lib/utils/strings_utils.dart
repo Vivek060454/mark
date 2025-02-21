@@ -285,19 +285,63 @@ class AppString {
   var global = "Global";
   var markIsLive = "MARK is Live";
   var executions = "executions";
+  var inswa = "INSWA";
+   var afr ="AFR";
+   var naou ="NAOU";
+   var latam ="LATAM";
+   var eme="EME";
+   var asp="ASP";
+   var jsk="JSK";
+   var gcm="GCM";
+   var eur="EUR";
 
+
+   var receiveOTPVia="Receive OTP via";
+   var whatsApp="WhatsApp";
+   var sec="sec";
+   var registration="Registration";
+   var looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet="Looks like you're using an authorized email, but haven't registered for MARK yet.";
+
+   var registerNo="Register now";
+   var inTwoQuickStepsToLog="in two quick steps to log in!";
+   var firstName="First Name";
+   var egJane="Eg. Jane ";
+   var enterFirstName="Enter first name";
+   var lastName="Last Name";
+   var egCopper="Eg. Copper";
+   var enterLastName="Enter last name";
+   var emailAddress1="Email address";
+   var emailVerified="Email verified";
+   var egYourMail="Eg. yourmail@mail.com";
+   var verifyYourEmail="Verify your email (Mandatory)";
+   var mobileNumber1="Mobile Number";
+   var egNumber="Eg. (480) 555-0103";
+   var invalidPhoneNumber="Invalid phone number";
+   var selectCountry="Select Country";
+  var verifyEmail="Verify email";
+var chooseYourRole="Choose Your Role";
+var getStartedWithMARK="Get Started with MARK";
+  var noInternetConnection="No internet connection";
+var backOnline="Back online";
+var microphonePermissionDenied="Microphone Permission Denied";
+var pleaseAllowMicrophoneAccessToUseVoiceSearch="Please allow microphone access to use voice search.";
+var microphonePermissionPermanentlyDenied="Microphone Permission Permanently Denied";
+
+
+var goToSettingsAndEnableMicrophoneAccess="Go to settings and enable microphone access.";
   /// photos (Execution)
   var listening = "Listening...";
   var yourMicrophoneIsNowActive = "Your microphone is now active";
   var microphoneDisabled = "Microphone Disabled";
   var unableToStartSpeechRecognitionPleaseCheckYourDevice =
       "Unable to start speech recognition. Please check your device.";
+var oK="OK";
   var speechStopped = "Speech Stopped";
   var theMicrophoneIsNowTurnedOff = "The microphone is now turned off";
   var searchByOUCountryAndHashtag = 'Search by OU,Country,and Hashtag';
   var oUs = 'OUs';
   var popularHastags = 'Popular hastags';
-
+var globe="Globe";
   /// connect hub
   var details = 'Details';
 
@@ -379,5 +423,10 @@ class AppString {
   var oneLastStepAndYouReReadyToExploreToKOMARK = "One last step and you're ready to explore to KO MARK!";
 
   var forThoseLeadingTeamAndHostingQRCodeToLetOthersJoinTheirTeamOurBottlingPartnerSalesTeams="For those leading a team and hosting\na QR code to let others join\ntheir team (e.g. Our Bottling Partner Sales\nteams).";
+
+  var useTheDropdownToInteract="Use the dropdown to interact";
+  var clickARegionOrUseTheDropdownToInteract="Click a region or use the dropdown to interact";
+
+
 
 }

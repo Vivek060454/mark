@@ -483,14 +483,14 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                 // ),
                                 const SizedBox(width: 2),
                                 AppText(
-                                  text: "Receive OTP via" ,
+                                  text: AppString().receiveOTPVia ,
                                   fontSize: 13.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
                                 ),
                                IconWidget(image: IconsAsset.whatsappLogo),
                                 AppText(
-                                  text: " WhatsApp",
+                                  text: " ${AppString().whatsApp}",
                                   fontSize: 13.dp,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.blackTF,

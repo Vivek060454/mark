@@ -221,7 +221,7 @@ Future<void> enterRegistrationOTP() async {
                                   )
                                 : Center(
                                     child: AppText(
-                                      text: '${AppString().resendOtpIN} ${registerControllerController.resendTimer.value} sec',
+                                      text: '${AppString().resendOtpIN} ${registerControllerController.resendTimer.value} ${AppString().sec}',
                                       fontSize: 14.dp,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.redGradient1,

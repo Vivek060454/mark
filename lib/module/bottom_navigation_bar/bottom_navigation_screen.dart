@@ -21,6 +21,7 @@ import 'package:mark_app/module/mit_dashboard/mit_dashboard_screen.dart';
 import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
@@ -449,7 +450,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                         color: AppColors.primaryColor1),
                     child: Center(
                       child: AppText(
-                        text: 'No internet connection',
+                        text: AppString().noInternetConnection,
                         fontSize: 9.dp,
                         color: AppColors.white,
                         fontWeight: FontWeight.w600,
@@ -469,7 +470,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                     BoxDecoration(color: Colors.green),
                     child: Center(
                       child: AppText(
-                        text: 'Back online',
+                        text: AppString().backOnline,
                         fontSize: 9.dp,
                         color: Colors.white,
                         fontWeight: FontWeight.w600,

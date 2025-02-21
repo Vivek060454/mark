@@ -1,37 +1,23 @@
-import 'dart:developer';
 
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:crisp_chat/crisp_chat.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
-import 'package:mark_app/model/ou_model.dart';
-import 'package:mark_app/module/authentication/controller/auth_controller.dart';
 import 'package:mark_app/module/authentication/controller/resgister_controller.dart';
-import 'package:mark_app/module/authentication/screen/otp_dialog.dart';
 import 'package:mark_app/module/authentication/screen/registration_otp_dialog.dart';
-import 'package:mark_app/module/authentication/screen/terms_screen.dart';
 import 'package:mark_app/module/authentication/widget/login_textfield.dart';
-import 'package:mark_app/module/profile/controller/profile_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/custom_button.dart';
-import 'package:mark_app/widgets/dot_wave.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:mark_app/widgets/tag_line_loader.dart';
-import 'package:phone_numbers_parser/phone_numbers_parser.dart';
-
-import '../../../helper/check_internet_connection.dart';
 import '../../../model/country_model.dart';
-import '../../../model/ou_liast_model.dart';
 import '../../../utils/navigation/navigation.dart';
 import '../../../widgets/drop_dpwn.dart';
 
@@ -110,7 +96,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           AppText(
-                            text: 'Registration',
+                            text: AppString().registration,
                             color: AppColors.shadeGrey1Color,
                             fontWeight: FontWeight.w600,
                             fontSize: 22.dp,
@@ -128,7 +114,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       ),
                       AppText(
                         text:
-                            "Looks like you're using an authorized email, but haven't registered for MARK yet.",
+                            AppString().looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet,
                         color: AppColors.black1TextColor,
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w400,
@@ -139,7 +125,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       ),
                       RichText(
                         text: TextSpan(
-                          text: "Register now",
+                          text: AppString().registerNo,
                           style: TextStyle(
                             fontSize: 14.dp,
                             fontWeight: FontWeight.w700,
@@ -149,7 +135,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: " in two quick steps to log in!",
+                              text: " ${AppString().inTwoQuickStepsToLog}",
                               style: TextStyle(
                                 fontSize: 14.dp,
                                 fontWeight: FontWeight.w400,
@@ -166,7 +152,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       ),
                       // Divider(),
                       AppText(
-                        text: 'First Name *',
+                        text: '${AppString().firstName} *',
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey,
@@ -177,7 +163,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       LoginTextField(
                         keyboardType: TextInputType.text,
                         textInputAction: TextInputAction.next,
-                          hintText: "Eg. Jane ",
+                          hintText: AppString().egJane,
                         onTapOutSide: (PointerDownEvent pony) {
                           FocusManager.instance.primaryFocus?.unfocus();
                         },
@@ -196,7 +182,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         controller: registerControllerController.firstName,
                         onChanged: (val) {
                           if (val.isEmpty) {
-                            return 'Enter first Name';
+                            return AppString().enterFirstName;
                           } else {
                             return null;
                           }
@@ -206,7 +192,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         height: MediaQuery.of(context).size.height * 0.015,
                       ),
                       AppText(
-                        text: 'Last Name *',
+                        text: '${AppString().lastName} *',
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey,
@@ -217,7 +203,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       LoginTextField(
                         keyboardType: TextInputType.text,
                         textInputAction: TextInputAction.next,
-                        hintText: "Eg. Copper",
+                        hintText: AppString().egCopper,
                         hintFontSize: 14.dp,
                         hintTextColor: AppColors.grey1TextColor,
                         hintTextWeight: FontWeight.w400,
@@ -236,7 +222,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                 : Container(),
                         onChanged: (val) {
                           if (val.isEmpty) {
-                            return 'Enter last Name';
+                            return AppString().enterLastName;
                           } else {
                             return null;
                           }
@@ -249,13 +235,13 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           AppText(
-                            text: 'Email address *',
+                            text: '${AppString().emailAddress1} *',
                             fontSize: 14.dp,
                             fontWeight: FontWeight.w400,
                             color: AppColors.grey,
                           ),
                           registerControllerController.verifiedFlag.value?AppText(
-                            text: 'Email verified',
+                            text: AppString().emailVerified,
                             fontSize: 14.dp,
                             fontWeight: FontWeight.w400,
                             color: AppColors.green,
@@ -274,7 +260,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         },
                         readOnly: registerControllerController.verifiedFlag.value?true:false,
 
-                        hintText: "Eg. yourmail@mail.com",
+                        hintText: AppString().egYourMail,
                         hintFontSize: 14.dp,
                         hintTextColor: AppColors.grey1TextColor,
                         hintTextWeight: FontWeight.w400,
@@ -342,7 +328,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                           .startResendTimer();
                                     },
                               child: AppText(
-                                text: 'Verify your email (Mandatory)',
+                                text: AppString().verifyYourEmail,
                                 fontSize: 14.dp,
                                 color: registerControllerController
                                             .isEmailValid.value ==
@@ -520,7 +506,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       // ),
 
                       AppText(
-                        text: 'Mobile Number ',
+                        text: AppString().mobileNumber1,
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey,
@@ -540,7 +526,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                           FilteringTextInputFormatter.digitsOnly,
                           LengthLimitingTextInputFormatter(16)
                         ],
-                        hintText: "Eg. (480) 555-0103",
+                        hintText: AppString().egNumber,
                         hintFontSize: 14.dp,
                         hintTextColor: AppColors.grey1TextColor,
                         hintTextWeight: FontWeight.w400,
@@ -838,28 +824,28 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                           '') {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
-                                          message: 'Enter first Name',
+                                          message: AppString().enterFirstName,
                                         );
                                       } else if (registerControllerController
                                               .lastName.value.text ==
                                           '') {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
-                                          message: 'Enter last Name',
+                                          message:AppString().enterLastName,
                                         );
                                       } else if (registerControllerController
                                               .registerIdEmail.value.text ==
                                           '') {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
-                                          message: 'Enter email',
+                                          message: AppString().enterEmail,
                                         );
                                       }
                                       else if (registerControllerController.registerIdPhone.value.text.isNotEmpty &&
                                           registerControllerController.isPhoneValid.value != 2) {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
-                                          message: 'Invalid phone number',
+                                          message: AppString().invalidPhoneNumber,
                                         );
                                       }
                                       else if (registerControllerController
@@ -867,21 +853,21 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                           0) {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
-                                          message: 'Select Country',
+                                          message: AppString().selectCountry,
                                         );
                                       } else if (registerControllerController
                                               .verifiedFlag.value ==
                                           false) {
                                         AppSnackBar.showSnackBar(
                                           title: AppString().errorWord,
-                                          message: 'Verify email',
+                                          message: AppString().verifyEmail,
                                         );
                                       } else {
                                     Get.toNamed(Routes.selectRoleScreen);
 
                                       }
                                     },
-                              text: 'Next',
+                              text: AppString().next,
                               height: 42.dp,
                               color:  registerControllerController
                                   .isORegisterLoading.value

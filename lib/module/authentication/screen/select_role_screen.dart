@@ -72,7 +72,7 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         AppText(
-                          text: 'Choose Your Role',
+                          text: AppString().chooseYourRole,
                           color: AppColors.shadeGrey1Color,
                           fontWeight: FontWeight.w600,
                           fontSize: 22.dp,
@@ -90,7 +90,7 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
                     ),
 
                     AppText(
-                      text: 'Get Started with MARK',
+                      text: AppString().getStartedWithMARK,
                       color: AppColors.black1TextColor,
                       fontWeight: FontWeight.w400,
                       fontSize: 14.dp,
@@ -242,7 +242,7 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
                                         .registerIdPhone.value.text);
                               }
                             },
-                      text: 'Next',
+                      text: AppString().next,
                       height: 42.dp,
                       color:
                           registerControllerController.isORegisterLoading.value
