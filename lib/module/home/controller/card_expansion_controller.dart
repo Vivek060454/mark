@@ -9,19 +9,17 @@ class CardExpansionController extends GetxController {
   RxBool shouldHideOthers = false.obs;
   Timer? timer;
 
-  bool isFirstLaunch = true; // Track first app launch
+  bool hasExpandedOnce = false;
+  bool isUpdating = false;
+  Queue<int> expansionQueue = Queue<int>();
+  bool isProcessingQueue = false;
 
-  // Store previous values
   int prevExecutions = 0;
   int prevTotalUsers = 0;
   int prevNoOfTeams = 0;
 
-  bool isUpdating = false;
-  Queue<int> expansionQueue = Queue<int>(); // Queue to handle sequential expansion
-  bool isProcessingQueue = false;
-
   void startAutoUpdate(Future<Map<String, int>> Function() fetchData) {
-    stopAutoUpdate(); // Ensure no duplicate timers
+    stopAutoUpdate();
     timer = Timer.periodic(const Duration(minutes: 300), (t) async {
       if (isUpdating) return;
 
@@ -44,13 +42,6 @@ class CardExpansionController extends GetxController {
   }
 
   void _handleDataUpdate(Map<String, int> newData) {
-    if (isFirstLaunch) {
-      isFirstLaunch = false;
-      _expandContainer(1); // Expand index 0 only on first launch
-      return;
-    }
-
-    // Check and queue expansions based on API updates
     if (newData['noOfExecution']! > prevExecutions) {
       expansionQueue.add(1);
       prevExecutions = newData['noOfExecution']!;
@@ -64,7 +55,7 @@ class CardExpansionController extends GetxController {
       prevNoOfTeams = newData['noOfTeams']!;
     }
 
-    // Start processing the queue if not already running
+    // Start expansion queue if not running
     if (!isProcessingQueue) {
       _processExpansionQueue();
     }
@@ -80,7 +71,7 @@ class CardExpansionController extends GetxController {
     while (expansionQueue.isNotEmpty) {
       int index = expansionQueue.removeFirst();
       _expandContainer(index);
-      await Future.delayed(const Duration(seconds: 2)); // Delay before next expansion
+      await Future.delayed(const Duration(seconds: 2));
     }
     isProcessingQueue = false;
   }
@@ -96,15 +87,30 @@ class CardExpansionController extends GetxController {
     });
   }
 
+  void expandAllSequentiallyOnce() async {
+    if (hasExpandedOnce) return;
+
+    hasExpandedOnce = true;
+
+    await Future.delayed(const Duration(seconds: 3));
+
+    List<int> indices = [1,0, 2];
+
+    for (int index in indices) {
+      _expandContainer(index);
+      await Future.delayed(const Duration(seconds: 2));
+    }
+  }
+
   @override
   void onInit() {
     super.onInit();
-    _expandContainer(0); // Expand 0 index on first launch
+    expandAllSequentiallyOnce(); 
   }
 
   @override
   void onClose() {
-    stopAutoUpdate(); // Stop the timer when the controller is disposed
+    stopAutoUpdate();
     super.onClose();
   }
 }

@@ -309,7 +309,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
   String getRegionImage(String regionName) {
     switch (regionName) {
       case "Global":
-        return IconsAsset.global1;
+        return IconsAsset.global2;
       case "INSWA":
         return IconsAsset.inswa;
 
@@ -338,7 +338,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
         return IconsAsset.eur;
 
       default:
-        return IconsAsset.global1;
+        return IconsAsset.global2;
 
     }
   }
