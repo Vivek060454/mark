@@ -481,7 +481,11 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                                 '',
                                             homeController.postDetailModel.value
                                                     .data?.postUrl ??
-                                                '');
+                                                '',
+                                            homeController.postDetailModel.value
+                                            .data?.id ??
+                                        0
+                                        );
                                         if (widget.postType == 1) {
                                           widget.post?.shares =
                                               widget.post!.shares! + 1;

@@ -545,7 +545,8 @@ class _HomeScreenState extends State<HomeScreen>
                                         downloadAndShareImage(
                                             post.media?[0] ?? '',
                                             post.caption ?? '',
-                                            post.postUrl ?? '');
+                                            post.postUrl ?? '', post.id ?? 0
+                                        );
                                       },
                                       onLikesList: (postId) {
                                         // homeController

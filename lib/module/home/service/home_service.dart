@@ -551,7 +551,7 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
 }
 
 Future<void> downloadAndShareImage(
-    String? imageUrl, String? caption, String? postUrl) async {
+    String? imageUrl, String? caption, String? postUrl,int? id) async {
   if (imageUrl == null || imageUrl.isEmpty) {
     print('Invalid image URL');
     return;
@@ -569,7 +569,7 @@ Future<void> downloadAndShareImage(
 
       final xFile = XFile(filePath);
       await Share.shareXFiles([xFile],
-          text: '${caption ?? ''}\n${postUrl ?? ''}');
+          text: '${caption ?? ''}\n${'${AppConfig.BASE_URL}/post/$id'}');
     } else {
       // print('Failed to download image: ${response.statusCode}');
     }
