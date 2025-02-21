@@ -1464,7 +1464,6 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           AppSnackBar.showSnackBar(
-
             title: AppString().success,
             message: json["message"],
             backgroundColor: AppColors.green,
