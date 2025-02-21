@@ -168,14 +168,14 @@ class AuthController extends GetxController {
   }
   Future<void> handleResponse(Map<String, dynamic> jsonResponse, String userEmail) async {
     if (jsonResponse["not_registered"] == 1) {
-      if (userEmail.contains("coca-cola.com")) {
+      // if (userEmail.contains("coca-cola.com")) {
         await  Future.delayed(Duration(milliseconds: 500),((){
           Get.toNamed(Routes.registeredScreen);
 
         }));
-      } else {
-        print("Email does not match, no navigation.");
-      }
+      // } else {
+      //   print("Email does not match, no navigation.");
+      // }
     } else {
 
       print("Message is not 1, no navigation.");
