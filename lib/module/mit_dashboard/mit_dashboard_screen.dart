@@ -27,9 +27,13 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
   // int _currentIndex = 0;
   // int _currentStep = 0;
   // String header='Global';
+  FixedExtentScrollController scrollController = FixedExtentScrollController();
+
+
   @override
   void initState() {
     super.initState();
+    scrollController = FixedExtentScrollController(initialItem:mitDashboardController.currentIndex.value);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
 
@@ -47,7 +51,15 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
 
     mitDashboardController.getOuApi();
   }
-
+  void scrollToTop() {
+    scrollController.animateToItem(
+      0, // Scroll to first item
+      duration: Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+    mitDashboardController.currentIndex.value = 0; // Update selected index
+    mitDashboardController.currentMap.value = mitDashboardController.ouDashboardModel.value.data?.first.name ?? "";
+  }
   @override
   Widget build(BuildContext context) {
     final double minHeight = MediaQuery.of(context).size.height * 0.38;
@@ -155,6 +167,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         IconWidget(image: IconsAsset.backRound,onTap: (){
                           mitDashboardController.currentIndex.value=0;
                           mitDashboardController.currentMap.value="Global";
+                          scrollToTop();
                         },),
                         AppText(text:mitDashboardController.currentIndex.value==0? 'Use the dropdown to interact':"Click a region or use the dropdown to interact",
 
@@ -222,9 +235,11 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                             child: Padding(
                                               padding: const EdgeInsets.only(bottom: 0),
                                               child: ListWheelScrollView.useDelegate(
-                                                controller: FixedExtentScrollController(
-                                                  initialItem: mitDashboardController.currentIndex.value,
-                                                ),
+                                                // controller: FixedExtentScrollController(
+                                                //   initialItem: mitDashboardController.currentIndex.value,
+                                                // ),
+                                                controller: scrollController, // Use persistent controller
+
                                                 itemExtent: 50, // Adjust item height
                                                 diameterRatio: 2,
                                                 perspective: 0.002,
@@ -235,6 +250,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                                 },
                                                 childDelegate: ListWheelChildBuilderDelegate(
                                                   childCount: mitDashboardController.ouDashboardModel.value.data?.length ?? 0,
+
                                                   builder: (context, index) {
                                                     bool isSelected = index == mitDashboardController.currentIndex.value;
                                                     var item = mitDashboardController.ouDashboardModel.value.data?[index];
