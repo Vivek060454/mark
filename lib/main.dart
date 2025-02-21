@@ -31,7 +31,11 @@ Future<void> main() async {
   await GetStorage.init();
   await _requestStoragePermission();
 
-  FirebaseMessaging.onBackgroundMessage((message) => _firebaseMessagingBackgroundHandler(message));
+
+
+
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
   // await SentryFlutter.init(
   //       (options) {
   //     options.dsn = 'https://ffcbf0b16f65741530452d6e1f3e303f@o4508818387435520.ingest.us.sentry.io/4508818411487232';
