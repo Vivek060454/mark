@@ -102,16 +102,17 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
 
     if (status.isDenied) {
       _showPermissionDialog(
-        "Microphone Permission Denied",
-        "Please allow microphone access to use voice search.",
+
+        AppString().microphonePermissionDenied,
+        AppString().pleaseAllowMicrophoneAccessToUseVoiceSearch,
       );
       return;
     }
 
     if (status.isPermanentlyDenied) {
       _showPermissionDialog(
-        "Microphone Permission Permanently Denied",
-        "Go to settings and enable microphone access.",
+        AppString().microphonePermissionPermanentlyDenied,
+        AppString().goToSettingsAndEnableMicrophoneAccess,
         openSettings: true,
       );
       return;
@@ -126,7 +127,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
     if (available) {
       setState(() => _isListening = true);
 
-      _showListeningDialog("Listening", "Your microphone is now active...");
+      _showListeningDialog("${AppString().listening}", "${AppString().yourMicrophoneIsNowActive}...");
 
       _speechToText.listen(
         onResult: (result) {
@@ -147,8 +148,8 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
       });
     } else {
       _showListeningDialog(
-        "Microphone Disabled",
-        "Unable to start speech recognition. Please check your device settings.",
+        AppString().microphoneDisabled,
+        AppString().unableToStartSpeechRecognitionPleaseCheckYourDevice,
       );
     }
   }
@@ -180,7 +181,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
               Navigator.pop(context);
               if (openSettings) openAppSettings();
             },
-            child: Text(openSettings ? "Open Settings" : "OK"),
+            child: Text(openSettings ? "${AppString().openSettings}" : "${AppString().oK}"),
           ),
         ],
       ),
@@ -449,7 +450,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                               0.01,
                                                         ),
                                                         AppText(
-                                                          text: 'Globe',
+                                                          text: AppString().globe,
                                                           fontWeight:
                                                               FontWeight.w600,
                                                           fontSize: 12.dp,
@@ -662,7 +663,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                     serach.text = '';
                                                     executionsController
                                                         .selectedQuery
-                                                        .value = 'days';
+                                                        .value = '${AppString().days}';
                                                     executionsController.getGalleryApi(
                                                         selectedHashtag:
                                                             item.id ?? 0,
@@ -689,7 +690,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                         .value = -1;
                                                     executionsController
                                                         .selectedQuery
-                                                        .value = 'hashtag';
+                                                        .value = '${AppString().hashtag}';
                                                     serach.text = '';
                                                     executionsController
                                                         .getGalleryApi(
@@ -712,7 +713,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                 },
                                                 child: !isDay
                                                     ? item.name ==
-                                                            'Live' //AppString.live
+                                                            '${AppString().live1}' //AppString.live
                                                         ? Padding(
                                                             padding:
                                                                 const EdgeInsets
@@ -810,7 +811,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                               executionsController
                                                                       .selectedQuery
                                                                       .value =
-                                                                  'hashtag';
+                                                                  '${AppString().hashtag}';
                                                               executionsController
                                                                   .selectedHashtagIndexDaysOu
                                                                   .value = -1;

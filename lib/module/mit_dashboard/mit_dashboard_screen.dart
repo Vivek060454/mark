@@ -45,7 +45,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
 
   void fetchInitialData() {
     mitDashboardController.currentIndex.value = 0;
-    mitDashboardController.currentMap.value="Global";
+    mitDashboardController.currentMap.value=AppString().global;
     // mitDashboardController.currentStep.value = 0;
     // mitDashboardController.header.value = AppString().global;
 
@@ -166,10 +166,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         mitDashboardController.currentIndex.value==0?Container():
                         IconWidget(image: IconsAsset.backRound,onTap: (){
                           mitDashboardController.currentIndex.value=0;
-                          mitDashboardController.currentMap.value="Global";
+                          mitDashboardController.currentMap.value=AppString().global;
                           scrollToTop();
                         },),
-                        AppText(text:mitDashboardController.currentIndex.value==0? 'Use the dropdown to interact':"Click a region or use the dropdown to interact",
+                        AppText(text:mitDashboardController.currentIndex.value==0? AppString().useTheDropdownToInteract:AppString().clickARegionOrUseTheDropdownToInteract,
 
                         fontSize: 12.dp,
                           fontWeight: FontWeight.w400,
@@ -323,41 +323,72 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     );
   }
   String getRegionImage(String regionName) {
-    switch (regionName) {
-      case "Global":
-        return IconsAsset.global2;
-      case "INSWA":
-        return IconsAsset.inswa;
+    var appString = AppString(); // Create an instance
 
-      case "AFR":
-        return IconsAsset.afr;
-
-      case "NAOU":
-        return IconsAsset.naou;
-
-      case "LATAM":
-        return IconsAsset.latam;
-
-      case "EME":
-        return IconsAsset.eme;
-
-      case "ASP":
-        return IconsAsset.asp;
-
-      case "JSK":
-        return IconsAsset.jsk;
-
-      case "GCM":
-        return IconsAsset.gcm;
-
-      case "EUR":
-        return IconsAsset.eur;
-
-      default:
-        return IconsAsset.global2;
-
+    if (regionName == appString.global) {
+      return IconsAsset.global2;
+    } else if (regionName ==appString.inswa) {
+      return IconsAsset.inswa;
+    } else if (regionName == appString.afr) {
+      return IconsAsset.afr;
+    } else if (regionName == appString.naou) {
+      return IconsAsset.naou;
+    } else if (regionName ==appString.latam ) {
+      return IconsAsset.latam;
+    } else if (regionName == appString.eme) {
+      return IconsAsset.eme;
+    } else if (regionName == appString.asp) {
+      return IconsAsset.asp;
+    } else if (regionName == appString.naou) {
+      return IconsAsset.jsk;
+    } else if (regionName == appString.gcm) {
+      return IconsAsset.gcm;
+    } else if (regionName == appString.eur) {
+      return IconsAsset.eur;
+    } else {
+      return IconsAsset.global2;
     }
   }
+
+
+  // String getRegionImage(String regionName) {
+  //   var appString = AppString(); // Create an instance of AppString
+  //
+  //   switch (regionName) {
+  //     case appString.global:
+  //       return IconsAsset.global2;
+  //     case "INSWA":
+  //       return IconsAsset.inswa;
+  //
+  //     case "AFR":
+  //       return IconsAsset.afr;
+  //
+  //     case "NAOU":
+  //       return IconsAsset.naou;
+  //
+  //     case "LATAM":
+  //       return IconsAsset.latam;
+  //
+  //     case "EME":
+  //       return IconsAsset.eme;
+  //
+  //     case "ASP":
+  //       return IconsAsset.asp;
+  //
+  //     case "JSK":
+  //       return IconsAsset.jsk;
+  //
+  //     case "GCM":
+  //       return IconsAsset.gcm;
+  //
+  //     case "EUR":
+  //       return IconsAsset.eur;
+  //
+  //     default:
+  //       return IconsAsset.global2;
+  //
+  //   }
+  // }
 
 
 

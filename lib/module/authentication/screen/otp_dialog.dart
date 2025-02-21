@@ -253,7 +253,7 @@ Future<void> enterOTP() async {
                                   )
                                 : Center(
                                     child: AppText(
-                                      text: '${AppString().resendOtpIN} ${authController.resendTimer.value} sec',
+                                      text: '${AppString().resendOtpIN} ${authController.resendTimer.value} ${AppString().sec}',
                                       fontSize: 14.dp,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.redGradient1,

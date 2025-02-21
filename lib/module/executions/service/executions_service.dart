@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:mark_app/helper/network_helper.dart';
 import 'package:mark_app/helper/shared_preference.dart';
 import 'package:mark_app/utils/app_config.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 class ExecutionsService {
   static final NetworkAPICall _networkAPICall = NetworkAPICall();
@@ -31,9 +32,9 @@ class ExecutionsService {
       if (query!.isNotEmpty) {
         body["search"] = query;
       }
-      if (type == "hashtag" && hashtag != null) {
+      if (type == AppString().hashtag && hashtag != null) {
         body["hashtag_id"] = hashtag.toString();
-      } else if (type == "days" && hashtag != null) {
+      } else if (type == AppString().days && hashtag != null) {
         body["day"] = hashtagDays.toString();
       }
 
