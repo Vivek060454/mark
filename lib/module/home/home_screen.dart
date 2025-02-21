@@ -384,14 +384,7 @@ class _HomeScreenState extends State<HomeScreen>
                                       ? const SizedBox()
                                       : MyRippleEffectWidget(
                                           onTap: () {
-                                            if (AppSharedPreference.getRoleId ==
-                                                2) {
-                                              AppSnackBar.showSnackBar(
-                                                  title: AppString().errorWord,
-                                                  message: AppString()
-                                                      .youDonHaveAnAccess);
-                                              return;
-                                            }
+
                                             homeController.caption.clear();
                                             homeController.mediaFiles.clear();
 
@@ -411,11 +404,7 @@ class _HomeScreenState extends State<HomeScreen>
                                                       child:
                                                           const DialogPost());
                                                 });
-                                            // Get.toNamed(Routes.postGalleryScreen);
 
-                                            // Get.toNamed(Routes.createPostBottomSheet);
-
-                                            // _showCreatePostBottomSheet(context);
                                           },
                                           child: Column(
                                             crossAxisAlignment:
