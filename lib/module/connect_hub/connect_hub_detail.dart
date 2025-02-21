@@ -266,7 +266,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                                         '',
                                       connectHubController.connectHubDetailModel.value.data?.id ?? 0,
 
-
+true,"connectHub"
                                     );
                                   },
                                   child: Container(
