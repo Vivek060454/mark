@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   void onHeaderDragUpdate(DragUpdateDetails details) {
-    headerOffset.value += details.delta.dy * 20;
+    headerOffset.value += details.delta.dy * 2;
     headerOffset.value = headerOffset.value.clamp(-headerHeight, 0.0);
     _scrollController.jumpTo(1.0);
   }
@@ -141,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen>
     if (isChild3Active.value &&
         listController.offset <= 0 &&
         details.delta.dy > 0) {
-      double sensitivity = 20; // Adjust this for better response
+      double sensitivity = 2; // Adjust this for better response
       headerOffset.value += details.delta.dy * sensitivity;
       headerOffset.value = headerOffset.value.clamp(-headerHeight, 0.0);
 
