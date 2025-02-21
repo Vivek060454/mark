@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
@@ -14,6 +16,7 @@ import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/module/home/widget/post_like_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
@@ -54,10 +57,11 @@ class _HomeScreenState extends State<HomeScreen>
   final GlobalKey _dashboardKey = GlobalKey();
   final GlobalKey _engageKey = GlobalKey();
   bool isNewUser = AppSharedPreference.getHomeTutorialDone ?? false;
-
+  StreamSubscription<Uri>? _linkSubscription;
   @override
   void initState() {
     super.initState();
+    initDeepLinks();
     mitController.getRole();
     mitController.checkAndClearRlData();
 
@@ -92,6 +96,49 @@ class _HomeScreenState extends State<HomeScreen>
       Future.delayed(const Duration(milliseconds: 300), showHomeTutorial);
     }
   }
+  Future<void> initDeepLinks() async {
+    // Handle links
+    _linkSubscription = AppLinks().uriLinkStream.listen((uri) {
+      debugPrint('onAppLink: $uri');
+      openAppLink(uri);
+    });
+  }
+
+  void openAppLink(Uri uri) {
+    debugPrint("Deep Link Received: $uri");
+    debugPrint("Deep Link Received: id ---> ${uri.toString().split('/').last}");
+
+    Future.delayed(const Duration(seconds: 1), () {
+      if (Get.context != null) {
+        debugPrint("Navigating to Profile...");
+        Get.toNamed(Routes.profile);
+      } else {
+        debugPrint(" GetX Context Not Ready. Retrying...");
+        Future.delayed(const Duration(milliseconds: 500), () => openAppLink(uri));
+      }
+    });
+  }
+
+
+  Future<void> apiCall() async {
+    await homeController.getPostController(page: 1);
+    await homeController.getHomeBannerController();
+    await homeController.getOuApi();
+    await homeController.getScoreCardController(0, '', showLoading: true);
+  }
+
+  void onHeaderDragUpdate(DragUpdateDetails details) {
+    headerOffset.value += details.delta.dy * 20;
+    headerOffset.value = headerOffset.value.clamp(-headerHeight, 0.0);
+    _scrollController.jumpTo(1.0);
+  }
+
+  void onHeaderDragEnd(DragEndDetails details) {
+    double target =
+        (headerOffset.value < -headerHeight / 2) ? -headerHeight : 0.0;
+    animateHeader(target);
+  }
+
   void showHomeTutorial() {
     final targets = HomeTutorialHelper.createTargets(
       newsAndUpdatesKey: _newsAndUpdatesKey,
