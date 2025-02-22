@@ -88,6 +88,8 @@ class _RegistrationSplashState extends State<RegistrationSplash>
                 AppText(
                   text: AppString().youSuccessfullyRegisteredForMARK,
                   fontSize: 16.dp,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
                   fontWeight: FontWeight.w400,
                   textAlign: TextAlign.center,
                   fontFamily: AppString.aBeeZeeFont,
@@ -95,6 +97,8 @@ class _RegistrationSplashState extends State<RegistrationSplash>
                 const SizedBox(height: 90),
                 AppText(
                   text: AppString().updateCredential,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   fontSize: 16.dp,
                   fontWeight: FontWeight.w400,
                   fontFamily: AppString.aBeeZeeFont,
@@ -120,6 +124,8 @@ class _RegistrationSplashState extends State<RegistrationSplash>
                         text: AppString().trueGlobalImpact,
                         fontSize: 17.dp,
                         fontWeight: FontWeight.w600,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         fontFamily: AppString.tcccFontFamilyName,
                         color: AppColors.white,
                       ),

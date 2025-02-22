@@ -449,9 +449,9 @@ class AppString {
   var verifyEmail = "Verify email";
   var chooseYourRole = "Choose Your Role";
   var getStartedWithMARK = "Get Started with MARK";
-  var noInternetConnection =_languageAndAvatarController.changeLanguageModel.value.translations?.offlineMode ?? "No internet connection";
+  var noInternetConnection ="No internet connection";
   var backOnline = "Back online";
-  var microphonePermissionDenied =_languageAndAvatarController.changeLanguageModel.value.translations?.offlineMode ?? "Microphone Permission Denied";
+  var microphonePermissionDenied = "Microphone Permission Denied";
   var pleaseAllowMicrophoneAccessToUseVoiceSearch = "Please allow microphone access to use voice search.";
   var microphonePermissionPermanentlyDenied = "Microphone Permission Permanently Denied";
 
