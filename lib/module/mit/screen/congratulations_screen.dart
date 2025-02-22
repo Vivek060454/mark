@@ -210,6 +210,7 @@ class CenteredText extends StatelessWidget {
             AppText(
               text: AppString().successfullyJoined,
               fontSize: 20,
+              textAlign: TextAlign.center,
             ),
             GradientText(
               AppString().mark,
@@ -252,7 +253,7 @@ class CenteredText extends StatelessWidget {
             //   ),
             // ),
             AppText(
-              text: AppString().team,
+              text:' ${AppString().team}',
               fontSize: 20,
             ),
           ],

@@ -530,13 +530,13 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                               mainAxisAlignment: MainAxisAlignment.end,
                                               children: [
                                                 AppText(
-                                                  text: 'Task ${index + 1}',
+                                                  text: '${AppString().task} ${index + 1}',
                                                   color: AppColors.white,
                                                   fontWeight: FontWeight.w600,
                                                   fontSize: 30.dp,
                                                 ),
                                                 AppText(
-                                                  text: 'Tap to view',
+                                                  text: AppString().tapToView,
                                                   fontSize: 15.dp,
                                                   color: AppColors.white,
                                                   fontWeight: FontWeight.w600,
@@ -592,14 +592,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       Row(
                                         children: [
                                           AppText(
-                                            text: "Task ${index + 1}",
+                                            text: "${AppString().task} ${index + 1}",
                                             color: AppColors.red,
                                             fontSize: 20.dp,
                                             fontWeight: FontWeight.w400,
                                             fontFamily: AppString.aBeeZeeFont,
                                           ),
                                           AppText(
-                                            text: " of ${itemCount}",
+                                            text: " ${AppString().of} $itemCount",
                                             color: AppColors.grey,
                                             fontSize: 14.dp,
                                             fontWeight: FontWeight.w600,
@@ -629,8 +629,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           if (data?.link != null && data?.taskTypeId.toString() == '5')
                                             MyRippleEffectWidget(
                                               onTap: () async => await launchURL(data?.link ?? ''),
-                                              child: const AppText(
-                                                text: 'link',
+                                              child: AppText(
+                                                text: AppString().link,
                                                 fontSize: 14,
                                                 color: Colors.blue,
                                                 fontWeight: FontWeight.w600,
@@ -793,7 +793,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                             if (data?.taskTypeId.toString() != '2' &&
                                                 data?.taskTypeId.toString() != '4')
                                               Padding(
-                                                padding: const EdgeInsets.only(right: 105),
+                                                padding: const EdgeInsets.only(left: 20),
                                                 child: AppText(
                                                   text: AppString().referenceImage,
                                                   fontSize: 8.dp,
@@ -920,14 +920,32 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       ),
                                       Center(
                                         child: AppText(
-                                          text: (mitController.answerList[index].value.isNotEmpty &&
-                                                  mitController.argDataList[index].isNotEmpty)
+                                          text: (data?.taskTypeId.toString() == '1' ||
+                                                      data?.taskTypeId.toString() == '5') &&
+                                                  (mitController.answerList[index].value.isNotEmpty)
                                               ? AppString().completed1.toUpperCase()
-                                              : AppString().inCompleted.toUpperCase(),
-                                          color: (mitController.answerList[index].value.isNotEmpty &&
-                                                  mitController.argDataList[index].isNotEmpty)
+                                              : data?.taskTypeId.toString() == '4' &&
+                                                      mitController.answerList[index].value.isNotEmpty &&
+                                                      mitController.argDataList[index].isNotEmpty &&
+                                                      mitController.beforeImageList[index].isNotEmpty
+                                                  ? AppString().completed1.toUpperCase()
+                                                  : (mitController.answerList[index].value.isNotEmpty &&
+                                                          mitController.argDataList[index].isNotEmpty)
+                                                      ? AppString().completed1.toUpperCase()
+                                                      : AppString().inCompleted.toUpperCase(),
+                                          color: (data?.taskTypeId.toString() == '1' ||
+                                                      data?.taskTypeId.toString() == '5') &&
+                                                  (mitController.answerList[index].value.isNotEmpty)
                                               ? AppColors.green
-                                              : AppColors.redColor,
+                                              : data?.taskTypeId.toString() == '4' &&
+                                                      mitController.answerList[index].value.isNotEmpty &&
+                                                      mitController.argDataList[index].isNotEmpty &&
+                                                      mitController.beforeImageList[index].isNotEmpty
+                                                  ? AppColors.green
+                                                  : (mitController.answerList[index].value.isNotEmpty &&
+                                                          mitController.argDataList[index].isNotEmpty)
+                                                      ? AppColors.green
+                                                      : AppColors.redColor,
                                           fontSize: 14.dp,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -946,7 +964,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                       const Spacer(),
                       Center(
                           child: AppText(
-                        text: "Tasks",
+                        text: AppString().tasks,
                         color: AppColors.black,
                         fontWeight: FontWeight.w600,
                       )),
@@ -1181,7 +1199,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                           ),
                           child: Obx(
                             () => AppText(
-                              text: mitController.isSubmitLoading.value ? 'Loading...' : "Submit",
+                              text: mitController.isSubmitLoading.value ? AppString().loading : AppString().submit,
                               color: Colors.white,
                               fontSize: 18,
                             ),

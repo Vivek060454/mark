@@ -179,12 +179,14 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                 ),
                                 Row(
                                   children: [
-                                    AppText(
-                                      text: AppString().enterOutletName,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.blackTabHeading,
-                                      fontFamily: AppString.tcccFontFamilyName,
+                                    Flexible(
+                                      child: AppText(
+                                        text: AppString().enterOutletName,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppColors.blackTabHeading,
+                                        fontFamily: AppString.tcccFontFamilyName,
+                                      ),
                                     ),
                                   ],
                                 ),

@@ -75,24 +75,27 @@ class _MitFirstScreenState extends State<MitFirstScreen>
             elevation: 0,
             actions: const [MenuOption()],
             backgroundColor: AppColors.white,
-            leadingWidth: MediaQuery.of(context).size.width * 0.6,
+            leadingWidth: MediaQuery.of(context).size.width * 0.8,
 
-            leading: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                AppText(
-                    fontWeight: FontWeight.w400,
-                    text: AppString().adventure,
-                    color: Colors.black,
-                    fontSize: 17.dp,
-                    fontFamily: AppString.tcccFontFamilyName),
-                AppText(
-                    fontWeight: FontWeight.w400,
-                    text: AppString().beginsNow,
-                    color: AppColors.redColor,
-                    fontSize: 17.dp,
-                    fontFamily: AppString.tcccFontFamilyName),
-              ],
+            leading: Flexible(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  AppText(
+                      fontWeight: FontWeight.w400,
+                      text: AppString().adventure,
+                      color: Colors.black,
+                      overflow: TextOverflow.ellipsis,
+                      fontSize: 17.dp,
+                      fontFamily: AppString.tcccFontFamilyName),
+                  AppText(
+                      fontWeight: FontWeight.w400,
+                      text: AppString().beginsNow,
+                      color: AppColors.redColor,
+                      fontSize: 17.dp,
+                      fontFamily: AppString.tcccFontFamilyName),
+                ],
+              ),
             ),
           ),
         ),
