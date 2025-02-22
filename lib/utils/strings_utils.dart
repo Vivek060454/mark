@@ -400,25 +400,25 @@ class AppString {
   var noImageSelected = 'No image selected';
 
   /// profile
-  var edit = 'Edit';
-  var tnc = 'End-User License Agreement';
-  var privacyPolicyCaps = 'Privacy policy';
-  var disclaimer = 'Disclaimer';
-  var support = 'Support';
-  var logout = 'Logout';
-  var areYouSureYouWantTo = 'Are you sure you want to';
-  var logOut1 = 'logout?';
-  var confirmLogout = 'Confirm Logout';
+  var edit =_languageAndAvatarController.changeLanguageModel.value.translations?.edit ??   'Edit';
+  var tnc =_languageAndAvatarController.changeLanguageModel.value.translations?.tnc ??   'End-User License Agreement';
+  var privacyPolicyCaps =_languageAndAvatarController.changeLanguageModel.value.translations?.privacyPolicyCaps ??   'Privacy policy';
+  var disclaimer =_languageAndAvatarController.changeLanguageModel.value.translations?.disclaimer ??   'Disclaimer';
+  var support =_languageAndAvatarController.changeLanguageModel.value.translations?.support ??   'Support';
+  var logout =_languageAndAvatarController.changeLanguageModel.value.translations?.logout ??   'Logout';
+  var areYouSureYouWantTo =_languageAndAvatarController.changeLanguageModel.value.translations?.areYouSureYouWantTo ??  'Are you sure you want to';
+  var logOut1 =_languageAndAvatarController.changeLanguageModel.value.translations?.logOut1 ??  'logout?';
+  var confirmLogout =_languageAndAvatarController.changeLanguageModel.value.translations?.confirmLogout ?? 'Confirm Logout';
   var profile = _languageAndAvatarController.changeLanguageModel.value.translations?.profile ?? 'Profile';
-  var language = 'Language';
-  var ou = 'OU';
+  var language =_languageAndAvatarController.changeLanguageModel.value.translations?.language ??  'Language';
+  var ou =_languageAndAvatarController.changeLanguageModel.value.translations?.ou ??  'OU';
 
-  var selectedOu = 'Selected OU';
-  var otherOu = 'Other OU';
+  var selectedOu =_languageAndAvatarController.changeLanguageModel.value.translations?.selectedOu ??  'Selected OU';
+  var otherOu =_languageAndAvatarController.changeLanguageModel.value.translations?.otherOu ??  'Other OU';
 
   /// change language
-  var selectedLanguage = 'Selected language';
-  var otherLanguages = 'Other languages';
+  var selectedLanguage =_languageAndAvatarController.changeLanguageModel.value.translations?.selectedLanguage ??  'Selected language';
+  var otherLanguages =_languageAndAvatarController.changeLanguageModel.value.translations?.otherLanguages ??  'Other languages';
 
   /// edit profile
   var tapToChangeAvatar = 'Tap to change avatar';

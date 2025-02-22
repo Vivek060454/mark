@@ -81,6 +81,8 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
                 fontSize: 18.dp,
                 fontWeight: FontWeight.w400,
                 fontFamily: AppString.tcccFontFamilyName,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
                 color: AppColors.black1TextColor,
               ),
               SizedBox(
@@ -117,6 +119,8 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
                 fontWeight: FontWeight.w400,
                 fontFamily: AppString.tcccFontFamilyName,
                 color: AppColors.black1TextColor,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
               ),
               SizedBox(
                 height: 20.dp,
