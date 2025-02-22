@@ -48,12 +48,12 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 13.h),
+                  SizedBox(height: 11.h),
                   Stack(
                     children: [
                       Padding(
                         padding:
-                        const EdgeInsets.symmetric(horizontal: 20, ),
+                        const EdgeInsets.symmetric(horizontal: 20),
                         child: AppText(
                           text: AppString().heyYouAreJustTwoClickAwayFromJoinUs,
                           fontSize: 23.dp,
@@ -86,14 +86,14 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                                      radius: 4,
                                      backgroundColor: AppColors.successColour),
                                  Container(
-                                     height: 14.9.h,
+                                     height: 16.h,
                                      width: 2,
                                      color: AppColors.successColour),
                                  CircleAvatar(
                                      radius: 4,
                                      backgroundColor: AppColors.successColour),
                                  Container(
-                                   height: 14.9.h,
+                                   height: 16.h,
                                    width: 2,
                                    color: AppSharedPreference.getLanguagePassed ==
                                        true
@@ -123,7 +123,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                                    icon: IconsAsset.success,
                                    color: AppColors.successColour,
                                  ),
-                                 SizedBox(height: 10.h),
+                                 SizedBox(height: 8.h),
 
                                  stepWidget(
                                    step: 2,
@@ -137,7 +137,7 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                                        ? AppColors.successColour
                                        : AppColors.grey,
                                  ),
-                                 SizedBox(height: 10.h),
+                                 SizedBox(height: 8.h),
 
                                  stepWidget(
                                    step: 3,
@@ -233,35 +233,38 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
       required String text,
       required String icon,
       required Color color}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppText(
-          text: '${AppString().step} $step',
-          fontSize: 16.dp,
-          fontWeight: FontWeight.w600,
-          color: color,
-          fontFamily: AppString.tcccFontFamilyName,
-        ),
-        const SizedBox(height: 6),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Image.asset(icon, scale: 5),
-            const SizedBox(width: 10),
-            Expanded(
-              // Prevents text from overflowing
-              child: AppText(
-                text: text,
-                fontSize: 16.dp,
-                fontWeight: FontWeight.w400,
-                color: color,
-                fontFamily: AppString.tcccFontFamilyName,
+    return SizedBox(
+      height: 9.h,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppText(
+            text: '${AppString().step} $step',
+            fontSize: 16.dp,
+            fontWeight: FontWeight.w600,
+            color: color,
+            fontFamily: AppString.tcccFontFamilyName,
+          ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Image.asset(icon, scale: 5),
+              const SizedBox(width: 10),
+              Expanded(
+                // Prevents text from overflowing
+                child: AppText(
+                  text: text,
+                  fontSize: 16.dp,
+                  fontWeight: FontWeight.w400,
+                  color: color,
+                  fontFamily: AppString.tcccFontFamilyName,
+                ),
               ),
-            ),
-          ],
-        ),
-      ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

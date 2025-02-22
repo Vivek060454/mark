@@ -330,6 +330,8 @@ class _DialogPostState extends State<DialogPost> {
                 AppText(
                   text: AppString().uploadingYouPost,
                   textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   fontWeight: FontWeight.w600,
                   fontSize: 16.dp,
                   color: AppColors.black1TextColor,
@@ -348,10 +350,15 @@ class _DialogPostState extends State<DialogPost> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                AppText(
-                  text: isEditing ? AppString().editPost : AppString().newPost,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 18.dp,
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.5,
+                  child: AppText(
+                    text: isEditing ? AppString().editPost : AppString().newPost,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 18.dp,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 MyRippleEffectWidget(
                   onTap: () {
@@ -385,6 +392,7 @@ class _DialogPostState extends State<DialogPost> {
                     hintText: AppString().writeWhatOnYourMind,
                     hintStyle: TextStyle(
                       fontSize: 14.dp,
+
                       fontWeight: FontWeight.w600,
                     ),
                     fillColor: AppColors.lightShadeGreyColor,
@@ -464,10 +472,15 @@ class _DialogPostState extends State<DialogPost> {
                 children: [
                   const IconWidget(image: IconsAsset.media),
                   SizedBox(width: 5.dp),
-                  AppText(
-                    text: AppString().addMedia,
-                    fontSize: 12.dp,
-                    fontWeight: FontWeight.w600,
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    child: AppText(
+                      text: AppString().addMedia,
+                      fontSize: 12.dp,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               ),
@@ -624,14 +637,21 @@ class _DialogPostState extends State<DialogPost> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Spacer(),
-                            AppText(
-                              text: isEditing ? AppString().update : AppString().share,
-                              fontSize: 14.dp,
-                              fontWeight: FontWeight.w400,
-                              color:
-                              // homeController.mediaFiles.isNotEmpty ?
-                              AppColors.white,
-                                  // : AppColors.containerShadesColor,
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.2,
+                              child: Center(
+                                child: AppText(
+                                  text: isEditing ? AppString().update : AppString().share,
+                                  fontSize: 14.dp,
+                                  fontWeight: FontWeight.w400,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  color:
+                                  // homeController.mediaFiles.isNotEmpty ?
+                                  AppColors.white,
+                                      // : AppColors.containerShadesColor,
+                                ),
+                              ),
                             ),
                             const Spacer(),
                           ],

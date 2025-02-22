@@ -535,8 +535,10 @@ class _CommentAnimationState extends State<CommentAnimation> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                text: 'Top comments',
+                text: AppString().topComments,
                 fontSize: 11.dp,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 fontWeight: FontWeight.w400,
                 color: AppColors.textHintColor,
               ),

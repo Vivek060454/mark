@@ -56,7 +56,6 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
       body: SafeArea(
         child:
 
-       Obx(()=> _languageController.isLoading.value?const CircularLoader():
        Stack(
          children: [
            Padding(
@@ -89,7 +88,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                  SizedBox(height: 3.h),
                  Obx(
                        () => _languageController.isLoading.value
-                       ? loadingWidget()
+                       ? const CircularLoader()
                        : searchDropDown(
                      hintText: AppString().selectLanguage,
                      dropDownList: _languageController.languageList,
@@ -162,7 +161,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
            ),
 
          ],
-       ),)
+       ),
       ),
     );
   }
