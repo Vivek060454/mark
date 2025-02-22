@@ -57,6 +57,7 @@ class SelectLanguageAndAvatarController extends GetxController {
   Future<void> getLanguageApi({bool? onboardPage}) async {
     try {
       isLoading.value = true;
+      await Future.delayed(const Duration(seconds: 1));
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isLoading.value = false;
