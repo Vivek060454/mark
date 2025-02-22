@@ -193,7 +193,6 @@ class _HomeScreenState extends State<HomeScreen>
   Widget build(BuildContext context) {
     final double minHeight = MediaQuery.of(context).size.height * 0.39;
     final double maxHeight = MediaQuery.of(context).size.height * 0.88;
-
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: PreferredSize(

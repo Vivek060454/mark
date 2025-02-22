@@ -155,6 +155,7 @@ class SelectLanguageAndAvatarController extends GetxController {
             AppSharedPreference.setLanguageCode(languageSlung);
             AppSharedPreference.setLanguageName(languageName ?? '');
             await AppSharedPreference.setLanguagePassed(true);
+            await DatabaseHelper.instance.deleteLanguageDatabase();
             await DatabaseHelper.instance.insertLanguageData(json);
             getLanguageDataFromLocalDb();
             log("changeLanguageModel.value json:--> ${changeLanguageModel.value.toJson()}");

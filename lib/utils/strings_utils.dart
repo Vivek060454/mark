@@ -18,7 +18,7 @@ class AppString {
   static const interFont = 'inter';
 
   ///bottom Navigation bar
-  var home = 'Home';
+  var home =_languageAndAvatarController.changeLanguageModel.value.translations?.home ??  'Home';
   var myMark = "My MARK";
   var dashboard = 'Dashboard';
   var photos = 'Photos';
