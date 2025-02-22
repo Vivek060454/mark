@@ -522,8 +522,12 @@ class AppString {
   var section =
       ' ${_languageAndAvatarController.changeLanguageModel.value.translations?.section ?? ' section.'}';
 
-  var joinTeam = 'Join a Team';
-  var toParticipate = 'To Participate';
+  var joinTeam = _languageAndAvatarController
+          .changeLanguageModel.value.translations?.joinTeam ??
+      'Join a Team';
+  var toParticipate = _languageAndAvatarController
+          .changeLanguageModel.value.translations?.toParticipate ??
+      'To Participate';
   var cameraPermissionDenied = "Camera Permission Denied";
   var grantPermissionMessage =
       "This app requires Camera access to perform this action. Please grant the permission from settings.";
