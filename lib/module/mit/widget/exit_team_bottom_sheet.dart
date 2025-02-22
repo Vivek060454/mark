@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 
 void showExitTeamBottomSheet(BuildContext context, VoidCallback onConfirm) {
@@ -22,7 +23,7 @@ void showExitTeamBottomSheet(BuildContext context, VoidCallback onConfirm) {
                     onTap: () => Navigator.pop(context), child: Image.asset('assets/icons/cancel.png'))),
             const SizedBox(height: 20),
             AppText(
-              text: "Are you sure you want to\nexit team?",
+              text: AppString().areYouSureYouWantToExitTeam,
               fontSize: 18.dp,
               fontWeight: FontWeight.w400,
               textAlign: TextAlign.center,
@@ -37,7 +38,7 @@ void showExitTeamBottomSheet(BuildContext context, VoidCallback onConfirm) {
                     onConfirm();
                   },
                   child: AppText(
-                    text: "        Confirm",
+                    text:'      ${AppString().confirm}',
                     fontSize: 16.dp,
                     color: AppColors.red,
                     fontWeight: FontWeight.w600,
@@ -52,7 +53,7 @@ void showExitTeamBottomSheet(BuildContext context, VoidCallback onConfirm) {
                     ),
                     onPressed: () => Navigator.pop(context),
                     child: AppText(
-                      text: "Cancel",
+                      text: AppString().cancel,
                       fontSize: 16.dp,
                       color: AppColors.white,
                       fontWeight: FontWeight.w600,
