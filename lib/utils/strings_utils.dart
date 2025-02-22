@@ -25,103 +25,123 @@ class AppString {
   var explore = 'Explore';
 
   /// other words
-  var success = 'Success';
-  var errorWord = 'Error';
-  var internet = 'Internet';
-  var checkYourInternetConnection = 'Check Your Internet Connection!';
-  var serverError = 'Server Error';
-  var errorStatusCode = 'Error Status Code';
-  var noMoreDataAvailable = 'No more data available';
-  var youHaveReachedTheLastPage = 'You have reached the last page.';
-  var requestTimeOutPleaseTryAgainWithBetterConnection =
-      'Request time out!! Please try again with better connection';
-  var unauthorisedLoginSessionExpired = 'Unauthorised...Login session expired';
-  var tooManyAttempts = 'Too many attempts';
+  var success = _languageAndAvatarController.changeLanguageModel.value.translations?.success ??'Success';
+  var errorWord = _languageAndAvatarController.changeLanguageModel.value.translations?.errorWord ??'Error';
+  var internet = _languageAndAvatarController.changeLanguageModel.value.translations?.internet ??'Internet';
+  var checkYourInternetConnection = _languageAndAvatarController.changeLanguageModel.value.translations?.checkYourInternetConnection ??'Check Your Internet Connection!';
+  var serverError = _languageAndAvatarController.changeLanguageModel.value.translations?.serverError ??'Server Error';
+  var errorStatusCode = _languageAndAvatarController.changeLanguageModel.value.translations?.errorStatusCode ??'Error Status Code';
+  var noMoreDataAvailable = _languageAndAvatarController.changeLanguageModel.value.translations?.noMoreDataAvailable ??'No more data available';
+  var youHaveReachedTheLastPage = _languageAndAvatarController.changeLanguageModel.value.translations?.youHaveReachedTheLastPage ??'You have reached the last page.';
+  var requestTimeOutPleaseTryAgainWithBetterConnection = _languageAndAvatarController.changeLanguageModel.value.translations?.requestTimeOutPleaseTryAgainWithBetterConnection ??'Request time out!! Please try again with better connection';
+  var unauthorisedLoginSessionExpired =_languageAndAvatarController.changeLanguageModel.value.translations?.unauthorisedLoginSessionExpired ?? 'Unauthorised...Login session expired';
+  var tooManyAttempts =_languageAndAvatarController.changeLanguageModel.value.translations?.tooManyAttempts ?? 'Too many attempts';
   var clientIsClosed = 'Please try again after a minute';
   var badGateway = 'Bad Gateway. Please try again';
-  var loading = 'Loading';
-  var pleaseWait = 'Please wait';
-  var uploadingYouPost = 'Uploading your post...';
-  var verifyingYou = 'we are verifying your details...';
-  var continueText = 'Continue';
-  var saveChanges = 'Save changes';
+  var loading = _languageAndAvatarController.changeLanguageModel.value.translations?.loading ??'Loading';
+  var pleaseWait = _languageAndAvatarController.changeLanguageModel.value.translations?.pleaseWait ??'Please wait';
+  var uploadingYouPost = _languageAndAvatarController.changeLanguageModel.value.translations?.uploadingYouPost ??'Uploading your post...';
+  var verifyingYou = _languageAndAvatarController.changeLanguageModel.value.translations?.verifyingYou ??'we are verifying your details...';
+  var continueText = _languageAndAvatarController.changeLanguageModel.value.translations?.continueText ??'Continue';
+  var saveChanges = _languageAndAvatarController.changeLanguageModel.value.translations?.saveChanges ??'Save changes';
 
   /// splash screen
-  var welcomeTo = _languageAndAvatarController
-          .changeLanguageModel.value.translations?.welcomeTo ??
-      'Welcome To';
+  var welcomeTo = _languageAndAvatarController.changeLanguageModel.value.translations?.welcomeTo ?? 'Welcome To';
 
   /// login screen
-  var signInToYourAccount = 'Sign in to your Account';
-  var mobileNumberAllCaps = 'Mobile Number';
-  var email = 'Email';
-  var enterYourEmail = 'Enter your email';
-  var wrongEmail = 'Email ID not registered with us';
+  var signInToYourAccount = _languageAndAvatarController.changeLanguageModel.value.translations?.signInToYourAccount ??
+      'Sign in to your Account';
+  var mobileNumberAllCaps =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.mobileNumberAllCaps ?? 'Mobile Number';
+  var email = _languageAndAvatarController.changeLanguageModel.value.translations?.email ?? 'Email';
+  var enterYourEmail =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.enterYourEmail ?? 'Enter your email';
+  var wrongEmail = _languageAndAvatarController.changeLanguageModel.value.translations?.wrongEmail ??
+      'Email ID not registered with us';
   var wrongEmail1 = 'Please enter a valid email address.';
-  var validEmail = 'Email address verified ';
-  var enterYourMobileNumber = 'Enter your mobile number';
-  var wrongMobileNumber = 'Phone number not registered with us';
-  var validMobileNumber = 'Mobile number verified';
-  var iAgreeToThe = 'I agree to the ';
-  var termsAndConditions = 'Terms and Conditions';
-  var iHaveReadAndUnderstoodThe = 'I have read and understood the ';
-  var privacyPolicy = 'Privacy Policy.';
+  var validEmail =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.validEmail ?? 'Email address verified ';
+  var enterYourMobileNumber =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.enterYourMobileNumber ??
+          'Enter your mobile number';
+  var wrongMobileNumber = _languageAndAvatarController.changeLanguageModel.value.translations?.wrongMobileNumber ??
+      'Phone number not registered with us';
+  var validMobileNumber = _languageAndAvatarController.changeLanguageModel.value.translations?.validMobileNumber ??
+      'Mobile number verified';
+  var iAgreeToThe =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.iAgreeToThe ?? 'I agree to the';
+  var termsAndConditions =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.termsAndConditions ?? 'Terms and Conditions';
+  var iHaveReadAndUnderstoodThe =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.iHaveReadAndUnderstoodThe ??
+          'I have read and understood the';
+  var privacyPolicy =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.privacyPolicy ?? 'Privacy Policy.';
   var privacyPolicySemiColun = 'Privacy Policy:';
   var pleaseAcceptEndUserLicenseAgreement =
-      'Please accept End-User License Agreement.';
-  var pleaseAcceptPrivacyPolicy = 'Please accept Privacy Policy';
-  var signIn = 'Sign In';
-  var emailAddress = 'email address';
-  var resendOtp = 'Resend OTP';
-  var mobileNumber = 'mobile number';
-  var enterVerificationCode = 'Enter verification code';
-  var codeSentTO = 'The 6-digit code is sent to your';
-  var registered = 'registered';
-  var verifyOTP = 'Verify OTP';
-  var change = 'Change';
-  var agreeAndProceed = 'Agree and Proceed';
-  var endUserLicenseAgreement = 'End-User License Agreement.';
-  var endUserLicenseAgreementSemiColun = 'End-User License Agreement:';
+      _languageAndAvatarController.changeLanguageModel.value.translations?.pleaseAcceptEndUserLicenseAgreement ??
+          'Please accept End-User License Agreement.';
+  var pleaseAcceptPrivacyPolicy =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.pleaseAcceptPrivacyPolicy ??
+          'Please accept Privacy Policy';
+  var signIn = _languageAndAvatarController.changeLanguageModel.value.translations?.signIn ?? 'Sign In';
+  var emailAddress =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.emailAddress ?? 'email address';
+  var resendOtp = _languageAndAvatarController.changeLanguageModel.value.translations?.resendOtp ?? 'Resend OTP';
+  var mobileNumber =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.mobileNumber ?? 'mobile number';
+  var enterVerificationCode =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.enterVerificationCode ??
+          'Enter verification code';
+
+  var codeSentTO = _languageAndAvatarController.changeLanguageModel.value.translations?.codeSentTo ??'The 6-digit code is sent to your';
+  var registered = _languageAndAvatarController.changeLanguageModel.value.translations?.registered ?? 'registered';
+  var verifyOTP = _languageAndAvatarController.changeLanguageModel.value.translations?.verifyOtp ??'Verify OTP';
+  var change = _languageAndAvatarController.changeLanguageModel.value.translations?.change ?? 'Change';
+  var agreeAndProceed =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.agreeAndProceed ?? 'Agree and Proceed';
+  var endUserLicenseAgreement =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.endUserLicenseAgreement ??
+          'End-User License Agreement.';
+  var endUserLicenseAgreementSemiColun =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.endUserLicenseAgreementSemiColun ??
+          'End-User License Agreement:';
 
   ///  progress step
-  var heyYouAreJustTwoClickAwayFromJoinUs =
-      "Hey, you're just 2-\nclicks away from\njoining us.";
-  var loginCompletedSuccessfully = 'Login completed successfully';
-  var step = 'Step';
-  var whichLanguageWouldYouLikeToUse = 'Which language would you like to use?';
-  var youCanUpdateThisLaterInProfileSettings =
-      'You can update this later in Profile Settings';
-  var languageSelection = 'Language selection';
-  var avatarSelection = 'Avatar selection';
-  var selectLanguage = 'Select language';
-  var selectAvatar = 'Select avatar';
-  var skipForNow = 'Skip for now';
+  var heyYouAreJustTwoClickAwayFromJoinUs = _languageAndAvatarController.changeLanguageModel.value.translations?.heyYouAreJustTwoClickAwayFromJoinUs ??"Hey, you're just 2-\nclicks away from\njoining us.";
+  var loginCompletedSuccessfully = _languageAndAvatarController.changeLanguageModel.value.translations?.loginCompletedSuccessfully ?? 'Login completed successfully';
+  var step = _languageAndAvatarController.changeLanguageModel.value.translations?.step ??'Step';
+  var whichLanguageWouldYouLikeToUse = _languageAndAvatarController.changeLanguageModel.value.translations?.whichLanguageWouldYouLikeToUse ?? 'Which language would you like to use?';
+  var youCanUpdateThisLaterInProfileSettings = _languageAndAvatarController.changeLanguageModel.value.translations?.youCanUpdateThisLaterInProfileSettings ??'You can update this later in Profile Settings';
+  var languageSelection = _languageAndAvatarController.changeLanguageModel.value.translations?.languageSelection ?? 'Language selection';
+  var avatarSelection = _languageAndAvatarController.changeLanguageModel.value.translations?.avatarSelection ?? 'Avatar selection';
+  var selectLanguage = _languageAndAvatarController.changeLanguageModel.value.translations?.selectLanguage ?? 'Select language';
+  var selectAvatar = _languageAndAvatarController.changeLanguageModel.value.translations?.selectAvatar ?? 'Select avatar';
+  var skipForNow = _languageAndAvatarController.changeLanguageModel.value.translations?.skipForNow ?? 'Skip for now';
 
   /// select language and avatar
-  var next = 'Next';
+  var next = _languageAndAvatarController.changeLanguageModel.value.translations?.next ??'Next';
 
-  var continue1 = 'Continue';
-  var search = 'Search';
-  var pleaseSelectLanguage = 'Please select Language';
-  var selectYourFavoriteAvatar = 'Select your favorite profile icons';
-  var chooseFromLibrary = 'Upload from Library';
-  var saveAndContinue = 'Save and continue';
-  var pleaseSelectAvatar = 'Please select Avatar';
-  var gallery = 'Gallery';
-  var camera = 'Camera';
-  var cancel = 'Cancel';
+  var continue1 = _languageAndAvatarController.changeLanguageModel.value.translations?.continueText ?? 'Continue';
+  var search = _languageAndAvatarController.changeLanguageModel.value.translations?.search ??'Search';
+  var pleaseSelectLanguage = _languageAndAvatarController.changeLanguageModel.value.translations?.pleaseSelectLanguage ??'Please select Language';
+  var selectYourFavoriteAvatar = _languageAndAvatarController.changeLanguageModel.value.translations?.selectYourFavoriteAvatar ??'Select your favorite profile icons';
+  var chooseFromLibrary = _languageAndAvatarController.changeLanguageModel.value.translations?.chooseFromLibrary ??'Upload from Library';
+  var saveAndContinue = _languageAndAvatarController.changeLanguageModel.value.translations?.saveAndContinue ??'Save and continue';
+  var pleaseSelectAvatar = _languageAndAvatarController.changeLanguageModel.value.translations?.pleaseSelectAvatar ??'Please select Avatar';
+  var gallery = _languageAndAvatarController.changeLanguageModel.value.translations?.gallery ??'Gallery';
+  var camera = _languageAndAvatarController.changeLanguageModel.value.translations?.camera ??'Camera';
+  var cancel = _languageAndAvatarController.changeLanguageModel.value.translations?.cancel ??'Cancel';
 
   /// welcome splash
-  var awesome = ' Awesome! ';
+  var awesome = _languageAndAvatarController.changeLanguageModel.value.translations?.awesome ??' Awesome! ';
 
-  var youAreAllSetFor = 'You are all set for';
-  var trueGlobalImpact = 'TRUE GLOBAL IMPACT';
+  var youAreAllSetFor = _languageAndAvatarController.changeLanguageModel.value.translations?.youAreAllSetFor ??'You are all set for';
+  var trueGlobalImpact = _languageAndAvatarController.changeLanguageModel.value.translations?.trueGlobalImpact ??'TRUE GLOBAL IMPACT';
 
-  var youSuccessfullyRegisteredForMARK =
-      "You’ve successfully\nregistered for\nMARK!";
+  var youSuccessfullyRegisteredForMARK = "You’ve successfully\nregistered for\nMARK!";
 
-  var updateCredential =
-      'Log in now with your updated\ncredentials and be part of';
+  var updateCredential = 'Log in now with your updated\ncredentials and be part of';
 
   /// home
   var live = 'LIVE';
@@ -164,30 +184,25 @@ class AppString {
   var yourPostIsBeenSharing = "Your post is been sharing";
   var noMediaFound = "No media found";
   var limitReached = "Limit Reached";
-  var youCanOnlyPickUpTo20MediaFiles =
-      "You can only pick up to 20 media files.";
-  var failedToPickMediaPleaseTryAgain =
-      "Failed to pick media. Please try again.";
+  var youCanOnlyPickUpTo20MediaFiles = "You can only pick up to 20 media files.";
+  var failedToPickMediaPleaseTryAgain = "Failed to pick media. Please try again.";
   var fileTooLarge = "File Too Large";
   var videosMustBeLessThan20MB = "Videos must be less than 20MB.";
   var videoTooLong = "Video Too Long";
-  var videosMustBeLessThan10MinutesLong =
-      "Videos must be less than 10 minutes long.";
+  var videosMustBeLessThan10MinutesLong = "Videos must be less than 10 minutes long.";
   var image = "Image";
   var video = "Video";
   var chooseMediaType = "Choose media type";
   var pleaseAddACaptionOrMediaToPost = "Please add a caption or media to post.";
   var offlineMode = "Offline Mode";
-  var postSavedLocallyAndWillBeUploadedWhenOnline =
-      "Post saved locally and will be uploaded when online.";
+  var postSavedLocallyAndWillBeUploadedWhenOnline = "Post saved locally and will be uploaded when online.";
   var offlinePostUploadedSuccessfully = "Offline post uploaded successfully!";
   var unableToFindCommentAtThisIndex = "Unable to find comment at this index.";
   var anUnexpectedErrorOccurred = "An unexpected error occurred. ";
   var failedToCompressVideo = "Failed to compress video.";
   var failedToCompressMedia = "Failed to compress media.";
   var noData = 'No Data';
-  var noChannelDataFoundInLocalStorage =
-      'No channel data found in local storage.';
+  var noChannelDataFoundInLocalStorage = 'No channel data found in local storage.';
 
   /// mit
   var takeAPhoto = 'Take a photo';
@@ -200,12 +215,10 @@ class AppString {
   var task = "Task";
   var adventure = 'Adventure ';
   var beginsNow = 'begins now.';
-  var spottedGreatExecution =
-      "Spotted a great execution? Share it with everyone!";
+  var spottedGreatExecution = "Spotted a great execution? Share it with everyone!";
   var uploadAPic = 'Upload a Pic';
   var onTheGo = 'On The Go';
-  var askYourRouteLeader =
-      'Ask your Route Leader to share QR code available in';
+  var askYourRouteLeader = 'Ask your Route Leader to share QR code available in';
   var myMarkInDoubleQuotes = '“My MARK”';
   var section = ' section.';
   var joinTeam = 'Join a Team';
@@ -239,8 +252,7 @@ class AppString {
   var pleaseSelectChannel = 'Please select channel';
   var moveToTask = "Move to tasks";
   var pleaseAddOutletName = 'Please add outlet name';
-  var onlyLettersNumbersAndSpacesAreAllowed =
-      'Only letters, numbers, and spaces are allowed';
+  var onlyLettersNumbersAndSpacesAreAllowed = 'Only letters, numbers, and spaces are allowed';
   var pleaseAnswerAtLeastOneQuestion = 'Please answer at least one question';
   var pleaseUploadAtLeastOneImage = 'Please upload at least one image';
   var formSubmittedSuccessfully = 'Form submitted successfully!';
@@ -265,14 +277,11 @@ class AppString {
   var newsAndUpdates = "News and Updates";
   var exploreResources = "Explore resources";
   var photoFilter = "Photo filters";
-  var filterImages =
-      "Filter images by OUs and hashtags. Tap images to like or comment.";
-  var orderDescription =
-      "Check your in-progress and completed executions here.";
+  var filterImages = "Filter images by OUs and hashtags. Tap images to like or comment.";
+  var orderDescription = "Check your in-progress and completed executions here.";
   var tapToViewNews = "Tap to view news and updates.";
   var accessTraining = "Access training materials and MARK refresher content.";
-  var viewWorldwideExecution =
-      "View worldwide execution counts, active users, live executions, and active teams.";
+  var viewWorldwideExecution = "View worldwide execution counts, active users, live executions, and active teams.";
   var addNewOutlet = "Add new Outlet from here";
   var scrollThrough = "Scroll through; Like, comment, and engage with posts.";
   var finish = 'Finish';
@@ -282,8 +291,7 @@ class AppString {
   var beforeImage = 'Before image';
   var afterImage = 'After image';
   var pleaseUploadImageWithAnswer = 'Please upload image with answer';
-  var thereAreNoTasksAddedInThisChannelYet =
-      'There are no tasks added in this channel yet';
+  var thereAreNoTasksAddedInThisChannelYet = 'There are no tasks added in this channel yet';
 
   ///mit dashboard
   var global = "Global";
@@ -330,13 +338,10 @@ class AppString {
   var noInternetConnection = "No internet connection";
   var backOnline = "Back online";
   var microphonePermissionDenied = "Microphone Permission Denied";
-  var pleaseAllowMicrophoneAccessToUseVoiceSearch =
-      "Please allow microphone access to use voice search.";
-  var microphonePermissionPermanentlyDenied =
-      "Microphone Permission Permanently Denied";
+  var pleaseAllowMicrophoneAccessToUseVoiceSearch = "Please allow microphone access to use voice search.";
+  var microphonePermissionPermanentlyDenied = "Microphone Permission Permanently Denied";
 
-  var goToSettingsAndEnableMicrophoneAccess =
-      "Go to settings and enable microphone access.";
+  var goToSettingsAndEnableMicrophoneAccess = "Go to settings and enable microphone access.";
 
   /// photos (Execution)
   var listening = "Listening...";
@@ -357,10 +362,8 @@ class AppString {
 
   /// camera
   var noBackCameraFound = 'No back camera found';
-  var humanInFrameAndCameraIsTiltedToTheLeft =
-      'Human is in frame and Camera is tilted to the left!';
-  var humanInFrameAndCameraIsTiltedToTheRight =
-      'Human is in frame and Camera is tilted to the right!';
+  var humanInFrameAndCameraIsTiltedToTheLeft = 'Human is in frame and Camera is tilted to the left!';
+  var humanInFrameAndCameraIsTiltedToTheRight = 'Human is in frame and Camera is tilted to the right!';
   var humanInFrame = 'Human is in frame!';
   var cameraIsTiltedToTheLeft = 'Camera is tilted to the left!';
   var cameraIsTiltedToTheRight = 'Camera is tilted to the right!';
@@ -379,9 +382,7 @@ class AppString {
   var areYouSureYouWantTo = 'Are you sure you want to';
   var logOut1 = 'logout?';
   var confirmLogout = 'Confirm Logout';
-  var profile = _languageAndAvatarController
-          .changeLanguageModel.value.translations?.profile ??
-      'Profile';
+  var profile = _languageAndAvatarController.changeLanguageModel.value.translations?.profile ?? 'Profile';
   var language = 'Language';
   var ou = 'OU';
 
@@ -405,8 +406,7 @@ class AppString {
   var read = 'Read';
 
   /// chat room
-  var oneNetworkOneWeekTrueGlobalImpact =
-      'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
+  var oneNetworkOneWeekTrueGlobalImpact = 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
   var markTeam = 'Mark team';
   var typeAMessage = 'Type a message...';
   var pinnedChat = "Pinned chat";
@@ -419,7 +419,7 @@ class AppString {
   var privacyPolicyHTMLData =
       "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Privacy Policy - Coca-Cola</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n        }\n        .container {\n            max-width: 900px;\n            margin: 0 auto;\n            padding: 20px;\n        }\n        .title h1 {\n            text-align: center;\n        }\n        .text p {\n            text-align: center;\n            line-height: 1.6;\n        }\n    </style>\n</head>\n<body>\n\n  <div class=\"container responsivegrid eight-columns-width\">\n        <div id=\"container-abd792c6b1\" class=\"cmp-container\">\n\n            <!-- Title -->\n            <div class=\"title\">\n                <h1 class=\"cmp-title__text\">Welcome to the Coca‑Cola Consumer Privacy Policy</h1>\n            </div>\n\n            <!-- Privacy Introduction -->\n            <div class=\"text\">\n                <p>\n                    The Coca‑Cola Company and its affiliates (together, <b>Coca‑Cola</b> or <b>we</b>) take your right to privacy seriously.\n                    We appreciate that you trust us with your personal information, and respecting your privacy is at the core of our interactions with you.\n                </p>\n            </div>\n\n            <!-- Privacy Principles -->\n            <div class=\"text\">\n                <p><b>Coca‑Cola’s handling of personal information is guided by these principles:</b></p>\n            </div>\n\n            <div class=\"text\">\n                <p><b>Transparency • Respect • Trust • Fairness</b></p>\n            </div>\n\n            <!-- Effective Date & Policy Details -->\n            <div class=\"text\">\n                <p><b>Effective Date: May 9, 2024</b></p>\n                <p>\n                    The Coca‑Cola Consumer Privacy Policy (<b>Privacy Policy</b>) describes the personal information that Coca‑Cola collects from or about users of \n                    the websites, mobile applications (<i><b>Apps</b></i>), widgets, and other online and offline services that Coca‑Cola operates (together, the \n                    <i><b>Services</b></i>) and how we use and protect that personal information. This Privacy Policy also explains how users can make choices \n                    about their personal information.\n                </p>\n                <p>\n                    When we refer to <i><b>personal information</b></i> (sometimes referred to as <i><b>personal data</b></i> under some laws) in this Privacy Policy, \n                    we mean information that identifies or can be used to identify an individual human being. This means that personal information includes \n                    direct identifiers (such as name) and indirect identifiers (such as computer or mobile device ID and IP address). \n                </p>\n                <p>\n                    How we collect, use, and protect your personal information is subject to the laws in the places in which we operate.\n                    This means that we may have different practices in different places. For more information, please see \n                    <u>Privacy Rights and Choices</u>, which includes additional descriptions of your rights and our obligations in certain key jurisdictions \n                    and who to contact.\n                </p>\n                <p><b>IF YOU HAVE QUESTIONS ABOUT HOW COCA-COLA PROCESSES YOUR PERSONAL INFORMATION, PLEASE CONTACT</b></p>\n                <!-- <p>\n                    <a href=\"mailto:PRIVACY@COCA-COLA.COM\" target=\"_blank\" rel=\"noopener noreferrer\">\n                        PRIVACY@COCA-COLA.COM\n                    </a>\n                </p> -->\n                <!-- <p>To know more <a href=\"https://www.coca-cola.com/us/en/legal/privacy-policy\">click here...</a></p> -->\n                \n            </div>\n\n        </div>\n    </div>\n\n</body>\n</html>";
 
-  var resendOtpIN = 'Resend OTP in';
+  var resendOtpIN = _languageAndAvatarController.changeLanguageModel.value.translations?.resendOtpIn ?? 'Resend OTP in';
 
   var noCommentFound = 'No Comments Yet';
   var yes = 'yes';
@@ -433,13 +433,11 @@ class AppString {
   var weSeeThatYouAreUsingAuthorizedEmailPleaseFillTheFormBelowToProceedFurther =
       'For those joining a Route Leader to\nexecute tasks during MARK (suitable\nfor TCCC and Support\nFunction teams).';
   var selectYourRole = 'Select your role';
-  var oneLastStepAndYouReReadyToExploreToKOMARK =
-      "One last step and you're ready to explore to KO MARK!";
+  var oneLastStepAndYouReReadyToExploreToKOMARK = "One last step and you're ready to explore to KO MARK!";
 
   var forThoseLeadingTeamAndHostingQRCodeToLetOthersJoinTheirTeamOurBottlingPartnerSalesTeams =
       "For those leading a team and hosting\na QR code to let others join\ntheir team (e.g. Our Bottling Partner Sales\nteams).";
 
   var useTheDropdownToInteract = "Use the dropdown to interact";
-  var clickARegionOrUseTheDropdownToInteract =
-      "Click a region or use the dropdown to interact";
+  var clickARegionOrUseTheDropdownToInteract = "Click a region or use the dropdown to interact";
 }
