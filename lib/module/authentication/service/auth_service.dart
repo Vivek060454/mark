@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:mark_app/helper/network_helper.dart';
 import 'package:mark_app/utils/app_config.dart';
+import 'package:mark_app/helper/shared_preference.dart';
 
 class AuthenticationService {
   static final NetworkAPICall _networkAPICall = NetworkAPICall();
@@ -9,25 +10,17 @@ class AuthenticationService {
   AuthenticationService();
 
   /// get otp
-  static Future<http.Response> getOtpService({
-    required String loginId,
-    required bool emailOrNot,
-    required bool whatsappFlag,
-    required String? phoneCode
-  }) async {
+  static Future<http.Response> getOtpService(
+      {required String loginId,
+      required bool emailOrNot,
+      required bool whatsappFlag,
+      required String? phoneCode}) async {
     try {
       var body;
       if (emailOrNot) {
-        body = {
-          "email": loginId,
-          "whatsapp_flag":whatsappFlag==true?"1":"0"
-        };
+        body = {"email": loginId, "whatsapp_flag": whatsappFlag == true ? "1" : "0"};
       } else {
-        body = {
-          "mobile_no": loginId,
-          "Phone_code":phoneCode,
-          "whatsapp_flag":whatsappFlag==true?"1":"0"
-        };
+        body = {"mobile_no": loginId, "Phone_code": phoneCode, "whatsapp_flag": whatsappFlag == true ? "1" : "0"};
       }
       final response = await _networkAPICall.post(AppConfig.getOtpUrl, body: body);
       return response;
@@ -48,19 +41,9 @@ class AuthenticationService {
     try {
       var body;
       if (emailOrNot) {
-        body = {
-          "email": loginId,
-          "otp": otp,
-          'fcm_token':fcmToken,
-          'deviceId':device
-        };
+        body = {"email": loginId, "otp": otp, 'fcm_token': fcmToken, 'deviceId': device};
       } else {
-        body = {
-          "mobile_no": loginId,
-          "otp": otp,
-          'fcm_token':fcmToken,
-          'deviceId':device
-        };
+        body = {"mobile_no": loginId, "otp": otp, 'fcm_token': fcmToken, 'deviceId': device};
       }
       final response = await _networkAPICall.post(AppConfig.verifyOtpUrl, body: body);
       return response;
@@ -69,4 +52,6 @@ class AuthenticationService {
       rethrow;
     }
   }
+
+
 }

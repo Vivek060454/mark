@@ -826,6 +826,7 @@ class OrderItem extends StatelessWidget {
                               color: AppColors.redColor,
                             ),
                             SizedBox(
+                              width: 12.w,
                               child: Center(
                                 child: AppText(
                                   text: AppString().editWithSpace,

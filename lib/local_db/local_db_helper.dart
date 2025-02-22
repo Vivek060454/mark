@@ -571,4 +571,18 @@ class DatabaseHelper {
       throw Exception('Error insertLanguageData JSON data: $e');
     }
   }
+
+  Future<int> deleteLanguageDatabase() async {
+    try {
+      final db = await instance.database;
+      return await db.delete('language_data');
+    } catch (e, st) {
+      log('Error deleteLanguageDatabase outlet: $e $st');
+      AppSnackBar.showSnackBar(
+        message: e.toString(),
+        title: AppString().errorWord,
+      );
+      throw Exception('Error deleting deleteLanguageDatabase: $e');
+    }
+  }
 }

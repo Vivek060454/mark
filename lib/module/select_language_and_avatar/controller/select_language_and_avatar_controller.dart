@@ -155,11 +155,12 @@ class SelectLanguageAndAvatarController extends GetxController {
             AppSharedPreference.setLanguageCode(languageSlung);
             AppSharedPreference.setLanguageName(languageName ?? '');
             await AppSharedPreference.setLanguagePassed(true);
+            await DatabaseHelper.instance.deleteLanguageDatabase();
             await DatabaseHelper.instance.insertLanguageData(json);
             getLanguageDataFromLocalDb();
             log("changeLanguageModel.value json:--> ${changeLanguageModel.value.toJson()}");
             if (navigation != false) {
-              Get.toNamed(Routes.selectAvatarScreen, arguments: 'onboard');
+              Get.toNamed(Routes.selectAvatarScreen, arguments: 'on-board');
             } else {
               getLanguageApi(onboardPage: false);
               selectedLanguage.value = AppSharedPreference.getLanguageName ?? '';
@@ -458,6 +459,26 @@ class SelectLanguageAndAvatarController extends GetxController {
     } finally {
       isUploadLoading.value = false;
     }
+  }
+  Future<void> onboardProcessApi() async {
+    try {
+      if (!await CheckInternetConnection().internetAvailable()) {
+        AppSnackBar.noInterNetSnackBar();
+      } else {
+        final response = await SelectLanguageAndAvatarService.verifyOnBoardProcessService();
+      }
+    } catch (e, st) {
+      if (e.toString().contains("Client is already closed")) {
+        log(" onboardProcessApi :- $e st:- $st");
+      } else {
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: e.toString(),
+        );
+      }
+
+      log("onboardProcessApi e:- $e st:- $st");
+    } finally {}
   }
 
   @override
