@@ -71,7 +71,7 @@ class AppString {
       _languageAndAvatarController.changeLanguageModel.value.translations?.enterYourEmail ?? 'Enter your email';
   var wrongEmail = _languageAndAvatarController.changeLanguageModel.value.translations?.wrongEmail ??
       'Email ID not registered with us';
-  var wrongEmail1 = 'Please enter a valid email address.';
+  var wrongEmail1 =_languageAndAvatarController.changeLanguageModel.value.translations?.wrongEmail ?? 'Please enter a valid email address.';
   var validEmail =
       _languageAndAvatarController.changeLanguageModel.value.translations?.validEmail ?? 'Email address verified ';
   var enterYourMobileNumber =
@@ -433,11 +433,11 @@ class AppString {
   var read = _languageAndAvatarController.changeLanguageModel.value.translations?.read ??  'Read';
 
   /// chat room
-  var oneNetworkOneWeekTrueGlobalImpact = 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
-  var markTeam = 'Mark team';
-  var typeAMessage = 'Type a message...';
-  var pinnedChat = "Pinned chat";
-  var allChats = "All chats";
+  var oneNetworkOneWeekTrueGlobalImpact =_languageAndAvatarController.changeLanguageModel.value.translations?.oneNetworkOneWeekTrueGlobalImpact ?? 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
+  var markTeam =_languageAndAvatarController.changeLanguageModel.value.translations?.markTeam ??  'Mark team';
+  var typeAMessage =_languageAndAvatarController.changeLanguageModel.value.translations?.typeAMessage ??  'Type a message...';
+  var pinnedChat =_languageAndAvatarController.changeLanguageModel.value.translations?.pinnedChat ??  "Pinned chat";
+  var allChats =_languageAndAvatarController.changeLanguageModel.value.translations?.allChats ??  "All chats";
   var inCompleted = _languageAndAvatarController.changeLanguageModel.value.translations?.inCompleted ??"In Progress";
   var completed1 = _languageAndAvatarController.changeLanguageModel.value.translations?.completed1 ??"Completed";
 
@@ -448,8 +448,7 @@ class AppString {
 
   var resendOtpIN = _languageAndAvatarController.changeLanguageModel.value.translations?.resendOtpIn ?? 'Resend OTP in';
 
-  var noCommentFound = 'No Comments Yet';
-  var yes = 'yes';
+  var noCommentFound = _languageAndAvatarController.changeLanguageModel.value.translations?.completed1 ?? 'No Comments Yet';
   var no = 'No';
   var deleteConfirmation = "Are you sure you want to delete?";
   var confirmation = "Confirm Deletion";
