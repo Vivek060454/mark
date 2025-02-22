@@ -126,6 +126,8 @@ class AuthController extends GetxController {
           stopResendTimer();
           hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
+        }else if (response.statusCode == 429) {
+          // hasError.value = true;
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           hasError.value = true;
@@ -254,6 +256,8 @@ class AuthController extends GetxController {
         } else if (response.statusCode == 500) {
           // hasError.value = true;
           AppSnackBar.serverErrorSnackBar();
+        } else if (response.statusCode == 429) {
+          // hasError.value = true;
         } else if (response.statusCode == 401 || response.statusCode == 408) {
           // hasError.value = true;
           final json = jsonDecode(utf8.decode(response.bodyBytes));
