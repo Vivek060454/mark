@@ -18,11 +18,11 @@ class AppString {
   static const interFont = 'inter';
 
   ///bottom Navigation bar
-  var home =_languageAndAvatarController.changeLanguageModel.value.translations?.home ??  'Home';
-  var myMark = "My MARK";
-  var dashboard = 'Dashboard';
-  var photos = 'Photos';
-  var explore = 'Explore';
+  var home =_languageAndAvatarController.changeLanguageModel.value.translations?.home ?? 'Home';
+  var myMark =_languageAndAvatarController.changeLanguageModel.value.translations?.myMark ?? "My MARK";
+  var dashboard =_languageAndAvatarController.changeLanguageModel.value.translations?.dashboard ?? 'Dashboard';
+  var photos =_languageAndAvatarController.changeLanguageModel.value.translations?.photos ?? 'Photos';
+  var explore =_languageAndAvatarController.changeLanguageModel.value.translations?.explore ?? 'Explore';
 
   /// other words
   var success = _languageAndAvatarController.changeLanguageModel.value.translations?.success ?? 'Success';
@@ -71,7 +71,7 @@ class AppString {
       _languageAndAvatarController.changeLanguageModel.value.translations?.enterYourEmail ?? 'Enter your email';
   var wrongEmail = _languageAndAvatarController.changeLanguageModel.value.translations?.wrongEmail ??
       'Email ID not registered with us';
-  var wrongEmail1 = 'Please enter a valid email address.';
+  var wrongEmail1 =_languageAndAvatarController.changeLanguageModel.value.translations?.wrongEmail ?? 'Please enter a valid email address.';
   var validEmail =
       _languageAndAvatarController.changeLanguageModel.value.translations?.validEmail ?? 'Email address verified ';
   var enterYourMobileNumber =
@@ -188,57 +188,55 @@ class AppString {
   var getLatestUpdates = 'Get Latest Updates';
   var activeUsers = 'Active Users';
   var activeTeams = 'Active Teams';
-  var delete = 'Delete';
-  var report = 'Report';
-  var topComments="Top comments";
-  var likes = 'Likes';
-  var youDonHaveAnAccess = "You don't have an access";
-  var whatNew = "What’s new ?";
-  var whatOnYourMind = "what’s on your mind";
-  var shareItWithEveryone = "Share it with everyone";
-  var noDataFound = 'No Data Found...';
-  var addComment = "Add Comment";
-  var likedAlready = "Liked already";
-  var comments = 'Comments';
-  var newPost = 'New post';
-  var editPost = 'Edit post';
-  var writeWhatOnYourMind = 'Start typing here....';
+  var delete =_languageAndAvatarController.changeLanguageModel.value.translations?.delete ?? 'Delete';
+  var report =_languageAndAvatarController.changeLanguageModel.value.translations?.report ?? 'Report';
+  var likes = _languageAndAvatarController.changeLanguageModel.value.translations?.likes ??'Likes';
+  var youDonHaveAnAccess =_languageAndAvatarController.changeLanguageModel.value.translations?.youDonHaveAnAccess ?? "You don't have an access";
+  var whatNew =_languageAndAvatarController.changeLanguageModel.value.translations?.whatNew ?? "What’s new ?";
+  var whatOnYourMind =_languageAndAvatarController.changeLanguageModel.value.translations?.whatOnYourMind ?? "what’s on your mind";
+  var shareItWithEveryone = _languageAndAvatarController.changeLanguageModel.value.translations?.shareItWithEveryone ??"Share it with everyone";
+  var noDataFound =_languageAndAvatarController.changeLanguageModel.value.translations?.noDataFound ?? 'No Data Found...';
+  var addComment =_languageAndAvatarController.changeLanguageModel.value.translations?.addComment ?? "Add Comment";
+  var likedAlready =_languageAndAvatarController.changeLanguageModel.value.translations?.likedAlready ?? "Liked already";
+  var comments =_languageAndAvatarController.changeLanguageModel.value.translations?.comments ?? 'Comments';
+  var newPost =_languageAndAvatarController.changeLanguageModel.value.translations?.newPost ?? 'New post';
+  var editPost =_languageAndAvatarController.changeLanguageModel.value.translations?.editPost ?? 'Edit post';
   var connectNow = 'Connect Now';
   var marketActivationRecruitmentWeek = 'Market Activation Recruitment Week';
-  var showMore = '   Show more';
-  var showLess = '   Show less';
-  var showOriginal = 'Show Original';
-  var translate = 'Translate';
-  var share = 'Share';
-  var update = 'Update';
-  var noMediaSelected = 'No media selected';
-  var pleaseSelectMediaBeforeSharing = 'Please select media before sharing.';
-  var moreOptions = 'More options';
-  var like = "Like";
-  var select = "Select";
-  var addMedia = "Add media";
-  var yourPostIsBeenSharing = "Your post is been sharing";
-  var noMediaFound = "No media found";
-  var limitReached = "Limit Reached";
-  var youCanOnlyPickUpTo20MediaFiles = "You can only pick up to 20 media files.";
-  var failedToPickMediaPleaseTryAgain = "Failed to pick media. Please try again.";
-  var fileTooLarge = "File Too Large";
-  var videosMustBeLessThan20MB = "Videos must be less than 20MB.";
-  var videoTooLong = "Video Too Long";
-  var videosMustBeLessThan10MinutesLong = "Videos must be less than 10 minutes long.";
-  var image = "Image";
-  var video = "Video";
-  var chooseMediaType = "Choose media type";
-  var pleaseAddACaptionOrMediaToPost = "Please add a caption or media to post.";
-  var offlineMode = "Offline Mode";
-  var postSavedLocallyAndWillBeUploadedWhenOnline = "Post saved locally and will be uploaded when online.";
-  var offlinePostUploadedSuccessfully = "Offline post uploaded successfully!";
-  var unableToFindCommentAtThisIndex = "Unable to find comment at this index.";
-  var anUnexpectedErrorOccurred = "An unexpected error occurred. ";
-  var failedToCompressVideo = "Failed to compress video.";
-  var failedToCompressMedia = "Failed to compress media.";
-  var noData = _languageAndAvatarController.changeLanguageModel.value.translations?.noData ?? 'No Data';
-  var noChannelDataFoundInLocalStorage = _languageAndAvatarController.changeLanguageModel.value.translations?.noChannelDataFoundInLocalStorage ?? 'No channel data found in local storage.';
+  var showMore =_languageAndAvatarController.changeLanguageModel.value.translations?.showMore ??  '   Show more';
+  var showLess = _languageAndAvatarController.changeLanguageModel.value.translations?.showLess ??'   Show less';
+  var showOriginal =_languageAndAvatarController.changeLanguageModel.value.translations?.showOriginal ??  'Show Original';
+  var translate =_languageAndAvatarController.changeLanguageModel.value.translations?.translate ?? 'Translate';
+  var share =_languageAndAvatarController.changeLanguageModel.value.translations?.share ?? 'Share';
+  var update =_languageAndAvatarController.changeLanguageModel.value.translations?.update ?? 'Update';
+  var noMediaSelected =_languageAndAvatarController.changeLanguageModel.value.translations?.noMediaSelected ?? 'No media selected';
+  var pleaseSelectMediaBeforeSharing =_languageAndAvatarController.changeLanguageModel.value.translations?.pleaseSelectMediaBeforeSharing ?? 'Please select media before sharing.';
+  var moreOptions =_languageAndAvatarController.changeLanguageModel.value.translations?.moreOptions ?? 'More options';
+  var like =_languageAndAvatarController.changeLanguageModel.value.translations?.like ?? "Like";
+  var select =_languageAndAvatarController.changeLanguageModel.value.translations?.select ?? "Select";
+  var addMedia =_languageAndAvatarController.changeLanguageModel.value.translations?.addMedia ?? "Add media";
+  var yourPostIsBeenSharing =_languageAndAvatarController.changeLanguageModel.value.translations?.yourPostIsBeenSharing ?? "Your post is been sharing";
+  var noMediaFound =_languageAndAvatarController.changeLanguageModel.value.translations?.noMediaFound ??  "No media found";
+  var limitReached =_languageAndAvatarController.changeLanguageModel.value.translations?.limitReached ?? "Limit Reached";
+  var youCanOnlyPickUpTo20MediaFiles =_languageAndAvatarController.changeLanguageModel.value.translations?.youCanOnlyPickUpTo20MediaFiles ?? "You can only pick up to 20 media files.";
+  var failedToPickMediaPleaseTryAgain =_languageAndAvatarController.changeLanguageModel.value.translations?.failedToPickMediaPleaseTryAgain ?? "Failed to pick media. Please try again.";
+  var fileTooLarge =_languageAndAvatarController.changeLanguageModel.value.translations?.fileTooLarge ?? "File Too Large";
+  var videosMustBeLessThan20MB =_languageAndAvatarController.changeLanguageModel.value.translations?.videosMustBeLessThan20Mb ?? "Videos must be less than 20MB.";
+  var videoTooLong =_languageAndAvatarController.changeLanguageModel.value.translations?.videoTooLong ?? "Video Too Long";
+  var videosMustBeLessThan10MinutesLong =_languageAndAvatarController.changeLanguageModel.value.translations?.videosMustBeLessThan10MinutesLong ?? "Videos must be less than 10 minutes long.";
+  var image =_languageAndAvatarController.changeLanguageModel.value.translations?.image ?? "Image";
+  var video =_languageAndAvatarController.changeLanguageModel.value.translations?.video ?? "Video";
+  var chooseMediaType =_languageAndAvatarController.changeLanguageModel.value.translations?.chooseMediaType ?? "Choose media type";
+  var pleaseAddACaptionOrMediaToPost =_languageAndAvatarController.changeLanguageModel.value.translations?.pleaseAddACaptionOrMediaToPost ??  "Please add a caption or media to post.";
+  var offlineMode =_languageAndAvatarController.changeLanguageModel.value.translations?.offlineMode ?? "Offline Mode";
+  var postSavedLocallyAndWillBeUploadedWhenOnline =_languageAndAvatarController.changeLanguageModel.value.translations?.postSavedLocallyAndWillBeUploadedWhenOnline ?? "Post saved locally and will be uploaded when online.";
+  var offlinePostUploadedSuccessfully =_languageAndAvatarController.changeLanguageModel.value.translations?.offlinePostUploadedSuccessfully ?? "Offline post uploaded successfully!";
+  var unableToFindCommentAtThisIndex =_languageAndAvatarController.changeLanguageModel.value.translations?.unableToFindCommentAtThisIndex ?? "Unable to find comment at this index.";
+  var anUnexpectedErrorOccurred =_languageAndAvatarController.changeLanguageModel.value.translations?.anUnexpectedErrorOccurred ?? "An unexpected error occurred. ";
+  var failedToCompressVideo =_languageAndAvatarController.changeLanguageModel.value.translations?.failedToCompressVideo ?? "Failed to compress video.";
+  var failedToCompressMedia =_languageAndAvatarController.changeLanguageModel.value.translations?.failedToCompressMedia ?? "Failed to compress media.";
+  var noData =_languageAndAvatarController.changeLanguageModel.value.translations?.noData ?? 'No Data';
+  var noChannelDataFoundInLocalStorage =_languageAndAvatarController.changeLanguageModel.value.translations?.noChannelDataFoundInLocalStorage ?? 'No channel data found in local storage.';
 
   /// mit
   var takeAPhoto = _languageAndAvatarController.changeLanguageModel.value.translations?.takeAPhoto ?? 'Take a photo';
@@ -354,9 +352,9 @@ class AppString {
   var areYouSureYouWantToExitTeam = "Are you sure you want to\nexit team?";
 
   ///mit dashboard
-  var global = "Global";
-  var markIsLive = "MARK is Live";
-  var executions = "executions";
+  var global =_languageAndAvatarController.changeLanguageModel.value.translations?.global ??  "Global";
+  var markIsLive =_languageAndAvatarController.changeLanguageModel.value.translations?.markIsLive ??  "MARK is Live";
+  var executions =_languageAndAvatarController.changeLanguageModel.value.translations?.execution ??  "executions";
   var inswa = "INSWA";
   var afr = "AFR";
   var naou = "NAOU";
@@ -367,58 +365,27 @@ class AppString {
   var gcm = "GCM";
   var eur = "EUR";
 
-  var receiveOTPVia = "Receive OTP via";
-  var whatsApp = "WhatsApp";
-  var sec = "sec";
-  var registration = "Registration";
-  var looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet =
-      "Looks like you're using an authorized email, but haven't registered for MARK yet.";
+
+
+
+  /// photos (Execution)
+  var listening =_languageAndAvatarController.changeLanguageModel.value.translations?.listening ?? "Listening...";
+  var yourMicrophoneIsNowActive =_languageAndAvatarController.changeLanguageModel.value.translations?.yourMicrophoneIsNowActive ?? "Your microphone is now active";
+  var microphoneDisabled =_languageAndAvatarController.changeLanguageModel.value.translations?.microphoneDisabled ??  "Microphone Disabled";
+  var unableToStartSpeechRecognitionPleaseCheckYourDevice =_languageAndAvatarController.changeLanguageModel.value.translations?.unableToStartSpeechRecognitionPleaseCheckYourDevice ??
+      "Unable to start speech recognition. Please check your device.";
+  var oK = "OK";
+  var speechStopped =_languageAndAvatarController.changeLanguageModel.value.translations?.speechStopped ??   "Speech Stopped";
+  var theMicrophoneIsNowTurnedOff =_languageAndAvatarController.changeLanguageModel.value.translations?.theMicrophoneIsNowTurnedOff ??   "The microphone is now turned off";
+  var searchByOUCountryAndHashtag =_languageAndAvatarController.changeLanguageModel.value.translations?.searchByOuCountryAndHashtag ??  'Search by OU,Country,and Hashtag';
+  var oUs =_languageAndAvatarController.changeLanguageModel.value.translations?.oUs ??  'OUs';
+  var popularHastags =_languageAndAvatarController.changeLanguageModel.value.translations?.popularHastags ??  'Popular hastags';
+  var globe = "Globe";
   var days = "days";
   var hashtag = "hashtag";
   var live1 = "Live";
-  var registerNo = "Register now";
-  var inTwoQuickStepsToLog = "in two quick steps to log in!";
-  var firstName = "First Name";
-  var egJane = "Eg. Jane ";
-  var enterFirstName = "Enter first name";
-  var lastName = "Last Name";
-  var egCopper = "Eg. Copper";
-  var enterLastName = "Enter last name";
-  var emailAddress1 = "Email address";
-  var emailVerified = "Email verified";
-  var egYourMail = "Eg. yourmail@mail.com";
-  var verifyYourEmail = "Verify your email (Mandatory)";
-  var mobileNumber1 = "Mobile Number";
-  var egNumber = "Eg. (480) 555-0103";
-  var invalidPhoneNumber = "Invalid phone number";
-  var selectCountry = "Select Country";
-  var verifyEmail = "Verify email";
-  var chooseYourRole = "Choose Your Role";
-  var getStartedWithMARK = "Get Started with MARK";
-  var noInternetConnection = "No internet connection";
-  var backOnline = "Back online";
-  var microphonePermissionDenied = "Microphone Permission Denied";
-  var pleaseAllowMicrophoneAccessToUseVoiceSearch = "Please allow microphone access to use voice search.";
-  var microphonePermissionPermanentlyDenied = "Microphone Permission Permanently Denied";
-
-  var goToSettingsAndEnableMicrophoneAccess = "Go to settings and enable microphone access.";
-
-  /// photos (Execution)
-  var listening = "Listening...";
-  var yourMicrophoneIsNowActive = "Your microphone is now active";
-  var microphoneDisabled = "Microphone Disabled";
-  var unableToStartSpeechRecognitionPleaseCheckYourDevice =
-      "Unable to start speech recognition. Please check your device.";
-  var oK = "OK";
-  var speechStopped = "Speech Stopped";
-  var theMicrophoneIsNowTurnedOff = "The microphone is now turned off";
-  var searchByOUCountryAndHashtag = 'Search by OU,Country,and Hashtag';
-  var oUs = 'OUs';
-  var popularHastags = 'Popular hastags';
-  var globe = "Globe";
-
   /// connect hub
-  var details = 'Details';
+  var details =_languageAndAvatarController.changeLanguageModel.value.translations?.details ?? 'Details';
 
   /// camera
   var noBackCameraFound = 'No back camera found';
@@ -433,25 +400,25 @@ class AppString {
   var noImageSelected = 'No image selected';
 
   /// profile
-  var edit = 'Edit';
-  var tnc = 'End-User License Agreement';
-  var privacyPolicyCaps = 'Privacy policy';
-  var disclaimer = 'Disclaimer';
-  var support = 'Support';
-  var logout = 'Logout';
-  var areYouSureYouWantTo = 'Are you sure you want to';
-  var logOut1 = 'logout?';
-  var confirmLogout = 'Confirm Logout';
+  var edit =_languageAndAvatarController.changeLanguageModel.value.translations?.edit ??   'Edit';
+  var tnc =_languageAndAvatarController.changeLanguageModel.value.translations?.tnc ??   'End-User License Agreement';
+  var privacyPolicyCaps =_languageAndAvatarController.changeLanguageModel.value.translations?.privacyPolicyCaps ??   'Privacy policy';
+  var disclaimer =_languageAndAvatarController.changeLanguageModel.value.translations?.disclaimer ??   'Disclaimer';
+  var support =_languageAndAvatarController.changeLanguageModel.value.translations?.support ??   'Support';
+  var logout =_languageAndAvatarController.changeLanguageModel.value.translations?.logout ??   'Logout';
+  var areYouSureYouWantTo =_languageAndAvatarController.changeLanguageModel.value.translations?.areYouSureYouWantTo ??  'Are you sure you want to';
+  var logOut1 =_languageAndAvatarController.changeLanguageModel.value.translations?.logOut1 ??  'logout?';
+  var confirmLogout =_languageAndAvatarController.changeLanguageModel.value.translations?.confirmLogout ?? 'Confirm Logout';
   var profile = _languageAndAvatarController.changeLanguageModel.value.translations?.profile ?? 'Profile';
-  var language = 'Language';
-  var ou = 'OU';
+  var language =_languageAndAvatarController.changeLanguageModel.value.translations?.language ??  'Language';
+  var ou =_languageAndAvatarController.changeLanguageModel.value.translations?.ou ??  'OU';
 
-  var selectedOu = 'Selected OU';
-  var otherOu = 'Other OU';
+  var selectedOu =_languageAndAvatarController.changeLanguageModel.value.translations?.selectedOu ??  'Selected OU';
+  var otherOu =_languageAndAvatarController.changeLanguageModel.value.translations?.otherOu ??  'Other OU';
 
   /// change language
-  var selectedLanguage = 'Selected language';
-  var otherLanguages = 'Other languages';
+  var selectedLanguage =_languageAndAvatarController.changeLanguageModel.value.translations?.selectedLanguage ??  'Selected language';
+  var otherLanguages =_languageAndAvatarController.changeLanguageModel.value.translations?.otherLanguages ??  'Other languages';
 
   /// edit profile
   var tapToChangeAvatar = 'Tap to change avatar';
@@ -460,17 +427,17 @@ class AppString {
   var enterEmail = 'Enter email';
 
   ///notification
-  var notification = "Notification";
-  var all = 'All';
-  var unread = 'Unread';
-  var read = 'Read';
+  var notification = _languageAndAvatarController.changeLanguageModel.value.translations?.notification ??  "Notification";
+  var all = _languageAndAvatarController.changeLanguageModel.value.translations?.all ??  'All';
+  var unread = _languageAndAvatarController.changeLanguageModel.value.translations?.unread ??  'Unread';
+  var read = _languageAndAvatarController.changeLanguageModel.value.translations?.read ??  'Read';
 
   /// chat room
-  var oneNetworkOneWeekTrueGlobalImpact = 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
-  var markTeam = 'Mark team';
-  var typeAMessage = 'Type a message...';
-  var pinnedChat = "Pinned chat";
-  var allChats = "All chats";
+  var oneNetworkOneWeekTrueGlobalImpact =_languageAndAvatarController.changeLanguageModel.value.translations?.oneNetworkOneWeekTrueGlobalImpact ?? 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
+  var markTeam =_languageAndAvatarController.changeLanguageModel.value.translations?.markTeam ??  'Mark team';
+  var typeAMessage =_languageAndAvatarController.changeLanguageModel.value.translations?.typeAMessage ??  'Type a message...';
+  var pinnedChat =_languageAndAvatarController.changeLanguageModel.value.translations?.pinnedChat ??  "Pinned chat";
+  var allChats =_languageAndAvatarController.changeLanguageModel.value.translations?.allChats ??  "All chats";
   var inCompleted = _languageAndAvatarController.changeLanguageModel.value.translations?.inCompleted ??"In Progress";
   var completed1 = _languageAndAvatarController.changeLanguageModel.value.translations?.completed1 ??"Completed";
 
@@ -481,8 +448,8 @@ class AppString {
 
   var resendOtpIN = _languageAndAvatarController.changeLanguageModel.value.translations?.resendOtpIn ?? 'Resend OTP in';
 
-  var noCommentFound = 'No Comments Yet';
-  var yes = 'yes';
+  var noCommentFound = _languageAndAvatarController.changeLanguageModel.value.translations?.completed1 ?? 'No Comments Yet';
+  var yes = 'Yes';
   var no = 'No';
   var deleteConfirmation = "Are you sure you want to delete?";
   var confirmation = "Confirm Deletion";
@@ -511,6 +478,43 @@ class AppString {
   var month="month";
   var year="year";
   var s="s";
+  var topComments="Top comments";
 
+  var writeWhatOnYourMind = 'Start typing here....';
+
+  var receiveOTPVia = "Receive OTP via";
+
+  var whatsApp = "WhatsApp";
+  var sec = "sec";
+  var registration = "Registration";
+  var looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet =
+      "Looks like you're using an authorized email, but haven't registered for MARK yet.";
+
+  var registerNo = "Register now";
+  var inTwoQuickStepsToLog = "in two quick steps to log in!";
+  var firstName = "First Name";
+  var egJane = "Eg. Jane ";
+  var enterFirstName = "Enter first name";
+  var lastName = "Last Name";
+  var egCopper = "Eg. Copper";
+  var enterLastName = "Enter last name";
+  var emailAddress1 = "Email address";
+  var emailVerified = "Email verified";
+  var egYourMail = "Eg. yourmail@mail.com";
+  var verifyYourEmail = "Verify your email (Mandatory)";
+  var mobileNumber1 = "Mobile Number";
+  var egNumber = "Eg. (480) 555-0103";
+  var invalidPhoneNumber = "Invalid phone number";
+  var selectCountry = "Select Country";
+  var verifyEmail = "Verify email";
+  var chooseYourRole = "Choose Your Role";
+  var getStartedWithMARK = "Get Started with MARK";
+  var noInternetConnection ="No internet connection";
+  var backOnline = "Back online";
+  var microphonePermissionDenied = "Microphone Permission Denied";
+  var pleaseAllowMicrophoneAccessToUseVoiceSearch = "Please allow microphone access to use voice search.";
+  var microphonePermissionPermanentlyDenied = "Microphone Permission Permanently Denied";
+
+  var goToSettingsAndEnableMicrophoneAccess = "Go to settings and enable microphone access.";
 
 }

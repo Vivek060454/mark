@@ -95,7 +95,11 @@ class NotificationController extends GetxController {
             message: json["message"],
           );
         }
-      } else {
+      }
+      else if (response.statusCode == 429) {
+        log('${response.statusCode}');
+      }
+      else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,

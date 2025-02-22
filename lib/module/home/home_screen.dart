@@ -111,9 +111,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   void openAppLink(Uri uri) {
     debugPrint("Deep Link Received: $uri");
-
     List<String> segments = uri.pathSegments;
-
     if (segments.length >= 3) {
       String firstSegment = segments[segments.length - 3]; // "post" or "connecthub"
       String executionSegment = segments[segments.length - 2]; // "0" or "1"
@@ -136,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen>
             Future.delayed(const Duration(milliseconds: 500), () => openAppLink(uri));
           }
         });
-      } else if (firstSegment == "connecthub") {
+      } else if (firstSegment == "connectHub") {
         Future.delayed(const Duration(seconds: 1), () {
           if (Get.context != null) {
             debugPrint("Navigating to ConnectHubDetail...");
@@ -457,16 +455,16 @@ class _HomeScreenState extends State<HomeScreen>
                           SizedBox(
                             height: 6.dp,
                           ),
-                          homeController.currentHeight.value ==
-                              MediaQuery.of(context).size.height * 0.88
-                              ? AppText(
-                            text: AppString().whatNew,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18.dp,
-                            // fontFamily: AppString,
-                            color: AppColors.blackTextColor,
-                          )
-                              : Container(),
+                          // homeController.currentHeight.value ==
+                          //     MediaQuery.of(context).size.height * 0.88
+                          //     ? AppText(
+                          //   text: AppString().whatNew,
+                          //   fontWeight: FontWeight.w600,
+                          //   fontSize: 18.dp,
+                          //   // fontFamily: AppString,
+                          //   color: AppColors.blackTextColor,
+                          // )
+                          //     : Container(),
                           // SizedBox(
                           //   height: 6.dp,
                           // ),
@@ -523,13 +521,17 @@ class _HomeScreenState extends State<HomeScreen>
                                         width: 8.dp,
                                       ),
 
-                                      AppText(
-                                          text:
-                                          '| ${typingController.displayedText.value}',
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14.dp,
-                                          color: AppColors
-                                              .black1TextColor)
+                                      SizedBox(
+                                        width: MediaQuery.of(context).size.width * 0.7,
+                                        child: AppText(
+                                            text:
+                                            '| ${typingController.displayedText.value}',
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14.dp,
+                                            maxLines: 1,
+                                            color: AppColors
+                                                .black1TextColor),
+                                      )
                                       // AppText(
                                       //     text: '| ${AppString().whatOnYourMind}',
                                       //     fontWeight: FontWeight.w400,
@@ -943,11 +945,18 @@ class HomeTutorialHelper {
                 onPressed: () {
                   controller.skip();
                 },
-                child: AppText(
-                  text: AppString().skip,
-                  color: AppColors.blackTextColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.25,
+                  child: Center(
+                    child: AppText(
+                      text: AppString().skip,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      color: AppColors.blackTextColor,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
               stepNumber.isEmpty
@@ -970,9 +979,16 @@ class HomeTutorialHelper {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: AppText(
-                  text: isLast ? AppString().continue1 : AppString().next,
-                  color: AppColors.white,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.25,
+                  child: Center(
+                    child: AppText(
+                      text: isLast ? AppString().continue1 : AppString().next,
+                      color: AppColors.white,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ),
               ),
             ],

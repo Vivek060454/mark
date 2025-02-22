@@ -280,7 +280,10 @@ class RegisterControllerController extends GetxController {
             title: AppString().errorWord,
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          // hasError.value = true;
+        }else {
           hasError.value = true;
           isOtpLoading.value=false;
 
@@ -363,7 +366,10 @@ class RegisterControllerController extends GetxController {
             title: AppString().errorWord,
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          // hasError.value = true;
+        }else {
           isVerifyOtpLoading.value=false;
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',
@@ -449,7 +455,10 @@ AppSharedPreference.setLanguagePassed(false);
             title: AppString().errorWord,
             message: json["message"],
           );
-        } else {
+        }
+        else if (response.statusCode == 429) {
+          // hasError.value = true;
+        }else {
           isORegisterLoading.value=false;
           AppSnackBar.showSnackBar(
             title: '${AppString().errorStatusCode} ${response.statusCode}',

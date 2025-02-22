@@ -95,12 +95,16 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          AppText(
-                            text: AppString().registration,
-                            color: AppColors.shadeGrey1Color,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 22.dp,
-                            fontFamily: AppString.tcccFontFamilyName,
+                          Flexible(
+                            child: AppText(
+                              text: AppString().registration,
+                              color: AppColors.shadeGrey1Color,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 22.dp,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              fontFamily: AppString.tcccFontFamilyName,
+                            ),
                           ),
                           MyRippleEffectWidget(
                               onTap: (){
@@ -117,6 +121,8 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                             AppString().looksLikeYouUsingAuthorizedEmailButHavenRegisteredForMARKYet,
                         color: AppColors.black1TextColor,
                         fontSize: 14.dp,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         fontWeight: FontWeight.w400,
                         letterSpacing: 0.5,
                       ),
@@ -124,6 +130,8 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         height: MediaQuery.of(context).size.height * 0.02,
                       ),
                       RichText(
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         text: TextSpan(
                           text: AppString().registerNo,
                           style: TextStyle(
@@ -154,6 +162,9 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       AppText(
                         text: '${AppString().firstName} *',
                         fontSize: 14.dp,
+                        overflow: TextOverflow.ellipsis,
+
+                        maxLines: 1,
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey,
                       ),
@@ -194,6 +205,9 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       AppText(
                         text: '${AppString().lastName} *',
                         fontSize: 14.dp,
+                        overflow: TextOverflow.ellipsis,
+
+                        maxLines: 1,
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey,
                       ),
@@ -234,17 +248,34 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          AppText(
-                            text: '${AppString().emailAddress1} *',
-                            fontSize: 14.dp,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.grey,
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.4,
+                            child: AppText(
+                              text: '${AppString().emailAddress1} *',
+                              fontSize: 14.dp,
+                              overflow: TextOverflow.ellipsis,
+
+                              maxLines: 1,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.grey,
+                            ),
                           ),
-                          registerControllerController.verifiedFlag.value?AppText(
-                            text: AppString().emailVerified,
-                            fontSize: 14.dp,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.green,
+                          registerControllerController.verifiedFlag.value?
+
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.4,
+
+                            child: AppText(
+
+                              text: AppString().emailVerified,
+                              fontSize: 14.dp,
+                              fontWeight: FontWeight.w400,
+                              overflow: TextOverflow.ellipsis,
+
+                              maxLines: 1,
+
+                              color: AppColors.green,
+                            ),
                           ):Container(),
                         ],
                       ),
@@ -287,6 +318,10 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                         text: AppString().wrongEmail1,
                         fontSize: 10.dp,
                         fontWeight: FontWeight.w600,
+                        overflow: TextOverflow.ellipsis,
+
+                        maxLines: 1,
+
                         color: AppColors.error,
                       )
                           : registerControllerController.isEmailValid.value == 2
@@ -335,6 +370,10 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                         0
                                     ? AppColors.lightGreyText
                                     : AppColors.primaryColor1,
+                                overflow: TextOverflow.ellipsis,
+
+                                maxLines: 1,
+
                                 fontWeight: FontWeight.w400,
                               ))),
                       // registerControllerController.verifiedFlag.value
@@ -508,6 +547,10 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                       AppText(
                         text: AppString().mobileNumber1,
                         fontSize: 14.dp,
+                        overflow: TextOverflow.ellipsis,
+
+                        maxLines: 1,
+
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey,
                       ),

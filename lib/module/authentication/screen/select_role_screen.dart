@@ -71,12 +71,16 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        AppText(
-                          text: AppString().chooseYourRole,
-                          color: AppColors.shadeGrey1Color,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 22.dp,
-                          fontFamily: AppString.tcccFontFamilyName,
+                        Flexible(
+                          child: AppText(
+                            text: AppString().chooseYourRole,
+                            color: AppColors.shadeGrey1Color,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 22.dp,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            fontFamily: AppString.tcccFontFamilyName,
+                          ),
                         ),
                         MyRippleEffectWidget(
                             onTap: () {
@@ -92,6 +96,8 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
                     AppText(
                       text: AppString().getStartedWithMARK,
                       color: AppColors.black1TextColor,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       fontWeight: FontWeight.w400,
                       fontSize: 14.dp,
                       fontFamily: AppString.tcccFontFamilyName,
@@ -301,11 +307,15 @@ Widget _buildContainer({
                       child: Text(
                         headerText,
                         key: ValueKey<String>(headerText),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: AppColors.white,
                           fontFamily: AppString.tcccFontFamilyName,
                           fontSize: 18.dp,
                           fontWeight: FontWeight.w600,
+
                         ),
                       ),
                     ),
@@ -316,6 +326,9 @@ Widget _buildContainer({
                       child: AppText(
                         key: ValueKey<String>(detail),
                         text: detail,
+                        maxLines: 4,
+                        overflow: TextOverflow.ellipsis,
+
                         color: AppColors.white,
                         fontSize: 14.dp,
                         fontWeight: FontWeight.w400,

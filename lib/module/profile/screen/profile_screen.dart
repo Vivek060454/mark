@@ -43,7 +43,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     config = CrispConfig(
       websiteID: websiteID,
       user: User(
-        email: AppSharedPreference.getEmail,
+        email: AppSharedPreference.getEmail ??"",
         nickName: AppSharedPreference.getUserName,
       ),
     );
@@ -89,11 +89,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Navigator.pop(context); // Close the bottom sheet
                       onConfirm();
                     },
-                    child: AppText(
-                      text: AppString().confirmLogout,
-                      fontSize: 16.dp,
-                      color: AppColors.red,
-                      fontWeight: FontWeight.w600,
+                    child: SizedBox(
+                      width: MediaQuery.sizeOf(context).width / 2.7,
+                      child: AppText(
+                        text: AppString().confirmLogout,
+                        fontSize: 16.dp,
+                        color: AppColors.red,
+                        fontWeight: FontWeight.w600,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                   SizedBox(
@@ -109,6 +114,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         fontSize: 16.dp,
                         color: AppColors.white,
                         fontWeight: FontWeight.w600,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ),
@@ -194,6 +201,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               text: AppString().profile,
               fontSize: 16.dp,
               fontWeight: FontWeight.w400,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
               fontFamily: AppString.tcccFontFamilyName,
             ),
           ),
@@ -499,13 +508,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
               scale: 4,
             ),
             const SizedBox(width: 18),
-            AppText(
-              text: title,
-              fontWeight: FontWeight.w600,
-              fontSize: 16.dp,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              color: AppColors.blackTabHeading,
+            Flexible(
+              child: AppText(
+                text: title,
+                fontWeight: FontWeight.w600,
+                fontSize: 16.dp,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                color: AppColors.blackTabHeading,
+              ),
             ),
           ],
         ),

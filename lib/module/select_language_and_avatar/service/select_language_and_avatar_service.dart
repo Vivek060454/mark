@@ -110,7 +110,7 @@ class SelectLanguageAndAvatarService {
       final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
       log('headers -- ${AppSharedPreference.getUserId} --- ${headers}');
       final response =
-          await _networkAPICall.get('${AppConfig.onboardApi}/${AppSharedPreference.getUserId}', header: headers);
+          await _networkAPICall.get(AppConfig.onboardApi, header: headers);
       log('verifyOnBoardProcessService -- ${response.body}');
       return response;
     } catch (e, st) {
