@@ -293,9 +293,9 @@ class AppString {
   var thereAreNoTasksAddedInThisChannelYet = 'There are no tasks added in this channel yet';
 
   ///mit dashboard
-  var global = "Global";
-  var markIsLive = "MARK is Live";
-  var executions = "executions";
+  var global =_languageAndAvatarController.changeLanguageModel.value.translations?.global ??  "Global";
+  var markIsLive =_languageAndAvatarController.changeLanguageModel.value.translations?.markIsLive ??  "MARK is Live";
+  var executions =_languageAndAvatarController.changeLanguageModel.value.translations?.execution ??  "executions";
   var inswa = "INSWA";
   var afr = "AFR";
   var naou = "NAOU";
