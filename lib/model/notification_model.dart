@@ -135,6 +135,7 @@ class Data {
 class NotificationList {
   int? id;
   String? notification;
+  String? image;
   int? userId;
   int? isRead;
   int? postId;
@@ -146,6 +147,7 @@ class NotificationList {
     this.notification,
     this.userId,
     this.isRead,
+    this.image,
     this.postId,
     this.createdAt,
     this.updatedAt,
@@ -154,6 +156,7 @@ class NotificationList {
   NotificationList copyWith({
     int? id,
     String? notification,
+    String? image,
     int? userId,
     int? isRead,
     int? postId,
@@ -165,6 +168,7 @@ class NotificationList {
         notification: notification ?? this.notification,
         userId: userId ?? this.userId,
         isRead: isRead ?? this.isRead,
+        image:image ?? this.image,
         postId: postId ?? this.postId,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
@@ -176,6 +180,7 @@ class NotificationList {
     userId: json["user_id"],
     isRead: json["is_read"],
     postId: json["post_id"],
+    image: json["image"],
     createdAt: json["created_at"],
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
   );
@@ -185,6 +190,7 @@ class NotificationList {
     "notification": notification,
     "user_id": userId,
     "is_read": isRead,
+    "image":image,
     "post_id": postId,
     "created_at": createdAt,
     "updated_at": updatedAt?.toIso8601String(),

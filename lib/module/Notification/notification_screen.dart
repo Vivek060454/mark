@@ -210,18 +210,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         padding: const EdgeInsets.all(8.0),
                                         child: roundNetworkCacheImgWidget(
                                             imageUrl:
-                                            'comment.profileImage' ??
+                                            notification.image ??
                                                 '',
                                             errorWidget: (p0, p1, p2) =>
-                                                Container(
-                                                  height: 22.dp,
-                                                  width: 22.dp,
-                                                  decoration: BoxDecoration(
-                                                      shape:
-                                                      BoxShape.circle,
-                                                      color:
-                                                      AppColors.grey),
-                                                ),
+                                                SvgPicture.asset(IconsAsset.profileNew),
                                             height: 29.dp,
                                             width: 29.dp,
                                             fit: BoxFit.contain),
