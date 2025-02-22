@@ -17,6 +17,7 @@ class AppConfig {
   static const String getGalleryDataUrl = "api/executions";
   static const String addOrderDataUrl = "api/add_order";
   static const String logoutUrl = "api/logout";
+  static const String onboardApi = "api/user_onboarding";
   static const String getTNCdataUrl = "api/getTNCdata";
 
   static const String getLanguageUrl = "api/showlanguage";

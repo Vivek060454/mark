@@ -239,10 +239,10 @@ class AppSharedPreference {
     for (String key in allKeys) {
       if (key != _rlId &&
           key != _lastSubmissionDate &&
-          key != _idCanNotClear //&&
-          // key != _allTabPassed &&
-          // key != _languageSelection &&
-          /*key != _avatarSelection*/) {
+          key != _idCanNotClear &&
+          key != _allTabPassed &&
+          key != _languageSelection &&
+          key != _avatarSelection) {
         keysToRemove.add(key);
       }
     }

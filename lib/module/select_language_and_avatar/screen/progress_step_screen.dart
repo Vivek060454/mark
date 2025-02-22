@@ -170,13 +170,17 @@ class _ProgressStepScreenState extends State<ProgressStepScreen> {
                            Expanded(
                              child: CustomButtonWithNextIcon(
                                onTap: () {
-                                 if (AppSharedPreference.getLanguagePassed ==
-                                     true) {
-                                   Get.toNamed(Routes.selectAvatarScreen,
-                                       arguments: 'onboard');
-                                 } else {
+                                 // if (AppSharedPreference.getAllTabPassed ==
+                                 //     true) {
+                                 //   Get.toNamed(Routes.we,
+                                 //       arguments: 'onboard');
+                                 // } if (AppSharedPreference.getLanguagePassed ==
+                                 //     true) {
+                                 //   Get.toNamed(Routes.selectAvatarScreen,
+                                 //       arguments: 'onboard');
+                                 // } else {
                                    Get.toNamed(Routes.selectLanguageScreen);
-                                 }
+                                 // }
                                },
                                text: AppSharedPreference.getLanguagePassed == true
                                    ? AppString().selectAvatar

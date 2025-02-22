@@ -20,10 +20,8 @@ class AuthController extends GetxController {
   TextEditingController loginIdEmail = TextEditingController();
   TextEditingController loginIdPhone = TextEditingController();
   TextEditingController otpCon = TextEditingController();
-  RxString fcmToken=''.obs;
-  RxString deviceId=''.obs;
-
-
+  RxString fcmToken = ''.obs;
+  RxString deviceId = ''.obs;
 
   RxBool isLoading = false.obs;
   RxBool hasError = false.obs;
@@ -98,8 +96,8 @@ class AuthController extends GetxController {
         isLoading.value = false;
         hasError.value = true;
       } else {
-        final response =
-            await AuthenticationService.getOtpService(loginId: loginId, emailOrNot: emailOrNot, phoneCode: phoneCode,whatsappFlag: whatsappFlag);
+        final response = await AuthenticationService.getOtpService(
+            loginId: loginId, emailOrNot: emailOrNot, phoneCode: phoneCode, whatsappFlag: whatsappFlag);
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getOtpController json:--> $json");
@@ -122,8 +120,7 @@ class AuthController extends GetxController {
               title: json["title"] ?? AppString().errorWord,
               message: json["message"],
             );
-            handleResponse(json,loginId);
-
+            handleResponse(json, loginId);
           }
         } else if (response.statusCode == 500) {
           stopResendTimer();
@@ -144,7 +141,6 @@ class AuthController extends GetxController {
             message: response.body,
           );
           stopResendTimer();
-
         }
       }
     } catch (e, st) {
@@ -163,21 +159,19 @@ class AuthController extends GetxController {
       log("getOtpController e:- $e st:- $st");
     } finally {
       isLoading.value = false;
-
     }
   }
+
   Future<void> handleResponse(Map<String, dynamic> jsonResponse, String userEmail) async {
     if (jsonResponse["not_registered"] == 1) {
       // if (userEmail.contains("coca-cola.com")) {
-        await  Future.delayed(Duration(milliseconds: 500),((){
-          Get.toNamed(Routes.registeredScreen);
-
-        }));
+      await Future.delayed(Duration(milliseconds: 500), (() {
+        Get.toNamed(Routes.registeredScreen);
+      }));
       // } else {
       //   print("Email does not match, no navigation.");
       // }
     } else {
-
       print("Message is not 1, no navigation.");
     }
   }
@@ -200,7 +194,9 @@ class AuthController extends GetxController {
         final response = await AuthenticationService.verifyOtpService(
           loginId: loginId,
           emailOrNot: emailOrNot,
-          otp: otp, fcmToken: fcmToken, device:device,
+          otp: otp,
+          fcmToken: fcmToken,
+          device: device,
         );
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
@@ -226,17 +222,24 @@ class AuthController extends GetxController {
             AppSharedPreference.setRoleId(loginModel.value.user?.roleId ?? 0);
             AppSharedPreference.setCountryId(loginModel.value.user?.countryId.toString() ?? '');
             AppSharedPreference.setOnlineProfileImage(loginModel.value.user?.profileImage ?? '');
-            String profileImage = await saveImageLocally(loginModel.value.user?.profileImage ?? '');
+            AppSharedPreference.setAllTabPassed((loginModel.value.user?.isOnboarding ?? 1) == 1 ? true : false);
+            AppSharedPreference.setAvatarPassed((loginModel.value.user?.isOnboarding ?? 1) == 1 ? true : false);
+            AppSharedPreference.setLanguagePassed((loginModel.value.user?.isOnboarding ?? 1) == 1 ? true : false);
+            if ((loginModel.value.user?.profileImage ?? '').isNotEmpty) {
+              String profileImage = await saveImageLocally(loginModel.value.user?.profileImage ?? '');
 
-            try {
-              AppSharedPreference.setOfflineProfileImage(profileImage);
-            } catch (e) {}
+              try {
+                AppSharedPreference.setOfflineProfileImage(profileImage);
+              } catch (e) {}
+            }
             AppSharedPreference.setOnlineOuImage(loginModel.value.userDetails?.ouImage ?? '');
             AppSharedPreference.setAvatarId(loginModel.value.userDetails?.avatarId.toString() == 'null'
                 ? -1
                 : (loginModel.value.userDetails?.avatarId ?? 0));
             clearLoginCons();
             if (AppSharedPreference.getAllTabPassed == true) {
+              AppSharedPreference.setAvatarPassed(true);
+              AppSharedPreference.setLanguagePassed(true);
               Get.offAllNamed(Routes.welcomeSplashScreen);
             } else {
               Get.offAllNamed(Routes.progressStepScreen);
@@ -280,10 +283,8 @@ class AuthController extends GetxController {
       log("verifyOtpController e:- $e st:- $st");
     } finally {
       isLoading.value = false;
-
     }
   }
-
 
   Future<void> getFCMToken() async {
     try {
@@ -314,6 +315,7 @@ class AuthController extends GetxController {
       print(stackTrace);
     }
   }
+
   Future<void> fetchDeviceInfo() async {
     try {
       DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();

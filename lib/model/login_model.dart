@@ -9,54 +9,57 @@ LoginModel loginModelFromJson(String str) => LoginModel.fromJson(json.decode(str
 String loginModelToJson(LoginModel data) => json.encode(data.toJson());
 
 class LoginModel {
+  String? message;
   String? accessToken;
   String? tokenType;
   User? user;
   User? userDetails;
   String? status;
-  String? message;
 
   LoginModel({
+    this.message,
     this.accessToken,
     this.tokenType,
     this.user,
     this.userDetails,
     this.status,
-    this.message,
   });
 
   factory LoginModel.fromJson(Map<String, dynamic> json) => LoginModel(
+    message: json["message"],
     accessToken: json["access_token"],
     tokenType: json["token_type"],
     user: json["user"] == null ? null : User.fromJson(json["user"]),
     userDetails: json["userDetails"] == null ? null : User.fromJson(json["userDetails"]),
     status: json["status"],
-    message: json["message"],
   );
 
   Map<String, dynamic> toJson() => {
+    "message": message,
     "access_token": accessToken,
     "token_type": tokenType,
     "user": user?.toJson(),
     "userDetails": userDetails?.toJson(),
     "status": status,
-    "message": message,
   };
 }
 
 class User {
   int? id;
   String? firstName;
-  String? middleName;
-  String? lastName;
-  String? email;
+  dynamic middleName;
+  dynamic lastName;
+  dynamic email;
   dynamic emailVerifiedAt;
   dynamic userTypeId;
   int? countryId;
+  String? phoneCode;
   int? ouId;
   dynamic otherOuIds;
-  int? thirdLevelId;
-  int? unitId;
+  dynamic thirdLevelId;
+  dynamic unitId;
+  dynamic adminOuId;
+  dynamic adminOtp;
   dynamic designation;
   dynamic function;
   String? state;
@@ -68,16 +71,18 @@ class User {
   dynamic mobileOtp;
   String? lastLoginAt;
   int? isActive;
+  int? isOnboarding;
+  int? isTccc;
+  int? allowPost;
   String? language;
   int? avatarId;
   String? profileImage;
-  dynamic userCode;
+  String? userCode;
   String? createdAt;
   String? updatedAt;
-  String? roleName;
-  String? name;
+  int? fromRegistration;
+  String? languageName;
   String? countryName;
-  String? phoneCode;
   String? ouName;
   String? acronynms;
   String? ouImage;
@@ -92,10 +97,13 @@ class User {
     this.emailVerifiedAt,
     this.userTypeId,
     this.countryId,
+    this.phoneCode,
     this.ouId,
     this.otherOuIds,
     this.thirdLevelId,
     this.unitId,
+    this.adminOuId,
+    this.adminOtp,
     this.designation,
     this.function,
     this.state,
@@ -107,16 +115,18 @@ class User {
     this.mobileOtp,
     this.lastLoginAt,
     this.isActive,
+    this.isOnboarding,
+    this.isTccc,
+    this.allowPost,
     this.language,
     this.avatarId,
     this.profileImage,
     this.userCode,
     this.createdAt,
     this.updatedAt,
-    this.roleName,
-    this.name,
+    this.fromRegistration,
+    this.languageName,
     this.countryName,
-    this.phoneCode,
     this.ouName,
     this.acronynms,
     this.ouImage,
@@ -132,10 +142,13 @@ class User {
     emailVerifiedAt: json["email_verified_at"],
     userTypeId: json["user_type_id"],
     countryId: json["country_id"],
+    phoneCode: json["phone_code"],
     ouId: json["ou_id"],
     otherOuIds: json["other_ou_ids"],
     thirdLevelId: json["third_level_id"],
     unitId: json["unit_id"],
+    adminOuId: json["admin_ou_id"],
+    adminOtp: json["admin_otp"],
     designation: json["designation"],
     function: json["function"],
     state: json["state"],
@@ -147,16 +160,18 @@ class User {
     mobileOtp: json["mobile_otp"],
     lastLoginAt: json["last_login_at"],
     isActive: json["is_active"],
+    isOnboarding: json["is_onboarding"],
+    isTccc: json["is_tccc"],
+    allowPost: json["allow_post"],
     language: json["language"],
     avatarId: json["avatar_id"],
     profileImage: json["profile_image"],
     userCode: json["user_code"],
     createdAt: json["created_at"],
     updatedAt: json["updated_at"],
-    roleName: json["role_name"],
-    name: json["name"],
+    fromRegistration: json["from_registration"],
+    languageName: json["language_name"],
     countryName: json["country_name"],
-    phoneCode: json["phone_code"],
     ouName: json["ou_name"],
     acronynms: json["acronynms"],
     ouImage: json["ou_image"],
@@ -172,10 +187,13 @@ class User {
     "email_verified_at": emailVerifiedAt,
     "user_type_id": userTypeId,
     "country_id": countryId,
+    "phone_code": phoneCode,
     "ou_id": ouId,
     "other_ou_ids": otherOuIds,
     "third_level_id": thirdLevelId,
     "unit_id": unitId,
+    "admin_ou_id": adminOuId,
+    "admin_otp": adminOtp,
     "designation": designation,
     "function": function,
     "state": state,
@@ -187,16 +205,18 @@ class User {
     "mobile_otp": mobileOtp,
     "last_login_at": lastLoginAt,
     "is_active": isActive,
+    "is_onboarding": isOnboarding,
+    "is_tccc": isTccc,
+    "allow_post": allowPost,
     "language": language,
     "avatar_id": avatarId,
     "profile_image": profileImage,
     "user_code": userCode,
     "created_at": createdAt,
     "updated_at": updatedAt,
-    "role_name": roleName,
-    "name": name,
+    "from_registration": fromRegistration,
+    "language_name": languageName,
     "country_name": countryName,
-    "phone_code": phoneCode,
     "ou_name": ouName,
     "acronynms": acronynms,
     "ou_image": ouImage,
