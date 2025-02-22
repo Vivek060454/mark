@@ -3,6 +3,7 @@ import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/shared_preference.dart';
+import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
@@ -24,6 +25,7 @@ class LanguageScreenFromProfile extends StatefulWidget {
 
 class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
   final SelectLanguageAndAvatarController selectLanguageAndAvatarController = Get.find();
+  final BottomNavController bottomNavController = Get.find();
 
   @override
   void initState() {
@@ -192,6 +194,7 @@ class _LanguageScreenFromProfileState extends State<LanguageScreenFromProfile> {
                               languageName: selectLanguageAndAvatarController.selectedLanguage.value,
                               navigation: false,
                             );
+                             bottomNavController.updateBottomTabNames();
                           // }
                         },
                 ),
