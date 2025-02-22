@@ -91,10 +91,20 @@ class AppColors {
   static Color lightBlueGradient4 = const Color(0xFF6AC9CE);
   static Color connectionBg = const Color(0xFFFEF3F2);
 
+///map
+
+  static const Color latam = Color.fromRGBO(189, 122, 14, 1);
 
 
+  static const Color naou = Color.fromRGBO(0, 158, 166, 1);
+  static const Color afr = Color.fromRGBO(244, 0, 0, 1);
+  static const Color asp = Color.fromRGBO(218, 0, 175, 1);
+  static const Color inswa = Color.fromRGBO(215, 184, 91, 1);
 
-  // static Color transparent = Colors.transparent;
+  static const Color eme = Color.fromRGBO(1, 77, 78, 1);
+  static const Color jsk = Color.fromRGBO(19, 113, 255, 1);
+  static const Color gcm = Color.fromRGBO(0, 156, 49, 1);
+  static const Color eur = Color.fromRGBO(120, 81, 169, 1);
 
   /// border gradient
   static List<Color> borderGradient = <Color>[

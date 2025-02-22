@@ -895,9 +895,9 @@ class AppString {
   var forThoseLeadingTeamAndHostingQRCodeToLetOthersJoinTheirTeamOurBottlingPartnerSalesTeams =
       "For those leading a team and hosting\na QR code to let others join\ntheir team (e.g. Our Bottling Partner Sales\nteams).";
 
-  var useTheDropdownToInteract = "Use the dropdown to interact";
+  var useTheDropdownToInteract = "Tap to view country level";
   var clickARegionOrUseTheDropdownToInteract =
-      "Click a region or use the dropdown to interact";
+      "Back to global view";
 
   var justNow = "Just now";
   var minAgo = "min ago";

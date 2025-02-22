@@ -302,9 +302,9 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
           child: CustomPaint(
             painter: isCurrentExpanded ? BorderPainter(2) : BorderPainter(2),
             child: Padding(
-              padding: const EdgeInsets.only(top: 1, left: 6, right: 6),
+              padding: const EdgeInsets.only( left: 6, right: 6),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                 mainAxisAlignment: MainAxisAlignment.start,
 
                 children: [
                   Opacity(opacity: 0, child: IconWidget(image: icon)),
@@ -329,7 +329,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                     ],
                   ),
                   SizedBox(
-                    height: 4.dp,
+                    height: 1.dp,
                   ),
                   loading
                       ? const Padding(
@@ -949,7 +949,7 @@ class _BlinkingDotState extends State<BlinkingDot> with SingleTickerProviderStat
       builder: (context, child) {
         return Opacity(
           opacity: _opacityAnimation.value,
-          child: Image.asset(IconsAsset.dot, width: 9.dp, height: 9.dp),
+          child: Image.asset(IconsAsset.dot, width: 9.dp, height: 6.dp),
         );
       },
     );

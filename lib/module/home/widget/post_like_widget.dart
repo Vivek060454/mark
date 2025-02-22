@@ -29,9 +29,13 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
   void initState() {
     super.initState();
     _scrollController.addListener(() {
-      if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
-        if (homeController.commentHasMoreData.value && !homeController.isPostLikeLoading.value) {
-          homeController.getPostLikeListController(page: homeController.postCurrentPage.value, postId: widget.postId);
+      if (_scrollController.position.pixels ==
+          _scrollController.position.maxScrollExtent) {
+        if (homeController.commentHasMoreData.value &&
+            !homeController.isPostLikeLoading.value) {
+          homeController.getPostLikeListController(
+              page: homeController.postCurrentPage.value,
+              postId: widget.postId);
         }
       }
     });
@@ -68,7 +72,8 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
                 // homeController.isPostLikeLoading.value
                 // ? loadingWidget()
                 // :
-                (homeController.postLikeListModel.value.data?.data ?? []).isEmpty
+                (homeController.postLikeListModel.value.data?.data ?? [])
+                        .isEmpty
                     ? Center(
                         child: AppText(
                           text: AppString().newPost,
@@ -79,7 +84,9 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
                         ),
                       )
                     : CustomListView<PostLikeList>(
-                        listOfData: homeController.postLikeListModel.value.data?.data ?? [],
+                        listOfData:
+                            homeController.postLikeListModel.value.data?.data ??
+                                [],
                         itemBuilder: (context, postLike, index) {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 4),
@@ -100,7 +107,8 @@ class _PostLikeWidgetState extends State<PostLikeWidget> {
                                       Padding(
                                         padding: EdgeInsets.only(left: 8.dp),
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             AppText(
                                               text: postLike.name ?? '',

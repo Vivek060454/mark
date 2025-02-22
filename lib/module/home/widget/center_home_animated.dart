@@ -157,8 +157,10 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
                   selectedTab.value = 3;
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 3),
-                  margin: const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
+                  height: MediaQuery.of(context).size.height * 0.04,
+
+                  padding: const EdgeInsets.symmetric(horizontal: 13, ),
+                  margin: const EdgeInsets.symmetric(horizontal: 8, ),
                   decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
@@ -207,8 +209,10 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
                   selectedTab.value = 1;
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 19, vertical: 3),
-                  margin: const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
+                  height: MediaQuery.of(context).size.height * 0.04,
+
+                  padding: const EdgeInsets.symmetric(horizontal: 13, ),
+                  margin: const EdgeInsets.symmetric(horizontal: 8, ),
                   decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(
@@ -257,8 +261,10 @@ class _ScrollingContainerAnimationState extends State<ScrollingContainerAnimatio
                   selectedTab.value = 4;
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
-                  margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                  height: MediaQuery.of(context).size.height * 0.04,
+
+                  padding: const EdgeInsets.symmetric(horizontal: 13, ),
+                  margin: const EdgeInsets.symmetric(horizontal: 8, ),
                   decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(90)),
                   child: Center(
                     child: AppText(

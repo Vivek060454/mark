@@ -253,11 +253,11 @@ class MitDashboardController extends GetxController {
       case 1:
         getCountryApi(id);
         break;
-      case 2:
-        getThirdApi(id);
-        break;
-      case 3:
-        getFourthApi(id);
+      // case 2:
+      //   getThirdApi(id);
+      //   break;
+      // case 3:
+      //   getFourthApi(id);
         break;
       default:
         break;
@@ -265,9 +265,10 @@ class MitDashboardController extends GetxController {
   }
 
   void onItemTapped(int index, int id,String name) {
-    currentIndex.value = index;
+    currentIndex.value = -1;
     currentMap.value = name;
-    // currentStep.value++;
-    // fetchDataForStep(index, id);
+    currentStep.value++;
+
+    fetchDataForStep(index, id);
   }
 }

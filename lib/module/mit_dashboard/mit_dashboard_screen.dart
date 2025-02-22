@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/utils/strings_utils.dart';
+import 'package:mark_app/widgets/list_view.dart';
 
 import '../../helper/number_formatter.dart';
 import '../../utils/app_colors.dart';
@@ -29,14 +30,13 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
   // String header='Global';
   FixedExtentScrollController scrollController = FixedExtentScrollController();
 
-
   @override
   void initState() {
     super.initState();
-    scrollController = FixedExtentScrollController(initialItem:mitDashboardController.currentIndex.value);
+    scrollController = FixedExtentScrollController(
+        initialItem: mitDashboardController.currentIndex.value);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-
       mitDashboardController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.38;
       fetchInitialData();
@@ -45,12 +45,14 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
 
   void fetchInitialData() {
     mitDashboardController.currentIndex.value = 0;
-    mitDashboardController.currentMap.value=AppString().global;
-    // mitDashboardController.currentStep.value = 0;
+    mitDashboardController.currentMap.value = AppString().global;
+    mitDashboardController.currentStep.value = 0;
     // mitDashboardController.header.value = AppString().global;
 
     mitDashboardController.getOuApi();
+    scrollToTop();
   }
+
   void scrollToTop() {
     scrollController.animateToItem(
       0, // Scroll to first item
@@ -58,8 +60,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
       curve: Curves.easeInOut,
     );
     mitDashboardController.currentIndex.value = 0; // Update selected index
-    mitDashboardController.currentMap.value = mitDashboardController.ouDashboardModel.value.data?.first.name ?? "";
+    mitDashboardController.currentMap.value =
+        mitDashboardController.ouDashboardModel.value.data?.first.name ?? "";
   }
+
   @override
   Widget build(BuildContext context) {
     final double minHeight = MediaQuery.of(context).size.height * 0.38;
@@ -68,8 +72,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(MediaQuery.of(context).size.height*0.07),
-
+        preferredSize:
+            Size.fromHeight(MediaQuery.of(context).size.height * 0.07),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: AppBar(
@@ -78,12 +82,11 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
               backgroundColor: AppColors.white,
               leadingWidth: MediaQuery.of(context).size.width * 0.15,
               title: AppText(
-                text: AppString().markIsLive,
-                fontSize: 20.dp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.bottomTextColor,
-                fontFamily: AppString.tcccFontFamilyName
-              )),
+                  text: AppString().markIsLive,
+                  fontSize: 20.dp,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.bottomTextColor,
+                  fontFamily: AppString.tcccFontFamilyName)),
         ),
       ),
       body: GestureDetector(
@@ -114,7 +117,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         children: [
                           AppText(
                             text:
-                                '${mitDashboardController.header.value} ${AppString().executions}',
+                                '${mitDashboardController.currentStep.value == 0?mitDashboardController.header.value:mitDashboardController.currentMap.value} ${AppString().executions}',
                             fontWeight: FontWeight.w400,
                             fontSize: 12.dp,
                           ),
@@ -129,8 +132,13 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                           ),
                           Center(
                             child: IconWidget(
-                              image: getRegionImage(mitDashboardController.currentMap.value),
-                              width: MediaQuery.of(context).size.width,
+                              image:getRegionImage(
+                                  mitDashboardController.currentMap.value),
+                              imageColor: mitDashboardController.currentIndex.value == 0
+                                  ? null
+                                  : mitDashboardController.currentMap.value == AppString().jsk
+                                  ? null // Don't apply color if it's "jsk"
+                                  : getRegionColor(mitDashboardController.currentMap.value),                              width: MediaQuery.of(context).size.width,
                               height: MediaQuery.of(context).size.height * 0.32,
                             ),
                           )
@@ -160,24 +168,33 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
                       children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        mitDashboardController.currentIndex.value==0?Container():
-                        IconWidget(image: IconsAsset.backRound,onTap: (){
-                          mitDashboardController.currentIndex.value=0;
-                          mitDashboardController.currentMap.value=AppString().global;
-                          scrollToTop();
-                        },),
-                        AppText(text:mitDashboardController.currentIndex.value==0? AppString().useTheDropdownToInteract:AppString().clickARegionOrUseTheDropdownToInteract,
-
-                        fontSize: 12.dp,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.black4TextColor,
-                        )
-                      ],
-                    ),
-                        SizedBox(height: MediaQuery.of(context).size.height * 0.01,),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            mitDashboardController.currentStep.value == 0
+                                ? Container()
+                                : IconWidget(
+                                    image: IconsAsset.backRound,
+                                    onTap: () {
+                                      fetchInitialData();
+                                      scrollToTop();
+                                    },
+                                  ),
+                            AppText(
+                              text: mitDashboardController.currentIndex.value ==
+                                      0
+                                  ? AppString().useTheDropdownToInteract
+                                  : AppString()
+                                      .clickARegionOrUseTheDropdownToInteract,
+                              fontSize: 14.dp,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.black4TextColor,
+                            )
+                          ],
+                        ),
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.01,
+                        ),
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 300),
                           // margin: EdgeInsets.symmetric(horizontal: 16),
@@ -198,7 +215,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                           ),
                           child: mitDashboardController.isOuLoading.value
                               ? const CircularLoader()
-                              : (mitDashboardController.ouDashboardModel.value.data ??
+                              : (mitDashboardController
+                                              .ouDashboardModel.value.data ??
                                           [])
                                       .isEmpty
                                   ? Center(
@@ -208,7 +226,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                       fontWeight: FontWeight.w400,
                                     ))
                                   : Padding(
-                                      padding: const EdgeInsets.only(top: 16,left: 16,right: 16),
+                                      padding: const EdgeInsets.only(
+                                          top: 16, left: 16, right: 16),
                                       child: Column(
                                         children: [
                                           // Container(
@@ -231,71 +250,215 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                           //     ),
                                           //   ),
                                           // ),
+
+                                          Table(
+                                            children: [
+                                              TableRow(children: [
+                                                Align(
+                                                  alignment: Alignment.topLeft,
+                                                  child: AppText(
+                                                    text: mitDashboardController.currentStep.value == 0? '':mitDashboardController.currentMap.value,
+                                                    fontFamily:
+                                                        AppString.aBeeZeeFont,
+                                                    fontSize: 18.dp,
+                                                    textAlign: TextAlign.left,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: AppColors
+                                                        .black4TextColor,
+                                                  ),
+                                                ),
+                                                Center(
+                                                  child: AppText(
+                                                    text: 'Users',
+                                                    fontFamily:
+                                                        AppString.aBeeZeeFont,
+                                                    fontSize: 18.dp,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: AppColors
+                                                        .black4TextColor,
+                                                  ),
+                                                ),
+                                                Align(
+                                                  alignment: Alignment.topRight,
+                                                  child: AppText(
+                                                    text: 'Execution',
+                                                    fontFamily:
+                                                        AppString.aBeeZeeFont,
+                                                    fontSize: 18.dp,
+                                                    textAlign: TextAlign.right,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: AppColors
+                                                        .black4TextColor,
+                                                  ),
+                                                ),
+                                              ])
+                                            ],
+                                          ),
+
                                           Expanded(
                                             child: Padding(
-                                              padding: const EdgeInsets.only(bottom: 0),
-                                              child: ListWheelScrollView.useDelegate(
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 0),
+                                              child: ListWheelScrollView
+                                                  .useDelegate(
                                                 // controller: FixedExtentScrollController(
                                                 //   initialItem: mitDashboardController.currentIndex.value,
                                                 // ),
-                                                controller: scrollController, // Use persistent controller
+                                                controller: scrollController,
+                                                // Use persistent controller
 
-                                                itemExtent: 50, // Adjust item height
-                                                diameterRatio: 2,
+                                                itemExtent: 50,
+                                                // Adjust item height
+                                                diameterRatio:mitDashboardController
+                                                    .currentStep.value ==
+                                                    0? 2:9.5,
                                                 perspective: 0.002,
-                                                physics: const FixedExtentScrollPhysics(),
+                                                physics:
+                                                    const FixedExtentScrollPhysics(),
                                                 onSelectedItemChanged: (index) {
-                                                  mitDashboardController.currentIndex.value = index;
-                                                  mitDashboardController.currentMap.value=mitDashboardController.ouDashboardModel.value.data?[index].name??"";
+                                                  if (mitDashboardController
+                                                          .currentStep.value ==
+                                                      0) {
+                                                    mitDashboardController
+                                                        .currentIndex
+                                                        .value = index;
+                                                    mitDashboardController
+                                                            .currentMap.value =
+                                                        mitDashboardController
+                                                                .ouDashboardModel
+                                                                .value
+                                                                .data?[index]
+                                                                .name ??
+                                                            "";
+                                                  } else {}
                                                 },
-                                                childDelegate: ListWheelChildBuilderDelegate(
-                                                  childCount: mitDashboardController.ouDashboardModel.value.data?.length ?? 0,
-
+                                                childDelegate:
+                                                    ListWheelChildBuilderDelegate(
+                                                  childCount:
+                                                      mitDashboardController
+                                                              .ouDashboardModel
+                                                              .value
+                                                              .data
+                                                              ?.length ??
+                                                          0,
                                                   builder: (context, index) {
-                                                    bool isSelected = index == mitDashboardController.currentIndex.value;
-                                                    var item = mitDashboardController.ouDashboardModel.value.data?[index];
+                                                    bool isSelected = index ==
+                                                        mitDashboardController
+                                                            .currentIndex.value;
+                                                    var item =
+                                                        mitDashboardController
+                                                            .ouDashboardModel
+                                                            .value
+                                                            .data?[index];
 
                                                     return GestureDetector(
                                                       onTap: () {
-                                                        mitDashboardController.onItemTapped(
-                                                          index,
-                                                          item?.id ?? 0,
-                                                          item?.name ?? '',
-                                                        );
-                                                        mitDashboardController.currentIndex.value = index;
+                                                        if (mitDashboardController
+                                                                .currentStep
+                                                                .value ==
+                                                            0) {
+                                                          mitDashboardController
+                                                              .onItemTapped(
+                                                            index,
+                                                            item?.id ?? 0,
+                                                            item?.name ?? '',
+                                                          );
+                                                        } else {}
                                                       },
                                                       child: Container(
                                                         height: 36.dp,
-                                                        padding: const EdgeInsets.symmetric(horizontal: 32),
-                                                        margin: const EdgeInsets.symmetric(vertical: 8),
-                                                        decoration: BoxDecoration(
-                                                          color: isSelected ? AppColors.containerBgColor : AppColors.white,
-                                                          borderRadius: BorderRadius.circular(10),
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
+                                                                horizontal: 8),
+                                                        margin: const EdgeInsets
+                                                            .symmetric(
+                                                            vertical: 8),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: isSelected
+                                                              ? AppColors
+                                                                  .containerBgColor
+                                                              : AppColors.white,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(10),
                                                         ),
                                                         child: Center(
-                                                          child: Row(
-                                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                          child: Table(
                                                             children: [
-                                                              AppText(
-                                                                text: item?.name ?? '',
-                                                                fontFamily: AppString.aBeeZeeFont,
-                                                                fontSize: 18.dp,
-                                                                textAlign: TextAlign.center,
-                                                                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
-                                                                color: isSelected
-                                                                    ? AppColors.bottomTextColor
-                                                                    : AppColors.black4TextColor,
-                                                              ),
-                                                              AppText(
-                                                                text: '${item?.totalExecutions ?? 0}',
-                                                                fontFamily: AppString.aBeeZeeFont,
-                                                                fontSize: 18.dp,
-                                                                textAlign: TextAlign.center,
-                                                                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
-                                                                color: isSelected
-                                                                    ? AppColors.bottomTextColor
-                                                                    : AppColors.black4TextColor,
-                                                              ),
+                                                              TableRow(
+                                                                  children: [
+                                                                    Align(
+                                                                      alignment:
+                                                                          Alignment
+                                                                              .topLeft,
+                                                                      child:
+                                                                          AppText(
+                                                                        text: item?.name ??
+                                                                            '',
+                                                                        fontFamily:
+                                                                            AppString.aBeeZeeFont,
+                                                                        fontSize:
+                                                                            18.dp,
+                                                                        textAlign:
+                                                                            TextAlign.left,
+                                                                        overflow: TextOverflow.ellipsis,
+                                                                        maxLines: 1,
+                                                                        fontWeight: isSelected
+                                                                            ? FontWeight.w700
+                                                                            : FontWeight.w400,
+                                                                        color: isSelected
+                                                                            ? AppColors.bottomTextColor
+                                                                            : AppColors.black4TextColor,
+                                                                      ),
+                                                                    ),
+                                                                    Center(
+                                                                      child:
+                                                                          AppText(
+                                                                        text:
+                                                                            '${item?.totalUsers ?? 0}',
+                                                                        fontFamily:
+                                                                            AppString.aBeeZeeFont,
+                                                                        fontSize:
+                                                                            18.dp,
+                                                                        textAlign:
+                                                                            TextAlign.center,
+                                                                            overflow: TextOverflow.ellipsis,
+                                                                            maxLines: 1,
+                                                                        fontWeight: isSelected
+                                                                            ? FontWeight.w700
+                                                                            : FontWeight.w400,
+                                                                        color: isSelected
+                                                                            ? AppColors.bottomTextColor
+                                                                            : AppColors.black4TextColor,
+                                                                      ),
+                                                                    ),
+                                                                    Align(
+                                                                      alignment:
+                                                                          Alignment
+                                                                              .topRight,
+                                                                      child:
+                                                                          AppText(
+                                                                        text:
+                                                                            '${item?.totalExecutions ?? 0}',
+                                                                        fontFamily:
+                                                                            AppString.aBeeZeeFont,
+                                                                        fontSize:
+                                                                            18.dp,
+                                                                        textAlign:
+                                                                            TextAlign.right,
+                                                                            overflow: TextOverflow.ellipsis,
+                                                                            maxLines: 1,
+                                                                        fontWeight: isSelected
+                                                                            ? FontWeight.w700
+                                                                            : FontWeight.w400,
+                                                                        color: isSelected
+                                                                            ? AppColors.bottomTextColor
+                                                                            : AppColors.black4TextColor,
+                                                                      ),
+                                                                    ),
+                                                                  ])
                                                             ],
                                                           ),
                                                         ),
@@ -306,7 +469,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                               ),
                                             ),
                                           )
-
                                         ],
                                       ),
                                     ),
@@ -322,24 +484,25 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
       ),
     );
   }
+
   String getRegionImage(String regionName) {
     var appString = AppString(); // Create an instance
 
     if (regionName == appString.global) {
       return IconsAsset.global2;
-    } else if (regionName ==appString.inswa) {
+    } else if (regionName == appString.inswa) {
       return IconsAsset.inswa;
     } else if (regionName == appString.afr) {
       return IconsAsset.afr;
     } else if (regionName == appString.naou) {
       return IconsAsset.naou;
-    } else if (regionName ==appString.latam ) {
+    } else if (regionName == appString.latam) {
       return IconsAsset.latam;
     } else if (regionName == appString.eme) {
       return IconsAsset.eme;
     } else if (regionName == appString.asp) {
       return IconsAsset.asp;
-    } else if (regionName == appString.naou) {
+    } else if (regionName == appString.jsk) {
       return IconsAsset.jsk;
     } else if (regionName == appString.gcm) {
       return IconsAsset.gcm;
@@ -350,46 +513,69 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     }
   }
 
+  Color getRegionColor(String regionName) {
+    var appString = AppString(); // Create an instance
 
-  // String getRegionImage(String regionName) {
-  //   var appString = AppString(); // Create an instance of AppString
-  //
-  //   switch (regionName) {
-  //     case appString.global:
-  //       return IconsAsset.global2;
-  //     case "INSWA":
-  //       return IconsAsset.inswa;
-  //
-  //     case "AFR":
-  //       return IconsAsset.afr;
-  //
-  //     case "NAOU":
-  //       return IconsAsset.naou;
-  //
-  //     case "LATAM":
-  //       return IconsAsset.latam;
-  //
-  //     case "EME":
-  //       return IconsAsset.eme;
-  //
-  //     case "ASP":
-  //       return IconsAsset.asp;
-  //
-  //     case "JSK":
-  //       return IconsAsset.jsk;
-  //
-  //     case "GCM":
-  //       return IconsAsset.gcm;
-  //
-  //     case "EUR":
-  //       return IconsAsset.eur;
-  //
-  //     default:
-  //       return IconsAsset.global2;
-  //
-  //   }
-  // }
+    if (regionName == appString.inswa) {
+      return AppColors.inswa;
+    } else if (regionName == appString.afr) {
+      return AppColors.afr;
+    } else if (regionName == appString.naou) {
+      return AppColors.naou;
+    } else if (regionName == appString.latam) {
+      return AppColors.latam;
+    } else if (regionName == appString.eme) {
+      return AppColors.eme;
+    } else if (regionName == appString.asp) {
+      return AppColors.asp;
+    } else if (regionName == appString.jsk) {
+      return Colors.transparent;
+    } else if (regionName == appString.gcm) {
+      return AppColors.gcm;
+    } else if (regionName == appString.eur) {
+      return AppColors.eur;
+    } else {
+      return Colors.transparent;
+    }
+  }
 
 
-
+// String getRegionImage(String regionName) {
+//   var appString = AppString(); // Create an instance of AppString
+//
+//   switch (regionName) {
+//     case appString.global:
+//       return IconsAsset.global2;
+//     case "INSWA":
+//       return IconsAsset.inswa;
+//
+//     case "AFR":
+//       return IconsAsset.afr;
+//
+//     case "NAOU":
+//       return IconsAsset.naou;
+//
+//     case "LATAM":
+//       return IconsAsset.latam;
+//
+//     case "EME":
+//       return IconsAsset.eme;
+//
+//     case "ASP":
+//       return IconsAsset.asp;
+//
+//     case "JSK":
+//       return IconsAsset.jsk;
+//
+//     case "GCM":
+//       return IconsAsset.gcm;
+//
+//     case "EUR":
+//       return IconsAsset.eur;
+//
+//     default:
+//       return IconsAsset.global2;
+//
+//   }
+// }
 }
