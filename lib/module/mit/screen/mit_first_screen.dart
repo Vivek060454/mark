@@ -63,7 +63,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
 
   @override
   Widget build(BuildContext context) {
-    final double cardHeight = MediaQuery.of(context).size.height/2.9;
+    final double cardHeight = MediaQuery.of(context).size.height / 2.9;
     final double cardWidth = MediaQuery.of(context).size.width / 1.17;
 
     return Scaffold(
@@ -76,9 +76,10 @@ class _MitFirstScreenState extends State<MitFirstScreen>
             actions: const [MenuOption()],
             backgroundColor: AppColors.white,
             leadingWidth: MediaQuery.of(context).size.width * 0.8,
-
-            leading: Flexible(
+            leading: SizedBox(
+              width: MediaQuery.sizeOf(context).width,
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   AppText(
@@ -294,9 +295,9 @@ class _MitFirstScreenState extends State<MitFirstScreen>
               ),
             ),
             Padding(
-              padding:  EdgeInsets.only(left: 18.0,top: 32.dp),
+              padding: EdgeInsets.only(left: 18.0, top: 32.dp),
               child: SizedBox(
-                width: MediaQuery.sizeOf(context).width/5,
+                width: MediaQuery.sizeOf(context).width / 5,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -341,9 +342,9 @@ class _MitFirstScreenState extends State<MitFirstScreen>
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Padding(
-              padding:  EdgeInsets.only(right: 18.0,bottom: 32.dp),
+              padding: EdgeInsets.only(right: 18.0, bottom: 32.dp),
               child: SizedBox(
-                width: MediaQuery.sizeOf(context).width/5,
+                width: MediaQuery.sizeOf(context).width / 5,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
