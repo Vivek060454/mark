@@ -297,6 +297,30 @@ class Translations {
   String? yourPostIsBeenSharing;
   String? update;
   bool? wordAlign;
+  String? dashboardTutorialHeading;
+  String? markUpdates;
+  String? stayInformed;
+  String? engage;
+  String? newsAndUpdates;
+  String? exploreResources;
+  String? photoFilter;
+  String? filterImages;
+  String? tapToViewNews;
+  String? accessTraining;
+  String? viewWorldwideExecution;
+  String? scrollThrough;
+  String? uploadTaskImage;
+  String? referenceImage;
+  String? retakePhoto;
+  String? beforeImage;
+  String? translating;
+  String? others;
+  String? of;
+  String? link;
+  String? afterImage;
+  String? pleaseUploadImageWithAnswer;
+  String? thereAreNoTasksAddedInThisChannelYet;
+  String? areYouSureYouWantToExitTeam;
 
   Translations({
     this.home,
@@ -559,6 +583,30 @@ class Translations {
     this.yourPostIsBeenSharing,
     this.update,
     this.wordAlign,
+    this.dashboardTutorialHeading,
+    this.markUpdates,
+    this.stayInformed,
+    this.engage,
+    this.newsAndUpdates,
+    this.exploreResources,
+    this.photoFilter,
+    this.filterImages,
+    this.others,
+    this.link,
+    this.of,
+    this.tapToViewNews,
+    this.accessTraining,
+    this.translating,
+    this.viewWorldwideExecution,
+    this.scrollThrough,
+    this.uploadTaskImage,
+    this.referenceImage,
+    this.retakePhoto,
+    this.beforeImage,
+    this.afterImage,
+    this.pleaseUploadImageWithAnswer,
+    this.thereAreNoTasksAddedInThisChannelYet,
+    this.areYouSureYouWantToExitTeam,
   });
 
   factory Translations.fromJson(Map<String, dynamic> json) => Translations(
@@ -822,6 +870,30 @@ class Translations {
     yourPostIsBeenSharing: json["yourPostIsBeenSharing"],
     update: json["update"],
     wordAlign: json["Word_align"],
+    dashboardTutorialHeading: json["dashboardTutorialHeading"],
+    markUpdates: json["markUpdates"],
+    stayInformed: json["stayInformed"],
+    engage: json["engage"],
+    newsAndUpdates: json["newsAndUpdates"],
+    exploreResources: json["exploreResources"],
+    photoFilter: json["photoFilter"],
+    filterImages: json["filterImages"],
+    tapToViewNews: json["tapToViewNews"],
+    accessTraining: json["accessTraining"],
+    viewWorldwideExecution: json["viewWorldwideExecution"],
+    scrollThrough: json["scrollThrough"],
+    uploadTaskImage: json["uploadTaskImage"],
+    referenceImage: json["referenceImage"],
+    retakePhoto: json["retakePhoto"],
+    beforeImage: json["beforeImage"],
+    afterImage: json["afterImage"],
+    others: json["others"],
+    link: json["link"],
+    of: json["of"],
+    translating: json["translating"],
+    pleaseUploadImageWithAnswer: json["pleaseUploadImageWithAnswer"],
+    thereAreNoTasksAddedInThisChannelYet: json["thereAreNoTasksAddedInThisChannelYet"],
+    areYouSureYouWantToExitTeam: json["areYouSureYouWantToExitTeam"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -889,6 +961,7 @@ class Translations {
     "next": next,
     "randomize": randomize,
     "upload": upload,
+    "translating": translating,
     "saveAndContinue": saveAndContinue,
     "gallery": gallery,
     "camera": camera,
@@ -1085,5 +1158,28 @@ class Translations {
     "yourPostIsBeenSharing": yourPostIsBeenSharing,
     "update": update,
     "Word_align": wordAlign,
+    "dashboardTutorialHeading": dashboardTutorialHeading,
+    "markUpdates": markUpdates,
+    "stayInformed": stayInformed,
+    "engage": engage,
+    "newsAndUpdates": newsAndUpdates,
+    "exploreResources": exploreResources,
+    "photoFilter": photoFilter,
+    "filterImages": filterImages,
+    "tapToViewNews": tapToViewNews,
+    "accessTraining": accessTraining,
+    "viewWorldwideExecution": viewWorldwideExecution,
+    "scrollThrough": scrollThrough,
+    "uploadTaskImage": uploadTaskImage,
+    "referenceImage": referenceImage,
+    "retakePhoto": retakePhoto,
+    "beforeImage": beforeImage,
+    "afterImage": afterImage,
+    "others": others,
+    "link": link,
+    "of": of,
+    "pleaseUploadImageWithAnswer": pleaseUploadImageWithAnswer,
+    "thereAreNoTasksAddedInThisChannelYet": thereAreNoTasksAddedInThisChannelYet,
+    "areYouSureYouWantToExitTeam": areYouSureYouWantToExitTeam,
   };
 }

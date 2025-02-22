@@ -264,6 +264,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                                 .isNotEmpty) {
                                               if (widget.isEdit) {
                                                 // Get.forceAppUpdate();
+                                                mitController.currentTaskPage = 0;
                                                 Get.back();
 
                                                 if (mitController.editFormDataModel.value.orders!.channelId
@@ -272,6 +273,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
                                                   getEditApiCall(isEdit: true);
                                                 }
                                               } else {
+                                                mitController.currentTaskPage = 0;
                                                 Get.back();
                                                 Get.to(TaskFormScreenV2(
                                                   isEdit: widget.isEdit,
