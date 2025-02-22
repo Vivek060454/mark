@@ -256,7 +256,7 @@ class AppString {
   var task = _languageAndAvatarController.changeLanguageModel.value.translations?.task ?? "Task";
   var adventure = _languageAndAvatarController.changeLanguageModel.value.translations?.adventure ?? 'Adventure ';
   var beginsNow = _languageAndAvatarController.changeLanguageModel.value.translations?.beginsNow ?? 'begins now.';
-  var spottedGreatExecution = _languageAndAvatarController.changeLanguageModel.value.translations?.teamS ??
+  var spottedGreatExecution = _languageAndAvatarController.changeLanguageModel.value.translations?.spottedGreatExecution ??
       "Spotted a great execution? Share it with everyone!";
   var uploadAPic = _languageAndAvatarController.changeLanguageModel.value.translations?.uploadAPic ?? 'Upload a Pic';
   var onTheGo = _languageAndAvatarController.changeLanguageModel.value.translations?.onTheGo ?? 'On The Go';
