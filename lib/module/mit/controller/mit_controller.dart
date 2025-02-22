@@ -907,12 +907,13 @@ class MitController extends GetxController {
         AppSnackBar.noInterNetSnackBar();
         isChannelLoading.value = false;
         errorInApiCall.value = true;
-        fetchLocalChannelData();
+        // fetchLocalChannelData();
       } else {
         final response = await MitService.teamMemberService(rlId: rlID.toString());
         if (response.statusCode == 200) {
           final json = jsonDecode(utf8.decode(response.bodyBytes));
           log("getChannelDataApi json:--> $json");
+          print('getRlId --- ${AppSharedPreference.getRlId}');
           if (json['status'] == 'success') {
             teamMemberModel.value = TeamMemberModel.fromJson(json);
             errorInApiCall.value = false;

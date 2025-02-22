@@ -107,8 +107,8 @@ class SelectLanguageAndAvatarService {
   /// onboard api
   static Future<http.Response> verifyOnBoardProcessService() async {
     try {
-      final headers = {'Accept': 'application/json', 'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
-      log('headers -- ${AppSharedPreference.getUserId} --- ${headers}');
+      final headers = {'Authorization': 'Bearer ${AppSharedPreference.jwtToken}'};
+      log('headers --${headers}');
       final response =
           await _networkAPICall.get(AppConfig.onboardApi, header: headers);
       log('verifyOnBoardProcessService -- ${response.body}');

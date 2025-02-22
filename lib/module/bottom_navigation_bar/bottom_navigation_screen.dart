@@ -190,7 +190,7 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
                                 //         ? SummaryScreen()
                                 //         : selectedTab.value == 2
                                 ? mitController.roleId.value
-                                    ? const MitFirstScreen()
+                                    ? const SummaryScreen()
                                     : const MitFirstScreen()
                                 : selectedTab.value == 2
                                     ? const MitDashboardScreen()

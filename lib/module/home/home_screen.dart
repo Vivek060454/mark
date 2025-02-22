@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen>
   final MitController mitController = Get.find();
   final ScrollController _scrollController = ScrollController();
   final GlobalKey appBarKey = GlobalKey();
-  final TypingController typingController = Get.put(TypingController());
+  final TypingController typingController = Get.find();
   late TutorialCoachMark tutorialCoachMark;
   final GlobalKey _newsAndUpdatesKey = GlobalKey();
   final GlobalKey _dashboardKey = GlobalKey();

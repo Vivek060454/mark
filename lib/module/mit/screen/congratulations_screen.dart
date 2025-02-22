@@ -51,7 +51,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
   navigateToBottom() async {
     await Future.delayed(const Duration(seconds: 4));
     if (_isMounted) {
-      Get.offNamed(Routes.bottomNavigationScreen);
+      Get.offAllNamed(Routes.bottomNavigationScreen);
     }
   }
 

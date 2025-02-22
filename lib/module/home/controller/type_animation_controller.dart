@@ -16,6 +16,7 @@ class TypingController extends GetxController {
   }
 
   void startTypingEffect() async {
+    displayedText.value = "";
     while (true) {
       for (currentHintIndex = 0; currentHintIndex < hintTexts.length; currentHintIndex++) {
         for (charIndex = 0; charIndex <= hintTexts[currentHintIndex].length; charIndex++) {
