@@ -295,12 +295,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
       child: Column(
         children: [
           MyRippleEffectWidget(
-              child: AppText(
-            text: title,
-            fontSize: 16.dp,
-            fontWeight: FontWeight.w500,
-            fontFamily: AppString.interFont,
-          )),
+              child: IntrinsicWidth(
+                child: Center(
+                  child: AppText(
+                              text: title,
+                              fontSize: 16.dp,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: AppString.interFont,
+                            ),
+                ),
+              )),
           status
               ? Container(
                   margin: const EdgeInsets.only(top: 8),
@@ -311,11 +317,17 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       borderRadius: const BorderRadius.only(
                           bottomRight: Radius.circular(8),
                           bottomLeft: Radius.circular(8))),
-                  child: AppText(
-                    text: title,
-                    fontSize: 16.dp,
-                    fontWeight: FontWeight.w500,
-                    fontFamily: AppString.interFont,
+                  child: IntrinsicWidth(
+                    child: Center(
+                      child: AppText(
+                        text: title,
+                        fontSize: 16.dp,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        fontWeight: FontWeight.w500,
+                        fontFamily: AppString.interFont,
+                      ),
+                    ),
                   ),
                 )
               : Container(

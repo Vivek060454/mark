@@ -368,10 +368,10 @@ class AppString {
   var enterEmail = 'Enter email';
 
   ///notification
-  var notification = "Notification";
-  var all = 'All';
-  var unread = 'Unread';
-  var read = 'Read';
+  var notification = _languageAndAvatarController.changeLanguageModel.value.translations?.notification ??  "Notification";
+  var all = _languageAndAvatarController.changeLanguageModel.value.translations?.all ??  'All';
+  var unread = _languageAndAvatarController.changeLanguageModel.value.translations?.unread ??  'Unread';
+  var read = _languageAndAvatarController.changeLanguageModel.value.translations?.read ??  'Read';
 
   /// chat room
   var oneNetworkOneWeekTrueGlobalImpact = 'ONE NETWORK, ONE WEEK, TRUE GLOBAL IMPACT.';
