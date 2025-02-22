@@ -73,15 +73,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Stack(
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Obx(
-                  () => Row(
+      body: Stack(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Obx(
+                () => Padding(
+                  padding: const EdgeInsets.only(left: 16,right: 16,top: 16),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       MyRippleEffectWidget(
@@ -138,26 +138,36 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     ],
                   ),
                 ),
-                const Divider(
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+
+                child: const Divider(
                   height: 0,
                   color: AppColors.outlineColor,
                   thickness: 1,
                 ),
-              Obx(()=>  notificationController.isNotificationOnceLoading.value
-                  ? Container()
-                  : (notificationController.notificationModel.value.data?.data ??
-                  [])
-                  .isEmpty
-                  ? Center(
-                child: AppText(
+              ),
+            Obx(()=>  notificationController.isNotificationOnceLoading.value
+                ? Container()
+                : (notificationController.notificationModel.value.data?.data ??
+                [])
+                .isEmpty
+                ? Padding(
+                  padding: const EdgeInsets.only(top: 56,left: 16,right: 16),
+                  child: Center(
+                                child: AppText(
                   text: AppString().noDataFound,
                   fontWeight: FontWeight.w400,
                   fontSize: 17.dp,
                   textAlign: TextAlign.center,
                   letterSpacing: 0.5,
-                ),
-              )
-                  : Expanded(
+                                ),
+                              ),
+                )
+                : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Expanded(
                   child: CustomListView<NotificationList>(
                       listOfData:notificationController.notificationModel.value.data?.data??[],
                       padding: EdgeInsets.zero,
@@ -265,16 +275,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             )
                           ],
                         );
-                      })),),
+                      })),
+                ),),
 
-              ],
-            ),
-            Obx(()=> (notificationController.isNotificationOnceLoading.value)?
-          Container(
-      color: AppColors.redLightShadeColor.withOpacity(0.6),
-        child: const CircularLoader()):const SizedBox())
-          ],
-        ),
+            ],
+          ),
+          Obx(()=> (notificationController.isNotificationOnceLoading.value)?
+        Container(
+            color: AppColors.redLightShadeColor.withOpacity(0.6),
+      child: const CircularLoader()):const SizedBox())
+        ],
       ),
     );
   }
