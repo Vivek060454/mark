@@ -31,6 +31,7 @@ class MitController extends GetxController {
   RxList<bool>? isExpand = <bool>[].obs;
   RxList<RxString> answerList = <RxString>[RxString('')].obs;
   RxString imageSelected = ''.obs;
+  int currentTaskPage = 0;
   RxInt channelIndex = (-1).obs;
   RxBool isConnectWithRlLoading = false.obs;
   RxBool roleId = false.obs;

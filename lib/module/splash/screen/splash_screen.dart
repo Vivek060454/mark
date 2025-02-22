@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
+import 'package:mark_app/module/home/controller/type_animation_controller.dart';
 import 'package:mark_app/module/splash/controller/splash_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -26,10 +28,15 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   final SplashController splashController = Get.find();
   late List<Offset> points;
   bool loading = false;
+  final BottomNavController bottomNavController = Get.find();
+  final TypingController typingController = Get.find();
   @override
   void initState() {
     super.initState();
     splashController.openScreen();
+    updateLanguageData();
+    // WidgetsBinding.instance.addPostFrameCallback((_) => );
+
     // Future.delayed(Duration(seconds: 3), () {
     //           splashController.openScreen();
     //         });
@@ -118,7 +125,15 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     screenWidth = MediaQuery.of(context).size.width;
     // _updatePoints();
   }
-
+  updateLanguageData() async {
+    // _languageController.getLanguageDataFromLocalDb();
+    await Future.delayed(const Duration(seconds: 2));
+    bottomNavController.updateBottomTabNames();
+    typingController.hintTexts.clear();
+    typingController.hintTexts.add("${AppString().whatOnYourMind}...");
+    typingController.hintTexts.add('${AppString().shareItWithEveryone}...');
+    print('AppString().whatOnYourMind --- ${AppString().whatOnYourMind}');
+  }
   @override
   void dispose() {
     // _controller.dispose();

@@ -12,6 +12,7 @@ import 'package:mark_app/model/edit_channel_data_model.dart';
 import 'package:mark_app/model/outlet_model.dart';
 import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/mit/controller/mit_controller.dart';
+import 'package:mark_app/module/mit/widget/translate_text.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
 import 'package:mark_app/utils/launc_url.dart';
@@ -43,7 +44,6 @@ class TaskFormScreenV2 extends StatefulWidget {
 class TaskFormScreenV2State extends State<TaskFormScreenV2> {
   final MitController mitController = Get.find();
   late PageController _pageController;
-  int currentPage = 0;
   SwiperController _swiperController = SwiperController();
 
   @override
@@ -424,13 +424,13 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                             itemCount: mitController.channelDataModel.value.data?[mitController.channelIndex.value]
                                     .milestones?.length ??
                                 0,
-                            index: currentPage,
+                            index: mitController.currentTaskPage,
                             onIndexChanged: (int index) {
                               setState(() {
                                 // Flip the new card
-                                mitController.isExpand?[currentPage] = false; // Reset previous card
-                                currentPage = index;
-                                mitController.isExpand?[currentPage] = false; // Flip new card
+                                mitController.isExpand?[mitController.currentTaskPage] = false; // Reset previous card
+                                mitController.currentTaskPage = index;
+                                mitController.isExpand?[mitController.currentTaskPage] = false; // Flip new card
                               });
 
                               // isExpand?[index] = false;
@@ -528,6 +528,7 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                           children: [
                                             Column(
                                               mainAxisAlignment: MainAxisAlignment.end,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 AppText(
                                                   text: '${AppString().task} ${index + 1}',
@@ -617,11 +618,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                         ],
                                       ),
                                       const SizedBox(height: 5),
-                                      AppText(
+                                      TranslateAppText(
                                         text: data?.title ?? "",
                                         fontWeight: FontWeight.w400,
                                         fontSize: 14.dp,
                                         color: AppColors.bottomTextColor,
+                                        showLoadingIfNotCached: true,
                                       ),
                                       const SizedBox(height: 5),
                                       Row(
@@ -1010,14 +1012,14 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                                       duration: const Duration(milliseconds: 300),
                                       tween: Tween<double>(
                                         begin: 1.0,
-                                        end: index == currentPage ? 1.3 : 1.0,
+                                        end: index == mitController.currentTaskPage ? 1.3 : 1.0,
                                       ),
                                       builder: (context, scale, child) {
                                         return Transform.scale(
                                           scale: scale,
                                           child: Container(
-                                            width: index == currentPage ? 25 : 22,
-                                            height: index == currentPage ? 25 : 22,
+                                            width: index == mitController.currentTaskPage ? 25 : 22,
+                                            height: index == mitController.currentTaskPage ? 25 : 22,
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
                                               color: (data?.taskTypeId.toString() == '1' ||
@@ -1401,11 +1403,12 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               ),
             ),
             const SizedBox(width: 10),
-            AppText(
+            TranslateAppText(
               text: title,
               fontWeight: FontWeight.w400,
               fontSize: 15.dp,
               color: AppColors.lightTextColor,
+              showLoadingIfNotCached: false,
             ),
             const SizedBox(width: 10),
           ],
