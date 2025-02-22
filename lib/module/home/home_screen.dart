@@ -113,9 +113,9 @@ class _HomeScreenState extends State<HomeScreen>
     debugPrint("Deep Link Received: $uri");
     List<String> segments = uri.pathSegments;
     if (segments.length >= 3) {
-      String firstSegment = segments[segments.length - 3]; // "post" or "connecthub"
-      String executionSegment = segments[segments.length - 2]; // "0" or "1"
-      String idSegment = segments.last; // ID (e.g., "531")
+      String firstSegment = segments[segments.length - 3];
+      String executionSegment = segments[segments.length - 2];
+      String idSegment = segments.last;
 
       int id = int.tryParse(idSegment) ?? 0;
       bool isNavigatedFromExecution = executionSegment == "0" ? false : true;
@@ -258,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen>
                       margin: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 0),
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 2, vertical: 8),
+                          horizontal: 2, ),
                       decoration: BoxDecoration(
                           border: Border.all(
                               color: AppColors.red, width: 2),
@@ -276,8 +276,8 @@ class _HomeScreenState extends State<HomeScreen>
                                 File(AppSharedPreference
                                     .getOfflineOuImage ??
                                     ''),
-                                height: 19.dp,
-                                width: 19.dp,
+                                height: 22.dp,
+                                width: 22.dp,
                                 errorBuilder: (context, error,
                                     stackTrace) =>
                                     squareNetworkCacheImgWidget(

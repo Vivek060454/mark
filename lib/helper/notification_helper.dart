@@ -7,6 +7,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+import '../module/home/post_detail.dart';
 
 
 class NotificationServices {
@@ -163,7 +167,12 @@ class NotificationServices {
 
   void handleMessage(BuildContext context, RemoteMessage message) {
     print("efr${message.data}");
-    if(message.data['type'] =='abc'){
+    if(message.data['type'] =='post'){
+      Get.to(() => PostDetailScreen(
+        postId: message.data['id'],
+        isNavigatedFromExecution: message.data['isNavigateFromExecution'],
+        postType: 2, // Adjust as needed
+      ));
       // Navigator.push(context,
       //     MaterialPageRoute(builder: (context) => MessageScreen(
       //       //id: message.data['id'] ,
