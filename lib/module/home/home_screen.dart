@@ -947,7 +947,7 @@ class HomeTutorialHelper {
                   controller.skip();
                 },
                 child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.2,
+                  width: MediaQuery.of(context).size.width * 0.25,
                   child: Center(
                     child: AppText(
                       text: AppString().skip,
@@ -981,7 +981,7 @@ class HomeTutorialHelper {
                   ),
                 ),
                 child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.2,
+                  width: MediaQuery.of(context).size.width * 0.25,
                   child: Center(
                     child: AppText(
                       text: isLast ? AppString().continue1 : AppString().next,

@@ -22,7 +22,7 @@ class AppString {
   var myMark = "My MARK";
   var dashboard = 'Dashboard';
   var photos = 'Photos';
-  var explore = 'Explore';
+  var explore =_languageAndAvatarController.changeLanguageModel.value.translations?.explore ?? 'Explore';
 
   /// other words
   var success = _languageAndAvatarController.changeLanguageModel.value.translations?.success ??'Success';
@@ -266,7 +266,7 @@ class AppString {
   var fourByFour = "4 / 4";
   var showQrcodeToTeamMembers = "Show QR-code to add team members";
   var barcodeToTeamMembers = "Show QR-code to add team members";
-  var skip = 'Skip';
+  var skip =_languageAndAvatarController.changeLanguageModel.value.translations?.skip ?? 'Skip';
   var yourTeamMembers = "Your team members";
   var yourActivitySummary = "Your activity summary";
   var dashboardTutorialHeading = "Dashboard";
@@ -326,7 +326,7 @@ class AppString {
   var hashtag = "hashtag";
   var live1 = "Live";
   /// connect hub
-  var details = 'Details';
+  var details =_languageAndAvatarController.changeLanguageModel.value.translations?.details ?? 'Details';
 
   /// camera
   var noBackCameraFound = 'No back camera found';

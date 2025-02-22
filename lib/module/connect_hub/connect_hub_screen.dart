@@ -92,6 +92,8 @@ class _ConnectHubScreenState extends State<ConnectHubScreen> {
                 text: AppString().explore,
                 fontSize: 22.dp,
                 fontWeight: FontWeight.w600,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 fontFamily: AppString.tcccFontFamilyName,
               ),
             )),
@@ -347,11 +349,18 @@ class ConnectHubTutorialHelper {
                 onPressed: () {
                   controller.skip();
                 },
-                child: AppText(
-                  text: AppString().skip,
-                  color: AppColors.blackTextColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.25,
+                  child: Center(
+                    child: AppText(
+                      text: AppString().skip,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      color: AppColors.blackTextColor,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
               SizedBox(
@@ -372,9 +381,16 @@ class ConnectHubTutorialHelper {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: AppText(
-                  text: isLast ? AppString().finish : AppString().next,
-                  color: AppColors.white,
+                child:  SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.25,
+                  child: Center(
+                    child: AppText(
+                      text: isLast ? AppString().finish : AppString().next,
+                      color: AppColors.white,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ),
               ),
             ],
