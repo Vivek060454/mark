@@ -63,7 +63,7 @@ class _MitFirstScreenState extends State<MitFirstScreen>
 
   @override
   Widget build(BuildContext context) {
-    final double cardHeight = MediaQuery.of(context).size.height * 0.32;
+    final double cardHeight = MediaQuery.of(context).size.height/2.9;
     final double cardWidth = MediaQuery.of(context).size.width / 1.17;
 
     return Scaffold(
@@ -295,26 +295,29 @@ class _MitFirstScreenState extends State<MitFirstScreen>
             ),
             Padding(
               padding:  EdgeInsets.only(left: 18.0,top: 32.dp),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AppText(
-                    text: AppString().uploadAPic,
-                    fontSize: 14.dp,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ),
-                  AppText(
-                    text: AppString().onTheGo,
-                    fontSize: 11.dp,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  const SizedBox(height: 4),
-                  Transform.scale(
-                      scale: isUploadOnTop ? _scaleAnimation.value : 0.7,
-                      child: SvgPicture.asset(IconsAsset.arrowDown)),
-                ],
+              child: SizedBox(
+                width: MediaQuery.sizeOf(context).width/5,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AppText(
+                      text: AppString().uploadAPic,
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: AppString.tcccFontFamilyName,
+                    ),
+                    AppText(
+                      text: AppString().onTheGo,
+                      fontSize: 11.dp,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    const SizedBox(height: 4),
+                    Transform.scale(
+                        scale: isUploadOnTop ? _scaleAnimation.value : 0.7,
+                        child: SvgPicture.asset(IconsAsset.arrowDown)),
+                  ],
+                ),
               ),
             ),
           ],
@@ -339,26 +342,29 @@ class _MitFirstScreenState extends State<MitFirstScreen>
           children: [
             Padding(
               padding:  EdgeInsets.only(right: 18.0,bottom: 32.dp),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Transform.scale(
-                      scale: isUploadOnTop ? 0.7 : _scaleAnimation.value,
-                      child: SvgPicture.asset(IconsAsset.arrowUp)),
-                  const SizedBox(height: 4),
-                  AppText(
-                    text: AppString().joinTeam,
-                    fontSize: 14.dp,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: AppString.tcccFontFamilyName,
-                  ),
-                  AppText(
-                    text: AppString().toParticipate,
-                    fontWeight: FontWeight.w400,
-                    fontSize: 11.dp,
-                  ),
-                ],
+              child: SizedBox(
+                width: MediaQuery.sizeOf(context).width/5,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Transform.scale(
+                        scale: isUploadOnTop ? 0.7 : _scaleAnimation.value,
+                        child: SvgPicture.asset(IconsAsset.arrowUp)),
+                    const SizedBox(height: 4),
+                    AppText(
+                      text: AppString().joinTeam,
+                      fontSize: 14.dp,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: AppString.tcccFontFamilyName,
+                    ),
+                    AppText(
+                      text: AppString().toParticipate,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 11.dp,
+                    ),
+                  ],
+                ),
               ),
             ),
             Expanded(
