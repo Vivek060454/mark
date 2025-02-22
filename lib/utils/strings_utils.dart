@@ -523,11 +523,11 @@ class AppString {
 
   var noCommentFound =
       _languageAndAvatarController.changeLanguageModel.value.translations?.completed1 ?? 'No Comments Yet';
-  var yes = 'Yes';
-  var no = 'No';
-  var deleteConfirmation = "Are you sure you want to delete?";
-  var confirmation = "Confirm Deletion";
-  var confirm = "Confirm";
+  var yes = _languageAndAvatarController.changeLanguageModel.value.translations?.yes ??'Yes';
+  var no = _languageAndAvatarController.changeLanguageModel.value.translations?.no ??'No';
+  var deleteConfirmation = _languageAndAvatarController.changeLanguageModel.value.translations?.deleteConfirmation ??"Are you sure you want to delete?";
+  var confirmation = _languageAndAvatarController.changeLanguageModel.value.translations?.confirmation ??"Confirm Deletion";
+  var confirm = _languageAndAvatarController.changeLanguageModel.value.translations?.confirm ??"Confirm";
 
   /// select role
   var markParticipant = 'MARK PARTICIPANT';

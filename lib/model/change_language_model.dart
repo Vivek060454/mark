@@ -316,6 +316,11 @@ class Translations {
   String? translating;
   String? others;
   String? of;
+  String? yes;
+  String? no;
+  String? deleteConfirmation;
+  String? confirmation;
+  String? confirm;
   String? link;
   String? afterImage;
   String? pleaseUploadImageWithAnswer;
@@ -607,6 +612,11 @@ class Translations {
     this.pleaseUploadImageWithAnswer,
     this.thereAreNoTasksAddedInThisChannelYet,
     this.areYouSureYouWantToExitTeam,
+    this.yes,
+    this.no,
+    this.deleteConfirmation,
+    this.confirmation,
+    this.confirm,
   });
 
   factory Translations.fromJson(Map<String, dynamic> json) => Translations(
@@ -894,6 +904,11 @@ class Translations {
     pleaseUploadImageWithAnswer: json["pleaseUploadImageWithAnswer"],
     thereAreNoTasksAddedInThisChannelYet: json["thereAreNoTasksAddedInThisChannelYet"],
     areYouSureYouWantToExitTeam: json["areYouSureYouWantToExitTeam"],
+    yes: json["yes"],
+    no: json["no"],
+    deleteConfirmation: json["deleteConfirmation"],
+    confirmation: json["confirmation"],
+    confirm: json["confirm"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -1181,5 +1196,10 @@ class Translations {
     "pleaseUploadImageWithAnswer": pleaseUploadImageWithAnswer,
     "thereAreNoTasksAddedInThisChannelYet": thereAreNoTasksAddedInThisChannelYet,
     "areYouSureYouWantToExitTeam": areYouSureYouWantToExitTeam,
+    "yes": yes,
+    "no": no,
+    "deleteConfirmation": deleteConfirmation,
+    "confirmation": confirmation,
+    "confirm": confirm,
   };
 }
