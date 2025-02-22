@@ -111,9 +111,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   void openAppLink(Uri uri) {
     debugPrint("Deep Link Received: $uri");
-
     List<String> segments = uri.pathSegments;
-
     if (segments.length >= 3) {
       String firstSegment = segments[segments.length - 3]; // "post" or "connecthub"
       String executionSegment = segments[segments.length - 2]; // "0" or "1"
@@ -136,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen>
             Future.delayed(const Duration(milliseconds: 500), () => openAppLink(uri));
           }
         });
-      } else if (firstSegment == "connecthub") {
+      } else if (firstSegment == "connectHub") {
         Future.delayed(const Duration(seconds: 1), () {
           if (Get.context != null) {
             debugPrint("Navigating to ConnectHubDetail...");
