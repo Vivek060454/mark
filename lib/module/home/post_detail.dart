@@ -65,6 +65,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     super.initState();
   }
 
+
+
+
   @override
   void dispose() {
 
@@ -481,7 +484,11 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                                                 '',
                                             homeController.postDetailModel.value
                                                     .data?.postUrl ??
-                                                '');
+                                                '',
+                                            homeController.postDetailModel.value
+                                            .data?.id ??
+                                        0,widget.postType==1?true:false,"post"
+                                        );
                                         if (widget.postType == 1) {
                                           widget.post?.shares =
                                               widget.post!.shares! + 1;

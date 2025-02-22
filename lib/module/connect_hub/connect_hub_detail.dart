@@ -263,7 +263,11 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                                     downloadAndShareImage(
                                         connectHubController.connectHubDetailModel.value.data?.file ?? '',
                                         connectHubController.connectHubDetailModel.value.data?.headline ?? '',
-                                        '');
+                                        '',
+                                      connectHubController.connectHubDetailModel.value.data?.id ?? 0,
+
+true,"connectHub"
+                                    );
                                   },
                                   child: Container(
                                     margin: const EdgeInsets.only(top: 6),

@@ -551,29 +551,30 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
 }
 
 Future<void> downloadAndShareImage(
-    String? imageUrl, String? caption, String? postUrl) async {
-  if (imageUrl == null || imageUrl.isEmpty) {
-    print('Invalid image URL');
-    return;
-  }
-
+    String? imageUrl, String? caption, String? postUrl, int? id, bool navi, String type) async {
   try {
-    final response = await http.get(Uri.parse(imageUrl));
+    String shareText = '${caption ?? ''}\n${AppConfig.BASE_URL}$type/${navi ? 1 : 0}/$id';
 
-    if (response.statusCode == 200) {
-      final directory = await getTemporaryDirectory();
-      final filePath = '${directory.path}/shared_image.jpg';
+    if (imageUrl != null && imageUrl.isNotEmpty) {
+      final response = await http.get(Uri.parse(imageUrl));
 
-      final file = File(filePath);
-      await file.writeAsBytes(response.bodyBytes);
+      if (response.statusCode == 200) {
+        final directory = await getTemporaryDirectory();
+        final filePath = '${directory.path}/shared_image.jpg';
 
-      final xFile = XFile(filePath);
-      await Share.shareXFiles([xFile],
-          text: '${caption ?? ''}\n${postUrl ?? ''}');
-    } else {
-      // print('Failed to download image: ${response.statusCode}');
+        final file = File(filePath);
+        await file.writeAsBytes(response.bodyBytes);
+
+        final xFile = XFile(filePath);
+        await Share.shareXFiles([xFile], text: shareText);
+        return;
+      }
     }
+
+    // If no image or failed to download, share text only
+    await Share.share(shareText);
   } catch (e) {
     print('Error downloading or sharing the image: $e');
   }
 }
+

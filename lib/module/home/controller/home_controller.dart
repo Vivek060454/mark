@@ -1311,6 +1311,7 @@ class HomeController extends GetxController {
         result = await FilePicker.platform.pickFiles(
           type: FileType.video,
           allowMultiple: true,
+          allowedExtensions: ['mp4']
         );
 
         if (result != null || result!.files.isNotEmpty) {

@@ -1060,7 +1060,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                           '',
                                                                       gallery.caption ??
                                                                           '',
-                                                                      '');
+                                                                      '',
+                                                                  gallery.id??0,true,"post"
+                                                                  );
                                                                 },
                                                                 child: Container(
                                                                     padding:

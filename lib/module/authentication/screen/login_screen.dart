@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:crisp_chat/crisp_chat.dart';
 import 'package:flutter/foundation.dart';
@@ -20,6 +22,7 @@ import 'package:mark_app/widgets/custom_button.dart';
 import 'package:mark_app/widgets/icon_widget.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
+import 'package:upgrader/upgrader.dart';
 
 import '../../../utils/navigation/navigation.dart';
 
@@ -157,301 +160,308 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
     return Scaffold(
       backgroundColor: AppColors.white,
       resizeToAvoidBottomInset: true,
-      body: SafeArea(
-        child: Stack(
-          children: [
-            MediaQuery.of(context).viewInsets.bottom > 0
-                ? SizedBox()
-                : Positioned(
-                    child: SvgPicture.asset(
-                    LineAsset.login,
-                    width: MediaQuery.of(context).size.width,
-                  )),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // SizedBox(height: 4.h),
-                Padding(
-                  padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).size.height * 0.09, left: MediaQuery.of(context).size.width * 0.03),
-                  child: IconWidget(
-                    image: IconsAsset.mark,
-                    width: MediaQuery.of(context).size.width * 0.45,
-                  ),
-                ),
-                // Expanded(
-                //   child: LineAnimation(
-                //     points: points,
-                //     animation: _animation,
-                //     color1: AppColors.redGradient1,
-                //     color2: AppColors.orangeGradient2,
-                //     color3: AppColors.lightBlueGradient4,
-                //   ),
-                // ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: AppText(
-                    text: AppString().signInToYourAccount,
-                    fontSize: 16.dp,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: AppString.tcccFontFamilyName,
-                    color: AppColors.blackHeading,
-                  ),
-                ),
-                SizedBox(height: 2.4.h),
-                Obx(
-                  () => Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: const BorderRadius.only(
-                        topRight: Radius.circular(10),
-                        topLeft: Radius.circular(10),
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.black.withOpacity(0.2),
-                          spreadRadius: 1,
-                          blurRadius: 8,
-                          offset: const Offset(0, -1),
-                        ),
-                      ],
+      body:
+      UpgradeAlert(
+      upgrader: Upgrader(durationUntilAlertAgain: const Duration(seconds: 2)),
+    dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material,
+    barrierDismissible: false,
+    showIgnore: false,
+    showLater: false,
+        child: SafeArea(
+          child: Stack(
+            children: [
+              MediaQuery.of(context).viewInsets.bottom > 0
+                  ? SizedBox()
+                  : Positioned(
+                      child: SvgPicture.asset(
+                      LineAsset.login,
+                      width: MediaQuery.of(context).size.width,
+                    )),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // SizedBox(height: 4.h),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        top: MediaQuery.of(context).size.height * 0.09, left: MediaQuery.of(context).size.width * 0.03),
+                    child: IconWidget(
+                      image: IconsAsset.mark,
+                      width: MediaQuery.of(context).size.width * 0.45,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: 2.h),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                          child: Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: AppColors.lightGrey,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: TabBar(
-                              controller: _tabController,
-                              indicatorPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                              onTap: (i) {
-                                authController.tabIndex.value = i;
-                                FocusScope.of(context).unfocus();
-                              },
-                              indicator: BoxDecoration(
-                                color: AppColors.white,
+                  ),
+                  // Expanded(
+                  //   child: LineAnimation(
+                  //     points: points,
+                  //     animation: _animation,
+                  //     color1: AppColors.redGradient1,
+                  //     color2: AppColors.orangeGradient2,
+                  //     color3: AppColors.lightBlueGradient4,
+                  //   ),
+                  // ),
+                  const Spacer(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: AppText(
+                      text: AppString().signInToYourAccount,
+                      fontSize: 16.dp,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: AppString.tcccFontFamilyName,
+                      color: AppColors.blackHeading,
+                    ),
+                  ),
+                  SizedBox(height: 2.4.h),
+                  Obx(
+                    () => Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(10),
+                          topLeft: Radius.circular(10),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withOpacity(0.2),
+                            spreadRadius: 1,
+                            blurRadius: 8,
+                            offset: const Offset(0, -1),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 2.h),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            child: Container(
+                              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: AppColors.lightGrey,
                                 borderRadius: BorderRadius.circular(6),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.black.withOpacity(0.4),
-                                    spreadRadius: 0,
-                                    blurRadius: 7,
-                                    offset: const Offset(0, 1),
-                                  ),
+                              ),
+                              child: TabBar(
+                                controller: _tabController,
+                                indicatorPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                                onTap: (i) {
+                                  authController.tabIndex.value = i;
+                                  FocusScope.of(context).unfocus();
+                                },
+                                indicator: BoxDecoration(
+                                  color: AppColors.white,
+                                  borderRadius: BorderRadius.circular(6),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.black.withOpacity(0.4),
+                                      spreadRadius: 0,
+                                      blurRadius: 7,
+                                      offset: const Offset(0, 1),
+                                    ),
+                                  ],
+                                ),
+                                labelStyle: TextStyle(
+                                  fontSize: 14.dp,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: AppString.fontFamilyName,
+                                  color: AppColors.blackTabHeading,
+                                ),
+                                unselectedLabelStyle: TextStyle(
+                                  fontSize: 14.dp,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: AppString.fontFamilyName,
+                                  color: AppColors.grey,
+                                ),
+                                tabs: [
+                                  Tab(text: AppString().mobileNumberAllCaps),
+                                  Tab(text: AppString().email),
                                 ],
                               ),
-                              labelStyle: TextStyle(
-                                fontSize: 14.dp,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: AppString.fontFamilyName,
-                                color: AppColors.blackTabHeading,
-                              ),
-                              unselectedLabelStyle: TextStyle(
-                                fontSize: 14.dp,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: AppString.fontFamilyName,
-                                color: AppColors.grey,
-                              ),
-                              tabs: [
-                                Tab(text: AppString().mobileNumberAllCaps),
-                                Tab(text: AppString().email),
-                              ],
                             ),
                           ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: authController.tabIndex.value == 0
-                              ? AppText(
-                                  text: AppString().enterYourMobileNumber,
-                                  fontSize: 14.dp,
-                                  fontWeight: FontWeight.w400,
-                                  color: authController.isPhoneValid.value == 1 ? AppColors.redColor : AppColors.grey,
-                                )
-                              : AppText(
-                                  text: AppString().enterYourEmail,
-                                  fontSize: 14.dp,
-                                  fontWeight: FontWeight.w400,
-                                  color: authController.isEmailValid.value == 1 ? AppColors.redColor : AppColors.grey,
-                                ),
-                        ),
-                        const SizedBox(height: 6),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: authController.tabIndex.value == 0
-                              ? LoginTextField(
-                                  keyboardType: TextInputType.phone,
-                                  textInputAction: TextInputAction.done,
-                                  onTapOutSide: (PointerDownEvent pony) {
-                                    FocusManager.instance.primaryFocus?.unfocus();
-                                  },
-                                  controller: authController.loginIdPhone,
-                                  textInputFormatter: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(16)
-                                  ],
-                                  onChanged: (val) {
-                                    if (val.length >= 6) {
-                                      _validatePhoneNumber();
-                                    } else {
-                                      authController.isPhoneValid.value = 0;
-                                    }
-                                  },
-                                  prefixIcon: Theme(
-                                    data: Theme.of(context).copyWith(
-                                      splashColor: AppColors.transparent,
-                                      highlightColor: AppColors.transparent,
-                                    ),
-                                    child: CountryCodePicker(
-                                      flagWidth: 20,
-                                      onChanged: (data) {
-                                        if (data.toString() != 'null') {
-                                          authController.ISOCode.value = data.code ?? '';
-                                          authController.dialCode.value = data.dialCode ?? '';
-                                        }
-                                        if (authController.loginIdPhone.text.trim().length >= 6) {
-                                          _validatePhoneNumber();
-                                        }
-                                      },
-                                      initialSelection: authController.ISOCode.value,
-                                      textStyle: TextStyle(
-                                        color: AppColors.blackTF,
-                                        fontSize: 15.3.dp,
-                                        fontWeight: FontWeight.w500,
-                                        fontFamily: AppString.fontFamilyName,
-                                      ),
-                                      comparator: (a, b) {
-                                        int numA = int.tryParse(a.dialCode!.replaceAll("+", "")) ?? 0;
-                                        int numB = int.tryParse(b.dialCode!.replaceAll("+", "")) ?? 0;
-                                        return numA.compareTo(numB); // Sorting numerically
-                                      },
-                                      showCountryOnly: false,
-                                      showOnlyCountryWhenClosed: false,
-                                      alignLeft: false,
-                                      showDropDownButton: true,
-                                      padding: EdgeInsets.zero,
-                                      margin: const EdgeInsets.only(right: 10, left: 10),
-                                      searchDecoration: InputDecoration(
-                                        enabled: true,
-                                        contentPadding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16),
-                                        fillColor: AppColors.loginTF,
-                                        border: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
-                                          borderSide: BorderSide(
-                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
-                                          borderSide: BorderSide(
-                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
-                                          borderSide: BorderSide(
-                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
-                                        ),
-                                        disabledBorder: OutlineInputBorder(
-                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
-                                          borderSide: BorderSide(
-                                              color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
-                                        ),
-                                      ),
-                                    ),
+                          SizedBox(height: 4.h),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: authController.tabIndex.value == 0
+                                ? AppText(
+                                    text: AppString().enterYourMobileNumber,
+                                    fontSize: 14.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: authController.isPhoneValid.value == 1 ? AppColors.redColor : AppColors.grey,
+                                  )
+                                : AppText(
+                                    text: AppString().enterYourEmail,
+                                    fontSize: 14.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: authController.isEmailValid.value == 1 ? AppColors.redColor : AppColors.grey,
                                   ),
-                                )
-                              : LoginTextField(
-                                  maxLength: 120,
-                                  keyboardType: TextInputType.emailAddress,
-                                  textInputAction: TextInputAction.done,
-                                  onTapOutSide: (PointerDownEvent pony) {
-                                    FocusManager.instance.primaryFocus?.unfocus();
-                                  },
-                                  controller: authController.loginIdEmail,
-                                  onChanged: (val) {
-                                    authController.isValidEmail(val.trim());
-                                  },
-                                  // maxLength: 120,
-                                ),
-                        ),
-                        if (authController.tabIndex.value == 0)
+                          ),
+                          const SizedBox(height: 6),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: authController.isPhoneValid.value == 1
-                                ? AppText(
-                                    text: AppString().wrongMobileNumber,
-                                    fontSize: 10.dp,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.error,
+                            child: authController.tabIndex.value == 0
+                                ? LoginTextField(
+                                    keyboardType: TextInputType.phone,
+                                    textInputAction: TextInputAction.done,
+                                    onTapOutSide: (PointerDownEvent pony) {
+                                      FocusManager.instance.primaryFocus?.unfocus();
+                                    },
+                                    controller: authController.loginIdPhone,
+                                    textInputFormatter: [
+                                      FilteringTextInputFormatter.digitsOnly,
+                                      LengthLimitingTextInputFormatter(16)
+                                    ],
+                                    onChanged: (val) {
+                                      if (val.length >= 6) {
+                                        _validatePhoneNumber();
+                                      } else {
+                                        authController.isPhoneValid.value = 0;
+                                      }
+                                    },
+                                    prefixIcon: Theme(
+                                      data: Theme.of(context).copyWith(
+                                        splashColor: AppColors.transparent,
+                                        highlightColor: AppColors.transparent,
+                                      ),
+                                      child: CountryCodePicker(
+                                        flagWidth: 20,
+                                        onChanged: (data) {
+                                          if (data.toString() != 'null') {
+                                            authController.ISOCode.value = data.code ?? '';
+                                            authController.dialCode.value = data.dialCode ?? '';
+                                          }
+                                          if (authController.loginIdPhone.text.trim().length >= 6) {
+                                            _validatePhoneNumber();
+                                          }
+                                        },
+                                        initialSelection: authController.ISOCode.value,
+                                        textStyle: TextStyle(
+                                          color: AppColors.blackTF,
+                                          fontSize: 15.3.dp,
+                                          fontWeight: FontWeight.w500,
+                                          fontFamily: AppString.fontFamilyName,
+                                        ),
+                                        comparator: (a, b) {
+                                          int numA = int.tryParse(a.dialCode!.replaceAll("+", "")) ?? 0;
+                                          int numB = int.tryParse(b.dialCode!.replaceAll("+", "")) ?? 0;
+                                          return numA.compareTo(numB); // Sorting numerically
+                                        },
+                                        showCountryOnly: false,
+                                        showOnlyCountryWhenClosed: false,
+                                        alignLeft: false,
+                                        showDropDownButton: true,
+                                        padding: EdgeInsets.zero,
+                                        margin: const EdgeInsets.only(right: 10, left: 10),
+                                        searchDecoration: InputDecoration(
+                                          enabled: true,
+                                          contentPadding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16),
+                                          fillColor: AppColors.loginTF,
+                                          border: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                            borderSide: BorderSide(
+                                                color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                            borderSide: BorderSide(
+                                                color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                            borderSide: BorderSide(
+                                                color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                          ),
+                                          disabledBorder: OutlineInputBorder(
+                                            borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                            borderSide: BorderSide(
+                                                color: AppColors.textFieldBorderColor.withOpacity(0.6), width: 1),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   )
-                                : authController.isPhoneValid.value == 2
-                                    ? AppText(
-                                        text: AppString().validMobileNumber,
-                                        fontSize: 10.dp,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.greenDarkColor,
-                                      )
-                                    : const SizedBox(),
+                                : LoginTextField(
+                                    maxLength: 120,
+                                    keyboardType: TextInputType.emailAddress,
+                                    textInputAction: TextInputAction.done,
+                                    onTapOutSide: (PointerDownEvent pony) {
+                                      FocusManager.instance.primaryFocus?.unfocus();
+                                    },
+                                    controller: authController.loginIdEmail,
+                                    onChanged: (val) {
+                                      authController.isValidEmail(val.trim());
+                                    },
+                                    // maxLength: 120,
+                                  ),
                           ),
-                        if (authController.tabIndex.value == 1)
+                          if (authController.tabIndex.value == 0)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 20),
+                              child: authController.isPhoneValid.value == 1
+                                  ? AppText(
+                                      text: AppString().wrongMobileNumber,
+                                      fontSize: 10.dp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.error,
+                                    )
+                                  : authController.isPhoneValid.value == 2
+                                      ? AppText(
+                                          text: AppString().validMobileNumber,
+                                          fontSize: 10.dp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.greenDarkColor,
+                                        )
+                                      : const SizedBox(),
+                            ),
+                          if (authController.tabIndex.value == 1)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 20),
+                              child: authController.isEmailValid.value == 1
+                                  ? AppText(
+                                      text: AppString().wrongEmail,
+                                      fontSize: 10.dp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.error,
+                                    )
+                                  : authController.isEmailValid.value == 2
+                                      ? AppText(
+                                          text: AppString().validEmail,
+                                          fontSize: 10.dp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.greenDarkColor,
+                                        )
+                                      : const SizedBox(),
+                            ),
+                          SizedBox(height: 4.h),
+
+                          // Align(
+                          //   alignment: Alignment.topRight,
+                          //   child: MyRippleEffectWidget(
+                          //       onTap: (){
+                          //         Get.toNamed(
+                          //          Routes.registeredScreen
+                          //         );
+                          //       },
+                          //       child: Padding(
+                          //         padding: const EdgeInsets.symmetric(horizontal: 19),
+                          //         child: AppText(text: 'Registered ?',color: AppColors.primaryColor1,fontSize: 14.dp,fontWeight: FontWeight.w400,),
+                          //       )),
+                          // ),
+                          // SizedBox(height: 1.h),
+
+                        if  (authController.tabIndex.value == 0)
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: authController.isEmailValid.value == 1
-                                ? AppText(
-                                    text: AppString().wrongEmail,
-                                    fontSize: 10.dp,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.error,
-                                  )
-                                : authController.isEmailValid.value == 2
-                                    ? AppText(
-                                        text: AppString().validEmail,
-                                        fontSize: 10.dp,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.greenDarkColor,
-                                      )
-                                    : const SizedBox(),
-                          ),
-                        SizedBox(height: 4.h),
-
-                        // Align(
-                        //   alignment: Alignment.topRight,
-                        //   child: MyRippleEffectWidget(
-                        //       onTap: (){
-                        //         Get.toNamed(
-                        //          Routes.registeredScreen
-                        //         );
-                        //       },
-                        //       child: Padding(
-                        //         padding: const EdgeInsets.symmetric(horizontal: 19),
-                        //         child: AppText(text: 'Registered ?',color: AppColors.primaryColor1,fontSize: 14.dp,fontWeight: FontWeight.w400,),
-                        //       )),
-                        // ),
-                        // SizedBox(height: 1.h),
-
-                      if  (authController.tabIndex.value == 0)
-                        Padding(
-                          padding: const EdgeInsets.only(left: 12.0),
-                          child: MyRippleEffectWidget(
-                            onTap: (){
-                                authController.whatsapp.value =
-                                    !authController.whatsapp.value;
-                            },
-                            child: Row(
-                              children: [
-                                // MyRippleEffectWidget(
-                                // onTap: () {
-                                //   authController.termsAgree.value =
-                                //       !authController.termsAgree.value;
-                                // },
+                            padding: const EdgeInsets.only(left: 12.0),
+                            child: MyRippleEffectWidget(
+                              onTap: (){
+                                  authController.whatsapp.value =
+                                      !authController.whatsapp.value;
+                              },
+                              child: Row(
+                                children: [
+                                  // MyRippleEffectWidget(
+                                  // onTap: () {
+                                  //   authController.termsAgree.value =
+                                  //       !authController.termsAgree.value;
+                                  // },
 
                                 // splashColor: AppColors.grey.withOpacity(0.2),
                                 // child:
@@ -501,367 +511,368 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                           ),
                         ),
 
-                        Padding(
-                          padding: const EdgeInsets.only(left: 12.0),
-                          child: MyRippleEffectWidget(
-                            onTap: authController.termsAgree.value
-                                ? () {
-                                    authController.termsAgree.value = false;
-                                  }
-                                : () async {
-                                    // if (!await CheckInternetConnection()
-                                    //     .internetAvailable()) {
-                                    //   AppSnackBar.noInterNetSnackBar();
-                                    //   return;
-                                    // }
-                                    showModalBottomSheet(
-                                      context: context,
-                                      isScrollControlled: true,
-                                      backgroundColor: AppColors.transparent,
-                                      builder: (context) => ClipRRect(
-                                        borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(30),
-                                          topRight: Radius.circular(30),
-                                        ),
-                                        child: Container(
-                                          height: MediaQuery.of(context).size.height * 0.7,
-                                          decoration: BoxDecoration(
-                                            color: AppColors.lightShadeGreyColor,
-                                            borderRadius: const BorderRadius.only(
-                                              topLeft: Radius.circular(15),
-                                              topRight: Radius.circular(15),
-                                            ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: AppColors.black.withOpacity(0.2),
-                                                spreadRadius: 1,
-                                                blurRadius: 8,
-                                                offset: const Offset(0, -1),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 12.0),
+                            child: MyRippleEffectWidget(
+                              onTap: authController.termsAgree.value
+                                  ? () {
+                                      authController.termsAgree.value = false;
+                                    }
+                                  : () async {
+                                      // if (!await CheckInternetConnection()
+                                      //     .internetAvailable()) {
+                                      //   AppSnackBar.noInterNetSnackBar();
+                                      //   return;
+                                      // }
+                                      showModalBottomSheet(
+                                        context: context,
+                                        isScrollControlled: true,
+                                        backgroundColor: AppColors.transparent,
+                                        builder: (context) => ClipRRect(
+                                          borderRadius: const BorderRadius.only(
+                                            topLeft: Radius.circular(30),
+                                            topRight: Radius.circular(30),
+                                          ),
+                                          child: Container(
+                                            height: MediaQuery.of(context).size.height * 0.7,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.lightShadeGreyColor,
+                                              borderRadius: const BorderRadius.only(
+                                                topLeft: Radius.circular(15),
+                                                topRight: Radius.circular(15),
                                               ),
-                                            ],
-                                          ),
-                                          child: const TermsScreen(
-                                            data: 'terms',
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: AppColors.black.withOpacity(0.2),
+                                                  spreadRadius: 1,
+                                                  blurRadius: 8,
+                                                  offset: const Offset(0, -1),
+                                                ),
+                                              ],
+                                            ),
+                                            child: const TermsScreen(
+                                              data: 'terms',
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    );
-                                  },
-                            splashColor: AppColors.grey.withOpacity(0.2),
-                            child: Row(
-                              children: [
-                                // MyRippleEffectWidget(
-                                // onTap: () {
-                                //   authController.termsAgree.value =
-                                //       !authController.termsAgree.value;
-                                // },
+                                      );
+                                    },
+                              splashColor: AppColors.grey.withOpacity(0.2),
+                              child: Row(
+                                children: [
+                                  // MyRippleEffectWidget(
+                                  // onTap: () {
+                                  //   authController.termsAgree.value =
+                                  //       !authController.termsAgree.value;
+                                  // },
 
-                                // splashColor: AppColors.grey.withOpacity(0.2),
-                                // child:
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Container(
-                                    height: 18,
-                                    width: 18,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(3),
-                                      border: Border.all(
-                                        color: AppColors.redTermColor,
-                                        width: 1.3,
-                                      ),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(2.0),
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(2),
-                                          color: authController.termsAgree.value
-                                              ? AppColors.redTermColor
-                                              : AppColors.transparent,
+                                  // splashColor: AppColors.grey.withOpacity(0.2),
+                                  // child:
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Container(
+                                      height: 18,
+                                      width: 18,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(3),
+                                        border: Border.all(
+                                          color: AppColors.redTermColor,
+                                          width: 1.3,
                                         ),
                                       ),
-                                    ),
-                                  ),
-                                ),
-                                // ),
-                                const SizedBox(width: 2),
-                                AppText(
-                                  text: AppString().iAgreeToThe,
-                                  fontSize: 13.dp,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.grey,
-                                ),
-                                // InkWell(
-                                // onTap: () {
-                                //   showModalBottomSheet(
-                                //     context: context,
-                                //     isScrollControlled: true,
-                                //     backgroundColor: AppColors.transparent,
-                                //     builder: (context) => ClipRRect(
-                                //       borderRadius: const BorderRadius.only(
-                                //         topLeft: Radius.circular(30),
-                                //         topRight: Radius.circular(30),
-                                //       ),
-                                //       child: Container(
-                                //         height:
-                                //             MediaQuery.of(context).size.height *
-                                //                 0.7,
-                                //         decoration: BoxDecoration(
-                                //           color: AppColors.lightShadeGreyColor,
-                                //           borderRadius: const BorderRadius.only(
-                                //             topLeft: Radius.circular(15),
-                                //             topRight: Radius.circular(15),
-                                //           ),
-                                //           boxShadow: [
-                                //             BoxShadow(
-                                //               color: AppColors.black
-                                //                   .withOpacity(0.2),
-                                //               spreadRadius: 1,
-                                //               blurRadius: 8,
-                                //               offset: const Offset(0, -1),
-                                //             ),
-                                //           ],
-                                //         ),
-                                //         child: const TermsScreen(
-                                //           data: 'terms',
-                                //         ),
-                                //       ),
-                                //     ),
-                                //   );
-                                // },
-                                // child:
-                                AppText(
-                                  text: AppString().endUserLicenseAgreement,
-                                  fontSize: 13.dp,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.blackTF,
-                                  // ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 12.0),
-                          child: MyRippleEffectWidget(
-                            onTap: authController.privacyAgree.value
-                                ? () {
-                                    authController.privacyAgree.value = false;
-                                  }
-                                : () async {
-                                    // if (!await CheckInternetConnection()
-                                    //     .internetAvailable()) {
-                                    //   AppSnackBar.noInterNetSnackBar();
-                                    //   return;
-                                    // }
-                                    showModalBottomSheet(
-                                      context: context,
-                                      isScrollControlled: true,
-                                      backgroundColor: AppColors.transparent,
-                                      builder: (context) => ClipRRect(
-                                        borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(30),
-                                          topRight: Radius.circular(30),
-                                        ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(2.0),
                                         child: Container(
-                                          height: MediaQuery.of(context).size.height * 0.7,
                                           decoration: BoxDecoration(
-                                            color: AppColors.lightShadeGreyColor,
-                                            borderRadius: const BorderRadius.only(
-                                              topLeft: Radius.circular(15),
-                                              topRight: Radius.circular(15),
-                                            ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: AppColors.black.withOpacity(0.2),
-                                                spreadRadius: 1,
-                                                blurRadius: 8,
-                                                offset: const Offset(0, -1),
-                                              ),
-                                            ],
+                                            borderRadius: BorderRadius.circular(2),
+                                            color: authController.termsAgree.value
+                                                ? AppColors.redTermColor
+                                                : AppColors.transparent,
                                           ),
-                                          child: const TermsScreen(
-                                            data: 'privacy',
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  },
-                            child: Row(
-                              children: [
-                                // MyRippleEffectWidget(
-                                // onTap: () {
-                                //   authController.privacyAgree.value =
-                                //       !authController.privacyAgree.value;
-                                // },
-                                // splashColor: AppColors.grey.withOpacity(0.2),
-                                // child:
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Container(
-                                    height: 18,
-                                    width: 18,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(3),
-                                      border: Border.all(
-                                        color: AppColors.redTermColor,
-                                        width: 1.3,
-                                      ),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(2.0),
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(2),
-                                          color: authController.privacyAgree.value
-                                              ? AppColors.redTermColor
-                                              : AppColors.transparent,
                                         ),
                                       ),
                                     ),
                                   ),
                                   // ),
-                                ),
-                                const SizedBox(width: 2),
-                                AppText(
-                                  text: AppString().iHaveReadAndUnderstoodThe,
-                                  fontSize: 13.dp,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.grey,
-                                ),
-                                // InkWell(
-                                // onTap: () {
-                                //   showModalBottomSheet(
-                                //     context: context,
-                                //     isScrollControlled: true,
-                                //     backgroundColor: AppColors.transparent,
-                                //     builder: (context) => ClipRRect(
-                                //       borderRadius: const BorderRadius.only(
-                                //         topLeft: Radius.circular(30),
-                                //         topRight: Radius.circular(30),
-                                //       ),
-                                //       child: Container(
-                                //         height:
-                                //             MediaQuery.of(context).size.height *
-                                //                 0.7,
-                                //         decoration: BoxDecoration(
-                                //           color: AppColors.lightShadeGreyColor,
-                                //           borderRadius: const BorderRadius.only(
-                                //             topLeft: Radius.circular(15),
-                                //             topRight: Radius.circular(15),
-                                //           ),
-                                //           boxShadow: [
-                                //             BoxShadow(
-                                //               color: AppColors.black
-                                //                   .withOpacity(0.2),
-                                //               spreadRadius: 1,
-                                //               blurRadius: 8,
-                                //               offset: const Offset(0, -1),
-                                //             ),
-                                //           ],
-                                //         ),
-                                //         child: const TermsScreen(
-                                //           data: 'privacy',
-                                //         ),
-                                //       ),
-                                //     ),
-                                //   );
-                                // },
-                                // child:
-                                AppText(
-                                  text: AppString().privacyPolicy,
-                                  fontSize: 13.dp,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.blackTF,
-                                  // ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: Row(
-                            children: [
-                              MyRippleEffectWidget(
-                                onTap: () async {
-                                  await FlutterCrispChat.openCrispChat(config: config);
-                                },
-                                borderRadius: 100,
-                                child: Image.asset(
-                                  IconsAsset.chatIcon,
-                                  scale: 5,
-                                ),
+                                  const SizedBox(width: 2),
+                                  AppText(
+                                    text: AppString().iAgreeToThe,
+                                    fontSize: 13.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.grey,
+                                  ),
+                                  // InkWell(
+                                  // onTap: () {
+                                  //   showModalBottomSheet(
+                                  //     context: context,
+                                  //     isScrollControlled: true,
+                                  //     backgroundColor: AppColors.transparent,
+                                  //     builder: (context) => ClipRRect(
+                                  //       borderRadius: const BorderRadius.only(
+                                  //         topLeft: Radius.circular(30),
+                                  //         topRight: Radius.circular(30),
+                                  //       ),
+                                  //       child: Container(
+                                  //         height:
+                                  //             MediaQuery.of(context).size.height *
+                                  //                 0.7,
+                                  //         decoration: BoxDecoration(
+                                  //           color: AppColors.lightShadeGreyColor,
+                                  //           borderRadius: const BorderRadius.only(
+                                  //             topLeft: Radius.circular(15),
+                                  //             topRight: Radius.circular(15),
+                                  //           ),
+                                  //           boxShadow: [
+                                  //             BoxShadow(
+                                  //               color: AppColors.black
+                                  //                   .withOpacity(0.2),
+                                  //               spreadRadius: 1,
+                                  //               blurRadius: 8,
+                                  //               offset: const Offset(0, -1),
+                                  //             ),
+                                  //           ],
+                                  //         ),
+                                  //         child: const TermsScreen(
+                                  //           data: 'terms',
+                                  //         ),
+                                  //       ),
+                                  //     ),
+                                  //   );
+                                  // },
+                                  // child:
+                                  AppText(
+                                    text: AppString().endUserLicenseAgreement,
+                                    fontSize: 13.dp,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.blackTF,
+                                    // ),
+                                  ),
+                                ],
                               ),
-                              Expanded(
-                                child: CustomButton(
-                                  onTap: (authController.tabIndex.value == 1 &&
-                                              authController.isEmailValid.value != 2) ||
-                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
-                                      ? () {}
-                                      : () async {
-                                          if (authController.termsAgree.value == false) {
-                                            AppSnackBar.showSnackBar(
-                                              title: '',
-                                              // title:AppString().errorWord,
-                                              message: AppString().pleaseAcceptEndUserLicenseAgreement,
-                                            );
-                                          } else if (authController.privacyAgree.value == false) {
-                                            AppSnackBar.showSnackBar(
-                                              title: '',
-                                              // title: AppString().errorWord,
-                                              message: AppString().pleaseAcceptPrivacyPolicy,
-                                            );
-                                          } else {
-                                            authController.otpCon.clear();
-                                            authController.isOTPFilled.value = false;
-                                            authController.hasError.value = false;
-                                            enterOTP();
-                                            authController.startResendTimer();
-                                            if (authController.tabIndex.value == 0) {
-                                              await authController.getOtpController(
-
-                                                  loginId: authController.loginIdPhone.text.trim().startsWith('0')
-                                                      ? authController.loginIdPhone.text.trim().substring(1)
-                                                      : authController.loginIdPhone.text.trim(),
-                                                  emailOrNot: false,
-                                                  phoneCode: authController.dialCode.value, whatsappFlag: authController.whatsapp.value);
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 12.0),
+                            child: MyRippleEffectWidget(
+                              onTap: authController.privacyAgree.value
+                                  ? () {
+                                      authController.privacyAgree.value = false;
+                                    }
+                                  : () async {
+                                      // if (!await CheckInternetConnection()
+                                      //     .internetAvailable()) {
+                                      //   AppSnackBar.noInterNetSnackBar();
+                                      //   return;
+                                      // }
+                                      showModalBottomSheet(
+                                        context: context,
+                                        isScrollControlled: true,
+                                        backgroundColor: AppColors.transparent,
+                                        builder: (context) => ClipRRect(
+                                          borderRadius: const BorderRadius.only(
+                                            topLeft: Radius.circular(30),
+                                            topRight: Radius.circular(30),
+                                          ),
+                                          child: Container(
+                                            height: MediaQuery.of(context).size.height * 0.7,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.lightShadeGreyColor,
+                                              borderRadius: const BorderRadius.only(
+                                                topLeft: Radius.circular(15),
+                                                topRight: Radius.circular(15),
+                                              ),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: AppColors.black.withOpacity(0.2),
+                                                  spreadRadius: 1,
+                                                  blurRadius: 8,
+                                                  offset: const Offset(0, -1),
+                                                ),
+                                              ],
+                                            ),
+                                            child: const TermsScreen(
+                                              data: 'privacy',
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                              child: Row(
+                                children: [
+                                  // MyRippleEffectWidget(
+                                  // onTap: () {
+                                  //   authController.privacyAgree.value =
+                                  //       !authController.privacyAgree.value;
+                                  // },
+                                  // splashColor: AppColors.grey.withOpacity(0.2),
+                                  // child:
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Container(
+                                      height: 18,
+                                      width: 18,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(3),
+                                        border: Border.all(
+                                          color: AppColors.redTermColor,
+                                          width: 1.3,
+                                        ),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(2.0),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(2),
+                                            color: authController.privacyAgree.value
+                                                ? AppColors.redTermColor
+                                                : AppColors.transparent,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    // ),
+                                  ),
+                                  const SizedBox(width: 2),
+                                  AppText(
+                                    text: AppString().iHaveReadAndUnderstoodThe,
+                                    fontSize: 13.dp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.grey,
+                                  ),
+                                  // InkWell(
+                                  // onTap: () {
+                                  //   showModalBottomSheet(
+                                  //     context: context,
+                                  //     isScrollControlled: true,
+                                  //     backgroundColor: AppColors.transparent,
+                                  //     builder: (context) => ClipRRect(
+                                  //       borderRadius: const BorderRadius.only(
+                                  //         topLeft: Radius.circular(30),
+                                  //         topRight: Radius.circular(30),
+                                  //       ),
+                                  //       child: Container(
+                                  //         height:
+                                  //             MediaQuery.of(context).size.height *
+                                  //                 0.7,
+                                  //         decoration: BoxDecoration(
+                                  //           color: AppColors.lightShadeGreyColor,
+                                  //           borderRadius: const BorderRadius.only(
+                                  //             topLeft: Radius.circular(15),
+                                  //             topRight: Radius.circular(15),
+                                  //           ),
+                                  //           boxShadow: [
+                                  //             BoxShadow(
+                                  //               color: AppColors.black
+                                  //                   .withOpacity(0.2),
+                                  //               spreadRadius: 1,
+                                  //               blurRadius: 8,
+                                  //               offset: const Offset(0, -1),
+                                  //             ),
+                                  //           ],
+                                  //         ),
+                                  //         child: const TermsScreen(
+                                  //           data: 'privacy',
+                                  //         ),
+                                  //       ),
+                                  //     ),
+                                  //   );
+                                  // },
+                                  // child:
+                                  AppText(
+                                    text: AppString().privacyPolicy,
+                                    fontSize: 13.dp,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.blackTF,
+                                    // ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 4.h),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: Row(
+                              children: [
+                                MyRippleEffectWidget(
+                                  onTap: () async {
+                                    await FlutterCrispChat.openCrispChat(config: config);
+                                  },
+                                  borderRadius: 100,
+                                  child: Image.asset(
+                                    IconsAsset.chatIcon,
+                                    scale: 5,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: CustomButton(
+                                    onTap: (authController.tabIndex.value == 1 &&
+                                                authController.isEmailValid.value != 2) ||
+                                            (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
+                                        ? () {}
+                                        : () async {
+                                            if (authController.termsAgree.value == false) {
+                                              AppSnackBar.showSnackBar(
+                                                title: '',
+                                                // title:AppString().errorWord,
+                                                message: AppString().pleaseAcceptEndUserLicenseAgreement,
+                                              );
+                                            } else if (authController.privacyAgree.value == false) {
+                                              AppSnackBar.showSnackBar(
+                                                title: '',
+                                                // title: AppString().errorWord,
+                                                message: AppString().pleaseAcceptPrivacyPolicy,
+                                              );
                                             } else {
-                                              await authController.getOtpController(
-                                                  loginId: authController.loginIdEmail.text.trim(),
-                                                  emailOrNot: true,
-                                                  phoneCode: "",
-                                                  whatsappFlag: authController.whatsapp.value);
+                                              authController.otpCon.clear();
+                                              authController.isOTPFilled.value = false;
+                                              authController.hasError.value = false;
+                                              enterOTP();
+                                              authController.startResendTimer();
+                                              if (authController.tabIndex.value == 0) {
+                                                await authController.getOtpController(
+
+                                                    loginId: authController.loginIdPhone.text.trim().startsWith('0')
+                                                        ? authController.loginIdPhone.text.trim().substring(1)
+                                                        : authController.loginIdPhone.text.trim(),
+                                                    emailOrNot: false,
+                                                    phoneCode: authController.dialCode.value, whatsappFlag: authController.whatsapp.value);
+                                              } else {
+                                                await authController.getOtpController(
+                                                    loginId: authController.loginIdEmail.text.trim(),
+                                                    emailOrNot: true,
+                                                    phoneCode: "",
+                                                    whatsappFlag: authController.whatsapp.value);
+                                              }
                                             }
-                                          }
-                                        },
-                                  text: AppString().signIn,
-                                  height: 42.dp,
-                                  color: (authController.tabIndex.value == 1 &&
-                                              authController.isEmailValid.value != 2) ||
-                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
-                                      ? AppColors.disableButton
-                                      : AppColors.redGradient1,
-                                  textColor: (authController.tabIndex.value == 1 &&
-                                              authController.isEmailValid.value != 2) ||
-                                          (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
-                                      ? AppColors.disableText
-                                      : AppColors.white,
+                                          },
+                                    text: AppString().signIn,
+                                    height: 42.dp,
+                                    color: (authController.tabIndex.value == 1 &&
+                                                authController.isEmailValid.value != 2) ||
+                                            (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
+                                        ? AppColors.disableButton
+                                        : AppColors.redGradient1,
+                                    textColor: (authController.tabIndex.value == 1 &&
+                                                authController.isEmailValid.value != 2) ||
+                                            (authController.tabIndex.value == 0 && authController.isPhoneValid.value != 2)
+                                        ? AppColors.disableText
+                                        : AppColors.white,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 10),
-                            ],
+                                const SizedBox(width: 10),
+                              ],
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 2.h),
-                      ],
+                          SizedBox(height: 2.h),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

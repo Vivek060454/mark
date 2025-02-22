@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/model/post_list_model.dart';
+import 'package:mark_app/module/connect_hub/connect_hub_detail.dart';
+import 'package:mark_app/module/home/post_detail.dart';
 import 'package:mark_app/module/home/service/home_service.dart';
 import 'package:mark_app/module/home/widget/center_home_animated.dart';
 import 'package:mark_app/module/home/widget/comment_widget.dart';
@@ -14,6 +18,7 @@ import 'package:mark_app/module/home/widget/menu_option_widget.dart';
 import 'package:mark_app/module/home/widget/post_card_widget.dart';
 import 'package:mark_app/module/home/widget/post_like_widget.dart';
 import 'package:mark_app/utils/app_colors.dart';
+import 'package:mark_app/utils/navigation/navigation.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:mark_app/widgets/app_text.dart';
 import 'package:mark_app/widgets/list_view.dart';
@@ -29,6 +34,7 @@ import '../../widgets/image _view_widget.dart';
 import '../../widgets/network_cache_image_widget.dart';
 import '../../widgets/post_coursel.dart';
 import '../bottom_navigation_bar/bottom_navigation_screen.dart';
+import '../connect_hub/connect_hub_screen.dart';
 import '../mit/controller/mit_controller.dart';
 import 'controller/home_controller.dart';
 import 'package:shimmer/shimmer.dart';
@@ -54,10 +60,11 @@ class _HomeScreenState extends State<HomeScreen>
   final GlobalKey _dashboardKey = GlobalKey();
   final GlobalKey _engageKey = GlobalKey();
   bool isNewUser = AppSharedPreference.getHomeTutorialDone ?? false;
-
+  StreamSubscription<Uri>? _linkSubscription;
   @override
   void initState() {
     super.initState();
+    initDeepLinks();
     mitController.getRole();
     mitController.checkAndClearRlData();
 
@@ -92,6 +99,85 @@ class _HomeScreenState extends State<HomeScreen>
       Future.delayed(const Duration(milliseconds: 300), showHomeTutorial);
     }
   }
+  
+  
+  Future<void> initDeepLinks() async {
+    // Handle links
+    _linkSubscription = AppLinks().uriLinkStream.listen((uri) {
+      debugPrint('onAppLink: $uri');
+      openAppLink(uri);
+    });
+  }
+
+  void openAppLink(Uri uri) {
+    debugPrint("Deep Link Received: $uri");
+
+    List<String> segments = uri.pathSegments;
+
+    if (segments.length >= 3) {
+      String firstSegment = segments[segments.length - 3]; // "post" or "connecthub"
+      String executionSegment = segments[segments.length - 2]; // "0" or "1"
+      String idSegment = segments.last; // ID (e.g., "531")
+
+      int id = int.tryParse(idSegment) ?? 0;
+      bool isNavigatedFromExecution = executionSegment == "0" ? false : true;
+
+      if (firstSegment == "post") {
+        Future.delayed(const Duration(seconds: 1), () {
+          if (Get.context != null) {
+            debugPrint("Navigating to PostDetailScreen...");
+            Get.to(() => PostDetailScreen(
+              postId: id,
+              isNavigatedFromExecution: isNavigatedFromExecution,
+              postType: 2, // Adjust as needed
+            ));
+          } else {
+            debugPrint("GetX Context Not Ready. Retrying...");
+            Future.delayed(const Duration(milliseconds: 500), () => openAppLink(uri));
+          }
+        });
+      } else if (firstSegment == "connecthub") {
+        Future.delayed(const Duration(seconds: 1), () {
+          if (Get.context != null) {
+            debugPrint("Navigating to ConnectHubDetail...");
+            Get.to(() => ConnectHubDetail(id: id));
+          } else {
+            debugPrint("GetX Context Not Ready. Retrying...");
+            Future.delayed(const Duration(milliseconds: 500), () => openAppLink(uri));
+          }
+        });
+      }
+    } else {
+      debugPrint("Invalid URL format: $uri");
+    }
+  }
+
+
+
+
+
+
+  //   Future.delayed(const Duration(seconds: 1), () {
+  //     if (Get.context != null) {
+  //
+  //       debugPrint("Navigating to Profile...");
+  //       Get.toNamed(Routes.profile);
+  //     } else {
+  //       debugPrint(" GetX Context Not Ready. Retrying...");
+  //       Future.delayed(const Duration(milliseconds: 500), () => openAppLink(uri));
+  //     }
+  //   });
+  // }
+
+
+  Future<void> apiCall() async {
+    await homeController.getPostController(page: 1);
+    await homeController.getHomeBannerController();
+    await homeController.getOuApi();
+    await homeController.getScoreCardController(0, '', showLoading: true);
+  }
+
+
   void showHomeTutorial() {
     final targets = HomeTutorialHelper.createTargets(
       newsAndUpdatesKey: _newsAndUpdatesKey,
@@ -102,12 +188,6 @@ class _HomeScreenState extends State<HomeScreen>
     HomeTutorialHelper.showTutorial(context, targets);
   }
 
-  Future<void> apiCall() async {
-    await homeController.getPostController(page: 1);
-    await homeController.getHomeBannerController();
-    await homeController.getOuApi();
-    await homeController.getScoreCardController(0, '', showLoading: true);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -545,7 +625,8 @@ class _HomeScreenState extends State<HomeScreen>
                                         downloadAndShareImage(
                                             post.media?[0] ?? '',
                                             post.caption ?? '',
-                                            post.postUrl ?? '');
+                                            post.postUrl ?? '', post.id ?? 0,false,"post"
+                                        );
                                       },
                                       onLikesList: (postId) {
                                         // homeController
