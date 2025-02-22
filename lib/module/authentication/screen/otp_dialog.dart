@@ -35,7 +35,7 @@ Future<void> enterOTP() async {
             ),
           ),
           child: SizedBox(
-            height: MediaQuery.of(context).size.height / 2,
+            height: MediaQuery.of(context).size.height / 1.9,
             width: MediaQuery.of(context).size.width - 30,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -84,6 +84,7 @@ Future<void> enterOTP() async {
                               fontSize: 14.dp,
                               fontWeight: FontWeight.w400,
                               color: AppColors.grey,
+                              textAlign: TextAlign.center,
                             ),
                           ),
                           authController.tabIndex.value == 0
@@ -93,6 +94,7 @@ Future<void> enterOTP() async {
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.grey,
+                                    textAlign: TextAlign.center,
                                   ),
                                 )
                               : Center(
@@ -101,6 +103,7 @@ Future<void> enterOTP() async {
                                     fontSize: 14.dp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.grey,
+                                    textAlign: TextAlign.center,
                                   ),
                                 ),
                           SizedBox(
@@ -115,6 +118,7 @@ Future<void> enterOTP() async {
                                 color: AppColors.blackTF,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
                               ),
                             ),
                           ),
