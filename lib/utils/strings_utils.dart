@@ -449,6 +449,7 @@ class AppString {
   var resendOtpIN = _languageAndAvatarController.changeLanguageModel.value.translations?.resendOtpIn ?? 'Resend OTP in';
 
   var noCommentFound = _languageAndAvatarController.changeLanguageModel.value.translations?.completed1 ?? 'No Comments Yet';
+  var yes = 'Yes';
   var no = 'No';
   var deleteConfirmation = "Are you sure you want to delete?";
   var confirmation = "Confirm Deletion";
