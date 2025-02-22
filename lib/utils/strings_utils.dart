@@ -18,10 +18,10 @@ class AppString {
   static const interFont = 'inter';
 
   ///bottom Navigation bar
-  var home = 'Home';
-  var myMark = "My MARK";
-  var dashboard = 'Dashboard';
-  var photos = 'Photos';
+  var home =_languageAndAvatarController.changeLanguageModel.value.translations?.home ?? 'Home';
+  var myMark =_languageAndAvatarController.changeLanguageModel.value.translations?.myMark ?? "My MARK";
+  var dashboard =_languageAndAvatarController.changeLanguageModel.value.translations?.dashboard ?? 'Dashboard';
+  var photos =_languageAndAvatarController.changeLanguageModel.value.translations?.photos ?? 'Photos';
   var explore =_languageAndAvatarController.changeLanguageModel.value.translations?.explore ?? 'Explore';
 
   /// other words
