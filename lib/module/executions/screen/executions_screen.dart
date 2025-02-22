@@ -221,6 +221,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                 const SizedBox(height: 10),
                 Text(
                   title,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -352,14 +353,19 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                       right: 16.0,
                                     ),
                                     child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                      // mainAxisAlignment:
+                                      //     MainAxisAlignment.center,
                                       children: [
-                                        AppText(
-                                          text: AppString().oUs,
-                                          fontSize: 14.dp,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.black1TextColor,
+
+                                        Flexible(
+                                          child: AppText(
+                                            text: AppString().oUs,
+                                            fontSize: 14.dp,
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.black1TextColor,
+                                          ),
                                         ),
                                         SizedBox(
                                           height: 8.dp,
@@ -414,6 +420,11 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                       ? 1.0
                                                       : 0.3,
                                                   child: Container(
+                                                    width:MediaQuery.of(
+                                                        context)
+                                                        .size
+                                                        .width *
+                                                        0.19 ,
                                                     padding:
                                                         const EdgeInsets.all(4),
                                                     //       decoration: BoxDecoration(
@@ -448,14 +459,18 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                                                   .size
                                                                   .height *
                                                               0.01,
+
                                                         ),
                                                         AppText(
-                                                          text: AppString().globe,
+                                                          text:AppString().global,
                                                           fontWeight:
                                                               FontWeight.w600,
                                                           fontSize: 12.dp,
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow.ellipsis,
                                                           color:
                                                               AppColors.black,
+                                                          textAlign: TextAlign.center,
                                                           // Default to black
                                                         )
                                                       ],
@@ -595,16 +610,21 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                                       right: 16.0,
                                     ),
                                     child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                      // mainAxisAlignment:
+                                      //     MainAxisAlignment.center,
                                       children: [
-                                        AppText(
-                                          key: _photoFilterKey,
-                                          text: AppString().popularHastags,
-                                          fontSize: 14.dp,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.black1TextColor,
+                                        Flexible(
+                                          child: AppText(
+                                            key: _photoFilterKey,
+                                            text:  AppString().popularHastags,
+                                            fontSize: 14.dp,
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.black1TextColor,
+                                          ),
                                         ),
+
                                         SizedBox(
                                           height: 8.dp,
                                         ),
@@ -1547,9 +1567,14 @@ class ExecutionTutorialHelper {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: AppText(
-                  text: isLast ? AppString().finish : AppString().continueText,
-                  color: AppColors.white,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.25,
+                  child: AppText(
+                    text: isLast ? AppString().finish : AppString().continueText,
+                    color: AppColors.white,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ),
             ],

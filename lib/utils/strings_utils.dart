@@ -310,17 +310,17 @@ class AppString {
 
 
   /// photos (Execution)
-  var listening = "Listening...";
-  var yourMicrophoneIsNowActive = "Your microphone is now active";
-  var microphoneDisabled = "Microphone Disabled";
-  var unableToStartSpeechRecognitionPleaseCheckYourDevice =
+  var listening =_languageAndAvatarController.changeLanguageModel.value.translations?.listening ?? "Listening...";
+  var yourMicrophoneIsNowActive =_languageAndAvatarController.changeLanguageModel.value.translations?.yourMicrophoneIsNowActive ?? "Your microphone is now active";
+  var microphoneDisabled =_languageAndAvatarController.changeLanguageModel.value.translations?.microphoneDisabled ??  "Microphone Disabled";
+  var unableToStartSpeechRecognitionPleaseCheckYourDevice =_languageAndAvatarController.changeLanguageModel.value.translations?.unableToStartSpeechRecognitionPleaseCheckYourDevice ??
       "Unable to start speech recognition. Please check your device.";
   var oK = "OK";
-  var speechStopped = "Speech Stopped";
-  var theMicrophoneIsNowTurnedOff = "The microphone is now turned off";
-  var searchByOUCountryAndHashtag = 'Search by OU,Country,and Hashtag';
-  var oUs = 'OUs';
-  var popularHastags = 'Popular hastags';
+  var speechStopped =_languageAndAvatarController.changeLanguageModel.value.translations?.speechStopped ??   "Speech Stopped";
+  var theMicrophoneIsNowTurnedOff =_languageAndAvatarController.changeLanguageModel.value.translations?.theMicrophoneIsNowTurnedOff ??   "The microphone is now turned off";
+  var searchByOUCountryAndHashtag =_languageAndAvatarController.changeLanguageModel.value.translations?.searchByOuCountryAndHashtag ??  'Search by OU,Country,and Hashtag';
+  var oUs =_languageAndAvatarController.changeLanguageModel.value.translations?.oUs ??  'OUs';
+  var popularHastags =_languageAndAvatarController.changeLanguageModel.value.translations?.popularHastags ??  'Popular hastags';
   var globe = "Globe";
   var days = "days";
   var hashtag = "hashtag";
