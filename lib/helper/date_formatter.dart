@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:mark_app/utils/strings_utils.dart';
 
 class AppDateFormatter {
   DateTime fromTimeStamp(int milliSec) {
@@ -223,22 +224,22 @@ class AppDateFormatter {
       Duration difference = currentDate.difference(target);
 
       if (difference.inSeconds < 60) {
-        return "Just now";
+        return AppString().justNow;
       } else if (difference.inMinutes < 60) {
-        return "${difference.inMinutes} min ago";
+        return "${difference.inMinutes} ${AppString().minAgo}";
       } else if (difference.inHours < 24) {
-        return "${difference.inHours} hour${difference.inHours > 1 ? 's' : ''} ago";
+        return "${difference.inHours} ${AppString().hour}${difference.inHours > 1 ? '${AppString().s}' : ''} ${AppString().ago}";
       } else if (difference.inDays < 7) {
-        return "${difference.inDays} day${difference.inDays > 1 ? 's' : ''} ago";
+        return "${difference.inDays} ${AppString().day}${difference.inDays > 1 ? '${AppString().s}' : ''} ${AppString().ago}";
       } else if (difference.inDays < 30) {
         int weeks = (difference.inDays / 7).floor();
-        return "$weeks week${weeks > 1 ? 's' : ''} ago";
+        return "$weeks ${AppString().week}${weeks > 1 ? '${AppString().s}' : ''} ${AppString().ago}";
       } else if (difference.inDays < 365) {
         int months = (difference.inDays / 30).floor();
-        return "$months month${months > 1 ? 's' : ''} ago";
+        return "$months ${AppString().month}${months > 1 ? '${AppString().s}' : ''} ${AppString().ago}";
       } else {
         int years = (difference.inDays / 365).floor();
-        return "$years year${years > 1 ? 's' : ''} ago";
+        return "$years ${AppString().year}${years > 1 ? '${AppString().s}' : ''} ${AppString().ago}";
       }
     } catch (e) {
       print("Error parsing date: $e");
