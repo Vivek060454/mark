@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mark_app/helper/snackbar_helper.dart';
 import 'package:mark_app/model/id_name_model.dart';
+import 'package:mark_app/module/bottom_navigation_bar/controller/bottom_nav_controller.dart';
 import 'package:mark_app/module/select_language_and_avatar/controller/select_language_and_avatar_controller.dart';
 import 'package:mark_app/utils/app_colors.dart';
 import 'package:mark_app/utils/assets.dart';
@@ -26,6 +27,8 @@ class SelectLanguageScreen extends StatefulWidget {
 
 class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
   final SelectLanguageAndAvatarController _languageController = Get.find();
+  final BottomNavController bottomNavController = Get.find();
+
   late CrispConfig config;
   final String websiteID = '29914cdb-969d-428f-8bfe-d9a849ab40f5';
 
@@ -137,6 +140,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                                await _languageController.changeLanguageController(
                                  languageSlung: _languageController.selectLanguageCode.value,
                                );
+                               bottomNavController.updateBottomTabNames();
                              }
                            },
                            text: _languageController.isUploadLoading.value ? AppString().loading : AppString().next,
