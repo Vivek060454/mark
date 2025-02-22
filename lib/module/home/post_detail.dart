@@ -790,13 +790,18 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
             SizedBox(height: 8.dp),
             Obx(
               () => Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  AppText(
-                    text: AppString().comments,
-                    fontSize: 15.dp,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w400,
-                    fontFamily: AppString.tcccFontFamilyName,
+                  Flexible(  // Ensures text does not exceed available space
+                    child: AppText(
+                      text: AppString().comments,
+                      fontSize: 15.dp,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: AppString.tcccFontFamilyName,
+                      overflow: TextOverflow.ellipsis, // Truncate if too long
+                      maxLines: 1, // Ensures it stays on a single line
+                    ),
                   ),
                   SizedBox(width: 6.dp),
                   AppText(
@@ -1067,24 +1072,29 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                 ),
                                                                 SizedBox(
                                                                     width: 4.dp),
-                                                                AppText(
-                                                                  text: isLiked
-                                                                          .value
-                                                                      ? AppString()
-                                                                          .likedAlready
-                                                                      : AppString()
-                                                                          .like,
-                                                                  // '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w400,
-                                                                  fontSize: 12.dp,
-                                                                  color: isLiked
-                                                                          .value
-                                                                      ? AppColors
-                                                                          .containerShadesColor
-                                                                      : AppColors
-                                                                          .primaryColor1,
+                                                                SizedBox(
+                                                                  width:MediaQuery.of(context).size.width * 0.3,
+                                                                  child: AppText(
+                                                                    text: isLiked
+                                                                            .value
+                                                                        ? AppString()
+                                                                            .likedAlready
+                                                                        : AppString()
+                                                                            .like,
+                                                                    // '${isLiked.value ? ((comment.likes ?? 0) + 1) : (comment.likes ?? 0)}',
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w400,
+                                                                    fontSize: 12.dp,
+                                                                    maxLines: 1,
+                                                                    overflow: TextOverflow.ellipsis,
+                                                                    color: isLiked
+                                                                            .value
+                                                                        ? AppColors
+                                                                            .containerShadesColor
+                                                                        : AppColors
+                                                                            .primaryColor1,
+                                                                  ),
                                                                 ),
                                                               ],
                                                             ),
@@ -1099,26 +1109,33 @@ class _CommentWidgetV2State extends State<CommentWidgetV2> {
                                                                   .translateComment(
                                                                       index);
                                                             },
-                                                            child: Center(
-                                                              child: AppText(
-                                                                text: (homeController
-                                                                            .commentListModel
-                                                                            .value
-                                                                            .data
-                                                                            ?.data?[
-                                                                                index]
-                                                                            .isTranslated ??
-                                                                        false)
-                                                                    ? AppString()
-                                                                        .showOriginal
-                                                                    : AppString()
-                                                                        .translate,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                                fontSize: 11.dp,
-                                                                color:
-                                                                    Colors.blue,
+                                                            child: Align(
+                                                              alignment:Alignment.topRight,
+                                                              child: SizedBox(
+                                                                width:MediaQuery.of(context).size.width * 0.2,
+                                                                child: AppText(
+                                                                  text: (homeController
+                                                                              .commentListModel
+                                                                              .value
+                                                                              .data
+                                                                              ?.data?[
+                                                                                  index]
+                                                                              .isTranslated ??
+                                                                          false)
+                                                                      ? AppString()
+                                                                          .showOriginal
+                                                                      : AppString()
+                                                                          .translate,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w400,
+                                                                  fontSize: 11.dp,
+                                                                  color:
+                                                                      Colors.blue,
+                                                                  maxLines: 1,
+                                                                  overflow: TextOverflow.ellipsis,
+                                                                  textAlign: TextAlign.right,
+                                                                ),
                                                               ),
                                                             ),
                                                           )

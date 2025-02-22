@@ -155,6 +155,7 @@ class AppString {
   var activeTeams = 'Active Teams';
   var delete = 'Delete';
   var report = 'Report';
+  var topComments="Top comments";
   var likes = 'Likes';
   var youDonHaveAnAccess = "You don't have an access";
   var whatNew = "What’s new ?";
@@ -440,4 +441,16 @@ class AppString {
 
   var useTheDropdownToInteract = "Use the dropdown to interact";
   var clickARegionOrUseTheDropdownToInteract = "Click a region or use the dropdown to interact";
+
+  var justNow="Just now";
+  var minAgo="min ago";
+  var hour="hour";
+  var ago="ago";
+  var day="day";
+  var week="week";
+  var month="month";
+  var year="year";
+  var s="s";
+
+
 }
