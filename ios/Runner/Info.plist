@@ -32,7 +32,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>uat.ko-mark.com</string>
+			<string>ko-mark.com</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>https</string>
