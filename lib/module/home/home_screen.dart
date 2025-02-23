@@ -387,6 +387,7 @@ class _HomeScreenState extends State<HomeScreen>
                             ? 21 / 9
                             : 16 / 9,
                         hideIndicator: 1,
+
                         items: homeController
                             .homeBannerModel.value.projectImages ??
                             [],
@@ -395,9 +396,17 @@ class _HomeScreenState extends State<HomeScreen>
 
                           return MyRippleEffectWidget(
                             onTap: () {
-                              // selectedTab.value = 4;
-                              // Get.toNamed(Routes.bottomNavigationScreen,);
-                            },
+                              if( (image.file ?? '').toLowerCase().endsWith('.mp4') ||
+                                  (image.file ?? '').toLowerCase().endsWith('.mkv') ||
+                                  (image.file ?? '').toLowerCase().endsWith('.webm')){
+
+                              }
+                              else{
+                                selectedTab.value = 4;
+                                Get.toNamed(Routes.bottomNavigationScreen,);
+
+                              }
+                                },
                             child: ImageView(
                               borderRadius: 20,
                               height: MediaQuery.of(context).size.height *
