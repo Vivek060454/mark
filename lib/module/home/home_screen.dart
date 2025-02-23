@@ -395,7 +395,7 @@ class _HomeScreenState extends State<HomeScreen>
 
                           return MyRippleEffectWidget(
                             onTap: () {
-                              selectedTab.value = 4;
+                              // selectedTab.value = 4;
                               // Get.toNamed(Routes.bottomNavigationScreen,);
                             },
                             child: ImageView(
@@ -404,6 +404,9 @@ class _HomeScreenState extends State<HomeScreen>
                                   0.24,
                               size: size,
                               image: image.file ?? '',
+                              play: (image.file ?? '').toLowerCase().endsWith('.mp4') ||
+                                    (image.file ?? '').toLowerCase().endsWith('.mkv') ||
+                                    (image.file ?? '').toLowerCase().endsWith('.webm'),
                             ),
                           );
                         },
