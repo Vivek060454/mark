@@ -455,7 +455,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         child: AppText(
                           key: _ordersKey,
                           text: AppString().summary,
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.w400,
                           fontFamily: AppString.tcccFontFamilyName,
                         ),

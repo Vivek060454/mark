@@ -127,6 +127,8 @@ flutter:
 #  ios: true
 #  image_path: "assets/icons/ko_mark.png"
 #  remove_alpha_ios: true
+#  adaptive_icon_foreground: "assets/icons/ko_mark_foreground_google.png"
+#  adaptive_icon_background: "assets/icons/ko_mark_background.png"
 
 
 
