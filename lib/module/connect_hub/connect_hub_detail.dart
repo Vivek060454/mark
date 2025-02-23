@@ -207,6 +207,9 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                             // height: 400.h,
                             size: size,
                             image: connectHubController.connectHubDetailModel.value.data?.file ?? '',
+                            play: (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mp4') ||
+                                (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mkv') ||
+                                (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.webm'),
                           ),
                         ): MyRippleEffectWidget(
                           onTap: () async {

@@ -358,8 +358,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                                 AppText(
                                   text: AppString().teamMembers,
                                   // color: AppColors.white,
-                                  fontSize: 16.dp,
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                  fontFamily: AppString.tcccFontFamilyName,
                                 ),
                                 if (AppSharedPreference.getRoleId != 2)
                                   MyRippleEffectWidget(
@@ -454,7 +455,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         child: AppText(
                           key: _ordersKey,
                           text: AppString().summary,
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.w400,
                           fontFamily: AppString.tcccFontFamilyName,
                         ),
