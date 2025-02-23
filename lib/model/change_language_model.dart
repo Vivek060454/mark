@@ -394,6 +394,9 @@ class Translations {
   String? pleaseAllowMicrophoneAccessToUseVoiceSearch;
   String? microphonePermissionPermanentlyDenied;
   String? goToSettingsAndEnableMicrophoneAccess;
+  String? resendOtp;
+  String? resendOtpIn;
+  String? noCommentFound;
 
   Translations({
     this.home,
@@ -740,6 +743,9 @@ class Translations {
     this.pleaseAllowMicrophoneAccessToUseVoiceSearch,
     this.microphonePermissionPermanentlyDenied,
     this.goToSettingsAndEnableMicrophoneAccess,
+    this.resendOtp,
+    this.resendOtpIn,
+    this.noCommentFound,
   });
 
   Translations copyWith({
@@ -1087,6 +1093,9 @@ class Translations {
     String? pleaseAllowMicrophoneAccessToUseVoiceSearch,
     String? microphonePermissionPermanentlyDenied,
     String? goToSettingsAndEnableMicrophoneAccess,
+    String? resendOtp,
+    String? resendOtpIn,
+    String? noCommentFound,
   }) =>
       Translations(
         home: home ?? this.home,
@@ -1433,6 +1442,9 @@ class Translations {
         pleaseAllowMicrophoneAccessToUseVoiceSearch: pleaseAllowMicrophoneAccessToUseVoiceSearch ?? this.pleaseAllowMicrophoneAccessToUseVoiceSearch,
         microphonePermissionPermanentlyDenied: microphonePermissionPermanentlyDenied ?? this.microphonePermissionPermanentlyDenied,
         goToSettingsAndEnableMicrophoneAccess: goToSettingsAndEnableMicrophoneAccess ?? this.goToSettingsAndEnableMicrophoneAccess,
+        resendOtp: resendOtp ?? this.resendOtp,
+        resendOtpIn: resendOtpIn ?? this.resendOtpIn,
+        noCommentFound: noCommentFound ?? this.noCommentFound,
       );
 
   factory Translations.fromJson(Map<String, dynamic> json) => Translations(
@@ -1780,6 +1792,9 @@ class Translations {
     pleaseAllowMicrophoneAccessToUseVoiceSearch: json["pleaseAllowMicrophoneAccessToUseVoiceSearch"],
     microphonePermissionPermanentlyDenied: json["microphonePermissionPermanentlyDenied"],
     goToSettingsAndEnableMicrophoneAccess: json["goToSettingsAndEnableMicrophoneAccess"],
+    resendOtp: json["resendOtp"],
+    resendOtpIn: json["resendOtpIN"],
+    noCommentFound: json["noCommentFound"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -2127,5 +2142,8 @@ class Translations {
     "pleaseAllowMicrophoneAccessToUseVoiceSearch": pleaseAllowMicrophoneAccessToUseVoiceSearch,
     "microphonePermissionPermanentlyDenied": microphonePermissionPermanentlyDenied,
     "goToSettingsAndEnableMicrophoneAccess": goToSettingsAndEnableMicrophoneAccess,
+    "resendOtp": resendOtp,
+    "resendOtpIN": resendOtpIn,
+    "noCommentFound": noCommentFound,
   };
 }

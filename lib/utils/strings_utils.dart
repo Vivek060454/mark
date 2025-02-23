@@ -522,7 +522,7 @@ class AppString {
   var resendOtpIN = _languageAndAvatarController.changeLanguageModel.value.translations?.resendOtpIn ?? 'Resend OTP in';
 
   var noCommentFound =
-      _languageAndAvatarController.changeLanguageModel.value.translations?.completed1 ?? 'No Comments Yet';
+      _languageAndAvatarController.changeLanguageModel.value.translations?.noCommentFound ?? 'No Comments Yet';
   var yes = _languageAndAvatarController.changeLanguageModel.value.translations?.yes ??'Yes';
   var no = _languageAndAvatarController.changeLanguageModel.value.translations?.no ??'No';
   var deleteConfirmation = _languageAndAvatarController.changeLanguageModel.value.translations?.deleteConfirmation ??"Are you sure you want to delete?";

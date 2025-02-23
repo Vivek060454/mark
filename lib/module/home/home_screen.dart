@@ -127,7 +127,7 @@ class _HomeScreenState extends State<HomeScreen>
             Get.to(() => PostDetailScreen(
               postId: id,
               isNavigatedFromExecution: isNavigatedFromExecution,
-              postType: 2, // Adjust as needed
+              postType:isNavigatedFromExecution? 2:1, // Adjust as needed
             ));
           } else {
             debugPrint("GetX Context Not Ready. Retrying...");
