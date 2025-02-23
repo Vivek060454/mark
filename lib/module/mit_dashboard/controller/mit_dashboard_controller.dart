@@ -18,6 +18,7 @@ class MitDashboardController extends GetxController {
   RxBool isOuLoading = false.obs;
   RxInt currentIndex = 0.obs;
   RxInt currentStep = 0.obs;
+  RxInt currentId = 0.obs;
   RxString currentMap=AppString().global.obs;
 
   RxString header = AppString().global.obs;

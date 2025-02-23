@@ -137,6 +137,10 @@ class IconsAsset {
 
   static const String global2 = '$map/Global.svg';
 
+  static const String roundRigthCircle = '$icons/round_rigth_circle.svg';
+
+
+
 }
 
 class LineAsset {
