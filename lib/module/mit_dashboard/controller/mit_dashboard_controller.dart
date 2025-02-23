@@ -25,6 +25,7 @@ class MitDashboardController extends GetxController {
 
   Future<void> getOuApi() async {
     try {
+      isOuLoading.value = true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOuLoading.value = false;
@@ -82,6 +83,7 @@ class MitDashboardController extends GetxController {
 
   Future<void> getCountryApi(int? id) async {
     try {
+      isOuLoading.value = true;
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOuLoading.value = false;

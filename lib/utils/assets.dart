@@ -139,6 +139,8 @@ class IconsAsset {
 
   static const String roundRigthCircle = '$icons/round_rigth_circle.svg';
 
+  static const String mapBack = '$icons/map_back.svg';
+  static const String mapFront = '$icons/map_front.svg';
 
 
 }

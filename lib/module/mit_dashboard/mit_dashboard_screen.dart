@@ -41,7 +41,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
       mitDashboardController.currentHeight.value =
           MediaQuery.of(context).size.height * 0.38;
       fetchInitialData();
-      scrollToTop();
     });
   }
 
@@ -50,10 +49,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     mitDashboardController.currentMap.value = AppString().global;
     mitDashboardController.currentStep.value = 0;
     // mitDashboardController.header.value = AppString().global;
-
+    mitDashboardController
+        .currentId.value =0;
     mitDashboardController.getOuApi();
-
-
+    scrollToTop();
   }
 
   void scrollToTop() {
@@ -65,8 +64,6 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
     mitDashboardController.currentIndex.value = 0; // Update selected index
     mitDashboardController.currentMap.value =
         mitDashboardController.ouDashboardModel.value.data?.first.name ?? "";
-    mitDashboardController
-        .currentId.value =0;
   }
 
   @override
@@ -122,7 +119,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                         children: [
                           AppText(
                             text:
-                            '${mitDashboardController.currentStep.value == 0 ? mitDashboardController.header.value : mitDashboardController.currentMap.value} ${AppString().executions}',
+                            '${mitDashboardController.currentStep.value == 0?mitDashboardController.header.value:mitDashboardController.currentMap.value} ${AppString().executions}',
                             fontWeight: FontWeight.w400,
                             fontSize: 12.dp,
                           ),
@@ -137,13 +134,14 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                           ),
                           Center(
                             child: IconWidget(
-                              image: getRegionImage(
+                              image:getRegionImage(
                                   mitDashboardController.currentMap.value),
                               // imageColor: mitDashboardController.currentIndex.value == 0
                               //     ? null
                               //     : mitDashboardController.currentMap.value == AppString().jsk
                               //     ? null // Don't apply color if it's "jsk"
-                              //     : getRegionColor(mitDashboardController.currentMap.value),                              width: MediaQuery.of(context).size.width,
+                              //     : getRegionColor(mitDashboardController.currentMap.value),
+                                  width: MediaQuery.of(context).size.width,
                               height: MediaQuery.of(context).size.height * 0.32,
                             ),
                           )
@@ -173,82 +171,82 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            mitDashboardController.currentStep.value == 0
-                                ? Container()
-                                :
-                            MyRippleEffectWidget(
-                              onTap: () {
-                                fetchInitialData();
-                                scrollToTop();
-                              },
-                              child: Row(
-                                children: [
-                                  IconWidget(
-                                    image: IconsAsset.backRound,
-                                  ),
-                                  SizedBox(
-                                    width: 5.dp,
-                                  ),
-                                  AppText(
-                                    text: "Go Back",
-                                    fontSize: 14.dp,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primaryColor1,
-                                  )
-                                ],
-                              ),
-                            ),
+                       Obx(()=> Row(
+                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                         children: [
+                           mitDashboardController.currentStep.value == 0
+                               ? Container()
+                               :
+                           MyRippleEffectWidget(
+                             onTap: () {
+                               fetchInitialData();
+                               scrollToTop();
+                             },
+                             child: Row(
+                               children: [
+                                 IconWidget(
+                                   image: IconsAsset.backRound,
+                                 ),
+                                 SizedBox(
+                                   width: 5.dp,
+                                 ),
+                                 AppText(
+                                   text: "Go Back",
+                                   fontSize: 14.dp,
+                                   fontWeight: FontWeight.w600,
+                                   color: AppColors.primaryColor1,
+                                 )
+                               ],
+                             ),
+                           ),
 
 
-                            mitDashboardController.currentStep.value != 0
-                                ? Container()
-                                : MyRippleEffectWidget(
-                              onTap: () {
-                                if(mitDashboardController.currentIndex.value==0){
+                           mitDashboardController.currentStep.value != 0
+                               ? Container()
+                               : MyRippleEffectWidget(
+                             onTap: () {
+                               if(mitDashboardController.currentIndex.value==0){
 
-                                }
-                                else{
-                                  mitDashboardController.onItemTapped(
-                                      mitDashboardController
-                                          .currentIndex.value,
-                                      mitDashboardController
-                                          .currentId.value,
-                                      mitDashboardController
-                                          .currentMap.value);}
-                              },
-                              child: Row(
-                                children: [
-                                  AppText(
-                                    text: "Country Level",
-                                    fontSize: 14.dp,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.green,
-                                  ),
-                                  SizedBox(
-                                    width: 5.dp,
-                                  ),
-                                  IconWidget(
-                                    image: IconsAsset.roundRigthCircle,
-                                    onTap: () {},
-                                  ),
-                                ],
-                              ),
-                            ),
-                            // AppText(
-                            //   text: mitDashboardController.currentIndex.value ==
-                            //           0
-                            //       ? AppString().useTheDropdownToInteract
-                            //       : AppString()
-                            //           .clickARegionOrUseTheDropdownToInteract,
-                            //   fontSize: 14.dp,
-                            //   fontWeight: FontWeight.w400,
-                            //   color: AppColors.black4TextColor,
-                            // )
-                          ],
-                        ),
+                               }
+                               else{
+                                 mitDashboardController.onItemTapped(
+                                     mitDashboardController
+                                         .currentIndex.value,
+                                     mitDashboardController
+                                         .currentId.value,
+                                     mitDashboardController
+                                         .currentMap.value);}
+                             },
+                             child: Row(
+                               children: [
+                                 AppText(
+                                   text: "Country Level",
+                                   fontSize: 14.dp,
+                                   fontWeight: FontWeight.w600,
+                                   color: AppColors.green,
+                                 ),
+                                 SizedBox(
+                                   width: 5.dp,
+                                 ),
+                                 IconWidget(
+                                   image: IconsAsset.roundRigthCircle,
+                                   onTap: () {},
+                                 ),
+                               ],
+                             ),
+                           ),
+                           // AppText(
+                           //   text: mitDashboardController.currentIndex.value ==
+                           //           0
+                           //       ? AppString().useTheDropdownToInteract
+                           //       : AppString()
+                           //           .clickARegionOrUseTheDropdownToInteract,
+                           //   fontSize: 14.dp,
+                           //   fontWeight: FontWeight.w400,
+                           //   color: AppColors.black4TextColor,
+                           // )
+                         ],
+                       ),),
                         SizedBox(
                           height: MediaQuery.of(context).size.height * 0.01,
                         ),
@@ -314,13 +312,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                       Align(
                                         alignment: Alignment.topLeft,
                                         child: AppText(
-                                          text: mitDashboardController
-                                              .currentStep
-                                              .value ==
-                                              0
-                                              ? ''
-                                              : mitDashboardController
-                                              .currentMap.value,
+                                          text: mitDashboardController.currentStep.value == 0? '':mitDashboardController.currentMap.value,
                                           fontFamily:
                                           AppString.aBeeZeeFont,
                                           fontSize: 18.dp,
@@ -362,7 +354,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(
                                         bottom: 0),
-                                    child: ListWheelScrollView
+                                    child: Obx(()=>ListWheelScrollView
                                         .useDelegate(
                                       // controller: FixedExtentScrollController(
                                       //   initialItem: mitDashboardController.currentIndex.value,
@@ -372,13 +364,9 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
 
                                       itemExtent: 50,
                                       // Adjust item height
-                                      diameterRatio:
-                                      mitDashboardController
-                                          .currentStep
-                                          .value ==
-                                          0
-                                          ? 2
-                                          : 9.5,
+                                      diameterRatio:mitDashboardController
+                                          .currentStep.value ==
+                                          0? 2:9.5,
                                       perspective: 0.002,
                                       physics:
                                       const FixedExtentScrollPhysics(),
@@ -406,6 +394,10 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                                   .id ??
                                                   0;
                                         } else {}
+                                        setState(() {
+
+                                        });
+
                                       },
                                       childDelegate:
                                       ListWheelChildBuilderDelegate(
@@ -429,8 +421,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                           return GestureDetector(
                                             onTap: () {
                                               // if (mitDashboardController
-                                              //         .currentStep
-                                              //         .value ==
+                                              //     .currentStep
+                                              //     .value ==
                                               //     0) {
                                               //   mitDashboardController
                                               //       .onItemTapped(
@@ -478,10 +470,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                                               18.dp,
                                                               textAlign:
                                                               TextAlign.left,
-                                                              overflow:
-                                                              TextOverflow.ellipsis,
-                                                              maxLines:
-                                                              1,
+                                                              overflow: TextOverflow.ellipsis,
+                                                              maxLines: 1,
                                                               fontWeight: isSelected
                                                                   ? FontWeight.w700
                                                                   : FontWeight.w400,
@@ -501,10 +491,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                                               18.dp,
                                                               textAlign:
                                                               TextAlign.center,
-                                                              overflow:
-                                                              TextOverflow.ellipsis,
-                                                              maxLines:
-                                                              1,
+                                                              overflow: TextOverflow.ellipsis,
+                                                              maxLines: 1,
                                                               fontWeight: isSelected
                                                                   ? FontWeight.w700
                                                                   : FontWeight.w400,
@@ -527,10 +515,8 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                                               18.dp,
                                                               textAlign:
                                                               TextAlign.right,
-                                                              overflow:
-                                                              TextOverflow.ellipsis,
-                                                              maxLines:
-                                                              1,
+                                                              overflow: TextOverflow.ellipsis,
+                                                              maxLines: 1,
                                                               fontWeight: isSelected
                                                                   ? FontWeight.w700
                                                                   : FontWeight.w400,
@@ -547,7 +533,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                           );
                                         },
                                       ),
-                                    ),
+                                    ),)
                                   ),
                                 )
                               ],
@@ -619,6 +605,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
       return Colors.transparent;
     }
   }
+
 
 // String getRegionImage(String regionName) {
 //   var appString = AppString(); // Create an instance of AppString
