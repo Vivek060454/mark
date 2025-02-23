@@ -12,8 +12,9 @@ import '../../../utils/assets.dart';
 import '../../../widgets/icon_widget.dart';
 
 class MenuOption extends StatefulWidget {
- final bool? fromMyMark;
-  const MenuOption({super.key,this.fromMyMark = false});
+  final bool? fromMyMark;
+
+  const MenuOption({super.key, this.fromMyMark = false});
 
   @override
   State<MenuOption> createState() => _MenuOptionState();
@@ -63,16 +64,18 @@ class _MenuOptionState extends State<MenuOption> {
                 onTap: _toggleMenu,
                 child: Container(
                   height: MediaQuery.of(context).size.height,
-                  width:  MediaQuery.of(context).size.width,
+                  width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,  // Start of the gradient
-                        end: Alignment.bottomRight, // End of the gradient
-                        colors: [
-                         AppColors.shadeGreyColor.withOpacity(0.6) ,// First color
-                          AppColors.shadeGrey1Color.withOpacity(0.6) // First color
-                        ],
-                      ),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft, // Start of the gradient
+                      end: Alignment.bottomRight, // End of the gradient
+                      colors: [
+                        AppColors.shadeGreyColor.withOpacity(0.6),
+                        // First color
+                        AppColors.shadeGrey1Color.withOpacity(0.6)
+                        // First color
+                      ],
+                    ),
                   ),
                 ),
                 // child: SizedBox(
@@ -103,7 +106,7 @@ class _MenuOptionState extends State<MenuOption> {
                 top: position.dy + 60,
                 right: 65,
                 child: MyRippleEffectWidget(
-                  onTap: ()async{
+                  onTap: () async {
                     Get.toNamed(Routes.notificationScreen);
                     _removeOverlay();
                   },
@@ -123,8 +126,8 @@ class _MenuOptionState extends State<MenuOption> {
                     },
                     child: IconWidget(
                       image: IconsAsset.profile,
-                      width: MediaQuery.of(context).size.height*0.045,
-                      height:MediaQuery.of(context).size.height*0.045,
+                      width: MediaQuery.of(context).size.height * 0.045,
+                      height: MediaQuery.of(context).size.height * 0.045,
                     )))
           ],
         );
@@ -151,7 +154,9 @@ class _MenuOptionState extends State<MenuOption> {
     return GestureDetector(
       key: _menuKey,
       onTap: _toggleMenu,
-      child:  ProfilePictureWidget(fromMyMark: widget.fromMyMark,),
+      child: ProfilePictureWidget(
+        fromMyMark: widget.fromMyMark,
+      ),
     );
   }
 }
