@@ -171,7 +171,7 @@ class NotificationServices {
       Get.to(() => PostDetailScreen(
         postId: message.data['id'],
         isNavigatedFromExecution: message.data['isNavigateFromExecution'],
-        postType: 2, // Adjust as needed
+        postType: message.data['isNavigateFromExecution']? 2:1, // Adjust as needed
       ));
       // Navigator.push(context,
       //     MaterialPageRoute(builder: (context) => MessageScreen(
