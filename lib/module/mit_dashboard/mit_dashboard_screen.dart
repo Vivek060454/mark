@@ -6,6 +6,7 @@ import 'package:mark_app/widgets/list_view.dart';
 import 'package:mark_app/widgets/ripple_effect_widget.dart';
 
 import '../../helper/number_formatter.dart';
+import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
 import '../../widgets/app_text.dart';
@@ -191,7 +192,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                    width: 5.dp,
                                  ),
                                  AppText(
-                                   text: "Go Back",
+                                   text: AppString().goBack,
                                    fontSize: 14.dp,
                                    fontWeight: FontWeight.w600,
                                    color: AppColors.primaryColor1,
@@ -201,12 +202,15 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                            ),
 
 
-                           mitDashboardController.currentStep.value != 0
+                           mitDashboardController.currentStep.value != 0||mitDashboardController.currentIndex.value==0
                                ? Container()
                                : MyRippleEffectWidget(
                              onTap: () {
                                if(mitDashboardController.currentIndex.value==0){
-
+                                 AppSnackBar.showSnackBar(
+                                   title: AppString().errorWord,
+                                   message: 'Scroll to select country level',
+                                 );
                                }
                                else{
                                  mitDashboardController.onItemTapped(
@@ -220,7 +224,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                              child: Row(
                                children: [
                                  AppText(
-                                   text: "Country Level",
+                                   text: AppString().countryLevel,
                                    fontSize: 14.dp,
                                    fontWeight: FontWeight.w600,
                                    color: AppColors.green,
@@ -230,7 +234,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
                                  ),
                                  IconWidget(
                                    image: IconsAsset.roundRigthCircle,
-                                   onTap: () {},
+
                                  ),
                                ],
                              ),

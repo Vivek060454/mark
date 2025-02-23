@@ -265,7 +265,7 @@ class _DataHomeWidgetState extends State<DataHomeWidget> {
                   ):
                   AppText(
                     text: NumberFormatter().formatNumber(data),
-                    fontSize: 18.dp,
+                    fontSize: 16.dp,
                     fontWeight: FontWeight.w400,
                     color: AppColors.blackTextColor,
                     fontFamily: AppString.tcccFontFamilyName,

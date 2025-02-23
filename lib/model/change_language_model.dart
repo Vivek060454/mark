@@ -397,6 +397,25 @@ class Translations {
   String? resendOtp;
   String? resendOtpIn;
   String? noCommentFound;
+  String? noCountry;
+  String? egIndia;
+
+  String? worldMostPopularSoda;
+  String? soldInOverCountriesWorldwide;
+  String? cokeRed;
+  String? backToTheLateCentury;
+  String? dietCoke;
+  String? launchedCalorieSoftDrink;
+  String? clickHereToVerify;
+  String? goBack;
+  String? countryLevel;
+
+
+
+
+
+
+
 
   Translations({
     this.home,
@@ -746,6 +765,24 @@ class Translations {
     this.resendOtp,
     this.resendOtpIn,
     this.noCommentFound,
+    this.noCountry,
+    this.egIndia,
+
+    this.worldMostPopularSoda,
+    this.soldInOverCountriesWorldwide,
+    this.cokeRed,
+    this.backToTheLateCentury,
+    this.dietCoke,
+    this.launchedCalorieSoftDrink,
+    this.clickHereToVerify,
+    this.goBack,
+    this.countryLevel,
+
+
+
+
+
+
   });
 
   Translations copyWith({
@@ -1096,6 +1133,21 @@ class Translations {
     String? resendOtp,
     String? resendOtpIn,
     String? noCommentFound,
+    String? noCountry,
+    String? egIndia,
+
+    String? worldMostPopularSoda,
+    String? soldInOverCountriesWorldwide,
+    String? cokeRed,
+    String? backToTheLateCentury,
+    String? dietCoke,
+    String? launchedCalorieSoftDrink,
+    String? clickHereToVerify,
+    String? goBack,
+    String? countryLevel,
+
+
+
   }) =>
       Translations(
         home: home ?? this.home,
@@ -1445,6 +1497,23 @@ class Translations {
         resendOtp: resendOtp ?? this.resendOtp,
         resendOtpIn: resendOtpIn ?? this.resendOtpIn,
         noCommentFound: noCommentFound ?? this.noCommentFound,
+        noCountry: noCountry ?? this.noCountry,
+        egIndia: egIndia ?? this.egIndia,
+
+        worldMostPopularSoda: worldMostPopularSoda ?? this.worldMostPopularSoda,
+        soldInOverCountriesWorldwide: soldInOverCountriesWorldwide ?? this.soldInOverCountriesWorldwide,
+      cokeRed: cokeRed ?? this.cokeRed,
+      backToTheLateCentury: backToTheLateCentury ?? this.backToTheLateCentury,
+        dietCoke: dietCoke ?? this.dietCoke,
+        launchedCalorieSoftDrink: launchedCalorieSoftDrink ?? this.launchedCalorieSoftDrink,
+      clickHereToVerify: clickHereToVerify ?? this.clickHereToVerify,
+      goBack: goBack ?? this.goBack,
+      countryLevel: countryLevel ?? this.countryLevel
+
+
+
+
+
       );
 
   factory Translations.fromJson(Map<String, dynamic> json) => Translations(
@@ -1795,6 +1864,23 @@ class Translations {
     resendOtp: json["resendOtp"],
     resendOtpIn: json["resendOtpIN"],
     noCommentFound: json["noCommentFound"],
+      noCountry: json["noCountry"],
+      egIndia: json["egIndia"],
+
+      worldMostPopularSoda: json["worldMostPopularSoda"],
+      soldInOverCountriesWorldwide: json["soldInOverCountriesWorldwide"],
+      cokeRed: json["cokeRed"],
+      backToTheLateCentury: json["backToTheLateCentury"],
+      dietCoke: json["dietCoke"],
+      launchedCalorieSoftDrink: json["launchedCalorieSoftDrink"],
+      clickHereToVerify: json["clickHereToVerify"],
+      goBack: json["goBack"],
+      countryLevel: json["countryLevel"],
+
+
+
+
+
   );
 
   Map<String, dynamic> toJson() => {
@@ -2145,5 +2231,23 @@ class Translations {
     "resendOtp": resendOtp,
     "resendOtpIN": resendOtpIn,
     "noCommentFound": noCommentFound,
+
+  "noCountry": noCountry,
+  "egIndia": egIndia,
+
+    "worldMostPopularSoda": worldMostPopularSoda,
+    "soldInOverCountriesWorldwide": soldInOverCountriesWorldwide,
+    "cokeRed": cokeRed,
+    "backToTheLateCentury": backToTheLateCentury,
+    "dietCoke": dietCoke,
+    "launchedCalorieSoftDrink": launchedCalorieSoftDrink,
+    "clickHereToVerify": clickHereToVerify,
+    "goBack": goBack,
+    "countryLevel": countryLevel,
+
+
+
+
+
   };
 }

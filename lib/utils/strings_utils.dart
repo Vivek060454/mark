@@ -591,4 +591,18 @@ class AppString {
   var microphonePermissionPermanentlyDenied = _languageAndAvatarController.changeLanguageModel.value.translations?.microphonePermissionPermanentlyDenied ?? "Microphone Permission Permanently Denied";
 
   var goToSettingsAndEnableMicrophoneAccess = _languageAndAvatarController.changeLanguageModel.value.translations?.goToSettingsAndEnableMicrophoneAccess ?? "Go to settings and enable microphone access.";
+
+var noCountry=_languageAndAvatarController.changeLanguageModel.value.translations?.noCountry ?? "No Country";
+var egIndia=_languageAndAvatarController.changeLanguageModel.value.translations?.egIndia ?? "Eg. India";
+
+var worldMostPopularSoda=_languageAndAvatarController.changeLanguageModel.value.translations?.worldMostPopularSoda ?? "World's Most Popular Soda";
+var soldInOverCountriesWorldwide=_languageAndAvatarController.changeLanguageModel.value.translations?.soldInOverCountriesWorldwide ?? "Sold in over 200 countries worldwide.";
+var cokeRed=_languageAndAvatarController.changeLanguageModel.value.translations?.cokeRed ?? "Coke Red";
+var backToTheLateCentury=_languageAndAvatarController.changeLanguageModel.value.translations?.backToTheLateCentury ?? "Its iconic red label dates back to the late 19th century.";
+var dietCoke=_languageAndAvatarController.changeLanguageModel.value.translations?.dietCoke ?? "Diet Coke";
+
+var launchedCalorieSoftDrink=_languageAndAvatarController.changeLanguageModel.value.translations?.launchedCalorieSoftDrink ?? "Launched in 1982, it became the best-selling low-calorie soft drink.";
+var clickHereToVerify=_languageAndAvatarController.changeLanguageModel.value.translations?.clickHereToVerify ?? "CLICK HERE to VERIFY YOUR MAIL";
+  var goBack=_languageAndAvatarController.changeLanguageModel.value.translations?.goBack ?? "Go Back";
+  var countryLevel=_languageAndAvatarController.changeLanguageModel.value.translations?.countryLevel ?? "Country Level";
 }

@@ -362,19 +362,33 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                       registerControllerController
                                           .startResendTimer();
                                     },
-                              child: AppText(
-                                text: AppString().verifyYourEmail,
-                                fontSize: 14.dp,
-                                color: registerControllerController
-                                            .isEmailValid.value ==
-                                        0
-                                    ? AppColors.lightGreyText
-                                    : AppColors.primaryColor1,
-                                overflow: TextOverflow.ellipsis,
+                              child: Container(
+                                padding: EdgeInsets.symmetric(horizontal: 8,vertical: 2),
+                                decoration: BoxDecoration(
+                                  color:registerControllerController
+                                      .isEmailValid.value ==
+                                      1|| registerControllerController
+                                      .isEmailValid.value ==
+                                      0
+                                      ? AppColors.greyTextColor: AppColors.primaryColor1,
+                                  borderRadius: BorderRadius.circular(8)
+                                ),
+                                child: AppText(
+                                  text: AppString().clickHereToVerify,
+                                  fontSize: 14.dp,
+                                  color:
+                                  // registerControllerController
+                                  //             .isEmailValid.value ==
+                                  //         0
+                                  //     ? AppColors.lightGreyText
+                                  //     :
+                                  AppColors.white,
+                                  overflow: TextOverflow.ellipsis,
 
-                                maxLines: 1,
+                                  maxLines: 1,
 
-                                fontWeight: FontWeight.w400,
+                                  fontWeight: FontWeight.w400,
+                                ),
                               ))),
                       // registerControllerController.verifiedFlag.value
                       //     ? Container()
@@ -709,12 +723,12 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                       .countryModel.value.ouData ??
                                   [])
                               .isEmpty
-                          ? Center(child: AppText(text: 'No Country'))
+                          ? Center(child: AppText(text: '${AppString().noCountry}'))
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  text:"Select Country *",
+                                  text:"${AppString().selectCountry} *",
                                   fontSize: 14.dp,
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.grey,
@@ -734,7 +748,7 @@ class _RegisteredScreenState extends State<RegisteredScreen> {
                                     contentPadding: EdgeInsets.only(
                                         top: 13, left: 16, right: 16),
                                     fillColor: AppColors.loginTF,
-                                    hintText: 'Eg. India',
+                                    hintText: '${AppString().egIndia}',
                                     dropdownItems:
                                         registerControllerController
                                                 .countryModel.value.ouData ??
