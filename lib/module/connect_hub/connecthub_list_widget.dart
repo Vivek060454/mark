@@ -108,6 +108,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                           final isVideo =
                               fileType.toLowerCase().contains('.mp4') ||
                                   fileType.toLowerCase().contains('.mkv') ||
+                                  fileType.toLowerCase().contains('.mov') ||
                                   fileType.toLowerCase().contains('.webm');
 
                           // final isPDF = fileType.toLowerCase().contains('.pdf');

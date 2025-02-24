@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:mark_app/utils/strings_utils.dart';
 import 'package:path/path.dart' as path;
 import 'package:http/http.dart' as http;
@@ -112,7 +113,7 @@ class HomeController extends GetxController {
         postModel.value = postData.PostModel(
             postData: postData.PostData(data: <postData.PostListData>[]));
         postHasMoreData.value = true;
-        isLoadingOncePost.value =true;
+        isLoadingOncePost.value = true;
       }
 
       if (!await CheckInternetConnection().internetAvailable()) {
@@ -123,7 +124,7 @@ class HomeController extends GetxController {
           postModel.value = PostModel.fromJson(jsonDecode(offlineData));
         }
         isPostLoading.value = false;
-        isLoadingOncePost.value =false;
+        isLoadingOncePost.value = false;
         return;
       }
 
@@ -144,7 +145,7 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           var newComments = postData.PostModel.fromJson(json).postData;
-          isLoadingOncePost.value =false;
+          isLoadingOncePost.value = false;
 
           if (newComments?.data != null && newComments!.data!.isNotEmpty) {
             postModel.update((model) {
@@ -211,7 +212,8 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> getScoreCardController(int id, String? ouShortName, {bool showLoading = false}) async {
+  Future<void> getScoreCardController(int id, String? ouShortName,
+      {bool showLoading = false}) async {
     try {
       if (showLoading) {
         isScoreCardLoading.value = true;
@@ -233,7 +235,8 @@ class HomeController extends GetxController {
             final newScoreCard = ScoreCardModel.fromJson(json);
             scoreCardModel.value = newScoreCard;
 
-            await DatabaseHelperV2().saveScoreCard(scoreCardModelToJson(newScoreCard));
+            await DatabaseHelperV2()
+                .saveScoreCard(scoreCardModelToJson(newScoreCard));
           } else {
             AppSnackBar.showSnackBar(
               title: AppString().errorWord,
@@ -265,7 +268,6 @@ class HomeController extends GetxController {
       }
     }
   }
-
 
   Future<void> getHomeBannerController() async {
     try {
@@ -303,16 +305,13 @@ class HomeController extends GetxController {
         }
       } else if (response.statusCode == 429) {
         log('${response.statusCode}');
-      }
-
-      else if (response.statusCode == 401 || response.statusCode == 408) {
+      } else if (response.statusCode == 401 || response.statusCode == 408) {
         // final json = jsonDecode(utf8.decode(response.bodyBytes));
         // AppSnackBar.showSnackBar(
         //   title: AppString().errorWord,
         //   message: json["message"],
         // );
-      }
-      else {
+      } else {
         AppSnackBar.showSnackBar(
           title: '${AppString().errorStatusCode} ${response.statusCode}',
           message: response.body,
@@ -485,7 +484,7 @@ class HomeController extends GetxController {
           message: response.body,
         );
       }
-    } catch (e,st) {
+    } catch (e, st) {
       if (e.toString().contains("Client is already closed")) {
         log(" e:- $e st:- $st");
       } else {
@@ -1307,16 +1306,24 @@ class HomeController extends GetxController {
           pickedFiles = result.paths.map((path) => File(path!)).toList();
         }
       } else if (selectedSource == MediaSource.Video) {
+        Get.snackbar('video', 'video start');
         // pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
-        result = await FilePicker.platform.pickFiles(
-          type: FileType.video,
-          allowMultiple: true,
-          // allowedExtensions: ['mp4']
-        );
-
+        if (Platform.isIOS) {
+          result = await FilePicker.platform.pickFiles(
+              type: FileType.custom,
+              allowMultiple: true,
+              allowedExtensions: ['mp4', 'mkv', 'webm', 'mov']);
+        } else {
+          result = await FilePicker.platform.pickFiles(
+            type: FileType.video,
+            allowMultiple: true,
+          );
+        }
+        Get.snackbar('video', 'video done');
         if (result != null || result!.files.isNotEmpty) {
           pickedFiles = result.paths.map((path) => File(path!)).toList();
         }
+        Get.snackbar('video', 'video added');
       }
 
       // Validate & Add Images
@@ -1328,7 +1335,7 @@ class HomeController extends GetxController {
           }
         }
       }
-
+      Get.snackbar('video', 'video validated');
       // Validate & Add Video
       // if (pickedFile != null) {
       //   final bool isValid = await _validateMediaFile(pickedFile);
@@ -1338,9 +1345,10 @@ class HomeController extends GetxController {
       // }
 
       update(); // Update UI
+      Get.snackbar('video', 'UI updated');
     } catch (e) {
-      Get.snackbar(
-          AppString().errorWord, AppString().failedToPickMediaPleaseTryAgain);
+      Get.snackbar(AppString().errorWord,
+          '${AppString().failedToPickMediaPleaseTryAgain}$e');
     }
   }
 
@@ -1372,6 +1380,7 @@ class HomeController extends GetxController {
     // Check if the file is a video
     if (pickedFile.path.endsWith('.mp4') ||
         pickedFile.path.endsWith('.mkv') ||
+        pickedFile.path.endsWith('.mov') ||
         pickedFile.path.endsWith('.webm')) {
       // Validate file size
       if (fileSize > 20 * 1024 * 1024) {
@@ -1465,11 +1474,10 @@ class HomeController extends GetxController {
 
         if (json['status'] == 'success') {
           AppSnackBar.showSnackBar(
-            title: AppString().success,
-            message: json["message"],
-            backgroundColor: AppColors.green,
-            isFromHomeOrSharePost: true
-          );
+              title: AppString().success,
+              message: json["message"],
+              backgroundColor: AppColors.green,
+              isFromHomeOrSharePost: true);
           clearFields();
           selectedTab.value = 0;
           Get.offAllNamed(Routes.bottomNavigationScreen);
@@ -1702,15 +1710,15 @@ class HomeController extends GetxController {
       }
     } on SocketException {
       AppSnackBar.noInterNetSnackBar();
-    } catch (e,st) {
+    } catch (e, st) {
       if (e.toString().contains("Client is already closed")) {
         log(" e:- $e st:- $st");
       } else {
-
-      AppSnackBar.showSnackBar(
-        title: AppString().errorWord,
-        message: '${AppString().anUnexpectedErrorOccurred} $e',
-      );}
+        AppSnackBar.showSnackBar(
+          title: AppString().errorWord,
+          message: '${AppString().anUnexpectedErrorOccurred} $e',
+        );
+      }
     }
   }
 
@@ -1820,7 +1828,6 @@ class HomeController extends GetxController {
     isLoadingMedia.value = false; // Done loading
   }
 
-
   Future<XFile?> downloadMedia(String url) async {
     try {
       final tempDir = await getTemporaryDirectory();
@@ -1901,36 +1908,89 @@ class HomeController extends GetxController {
     }
   }
 
+  // Future<void> pickVideoFromCamera() async {
+  //   final XFile? pickedFile =
+  //       await picker.pickVideo(source: ImageSource.camera);
+  //
+  //   if (pickedFile != null) {
+  //     try {
+  //       // final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
+  //       //   pickedFile.path,
+  //       //   quality: VideoQuality.MediumQuality, // Adjust quality as needed
+  //       //   deleteOrigin: false, // Keep original file
+  //       // );
+  //
+  //       // if (compressedVideo != null && compressedVideo.file != null) {
+  //       //   mediaFiles.add(XFile(compressedVideo.file!.path));
+  //       //   log("Video compression successful: ${compressedVideo.file!.path}");
+  //       // } else {
+  //       //   log("Video compression failed");
+  //       // }
+  //
+  //       mediaFiles.add(XFile(pickedFile.path));
+  //     } catch (e) {
+  //       log("Video compression error: $e");
+  //       AppSnackBar.showSnackBar(
+  //         title: AppString().errorWord,
+  //         message: AppString().failedToCompressVideo,
+  //       );
+  //     } finally {
+  //       // Get.back();
+  //       // Get.toNamed(Routes.createPostBottomSheet);
+  //     }
+  //   }
+  // }
   Future<void> pickVideoFromCamera() async {
-    final XFile? pickedFile =
-        await picker.pickVideo(source: ImageSource.camera);
+    try {
+      // Check & Request Camera Permission
+      final PermissionStatus cameraPermission =
+          await Permission.camera.request();
 
-    if (pickedFile != null) {
-      try {
-        // final MediaInfo? compressedVideo = await VideoCompress.compressVideo(
-        //   pickedFile.path,
-        //   quality: VideoQuality.MediumQuality, // Adjust quality as needed
-        //   deleteOrigin: false, // Keep original file
-        // );
+      // if (!cameraPermission.isGranted) {
+      //   log("Camera permission denied.");
+      //   AppSnackBar.showSnackBar(
+      //     title: "Permission Denied",
+      //     message: "Please enable camera access in settings.",
+      //   );
+      //   return;
+      // }
 
-        // if (compressedVideo != null && compressedVideo.file != null) {
-        //   mediaFiles.add(XFile(compressedVideo.file!.path));
-        //   log("Video compression successful: ${compressedVideo.file!.path}");
-        // } else {
-        //   log("Video compression failed");
-        // }
+      Get.snackbar("Debug", "Opening camera...",
+          duration: Duration(seconds: 3));
 
-        mediaFiles.add(XFile(pickedFile.path));
-      } catch (e) {
-        log("Video compression error: $e");
-        AppSnackBar.showSnackBar(
-          title: AppString().errorWord,
-          message: AppString().failedToCompressVideo,
-        );
-      } finally {
-        // Get.back();
-        // Get.toNamed(Routes.createPostBottomSheet);
+      // Pick video from camera
+      final XFile? pickedFile =
+          await picker.pickVideo(source: ImageSource.camera);
+
+      if (pickedFile == null) {
+        Get.snackbar("Debug", "No video selected.",
+            duration: Duration(seconds: 3));
+        return;
       }
+
+      log("Video picked: ${pickedFile.path}");
+
+      // Add video to mediaFiles
+      mediaFiles.add(XFile(pickedFile.path));
+
+      // UI Update
+      update();
+
+      Get.snackbar("Success", "Video added successfully${pickedFile.path}",
+          duration: Duration(seconds: 3));
+    } on PlatformException catch (e) {
+      log("PlatformException: ${e.message}");
+      AppSnackBar.showSnackBar(
+        title: "Error",
+        message: "Failed to capture video: ${e.message}",
+      );
+    } catch (e, stackTrace) {
+      log("Unexpected error: $e");
+      log("Stack Trace: $stackTrace");
+      AppSnackBar.showSnackBar(
+        title: "Error",
+        message: "An unexpected error occurred $e.",
+      );
     }
   }
 
@@ -1981,10 +2041,16 @@ class HomeController extends GetxController {
   }
 
   bool _isImage(String path) =>
-      path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png');
+      path.endsWith('.jpg') ||
+      path.endsWith('.jpeg') ||
+      path.endsWith('.png') ||
+      path.endsWith('.svg');
 
   bool _isVideo(String path) =>
-      path.endsWith('.mp4') || path.endsWith('.mkv') || path.endsWith('.webm');
+      path.endsWith('.mp4') ||
+      path.endsWith('.mkv') ||
+      path.endsWith('.webm') ||
+      path.endsWith('.mov');
 
   Future<File?> _compressImage(String filePath) async {
     try {
@@ -2023,7 +2089,6 @@ class HomeController extends GetxController {
 
   Future<void> getOuApi() async {
     try {
-
       if (!await CheckInternetConnection().internetAvailable()) {
         AppSnackBar.noInterNetSnackBar();
         isOuLoading.value = false;

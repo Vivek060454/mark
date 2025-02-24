@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:uat.ko-mark.com</string>
+		<string>applinks:ko-mark.com</string>
 	</array>
 </dict>
 </plist>

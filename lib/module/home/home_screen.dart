@@ -398,6 +398,7 @@ class _HomeScreenState extends State<HomeScreen>
                             onTap: () {
                               if( (image.file ?? '').toLowerCase().endsWith('.mp4') ||
                                   (image.file ?? '').toLowerCase().endsWith('.mkv') ||
+                                  (image.file ?? '').toLowerCase().endsWith('.mov') ||
                                   (image.file ?? '').toLowerCase().endsWith('.webm')){
 
                               }
@@ -415,6 +416,7 @@ class _HomeScreenState extends State<HomeScreen>
                               image: image.file ?? '',
                               play: (image.file ?? '').toLowerCase().endsWith('.mp4') ||
                                     (image.file ?? '').toLowerCase().endsWith('.mkv') ||
+                                    (image.file ?? '').toLowerCase().endsWith('.mov') ||
                                     (image.file ?? '').toLowerCase().endsWith('.webm'),
                             ),
                           );

@@ -51,6 +51,7 @@ class _ImageViewState extends State<ImageView> {
   bool _isVideoFormat(String url) {
     return url.toLowerCase().endsWith('.mp4') ||
         url.toLowerCase().endsWith('.mkv') ||
+        url.toLowerCase().endsWith('.mov') ||
         url.toLowerCase().endsWith('.webm');
   }
 

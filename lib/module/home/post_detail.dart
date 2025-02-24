@@ -648,6 +648,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
             final imageUrl = images[currentIndex.value]?.trim() ?? '';
             final isVideo = imageUrl.toLowerCase().endsWith('.mp4') ||
                 imageUrl.toLowerCase().endsWith('.mkv') ||
+                imageUrl.toLowerCase().endsWith('.mov') ||
                 imageUrl.toLowerCase().endsWith('.webm');
 
             return Stack(

@@ -86,6 +86,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
               final isVideo =
                   fileType.toLowerCase().contains('.mp4') ||
                       fileType.toLowerCase().contains('.mkv') ||
+                      fileType.toLowerCase().contains('.mov') ||
                       fileType.toLowerCase().contains('.webm');
               return SingleChildScrollView(
               child: connectHubController.isConnectHubDetailLoading.value
@@ -209,6 +210,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                             image: connectHubController.connectHubDetailModel.value.data?.file ?? '',
                             play: (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mp4') ||
                                 (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mkv') ||
+                                (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mov') ||
                                 (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.webm'),
                           ),
                         ): MyRippleEffectWidget(

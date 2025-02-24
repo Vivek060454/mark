@@ -230,8 +230,7 @@ class HomeService {
   static Future<http.Response> createPost({
     required String caption,
     required List<XFile> mediaFiles,
-  })
-  async {
+  }) async {
     try {
       log('//////media${mediaFiles.length}');
 
@@ -244,7 +243,7 @@ class HomeService {
         'POST',
         Uri.parse('${AppConfig.BASE_URL}${AppConfig.createPostUrl}'),
       );
-log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
+      log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
       int mediaType = 1;
 
       // Determine media type based on file type and other factors
@@ -253,9 +252,15 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
       } else if (mediaFiles.length == 1) {
         if (caption.isNotEmpty) {
           mediaType = 5;
-        } else if (mediaFiles[0].path.endsWith('.jpg') || mediaFiles[0].path.endsWith('.jpeg')) {
+        } else if (mediaFiles[0].path.endsWith('.jpg') ||
+            mediaFiles[0].path.endsWith('.jpeg') ||
+            mediaFiles[0].path.endsWith('.png') ||
+            mediaFiles[0].path.endsWith('.svg')) {
           mediaType = 2;
-        } else if (mediaFiles[0].path.endsWith('.mp4')) {
+        } else if (mediaFiles[0].path.endsWith('.mp4') ||
+            mediaFiles[0].path.endsWith('.mkv') ||
+            mediaFiles[0].path.endsWith('.webm') ||
+            mediaFiles[0].path.endsWith('.mov')) {
           mediaType = 3;
         } else if (mediaFiles[0].path.endsWith('.pdf')) {
           mediaType = 4;
@@ -270,19 +275,24 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
         'media_type': mediaType.toString(),
       });
 
-      log('Media////: ${mediaFiles.isNotEmpty ? mediaFiles[0].path : 'No media'}, Media Type:${mediaFiles.length} $mediaType');
+      log('Media////: ${mediaFiles.isNotEmpty
+          ? mediaFiles[0].path
+          : 'No media'}, Media Type:${mediaFiles.length} $mediaType');
 
       // Add media files to request
       if (mediaFiles.isNotEmpty) {
         if (mediaFiles.length == 1) {
           if (caption.isNotEmpty) {
-            request.files.add(await http.MultipartFile.fromPath('media[]', mediaFiles[0].path));
+            request.files.add(await http.MultipartFile.fromPath(
+                'media[]', mediaFiles[0].path));
           } else {
-            request.files.add(await http.MultipartFile.fromPath('media', mediaFiles[0].path));
+            request.files.add(
+                await http.MultipartFile.fromPath('media', mediaFiles[0].path));
           }
         } else {
           for (var file in mediaFiles) {
-            request.files.add(await http.MultipartFile.fromPath('media[]', file.path));
+            request.files.add(
+                await http.MultipartFile.fromPath('media[]', file.path));
           }
         }
       }
@@ -300,7 +310,8 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
       if (response.statusCode == 200) {
         return http.Response.fromStream(response);
       } else {
-        return http.Response(response.reasonPhrase ?? 'Unknown Error', response.statusCode);
+        return http.Response(
+            response.reasonPhrase ?? 'Unknown Error', response.statusCode);
       }
     } catch (e, st) {
       log('createPost error: $e, $st');
@@ -312,8 +323,7 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
     required int postId,
     required String caption,
     required List<XFile> mediaFiles,
-  })
-  async {
+  }) async {
     try {
       log('//////media${mediaFiles.length}');
 
@@ -335,9 +345,15 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
       } else if (mediaFiles.length == 1) {
         if (caption.isNotEmpty) {
           mediaType = 5;
-        } else if (mediaFiles[0].path.endsWith('.jpg') || mediaFiles[0].path.endsWith('.jpeg')) {
+        } else if (mediaFiles[0].path.endsWith('.jpg') ||
+            mediaFiles[0].path.endsWith('.jpeg') ||
+            mediaFiles[0].path.endsWith('.png') ||
+            mediaFiles[0].path.endsWith('.svg')) {
           mediaType = 2;
-        } else if (mediaFiles[0].path.endsWith('.mp4')) {
+        } else if (mediaFiles[0].path.endsWith('.mp4') ||
+            mediaFiles[0].path.endsWith('.mkv') ||
+            mediaFiles[0].path.endsWith('.webm') ||
+            mediaFiles[0].path.endsWith('.mov')) {
           mediaType = 3;
         } else if (mediaFiles[0].path.endsWith('.pdf')) {
           mediaType = 4;
@@ -353,19 +369,24 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
         'media_type': mediaType.toString(),
       });
 
-      log('Media////: ${mediaFiles.isNotEmpty ? mediaFiles[0].path : 'No media'}, Media Type:${mediaFiles.length} $mediaType');
+      log('Media////: ${mediaFiles.isNotEmpty
+          ? mediaFiles[0].path
+          : 'No media'}, Media Type:${mediaFiles.length} $mediaType');
 
       // Add media files to request
       if (mediaFiles.isNotEmpty) {
         if (mediaFiles.length == 1) {
           if (caption.isNotEmpty) {
-            request.files.add(await http.MultipartFile.fromPath('media[]', mediaFiles[0].path));
+            request.files.add(await http.MultipartFile.fromPath(
+                'media[]', mediaFiles[0].path));
           } else {
-            request.files.add(await http.MultipartFile.fromPath('media', mediaFiles[0].path));
+            request.files.add(
+                await http.MultipartFile.fromPath('media', mediaFiles[0].path));
           }
         } else {
           for (var file in mediaFiles) {
-            request.files.add(await http.MultipartFile.fromPath('media[]', file.path));
+            request.files.add(
+                await http.MultipartFile.fromPath('media[]', file.path));
           }
         }
       }
@@ -383,13 +404,15 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
       if (response.statusCode == 200) {
         return http.Response.fromStream(response);
       } else {
-        return http.Response(response.reasonPhrase ?? 'Unknown Error', response.statusCode);
+        return http.Response(
+            response.reasonPhrase ?? 'Unknown Error', response.statusCode);
       }
     } catch (e, st) {
       log('editPost error: $e, $st');
       rethrow;
     }
   }
+
   static Future<String> translateText(String text, String language) async {
     final String apiKey = 'AIzaSyC9XsuYoCx8Otqekagl-RHbmMCwyX2d6c0';
     final url = Uri.parse(
@@ -455,7 +478,7 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
       };
 
       final response =
-          await _networkAPICall.get(AppConfig.ouUrl, header: headers);
+      await _networkAPICall.get(AppConfig.ouUrl, header: headers);
       log("log OU ${response.body}");
       return response;
     } catch (e, st) {
@@ -550,10 +573,12 @@ log('${AppConfig.BASE_URL}${AppConfig.createPostUrl}');
   }
 }
 
-Future<void> downloadAndShareImage(
-    String? imageUrl, String? caption, String? postUrl, int? id, bool navi, String type) async {
+Future<void> downloadAndShareImage(String? imageUrl, String? caption,
+    String? postUrl, int? id, bool navi, String type) async {
   try {
-    String shareText = '${caption ?? ''}\n${AppConfig.BASE_URL}$type/${navi ? 1 : 0}/$id';
+    String shareText = '${caption ?? ''}\n${AppConfig.BASE_URL}$type/${navi
+        ? 1
+        : 0}/$id';
 
     if (imageUrl != null && imageUrl.isNotEmpty) {
       final response = await http.get(Uri.parse(imageUrl));
