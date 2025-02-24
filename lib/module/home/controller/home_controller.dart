@@ -1374,21 +1374,21 @@ class HomeController extends GetxController {
         pickedFile.path.endsWith('.mkv') ||
         pickedFile.path.endsWith('.webm')) {
       // Validate file size
-      if (fileSize > 20 * 1024 * 1024) {
-        Get.snackbar(
-            AppString().fileTooLarge, AppString().videosMustBeLessThan20MB);
-        return false;
-      }
+      // if (fileSize > 20 * 1024 * 1024) {
+      //   Get.snackbar(
+      //       AppString().fileTooLarge, AppString().videosMustBeLessThan20MB);
+      //   return false;
+      // }
 
       // Validate video duration
       final videoDuration = await _getVideoDuration(file.path);
-      if (videoDuration.inMinutes > 10) {
-        Get.snackbar(
-          AppString().videoTooLong,
-          AppString().videosMustBeLessThan10MinutesLong,
-        );
-        return false;
-      }
+      // if (videoDuration.inMinutes > 10) {
+      //   Get.snackbar(
+      //     AppString().videoTooLong,
+      //     AppString().videosMustBeLessThan10MinutesLong,
+      //   );
+      //   return false;
+      // }
     }
 
     return true; // Valid media file
