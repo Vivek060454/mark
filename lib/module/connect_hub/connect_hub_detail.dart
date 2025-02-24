@@ -7,6 +7,7 @@ import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../helper/date_formatter.dart';
 import '../../helper/snackbar_helper.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/assets.dart';
@@ -292,10 +293,18 @@ true,"connectHub"
                           ],
                         ),
                         AppText(
-                          text: connectHubController.connectHubDetailModel.value.data?.createdAt
-                                  .toString()
-                                  .substring(1, 10) ??
-                              '',
+                          text:
+
+                          AppDateFormatter()
+                              .calculateDaysToGoFor(
+                              connectHubController.connectHubDetailModel.value.data?.createdAt
+                                  .toString() ??
+                                  ''),
+
+                          // connectHubController.connectHubDetailModel.value.data?.createdAt
+                          //         .toString()
+                          //         .substring(1, 10) ??
+                          //     '',
                           fontWeight: FontWeight.w400,
                           fontSize: 11.dp,
                           color: AppColors.black1TextColor,
