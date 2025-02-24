@@ -78,12 +78,12 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
         preferredSize:
         Size.fromHeight(MediaQuery.of(context).size.height * 0.07),
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.only(top: 8.0,bottom: 8,right: 8),
           child: AppBar(
               elevation: 0,
               actions: const [MenuOption()],
               backgroundColor: AppColors.white,
-              leadingWidth: MediaQuery.of(context).size.width * 0.15,
+              // leadingWidth: MediaQuery.of(context).size.width * 0.15,
               title: AppText(
                   text: AppString().markIsLive,
                   fontSize: 20.dp,

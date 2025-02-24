@@ -4,7 +4,7 @@ class AppConfig {
   static const String BASE_URL =
 
       ///uat
-      // "https://uat.ko-mark.com/backend/public/";
+      // "https://preprod.ko-mark.com/backend/public/";
       //
       ///live
       "https://ko-mark.com/backend/public/";
