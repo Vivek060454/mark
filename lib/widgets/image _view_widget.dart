@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
+import 'package:mark_app/widgets/ripple_effect_widget.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 import 'package:http/http.dart' as http;
@@ -150,39 +151,42 @@ class _ImageViewState extends State<ImageView> {
                 fit: BoxFit.cover,
               )
             : isVideo && isVideoInitialized && _videoController != null
-                ? Stack(
-                    children: [
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width,
-                        child: AspectRatio(
-                          aspectRatio: _videoController!.value.aspectRatio,
-                          child: VideoPlayer(_videoController!),
-                        ),
-                      ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: VideoProgressIndicator(
-                          _videoController!,
-                          allowScrubbing: true,
-                          colors: const VideoProgressColors(
-                            playedColor: Colors.red,
-                            bufferedColor: Colors.white,
+                ? MyRippleEffectWidget(
+          onTap: widget.play ? _togglePlayPause : null,
+                  child: Stack(
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width,
+                          child: AspectRatio(
+                            aspectRatio: _videoController!.value.aspectRatio,
+                            child: VideoPlayer(_videoController!),
                           ),
                         ),
-                      ),
-                      Align(
-                        alignment: Alignment.center,
-                        child: IconButton(
-                          iconSize: 64,
-                          icon: Icon(
-                            isPlaying ? Icons.pause_circle_filled : Icons.play_circle_filled,
-                            color: Colors.white,
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: VideoProgressIndicator(
+                            _videoController!,
+                            allowScrubbing: true,
+                            colors: const VideoProgressColors(
+                              playedColor: Colors.red,
+                              bufferedColor: Colors.white,
+                            ),
                           ),
-                          onPressed: widget.play ? _togglePlayPause : null,
                         ),
-                      ),
-                    ],
-                  )
+                        isPlaying?SizedBox():     Align(
+                          alignment: Alignment.center,
+                          child: IconButton(
+                            iconSize: 64,
+                            icon: Icon(
+                             Icons.play_circle_filled,
+                              color: Colors.white,
+                            ),
+                            onPressed: widget.play ? _togglePlayPause : null,
+                          ),
+                        ),
+                      ],
+                    ),
+                )
                 : const Center(
                     child: Text(
                       "",
