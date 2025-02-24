@@ -490,7 +490,7 @@ class _DialogPostState extends State<DialogPost> {
             // Media Pre view Section
             SizedBox(
               height: 70.dp,
-              width: 200.dp,
+              width: MediaQuery.sizeOf(context).width/1.5,
               child: Obx(() => ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: homeController.mediaFiles.length + 1, // +1 for the camera icon
