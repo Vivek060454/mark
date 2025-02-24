@@ -1306,8 +1306,6 @@ class HomeController extends GetxController {
           pickedFiles = result.paths.map((path) => File(path!)).toList();
         }
       } else if (selectedSource == MediaSource.Video) {
-        Get.snackbar('video', 'video start');
-        // pickedFile = await _picker.pickVideo(source: ImageSource.gallery);
         if (Platform.isIOS) {
           result = await FilePicker.platform.pickFiles(
               type: FileType.custom,
@@ -1319,11 +1317,9 @@ class HomeController extends GetxController {
             allowMultiple: true,
           );
         }
-        Get.snackbar('video', 'video done');
         if (result != null || result!.files.isNotEmpty) {
           pickedFiles = result.paths.map((path) => File(path!)).toList();
         }
-        Get.snackbar('video', 'video added');
       }
 
       // Validate & Add Images
@@ -1335,7 +1331,6 @@ class HomeController extends GetxController {
           }
         }
       }
-      Get.snackbar('video', 'video validated');
       // Validate & Add Video
       // if (pickedFile != null) {
       //   final bool isValid = await _validateMediaFile(pickedFile);
@@ -1345,7 +1340,6 @@ class HomeController extends GetxController {
       // }
 
       update(); // Update UI
-      Get.snackbar('video', 'UI updated');
     } catch (e) {
       Get.snackbar(AppString().errorWord,
           '${AppString().failedToPickMediaPleaseTryAgain}$e');
@@ -1955,20 +1949,17 @@ class HomeController extends GetxController {
       //   return;
       // }
 
-      Get.snackbar("Debug", "Opening camera...",
-          duration: Duration(seconds: 3));
+
 
       // Pick video from camera
       final XFile? pickedFile =
           await picker.pickVideo(source: ImageSource.camera);
 
       if (pickedFile == null) {
-        Get.snackbar("Debug", "No video selected.",
-            duration: Duration(seconds: 3));
+
         return;
       }
 
-      log("Video picked: ${pickedFile.path}");
 
       // Add video to mediaFiles
       mediaFiles.add(XFile(pickedFile.path));
@@ -1976,8 +1967,6 @@ class HomeController extends GetxController {
       // UI Update
       update();
 
-      Get.snackbar("Success", "Video added successfully${pickedFile.path}",
-          duration: Duration(seconds: 3));
     } on PlatformException catch (e) {
       log("PlatformException: ${e.message}");
       AppSnackBar.showSnackBar(
@@ -1989,7 +1978,7 @@ class HomeController extends GetxController {
       log("Stack Trace: $stackTrace");
       AppSnackBar.showSnackBar(
         title: "Error",
-        message: "An unexpected error occurred $e.",
+        message: "An unexpected error occurred.",
       );
     }
   }
