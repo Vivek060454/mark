@@ -72,7 +72,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
       body: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Obx(
-            () {
+                () {
 
               final fileType = connectHubController.connectHubDetailModel.value.data?.file ??
                   '';
@@ -90,22 +90,76 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                       fileType.toLowerCase().contains('.mov') ||
                       fileType.toLowerCase().contains('.webm');
               return SingleChildScrollView(
-              child: connectHubController.isConnectHubDetailLoading.value
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      child: Column(
-                        children: [
-                          Shimmer.fromColors(
-                            baseColor: AppColors.containerBgColor,
-                            highlightColor: AppColors.containerBgColor.withOpacity(0.1),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                child: connectHubController.isConnectHubDetailLoading.value
+                    ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: Column(
+                    children: [
+                      Shimmer.fromColors(
+                        baseColor: AppColors.containerBgColor,
+                        highlightColor: AppColors.containerBgColor.withOpacity(0.1),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              height: 200.dp,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    AppColors.primaryColor1,
+                                    AppColors.lightOrangeColor,
+                                    AppColors.darkOrangeColor,
+                                    AppColors.dashboardColor
+                                  ],
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.symmetric(vertical: 8),
+                              height: 8.dp,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    AppColors.primaryColor1,
+                                    AppColors.lightOrangeColor,
+                                    AppColors.darkOrangeColor,
+                                    AppColors.dashboardColor
+                                  ],
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.symmetric(vertical: 4),
+                              height: 8.dp,
+                              width: MediaQuery.of(context).size.width * 0.6,
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    AppColors.primaryColor1,
+                                    AppColors.lightOrangeColor,
+                                    AppColors.darkOrangeColor,
+                                    AppColors.dashboardColor
+                                  ],
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                ),
+                              ),
+                            ),
+                            Row(
                               children: [
                                 Container(
-                                  height: 200.dp,
-                                  width: MediaQuery.of(context).size.width,
-                                  decoration: const BoxDecoration(
-                                    gradient: LinearGradient(
+                                  margin: const EdgeInsets.symmetric(vertical: 4),
+                                  height: 25.dp,
+                                  width: 60,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(4),
+                                    gradient: const LinearGradient(
                                       colors: [
                                         AppColors.primaryColor1,
                                         AppColors.lightOrangeColor,
@@ -117,29 +171,16 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                                     ),
                                   ),
                                 ),
-                                Container(
-                                  margin: const EdgeInsets.symmetric(vertical: 8),
-                                  height: 8.dp,
-                                  width: MediaQuery.of(context).size.width,
-                                  decoration: const BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        AppColors.primaryColor1,
-                                        AppColors.lightOrangeColor,
-                                        AppColors.darkOrangeColor,
-                                        AppColors.dashboardColor
-                                      ],
-                                      begin: Alignment.centerLeft,
-                                      end: Alignment.centerRight,
-                                    ),
-                                  ),
+                                SizedBox(
+                                  width: 15.dp,
                                 ),
                                 Container(
                                   margin: const EdgeInsets.symmetric(vertical: 4),
-                                  height: 8.dp,
-                                  width: MediaQuery.of(context).size.width * 0.6,
-                                  decoration: const BoxDecoration(
-                                    gradient: LinearGradient(
+                                  height: 25.dp,
+                                  width: 60,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(4),
+                                    gradient: const LinearGradient(
                                       colors: [
                                         AppColors.primaryColor1,
                                         AppColors.lightOrangeColor,
@@ -151,194 +192,132 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                                     ),
                                   ),
                                 ),
-                                Row(
-                                  children: [
-                                    Container(
-                                      margin: const EdgeInsets.symmetric(vertical: 4),
-                                      height: 25.dp,
-                                      width: 60,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(4),
-                                        gradient: const LinearGradient(
-                                          colors: [
-                                            AppColors.primaryColor1,
-                                            AppColors.lightOrangeColor,
-                                            AppColors.darkOrangeColor,
-                                            AppColors.dashboardColor
-                                          ],
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.centerRight,
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: 15.dp,
-                                    ),
-                                    Container(
-                                      margin: const EdgeInsets.symmetric(vertical: 4),
-                                      height: 25.dp,
-                                      width: 60,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(4),
-                                        gradient: const LinearGradient(
-                                          colors: [
-                                            AppColors.primaryColor1,
-                                            AppColors.lightOrangeColor,
-                                            AppColors.darkOrangeColor,
-                                            AppColors.dashboardColor
-                                          ],
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.centerRight,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                )
                               ],
-                            ),
-                          )
-                        ],
+                            )
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                )
+                    : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    isImage||isVideo?    AspectRatio(
+                      aspectRatio: 14 / 9,
+                      child: ImageView(
+                        // height: 400.h,
+                        size: size,
+                        image: connectHubController.connectHubDetailModel.value.data?.file ?? '',
+                        play: (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mp4') ||
+                            (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mkv') ||
+                            (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mov') ||
+                            (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.webm'),
                       ),
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        isImage||isVideo?    AspectRatio(
-                          aspectRatio: 14 / 9,
-                          child: ImageView(
-                            // height: 400.h,
-                            size: size,
-                            image: connectHubController.connectHubDetailModel.value.data?.file ?? '',
-                            play: (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mp4') ||
-                                (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mkv') ||
-                                (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.mov') ||
-                                (connectHubController.connectHubDetailModel.value.data?.file ?? '').toLowerCase().endsWith('.webm'),
-                          ),
-                        ): MyRippleEffectWidget(
-                          onTap: () async {
-                            Uri uri = Uri.parse(connectHubController.connectHubDetailModel.value.data?.file ?? '');
-                            if (await canLaunchUrl(uri)) {
-                            await launchUrl(uri, mode: LaunchMode.externalApplication);
-                            } else {
-                            AppSnackBar.showSnackBar(
+                    ): MyRippleEffectWidget(
+                      onTap: () async {
+                        Uri uri = Uri.parse(connectHubController.connectHubDetailModel.value.data?.file ?? '');
+                        if (await canLaunchUrl(uri)) {
+                          await launchUrl(uri, mode: LaunchMode.externalApplication);
+                        } else {
+                          AppSnackBar.showSnackBar(
                             title: "Error",
                             message: "Could not launch URL.",
                             backgroundColor: AppColors.red,
-                            );
-                            }
-                          },
-                            child: Container(
-                            height: 200.dp,
-                            width: MediaQuery.of(context).size.width,
-                            decoration: BoxDecoration(
-                                border: Border.all(color: AppColors.outlineColor),
-                                borderRadius: BorderRadius.circular(8)),
-                            child: Center(
-                              child: Container(
+                          );
+                        }
+                      },
+                      child: Container(
+                        height: 200.dp,
+                        width: MediaQuery.of(context).size.width,
+                        decoration: BoxDecoration(
+                            border: Border.all(color: AppColors.outlineColor),
+                            borderRadius: BorderRadius.circular(8)),
+                        child: Center(
+                          child: Container(
 
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.redLightShadeColor,
-                                ),
-                                child:  IconWidget(
-                                  // height: 32.dp,width: 32.dp,
-                                  image: IconsAsset.file,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.redLightShadeColor,
+                            ),
+                            child:  IconWidget(
+                              // height: 32.dp,width: 32.dp,
+                              image: IconsAsset.file,
 
-                                  padding: EdgeInsets.all(30),
-                                ),
-                              ),
+                              padding: EdgeInsets.all(30),
                             ),
                           ),
                         ),
-
-                        connectHubController.connectHubDetailModel.value.data?.link ==null?const SizedBox():           SizedBox(
-                          height: 10.dp,
-                        ),
-                        connectHubController.connectHubDetailModel.value.data?.link ==null?const SizedBox():     Align(
-                         alignment: Alignment.topRight,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 10.dp,
+                    ),
+                    Table(
+                      columnWidths: const {0: FlexColumnWidth(8), 1: FlexColumnWidth(2)},
+                      children: [
+                        TableRow(children: [
+                          AppText(
+                            text: connectHubController.connectHubDetailModel.value.data?.headline ?? '',
+                            fontSize: 16.dp,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          Align(
+                            alignment: Alignment.topRight,
                             child: MyRippleEffectWidget(
-                                onTap: () async {
-                                  Uri uri = Uri.parse(connectHubController.connectHubDetailModel.value.data?.link ?? '');
-                                  if (await canLaunchUrl(uri)) {
-                                  await launchUrl(uri, mode: LaunchMode.externalApplication);
-                                  } else {
-                                  AppSnackBar.showSnackBar(
-                                  title: "Error",
-                                  message: "Could not launch URL.",
-                                  backgroundColor: AppColors.red,
-                                  );
-                                  }
-                                },
-                                child: AppText(text: "Open file",fontWeight: FontWeight.w600,fontSize: 14.dp,color: AppColors.blueColor,decoration: TextDecoration.underline,))),
+                              onTap: () {
+                                downloadAndShareImage(
+                                    connectHubController.connectHubDetailModel.value.data?.file ?? '',
+                                    connectHubController.connectHubDetailModel.value.data?.headline ?? '',
+                                    '',
+                                    connectHubController.connectHubDetailModel.value.data?.id ?? 0,
 
-                        SizedBox(
-                          height: 15.dp,
-                        ),
-                        Table(
-                          columnWidths: const {0: FlexColumnWidth(8), 1: FlexColumnWidth(2)},
-                          children: [
-                            TableRow(children: [
-                              AppText(
-                                text: connectHubController.connectHubDetailModel.value.data?.headline ?? '',
-                                fontSize: 16.dp,
-                                fontWeight: FontWeight.w400,
-                              ),
-                              Align(
-                                alignment: Alignment.topRight,
-                                child: MyRippleEffectWidget(
-                                  onTap: () {
-                                    downloadAndShareImage(
-                                        connectHubController.connectHubDetailModel.value.data?.file ?? '',
-                                        connectHubController.connectHubDetailModel.value.data?.headline ?? '',
-                                        '',
-                                      connectHubController.connectHubDetailModel.value.data?.id ?? 0,
-
-true,"connectHub"
-                                    );
-                                  },
-                                  child: Container(
-                                    margin: const EdgeInsets.only(top: 6),
-                                    decoration:
-                                        const BoxDecoration(shape: BoxShape.circle, color: AppColors.outlineColor),
-                                    child: IconWidget(
-                                      image: IconsAsset.share2,
-                                      imageColor: AppColors.primaryColor1,
-                                      padding: const EdgeInsets.all(11),
-                                      height: 16.dp,
-                                      width: 16.dp,
-                                    ),
-                                  ),
+                                    true,"connectHub"
+                                );
+                              },
+                              child: Container(
+                                margin: const EdgeInsets.only(top: 6),
+                                decoration:
+                                const BoxDecoration(shape: BoxShape.circle, color: AppColors.outlineColor),
+                                child: IconWidget(
+                                  image: IconsAsset.share2,
+                                  imageColor: AppColors.primaryColor1,
+                                  padding: const EdgeInsets.all(11),
+                                  height: 16.dp,
+                                  width: 16.dp,
                                 ),
-                              )
-                            ])
-                          ],
-                        ),
-                        AppText(
-                          text:
-
-                          AppDateFormatter()
-                              .calculateDaysToGoFor(
-                              connectHubController.connectHubDetailModel.value.data?.createdAt
-                                  .toString() ??
-                                  ''),
-
-                          // connectHubController.connectHubDetailModel.value.data?.createdAt
-                          //         .toString()
-                          //         .substring(1, 10) ??
-                          //     '',
-                          fontWeight: FontWeight.w400,
-                          fontSize: 11.dp,
-                          color: AppColors.black1TextColor,
-                        ),
-                        SizedBox(
-                          height: 10.dp,
-                        ),
-                        AppText(
-                          text: connectHubController.connectHubDetailModel.value.data?.description ?? '',
-                        )
+                              ),
+                            ),
+                          )
+                        ])
                       ],
                     ),
-            );},
+                    AppText(
+                      text:
+
+                      AppDateFormatter()
+                          .calculateDaysToGoFor(
+                          connectHubController.connectHubDetailModel.value.data?.createdAt
+                              .toString() ??
+                              ''),
+
+                      // connectHubController.connectHubDetailModel.value.data?.createdAt
+                      //         .toString()
+                      //         .substring(1, 10) ??
+                      //     '',
+                      fontWeight: FontWeight.w400,
+                      fontSize: 11.dp,
+                      color: AppColors.black1TextColor,
+                    ),
+                    SizedBox(
+                      height: 10.dp,
+                    ),
+                    AppText(
+                      text: connectHubController.connectHubDetailModel.value.data?.description ?? '',
+                    )
+                  ],
+                ),
+              );},
           )),
     );
   }

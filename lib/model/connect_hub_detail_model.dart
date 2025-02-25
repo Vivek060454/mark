@@ -39,18 +39,17 @@ class ConnectHubDetailModel {
 
 class Data {
   int? id;
-  int? connectHubTypeId;
+  dynamic connectHubTypeId;
   String? headline;
   String? description;
-  dynamic file;
+  String? file;
   int? isBanner;
   int? isActive;
   int? createdBy;
   DateTime? createdAt;
   DateTime? updatedAt;
-  String? link;
   int? status;
-  String? connectHubTypeName;
+  dynamic connectHubTypeName;
 
   Data({
     this.id,
@@ -63,25 +62,23 @@ class Data {
     this.createdBy,
     this.createdAt,
     this.updatedAt,
-    this.link,
     this.status,
     this.connectHubTypeName,
   });
 
   Data copyWith({
     int? id,
-    int? connectHubTypeId,
+    dynamic connectHubTypeId,
     String? headline,
     String? description,
-    dynamic file,
+    String? file,
     int? isBanner,
     int? isActive,
     int? createdBy,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? link,
     int? status,
-    String? connectHubTypeName,
+    dynamic connectHubTypeName,
   }) =>
       Data(
         id: id ?? this.id,
@@ -94,7 +91,6 @@ class Data {
         createdBy: createdBy ?? this.createdBy,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
-        link: link ?? this.link,
         status: status ?? this.status,
         connectHubTypeName: connectHubTypeName ?? this.connectHubTypeName,
       );
@@ -110,7 +106,6 @@ class Data {
     createdBy: json["created_by"],
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    link: json["link"],
     status: json["status"],
     connectHubTypeName: json["connect_hub_type_name"],
   );
@@ -126,7 +121,6 @@ class Data {
     "created_by": createdBy,
     "created_at": createdAt?.toIso8601String(),
     "updated_at": updatedAt?.toIso8601String(),
-    "link": link,
     "status": status,
     "connect_hub_type_name": connectHubTypeName,
   };
