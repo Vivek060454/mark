@@ -81,6 +81,7 @@ class _MitDashboardScreenState extends State<MitDashboardScreen> {
           padding: const EdgeInsets.only(top: 8.0,bottom: 8,right: 8),
           child: AppBar(
               elevation: 0,
+              centerTitle: false,
               actions: const [MenuOption()],
               backgroundColor: AppColors.white,
               // leadingWidth: MediaQuery.of(context).size.width * 0.15,
