@@ -322,6 +322,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
             Positioned(
               bottom: 15,
               left: 5,
+              right: 1,
               child: Row(
                 mainAxisSize: MainAxisSize.min, // Ensure Row takes minimum space needed
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -340,8 +341,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                   SizedBox(
                     width: 10.dp,
                   ),
-                  Flexible(
-                    fit: FlexFit.loose,    child: AppText(
+                  Expanded(    child: AppText(
                       maxLines: 2,
                       softWrap: true,
                       overflow: TextOverflow.ellipsis,

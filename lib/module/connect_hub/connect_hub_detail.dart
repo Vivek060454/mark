@@ -250,8 +250,29 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                             ),
                           ),
                         ),
-                        SizedBox(
+
+                        connectHubController.connectHubDetailModel.value.data?.link ==null?const SizedBox():           SizedBox(
                           height: 10.dp,
+                        ),
+                        connectHubController.connectHubDetailModel.value.data?.link ==null?const SizedBox():     Align(
+                         alignment: Alignment.topRight,
+                            child: MyRippleEffectWidget(
+                                onTap: () async {
+                                  Uri uri = Uri.parse(connectHubController.connectHubDetailModel.value.data?.link ?? '');
+                                  if (await canLaunchUrl(uri)) {
+                                  await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                  } else {
+                                  AppSnackBar.showSnackBar(
+                                  title: "Error",
+                                  message: "Could not launch URL.",
+                                  backgroundColor: AppColors.red,
+                                  );
+                                  }
+                                },
+                                child: AppText(text: "Open file",fontWeight: FontWeight.w600,fontSize: 14.dp,color: AppColors.blueColor,decoration: TextDecoration.underline,))),
+
+                        SizedBox(
+                          height: 15.dp,
                         ),
                         Table(
                           columnWidths: const {0: FlexColumnWidth(8), 1: FlexColumnWidth(2)},

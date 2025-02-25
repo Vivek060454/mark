@@ -90,6 +90,8 @@ class AppColors {
   static Color lightOrangeGradient3 = const Color(0xFFE6822E);
   static Color lightBlueGradient4 = const Color(0xFF6AC9CE);
   static Color connectionBg = const Color(0xFFFEF3F2);
+  static Color blueColor = const Color.fromRGBO(0, 0, 255, 1);
+
 
 ///map
 
