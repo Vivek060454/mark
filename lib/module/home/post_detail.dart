@@ -725,9 +725,27 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       onTap: (){
                         Get.back();
                       },
-                      child: SizedBox(
-                        height: 65,
-                        child: const Icon(Icons.close, color: AppColors.redColor),
+                      child:  MyRippleEffectWidget(
+                        onTap: () {
+                          Get.back();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 4),
+                            decoration: BoxDecoration(
+                                color: AppColors.primaryColor1,
+                              borderRadius: BorderRadius.circular(8)
+                            ),
+                            child: Row(
+                              children: [
+                                AppText(text: 'Close',fontSize: 16.dp,color: AppColors.white,fontWeight: FontWeight.w600,),
+                                SizedBox(width: 5.dp,),
+                                 IconWidget(image: IconsAsset.cancel,imageColor: AppColors.white1Color,height: 13.dp,width: 13.dp,),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
