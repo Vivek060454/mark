@@ -661,7 +661,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       maxWidth: MediaQuery.of(context).size.width,
-                      maxHeight: MediaQuery.of(context).size.height,
+                      maxHeight: MediaQuery.of(context).size.height*0.7,
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
@@ -732,18 +732,13 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 4),
+                            padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
                                 color: AppColors.primaryColor1,
-                              borderRadius: BorderRadius.circular(8)
+                              shape: BoxShape.circle,
                             ),
-                            child: Row(
-                              children: [
-                                AppText(text: 'Close',fontSize: 16.dp,color: AppColors.white,fontWeight: FontWeight.w600,),
-                                SizedBox(width: 5.dp,),
-                                 IconWidget(image: IconsAsset.cancel,imageColor: AppColors.white1Color,height: 13.dp,width: 13.dp,),
-                              ],
-                            ),
+                            child:     IconWidget(image: IconsAsset.cancel,imageColor: AppColors.white1Color,height: 13.dp,width: 13.dp,),
+
                           ),
                         ),
                       ),
