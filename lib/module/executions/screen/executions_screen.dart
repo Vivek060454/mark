@@ -164,7 +164,15 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
   }
 
   void _performSearch(String query) {
-    log("Performing search for: $query");
+    executionsController.getGalleryApi(
+      page: 1,
+      selectedHashtag: executionsController.selectedHashtagIndexOu.value,
+      selectedIndexOfOu: executionsController.selectedIndexOu.value,
+      selectedHashtagDays:
+      executionsController.selectedHashtagIndexDaysOu.value,
+      type: executionsController.selectedQuery.value,
+      query: serach.text,
+    );
   }
 
   // Dialog for permission issues
