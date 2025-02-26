@@ -452,6 +452,8 @@ class PostCard extends StatelessWidget {
 
     if (option == AppString().edit) {
       showDialog(
+          barrierDismissible: false,
+
           context: context,
           builder: (BuildContext context) {
             return Dialog(
