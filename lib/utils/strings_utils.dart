@@ -607,5 +607,11 @@ var clickHereToVerify=_languageAndAvatarController.changeLanguageModel.value.tra
   var countryLevel=_languageAndAvatarController.changeLanguageModel.value.translations?.countryLevel ?? "Country Level";
 
   var noExecutionsDoneYetDay =
-      _languageAndAvatarController.changeLanguageModel.value.translations?.noExecutionsDoneYetDay ?? 'No Executions Done Yet for the Day';
+      _languageAndAvatarController.changeLanguageModel.value.translations?.noExecutionsDoneYetDay ?? 'No Executions Done';
+
+  var yetForDay =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.yetForDay ?? 'Yet for the Day';
+
+
+
 }

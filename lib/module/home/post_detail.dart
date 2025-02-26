@@ -638,6 +638,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   void _showImageDialog(BuildContext context, List<String?> images,
       int initialIndex, bool isNavigatedFromExecution) {
     showDialog(
+
       context: context,
       builder: (context) {
         RxInt currentIndex = initialIndex.obs;

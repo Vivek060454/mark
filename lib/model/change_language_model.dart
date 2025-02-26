@@ -417,7 +417,7 @@ class Translations {
 
   String? noExecutionsDoneYetDay;
 
-
+String? yetForDay;
   Translations({
     this.home,
     this.myMark,
@@ -778,9 +778,9 @@ class Translations {
     this.clickHereToVerify,
     this.goBack,
     this.countryLevel,
-    this.noExecutionsDoneYetDay
+    this.noExecutionsDoneYetDay,
 
-
+this.yetForDay
   });
 
   Translations copyWith({
@@ -1145,7 +1145,7 @@ class Translations {
     String? countryLevel,
     String? noExecutionsDoneYetDay,
 
-
+String? yetForDay
   }) =>
       Translations(
           home: home ?? this.home,
@@ -1589,8 +1589,8 @@ class Translations {
 
 
           noExecutionsDoneYetDay: noExecutionsDoneYetDay ??
-              this.noExecutionsDoneYetDay
-
+              this.noExecutionsDoneYetDay,
+          yetForDay:yetForDay ?? this.yetForDay
 
       );
 
@@ -1956,8 +1956,8 @@ class Translations {
           goBack: json["goBack"],
           countryLevel: json["countryLevel"],
 
-          noExecutionsDoneYetDay: json["noExecutionsDoneYetDay"]
-
+          noExecutionsDoneYetDay: json["noExecutionsDoneYetDay"],
+          yetForDay:json["yetForDay"]
 
       );
 
@@ -2324,6 +2324,7 @@ class Translations {
         "goBack": goBack,
         "countryLevel": countryLevel,
 
-        "noExecutionsDoneYetDay": noExecutionsDoneYetDay
+        "noExecutionsDoneYetDay": noExecutionsDoneYetDay,
+        "yetForDay":yetForDay
       };
 }

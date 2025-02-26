@@ -934,18 +934,42 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                         : (executionsController.galleryModel.value.data?.data ??
                                     [])
                                 .isEmpty
-                            ? Padding(
-                              padding: const EdgeInsets.only(top: 56,left: 8,right: 9),
-                              child: Center(
-                                  child: AppText(
-                                    text: AppString().noExecutionsDoneYetDay,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 17.dp,
-                                    textAlign: TextAlign.center,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                            )
+                            ?
+
+                    Padding(
+                      padding: const EdgeInsets.only(top: 130),
+                      child: Center(
+                        child: Column(
+                          children: [
+                            AppText(
+                              text: AppString().noExecutionsDoneYetDay,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16.dp,
+                              textAlign: TextAlign.center,
+                            ),
+                            AppText(
+                              text: AppString().yetForDay,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 11.dp,
+                              textAlign: TextAlign.center,
+                              color: AppColors.lightGreyText,
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                    // Padding(
+                    //           padding: const EdgeInsets.only(top: 56,left: 8,right: 9),
+                    //           child: Center(
+                    //               child: AppText(
+                    //                 text: AppString().noExecutionsDoneYetDay,
+                    //                 fontWeight: FontWeight.w400,
+                    //                 fontSize: 17.dp,
+                    //                 textAlign: TextAlign.center,
+                    //                 letterSpacing: 0.5,
+                    //               ),
+                    //             ),
+                    //         )
                             : Expanded(
                                 child: Padding(
                                   padding: const EdgeInsets.only(

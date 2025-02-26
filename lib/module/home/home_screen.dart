@@ -227,6 +227,7 @@ class _HomeScreenState extends State<HomeScreen>
                       homeController.mediaFiles.clear();
                       showDialog(
                           barrierColor: AppColors.black.withOpacity(0.8),
+                          barrierDismissible: false,
 
                           context: context,
                           builder: (BuildContext context) {
@@ -495,6 +496,8 @@ class _HomeScreenState extends State<HomeScreen>
                               homeController.mediaFiles.clear();
 
                               showDialog(
+                                  barrierDismissible: false,
+
                                   barrierColor: AppColors.black
                                       .withOpacity(0.8),
                                   context: context,
