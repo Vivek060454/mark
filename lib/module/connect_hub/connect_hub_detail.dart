@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -14,9 +16,11 @@ import '../../utils/assets.dart';
 import '../../utils/strings_utils.dart';
 import '../../widgets/app_text.dart';
 import '../../widgets/image _view_widget.dart';
+import '../../widgets/tag_line_loader.dart';
 import '../home/service/home_service.dart';
 import '../home/widget/menu_option_widget.dart';
 import 'controller/connect_hub_controller.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class ConnectHubDetail extends StatefulWidget {
   final int id;
@@ -218,7 +222,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                       onTap: () async {
                         Uri uri = Uri.parse(connectHubController.connectHubDetailModel.value.data?.file ?? '');
                         if (await canLaunchUrl(uri)) {
-                          await launchUrl(uri, mode: LaunchMode.externalApplication);
+                          await launchUrl(uri, mode: LaunchMode.inAppWebView);
                         } else {
                           AppSnackBar.showSnackBar(
                             title: "Error",
@@ -240,7 +244,7 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                               shape: BoxShape.circle,
                               color: AppColors.redLightShadeColor,
                             ),
-                            child:  IconWidget(
+                            child:  const IconWidget(
                               // height: 32.dp,width: 32.dp,
                               image: IconsAsset.file,
 
@@ -312,8 +316,14 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
                     SizedBox(
                       height: 10.dp,
                     ),
-                    AppText(
-                      text: connectHubController.connectHubDetailModel.value.data?.description ?? '',
+
+                    Html(data:  connectHubController.connectHubDetailModel.value.data?.description ?? '',
+                      onLinkTap: (url, _, __) {
+                        if (url != null) {
+                          Get.to(() => WebViewPage(url: url,name: connectHubController.connectHubDetailModel.value.data?.headline ?? '',)); // Open in a different WebView page
+                          // launchUrl(Uri.parse(url), mode: LaunchMode.platformDefault);
+                        }
+                      },
                     )
                   ],
                 ),
@@ -322,3 +332,111 @@ class _ConnectHubDetailState extends State<ConnectHubDetail> {
     );
   }
 }
+
+
+
+class WebViewPage extends StatefulWidget {
+  final String url;
+  final String name;
+  const WebViewPage({super.key, required this.url, required this.name});
+
+  @override
+  _WebViewPageState createState() => _WebViewPageState();
+}
+
+class _WebViewPageState extends State<WebViewPage> {
+  final RxBool isLoading = true.obs;
+  final RxBool shouldOpenExternally = false.obs;
+  late WebViewController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkUrl(widget.url);
+  }
+
+  Future<void> _checkUrl(String url) async {
+    Uri uri = Uri.parse(url);
+
+    if (uri.path.toLowerCase().endsWith(".pdf")) {
+      url = "https://docs.google.com/gview?embedded=true&url=$url";
+    }
+
+    if (uri.scheme != 'http' && uri.scheme != 'https') {
+      shouldOpenExternally.value = true;
+      _launchExternal(url);
+      return;
+    }
+
+    controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageStarted: (_) => isLoading.value = true,
+          onProgress: (progress) {
+            if (progress == 100) isLoading.value = false;
+          },
+          onPageFinished: (_) => isLoading.value = false,
+          onWebResourceError: (error) {
+            shouldOpenExternally.value = true;
+            _launchExternal(url);
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(url));
+  }
+
+  Future<void> _launchExternal(String url) async {
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      print("Could not launch $url");
+    }
+    Get.back();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: AppColors.white,
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(60.dp),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: AppBar(
+              elevation: 0,
+              backgroundColor: AppColors.white,
+              title: AppText(
+                text: widget.name,
+                fontSize: 19.dp,
+                fontWeight: FontWeight.w600,
+                fontFamily: AppString.tcccFontFamilyName,
+                color: AppColors.blackTextColor,
+              ),
+              leadingWidth: 30.dp,
+              leading: GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: SvgPicture.asset(
+                  fit: BoxFit.scaleDown,
+                  IconsAsset.back,
+                ),
+              ),
+            ),
+          ),
+        ),
+      body: Obx(() {
+        if (shouldOpenExternally.value) {
+          return const Center(child: CircularLoader());
+        }
+        return Stack(
+          children: [
+            WebViewWidget(controller: controller),
+            if (isLoading.value) const Center(child: CircularLoader()),
+          ],
+        );
+      }),
+    );
+  }
+}
+
+

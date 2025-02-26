@@ -605,4 +605,7 @@ var launchedCalorieSoftDrink=_languageAndAvatarController.changeLanguageModel.va
 var clickHereToVerify=_languageAndAvatarController.changeLanguageModel.value.translations?.clickHereToVerify ?? "CLICK HERE to VERIFY YOUR MAIL";
   var goBack=_languageAndAvatarController.changeLanguageModel.value.translations?.goBack ?? "Go Back";
   var countryLevel=_languageAndAvatarController.changeLanguageModel.value.translations?.countryLevel ?? "Country Level";
+
+  var noExecutionsDoneYetDay =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.noExecutionsDoneYetDay ?? 'No Executions Done Yet for the Day';
 }

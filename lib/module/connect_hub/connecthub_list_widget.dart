@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -126,6 +128,7 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
 
                           if (safeIndex % 3 == 0 &&
                               safeIndex + 1 < listLength) {
+
                             return Row(
                               children: [
                                 Flexible(
@@ -292,13 +295,13 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
                     ? ImageView(
                 play: false,
                         size: MediaQuery.of(context).size,
-                        height: 110.dp,
+                height: MediaQuery.of(context).size.height * 0.16,
                         borderRadius: 8,
                         image: connectHubController.connectHubModel.value.data
                                 ?.data?[safeIndex].file ??
                             '')
                     : Container(
-                        height: 110.dp,
+              height: MediaQuery.of(context).size.height * 0.16,
                         width: MediaQuery.of(context).size.width,
                         decoration: BoxDecoration(
                             border: Border.all(color: AppColors.outlineColor),

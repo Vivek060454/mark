@@ -644,6 +644,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
 
         return Dialog(
           backgroundColor: Colors.transparent,
+          insetPadding: EdgeInsets.zero,
           child: Obx(() {
             final imageUrl = images[currentIndex.value]?.trim() ?? '';
             final isVideo = imageUrl.toLowerCase().endsWith('.mp4') ||
@@ -664,14 +665,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
                       child: isVideo
-                          ? FittedBox(
-                            child: ImageView(
-                              key: ValueKey(imageUrl), // Forces widget rebuild
-                              play: true,
-                              size: MediaQuery.of(context).size,
-                              image: imageUrl,
+                          ? Center(
+                            child: FittedBox(
+                              child: ImageView(
+                                key: ValueKey(imageUrl), // Forces widget rebuild
+                                play: true,
+                                size: MediaQuery.of(context).size,
+                                image: imageUrl,
+                              ),
+                                                    fit: BoxFit.none,
                             ),
-                        fit: BoxFit.none,
                           )
                           : InteractiveViewer(
                         minScale: 1,
