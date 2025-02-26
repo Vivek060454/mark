@@ -168,8 +168,8 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                 message: 'Please select channel',
               );
             } else {
-              var milestones =
-                  mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
+              // var milestones =
+              //     mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
 
               bool isValid = true;
               List<String> validationMessages = [];
@@ -218,6 +218,35 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
               //   // }
               //   return;
               // }
+              var milestones =
+                  mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
+
+              for (int i = 0; i < milestones.length; i++) {
+                var typetaskId = milestones[i].taskTypeId.toString();
+
+                bool hasAnswer = i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                bool hasArgData = i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                bool hasBeforeImage = i < mitController.beforeImageList.length && mitController.beforeImageList[i].isNotEmpty;
+
+                // Rule 1: If argDataList or beforeImageList has data, answerList must not be empty
+                if ((hasArgData || hasBeforeImage) && !hasAnswer) {
+                  AppSnackBar.showSnackBar(
+                    title: 'Error',
+                    message: 'Please select answer of uploaded image.',
+                  );
+                  return;
+                }
+
+                // Rule 2: If taskTypeId == 4, then argDataList requires beforeImageList
+                if (typetaskId == '4' && hasArgData && !hasBeforeImage) {
+                  AppSnackBar.showSnackBar(
+                    title: 'Error',
+                    message: 'Please add before image first.',
+                  );
+                  return;
+                }
+              }
+
 
               if (mitController.answerList.isEmpty) {
                 final newOutlet = Outlet(
@@ -271,6 +300,34 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
 
                   bool isValid = true;
                   List<String> validationMessages = [];
+                  // var milestones =
+                  //     mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
+
+                  for (int i = 0; i < milestones.length; i++) {
+                    var typetaskId = milestones[i].taskTypeId.toString();
+
+                    bool hasAnswer = i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                    bool hasArgData = i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                    bool hasBeforeImage = i < mitController.beforeImageList.length && mitController.beforeImageList[i].isNotEmpty;
+
+                    // Rule 1: If argDataList or beforeImageList has data, answerList must not be empty
+                    if ((hasArgData || hasBeforeImage) && !hasAnswer) {
+                      AppSnackBar.showSnackBar(
+                        title: 'Error',
+                        message: 'Please select answer of uploaded image.',
+                      );
+                      return;
+                    }
+
+                    // Rule 2: If taskTypeId == 4, then argDataList requires beforeImageList
+                    if (typetaskId == '4' && hasArgData && !hasBeforeImage) {
+                      AppSnackBar.showSnackBar(
+                        title: 'Error',
+                        message: 'Please add before image first.',
+                      );
+                      return;
+                    }
+                  }
 
                   // bool answerListValidation = mitController.answerList.any((item) => item.isNotEmpty);
                   //
@@ -1127,6 +1184,34 @@ class TaskFormScreenV2State extends State<TaskFormScreenV2> {
                               message: 'Please answer at least one question.',
                             );
                             return;
+                          }
+                          // var milestones =
+                          //     mitController.channelDataModel.value.data?[mitController.channelIndex.value]?.milestones ?? [];
+
+                          for (int i = 0; i < milestones.length; i++) {
+                            var typetaskId = milestones[i].taskTypeId.toString();
+
+                            bool hasAnswer = i < mitController.answerList.length && mitController.answerList[i].isNotEmpty;
+                            bool hasArgData = i < mitController.argDataList.length && mitController.argDataList[i].isNotEmpty;
+                            bool hasBeforeImage = i < mitController.beforeImageList.length && mitController.beforeImageList[i].isNotEmpty;
+
+                            // Rule 1: If argDataList or beforeImageList has data, answerList must not be empty
+                            if ((hasArgData || hasBeforeImage) && !hasAnswer) {
+                              AppSnackBar.showSnackBar(
+                                title: 'Error',
+                                message: 'Please select answer of uploaded image.',
+                              );
+                              return;
+                            }
+
+                            // Rule 2: If taskTypeId == 4, then argDataList requires beforeImageList
+                            if (typetaskId == '4' && hasArgData && !hasBeforeImage) {
+                              AppSnackBar.showSnackBar(
+                                title: 'Error',
+                                message: 'Please add before image first.',
+                              );
+                              return;
+                            }
                           }
 
                           // for (int i = 0; i < milestones.length; i++) {
