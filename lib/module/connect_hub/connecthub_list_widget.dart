@@ -274,7 +274,8 @@ class _ConnectHubListWidgetState extends State<ConnectHubListWidget> {
         }
         Get.to(
           ConnectHubDetail(
-            id: connectHub.id ?? 0,
+            id: connectHubController.connectHubModel.value.data
+                ?.data?[safeIndex].id ?? 0,
           ),
         );
       },
