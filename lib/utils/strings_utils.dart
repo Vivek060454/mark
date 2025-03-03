@@ -612,6 +612,9 @@ var clickHereToVerify=_languageAndAvatarController.changeLanguageModel.value.tra
   var yetForDay =
       _languageAndAvatarController.changeLanguageModel.value.translations?.yetForDay ?? 'Yet for the Day';
 
+  var pleaseCheckForAnyTyposOrTryDifferentKeywords =
+      _languageAndAvatarController.changeLanguageModel.value.translations?.pleaseCheckForAnyTyposOrTryDifferentKeywords ?? 'Please check for any typos or try different keywords';
+
 
 
 }
