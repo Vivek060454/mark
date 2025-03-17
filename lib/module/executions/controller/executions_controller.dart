@@ -16,6 +16,7 @@ import '../../../model/ou_model.dart';
 class ExecutionsController extends GetxController {
   /// get gallery
 RxBool isGalleryOnceLoading = false.obs;
+RxBool isSearchWord = false.obs;
   RxBool isGalleryLoading = false.obs;
   RxBool isOuLoading = false.obs;
   RxBool isHashTagLoading = false.obs;

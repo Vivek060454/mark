@@ -414,6 +414,7 @@ class Translations {
   String? clickHereToVerify;
   String? goBack;
   String? countryLevel;
+  String? pleaseCheckForAnyTyposOrTryDifferentKeywords;
 
   String? noExecutionsDoneYetDay;
 
@@ -779,6 +780,7 @@ String? yetForDay;
     this.goBack,
     this.countryLevel,
     this.noExecutionsDoneYetDay,
+    this.pleaseCheckForAnyTyposOrTryDifferentKeywords,
 
 this.yetForDay
   });
@@ -1144,6 +1146,7 @@ this.yetForDay
     String? goBack,
     String? countryLevel,
     String? noExecutionsDoneYetDay,
+    String? pleaseCheckForAnyTyposOrTryDifferentKeywords,
 
 String? yetForDay
   }) =>
@@ -1590,7 +1593,8 @@ String? yetForDay
 
           noExecutionsDoneYetDay: noExecutionsDoneYetDay ??
               this.noExecutionsDoneYetDay,
-          yetForDay:yetForDay ?? this.yetForDay
+          yetForDay:yetForDay ?? this.yetForDay,
+          pleaseCheckForAnyTyposOrTryDifferentKeywords:pleaseCheckForAnyTyposOrTryDifferentKeywords ?? this.pleaseCheckForAnyTyposOrTryDifferentKeywords
 
       );
 
@@ -1957,7 +1961,8 @@ String? yetForDay
           countryLevel: json["countryLevel"],
 
           noExecutionsDoneYetDay: json["noExecutionsDoneYetDay"],
-          yetForDay:json["yetForDay"]
+          yetForDay:json["yetForDay"],
+          pleaseCheckForAnyTyposOrTryDifferentKeywords:json["pleaseCheckForAnyTyposOrTryDifferentKeywords"]
 
       );
 
@@ -2325,6 +2330,7 @@ String? yetForDay
         "countryLevel": countryLevel,
 
         "noExecutionsDoneYetDay": noExecutionsDoneYetDay,
-        "yetForDay":yetForDay
+        "yetForDay":yetForDay,
+        "pleaseCheckForAnyTyposOrTryDifferentKeywords":pleaseCheckForAnyTyposOrTryDifferentKeywords
       };
 }
