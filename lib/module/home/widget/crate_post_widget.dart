@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -298,7 +299,16 @@ class _DialogPostState extends State<DialogPost> {
 
     if (widget.existingPost != null) {
       homeController.caption.text = widget.existingPost!.caption ?? "";
-      homeController.loadExistingMedia(widget.existingPost?.media?.whereType<String>().toList() ?? []);
+      final mediaList = widget.existingPost?.media
+          ?.whereType<String>()
+          .where((e) => e.trim().isNotEmpty) // Remove empty strings & spaces
+          .toList() ?? [];
+
+      if (mediaList.isNotEmpty) {
+        log('kj///'); // This should only log if mediaList has actual media paths
+        homeController.loadExistingMedia(mediaList);
+      }
+
       homeController.captionLength.value = homeController.caption.text.characters.length;
     }
 
