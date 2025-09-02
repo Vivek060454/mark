@@ -387,14 +387,17 @@ class MitController extends GetxController {
     try {
       outlets.clear();
       outlets.value = await DatabaseHelper.instance.fetchOutlets();
+      // log('filteredData --- outlets ${outlets.length}');
+
       // isSubmitLoading.value = false;
       if (!await CheckInternetConnection().internetAvailable()) {
         isSubmitLoading.value = false;
         clearCons();
-        Navigator.pop(Get.context!);
+        // Navigator.pop(Get.context!);
         Navigator.pop(Get.context!);
       } else {
         var filteredData = outlets.where((element) => element.isSynced == false).toList();
+        // log('filteredData --- ${filteredData.length}');
         if (filteredData.isNotEmpty) {
           for (var a in filteredData) {
             await submitFormDataApi(
