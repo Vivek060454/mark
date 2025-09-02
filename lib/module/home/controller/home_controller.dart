@@ -1483,7 +1483,8 @@ class HomeController extends GetxController {
           log('////1${response.bodyBytes}${json["message"]}');
           log('////1${response.bodyBytes}${json["message"]}');
         }
-      } else if (response.statusCode == 500) {
+      }
+      else if (response.statusCode == 500) {
         AppSnackBar.serverErrorSnackBar();
         log('////12${response.bodyBytes}');
       } else if (response.statusCode == 401 || response.statusCode == 408) {

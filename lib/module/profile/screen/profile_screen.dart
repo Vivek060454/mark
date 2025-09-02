@@ -429,7 +429,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         menuOption(
                           onTap: () {
                             profileController.policy.value =
-                                'https://uat.ko-mark.com/mark-front/masters/terms-and-conditions';
+                                'https://ko-mark.com/mark-front/masters/terms-and-conditions';
                             profileController.policyName.value =
                                 AppString().tnc;
                             Get.toNamed(Routes.privacyPolicyScreen);
@@ -441,7 +441,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         menuOption(
                           onTap: () {
                             profileController.policy.value =
-                                'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
+                                'https://ko-mark.com/mark-front/masters/privacy-policy';
                             profileController.policyName.value =
                                 AppString().privacyPolicyCaps;
 
@@ -454,7 +454,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         menuOption(
                           onTap: () {
                             profileController.policy.value =
-                                'https://uat.ko-mark.com/mark-front/masters/privacy-policy';
+                                'https://ko-mark.com/mark-front/masters/privacy-policy';
                             profileController.policyName.value =  AppString().disclaimer;
 
                             Get.toNamed(Routes.privacyPolicyScreen);
