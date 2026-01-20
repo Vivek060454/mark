@@ -334,7 +334,9 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
       body: Obx(
         () => Stack(
           children: [
-            RefreshIndicator(
+            Refres if (executionsController.isGalleryOnceLoading.value)
+              Container(color: AppColors.redLightShadeColor.withOpacity(0.6), child: CircularLoader())
+            hIndicator(
               onRefresh: apiCall,
               child: Padding(
                 padding: EdgeInsets.only(
@@ -1037,9 +1039,7 @@ class _ExecutionsScreenState extends State<ExecutionsScreen> {
                 ),
               ),
             ),
-            if (executionsController.isGalleryOnceLoading.value)
-              Container(color: AppColors.redLightShadeColor.withOpacity(0.6), child: CircularLoader())
-          ],
+               ],
         ),
       ),
     );
